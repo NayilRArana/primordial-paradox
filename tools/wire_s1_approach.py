@@ -70,7 +70,13 @@ BLOCKS = {
     ],
 }
 
+# The card writes the names its reviewers know; the game's rows address a speaker the way `data/sfx_blips.json` does,
+# where Konrad is Kronos and Zander is Zeus. A row whose speaker is not in that table prints with no voice, and
+# tests/test_sfx_blips.py exists to catch exactly that.
+SPEAKER = {"konrad": "kronos", "zander": "zeus", "narrator": "narrator"}
+
 RETIRED_DIALOGUE = ("s1_courtyard", "s1_approach_lines", "s1_courtyard_lines", "s1_room_lines")
+
 
 
 def read(path):
@@ -101,6 +107,7 @@ def pages_for(pages):
     """One page per speaker turn, at most three lines a page and three pages a box (spec 05)."""
     turns, current, speaker = [], [], None
     for speaker_name, lines in pages:
+        speaker_name = SPEAKER[speaker_name]
         for line in lines:
             for piece in wrap(line):
                 if speaker_name != speaker or len(current) == LINES_PER_PAGE:

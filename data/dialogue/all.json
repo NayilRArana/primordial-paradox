@@ -917,17 +917,17 @@
     },
     {
       "id": "s1_approach_lines_2",
-      "speaker": "konrad",
+      "speaker": "kronos",
       "pages": [
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"Montefiore. Fourth block.",
             "You are in the small room.\""
           ]
         },
         {
-          "speaker": "zander",
+          "speaker": "zeus",
           "lines": [
             "\"The letter said the room",
             "with the desk under the",
@@ -935,7 +935,7 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"I wrote the letter. I asked",
             "for the small one.\""
@@ -956,7 +956,7 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"Your brother had a first",
             "from Cambridge by your age.\"",
@@ -964,7 +964,7 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "disappointment in this",
             "family.\""
@@ -999,14 +999,14 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"Eight hours a day. I will",
             "know the hours you keep.\""
           ]
         },
         {
-          "speaker": "zander",
+          "speaker": "zeus",
           "lines": [
             "\"I have a timetable.\""
           ]
@@ -1015,10 +1015,10 @@
     },
     {
       "id": "s1_courtyard_lines_2",
-      "speaker": "konrad",
+      "speaker": "kronos",
       "pages": [
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"You have a timetable I have",
             "seen.\""
@@ -1033,7 +1033,7 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"Second year you will have a",
             "paper. Not a hope of one. A",
@@ -1074,7 +1074,7 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"The desk faces the wall so",
             "the window cannot distract",
@@ -1085,16 +1085,16 @@
     },
     {
       "id": "s1_room_lines_2",
-      "speaker": "zander",
+      "speaker": "zeus",
       "pages": [
         {
-          "speaker": "zander",
+          "speaker": "zeus",
           "lines": [
             "\"I can turn it.\""
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"You can. You will not.\""
           ]
@@ -1110,10 +1110,10 @@
     },
     {
       "id": "s1_room_lines_3",
-      "speaker": "konrad",
+      "speaker": "kronos",
       "pages": [
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"I built this. Every door",
             "you walk through, I paid for",
@@ -1128,7 +1128,7 @@
           ]
         },
         {
-          "speaker": "konrad",
+          "speaker": "kronos",
           "lines": [
             "\"Do not embarrass me in",
             "front of people who matter.\""
@@ -1155,7 +1155,7 @@
           ]
         },
         {
-          "speaker": "zander",
+          "speaker": "zeus",
           "lines": [
             "\"Right.\""
           ]
