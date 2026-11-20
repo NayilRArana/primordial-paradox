@@ -406,6 +406,23 @@ def validate_script(script):
     if not isinstance(record.get("out"), str) or not record.get("out"):
         problems.append("record.out must be a path relative to the repository root")
 
+    # Card t_f2708edc: the states the run cannot fail to pass through. A script that names them is a take that has to
+    # be caught standing still by the name of the scene it never reached, instead of ending as a video that quietly
+    # shows one room for its whole length. A needle here is matched against the game's own log, so an empty or non
+    # string row is a check that could never be satisfied and is refused before the game is launched.
+    checks = script.get("checks")
+    if checks is not None and not isinstance(checks, dict):
+        problems.append("checks must be an object when it is present")
+    else:
+        must_reach = (checks or {}).get("must_reach")
+        if must_reach is not None:
+            if not isinstance(must_reach, list) or not must_reach:
+                problems.append("checks.must_reach must be a non empty list of log lines when it is present")
+            else:
+                for index, needle in enumerate(must_reach):
+                    if not isinstance(needle, str) or not needle:
+                        problems.append("checks.must_reach[%d] must be a non empty string" % index)
+
     game = script.get("game") or {}
     for field in ("exe", "window_title"):
         if not isinstance(game.get(field), str) or not game.get(field):
@@ -937,6 +954,11 @@ class Replay(object):
         self.shift = 0
         # An event whose marker an earlier event already names needs one more occurrence in the log than that many.
         self.ordinal = {}
+        # Card t_f2708edc: a marker that is also one of the states the script's checks.must_reach names is not an
+        # accelerator. A missed one is the take standing still, and it is kept apart from the soft markers below so the
+        # run can be failed by name instead of being read as "not seen, step used" beside a paragraph of other notes.
+        self.required = {str(name) for name in ((script.get("checks") or {}).get("must_reach") or [])}
+        self.required_misses = []
         seen = {}
         for event in script.get("events") or []:
             marker = event.get("marker")
@@ -1034,6 +1056,8 @@ class Replay(object):
                 if not seen:
                     failures.append("%s: the log never carried %r within %.0f s of step %d"
                                     % (event["id"], event["marker"], float(event["marker_wait_s"]), event["step"]))
+                    if event["marker"] in self.required:
+                        self.required_misses.append(event["marker"])
             elif event.get("marker"):
                 target, seen = self.wait_marker(event["marker"], event["step"],
                                                 int(event.get("marker_delay_steps", 0)), 30.0,
@@ -1044,6 +1068,8 @@ class Replay(object):
                 if not seen:
                     failures.append("%s: the log never carried %r, the step %d was used instead"
                                     % (event["id"], event["marker"], event["step"]))
+                    if event["marker"] in self.required:
+                        self.required_misses.append(event["marker"])
             else:
                 reached = self.wait_until(event["step"])
                 late = reached - int(event["step"])
@@ -2212,13 +2238,34 @@ def talk_report(log_text):
             "why": "this take never opened the TALK panel, so it says nothing either way"}
 
 
+def must_reach_rows(log_text, checks):
+    """The states a script says the run cannot fail to pass through, and whether the game's own log named each.
+
+    Card t_f2708edc: a demo that stalls reads as a video of one room that is the right length, and the only thing that
+    says otherwise is the line the game never wrote. `checks.must_reach` names those lines ("the dock office was
+    reached", "the office handed on to the boarding"), and this returns one row a line so a run that never got there is
+    failed by the state it missed instead of by a person watching 253 s of a field that does not move. An empty log
+    finds nothing, which is the same answer as a log that was never written: not reached.
+    """
+    text = log_text or ""
+    rows = []
+    for needle in (checks or {}).get("must_reach") or []:
+        line = ""
+        for candidate in text.splitlines():
+            if needle in candidate:
+                line = candidate.strip()
+                break
+        rows.append({"needle": str(needle), "found": bool(line), "line": line})
+    return rows
+
+
 def cues_path(video_path):
     """Where a take's beat and footstep rows are kept: beside the mp4, named from it."""
     stem, _extension = os.path.splitext(video_path)
     return stem + "_cues.json"
 
 
-def write_cues(video_path, log_text, footsteps, trace, script, shot_table=None):
+def write_cues(video_path, log_text, footsteps, trace, script, shot_table=None, must_reach=None):
     """Write the sidecar a later `--check` reads, because a video file alone cannot name the beats that made it."""
     beats = beat_report(log_text)
     payload = {
@@ -2230,6 +2277,9 @@ def write_cues(video_path, log_text, footsteps, trace, script, shot_table=None):
         "talk": talk_report(log_text),
         "trace": trace,
     }
+    # Card t_f2708edc: the states the script required, with the line each one was named by, so `--check` can fail a
+    # take on the state it never reached without the run log it was recorded with.
+    payload["must_reach"] = list(must_reach if must_reach is not None else must_reach_rows(log_text, (script or {}).get("checks") or {}))
     # Card t_fb7e8271: the shot table's own rows go in the sidecar with the beats they were checked against, so a
     # `--check` on the file alone can say which shot the log named and which one it never named.
     if shot_table is not None:
@@ -2814,6 +2864,47 @@ def verify_video(path, script, report_path=None, pollution=None, cues=None, audi
             "PASS %d footstep cues in the take, at least the %d the script asks for" % (footsteps, required_footsteps))
         ok_cues = True
     ok = bool(ok and ok_beats and ok_cues)
+    # Card t_f2708edc: the states the script says the run cannot fail to pass through, read from the sidecar so a
+    # `--check` on the finished file fails the take by the state it missed and not by a paragraph. A script that names
+    # states and a take that carries no record of them is a FAIL: the absence of the record is not a pass.
+    required_states = [str(name) for name in (checks.get("must_reach") or [])]
+    state_rows = cue_rows.get("must_reach") or []
+    missing_states = [row.get("needle") for row in state_rows if not row.get("found")]
+    if not required_states:
+        ok_states = True
+        report["checks"]["must_reach"] = "PASS this script names no state the run has to reach"
+    elif not state_rows:
+        report["checks"]["must_reach"] = (
+            "FAIL this script names %d state(s) the run has to reach (%s) and the take carries no record of them, so "
+            "nothing here says the run got there" % (len(required_states), ", ".join(required_states)))
+        ok_states = False
+    elif missing_states:
+        report["checks"]["must_reach"] = (
+            "FAIL the run never reached %d of the %d states this script requires: %s. A take that stops in one room "
+            "is failed here and not reported as a shorter film."
+            % (len(missing_states), len(required_states), ", ".join(str(name) for name in missing_states)))
+        ok_states = False
+    else:
+        report["checks"]["must_reach"] = (
+            "PASS the run reached %d of the %d states the script requires: %s"
+            % (len(state_rows), len(required_states), ", ".join(str(row.get("needle")) for row in state_rows)))
+        ok_states = True
+    report["must_reach"] = state_rows
+    ok = bool(ok and ok_states)
+    # Card t_f2708edc item 3: when the track was rebuilt from the game's own log, the footstep the script asks for has
+    # to be IN that track. A rebuilt track with no footstep segment is a silent walk however many cues the log counted,
+    # so this is a FAIL beside the cue count and never a sentence in a note.
+    if required_footsteps and (audio or {}).get("source") == AUDIO_SOURCE_RECONSTRUCTED:
+        placed = [row for row in ((audio or {}).get("segments") or []) if row.get("cue") == "footstep"]
+        if not placed:
+            report["checks"]["audio_cues"] = (
+                "FAIL the track was rebuilt from the game's log and carries no footstep: the script asks for %d, and a "
+                "delivered take with no footstep in its sound has the walk missing from the mix" % required_footsteps)
+            ok = False
+        else:
+            report["checks"]["audio_cues"] = (
+                "PASS the rebuilt track places %d footstep segment%s at %.3f s and up, at the game's own effect level"
+                % (len(placed), "" if len(placed) == 1 else "s", float(placed[0].get("in") or 0.0)))
     # Card t_fb7e8271: the shot table's own two questions, asked of the finished file. The plan adds up to 180 s inside
     # the table's tolerance, and the game's log named every shot's line, so a take that lost S5 or the game over is
     # failed by the name of the shot it lost instead of by a paragraph a reader has to interpret.
@@ -3172,6 +3263,20 @@ def run_demo(script, keep_raw=False, shot_table=None):
         print("footstep cues in the game log: %d" % footsteps)
         if footsteps == 0:
             failures.append("the game played no footstep cue, so the Right presses did not reach the walk")
+        # Card t_f2708edc: the states the script says the run cannot fail to pass through, read from the game's own log
+        # while it is still in hand. An unreached state is BLOCKING: the replay's other notes (a marker that was late,
+        # a step used as a fallback) are evidence beside the checks, but a take that never reached the dock office is
+        # not the take the card asked for, so it exits non zero by the name of the state it missed.
+        reach_rows = must_reach_rows(log_text, script.get("checks") or {})
+        unreached = [row["needle"] for row in reach_rows if not row["found"]]
+        blocking = ["the run never reached %r, which checks.must_reach names" % needle
+                    for needle in unreached if needle not in replay.required_misses]
+        blocking += ["the required state %r was waited for at its own event and never appeared"
+                     % needle for needle in dict.fromkeys(replay.required_misses) if needle in unreached]
+        for row in reach_rows:
+            print("%s the run %s %r"
+                  % ("PASS" if row["found"] else "MISS", "reached" if row["found"] else "never reached",
+                     row["needle"]))
 
         audio_path = None
         audio_comment = None
@@ -3225,7 +3330,8 @@ def run_demo(script, keep_raw=False, shot_table=None):
 
         # Card t_785b61f0: the beats and the footsteps go in a sidecar beside the mp4, written while the game's own log
         # is still in hand, so `--check` on the file alone can name the shot table's beats afterwards.
-        cues = write_cues(out_path, log_text, footsteps, replay.trace, script, shot_table=shot_table)
+        cues = write_cues(out_path, log_text, footsteps, replay.trace, script, shot_table=shot_table,
+                          must_reach=reach_rows)
         print("wrote %s" % cues)
         print("talk leg: %s" % json.dumps(talk_report(log_text), sort_keys=True))
 
@@ -3234,7 +3340,8 @@ def run_demo(script, keep_raw=False, shot_table=None):
         report["script"] = repo_relative(script_path_used) if script_path_used else None
         report["run"] = {"trace": replay.trace, "failures": failures, "game_log": repo_relative(log_path),
                          "footsteps": footsteps, "planned_seconds": round(seconds, 3),
-                         "recorded_seconds": round(record_seconds, 3)}
+                         "recorded_seconds": round(record_seconds, 3),
+                         "must_reach": reach_rows, "blocking": blocking}
         # A cover seen once the recording had stopped is a NOTE beside the checks, never one of the six and
         # never an entry in run.failures (card t_4da3eb20: the judge panel reads that list as a defect record).
         if post_record_note:
@@ -3247,6 +3354,14 @@ def run_demo(script, keep_raw=False, shot_table=None):
         if report.get("polluted"):
             print("POLLUTED %s: a window was over the game rectangle, so this take is not the game's own "
                   "picture. It is a capture failure and not an art finding: re-record it." % out_path)
+            return 1
+        # Card t_f2708edc: the loud exit. A take that never reached a state its script names is failed here, by the
+        # state, and with the file still written beside it: a stall is a finding about the run, never a silent pass.
+        if blocking:
+            for line in blocking:
+                print("FAIL %s" % line)
+            print("FAIL %s did not reach the states its script requires, so it is not the take the script asked for"
+                  % out_path)
             return 1
         if not ok:
             print("FAIL %s did not pass its checks" % out_path)

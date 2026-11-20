@@ -64,7 +64,12 @@
       "S6 percy fight"
     ],
     "required_footsteps": 20,
-    "note": "palette_share_min is 0.55 and not run_001's 0.90: the quay and the battle field are drawn with roles the room palette set does not carry, and the measured fight frames sit at 0.39 to 0.40. The checks that catch a wrong take are the beats, the footsteps and the run's own failures."
+    "must_reach": [
+      "PP: autosave, southampton_town_quay",
+      "PP: talk scene open, npc morgan"
+    ],
+    "must_reach_note": "Card t_f2708edc: the states this take cannot fail to pass through, read from the game's own log. The first is the quay loading (its entry autosave, pp_save.gml:183, armed by every pp_map_load at pp_overworld.gml:69 and :741). The second is the walk crossing the field and the confirm beside Morgan opening his scene, which is the 'the sprite crossed Town Quay' claim the judge panel makes. Both were carried by the 2026-11-20 take's own log ('PP: autosave, southampton_town_quay 24,1' and 'PP: talk scene open, npc morgan, plate MORGAN, turns 3'); the office needle this row named first, 'PP route: step gate handed to step office', is a line nothing prints now, because the dock office left the route at commit 28d407a2 and survives only as map data, so a take that names it can never pass. Add 'PP: autosave, quay_dock_office' here on the day the route reaches the office again. tools/play_demo.py fails the run non zero by the state it missed (run.blocking in the verify file, exit 1) and play_demo.py --check reads the same rows out of the take's _cues.json sidecar.",
+    "note": "palette_share_min is 0.55 and not run_001's 0.90: the quay and the battle field are drawn with roles the room palette set does not carry, and the measured fight frames sit at 0.39 to 0.40. The checks that catch a wrong take are the beats, the footsteps, the states in must_reach and the run's own failures."
   },
   "events": [
     {
