@@ -260,6 +260,8 @@ function pp_world_step_event(_world, _kind) {
 //     PP_FIELD_LEAVE_ON_DIR=1
 //
 // A page that offers a choice keeps the d-pad in both modes, because up and down are its cursor (D2.4).
+// The name is split so the literal in the macro is not itself a use of the name, the way PP_SLICE and PP_MUTE are
+// written in pp_app.gml.
 #macro PP_FIELD_LEAVE_ON_DIR "PP_" + "FIELD_LEAVE_ON_DIR"
 
 /// Which ruling is in force this step: false is FLOW 2026-11-03 (the box keeps the d-pad), true is this card's
