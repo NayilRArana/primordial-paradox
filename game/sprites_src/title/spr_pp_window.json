@@ -1,6 +1,5 @@
 {
   "name": "spr_pp_window",
-  "layer": true,
   "frame_w": 8,
   "frame_h": 8,
   "frames": 9,
@@ -22,5 +21,6 @@
     "grey": "#005800",
     "backdrop": "#000000"
   },
-  "rule": "9 slice: 0 tl, 1 t, 2 tr, 3 l, 4 c, 5 r, 6 bl, 7 b, 8 br; each frame is one 8x8 tile"
+  "rule": "9 slice: 0 tl, 1 t, 2 tr, 3 l, 4 c, 5 r, 6 bl, 7 b, 8 br; each frame is one 8x8 tile",
+  "layer": true
 }

@@ -192,8 +192,9 @@ def enforce_star_palette(strip: Image.Image) -> Image.Image:
     return out
 
 
-def write_star_sprite(palette) -> int:
-    """Write spr_title_star.png and its sidecar. Returns 0 on success."""
+def write_star_sprite(palette, root: str | None = None) -> int:
+    """Write spr_title_star.png and its sidecar under `root`. Returns 0 on success."""
+    title_src = os.path.join(root, "game", "sprites_src", "title") if root else TITLE_SRC
     bright = palette[STAR_BRIGHT]
     dim = palette[STAR_DIM]
     dark = palette[STAR_DARK]
@@ -244,11 +245,11 @@ def write_star_sprite(palette) -> int:
     for dx, dy in ((1, 1), (2, 1), (1, 2)):
         put(2, dx, dy, dark)
     strip = enforce_star_palette(strip)
-    png = os.path.join(TITLE_SRC, STAR_NAME + ".png")
+    png = os.path.join(title_src, STAR_NAME + ".png")
     strip.save(png)
     sidecar = {"name": STAR_NAME, "frame_w": STAR_FRAME, "frame_h": STAR_FRAME,
                "frames": STAR_FRAMES, "fps": STAR_FPS}
-    path = os.path.join(TITLE_SRC, STAR_NAME + ".json")
+    path = os.path.join(title_src, STAR_NAME + ".json")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(sidecar, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
     print("stars: %s (%dx%d, %d frames)" % (png, size, STAR_FRAME, STAR_FRAMES))
@@ -414,24 +415,28 @@ def main(argv=None) -> int:
     parser.add_argument("--check", action="store_true",
                         help="report what is missing or out of date instead of writing it")
     parser.add_argument("--stars-only", action="store_true", help="write only the star sprite")
+    parser.add_argument("--root", default=None,
+                        help="repository root to write into (default: two levels above this file). "
+                             "tools/art/rebuild_title.py uses it to rebuild a copy of the art.")
     args = parser.parse_args(argv)
+    root = os.path.abspath(args.root) if args.root else ROOT
     palette = load_palette()
 
     if args.check:
         stale = []
-        star_png = os.path.join(TITLE_SRC, STAR_NAME + ".png")
+        star_png = os.path.join(root, "game", "sprites_src", "title", STAR_NAME + ".png")
         if not os.path.isfile(star_png):
             stale.append("STALE: %s is missing" % star_png)
-        stale.extend(check_fades(ROOT, palette))
+        stale.extend(check_fades(root, palette))
         for line in stale:
             print(line)
         return 1 if stale else 0
 
-    write_star_sprite(palette)
+    write_star_sprite(palette, root)
     if args.stars_only:
         return 0
 
-    written = write_fades(ROOT, palette)
+    written = write_fades(root, palette)
     print("fades: %d strips written for %d animations" % (written, len(FADED_ANIMATIONS)))
     return 0
 

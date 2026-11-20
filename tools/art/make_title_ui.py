@@ -620,7 +620,32 @@ def sha256(path: str) -> str:
     return digest.hexdigest()
 
 
-def generate(root: str) -> int:
+def write_preview(root: str, colours, logo: list[Image.Image]) -> str:
+    """Compose output/title_ui_preview.png from the sheets as they sit on disk now, and return its path.
+
+    Card t_a1170172: the preview is composed from the sheets as they sit on disk AFTER the scene pass, not
+    from the frames this file drew. The pass repaints a sheet's backdrop-black pixels into its band palette
+    (the font's glyphs came back with the separators turned from $0F black to $0B dark green), so a preview
+    built before the pass showed colours the sheets no longer carry, and tests/test_make_title_ui.py refused
+    it by pixel. Card t_a5e0d631 moves the composition into this function so a rebuild can run it on its own
+    (--preview-only), after tools/art/scene_palette.py has taken its one pass at the whole title.
+    """
+    out_dir = os.path.join(root, "game", "sprites_src", "title")
+    preview_path = os.path.join(root, "output", "title_ui_preview.png")
+    os.makedirs(os.path.dirname(preview_path), exist_ok=True)
+    font_sheet = Image.open(os.path.join(out_dir, "spr_pp_font8.png")).convert("RGBA")
+    cursor_sheet = Image.open(os.path.join(out_dir, "spr_pp_menu_cursor.png")).convert("RGBA")
+    cursor = []
+    for index in range(max(1, cursor_sheet.width // max(1, cursor_sheet.height))):
+        side = cursor_sheet.height
+        cursor.append(cursor_sheet.crop((index * side, 0, (index + 1) * side, side)))
+    preview = build_preview(logo, font_sheet, cursor, colours)
+    preview.save(preview_path, "PNG")
+    print("  preview                %3dx%-3d 3x    %s" % (preview.width, preview.height, sha256(preview_path)))
+    return preview_path
+
+
+def generate(root: str, scene_pass: bool = True, preview_only: bool = False) -> int:
     """Write the title art into a repository root and check it. Returns 0 when every sprite passes.
 
     This is the whole job, separated from the command line so that a caller can run it in process. The test suite
@@ -638,6 +663,15 @@ def generate(root: str) -> int:
     preview_dir = os.path.join(root, "output")
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(preview_dir, exist_ok=True)
+
+    if preview_only:
+        # The logo frames are read from the shipped sheet, not drawn here: after the scene pass that is what
+        # the title screen shows, and the preview's job is to show the sheets on disk (card t_a5e0d631).
+        with Image.open(os.path.join(out_dir, "spr_pp_title_logo.png")) as handle:
+            sheet = handle.convert("RGBA")
+        logo = [sheet.crop((0, 0, LOGO_W, LOGO_H)), sheet.crop((LOGO_W, 0, LOGO_W * 2, LOGO_H))]
+        write_preview(root, colours, logo)
+        return 0
 
     logo = [logo_frame(0, colours), logo_frame(1, colours)]
     font_frames = [glyph_frame(ch, colours) for ch in GLYPH_ORDER]
@@ -676,6 +710,14 @@ def generate(root: str) -> int:
         print("\n%d sprite(s) failed the palette check" % failures)
         return 1
     print("\nevery sprite uses at most 16 colours and every colour is an exact data/palette.json entry")
+    if not scene_pass:
+        # Card t_a5e0d631: the font is an INPUT to the world generator (make_title_world letters the sign with
+        # spr_pp_font8, and loads the glyphs at import time), so a rebuild from an empty tree has to draw the
+        # font before the layers exist. The scene pass here would need the layers, so it is skipped, and the
+        # preview is skipped with it: the preview is composed from post-pass sheets (see the comment below),
+        # so tools/art/rebuild_title.py runs this file again with --preview-only once the pass has run.
+        print("  scene pass and preview skipped (--no-scene-pass): the preview comes after the pass")
+        return 0
     # The scene palette pass: the UI sprites are drawn in sprite palettes of three entries plus
     # transparency, from data/palettes/scene_title.json. It runs here so a regenerated UI cannot leave
     # the sheets outside the budget the rest of the title frame is held to.
@@ -692,9 +734,7 @@ def generate(root: str) -> int:
     for index in range(max(1, cursor_sheet.width // max(1, cursor_sheet.height))):
         side = cursor_sheet.height
         cursor.append(cursor_sheet.crop((index * side, 0, (index + 1) * side, side)))
-    preview = build_preview(logo, font_sheet, cursor, colours)
-    preview.save(preview_path, "PNG")
-    print("  preview                %3dx%-3d 3x    %s" % (preview.width, preview.height, sha256(preview_path)))
+    write_preview(root, colours, logo)
     return 0
 
 
@@ -702,8 +742,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     default_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     parser.add_argument("--root", default=default_root, help="repository root (default: two levels above this file)")
+    parser.add_argument("--no-scene-pass", action="store_true",
+                        help="draw the font, the window and the cursor only, without the scene palette pass or the "
+                             "preview. The font is an input to make_title_world, so a rebuild from an empty tree "
+                             "draws it first and lets tools/art/rebuild_title.py take one pass at the end")
+    parser.add_argument("--preview-only", action="store_true",
+                        help="compose output/title_ui_preview.png from the sheets on disk and draw nothing. The "
+                             "preview is a picture of the post-pass art, so a rebuild runs this after the pass")
     args = parser.parse_args()
-    return generate(args.root)
+    return generate(args.root, scene_pass=not args.no_scene_pass, preview_only=args.preview_only)
 
 
 if __name__ == "__main__":

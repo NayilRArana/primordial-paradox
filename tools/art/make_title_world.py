@@ -85,6 +85,16 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# The two sibling tool directories this file imports from (tools/ holds nes_snap, nes_composite_check,
+# nes_enforce, style_b; tools/art holds the generators it calls). Added from the file's own location, not
+# from --root: tools/art/rebuild_title.py rebuilds a COPY of the art with --root, and a copy carries no
+# tools/. Card t_a5e0d631 measured the alternative: --root <copy> died on "No module named
+# nes_composite_check" because every sys.path line in this file was built from the root.
+for _sibling in (os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                 os.path.dirname(os.path.abspath(__file__))):
+    if _sibling not in sys.path:
+        sys.path.insert(0, _sibling)
 PALETTE_PATH = os.path.join(ROOT, "data", "palette.json")
 SPRITE_DIR = os.path.join(ROOT, "game", "sprites_src", "title")
 OUT_DIR = os.path.join(ROOT, "output")
@@ -1300,12 +1310,26 @@ def rebuild_flash(root: str) -> int:
 
 
 def main() -> int:
+    global ROOT, PALETTE_PATH, SPRITE_DIR, OUT_DIR, FONT_PATH, DATA_DIR
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=ROOT)
     parser.add_argument("--no-scene-pass", action="store_true",
                         help="draw only; skip the scene palette pass at the end (used when the whole art pass is "
                              "redrawn and the scene is solved once, after every strip and sprite exists)")
     args = parser.parse_args()
+
+    # --root has to be the whole truth about where this writes, or a rebuild into a copy of the art writes
+    # into the checkout instead and the copy comes back missing every strip (card t_a5e0d631 measured it:
+    # tools/art/scene_palette.py then died on a title_L1_sky.png that was never written). The module-level
+    # paths below are what the drawing functions read, so rebinding them here is the whole fix. DATA_DIR is
+    # in the list because the placeholder data/title_flash.json written further down was otherwise saved into
+    # the checkout: that is the file a rebuild leaves behind if it is missed.
+    ROOT = os.path.abspath(args.root)
+    PALETTE_PATH = os.path.join(ROOT, "data", "palette.json")
+    SPRITE_DIR = os.path.join(ROOT, "game", "sprites_src", "title")
+    OUT_DIR = os.path.join(ROOT, "output")
+    FONT_PATH = os.path.join(SPRITE_DIR, "spr_pp_font8.png")
+    DATA_DIR = os.path.join(ROOT, "data")
 
     sys.path.insert(0, os.path.join(args.root, "tools", "art"))
     sys.path.insert(0, os.path.join(args.root, "tools"))
