@@ -54,6 +54,11 @@ function pp_overworld_new(_map_id, _spawn_name) {
         battle_request: "",
         battle_done: "",
         talk_request: "",
+        // The walk state's step events (card t_bba01b96). A step boundary pushes one event here and plays nothing
+        // itself; pp_audio_walk_events drains the queue once per step and plays the cue the event names, so a sound
+        // is no longer started from inside the walk. Declared at birth because the drain reads it on the first step
+        // of the game, and a key a struct does not carry is a crash on that step.
+        walk_events: [],
         spawn_name: _spawn_name,
         map_changes: 0
     };
@@ -222,6 +227,68 @@ function pp_world_stop_walk(_hero) {
     _hero.face_y = 0;
 }
 
+/// Publish one walk step event (card t_bba01b96). A step boundary is a SIGNAL, not a sound: the walk says a step
+/// happened, on which tile and under which cue name, and pp_audio_walk_events drains the queue once per step and
+/// plays it. The tile is carried so the audio layer can later vary on it (a hatch landing and open field are one cue
+/// today) and so a run log can place the sound on a tile without guessing.
+function pp_world_step_event(_world, _kind) {
+    if (!is_struct(_world)) return false;
+    if (!variable_struct_exists(_world, "walk_events")) return false;
+    var _e = { kind: _kind, tx: 0, ty: 0 };
+    if (is_struct(_world.hero)) {
+        _e.tx = _world.hero.tx;
+        _e.ty = _world.hero.ty;
+    }
+    array_push(_world.walk_events, _e);
+    return true;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The field's d-pad routing (card t_bba01b96)
+//
+// While a box opened on the field is up, the box owns the d-pad and the walk is not stepped: only confirm turns a
+// page or closes the box, and the walk is the player's again once it is closed. That is FLOW 2026-11-03, the author's
+// own playtest ("a held direction no longer leaves the box, so nobody walks off mid line"), and it is what the three
+// lock tests at the end of tests/test_walk_input.py pin.
+//
+// This card was written before that ruling and asks for the opposite: one Right press closes the box and starts the
+// walk on the same press, instead of spending the press on the dialogue handler. The path for it exists here, in one
+// function and behind one name, because the expensive half of that decision is not the three lines below, it is
+// re-deriving which page shapes may leave and which flags a leave has to apply. It is OFF unless the environment
+// names it, so no player and no capture gets it by accident:
+//
+//     PP_FIELD_LEAVE_ON_DIR=1
+//
+// A page that offers a choice keeps the d-pad in both modes, because up and down are its cursor (D2.4).
+#macro PP_FIELD_LEAVE_ON_DIR "PP_" + "FIELD_LEAVE_ON_DIR"
+
+/// Which ruling is in force this step: false is FLOW 2026-11-03 (the box keeps the d-pad), true is this card's
+/// (a held direction leaves the box). Read once per step and never cached, so one run can be compared against the
+/// other without a rebuild.
+function pp_world_field_leave_on_dir() {
+    return (environment_get_variable(PP_FIELD_LEAVE_ON_DIR) != "");
+}
+
+/// The one place a held direction may close a field box, and it runs BEFORE the box's own branch in
+/// pp_overworld_step. It returns true when it left a box, and the caller then falls through to the walk on the same
+/// step: the press that leaves the box is the press that moves him. A choice page is never left, and neither is a box
+/// the player is not pushing a direction against.
+///
+/// It takes the frame's dialogue work with it: the box is closed and dropped here, so the branch below is skipped and
+/// the confirm edge cannot advance a box that has already gone. That is the pressed-versus-held guard this card asks
+/// for, kept in one place instead of two readers racing on one frame.
+function pp_world_field_leave_step(_world) {
+    if (!pp_world_field_leave_on_dir()) return false;
+    if (!is_struct(_world)) return false;
+    var _d = _world.dialogue;
+    if (pp_dialogue_closed(_d)) return false;
+    if (pp_dialogue_on_choice_page(_d)) return false;
+    if (pp_walk_x() == 0 && pp_walk_y() == 0) return false;
+    pp_dialogue_leave(_d);
+    _world.dialogue = undefined;
+    return true;
+}
+
 /// One step of free movement (card PP-FREE-MOVE). The input pair becomes a UNIT vector, the unit vector becomes pixels
 /// at the walk speed (or the run speed while run is held), and the pixels are resolved ONE AXIS AT A TIME: the X move is
 /// tried against the position the figure stands at, then the Y move against the X result. That order is the whole
@@ -309,7 +376,11 @@ function pp_world_free_step(_world) {
     _hero.step_px += _dist;
     if (_hero.step_px >= PP_FOOTSTEP_PX) {
         _hero.step_px -= PP_FOOTSTEP_PX;
-        pp_audio_play("footstep");
+        // Card t_bba01b96: a step boundary is a SIGNAL, not a sound. The walk says a step happened and the audio
+        // layer decides what that sounds like (pp_audio_walk_events, called once per step from obj_pp_game). Before
+        // this, the walk started the cue itself, so the one module that owns the mix was the one module the walk
+        // could not go through.
+        pp_world_step_event(_world, "footstep");
     }
     pp_world_sync_tile(_hero);
     return true;
@@ -363,7 +434,8 @@ function pp_world_start_move(_world, _tx, _ty, _steps_per_tile) {
         _hero.dir_y = (_sy > 0) ? 1 : -1;
     }
     // Card SFX-WIRE: a tile move shows two walk frames, so one footstep per move is one every second frame.
-    pp_audio_play("footstep");
+    // Card t_bba01b96: emitted as a step event, not played here, for the same reason pp_world_free_step emits.
+    pp_world_step_event(_world, "footstep");
     _hero.from_x = _hero.px;
     _hero.from_y = _hero.py;
     _hero.to_x = _tx * PP_TILE;
@@ -768,6 +840,13 @@ function pp_overworld_step(_world) {
         return;
     }
     _world.scene = undefined;
+
+    // Card t_bba01b96: the routing decision, taken before the box's own branch and in one function. Without the
+    // environment switch it returns false on the first line, so this step is exactly the step it was. With
+    // PP_FIELD_LEAVE_ON_DIR set, a held direction closes a plain box here and the walk below runs on the same step
+    // instead of the press being spent on the branch's return. The ruling it is off by default for is the next
+    // comment; the switch is documented at pp_world_field_leave_step.
+    pp_world_field_leave_step(_world);
 
     // A dialogue opened by a `say` trigger or an actor owns the screen until its last page is confirmed (FLOW 2026-11-03,
     // author playtest): a held direction no longer leaves the box, so nobody walks off mid line. Only confirm advances

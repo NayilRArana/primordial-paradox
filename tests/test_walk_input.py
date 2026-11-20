@@ -150,10 +150,17 @@ def test_a_movement_key_while_a_say_box_is_open_changes_neither_position_nor_box
 def test_the_pages_advance_only_on_confirm_and_close_after_the_last():
     body = function_body(read(DIALOGUE_GML), "pp_dialogue_advance")
     assert "closed = true" in body or "pp_dialogue_close" in body, body
-    # nothing but advance and leave closes a box, and leave has no caller on the field any more
+    # nothing but advance and leave closes a box. Card t_bba01b96 kept the leave and gave the FIELD one caller of it,
+    # inside pp_world_field_leave_step, which returns on its first line unless the run names PP_FIELD_LEAVE_ON_DIR.
+    # That file is named here, so the pin is explicit rather than loosened: the step itself must still not leave a
+    # box, and a scene and the app still have no caller at all.
     callers = [n for n in ("pp_overworld", "pp_scene", "pp_app") if "pp_dialogue_leave(" in read(
         os.path.join(ROOT, "game", "scripts", n, n + ".gml"))]
-    assert callers == [], callers
+    assert callers == ["pp_overworld"], callers
+    over = read(OVERWORLD_GML)
+    assert "pp_dialogue_leave" not in function_body(over, "pp_overworld_step"), (
+        "the field's step leaves a box itself instead of going through the switch")
+    assert "pp_dialogue_leave(_d);" in function_body(over, "pp_world_field_leave_step")
 
 
 def test_a_scene_say_box_never_reaches_the_walk():
@@ -165,3 +172,83 @@ def test_a_scene_say_box_never_reaches_the_walk():
     step = function_body(read(OVERWORLD_GML), "pp_overworld_step")
     scene_branch = step[step.index("if (pp_scene_running(_world.scene))"):]
     assert scene_branch.index("return;") < scene_branch.index("pp_world_free_step") if "pp_world_free_step" in scene_branch else True
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 3. Card t_bba01b96: the opposite ruling is kept, but only behind one named switch, so FLOW 2026-11-03 stays the
+#    behaviour a player and a capture get. The three lock tests above are the default; these are the alternative.
+
+
+def test_the_leave_on_a_held_direction_is_one_named_environment_switch():
+    gml = read(OVERWORLD_GML)
+    assert '#macro PP_FIELD_LEAVE_ON_DIR "PP_" + "FIELD_LEAVE_ON_DIR"' in gml, (
+        "the switch has no name, so the alternative ruling cannot be asked for by a run")
+    body = function_body(gml, "pp_world_field_leave_on_dir")
+    assert "environment_get_variable(PP_FIELD_LEAVE_ON_DIR)" in body, "the switch reads nothing"
+    assert '!= ""' in body, "the switch is on for an empty variable, which is every normal run"
+
+
+def test_nothing_in_the_game_turns_the_switch_on():
+    # one file may name the switch: the module that reads it. A second name would be a build that quietly gets the
+    # retired behaviour, which is exactly what the author's playtest removed.
+    named = []
+    for dirpath, _dirs, files in os.walk(os.path.join(ROOT, "game")):
+        for name in files:
+            if not name.endswith(".gml"):
+                continue
+            path = os.path.join(dirpath, name)
+            text = read(path)
+            if "PP_FIELD_LEAVE_ON_DIR" in text:
+                named.append(os.path.relpath(path, ROOT).replace("\\", "/"))
+    assert named == ["game/scripts/pp_overworld/pp_overworld.gml"], named
+    gml = read(OVERWORLD_GML)
+    assert gml.count("#macro PP_FIELD_LEAVE_ON_DIR") == 1, "the switch is declared twice"
+    assert gml.count("environment_get_variable(PP_FIELD_LEAVE_ON_DIR)") == 1, "the switch is read in two places"
+
+
+def test_the_leave_applies_the_entrys_sets_before_it_drops_the_box():
+    body = function_body(read(OVERWORLD_GML), "pp_world_field_leave_step")
+    assert "if (!pp_world_field_leave_on_dir()) return false;" in body, "the switch is not the first line"
+    assert "pp_dialogue_on_choice_page(_d)) return false;" in body, "a choice page would lose its cursor"
+    assert "pp_walk_x() == 0 && pp_walk_y() == 0" in body, "a box would be left with no direction held"
+    assert "pp_dialogue_leave(_d);" in body, "the leave no longer goes through pp_dialogue_leave"
+    assert body.index("pp_dialogue_leave(_d);") < body.index("_world.dialogue = undefined;"), (
+        "the box is dropped before its sets are applied")
+
+
+def test_the_leave_runs_before_the_box_branch_and_leaves_the_lock_alone():
+    step = function_body(read(OVERWORLD_GML), "pp_overworld_step")
+    assert "pp_world_field_leave_step(_world);" in step, "nothing calls the leave"
+    branch = dialogue_branch(step)
+    assert step.index("pp_world_field_leave_step(_world);") < step.index("if (!pp_dialogue_closed(_world.dialogue)) {"), (
+        "the leave runs after the box's branch, where the branch's return has already spent the press")
+    assert "pp_dialogue_leave" not in branch, "the lock the author ruled for is not the branch's own rule any more"
+    assert "pp_walk_x" not in branch and "pp_walk_y" not in branch
+
+
+def field_leave(switch_on, closed, on_choice_page, walk_x, walk_y):
+    """The leave's own decision, in one function: the mirror of pp_world_field_leave_step."""
+    if not switch_on or closed:
+        return False
+    return (not on_choice_page) and (walk_x != 0 or walk_y != 0)
+
+
+def test_the_default_run_never_leaves_the_box_on_a_direction():
+    for walk_x, walk_y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        assert field_leave(False, False, False, walk_x, walk_y) is False, (walk_x, walk_y)
+
+
+def test_with_the_switch_on_one_right_hold_leaves_a_plain_page():
+    assert field_leave(True, False, False, 1, 0) is True
+
+
+def test_with_the_switch_on_every_direction_leaves_a_plain_page():
+    for walk_x, walk_y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        assert field_leave(True, False, False, walk_x, walk_y) is True, (walk_x, walk_y)
+
+
+def test_with_the_switch_on_a_choice_page_and_a_still_player_keep_the_box():
+    for walk_x, walk_y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        assert field_leave(True, False, True, walk_x, walk_y) is False, (walk_x, walk_y)
+    assert field_leave(True, False, False, 0, 0) is False
+    assert field_leave(True, True, False, 1, 0) is False

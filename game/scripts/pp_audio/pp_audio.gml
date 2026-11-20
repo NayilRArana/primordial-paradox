@@ -468,6 +468,38 @@ function pp_audio_step() {
     pp_audio_status_step(_a);
 }
 
+/// The walk's step events, drained once per step (card t_bba01b96). The walk state publishes one event per step
+/// boundary on the world's own queue and starts no sound itself; this is the only reader, so a footstep goes through
+/// the bus's cue table, its gain and its slot budget like every other effect instead of being played from inside the
+/// walker. It is called from obj_pp_game's Step AFTER the mode machine, because pp_audio_step runs before pp_app_step
+/// and a drain there would spend a frame on every step.
+///
+/// The queue is emptied whatever the events say, so a kind this bus does not know costs nothing and cannot pile up.
+/// The count it returns is the number of cues it started, which is the number a cadence measurement reads.
+function pp_audio_walk_events(_world) {
+    if (!is_struct(_world)) return 0;
+    if (!variable_struct_exists(_world, "walk_events")) return 0;
+    var _events = _world.walk_events;
+    if (!is_array(_events)) {
+        _world.walk_events = [];
+        return 0;
+    }
+    var _played = 0;
+    var _i = 0;
+    while (_i < array_length(_events)) {
+        var _e = _events[_i];
+        if (is_struct(_e) && variable_struct_exists(_e, "kind")) {
+            if (_e.kind == "footstep") {
+                pp_audio_play("footstep");
+                _played += 1;
+            }
+        }
+        _i += 1;
+    }
+    _world.walk_events = [];
+    return _played;
+}
+
 /// Card t_321826d8: how loud the hurricane wants to be this step, 0 to 100. The storm module owns both halves
 /// of that number (pp_storm_active says the player is on the Town Quay, pp_storm_wind is the wind the Morgan
 /// fight leaves behind: 100 before the talk, falling with the mercy, 0 once the gate is open), so the audio bus
