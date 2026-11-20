@@ -124,9 +124,13 @@ def test_nothing_reachable_from_the_route_leaves_the_quay():
                 assert cmd["id"] in ("morgan_gate", "percy"), cmd
 
 
-def test_new_game_opens_on_the_quay():
+def test_new_game_opens_on_the_wessex_court():
+    """Card PP-INTRO moved the opening to the courtyard outside Montefiore Halls, and gave it a scene. The quay stays a
+    playable map with its own flow, which the tests above cover; what changed is only which map a new run starts in."""
     config = _text("game", "scripts", "pp_config", "pp_config.gml")
-    assert '#macro PP_NEW_GAME_MAP "%s"' % QUAY in config
+    assert '#macro PP_NEW_GAME_MAP "wessex_lane_montefiore_court"' in config
+    assert '#macro PP_NEW_GAME_SCENE "s1_approach"' in config
+    assert QUAY in {m["id"] for m in json.loads(_text("data", "maps", "all.json"))["maps"]}
 
 
 # ------------------------------------------------------------------------------------------------ 2. the people

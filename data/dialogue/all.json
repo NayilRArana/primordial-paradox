@@ -886,6 +886,36 @@
       "sets": [
         "has_boarding_pass"
       ]
+    },
+    {
+      "id": "s1_courtyard",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Montefiore. Block C.",
+            "* Four floors of brick.",
+            "* NO BALL GAMES."
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* The tarmac is soft.",
+            "* Two vans, one family.",
+            "* Everybody looks down."
+          ]
+        },
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"Room seven.\"",
+            "* \"Third floor.\"",
+            "* \"One lift.\""
+          ]
+        }
+      ]
     }
   ]
 }

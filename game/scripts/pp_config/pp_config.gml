@@ -220,8 +220,11 @@ enum PPElement {
 // and not a search. data\slice.json and data\project.json already named ship_small as the slice's map, and
 // ROADMAP-2026-10-22 puts the first two fights on this deck, so the constant follows the data instead of the
 // provisional lower deck the ASSEMBLE card wrote when the deck did not exist yet.
-#macro PP_NEW_GAME_MAP "southampton_town_quay"
+#macro PP_NEW_GAME_MAP "wessex_lane_montefiore_court"
 #macro PP_NEW_GAME_SPAWN "start"
+/// Card PP-INTRO (t_def3d8fc): the walk up the courtyard is the first thing the run says, so the new
+/// game request names it here rather than leaving the player to find the door in silence.
+#macro PP_NEW_GAME_SCENE "s1_approach"
 #macro PP_NEW_GAME_ROOM "rm_pp_ship"
 
 // The environment variables the self checks read. Their names are macros because the project check refuses any PP_

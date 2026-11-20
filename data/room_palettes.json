@@ -158,6 +158,27 @@
         "gold_4",
         "gold_5"
       ]
+    },
+    {
+      "id": "halls_court_day",
+      "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens of hedge and lawn, the lit glass of the entrance and the gold of its sign",
+      "roles": [
+        "ink",
+        "paper",
+        "grey_3",
+        "grey_4",
+        "grey_5",
+        "sea_1",
+        "sea_3",
+        "sea_4",
+        "blood_3",
+        "blood_4",
+        "stone_2",
+        "moss_1",
+        "moss_2",
+        "moss_3",
+        "gold_4"
+      ]
     }
   ]
 }

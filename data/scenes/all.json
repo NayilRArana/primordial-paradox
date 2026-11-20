@@ -879,6 +879,32 @@
           "cmd": "end"
         }
       ]
+    },
+    {
+      "id": "s1_approach",
+      "name": "S1 APPROACH: the courtyard outside Montefiore, Wessex Lane",
+      "map": "wessex_lane_montefiore_court",
+      "start": {
+        "x": 15,
+        "y": 21
+      },
+      "commands": [
+        {
+          "cmd": "fade",
+          "mode": "in"
+        },
+        {
+          "cmd": "wait",
+          "steps": 18
+        },
+        {
+          "cmd": "say",
+          "id": "s1_courtyard"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
     }
   ]
 }

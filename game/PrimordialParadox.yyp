@@ -366,6 +366,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "tile_classes_wessex_court.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "tile_classes_wessex_court.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "title.json",
       "CopyToMask": -1,
       "filePath": "datafiles",
@@ -1644,6 +1653,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "wessex_court_tiles.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "wessex_court_tiles.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "zander_battle.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -1905,6 +1923,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "wessex_lane_montefiore_area.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/maps/osm",
+      "name": "wessex_lane_montefiore_area.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "westminster_big_ben.json",
       "CopyToMask": -1,
       "filePath": "datafiles/maps/osm",
@@ -1918,6 +1945,24 @@
       "CopyToMask": -1,
       "filePath": "datafiles/maps/osm",
       "name": "winchester_high_street.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "montefiore_geograph_1974863.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/maps/osm/wessex_refs",
+      "name": "montefiore_geograph_1974863.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "wessex_halls_geograph_4771489.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/maps/osm/wessex_refs",
+      "name": "wessex_halls_geograph_4771489.json",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -2152,6 +2197,51 @@
       "CopyToMask": -1,
       "filePath": "datafiles/recipes",
       "name": "nintendo.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "commons-candidates.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/reference/intro-wessex-lane",
+      "name": "commons-candidates.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "osm-wessex-buildings.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/reference/intro-wessex-lane",
+      "name": "osm-wessex-buildings.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "osm-wessex-lane.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/reference/intro-wessex-lane",
+      "name": "osm-wessex-lane.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "palette-from-photos.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/reference/intro-wessex-lane",
+      "name": "palette-from-photos.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "photos.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/reference/intro-wessex-lane",
+      "name": "photos.json",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },

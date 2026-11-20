@@ -237,7 +237,10 @@ function pp_save_new_game() {
     var _slice = global.pp_data.slice;
     // Card ASSEMBLE: a new run opens on the ship lower deck, rm_pp_ship, and the ship map is played from
     // data\maps\ship_sample.json. No scene is played on entry, so the player walks the moment the fade lifts.
-    pp_app_request(PPMode.overworld, { map_id: PP_NEW_GAME_MAP, spawn: PP_NEW_GAME_SPAWN, scene: "" });
+    // Card PP-INTRO (t_def3d8fc): the run now opens on the Wessex Lane courtyard and the approach scene plays on
+    // entry, because the story opens with the move in, not with a deck. Both are the constants, so the change is one
+    // line each and the map row and the scene row are what the data says, not what this file remembers.
+    pp_app_request(PPMode.overworld, { map_id: PP_NEW_GAME_MAP, spawn: PP_NEW_GAME_SPAWN, scene: PP_NEW_GAME_SCENE });
     // The room the run is played in. obj_pp_game is persistent, so it is the same controller instance inside
     // rm_pp_ship; the room exists so the frame has a real home and the map is not drawn inside the title room.
     // asset_get_index keeps a build that predates the room from failing to compile, and the request above

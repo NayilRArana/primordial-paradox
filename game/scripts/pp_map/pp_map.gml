@@ -149,6 +149,9 @@ function pp_map_tile_set(_map) {
     if (_map.tileset == PP_TILE_SHEET_QUAY_V2) return PP_TILE_SET_QUAY_V2;
     // Card SHIP-RESTYLE: the restyled ship rooms name their own sheet the same way (one line, nothing else in this file).
     if (_map.tileset == PP_TILE_SHEET_SHIP_INTERIOR) return PP_TILE_SET_SHIP_INTERIOR;
+    // Card PP-INTRO (t_def3d8fc): the S1 courtyard and the Montefiore room name their own sheets the same way.
+    if (_map.tileset == PP_TILE_SHEET_WESSEX_COURT) return PP_TILE_SET_WESSEX_COURT;
+    if (_map.tileset == PP_TILE_SHEET_HALLS) return PP_TILE_SET_HALLS;
     return pp_map_tile_set_for_room(_map.room_palette);
 }
 
