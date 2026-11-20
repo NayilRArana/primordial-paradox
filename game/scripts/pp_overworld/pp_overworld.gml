@@ -1001,11 +1001,17 @@ function pp_overworld_step(_world) {
 function pp_overworld_clock_step(_world) {
     if (!is_undefined(_world.fade)) {
         var _f = _world.fade;
-        _f.steps += 1;
-        _f.alpha = clamp(_f.alpha + _f.dir * (1 / max(1, _f.total)), 0, 1);
-        if (_f.steps >= _f.total) {
-            _f.alpha = (_f.dir < 0) ? 0 : 1;
-            _world.fade = undefined;
+        // Card PP-CUTSCENE-REAL (t_83c3840b): a finished fade keeps its end value and stays on the world, because a
+        // fade out that removes itself the frame it reaches black is a screen that never goes black at all. The
+        // intro's B2 and B5 are held black screens, and pp_scene_end already turns a fade left at black back around,
+        // which only means anything if the black is still there to turn around.
+        if (!variable_struct_exists(_f, "done") || !_f.done) {
+            _f.steps += 1;
+            _f.alpha = clamp(_f.alpha + _f.dir * (1 / max(1, _f.total)), 0, 1);
+            if (_f.steps >= _f.total) {
+                _f.alpha = (_f.dir < 0) ? 0 : 1;
+                _f.done = true;
+            }
         }
     }
 

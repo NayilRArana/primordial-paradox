@@ -268,8 +268,13 @@ function pp_scene_command_start(_sc, _world) {
             if (variable_struct_exists(_cmd, "mode")) _dir = _cmd.mode;
             if (variable_struct_exists(_cmd, "steps")) _steps_fade = _cmd.steps;
             _world.fade = { alpha: (_dir == "in" ? 1 : 0), dir: (_dir == "in" ? -1 : 1),
-                            total: _steps_fade, steps: 0 };
+                            total: _steps_fade, steps: 0, done: false };
             _sc.state = "fade";
+            // Card PP-CUTSCENE-REAL (t_83c3840b): the intro's black holds are beats of their own (B2 and B5), so the
+            // cut to black and the cut back out are named in the run log. A one step fade is a cut, not a dissolve,
+            // and the word is printed so the log cannot be read as a long fade that happened to be short.
+            show_debug_message("PP scene: " + (_steps_fade <= 1 ? "cut" : "fade") + " " + _dir + " at "
+                               + string(_sc.id) + "[" + string(_sc.index) + "], " + string(_steps_fade) + " step");
             return;
 
         case "music":
@@ -607,7 +612,11 @@ function pp_scene_step(_sc, _world) {
             return;
 
         case "fade":
-            if (is_undefined(_world.fade)) pp_scene_advance(_sc, _world);
+            // The fade is done when its own clock says so, not when the world forgets it: the world keeps a finished
+            // fade so the black it reached can be held by the command after it (card PP-CUTSCENE-REAL, B2 and B5).
+            if (is_undefined(_world.fade) || (variable_struct_exists(_world.fade, "done") && _world.fade.done)) {
+                pp_scene_advance(_sc, _world);
+            }
             return;
 
         case "camera":
