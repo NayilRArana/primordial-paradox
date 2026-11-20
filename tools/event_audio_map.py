@@ -279,6 +279,30 @@ EVENTS = (
     dict(type="wind_no_channel", sound="none", say=('wind_quay silent, no audio channel for it',),
          regex=r"^PP audio: wind_quay silent, no audio channel for it$",
          meaning="no audio channel was free at the effect priority: silence where the storm should be"),
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the scene's own held bed. These six sites are the general `ambience`
+    # command's path beside the hurricane's: any cue the scene names, held and released on the same ramp.
+    dict(type="ambience_unknown", sound="none", say=('is not a cue this build knows, ignored',),
+         regex=r"^PP audio: ambience (\S+) is not a cue this build knows, ignored$",
+         meaning="the scene asked for a cue the bus does not know: nothing is held, and the scene is told so in the log"),
+    dict(type="ambience_not_in_manifest", sound="none", say=('ambience " + _want + " silent, not in',),
+         regex=r"^PP audio: ambience (\S+) silent, not in .*sfx\.json$",
+         meaning=("the cue is known but its file is not in the build's effect manifest, which is what a cue rendered "
+                  "but never mirrored into game/datafiles looks like: silence where the bed should be")),
+    dict(type="ambience_no_channel", sound="none", say=('ambience " + _want + " silent, no audio channel for it',),
+         regex=r"^PP audio: ambience (\S+) silent, no audio channel for it$",
+         meaning="no audio channel was free at the effect priority: silence where the bed should be"),
+    dict(type="ambience_started", sound="ambience_start", say=('ambience " + _want + " loop started',),
+         regex=r"^PP audio: ambience (\S+) loop started, instance (-?\d+), gain (-?[0-9.]+)$",
+         meaning=("the scene's bed starts as one looping instance at the printed gain and the bus holds it until the "
+                  "scene stops it, so a 3 s loop is heard for the minute the scene lasts")),
+    dict(type="ambience_ramping", sound="ambience_stop", say=('ambience " + _a.amb_cue + " ramping out over',),
+         regex=r"^PP audio: ambience (\S+) ramping out over (\d+) ms.*$",
+         meaning=("the held bed fades to 0 over the printed ramp and is stopped when that ramp ends, which is what "
+                  "keeps a looping noise from cutting mid cycle")),
+    dict(type="ambience_stopped", sound="none", say=('" loop stopped (the ramp reached 0)',),
+         regex=r"^PP audio: ambience (\S+) loop stopped \(the ramp reached 0\)$",
+         meaning=("the ramp reached 0 and the instance is released. The sound ended with the ramping out line, so a "
+                  "stop here as well would cut the fade short: this line is a verdict, not a sound")),
     dict(type="sfx_loaded", sound="none", say=('loaded " + string(_entry.file)',),
          regex=r"^PP audio: (\S+) loaded (\S+) \(([0-9.]+) s, (\d+) Hz, buffer (.+)\)$",
          meaning="the effect file was read into a buffer: no sound yet, the play line is the sound"),
@@ -373,6 +397,15 @@ def resolve_sites(row, sites=None):
 # unobserved because no log in the tree proves the wording at run time, only the gml does.
 UNOBSERVED_WHY = {
     "music_gain_repaired": "fires only if the engine moves a music gain the bus never asked for; no run in the tree has needed the repair",
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the ambience family's three failure lines. A bed that starts, is stopped and
+    # is ramped out IS in the sampled runs; a bed asked for with no file, no channel or an unknown cue never happened
+    # in any captured run, which is the point of the lines.
+    "ambience_unknown": "fires only when a scene names an ambience cue the bus does not know; no sampled run did",
+    "ambience_not_in_manifest": "fires only when the cue is known but its file is missing from sfx/sfx.json, which no sampled build was",
+    "ambience_no_channel": "fires only when all ten channels are taken at the effect priority; no sampled run ran out",
+    "ambience_started": "observed in the PP-CUTSCENE-REAL capture (output/intro/intro-2026-11-20_0531.log, 42.9 s) but not in the sample log this map is built from, which predates the ambience command",
+    "ambience_ramping": "observed in the same capture when the scene releases its bed; the sample log predates the ambience command",
+    "ambience_stopped": "observed in the same capture one ramp after the ramping out line; the sample log predates the ambience command",
     "no_manifest": "fires only when sfx/sfx.json is missing from the build; no run in the tree was built without it",
     "no_cue_table": "fires only when audio.json has no cues table; every sampled build had one",
     "theme_stopping": "fires only when a stop arrives with no cue playing and a theme still live",
