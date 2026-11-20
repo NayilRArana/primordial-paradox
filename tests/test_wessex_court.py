@@ -215,9 +215,16 @@ def test_the_palette_entries_are_the_colours_the_sheet_spends():
     sets = [s for s in palette["sets"] if s["id"] == court.ROOM_PALETTE]
     assert len(sets) == 1
     roles = sets[0]["roles"]
-    entries = sorted({court.ROLE[r] for r in roles})
+    # Card PP-CUTSCENE-REAL (t_83c3840b): `text` is declared by the set but is not a sheet colour, because the car
+    # park in the same set draws a dialogue box and the courtyard paints no words. The indices still have to match
+    # the sheet exactly, so the comparison is over the roles the generator's own table can name, and the extra role
+    # is proved against the runtime master instead.
+    entries = sorted({court.ROLE[r] for r in roles if r in court.ROLE})
     assert entries == room(court.MAP_ID)["palette_indices"]
     assert len(entries) <= 16
+    assert "text" in roles, "the car park in this set draws dialogue, so the set must declare text"
+    master = load(os.path.join(ROOT, "data", "palette.json"))["roles"]
+    assert "text" in master, "the set declares text, so the master palette must name it"
 
 
 # --- the walk -----------------------------------------------------------------------------------------------------

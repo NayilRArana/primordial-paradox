@@ -810,12 +810,20 @@ def map_row(tiles, grid, layout):
 
 def palette_entries(used):
     """The room palette set: exactly the roles the sheet spends, in declaration order, so the set and the sheet cannot
-    disagree about a colour. A role the drawing never used would be a colour the set claims and the map never spends."""
+    disagree about a colour. A role the drawing never used would be a colour the set claims and the map never spends.
+
+    Card PP-CUTSCENE-REAL (t_83c3840b): one role is declared beyond the sheet, `text`. The halls_car_park room in this
+    same set is the first room in it with a dialogue box, and a set that does not declare text draws the box's words as
+    PP_COLOUR_MISSING. It is not a sheet colour (the sheet paints no words), so it stays out of the indices below.
+    """
     roles = [role for role in ROLE if role in set(used)]
+    if "text" not in roles:
+        roles.append("text")
     return [
         {"id": ROOM_PALETTE,
          "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens "
-                 "of hedge and lawn, the lit glass of the entrance and the gold of its sign",
+                 "of hedge and lawn, the lit glass of the entrance and the gold of its sign; the set also declares "
+                 "text, which the car park in the same set needs for its dialogue and the courtyard never draws",
          "roles": roles}
     ]
 
