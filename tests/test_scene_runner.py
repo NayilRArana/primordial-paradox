@@ -34,13 +34,15 @@ OVERWORLD_GML = os.path.join(ROOT, "game", "scripts", "pp_overworld", "pp_overwo
 # The arguments each command must carry and the ones it may carry. Read from spec 06's command table; a command whose
 # required argument is missing is a scene that cannot run, so the data check below refuses it.
 COMMAND_ARGS = {
-    "say": ({"id"}, set()),
+    "say": ({"id"}, {"hold"}),
     "move": ({"dir"}, {"actor", "tiles", "dir"}),
     "face": ({"dir"}, {"actor", "dir"}),
     "wait": (set(), {"steps"}),
     "fade": (set(), {"mode", "steps"}),
     "music": ({"id"}, {"id"}),
     "sfx": ({"id"}, {"id"}),
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the bed a scene holds, either by id or by stop.
+    "ambience": (set(), {"id", "gain", "stop"}),
     "camera": (set(), {"x", "y", "actor"}),
     "shake": (set(), {"steps", "strength"}),
     "flash": (set(), {"steps", "role"}),
@@ -115,7 +117,7 @@ def test_runner_command_list_and_switch_agree_in_both_directions():
     text = read_text(SCENE_GML)
     commands = runner_commands(text)
     assert commands == [
-        "say", "move", "face", "wait", "fade", "music", "sfx", "camera", "shake", "flash",
+        "say", "move", "face", "wait", "fade", "music", "sfx", "ambience", "camera", "shake", "flash",
         "spawn", "destroy", "battle", "talk", "setflag", "branch", "credits", "end",
     ], "the runner's command list changed; spec 06's table has to change with it"
 

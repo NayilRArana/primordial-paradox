@@ -1632,8 +1632,14 @@ function pp_overworld_draw_hero(_world, _ox, _oy) {
 /// The sheet an actor is drawn from. Percy has his own figure (the trident); everyone else on a map is a sailor. Every
 /// sheet named here is 16 px tall, the hero's height (final scope 2026-11-03 item 3, pinned by tests/test_quay_collision.py).
 #macro PP_PERCY_SHEET "percy_ow_v2"
+// Card PP-CUTSCENE-REAL (t_83c3840b): the intro's other walker. konrad_ow_v2 is an 8 frame 16x16 sheet at 6 fps,
+// the same layout as the hero's, so the actor that walks into Zander at the quay is drawn by the same frame
+// arithmetic and not by a stand-in block. Urien (ouranos_ow24) is a single 16x24 frame with no walk cycle, so the
+// intro never puts him on the floor: he calls out from the reception door with his own plate.
+#macro PP_KONRAD_SHEET "konrad_ow_v2"
 function pp_world_actor_sheet(_actor) {
     if (_actor.name == "percy" && pp_art_has(PP_PERCY_SHEET)) return PP_PERCY_SHEET;
+    if (_actor.name == "konrad" && pp_art_has(PP_KONRAD_SHEET)) return PP_KONRAD_SHEET;
     return PP_SAILOR_SHEET;
 }
 

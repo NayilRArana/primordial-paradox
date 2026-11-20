@@ -29,6 +29,7 @@ if TOOLS not in sys.path:
 import check_data  # noqa: E402
 
 QUAY = "southampton_town_quay"
+CARPARK = "halls_car_park"
 OLD_SCENES = {"quay_gate_checkpoint", "quay_gate_truth", "quay_gate_bluff", "quay_gate_authority", "quay_yard_walk",
               "quay_dock_office_play", "ship_boarding", "ship_log", "drive_to_southampton", "percy_lore_stop",
               "percy_rematch", "prometheus_interrupt", "navy_aftermath", "navy_aftermath_kill"}
@@ -89,8 +90,13 @@ def reach_tiles(actor):
 # ------------------------------------------------------------------------------------------------ 1. the route
 
 
-def test_the_route_is_title_crawl_quay_morgan_percy():
-    assert walk_chain() == ["title", "crawl", "quay", "morgan", "percy"]
+def test_the_route_is_title_crawl_carpark_arrive_quay_morgan_percy():
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the opening is two steps before the quay. The crawl hands to the car
+    # park outside Montefiore Halls, the car park hands to the arrival on the quay, and the quay step then loads the
+    # room exactly as it did, so the shot table still names a step that exists.
+    assert walk_chain() == ["title", "crawl", "carpark", "arrive", "quay", "morgan", "percy"]
+    assert STEPS["carpark"]["scene"] == "s0_carpark" and SCENES["s0_carpark"]["map"] == CARPARK
+    assert STEPS["arrive"]["scene"] == "s0_quay" and SCENES["s0_quay"]["map"] == QUAY
     assert STEPS["quay"]["kind"] == "map" and STEPS["quay"]["map"] == QUAY
     assert STEPS["morgan"]["scene"] == "quay_morgan_encounter" and STEPS["percy"]["scene"] == "quay_percy_encounter"
     assert STEPS["morgan"].get("player") and STEPS["percy"].get("player")
@@ -102,20 +108,34 @@ def test_the_header_scene_and_encounter_resolve():
 
 
 def test_nothing_reachable_from_the_route_leaves_the_quay():
-    seeds = {STEPS[s]["scene"] for s in STEPS if STEPS[s].get("scene")} | {SLICE["scene"]}
-    seeds |= {t["id"] for t in Q["triggers"] if t["kind"] == "scene"}
-    seeds |= {a["scene"] for a in Q["actors"] if a.get("scene")}
-    seen, todo = set(), list(seeds)
-    while todo:
-        sid = todo.pop()
-        if sid in seen:
-            continue
-        seen.add(sid)
-        for cmd in SCENES[sid]["commands"]:
-            if cmd["cmd"] == "branch":
-                todo.append(cmd["scene"])
-    assert not (seen & OLD_SCENES), sorted(seen & OLD_SCENES)
-    assert {SCENES[s]["map"] for s in seen} == {QUAY}
+    # The rule the card still holds: nothing seeded by the quay's own data (its triggers, its actors, the slice's
+    # header scene) may walk into another room. Card PP-CUTSCENE-REAL adds one room the route itself reaches first,
+    # the car park, and it must stay the only one: it is reached from the route's steps and from nowhere in the quay.
+    local = {SLICE["scene"]}
+    local |= {t["id"] for t in Q["triggers"] if t["kind"] == "scene"}
+    local |= {a["scene"] for a in Q["actors"] if a.get("scene")}
+
+    def close(seeds):
+        seen, todo = set(), list(seeds)
+        while todo:
+            sid = todo.pop()
+            if sid in seen or sid not in SCENES:
+                continue
+            seen.add(sid)
+            for cmd in SCENES[sid]["commands"]:
+                if cmd["cmd"] == "branch":
+                    todo.append(cmd["scene"])
+        return seen
+
+    near = close(local)
+    assert not (near & OLD_SCENES), sorted(near & OLD_SCENES)
+    assert {SCENES[s]["map"] for s in near} == {QUAY}
+
+    seen = close(local | {STEPS[s]["scene"] for s in STEPS if STEPS[s].get("scene")})
+    assert {SCENES[s]["map"] for s in seen} <= {QUAY, CARPARK}
+    off = {s for s in seen if SCENES[s]["map"] != QUAY}
+    assert off == {step["scene"] for step in STEPS.values() if step.get("scene")
+                   and SCENES.get(step["scene"], {}).get("map") != QUAY}, sorted(off)
     for t in Q["triggers"]:
         assert t["kind"] != "map", "the quay has a door to %s" % t["id"]
     for sid in seen:

@@ -90,6 +90,20 @@
         "kind": "crawl",
         "label": "the intro crawl",
         "text": "intro_text",
+        "next": "carpark"
+      },
+      {
+        "id": "carpark",
+        "kind": "scene",
+        "label": "the car park outside Montefiore Halls",
+        "scene": "s0_carpark",
+        "next": "arrive"
+      },
+      {
+        "id": "arrive",
+        "kind": "scene",
+        "label": "the Town Quay, first sight of the storm",
+        "scene": "s0_quay",
         "next": "quay"
       },
       {

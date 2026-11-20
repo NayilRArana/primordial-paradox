@@ -272,6 +272,10 @@ SFX_CUES = (
     "car_engine_loop", "wind_quay",
     "item_get", "heal", "hit_light", "hit_heavy", "miss", "crit",
     "level_up", "alarm", "wave_wash", "save_jingle", "game_over",
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the intro's two beds and the merge. A cue that is rendered but not
+    # listed here is never mirrored into the build, and the game then says "not in sfx/sfx.json" at the beat that
+    # needed it, which is exactly what the first capture of this card found.
+    "park_ambient", "water_quay", "merge_swell",
 )
 
 

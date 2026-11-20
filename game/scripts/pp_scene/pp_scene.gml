@@ -14,7 +14,7 @@
 /// `flash` (card t_531bc76c) is the storm's lightning over a map: the frame flooded in one declared role for a
 /// handful of frames, which is a palette change on steps the scene already spends and never a wait of its own.
 function pp_scene_commands() {
-    return ["say", "move", "face", "wait", "fade", "music", "sfx", "camera", "shake", "flash",
+    return ["say", "move", "face", "wait", "fade", "music", "sfx", "ambience", "camera", "shake", "flash",
             "spawn", "destroy", "battle", "talk", "setflag", "branch", "credits", "end"];
 }
 
@@ -60,6 +60,8 @@ function pp_scene_new(_scene_id, _world) {
         autoplay: false,
         debug_step: false,
         trace: false,
+        say_hold: 0,
+        say_wait: 0,
         // Card t_009836b9: a scene whose row asks for it can be ended by the player's hold of cancel, and the hold is
         // counted per runner so a scene entered by a branch starts its own count.
         // Card t_1163ca72: the S5 office exchange. The player says a line in the box and the character answers with
@@ -96,6 +98,10 @@ function pp_scene_take_scene(_sc, _world, _row) {
     // starts its hold from zero rather than inheriting the scene it came from.
     _sc.skippable = (variable_struct_exists(_row, "skippable") && _row.skippable == true);
     _sc.skip_hold = 0;
+    // Card PP-CUTSCENE-REAL (t_83c3840b): a say page's hold belongs to the row that set it, so a scene adopted by
+    // `branch` starts with no hold and no count rather than inheriting the one the scene it came from was using.
+    _sc.say_hold = 0;
+    _sc.say_wait = 0;
     pp_scene_world_place(_world, _sc.map, _sc.start);
     // Card t_009836b9: the route follows the scene it points at. The hook is here rather than in the two callers
     // because a `branch` adopts a target scene through this same door, so a branch cannot lose the route.
@@ -182,6 +188,16 @@ function pp_scene_command_start(_sc, _world) {
         case "say":
             _sc.dialogue = pp_dialogue_open(_cmd.id);
             _sc.state = "dialogue";
+            // Card PP-CUTSCENE-REAL (t_83c3840b): a page names itself in the run log. The capture that proves the
+            // intro plays with no input has to cut its stills at the beats, and a beat is a page, so the page says
+            // when it opened rather than the capture guessing an offset.
+            show_debug_message("PP say: " + string(_cmd.id) + " at " + string(_sc.id) + "[" + string(_sc.index) + "]");
+            // Card PP-CUTSCENE-REAL (t_83c3840b): a page may carry a hold of its own, in steps, and then move on
+            // without a key. The intro has to play to its end with no input at all, so its own pages say how long
+            // they stay up. A page without a hold is the page it always was: the player's confirm, or the self test.
+            _sc.say_hold = 0;
+            _sc.say_wait = 0;
+            if (variable_struct_exists(_cmd, "hold")) _sc.say_hold = max(0, round(_cmd.hold));
             return;
 
         case "move":
@@ -279,6 +295,30 @@ function pp_scene_command_start(_sc, _world) {
             _world.sfx = _cmd.id;
             pp_audio_sfx("sfx", _cmd.id);
             show_debug_message("PP: sfx " + string(_cmd.id) + " requested");
+            pp_scene_advance(_sc, _world);
+            return;
+
+        case "ambience":
+            // Card PP-CUTSCENE-REAL (t_83c3840b): the bed a scene holds. `{cmd:"ambience", id:"park_ambient"}`
+            // starts or keeps it, and `{cmd:"ambience", stop:true}` ramps it out. The engine and the water are the
+            // two the intro uses, and neither is a music cue: the map's music keeps playing under them. A bed that
+            // is not in the build is a line in the log, never a wait, so a scene can never hang on audio.
+            var _stop_bed = (variable_struct_exists(_cmd, "stop") && _cmd.stop == true);
+            if (_stop_bed) {
+                pp_audio_ambience_stop();
+                show_debug_message("PP: ambience stop requested");
+                pp_scene_advance(_sc, _world);
+                return;
+            }
+            if (!variable_struct_exists(_cmd, "id")) {
+                show_debug_message("PP scene: ambience without an id at " + string(_sc.id) + "[" + string(_sc.index) + "]");
+                pp_scene_advance(_sc, _world);
+                return;
+            }
+            var _bed_gain = undefined;
+            if (variable_struct_exists(_cmd, "gain")) _bed_gain = _cmd.gain;
+            pp_audio_ambience(_cmd.id, _bed_gain);
+            show_debug_message("PP: ambience " + string(_cmd.id) + " requested");
             pp_scene_advance(_sc, _world);
             return;
 
@@ -532,6 +572,20 @@ function pp_scene_step(_sc, _world) {
                 }
             } else if (pp_pressed("confirm")) {
                 pp_dialogue_advance(_sc.dialogue);
+            } else if (_sc.say_hold > 0 && is_struct(_sc.dialogue) && !pp_dialogue_on_choice_page(_sc.dialogue)) {
+                // Card PP-CUTSCENE-REAL (t_83c3840b): the page's own hold. The count only runs once the page has
+                // finished revealing, so a long line is not cut off by its own hold, and a page that offers a choice
+                // never advances on it, because a choice the player did not make is not an advance.
+                var _page_open = (_sc.dialogue.reveal.revealed < pp_text_unit_length(_sc.dialogue.reveal));
+                if (_page_open) {
+                    _sc.say_wait = 0;
+                } else {
+                    _sc.say_wait += 1;
+                    if (_sc.say_wait >= _sc.say_hold) {
+                        _sc.say_wait = 0;
+                        pp_dialogue_advance(_sc.dialogue);
+                    }
+                }
             }
             pp_dialogue_step(_sc.dialogue);
             if (pp_dialogue_closed(_sc.dialogue)) {

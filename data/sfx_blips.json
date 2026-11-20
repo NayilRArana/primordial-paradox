@@ -118,6 +118,21 @@
       "alias": "percy",
       "speaker": "percy",
       "why": "The one string the card and the dialogue data agree on."
+    },
+    {
+      "alias": "konrad",
+      "speaker": "kronos",
+      "why": "Card PP-CUTSCENE-REAL (t_83c3840b): the intro's dialogue names Konrad in the speaker string, and the voice table already calls him Kronos (Konrad Skye). One man, two spellings, so the alias points at his own row rather than at the neutral tick."
+    },
+    {
+      "alias": "zander",
+      "speaker": "zeus",
+      "why": "The same card: Zander is Zeus (Zander Skye) in the voice table's own first row, so the intro's speaker string gets his voice."
+    },
+    {
+      "alias": "urien",
+      "speaker": "old_man",
+      "why": "The same card: the old man at the reception door. The voice table already carries an old_man row built for exactly this speaker, so the intro's string maps to it instead of leaving the card's question open."
     }
   ],
   "feel_sounds": [

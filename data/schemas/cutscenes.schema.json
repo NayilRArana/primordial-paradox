@@ -18,7 +18,11 @@
       "additionalProperties": false,
       "properties": {
         "cmd": { "const": "say" },
-        "id": { "type": "string", "minLength": 1, "description": "Dialogue id in data/dialogue/all.json." }
+        "id": { "type": "string", "minLength": 1, "description": "Dialogue id in data/dialogue/all.json." },
+        "hold": {
+          "type": "integer", "minimum": 0, "maximum": 600,
+          "description": "Card PP-CUTSCENE-REAL (t_83c3840b). Steps the page stays up after it has finished revealing, then it advances by itself. 60 steps is one second at 60. Absent, the page waits for the player's confirm exactly as it always has, which is what every other scene in the game does."
+        }
       }
     },
     "music": {
@@ -72,8 +76,27 @@
       "additionalProperties": false,
       "properties": {
         "cmd": { "const": "fade" },
-        "mode": { "enum": ["out", "in"] }
+        "mode": { "enum": ["out", "in"] },
+        "steps": {
+          "type": "integer", "minimum": 1, "maximum": 30,
+          "description": "Card PP-CUTSCENE-REAL (t_83c3840b). Frames the fade takes; 1 is a cut. Defaults to PP_FADE_STEPS, 12. The intro's cuts to black and back use 1 so the transition is a cut and not a slow dip."
+        }
       }
+    },
+    "ambience": {
+      "type": "object",
+      "required": ["cmd"],
+      "additionalProperties": false,
+      "properties": {
+        "cmd": { "const": "ambience" },
+        "id": { "type": "string", "minLength": 1, "description": "Sound id of a looping effect in data/audio.json (park_ambient, water_quay). Held until the scene stops it; the map's music keeps playing under it." },
+        "gain": { "type": "number", "minimum": 0, "maximum": 1, "description": "Level of the held bed. Defaults to PP_AUDIO_GAIN_AMBIENCE, 0.30." },
+        "stop": { "type": "boolean", "description": "Ramp the held bed out over PP_AUDIO_AMBIENCE_RAMP_MS. Used instead of an id." }
+      },
+      "oneOf": [
+        { "required": ["id"] },
+        { "required": ["stop"] }
+      ]
     },
     "camera": {
       "type": "object",
@@ -191,6 +214,7 @@
         { "$ref": "#/$defs/say" },
         { "$ref": "#/$defs/music" },
         { "$ref": "#/$defs/sfx" },
+        { "$ref": "#/$defs/ambience" },
         { "$ref": "#/$defs/move" },
         { "$ref": "#/$defs/face" },
         { "$ref": "#/$defs/wait" },

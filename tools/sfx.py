@@ -86,7 +86,7 @@ DC_BLOCK_HZ = 20.0
 # fade is at both ends of the file and the file is played round and round: the seam
 # would duck every lap. So the high pass is primed with the loop's own tail instead,
 # which leaves the filter in the steady state a repeat would have given it.
-LOOPING = {"car_engine_loop", "wind_quay"}
+LOOPING = {"car_engine_loop", "wind_quay", "park_ambient", "water_quay"}
 LOOP_WARMUP_S = 0.10
 
 # APU noise periods, in CPU cycles, from the hardware table.
@@ -620,6 +620,127 @@ def build_wind_quay() -> tuple[np.ndarray, list[str], str]:
         "The Town Quay's hurricane: one whole APU noise cycle at period 202, low passed, gusted in the file's own period."
 
 
+# -------------------------------------------------------------------------------------------------------------
+# Card PP-CUTSCENE-REAL (t_83c3840b): the three beds the intro asks for. The car park is engine, a door and the
+# park itself; the quay is wind (shipped above) and water; the merge is the one event the card says may not be
+# silent. Each of the three is built the way the two existing loops are built: every voice is either periodic in
+# the file length or exactly zero at both ends, so the loop's seam is the same step as any inside it and no fade
+# hides a join that would duck once per lap.
+PARK_SAMPLES = int(round(3.2 * SR))
+WATER_SAMPLES = int(round(3.0 * SR))
+
+
+def _window(n: int, attack: float, release: float) -> np.ndarray:
+    """A raised cosine window that is exactly zero at both ends, for a voice inside a loop."""
+    out = np.ones(n, dtype=np.float64)
+    a = min(n, max(1, int(round(attack * SR))))
+    r = min(n - a, max(1, int(round(release * SR))))
+    if a > 0:
+        out[:a] *= 0.5 * (1.0 - np.cos(np.pi * np.arange(a) / float(a)))
+    if r > 0:
+        out[-r:] *= 0.5 * (1.0 + np.cos(np.pi * np.arange(r) / float(r)))
+    return out
+
+
+def _call(n: int, at_s: float, length_s: float, f0: float, f1: float, duty: float, gain: float) -> np.ndarray:
+    """One pulse sweep placed inside a longer buffer, windowed to silence at both of its own ends."""
+    out = np.zeros(n, dtype=np.float64)
+    count = _count(length_s)
+    start = int(round(at_s * SR))
+    if start + count > n:
+        count = n - start
+    sweep = pulse(_freqs(count / float(SR), f0, f1), duty)
+    out[start:start + count] += gain * sweep * _window(count, 0.01, 0.05)
+    return out
+
+
+def _slap(n: int, at_s: float, length_s: float, period: float, gain: float) -> np.ndarray:
+    """A noise burst placed inside a longer buffer, windowed to silence: water against stone."""
+    out = np.zeros(n, dtype=np.float64)
+    count = _count(length_s)
+    start = int(round(at_s * SR))
+    if start + count > n:
+        count = n - start
+    burst = noise(count / float(SR), period, period, short=False)
+    out[start:start + count] += gain * burst * _window(count, 0.004, length_s * 0.85)
+    return out
+
+
+def build_park_ambient() -> tuple[np.ndarray, list[str], str]:
+    """The Montefiore car park while the car is still there: a soft breeze, the engine gone, two gulls."""
+    n = PARK_SAMPLES
+    clocks = (np.arange(n, dtype=np.int64) * WIND_CLOCKS) // n
+    bits = render_chip.lfsr_cycle(False)
+    hiss = bits[clocks % WIND_CLOCKS].astype(np.float64) * 2.0 - 1.0
+    breeze = _loop_lowpass(hiss, 420.0)
+    # A 50 Hz triangle under it is the town, not a note: it is quiet enough to read as the ground tone of a
+    # place with a road behind it, and its period divides the file so it wraps cleanly.
+    t = np.arange(n, dtype=np.float64) / SR
+    hum = triangle(np.full(n, 50.0)) * 0.10
+    gulls = (_call(n, 0.45, 0.16, 1500.0, 1050.0, DUTY_25, 0.16)
+             + _call(n, 0.66, 0.13, 1320.0, 980.0, DUTY_25, 0.12)
+             + _call(n, 2.05, 0.15, 1420.0, 1000.0, DUTY_25, 0.13))
+    audio = 0.55 * breeze + hum + gulls
+    return audio, ["noise_long", "triangle", "pulse_25"], \
+        "The halls car park: low passed breeze over a 50 Hz triangle ground tone, three gull calls placed inside the loop."
+
+
+def build_water_quay() -> tuple[np.ndarray, list[str], str]:
+    """The Itchen against the Town Quay: a low wash with three slaps a lap, all periodic in the file."""
+    n = WATER_SAMPLES
+    clocks = (np.arange(n, dtype=np.int64) * WIND_CLOCKS) // n
+    bits = render_chip.lfsr_cycle(False)
+    hiss = bits[clocks % WIND_CLOCKS].astype(np.float64) * 2.0 - 1.0
+    wash = _loop_lowpass(hiss, 260.0)
+    # The tide breath: two sines whose periods divide the file (1 and 5 cycles a lap), so the swell wraps.
+    t = np.arange(n, dtype=np.float64) / float(n)
+    breath = 1.0 + 0.22 * np.sin(2.0 * np.pi * t + 0.4) + 0.10 * np.sin(2.0 * np.pi * 5.0 * t + 1.9)
+    slaps = (_slap(n, 0.12, 0.30, 900.0, 0.20)
+             + _slap(n, 1.05, 0.26, 1150.0, 0.16)
+             + _slap(n, 1.95, 0.32, 760.0, 0.18))
+    audio = 0.60 * wash * breath + slaps
+    return audio, ["noise_long"], \
+        "The quay's water: a low wash breathed in the file's own period with three water slaps placed inside the loop."
+
+
+def build_merge_swell() -> tuple[np.ndarray, list[str], str]:
+    """B7: Konrad walks into Zander. A rising pulse under a noise shimmer, closed by one hard chip click.
+
+    It is a one shot, not a loop, so it takes the ordinary fade at both ends: the card only says the merge may
+    not be silent, and a swell that starts and ends on silence is the honest shape for a single event.
+    """
+    dur = 0.75
+    n = _count(dur)
+    t = np.arange(n, dtype=np.float64) / float(n)
+    rising = pulse(_freqs(dur, 180.0, 720.0), DUTY_50)
+    shimmer = noise(dur, 1400.0, 320.0, short=True) * (0.15 + 0.55 * t)
+    # The short LFSR's mean over 0.75 s is not zero (it is a swept period, not a whole cycle), and an envelope on
+    # top of it turns that mean into an offset the 20 Hz blocker cannot take out of a file this short. Measured
+    # out of the layer itself, so what is left carries no constant.
+    shimmer = shimmer - shimmer.mean()
+    body = rising * (0.55 + 0.45 * np.sin(np.pi * np.minimum(t / 0.7, 1.0)))
+    # The click: 18 ms at the foot of the swell, after the rise has stopped, so the merge lands on a closure.
+    # Its own mean is taken out of it: a narrow pulse is a DC step as much as a transient, and this file is a one
+    # shot a mixer sums with everything else, so it must not carry an offset (tests/test_sfx.py measures it).
+    click = np.zeros(n, dtype=np.float64)
+    at = int(round(0.55 * SR))
+    count = min(n - at, _count(0.018))
+    tick = pulse(_freqs(count / float(SR), 880.0, 660.0), DUTY_12) * _window(count, 0.001, 0.012)
+    tick = tick - tick.mean()
+    click[at:at + count] = 0.55 * tick
+    audio = body + shimmer + click
+    # One constant out of the whole thing, last: every layer is either a pulse or a burst, and a one shot this
+    # short cannot rely on the blocker alone. The fade at both ends is what keeps this from being an offset the
+    # file starts on.
+    audio = audio - audio.mean()
+    # Headroom for the blocker's overshoot (it adds about a fifth at this rate of change) so the limiter in
+    # finish() never engages: a limited one shot is asymmetric, and an asymmetric transient carries a constant
+    # the 20 Hz blocker cannot take out. The file's final level is set by finish() either way.
+    audio = audio * 0.60
+    return audio, ["pulse_50", "noise_short", "pulse_12.5"], \
+        "The merge: a 180 to 720 Hz pulse swell under a short noise shimmer, closed by one 18 ms chip click."
+
+
 # The order is the order in the manifest and on the preview sheet. It follows
 # the game: menus, then text, then the world, then battle, then magic, then
 # jingles, then death. car_engine_loop is the last entry and the only loop.
@@ -655,13 +776,18 @@ EFFECTS: list[tuple[str, "Callable[[], tuple[np.ndarray, list[str], str]]", list
     ("game_over", build_game_over, []),
     ("car_engine_loop", build_car_engine_loop, []),
     ("wind_quay", build_wind_quay, []),
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the intro's own beds. Two loops and one event.
+    ("park_ambient", build_park_ambient, []),
+    ("water_quay", build_water_quay, []),
+    ("merge_swell", build_merge_swell, []),
 ]
 
 # The period each loop actually repeats at, in samples. car_engine_loop is one 4410 sample block
 # (three 0.1 s wobbles) tiled eight times; wind_quay is one whole APU noise cycle, so its period is
 # the whole file. A loop's period is measured here rather than guessed by a reader, and
 # tests/test_sfx.py checks each file against the number written here.
-LOOP_PERIODS = {"car_engine_loop": 4410, "wind_quay": WIND_SAMPLES}
+LOOP_PERIODS = {"car_engine_loop": 4410, "wind_quay": WIND_SAMPLES,
+                "park_ambient": PARK_SAMPLES, "water_quay": WATER_SAMPLES}
 
 # The names a caller may ask for, including the grouped text_blip.
 NAME_GROUPS = {

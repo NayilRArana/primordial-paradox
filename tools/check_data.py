@@ -110,7 +110,7 @@ TRIGGER_ID_TABLES = {
     "persona": "persona",
 }
 SCENE_COMMANDS = {
-    "say", "move", "face", "wait", "fade", "music", "sfx", "camera",
+    "say", "move", "face", "wait", "fade", "music", "sfx", "ambience", "camera",
     "shake", "flash", "spawn", "destroy", "battle", "talk", "setflag", "branch", "credits", "end",
 }
 DIRECTIONS = {"up", "down", "left", "right"}
@@ -1623,6 +1623,11 @@ class Checker:
                 if cmd == "say":
                     self.ref(ids, "dialogue", self.want(command, "id", "str", filename, command_path),
                              filename, command_path + ".id")
+                    # Card PP-CUTSCENE-REAL (t_83c3840b): a page may hold itself open and then move on, so a scene
+                    # can play to its end with no input. The bound is the same one the schema says.
+                    hold = self.want(command, "hold", "int", filename, command_path)
+                    if hold is not None:
+                        self.in_range(hold, 0, 600, filename, command_path + ".hold")
                 elif cmd in ("music", "sfx"):
                     if cmd == "music":
                         # A scene asks for music by cue id or by sound id; both resolve, a typo does not.
@@ -1631,6 +1636,24 @@ class Checker:
                     else:
                         self.ref(ids, "sound", self.want(command, "id", "str", filename, command_path),
                                  filename, command_path + ".id")
+                elif cmd == "ambience":
+                    # Card PP-CUTSCENE-REAL (t_83c3840b): the bed a scene holds. It names a looping effect and
+                    # nothing else: a one shot held as a bed would restart under the scene every lap, so a row
+                    # whose loop flag is false is a checker error here rather than a hiss in the game.
+                    stop = self.want(command, "stop", "bool", filename, command_path)
+                    sound_id = self.want(command, "id", "str", filename, command_path)
+                    if stop is not True and sound_id is None:
+                        self.error(filename, command_path, "ambience needs an id or stop: true")
+                    gain = self.want(command, "gain", "num", filename, command_path)
+                    if gain is not None and not (0.0 <= gain <= 1.0):
+                        self.error(filename, command_path + ".gain", "must be between 0 and 1")
+                    if sound_id is not None:
+                        if self.ref(ids, "sound", sound_id, filename, command_path + ".id") is not None:
+                            row = ids["sound"].get(sound_id)
+                            if isinstance(row, dict) and row.get("loop") is not True:
+                                self.error(filename, command_path + ".id",
+                                           "%r is not a looping effect; ambience holds a loop, not a one shot"
+                                           % sound_id)
                 elif cmd == "move":
                     direction = self.want(command, "dir", "str", filename, command_path)
                     if direction not in DIRECTIONS:
@@ -1646,6 +1669,11 @@ class Checker:
                     mode = self.want(command, "mode", "str", filename, command_path)
                     if mode not in ("out", "in"):
                         self.error(filename, command_path + ".mode", "must be out or in")
+                    # Card PP-CUTSCENE-REAL (t_83c3840b): 1 is a cut. The intro's cuts use it, and the schema's
+                    # bound is the same, so a scene cannot ask for a fade shorter than one frame.
+                    fade_steps = self.want(command, "steps", "int", filename, command_path)
+                    if fade_steps is not None:
+                        self.in_range(fade_steps, 1, 30, filename, command_path + ".steps")
                 elif cmd == "setflag":
                     self.ref(ids, "flag", self.want(command, "name", "str", filename, command_path),
                              filename, command_path + ".name")

@@ -161,7 +161,7 @@
     },
     {
       "id": "halls_court_day",
-      "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens of hedge and lawn, the lit glass of the entrance and the gold of its sign",
+      "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens of hedge and lawn, the lit glass of the entrance and the gold of its sign. Card PP-CUTSCENE-REAL added the text role: the car park in the same set is the first room in it with dialogue on screen, and a set that does not declare text draws it as PP_COLOUR_MISSING",
       "roles": [
         "ink",
         "paper",
@@ -177,7 +177,8 @@
         "moss_1",
         "moss_2",
         "moss_3",
-        "gold_4"
+        "gold_4",
+        "text"
       ]
     }
   ]

@@ -63,6 +63,12 @@
 // reviewer's no-click point). A noise loop at 0.32 cut with audio_stop_sound is a step from full to nothing
 // on the one sound with no pitch to hide it, which is the cut spec 12 rule 5 forbids for the music.
 #macro PP_AUDIO_WIND_RAMP_MS 180
+// Card PP-CUTSCENE-REAL (t_83c3840b): a scene's own held bed, started and stopped by the `ambience` command.
+// The wind above is the storm's bed and follows the storm's number; this one belongs to whoever asked for it and
+// takes the level it is given, defaulting to the same 0.30 the park and the water are registered at. The ramp is
+// a little longer than the wind's, because a bed that comes and goes with a scene is heard at its edges.
+#macro PP_AUDIO_GAIN_AMBIENCE 0.30
+#macro PP_AUDIO_AMBIENCE_RAMP_MS 240
 #macro PP_AUDIO_STEP_MS 16.6667
 #macro PP_AUDIO_SFX_SLOTS 8
 // Card MUSIC-REAL: the status door's environment name, split like the quiet switch so the macro is not itself a use of the name.
@@ -87,7 +93,10 @@ function pp_audio_cues() {
         "alarm", "wave_wash", "save_jingle", "game_over",
         // Card t_321826d8: the quay's hurricane. It is asked for by name, but it is held rather than fired:
         // pp_audio_wind_step starts it looping while the storm is up and follows the storm's own wind number.
-        "wind_quay"
+        "wind_quay",
+        // Card PP-CUTSCENE-REAL (t_83c3840b): the scene beds and the merge. park_ambient and water_quay are
+        // held by the scene's `ambience` command; merge_swell is fired once by its `sfx` command.
+        "park_ambient", "water_quay", "merge_swell"
     ];
 }
 
@@ -118,6 +127,8 @@ function pp_audio_state() {
             // Card t_321826d8: the quay's hurricane, one looping instance held for as long as the storm is up.
             // wind_stop_ms is the deadline of a stop ramp, or -1 when no ramp is running.
             wind_inst: -1, wind_gain: -1, wind_stop_ms: -1,
+            // Card PP-CUTSCENE-REAL (t_83c3840b): the bed a scene asked for, held until the scene stops it.
+            amb_cue: "", amb_inst: -1, amb_gain: -1, amb_stop_ms: -1,
             sfx_insts: [],
             focus_paused: false,
             music_started_ms: 0, heal_next_ms: 0, heals: 0,
@@ -128,6 +139,13 @@ function pp_audio_state() {
     // A struct written by an older build of this module has no wind_stop_ms; it is introduced with the stop
     // ramp (card t_321826d8), so it is added here rather than assumed, the same way theme_inst is read.
     if (!variable_struct_exists(_a, "wind_stop_ms")) _a.wind_stop_ms = -1;
+    // Card PP-CUTSCENE-REAL (t_83c3840b): same rule for the scene bed's four fields.
+    if (!variable_struct_exists(_a, "amb_cue")) {
+        _a.amb_cue = "";
+        _a.amb_inst = -1;
+        _a.amb_gain = -1;
+        _a.amb_stop_ms = -1;
+    }
     if (!_a.channels_set) {
         audio_channel_num(PP_AUDIO_CHANNELS);
         _a.channels_set = true;
@@ -464,6 +482,7 @@ function pp_audio_step() {
 
     if (_a.fade_inst > -1 && current_time >= _a.fade_end_ms) pp_audio_fade_flush(_a);
     pp_audio_wind_step(_a);
+    pp_audio_ambience_step(_a);
     pp_audio_music_heal(_a);
     pp_audio_status_step(_a);
 }
@@ -536,6 +555,87 @@ function pp_audio_wind_finish(_a) {
     _a.wind_gain = -1;
     show_debug_message("PP audio: wind_quay loop stopped (the ramp reached 0)");
     return true;
+}
+
+/// Card PP-CUTSCENE-REAL (t_83c3840b): hold one bed for a scene. `ambience` is the scene command's only door to
+/// audio, and this is its only start. A bed is a looping instance at a level, held until the scene stops it, with
+/// the same one line on start and on stop the wind writes, so a headless run's log proves the park and the water
+/// were heard rather than only that the scene asked. Asking for the bed that is already held does nothing, so a
+/// scene that sets ambience twice does not restart it, and a bed whose file is not in sfx.json is silent with a
+/// line, not a hang: a missing loop may never stop a scene.
+function pp_audio_ambience(_cue, _gain) {
+    var _a = pp_audio_state();
+    var _raw = string(_cue);
+    if (_raw == "") return false;
+    // The same alias table pp_audio_play uses, so a bed named by an older name still finds its file.
+    var _want = pp_audio_cue_alias(_raw);
+    if (!array_contains(pp_audio_cues(), _want)) {
+        show_debug_message("PP audio: ambience " + _raw + " is not a cue this build knows, ignored");
+        return false;
+    }
+    if (_a.amb_cue == _want && _a.amb_inst > -1 && _a.amb_stop_ms <= 0) return true;
+    // A different bed, or one whose stop ramp has started: the old instance is ramped out first and the new one
+    // starts on top of that ramp, which is a crossfade rather than a cut.
+    if (_a.amb_inst > -1) pp_audio_ambience_stop();
+    if (is_undefined(_a.entries) || !variable_struct_exists(_a.entries, _want)) {
+        show_debug_message("PP audio: ambience " + _want + " silent, not in " + PP_AUDIO_SFX_DIR + "sfx.json");
+        return false;
+    }
+    var _sound = pp_audio_sound(_a, _want, _a.entries[$ _want]);
+    if (_sound < 0) return false;
+    var _level = PP_AUDIO_GAIN_AMBIENCE;
+    if (!is_undefined(_gain)) _level = clamp(_gain, 0, 1);
+    // Loop ON, the same way the wind is held: the OGG carries its own loop points (spec 12 rule 3), so the bed
+    // repeats on its own seam instead of restarting on a click.
+    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, true, _level);
+    if (_inst < 0) {
+        show_debug_message("PP audio: ambience " + _want + " silent, no audio channel for it");
+        return false;
+    }
+    _a.amb_cue = _want;
+    _a.amb_inst = _inst;
+    _a.amb_gain = _level;
+    _a.amb_stop_ms = -1;
+    _a.played += 1;
+    show_debug_message("PP audio: ambience " + _want + " loop started, instance " + string(_inst)
+        + ", gain " + string(_level));
+    return true;
+}
+
+/// Ramp the held bed to nothing over PP_AUDIO_AMBIENCE_RAMP_MS and say so once; pp_audio_ambience_step stops the
+/// instance when the ramp's time is up. The cue is kept until then, so a scene that asks for it again inside the
+/// ramp cancels the stop instead of starting a second instance. A second call does nothing.
+function pp_audio_ambience_stop() {
+    var _a = pp_audio_state();
+    if (_a.amb_inst <= -1) return false;
+    if (_a.amb_stop_ms > 0) return false;
+    audio_sound_gain(_a.amb_inst, 0, PP_AUDIO_AMBIENCE_RAMP_MS);
+    _a.amb_gain = 0;
+    _a.amb_stop_ms = current_time + PP_AUDIO_AMBIENCE_RAMP_MS;
+    show_debug_message("PP audio: ambience " + _a.amb_cue + " ramping out over "
+        + string(PP_AUDIO_AMBIENCE_RAMP_MS) + " ms");
+    return true;
+}
+
+/// Stop the held bed now that its ramp has reached 0, and clear it so a stopped instance is never addressed.
+function pp_audio_ambience_finish(_a) {
+    _a.amb_stop_ms = -1;
+    var _cue = _a.amb_cue;
+    _a.amb_cue = "";
+    if (_a.amb_inst <= -1) return false;
+    audio_stop_sound(_a.amb_inst);
+    _a.amb_inst = -1;
+    _a.amb_gain = -1;
+    show_debug_message("PP audio: ambience " + _cue + " loop stopped (the ramp reached 0)");
+    return true;
+}
+
+/// The scene bed, one step at a time: the ramp's deadline, and nothing else. While the window is away the focus
+/// rule owns every instance, so this does not touch the bed there.
+function pp_audio_ambience_step(_a) {
+    if (_a.amb_inst <= -1) return false;
+    if (_a.amb_stop_ms > 0 && current_time >= _a.amb_stop_ms) return pp_audio_ambience_finish(_a);
+    return false;
 }
 
 /// The wind bed, one step at a time. A looping instance is started when the quay's storm wants wind and ramped

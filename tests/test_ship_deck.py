@@ -118,9 +118,11 @@ BOARDING_SCENE = "ship_boarding"
 LOG_START = (3, 7)
 LOG_PATH = [(3, 7), (3, 6), (3, 5), (3, 4), (3, 3), (3, 2)]
 # Card t_1163ca72 added the seventeenth (`talk`), which is the one command a scene uses to take a typed line and answer
-# it with the character's recorded turn. The number is pinned here as well as in tests/test_scene_runner.py because two
-# different cards wrote the two lists, and a scene the runner skips would pass the checker.
-RUNNER_COMMANDS = 18
+# it with the character's recorded turn. Card PP-CUTSCENE-REAL (t_83c3840b) added the eighteenth (`ambience`), the held
+# bed a scene asks for by cue and stops when it is done with it. The number is pinned here as well as in
+# tests/test_scene_runner.py because two different cards wrote the two lists, and a scene the runner skips would pass
+# the checker.
+RUNNER_COMMANDS = 19
 
 DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 

@@ -87,7 +87,9 @@ def test_every_effect_is_written(fresh_build):
     # (text_blip_zeus, _kronos, _percy, _oldman, _narrator), two alternating footsteps
     # (footstep_a, footstep_b) and knife_slash. The pin moves with the table, never instead of it.
     # The 31st is wind_quay (card t_321826d8), the quay's hurricane loop.
-    assert len(names) == 31
+    # The 32nd, 33rd and 34th are card PP-CUTSCENE-REAL's (t_83c3840b): park_ambient and water_quay, the intro's
+    # two held beds, and merge_swell, the one sound the card says may not be silent. The pin moves with the table.
+    assert len(names) == 34
     for name in names:
         wav_path = os.path.join(out_dir, name + ".wav")
         assert os.path.exists(wav_path), "missing %s" % wav_path
@@ -174,7 +176,9 @@ def test_every_loop_repeats_at_its_own_period(manifest_on_disk):
     """
     one_step = 1.0 / 32768.0
     looping = [e for e in manifest_on_disk["effects"] if e.get("loop")]
-    assert [e["name"] for e in looping] == sorted(sfx.LOOPING), \
+    # The set, not the order: the manifest lists the loops in the table's own order, and where a loop sits in that
+    # table is not a claim this test makes (card PP-CUTSCENE-REAL added two loops after wind_quay).
+    assert sorted(e["name"] for e in looping) == sorted(sfx.LOOPING), \
         "the manifest's loops are %s, the generator's are %s" % (
             [e["name"] for e in looping], sorted(sfx.LOOPING))
     for entry in looping:

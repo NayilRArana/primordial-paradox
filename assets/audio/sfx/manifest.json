@@ -18,6 +18,8 @@
   ],
   "looping_names": [
     "car_engine_loop",
+    "park_ambient",
+    "water_quay",
     "wind_quay"
   ],
   "required_names": [
@@ -763,6 +765,79 @@
       "loop_start": 0,
       "loop_length": 163091,
       "loop_period": 163091
+    },
+    {
+      "name": "park_ambient",
+      "voices": [
+        "noise_long",
+        "triangle",
+        "pulse_25"
+      ],
+      "purpose": "The halls car park: low passed breeze over a 50 Hz triangle ground tone, three gull calls placed inside the loop.",
+      "groups": [],
+      "loop": true,
+      "files": {
+        "wav": "park_ambient.wav",
+        "ogg": "park_ambient.ogg"
+      },
+      "length_seconds": 3.2,
+      "length_samples": 141120,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -13.234,
+      "dc_offset": -0.0,
+      "first_sample": 0.55931,
+      "last_sample": 0.560278,
+      "edge_max_step": 0.072786,
+      "loop_start": 0,
+      "loop_length": 141120,
+      "loop_period": 141120
+    },
+    {
+      "name": "water_quay",
+      "voices": [
+        "noise_long"
+      ],
+      "purpose": "The quay's water: a low wash breathed in the file's own period with three water slaps placed inside the loop.",
+      "groups": [],
+      "loop": true,
+      "files": {
+        "wav": "water_quay.wav",
+        "ogg": "water_quay.ogg"
+      },
+      "length_seconds": 3.0,
+      "length_samples": 132300,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.452,
+      "dc_offset": 0.0,
+      "first_sample": 0.480209,
+      "last_sample": 0.478018,
+      "edge_max_step": 0.052376,
+      "loop_start": 0,
+      "loop_length": 132300,
+      "loop_period": 132300
+    },
+    {
+      "name": "merge_swell",
+      "voices": [
+        "pulse_50",
+        "noise_short",
+        "pulse_12.5"
+      ],
+      "purpose": "The merge: a 180 to 720 Hz pulse swell under a short noise shimmer, closed by one 18 ms chip click.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "merge_swell.wav",
+        "ogg": "merge_swell.ogg"
+      },
+      "length_seconds": 0.75,
+      "length_samples": 33075,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -12.024,
+      "dc_offset": -0.001541,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.156559
     }
   ]
 }

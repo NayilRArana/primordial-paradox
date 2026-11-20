@@ -70,8 +70,12 @@ def route() -> dict:
 def test_the_route_chain_reaches_the_first_fight_through_the_maps_own_trigger():
     # FLOW 2026-11-03: the drive, gate, office and boarding are gone. The crawl hands to the quay; Captain Morgan and
     # Percy are scene rows the player starts by talking, so the route parks on them (`player` true).
+    # Card PP-CUTSCENE-REAL (t_83c3840b): the opening is played, not skipped. The crawl now hands to the car park
+    # scene, that scene hands to the arrival on the quay, and the quay map step is still the one that loads the room.
     steps = route()
-    assert steps["crawl"]["next"] == "quay"
+    assert steps["crawl"]["next"] == "carpark"
+    assert steps["carpark"]["kind"] == "scene" and steps["carpark"]["next"] == "arrive"
+    assert steps["arrive"]["kind"] == "scene" and steps["arrive"]["next"] == "quay"
     assert steps["quay"]["kind"] == "map" and steps["quay"]["map"] == QUAY_MAP
     assert steps["quay"]["next"] == "morgan" and steps["morgan"]["next"] == "percy"
     scenes = rows(SCENES_PATH, "scenes")
