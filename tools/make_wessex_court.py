@@ -817,13 +817,17 @@ def palette_entries(used):
     PP_COLOUR_MISSING. It is not a sheet colour (the sheet paints no words), so it stays out of the indices below.
     """
     roles = [role for role in ROLE if role in set(used)]
+    # Card PP-CUTSCENE-REAL (t_83c3840b): `text` is declared beyond the sheet. The car park shares this set and its
+    # dialogue box draws in the shared text role; without the name the box draws PP_COLOUR_MISSING. It is not a sheet
+    # colour, so it stays out of the indices below. 15 sheet colours plus text is 16, the screen cap (spec 13): `dim`,
+    # which the door and hatch drawing also asks for, cannot be added on top, so the car park's door still draws it as
+    # PP_COLOUR_MISSING and the fix is a set of its own with two sheet roles fewer (a card of its own).
     if "text" not in roles:
         roles.append("text")
     return [
         {"id": ROOM_PALETTE,
          "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens "
-                 "of hedge and lawn, the lit glass of the entrance and the gold of its sign; the set also declares "
-                 "text, which the car park in the same set needs for its dialogue and the courtyard never draws",
+                 "of hedge and lawn, the lit glass of the entrance and the gold of its sign",
          "roles": roles}
     ]
 
