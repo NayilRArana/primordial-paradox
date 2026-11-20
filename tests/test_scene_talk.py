@@ -1,5 +1,9 @@
 """THE DOCKSIDE EXCHANGE: the S5 office beat takes a typed line and answers it in the box (card t_1163ca72).
 
+Update, 2026-11-20 (card t_23737adc): S5 is not the office any more. The quay only route has no office step, so the
+take no longer types anything (the beat 22 pin is retired below, with the reason). The scene, its commands and its
+talk box stay shipped and stay pinned here, because the room is still data a later route can walk into.
+
 The card asks for one beat of the demo to stop being read only: at the dock office the player approaches the clerk,
 says his name, and the character answers with the model's verdict on that line. This file proves that beat from the
 files, with no GameMaker run, no network and no key, the way the rest of the suite does.
@@ -331,31 +335,13 @@ def test_the_overworld_draw_calls_the_scenes_overlay():
     assert "pp_talk_scene_draw(_sc.talk);" in overlay, "the overlay does not draw the exchange"
 
 
-def test_the_take_says_the_line_with_keys_the_recorder_can_send():
-    """The exchange is only on screen if the tape can press it: letters, the send, and a press to close."""
-    script = load(SCRIPT)
-    events = script["events"]
-    office = [event for event in events if event.get("beat") == 22]
-    assert office, "beat 22 carries no events"
-    keys = [event.get("key") for event in office if event.get("kind") == "key"]
-    assert "enter" in keys, "the take never sends a line"
-    letters = [key for key in keys if isinstance(key, str) and len(key) == 1 and key.isalpha()]
-    assert len(letters) >= 3, "the take types %r, which is not a line" % (letters,)
-    # The send has to come after the letters and before the closes, or the box is still in its typing stage.
-    steps = [(event["step"], event.get("key")) for event in office if event.get("kind") == "key"]
-    send_at = [step for step, key in steps if key == "enter"]
-    last_letter_at = max(step for step, key in steps if isinstance(key, str) and len(key) == 1 and key.isalpha())
-    assert last_letter_at < send_at[0], "the take sends before the name is typed"
-    capture = read_text(CAPTURE)
-    table = capture[capture.find("KEY_CODES = {"):]
-    table = table[:table.find("}\n") + 2]
-    for key in set(keys):
-        if key in ("enter", "confirm", "cancel", "up", "down", "left", "right", "escape", "space"):
-            continue
-        assert '"%s"' % key in table or "KEY_CODES[_letter]" in capture, (
-            "the recorder cannot send %r, so the take would type nothing" % key)
-    assert "KEY_CODES[_letter] = ord(_letter.upper())" in capture, (
-        "the recorder's letter row is gone, so a typed line cannot be recorded")
+# RETIRED by card t_23737adc, 2026-11-20: test_the_take_says_the_line_with_keys_the_recorder_can_send. It pinned
+# the tape's beat 22 as the dock office's typed exchange, and beat 22 does not exist any more: the quay only route
+# (data/slice.json, commit 28d407a2) has no office step, so run_002 carries no events on beat 22 and no letters are
+# typed in the take. The door itself is not gone: the office scene and its talk command are still pinned above (the
+# scene walks up, says the clerk's line, takes the player's, and ends), and the recorder's letter row, which is what
+# that test also checked, is still pinned by test_the_recorder_reads_letters_as_the_game_reads_them. The pin comes
+# back the day a route step reaches quay_dock_office again.
 
 
 def test_the_recorder_reads_letters_as_the_game_reads_them():

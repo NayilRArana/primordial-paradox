@@ -4,8 +4,11 @@ What these tests hold down, and why each one earns its place:
   1. `checks.must_reach` is a states list and not a wish: the validator refuses an empty list, a row that is not a
      string, and a non object `checks`, so a needle no log line could satisfy is stopped before the game is launched;
   2. the shipped script's needles are lines the game already has a name for. Every row of data/demo/run_002.json's
-     `must_reach` is one of play_demo.BEAT_CUES's own needles, so the take cannot be held to a line nothing writes
-     (that is the defect the old unmeetable S4 row measured: a beat no build could ever print);
+     `must_reach` is asserted against the GML that builds it (pp_save, pp_talk_persona, pp_app, pp_credits), so the
+     take cannot be held to a line nothing writes (that is the defect the old unmeetable S4 row measured: a beat no
+     build could ever print). Card t_23737adc grew this list from two rows to four when the quay only route took the
+     office, the pass, the boarding and the ship off the tape: Percy's handoff and the spare credits are the states
+     the route really passes through now;
   3. the replay keeps a missed required marker apart from its soft markers, because a marker that is an accelerator
      may fall back to its step while a marker that is a state the card asks for may not;
   4. a finished take whose sidecar says a required state was never reached FAILS with that state named, and a take
@@ -35,6 +38,11 @@ SCRIPT_002 = os.path.join(ROOT, "data", "demo", "run_002.json")
 QUAY = "PP: autosave, southampton_town_quay"
 MORGAN = "PP: talk scene open, npc morgan"
 OFFICE = "PP: autosave, quay_dock_office"
+# Card t_23737adc: the two states the quay only take adds after Morgan's spare. PERCY is the line pp_app.gml:904 writes
+# when the route parks on a player step, which is the handoff S5 is named after; CREDITS is the line pp_credits.gml:237
+# writes when the spare roll starts, which is the ending the route has instead of the ship's forced defeat.
+PERCY = "PP route: step percy"
+CREDITS = "PP credits: enter, variant spare"
 WIDTH, HEIGHT, FPS = 768, 720, 60
 
 
@@ -139,7 +147,7 @@ def test_the_shipped_script_names_states_the_game_prints():
     demo = demo_module()
     script = read_json(SCRIPT_002)
     needles = script["checks"]["must_reach"]
-    assert needles == [QUAY, MORGAN], needles
+    assert needles == [QUAY, MORGAN, PERCY, CREDITS], needles
     assert OFFICE not in needles, "a state the route no longer reaches would red every take by construction"
     save_gml = open(os.path.join(ROOT, "game", "scripts", "pp_save", "pp_save.gml"), encoding="utf-8").read()
     assert '"PP: autosave, " + string(_map)' in save_gml, "the quay needle is not built by pp_save.gml"
@@ -147,6 +155,11 @@ def test_the_shipped_script_names_states_the_game_prints():
                     encoding="utf-8").read()
     assert '"PP: talk scene open, npc " + _state.scene_npc' in talk_gml, (
         "the Morgan needle is not built by pp_talk_persona.gml")
+    app_gml = open(os.path.join(ROOT, "game", "scripts", "pp_app", "pp_app.gml"), encoding="utf-8").read()
+    assert 'waits for the player on the map"' in app_gml, "the Percy needle is not built by pp_app.gml"
+    credits_gml = open(os.path.join(ROOT, "game", "scripts", "pp_credits", "pp_credits.gml"), encoding="utf-8").read()
+    assert '"PP credits: enter, variant " + _variant' in credits_gml, (
+        "the credits needle is not built by pp_credits.gml")
     assert demo.validate_script(script) == []
 
 

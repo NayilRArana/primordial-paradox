@@ -61,6 +61,15 @@ SITES = [
     (r"^PP: battle start \w+$", ['"PP: battle start "']),
     (r"^PP: fight result \w+$", ['"PP: fight result "']),
     (r"^PP route: step \w+ handed to step \w+$", ['"PP route: "', '" handed to step "']),
+    # Card t_23737adc: the four shapes the quay only take reads. pp_app.gml:904 "step percy (...) waits for the player
+    # on the map" is the route parking on a player step; pp_save.gml:183 is the entry autosave; pp_scene.gml:194 is the
+    # say line the intro prints; pp_overworld.gml:1724 is the confirm that starts an actor's scene; pp_credits.gml:237
+    # is the roll. Each is a line the build really writes, which is the whole point of the retime.
+    (r"^PP route: step \w+$", ['"PP route: "', 'waits for the player on the map"']),
+    (r"^PP: autosave, \w+$", ['"PP: autosave, "']),
+    (r"^PP say: \w+$", ['"PP say: "']),
+    (r"^PP dialogue: scene \w+$", ['"PP dialogue: scene "']),
+    (r"^PP credits: enter, variant \w+$", ['"PP credits: enter, variant "']),
     (r"^PP: talk scene open, npc \w+$", ['"PP: talk scene open, npc "']),
     (r"^PP scene: branch to \w+ on flag \w+$", ['"PP scene: branch to "', '" on flag "']),
     (r"^PP: battle menu, turn \d, cursor \d$", ['"PP: battle menu, turn "', '", cursor "']),

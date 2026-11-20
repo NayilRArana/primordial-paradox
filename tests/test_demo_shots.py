@@ -1,4 +1,4 @@
-"""Pins for the shot table take (card t_785b61f0), 253.5 s since the three battle design (Nayil's order).
+"""Pins for the shot table take (card t_785b61f0), 221.0 s since the quay only retime (card t_23737adc).
 
 What these hold down, and why each one earns its place:
 
@@ -32,6 +32,15 @@ needs every table's shots to meet end to end from step 0, so it cannot select a 
 take; that recut is left to the demo card with run_002.json as its source. The hound and deck_collapse rows stay in
 the data (the director's forced_defeat read is inert engine support) and nothing starts them, which the pins hold.
 
+Update, 2026-11-20 (card t_23737adc, quay only retime): the route this take walks is data/slice.json's eight steps,
+title, crawl, carpark, arrive, quay, morgan, percy, credits. The drive, the gate checkpoint, the dock office, the
+boarding pass, the ship's deck, its log and Percy's office are not on it, and the game prints no line naming them, so
+six required beats could never be satisfied and every take failed its own check. The take is now 221.0 s (13,260
+steps, band 211.0 to 231.0) and its beats are the lines the build really writes: the quay's own autosave, Morgan's
+scene, the walk to the pier with the pier's save, Percy's scene, his fight, and the spare credits. The 253.5 s board
+and its 15,210 end step are retired; the room pins further down stay, because the data those rooms carry is still
+shipped and still worth pinning, but no take is asked to walk them.
+
 Run: python -m pytest tests/test_demo_shots.py -q
 """
 
@@ -63,9 +72,9 @@ COLLAPSE = "deck_collapse"
 OFFICE_STEP = "office"
 OFFICE_SCENE = "quay_dock_office_play"
 OFFICE_MAP = "quay_dock_office"
-SECONDS = 253.5
-TAKE_BAND = [243.5, 263.5]
-END_STEP = 15210
+SECONDS = 221.0
+TAKE_BAND = [211.0, 231.0]
+END_STEP = 13260
 MORGAN = "morgan_gate"
 GATE_SCENES = ("quay_gate_truth", "quay_gate_bluff", "quay_gate_authority")
 PERCY_SCENE = "percy_lore_stop"
@@ -232,9 +241,19 @@ def test_the_take_names_the_beats_it_has_to_show_and_the_recorder_knows_all_of_t
     assert unknown == [], (
         "%r are required by the take and are not rows of play_demo.BEAT_CUES, so the check would fail for a reason "
         "that is this file's" % unknown)
-    assert {"S4 gate", "S4 morgan fight", "S5 office", "S5 office talk", "S5 boarding", "S6 talk fight",
-            "S6 ship log save", "S6 percy fight"} <= set(wanted), (
-        "the three battle take's own beats are not all in its required_beats: %s" % sorted(wanted))
+    assert {"S1 title", "S2 crawl", "S3 quay", "S4 morgan talk", "S4 morgan fight", "S5 spare", "S6 percy talk",
+            "S6 percy fight", "S6 credits"} <= set(wanted), (
+        "the quay only take's own beats are not all in its required_beats: %s" % sorted(wanted))
+    # Card t_23737adc, RETIRED BEATS: "S3 drive", "S5 office", "S5 office talk", "S5 boarding", "S6 talk fight" and
+    # "S6 ship log save" left this list because the game can never print their needles. S3's drive is not a route step
+    # and nothing requests PP-02; S5's three rows needed the route step ids gate, office and boarding and the dock
+    # office persona nye, and data/slice.json carries neither the steps nor a way into that room (the only map edge
+    # runs out of the office, not into it); S6's deck watch and ship's log are on ship_small, which no quay trigger
+    # reaches. A required beat nobody can name fails every take at its own check, which is the defect this card fixes.
+    retired = {"S3 drive", "S5 office", "S5 office talk", "S5 boarding", "S6 talk fight", "S6 ship log save"}
+    assert not (retired & set(wanted)), (
+        "the take asks for %r again; those rows were retired because no build can print them: the drive and the ship "
+        "are not route steps, and the dock office has no way in from the quay" % sorted(retired & set(wanted)))
     assert not ({"S6 hound fight", "S6 defeat", "S6 game over", "S6 continue"} & set(wanted)), (
         "the take asks for a hound fight or a defeat, which Nayil's order removed: %s" % sorted(wanted))
     assert data["checks"]["required_footsteps"] >= 1
@@ -352,7 +371,8 @@ def camera_x(px: float, map_row: dict) -> float:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# 5. the shot table as data (card t_fb7e8271): the plan says 253.5 (three battles), means it, and names the lines it needs
+# 5. the shot table as data (card t_fb7e8271): the plan says 221.0 (quay only, card t_23737adc), means it, and names
+#    the lines it needs
 
 def shot_table(name: str = "full") -> dict:
     return load(SHOT_TABLE)["tables"][name]
@@ -409,27 +429,26 @@ def test_the_shot_table_rows_meet_end_to_end_and_their_seconds_are_their_steps()
     assert table["shots"][-1]["end_step"] == table["end_step"], "the last shot ends the take"
 
 
-def test_the_shot_table_carries_the_dock_the_three_fights_and_the_save():
+def test_the_shot_table_carries_the_quay_the_two_spares_the_save_and_the_credits():
     required = set(shot_table()["required_beats"])
-    for name in ("S4 gate", "S4 morgan fight", "S5 office", "S5 boarding", "S6 talk fight", "S6 ship log save",
-                 "S6 percy fight"):
+    for name in ("S4 morgan talk", "S5 spare", "S6 percy talk", "S6 percy fight", "S6 credits"):
         assert name in required, (
             "the card asks for the shot %r and the table's required_beats do not name it: %s" % (name, sorted(required)))
     script = set(load(SCRIPT)["checks"]["required_beats"])
-    for name in ("S4 morgan fight", "S6 percy fight", "S6 ship log save"):
+    for name in ("S4 morgan fight", "S5 spare", "S6 percy talk", "S6 percy fight", "S6 credits"):
         assert name in script, (
-            "the script's own required_beats do not ask for %r, so a take that never fought or never wrote the save "
-            "would pass" % name)
+            "the script's own required_beats do not ask for %r, so a take that never fought, never left Morgan or "
+            "never reached the credits would pass" % name)
 
 
-def test_the_full_table_is_the_three_battle_take_and_the_180_s_hound_take_is_retired():
-    """Nayil's order (manager decision 2026-11-01) overrode card t_866814e6's design.
+def test_the_full_table_is_the_quay_only_take_and_the_retired_rooms_are_not_asked_for():
+    """Nayil's order (manager decision 2026-11-01) kept three battles and the spare; the scope cut of 2026-11-03 and
+    the DEMO-AUTHORITY-RULING of 2026-11-12 took the rooms those battles stood in off the route.
 
-    `full` is the 253.5 s take with Morgan at the gate, the deck watch and Percy in his office, played from
-    data/demo/run_002.json (the QA take). The 180 s take that card built around a deck hound fight and a forced defeat
-    is retired: neither the shot table nor the take may name a hound fight or a defeat. The tooling cannot select a
-    180 s subset of this take (every table's shots have to meet end to end from step 0), so the 180 s highlights recut
-    is left to the demo card with run_002.json as its source.
+    `full` is the one take the recorder plays: the six shots of knowledge/DEMO-SCRIPT.md section 3 walked on the quay
+    only slice, from title to the spare credits. Card t_23737adc retimed it: the 253.5 s board carried 19.85 s of the
+    dock office and the boarding pass and a 133.58 s ship sequence, and none of those rooms can be reached, so the
+    take was 32.5 s of presses into nothing and six of its beats named lines the game cannot print.
     """
     tables = load(SHOT_TABLE)["tables"]
     assert "full-three" not in tables, "the pre-merge table name came back: %s" % sorted(tables)
@@ -437,16 +456,23 @@ def test_the_full_table_is_the_three_battle_take_and_the_180_s_hound_take_is_ret
     assert table["script"] == "data/demo/run_002.json", table["script"]
     assert table["total_seconds"] == SECONDS and table["end_step"] == END_STEP and table["take_band_seconds"] == TAKE_BAND
     required = set(table["required_beats"])
-    for name in ("S4 morgan fight", "S6 percy fight"):
-        assert name in required, "%r left the three battle take: %s" % (name, sorted(required))
+    for name in ("S4 morgan fight", "S6 percy fight", "S6 credits"):
+        assert name in required, "%r left the quay only take: %s" % (name, sorted(required))
+    for name in ("S3 drive", "S5 office", "S5 office talk", "S5 boarding", "S6 talk fight", "S6 ship log save"):
+        assert name not in required, (
+            "the take asks for %r, a room the quay only route cannot reach: the drive and the ship are not route steps "
+            "and the dock office has no way in" % name)
     for name in ("S6 hound fight", "S6 defeat", "S6 game over", "S6 continue"):
         assert name not in required, "the take asks for %r, which Nayil's order removed" % name
     script = load(SCRIPT)
     assert sorted(table["required_beats"]) == sorted(script["checks"]["required_beats"]), (
         "the full table and data/demo/run_002.json ask for different lines")
     markers = [event.get("marker", "") for event in script["events"]]
-    for needle in ("PP: battle start deck_hound", "PP: fight result defeat", "PP: game over frame"):
-        assert needle not in markers, "the take waits on %r, a hound fight or a defeat the design no longer has" % needle
+    for needle in ("PP: battle start tutorial_sailors", "PP scene: drive_to_southampton skipped",
+                   "PP route: step drive handed to step arrival",
+                   "PP route: step gate handed to step office", "PP route: step office handed to step boarding",
+                   "PP: ship's log", "PP: fight result defeat", "PP: game over frame"):
+        assert needle not in markers, "the take waits on %r, a line this route cannot print" % needle
     assert not os.path.exists(os.path.join(ROOT, "data", "demo", "run_three.json")), (
         "data/demo/run_three.json is back: the three battle take is run_002.json now, and a second copy drifts")
 
@@ -475,14 +501,23 @@ def test_the_shot_table_carries_no_narrator_and_the_take_has_no_voice_over():
                 "%s carries a %r field, so the take would grow a voice over quietly" % (row.get("id"), key))
 
 
-def test_the_script_ends_on_percys_ending_scene_and_the_end_card():
+def test_the_script_ends_on_the_spare_credits_and_no_press_lands_on_them():
+    """The ending the quay only route has: quay_percy_spare's credits, variant spare.
+
+    Card t_23737adc: the rows this pin used to hold were p90 to p94, four confirms through Percy's office ending and
+    the END OF THE DEMO card. That card was the ship route's; the quay route ends on a credits roll, and a press on the
+    roll would skip it (pp_credits.gml counts a held cancel as a skip), so the last press is the one that closes the
+    party page and no key follows it.
+    """
     events = load(SCRIPT)["events"]
     by_id = {event["id"]: event for event in events}
-    for name in ("p90", "p91", "p92", "p93"):
-        assert by_id[name]["kind"] == "key" and by_id[name]["key"] == "confirm", (
-            "%s is not a confirm press through the ending scene and the end card" % name)
-    assert events[-1]["id"] == "p94" and events[-1]["kind"] == "note", (
-        "the take does not end on the note that says the demo is over")
+    credits = by_id["c07"]
+    assert credits["kind"] == "note" and credits["marker"] == "PP credits: enter, variant spare", credits
+    after = [event for event in events if event["step"] > credits["step"]]
+    assert [event["kind"] for event in after] == ["note"], (
+        "a key lands on the credits roll: %r" % [event["id"] for event in after])
+    assert events[-1]["id"] == "c08" and events[-1]["kind"] == "note", (
+        "the take does not end on the note that says the roll is on its closing card")
     assert events[-1]["step"] <= END_STEP, (
         "the last beat is at step %d, past the %d the take ends on" % (events[-1]["step"], END_STEP))
     assert END_STEP - events[-1]["step"] <= 420, (
@@ -550,13 +585,19 @@ def test_a_take_that_never_reached_the_percy_fight_is_failed_by_its_own_name():
     demo = load_tool("play_demo")
     table = demo.load_shot_table("full")
     beats = {name: {"found": True} for name in table["required_beats"]}
-    ok, line = demo.shot_table_check(table, 254.0, beats)
+    ok, line = demo.shot_table_check(table, 221.5, beats)
     assert ok, line
-    assert re.search(r"253\.(49|50)", line), line
+    assert re.search(r"221\.(0|49|50)", line), line
     beats["S6 percy fight"] = {"found": False}
-    ok, line = demo.shot_table_check(table, 254.0, beats)
+    ok, line = demo.shot_table_check(table, 221.5, beats)
     assert not ok, "a take that never reached Percy's fight passed the shot table: %s" % line
     assert "S6 percy fight" in line, line
+    # Card t_23737adc: the same has to hold for the beats the quay route re-homed. A take that stops after Morgan's
+    # spare, or one that ends before the credits roll, is named by the beat it never reached.
+    for name in ("S5 spare", "S6 percy talk", "S6 credits"):
+        short = {beat: {"found": beat != name} for beat in table["required_beats"]}
+        ok, line = demo.shot_table_check(table, 221.5, short)
+        assert not ok and name in line, "a take that never reached %r passed the shot table: %s" % (name, line)
     # And a take outside the card's band fails on the duration, whatever its log named.
     ok, line = demo.shot_table_check(table, 120.0, {name: {"found": True} for name in table["required_beats"]})
     assert not ok and "band" in line, line

@@ -60,15 +60,17 @@ the second net.
 
 Usage:
     python tools\\play_demo.py                        play data\\demo\\run_002.json and record output\\demo\\run_002.mp4
-                                                      (the 253.5 s three battle take, the QA take, card t_785b61f0; run_001.json is the
-                                                      71 s walk take and is named with --script when it is wanted)
+                                                      (the 221.0 s quay only take, the QA take, card t_785b61f0,
+                                                      retimed by card t_23737adc; run_001.json is the 71 s walk take
+                                                      and is named with --script when it is wanted)
     python tools\\play_demo.py --shot-table full      the same take, played as the named shot table in
                                                       data\\demo\\shot_table.json: the table names its script, its six
-                                                      shots and four sub-shots, the second each one runs from, and the
+                                                      shots, the second each one runs from, and the
                                                       game's own log line each shot has to produce. The table's
-                                                      durations have to sum to 180.00 s inside the table's own
-                                                      tolerance (1.0 s), and the take is failed by name when a shot's
-                                                      line never appears (card t_fb7e8271)
+                                                      durations have to sum to its own total_seconds inside the table's
+                                                      tolerance (1.0 s; full is 221.00 s since card t_23737adc, and the
+                                                      cut tables are 180.00 s), and the take is failed by name when a
+                                                      shot's line never appears (card t_fb7e8271)
     python tools\\play_demo.py --shot-table full --dry-run
                                                       print the table's rows and its sum, without launching the game
     python tools\\play_demo.py --script data\\demo\\run_001.json --out output\\demo\\x.mp4
@@ -2173,27 +2175,45 @@ def game_log_lines(path):
 BEAT_CUES = (
     ("S1 title", "PP title: room rm_pp_title live"),
     ("S2 crawl", "PP title: intro started"),
-    ("S3 drive", "PP: music PP-02 requested"),
+    # Card t_23737adc: this row was "S3 drive", needle "PP: music PP-02 requested". The drive is not a route step and
+    # has no capture anywhere (knowledge/DEMO-AUTHORITY-RULING-2026-11-12.md row 3), so on the quay only slice nothing
+    # requests PP-02 and the beat was unmeetable by construction. S3 is the arrival the route does have: the intro's
+    # scenes, then southampton_town_quay loading at its start spawn, whose entry autosave pp_save.gml:183 writes as
+    # "PP: autosave, southampton_town_quay 24,1". The 2026-11-20 take's own log carried that line.
+    ("S3 quay", "PP: autosave, southampton_town_quay"),
     # Card t_a92c1007: this row used to name "PP scene: quay_gate_authority end at tile". The quay only story (commit
     # 28d407a2) deleted that scene: quay_gate_authority has zero hits in data/scenes, data/dialogue and game/scripts, so
     # the needle could never be satisfied and the S4 beat was unmeetable by construction. The rewritten S4 (knowledge/
     # DEMO-SCRIPT.md, 2026-11-12) opens on the wind gate, scene quay_bridge_wind on southampton_town_quay, so the beat
-    # names the line that scene writes when it ends (pp_scene.gml:632).
+    # names the line that scene writes when it ends (pp_scene.gml:632). Card t_23737adc keeps the row because the room
+    # and the line are real, and retires it from the TAKE's own beat list: run_002's walk reaches Morgan along row 9
+    # and never enters the bridge tiles at rows 32, so a take that required this row would fail on a leg it never walks.
+    # The wind is on screen in the 180 s cut's S4 segment, which was recorded from the doors take.
     ("S4 gate", "PP scene: quay_bridge_wind end at tile"),
     # Card t_a92c1007: the line the walk's confirm writes when it reaches Morgan (pp_overworld.gml:1612). It is the one
     # assertion that says Right presses crossed the quay and the press that followed started the route's morgan step,
     # which is the panel's "the sprite crosses Town Quay" claim.
     ("S4 morgan talk", "PP dialogue: scene quay_morgan_encounter"),
     ("S4 morgan fight", "PP: command talk, turn 1, enemy morgan"),
-    ("S5 office", "PP route: step gate handed to step office"),
-    # Card t_1163ca72: the clerk's question, the player's typed line and the character's recorded answer. The line is
-    # what proves the exchange reached the box rather than the beat's say pages.
-    ("S5 office talk", "PP: talk scene answer, npc nye"),
-    ("S5 boarding", "PP route: step office handed to step boarding"),
+    # Card t_23737adc: this row replaces "S5 office" (needle "PP route: step gate handed to step office") and its
+    # neighbours "S5 office talk" ("PP: talk scene answer, npc nye") and "S5 boarding" ("step office handed to step
+    # boarding"). All three needed route step ids or a persona the slice does not carry: data/slice.json's steps are
+    # title, crawl, carpark, arrive, quay, morgan, percy, and nye is the dock office's persona, a room no trigger on
+    # the quay leads into. What S5 is now is the handoff the route really makes: Morgan's scene ends, the branch takes
+    # quay_morgan_spare, and pp_app.gml prints "step percy (...) waits for the player on the map" while the wind drops.
+    ("S5 spare", "PP route: step percy"),
     ("S6 talk fight", "PP: talk pick, option 0, effect soften"),
+    # Card t_23737adc: Percy is the route's last step, and the confirm beside him on the quay starts his own scene.
+    # The line is pp_overworld's, the same one the morgan row reads: "PP dialogue: scene quay_percy_encounter with ...".
+    ("S6 percy talk", "PP dialogue: scene quay_percy_encounter"),
     ("S6 hound fight", "PP: battle start tutorial_sailors"),
     ("S6 ship log save", "PP: ship's log"),
     ("S6 percy fight", "PP: command talk, turn 1, enemy percy"),
+    # Card t_23737adc: the ending the quay only route has. quay_percy_spare carries a `credits` command with
+    # variant spare, and pp_credits.gml:237 writes "PP credits: enter, variant spare, cue PP-15b, ..." before the roll
+    # starts. It replaces the game over and CONTINUE rows the ship's forced defeat used to carry: there is no defeat
+    # in this route and the demo ends on the credits, not on a load.
+    ("S6 credits", "PP credits: enter, variant spare"),
     ("S6 defeat", "PP: fight result defeat"),
     # Card t_fb7e8271: the two lines the take ends on. The game over card is drawn after the 12 step fade
     # (pp_battle_director.gml:1407) and CONTINUE is the press that puts the save back (:787), so a take that stops at

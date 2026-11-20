@@ -499,11 +499,18 @@ Notes, not questions:
   ARRIVAL-CONTENT section 1 requires the ODbL line on any screenshot or credit built from that block. The credits
   roll already carries it, MAP DATA, `(c) OPENSTREETMAP CONTRIBUTORS`, `OPEN DATABASE LICENCE 1.0`,
   `openstreetmap.org/copyright`, so the demo's last second satisfies the requirement without a separate card.
-- **N2, the recorder.** `tools/play_demo.py` reads a table by name from `data/demo/shot_table.json`, and its `full`
-  table is still the retired ten step take: 253.5 s, with S3 the drive, S4 the gate and its three options, S5 the
-  office and the boarding, and S6 the deck watch, the log and Percy's office fight. The recorder is the furthest
-  behind of the three instruments this file touches, and the builder's card is where all three are brought back into
-  line with the six lengths above.
+- **N2, the recorder.** `tools/play_demo.py` reads a table by name from `data/demo/shot_table.json`. Card
+  t_23737adc (2026-11-20) retimed its `full` table from the retired ten step take (253.5 s, S3 the drive, S4 the
+  gate's three options, S5 the office and the boarding, S6 the deck watch, the log and Percy's office fight) to the
+  route this build walks: 221.0 s, 13,260 steps, band 211.0 to 231.0, with S3 the hurricane arrival, S4 the walk to
+  Morgan, his page, his talk box and his fight at the gate, S5 his spare's pages, the 336 step walk to the pier and
+  the pier's own save, and S6 Percy at the pier, his two blows and two talks, the spare, the three party pages and the
+  spare credits. Six of the old beats named route steps and a persona the slice does not carry (`S3 drive`,
+  `S5 office`, `S5 office talk`, `S5 boarding`, `S6 talk fight`, `S6 ship log save`), so no take could ever satisfy
+  its own required beats; all six are retired by name in `tests/test_demo_shots.py`. The lengths in this file still
+  bind the cut tool and the judge tooling, as section 1 says: one continuous take of the route is 221.0 s because the
+  route's own content is that long (Morgan's fight alone is 2,610 steps and the credits roll 2,575), so 180.00 s
+  stays the composed cut's clock and is not a length the recorder can be held to.
 - **N3, the entry autosave.** `pp_save.gml` writes a silent save once per map entry, after the fade in. The demo
   enters the quay once, at S3, so a `pp_save_01.json` exists by S4 and CONTINUE is lit from the first fight on.
   The two visible saves in S4 and S5 are the panel the player confirms, and they are what the demo shows.
