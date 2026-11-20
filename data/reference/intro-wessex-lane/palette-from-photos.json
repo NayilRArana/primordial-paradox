@@ -1,4 +1,7 @@
 {
+ "source": "Measured from the three photographs photos.json records, 12 colour median cut plus a 3 by 3 region mean per photograph; the sampler is the one CREDITS.md describes",
+ "licence": "The photographs are CC BY-SA 2.0 or CC BY-SA 3.0 as each entry's own licence field says; these are measurements of them, not copied pixels",
+ "photos": {
  "photo-03.jpg": {
   "title": "File:Montefiore halls of residence - geograph.org.uk - 1974863.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg",
@@ -380,4 +383,5 @@
    "r2c2": "#4C523C"
   }
  }
+}
 }

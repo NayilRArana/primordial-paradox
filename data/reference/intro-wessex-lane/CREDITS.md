@@ -29,3 +29,12 @@ available under the Open Database License: https://www.openstreetmap.org/copyrig
 `palette-from-photos.json` holds the measured colours: 12 colour median cut plus a 3 by 3 region mean per photograph.
 Reproduce with the sampler recorded in the card comment. Anyone re-running it should get the same numbers, because
 the input files are beside it.
+
+## The citation block these files carry
+
+`commons-candidates.json`, `photos.json` and `palette-from-photos.json` each open with a `source` and a `licence`
+key, and their rows sit under `candidates` and `photos` rather than at the top level of the file. The block is
+required rather than decorative: these files quote Wikimedia Commons and Geograph URLs, every JSON under `data\`
+ships as an Included File, and `tests/test_no_network_in_build.py` refuses a shipped file that quotes somebody
+else's URL without declaring from its own bytes that it is a citation table (card t_d7ed6d3e). The one row that is
+public domain says so in its own `licence` field; the block does not claim a single licence for the set.

@@ -930,10 +930,18 @@ def splice_room(text, room_id, room):
 
 
 def add_room_exit(text):
-    """Give the Montefiore room its way back: a from_court spawn and a door south to the courtyard.
+    """Give the Montefiore room its way back: a from_court spawn and a door at the door the room draws.
 
-    The room row is ART-B-MAPS art and stays as it is; the exit is the same door the player came in through,
-    which is the bottom row of the room frame. Idempotent: a row that already carries both is left alone.
+    The room row is ART-B-MAPS art and stays as it is. What this adds is the way through it, and it goes where the
+    art puts the door: `tools/art/make_style_b_places.py` draws that door with `draw_halls_door(f, 112, 48, 48, 96)`,
+    which is tiles x 7..9 and y 3..8, with a floor threshold strip at y 144..146, so the tile under the door is
+    (8, 9). The trigger sits on that threshold and the arrival sits one tile inside it, at (8, 10), the same shape
+    the courtyard uses (its door trigger is one tile from its `from_room` spawn).
+
+    Card t_d7ed6d3e: the exit used to be a bare floor tile at (7, 14) on the room's bottom edge, which no player
+    could find and which no door art marked, and the room's own drawn door led nowhere. The room's `tile_legend`
+    now calls the door block `door` (make_style_b_places.map_row marks it), so the drawn door and the way out are
+    the same tiles. Idempotent: a row that already carries both is left alone.
     """
     pattern = re.compile(r'("id": "wessex_lane_montefiore",.*?\n    \})', re.S)
     match = pattern.search(text)
@@ -942,7 +950,7 @@ def add_room_exit(text):
     block = match.group(1)
     rows = []
     if '"from_court"' not in block:
-        rows.append('        {\n          "x": 7,\n          "y": 14,\n          "kind": "map",\n'
+        rows.append('        {\n          "x": 8,\n          "y": 9,\n          "kind": "map",\n'
                     '          "id": "wessex_lane_montefiore_court",\n          "spawn": "from_room",\n'
                     '          "once": false,\n          "condition": ""\n        }')
     if '"s1_room_play"' not in block:
@@ -951,7 +959,7 @@ def add_room_exit(text):
     new_block = block.replace(
         '"spawns": {\n        "start": {\n          "x": 7,\n          "y": 13\n        }\n      }',
         '"spawns": {\n        "start": {\n          "x": 7,\n          "y": 13\n        },\n'
-        '        "from_court": {\n          "x": 7,\n          "y": 13\n        }\n      }')
+        '        "from_court": {\n          "x": 8,\n          "y": 10\n        }\n      }')
     if rows:
         # Append the missing rows after the last trigger row, keeping the existing rows untouched.
         new_block = re.sub(r'(\n        \}\n      \])', "\n        },\n" + ",\n".join(rows) + "\n      ]",

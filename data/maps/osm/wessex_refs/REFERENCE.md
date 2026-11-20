@@ -53,7 +53,12 @@ rectangles in `tools/make_wessex_court.py`, and `tests/test_wessex_court.py` ref
 | `wessex_halls_geograph_4771489.jpg` | the Swaythling halls photograph, CC BY-SA 2.0, Robin Stott |
 | `wessex_halls_geograph_4771489.json` | the Commons API response that fetched it, licence fields included |
 
-If this page and a `.json` ever disagree, the `.json` wins: it is the record the download wrote.
+The two Commons responses are downloads, and a download's bytes are not ours to reword. Each one sits under a
+`response` key, unchanged, beside a `source` and a `licence` key that say where it came from and whose URLs it
+carries. That block is not decoration: `tests/test_no_network_in_build.py` refuses a shipped file that quotes a
+third party URL without declaring itself a citation, and these two files ship as Included Files (card t_d7ed6d3e).
+
+If this page and a `.json` ever disagree, the `.json` wins: its `response` is the record the download wrote.
 
 A first, narrower extract (`wessex_lane_montefiore_base.json`, 18 KB, the way 165071026 and its neighbours) was fetched
 before the 600 m query and then dropped: it carried nothing the area extract does not, and a second copy of the same

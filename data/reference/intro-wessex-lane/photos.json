@@ -1,4 +1,7 @@
-[
+{
+ "source": "The three photographs this card picked out of commons-candidates.json, with the Commons URLs the API returned, Wikimedia Commons API (action=query, prop=imageinfo, iiprop=extmetadata), fetched 2026-11-20 for the S1 move-in's reference material; credited in data/reference/intro-wessex-lane/CREDITS.md",
+ "licence": "per row: the licence Commons reported for that file (CC BY-SA 2.0, CC BY-SA 3.0 or public domain), and each row's own licence field is the record",
+ "photos": [
  {
   "file": "photo-03.jpg",
   "bytes": 403041,
@@ -42,3 +45,4 @@
   "page": "https://commons.wikimedia.org/wiki/File:Wessex_Lane_Halls_from_Skybus.jpg"
  }
 ]
+}
