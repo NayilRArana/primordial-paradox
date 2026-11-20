@@ -161,7 +161,7 @@
     },
     {
       "id": "halls_court_day",
-      "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens of hedge and lawn, the lit glass of the entrance and the gold of its sign; the set also declares text, which the car park in the same set needs for its dialogue and the courtyard never draws",
+      "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens of hedge and lawn, the lit glass of the entrance and the gold of its sign",
       "roles": [
         "ink",
         "paper",
@@ -177,8 +177,7 @@
         "moss_1",
         "moss_2",
         "moss_3",
-        "gold_4",
-        "text"
+        "gold_4"
       ]
     }
   ]

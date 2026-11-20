@@ -1123,6 +1123,10 @@
           "steps": 1
         },
         {
+          "cmd": "wait",
+          "steps": 45
+        },
+        {
           "cmd": "ambience",
           "stop": true
         },
