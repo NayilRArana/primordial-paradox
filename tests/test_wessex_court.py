@@ -271,27 +271,48 @@ def test_the_run_opens_in_the_courtyard():
 
 
 def test_the_approach_says_what_it_means_and_no_more():
+    """The run opens on the scene in pp_config, it says the approach boxes in order, and every line fits the box. The
+    three beats are the card's three beats: approach, courtyard on the walk onto the lawn, room inside 4.12."""
     approach = scene("s1_approach")
+    assert approach["map"] == court.MAP_ID
     said = [c["id"] for c in approach["commands"] if c["cmd"] == "say"]
-    assert said == ["s1_courtyard"]
-    entry = line("s1_courtyard")
-    assert len(entry) == 1
-    pages = entry[0]["pages"]
-    assert 1 <= len(pages) <= 3
-    for page in pages:
-        for text in page["lines"]:
-            assert len(text) <= 28, "%r is %d characters" % (text, len(text))
-            assert text.startswith("* ")
+    assert said, "the opening scene says nothing"
+    assert said[0].startswith("s1_approach_lines_")
+    for dialogue_id in said:
+        rows = line(dialogue_id)
+        assert len(rows) == 1, dialogue_id
+        pages = rows[0]["pages"]
+        assert 1 <= len(pages) <= 3, dialogue_id
+        for page in pages:
+            assert 1 <= len(page["lines"]) <= 3, "%s page holds %d lines" % (dialogue_id, len(page["lines"]))
+            for text in page["lines"]:
+                assert len(text) <= 28, "%r is %d characters" % (text, len(text))
+
+    # The other two beats hang off walk-over triggers, so neither needs a debug key.
+    court_triggers = [t for t in room(court.MAP_ID)["triggers"] if t["kind"] == "scene"]
+    assert [t["id"] for t in court_triggers] == ["s1_courtyard_play"]
+    assert scene("s1_courtyard_play")["map"] == court.MAP_ID
+    room_triggers = [t for t in room("wessex_lane_montefiore")["triggers"] if t["kind"] == "scene"]
+    assert [t["id"] for t in room_triggers] == ["s1_room_play"]
+    assert scene("s1_room_play")["map"] == "wessex_lane_montefiore"
+
+    boxes = sum(1 for name in ("s1_approach", "s1_courtyard_play", "s1_room_play")
+                for command in scene(name)["commands"] if command["cmd"] == "say")
+    assert boxes >= 3, "each beat says at least one box, got %d" % boxes
 
 
 def test_the_room_is_reachable_and_the_move_in_stays_a_draft():
-    """The courtyard's door leads into the room and the room leads back out. What plays inside the room is the authored
-    S1 move-in, which PP-SCENES-WIRE merges; this card does not put it in data/, because a draft merged early collides
-    with the live flags and tests/test_scenes_s1_s3.py exists to catch exactly that."""
+    """The courtyard's door leads into the room and the room leads back out. The room plays this card's own beat
+    (s1_room_play); the authored S1 move-in still stays a draft, because PP-SCENES-WIRE owns that merge and
+    tests/test_scenes_s1_s3.py exists to catch a draft compiled early."""
     hall = room("wessex_lane_montefiore")
-    assert not [t for t in hall["triggers"] if t["kind"] == "scene"], "the move-in is wired by its own card"
+    doors = [t for t in hall["triggers"] if t["kind"] == "map"]
+    assert [(t["id"], t["spawn"]) for t in doors] == [(court.MAP_ID, "from_room")]
     assert scene("s1_approach")["map"] == court.MAP_ID
     assert not [s for s in load(SCENES)["scenes"] if s["id"] == "s1_move_in"]
+    live = {row["id"] for row in load(DIALOGUE)["dialogue"]}
+    for draft in ("s1_arrival", "s1_improvement", "s1_knife", "s1_departure"):
+        assert draft not in live, "%s is the authored draft, not this card's" % draft
 
 
 def test_the_generators_are_current():

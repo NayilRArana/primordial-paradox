@@ -888,31 +888,276 @@
       ]
     },
     {
-      "id": "s1_courtyard",
+      "id": "s1_approach_lines_1",
       "speaker": "narrator",
       "pages": [
         {
           "speaker": "narrator",
           "lines": [
-            "* Montefiore. Block C.",
-            "* Four floors of brick.",
-            "* NO BALL GAMES."
+            "* Wessex Lane. Two wings of",
+            "red brick, a lawn, a bike",
+            "rack with one bike missing a"
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* The tarmac is soft.",
-            "* Two vans, one family.",
-            "* Everybody looks down."
+            "wheel.",
+            "* A man is standing at the",
+            "gate with a box he has not"
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "put down."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_approach_lines_2",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"Montefiore. Fourth block.",
+            "You are in the small room.\""
           ]
         },
         {
           "speaker": "zander",
           "lines": [
-            "* \"Room seven.\"",
-            "* \"Third floor.\"",
-            "* \"One lift.\""
+            "\"The letter said the room",
+            "with the desk under the",
+            "window.\""
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"I wrote the letter. I asked",
+            "for the small one.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_approach_lines_3",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He lifts the second box",
+            "without being asked, and",
+            "does not hand it over."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"Your brother had a first",
+            "from Cambridge by your age.\"",
+            "\"You will not be the second"
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "disappointment in this",
+            "family.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_approach_lines_4",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He walks in without",
+            "looking back to see whether",
+            "you follow."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_courtyard_lines_1",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* A square of lawn between",
+            "two wings. Bins. A door",
+            "marked LAUNDRY."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"Eight hours a day. I will",
+            "know the hours you keep.\""
+          ]
+        },
+        {
+          "speaker": "zander",
+          "lines": [
+            "\"I have a timetable.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_courtyard_lines_2",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"You have a timetable I have",
+            "seen.\""
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He does not raise his",
+            "voice. That is the part that",
+            "lands."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"Second year you will have a",
+            "paper. Not a hope of one. A",
+            "paper.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_courtyard_lines_3",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Somewhere above, a window",
+            "closes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_room_lines_1",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Room 4.12. A bed, a desk",
+            "under the window, a chair, a",
+            "wardrobe with a swollen"
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "door."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"The desk faces the wall so",
+            "the window cannot distract",
+            "you.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_room_lines_2",
+      "speaker": "zander",
+      "pages": [
+        {
+          "speaker": "zander",
+          "lines": [
+            "\"I can turn it.\""
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"You can. You will not.\""
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He squares the last box to",
+            "the wall with his foot."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_room_lines_3",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"I built this. Every door",
+            "you walk through, I paid for",
+            "it.\""
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* The radiator ticks. It",
+            "stops while he is speaking."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "\"Do not embarrass me in",
+            "front of people who matter.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_room_lines_4",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He leaves. The door does",
+            "not quite close.",
+            "* On the desk, a card in his"
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "hand: MONTE FIORE, 4.12."
+          ]
+        },
+        {
+          "speaker": "zander",
+          "lines": [
+            "\"Right.\""
           ]
         }
       ]

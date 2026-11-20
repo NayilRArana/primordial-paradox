@@ -798,7 +798,11 @@ def map_row(tiles, grid, layout):
         "spawns": {"start": {"x": 15, "y": 21}, "from_room": {"x": 5, "y": 6}},
         "triggers": [
             {"x": 5, "y": 5, "kind": "map", "id": "wessex_lane_montefiore",
-             "spawn": "from_court", "once": False, "condition": ""}
+             "spawn": "from_court", "once": False, "condition": ""},
+            # The walk onto the lawn: the second beat of the intro. s1_courtyard_play is written by
+            # tools/wire_s1_approach.py; the map only names the scene and where it starts.
+            {"x": 15, "y": 10, "kind": "scene", "id": "s1_courtyard_play",
+             "once": True, "condition": ""}
         ],
         "actors": [],
     }
@@ -891,17 +895,22 @@ def add_room_exit(text):
     if not match:
         raise SystemExit("data/maps/all.json has no wessex_lane_montefiore room to give an exit")
     block = match.group(1)
-    if '"from_court"' in block and '"wessex_lane_montefiore_court"' in block:
-        return text
+    rows = []
+    if '"from_court"' not in block:
+        rows.append('        {\n          "x": 7,\n          "y": 14,\n          "kind": "map",\n'
+                    '          "id": "wessex_lane_montefiore_court",\n          "spawn": "from_room",\n'
+                    '          "once": false,\n          "condition": ""\n        }')
+    if '"s1_room_play"' not in block:
+        rows.append('        {\n          "x": 7,\n          "y": 12,\n          "kind": "scene",\n'
+                    '          "id": "s1_room_play",\n          "once": true,\n          "condition": ""\n        }')
     new_block = block.replace(
         '"spawns": {\n        "start": {\n          "x": 7,\n          "y": 13\n        }\n      }',
         '"spawns": {\n        "start": {\n          "x": 7,\n          "y": 13\n        },\n'
         '        "from_court": {\n          "x": 7,\n          "y": 13\n        }\n      }')
-    trigger = ('        {\n          "x": 7,\n          "y": 14,\n          "kind": "map",\n'
-               '          "id": "wessex_lane_montefiore_court",\n          "spawn": "from_room",\n'
-               '          "once": false,\n          "condition": ""\n        }\n      ]')
-    # Append the door after the last trigger row, keeping the existing rows untouched.
-    new_block = re.sub(r'(\n        \}\n      \])', "\n        },\n" + trigger, new_block, count=1)
+    if rows:
+        # Append the missing rows after the last trigger row, keeping the existing rows untouched.
+        new_block = re.sub(r'(\n        \}\n      \])', "\n        },\n" + ",\n".join(rows) + "\n      ]",
+                           new_block, count=1)
     return text[:match.start()] + new_block + text[match.end():]
 
 

@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
-"""wire_s1_approach.py: the courtyard intro, as data.
+"""wire_s1_approach.py: the intro's words, as data.
 
-Card PP-INTRO (t_def3d8fc). The scene the run opens with, and its three pages of narration, are this card's own words,
-so they are written here rather than merged out of authoring\\: the authored S1 move-in stays a dormant draft until
-PP-SCENES-WIRE merges it (tools\\sync_data.py keeps authoring\\ out of the build for exactly that reason, and
-tests\\test_scenes_s1_s3.py refuses a draft whose flags collide with the live ones).
+Card PP-INTRO (t_def3d8fc). Three beats on three maps: the street outside the gate, the lawn between the wings, and
+room 4.12. The lines are the ones posted on the card, unchanged in wording. The box's own limits (28 characters a line,
+3 lines a page, 3 pages a box, spec 05) decide how they are cut: a sentence the card wrote as one line becomes the
+lines the box can show, and a beat that needs more than nine lines becomes more than one box, played in order.
 
-What this writes, all idempotent and all byte spliced so the rest of each registry keeps its formatting:
+What this tool does NOT own: the maps. `tools/make_wessex_court.py` writes the courtyard row and the two scene
+triggers that point at `s1_courtyard_play` and `s1_room_play`, so the ids here and the trigger ids there are one
+agreement. The opening pair lives in `game/scripts/pp_config/pp_config.gml`:
 
-    data/scenes/all.json      the s1_approach row: the courtyard map, the arrival tile, fade in, wait, say, end
-    data/dialogue/all.json    the s1_courtyard row: three pages, three lines each, 28 characters a line
-    pp_config.gml             PP_NEW_GAME_MAP is the courtyard and PP_NEW_GAME_SCENE names the scene, so the run
-                              opens where the story opens instead of on the ship's deck
+    #macro PP_NEW_GAME_MAP "wessex_lane_montefiore_court"
+    #macro PP_NEW_GAME_SCENE "s1_approach"
 
-The scene is also the check on the map: a start tile that a wall has swallowed fails tests\\test_wessex_court.py.
-
-Usage:
-    python tools/wire_s1_approach.py            write, and print what changed
-    python tools/wire_s1_approach.py --check    exit 1 when the data is stale
+`--check` compares the committed files only. `output/` is gitignored and must never enter the comparison, or the
+check is green here and red in a clean checkout.
 """
-
 from __future__ import annotations
 
 import io
@@ -29,97 +25,196 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CARD = "PP-INTRO (t_def3d8fc)"
-COURT_MAP = "wessex_lane_montefiore_court"
-
 SCENES = os.path.join(ROOT, "data", "scenes", "all.json")
 DIALOGUE = os.path.join(ROOT, "data", "dialogue", "all.json")
-CONFIG = os.path.join(ROOT, "game", "scripts", "pp_config", "pp_config.gml")
 
-APPROACH_SCENE = {
-    "id": "s1_approach",
-    "name": "S1 APPROACH: the courtyard outside Montefiore, Wessex Lane",
-    "map": COURT_MAP,
-    "start": {"x": 15, "y": 21},
-    "commands": [
-        {"cmd": "fade", "mode": "in"},
-        {"cmd": "wait", "steps": 18},
-        {"cmd": "say", "id": "s1_courtyard"},
-        {"cmd": "end"},
+WIDTH = 28
+LINES_PER_PAGE = 3
+PAGES_PER_ROW = 3
+
+# The card's three beats, in card order. Narration keeps the asterisk the card's text carries; speech is quoted,
+# which is how every other row reads.
+BLOCKS = {
+    "s1_approach_lines": [
+        ("narrator", ["* Wessex Lane. Two wings of red brick, a lawn, a bike rack with one bike missing a wheel.",
+                      "* A man is standing at the gate with a box he has not put down."]),
+        ("konrad", ['"Montefiore. Fourth block. You are in the small room."']),
+        ("zander", ['"The letter said the room with the desk under the window."']),
+        ("konrad", ['"I wrote the letter. I asked for the small one."']),
+        ("narrator", ["* He lifts the second box without being asked, and does not hand it over."]),
+        ("konrad", ['"Your brother had a first from Cambridge by your age."',
+                    '"You will not be the second disappointment in this family."']),
+        ("narrator", ["* He walks in without looking back to see whether you follow."]),
+    ],
+    "s1_courtyard_lines": [
+        ("narrator", ["* A square of lawn between two wings. Bins. A door marked LAUNDRY."]),
+        ("konrad", ['"Eight hours a day. I will know the hours you keep."']),
+        ("zander", ['"I have a timetable."']),
+        ("konrad", ['"You have a timetable I have seen."']),
+        ("narrator", ["* He does not raise his voice. That is the part that lands."]),
+        ("konrad", ['"Second year you will have a paper. Not a hope of one. A paper."']),
+        ("narrator", ["* Somewhere above, a window closes."]),
+    ],
+    "s1_room_lines": [
+        ("narrator", ["* Room 4.12. A bed, a desk under the window, a chair, a wardrobe with a swollen door."]),
+        ("konrad", ['"The desk faces the wall so the window cannot distract you."']),
+        ("zander", ['"I can turn it."']),
+        ("konrad", ['"You can. You will not."']),
+        ("narrator", ["* He squares the last box to the wall with his foot."]),
+        ("konrad", ['"I built this. Every door you walk through, I paid for it."']),
+        ("narrator", ["* The radiator ticks. It stops while he is speaking."]),
+        ("konrad", ['"Do not embarrass me in front of people who matter."']),
+        ("narrator", ["* He leaves. The door does not quite close.",
+                      "* On the desk, a card in his hand: MONTE FIORE, 4.12."]),
+        ("zander", ['"Right."']),
     ],
 }
 
-APPROACH_DIALOGUE = {
-    "id": "s1_courtyard",
-    "speaker": "narrator",
-    "pages": [
-        {"speaker": "narrator", "lines": ["* Montefiore. Block C.", "* Four floors of brick.",
-                                          "* NO BALL GAMES."]},
-        {"speaker": "narrator", "lines": ["* The tarmac is soft.", "* Two vans, one family.",
-                                          "* Everybody looks down."]},
-        {"speaker": "zander", "lines": ["* \"Room seven.\"", "* \"Third floor.\"", "* \"One lift.\""]},
-    ],
-}
+RETIRED_DIALOGUE = ("s1_courtyard", "s1_approach_lines", "s1_courtyard_lines", "s1_room_lines")
 
 
 def read(path):
-    with io.open(path, "r", encoding="utf-8-sig") as handle:
+    with io.open(path, encoding="utf-8", newline="") as handle:
         return handle.read()
 
 
-def write(path, text):
-    with io.open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(text)
+def wrap(line, width=WIDTH):
+    """The box holds 28 characters on a line, so a sentence the card wrote as one line is cut where the box can show
+    it. Words are kept whole; nothing is reworded."""
+    if len(line) <= width:
+        return [line]
+    out, current = [], ""
+    for word in line.split(" "):
+        candidate = word if not current else current + " " + word
+        if len(candidate) <= width:
+            current = candidate
+        else:
+            if current:
+                out.append(current)
+            current = word
+    if current:
+        out.append(current)
+    return out
 
 
-def upsert(text, row):
-    """Replace the row with this id, or append it before the closing bracket. Text, not a json round trip: these
-    registries are hand formatted and a re-dump would rewrite every line of a file this card does not own."""
-    block = "\n".join("    " + line for line in json.dumps(row, indent=2, ensure_ascii=False).splitlines())
-    key_line = '"id": %s,' % json.dumps(row["id"])
-    if key_line in text:
-        pattern = re.compile(r'\n    \{\n      ' + re.escape(key_line) + r'.*?\n    \}', re.S)
-        match = pattern.search(text)
-        if not match:
-            raise SystemExit("found %s but could not read its block" % row["id"])
-        return text[:match.start(0)] + "\n" + block + text[match.end(0):]
+def pages_for(pages):
+    """One page per speaker turn, at most three lines a page and three pages a box (spec 05)."""
+    turns, current, speaker = [], [], None
+    for speaker_name, lines in pages:
+        for line in lines:
+            for piece in wrap(line):
+                if speaker_name != speaker or len(current) == LINES_PER_PAGE:
+                    if current:
+                        turns.append((speaker, current))
+                    current, speaker = [], speaker_name
+                current.append(piece)
+    if current:
+        turns.append((speaker, current))
+    boxes, group = [], []
+    for speaker_name, lines in turns:
+        group.append({"speaker": speaker_name, "lines": lines})
+        if len(group) == PAGES_PER_ROW:
+            boxes.append(group)
+            group = []
+    if group:
+        boxes.append(group)
+    return boxes
+
+
+def dialogue_rows(prefix):
+    rows = []
+    for index, box in enumerate(pages_for(BLOCKS[prefix]), start=1):
+        rows.append({"id": "%s_%d" % (prefix, index), "speaker": box[0]["speaker"], "pages": box})
+    return rows
+
+
+def scene_rows():
+    beats = [
+        ("s1_approach", "S1 APPROACH: the gate outside Montefiore, Wessex Lane",
+         "wessex_lane_montefiore_court", 15, 21, "s1_approach_lines", True),
+        ("s1_courtyard_play", "S1 COURTYARD: the lawn between the wings",
+         "wessex_lane_montefiore_court", 15, 10, "s1_courtyard_lines", False),
+        ("s1_room_play", "S1 ROOM: 4.12, Montefiore",
+         "wessex_lane_montefiore", 7, 12, "s1_room_lines", False),
+    ]
+    out = []
+    for scene_id, name, map_id, x, y, prefix, fade in beats:
+        commands = []
+        if fade:
+            commands.extend([{"cmd": "fade", "mode": "in"}, {"cmd": "wait", "steps": 18}])
+        for row in dialogue_rows(prefix):
+            commands.append({"cmd": "say", "id": row["id"]})
+        commands.append({"cmd": "end"})
+        out.append({"id": scene_id, "name": name, "map": map_id, "start": {"x": x, "y": y},
+                    "commands": commands})
+    return out
+
+
+def block_text(row, indent):
+    body = json.dumps(row, indent=2, ensure_ascii=False)
+    return "\n".join(indent + line for line in body.splitlines())
+
+
+def upsert(text, key, row):
+    """Replace the row with this id in place, or append it before the array's close. Text, not re-serialisation:
+    the file's formatting is shared with every other lane and a full rewrite would move all of it."""
+    ident = json.dumps(row["id"])
+    pattern = re.compile(r'\n    \{\n      "id": %s,.*?\n    \}' % re.escape(ident), re.S)
+    body = block_text(row, "    ")
+    match = pattern.search(text)
+    if match:
+        return text[:match.start()] + "\n" + body + text[match.end():]
     end = text.rfind("\n  ]")
     if end < 0:
-        raise SystemExit("no closing array bracket to splice before")
-    return text[:end] + ",\n" + block + text[end:]
+        raise SystemExit("%s has no closing %s array" % (key, key))
+    return text[:end] + ",\n" + body + text[end:]
 
 
-def config_text(text):
-    text = text.replace('#macro PP_NEW_GAME_MAP "southampton_town_quay"', '#macro PP_NEW_GAME_MAP "%s"' % COURT_MAP)
-    if "#macro PP_NEW_GAME_SCENE" not in text:
-        text = re.sub(r'(#macro PP_NEW_GAME_SPAWN "[^"]*"\n)',
-                      lambda m: m.group(1) +
-                      '/// Card ' + CARD + ': the walk up the courtyard is the first thing the run says, so the new\n'
-                      '/// game request names it here rather than leaving the player to find the door in silence.\n'
-                      '#macro PP_NEW_GAME_SCENE "s1_approach"\n', text, count=1)
-    return text
+def drop(text, dialogue_id):
+    ident = json.dumps(dialogue_id)
+    pattern = re.compile(r',\n    \{\n      "id": %s,.*?\n    \}' % re.escape(ident), re.S)
+    return pattern.sub("", text, count=1)
 
 
 def main():
     check = "--check" in sys.argv
-    jobs = []
-    for path, row in ((SCENES, APPROACH_SCENE), (DIALOGUE, APPROACH_DIALOGUE)):
-        old = read(path)
-        jobs.append((path, old, upsert(old, row)))
-    old_config = read(CONFIG)
-    jobs.append((CONFIG, old_config, config_text(old_config)))
+    text_dialogue = read(DIALOGUE)
+    text_scenes = read(SCENES)
+
+    rows = []
+    for prefix in BLOCKS:
+        rows.extend(dialogue_rows(prefix))
+
+    new_dialogue = text_dialogue
+    for dialogue_id in RETIRED_DIALOGUE:
+        new_dialogue = drop(new_dialogue, dialogue_id)
+    for row in rows:
+        new_dialogue = upsert(new_dialogue, "dialogue", row)
+
+    new_scenes = text_scenes
+    scenes = scene_rows()
+    for row in scenes:
+        new_scenes = upsert(new_scenes, "scenes", row)
+
+    json.loads(new_dialogue)
+    json.loads(new_scenes)
 
     if check:
-        stale = [os.path.relpath(path, ROOT) for path, old, new in jobs if old != new]
+        stale = []
+        if new_dialogue != text_dialogue:
+            stale.append("data/dialogue/all.json")
+        if new_scenes != text_scenes:
+            stale.append("data/scenes/all.json")
         print("STALE: " + ", ".join(stale) if stale else "the S1 approach is current")
         return 1 if stale else 0
 
-    for path, old, new in jobs:
-        if old != new:
-            write(path, new)
-            print("wrote %s" % os.path.relpath(path, ROOT))
-    print("wire_s1_approach: scene %s on %s, dialogue %s, new game scene %s"
-          % (APPROACH_SCENE["id"], COURT_MAP, APPROACH_DIALOGUE["id"], "s1_approach"))
+    if new_dialogue != text_dialogue:
+        with io.open(DIALOGUE, "w", encoding="utf-8", newline="") as handle:
+            handle.write(new_dialogue)
+    if new_scenes != text_scenes:
+        with io.open(SCENES, "w", encoding="utf-8", newline="") as handle:
+            handle.write(new_scenes)
+    print("wire_s1_approach: %d dialogue rows, %d scenes" % (len(rows), len(scenes)))
     return 0
 
 

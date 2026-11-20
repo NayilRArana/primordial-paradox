@@ -882,7 +882,7 @@
     },
     {
       "id": "s1_approach",
-      "name": "S1 APPROACH: the courtyard outside Montefiore, Wessex Lane",
+      "name": "S1 APPROACH: the gate outside Montefiore, Wessex Lane",
       "map": "wessex_lane_montefiore_court",
       "start": {
         "x": 15,
@@ -899,7 +899,75 @@
         },
         {
           "cmd": "say",
-          "id": "s1_courtyard"
+          "id": "s1_approach_lines_1"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_approach_lines_2"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_approach_lines_3"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_approach_lines_4"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "s1_courtyard_play",
+      "name": "S1 COURTYARD: the lawn between the wings",
+      "map": "wessex_lane_montefiore_court",
+      "start": {
+        "x": 15,
+        "y": 10
+      },
+      "commands": [
+        {
+          "cmd": "say",
+          "id": "s1_courtyard_lines_1"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_courtyard_lines_2"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_courtyard_lines_3"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "s1_room_play",
+      "name": "S1 ROOM: 4.12, Montefiore",
+      "map": "wessex_lane_montefiore",
+      "start": {
+        "x": 7,
+        "y": 12
+      },
+      "commands": [
+        {
+          "cmd": "say",
+          "id": "s1_room_lines_1"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_room_lines_2"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_room_lines_3"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_room_lines_4"
         },
         {
           "cmd": "end"

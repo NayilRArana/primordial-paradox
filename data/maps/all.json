@@ -1090,6 +1090,14 @@
           "spawn": "from_room",
           "once": false,
           "condition": ""
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "kind": "scene",
+          "id": "s1_room_play",
+          "once": true,
+          "condition": ""
         }
       ]
     },
@@ -1371,6 +1379,14 @@
           "id": "wessex_lane_montefiore",
           "spawn": "from_court",
           "once": false,
+          "condition": ""
+        },
+        {
+          "x": 15,
+          "y": 10,
+          "kind": "scene",
+          "id": "s1_courtyard_play",
+          "once": true,
           "condition": ""
         }
       ],

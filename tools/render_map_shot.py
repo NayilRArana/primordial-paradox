@@ -53,6 +53,12 @@ def load(path):
 
 
 def classes_for(tileset):
+    if tileset == "halls_tiles":
+        # The halls sheet has no class file: the map's own tiles grid is already a grid of the sheet's characters, so
+        # the sidecar's character field is the whole mapping, and every cell is a ground cell on the sheet's 8 columns.
+        sidecar = load(os.path.join(HALLS, "halls_tiles.json"))
+        return {row["character"]: {"index": row["index"], "plane": "ground", "under": -1}
+                for row in sidecar["tiles"]}
     entry = SETS.get(tileset)
     if not entry or not entry[0]:
         return {}
