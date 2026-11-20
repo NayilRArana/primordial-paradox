@@ -243,6 +243,25 @@ function pp_world_step_event(_world, _kind) {
     return true;
 }
 
+/// The feet, in one place (card t_5abdc28d). Both walks the state machine runs, the free walk and a scene's rail,
+/// count distance into the SAME `step_px`, and this helper turns that distance into step events: one event per
+/// PP_FOOTSTEP_PX travelled, with the remainder kept for the next frame. Shared on purpose, because two copies of a
+/// cadence rule is how a walk ends up one and a half footsteps a tile. One counter also means a handoff between the
+/// two walks cannot double a step or drop one: the phase crosses the handoff instead of restarting on it.
+/// Returns the number of events it published, which is the number a cadence check reads.
+function pp_world_emit_steps(_world, _hero, _dist) {
+    if (!is_struct(_world) || !is_struct(_hero)) return 0;
+    if (!variable_struct_exists(_hero, "step_px")) return 0;
+    if (_dist <= 0) return 0;
+    _hero.step_px += _dist;
+    var _n = 0;
+    while (_hero.step_px >= PP_FOOTSTEP_PX) {
+        _hero.step_px -= PP_FOOTSTEP_PX;
+        if (pp_world_step_event(_world, "footstep")) _n += 1;
+    }
+    return _n;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // The field's d-pad routing (card t_bba01b96)
 //
@@ -375,15 +394,12 @@ function pp_world_free_step(_world) {
     // pushed into a corner keeps both feet planted, and a runner cycles at the speed he is actually covering.
     _hero.walk_px += _dist;
     _hero.walk_anim = floor(_hero.walk_px / PP_WALK_FRAME_PX) mod 2;
-    _hero.step_px += _dist;
-    if (_hero.step_px >= PP_FOOTSTEP_PX) {
-        _hero.step_px -= PP_FOOTSTEP_PX;
-        // Card t_bba01b96: a step boundary is a SIGNAL, not a sound. The walk says a step happened and the audio
-        // layer decides what that sounds like (pp_audio_walk_events, called once per step from obj_pp_game). Before
-        // this, the walk started the cue itself, so the one module that owns the mix was the one module the walk
-        // could not go through.
-        pp_world_step_event(_world, "footstep");
-    }
+    // Card t_bba01b96: a step boundary is a SIGNAL, not a sound. The walk says a step happened and the audio
+    // layer decides what that sounds like (pp_audio_walk_events, called once per step from obj_pp_game). Before
+    // this, the walk started the cue itself, so the one module that owns the mix was the one module the walk
+    // could not go through. Card t_5abdc28d: the counting lives in pp_world_emit_steps, which the rail move below
+    // also calls, so both walks share one counter and one cadence.
+    pp_world_emit_steps(_world, _hero, _dist);
     pp_world_sync_tile(_hero);
     return true;
 }
@@ -435,9 +451,10 @@ function pp_world_start_move(_world, _tx, _ty, _steps_per_tile) {
         _hero.dir_x = 0;
         _hero.dir_y = (_sy > 0) ? 1 : -1;
     }
-    // Card SFX-WIRE: a tile move shows two walk frames, so one footstep per move is one every second frame.
-    // Card t_bba01b96: emitted as a step event, not played here, for the same reason pp_world_free_step emits.
-    pp_world_step_event(_world, "footstep");
+    // Card t_bba01b96 emitted one step event here, at the rail's start, and pp_world_move_step published nothing:
+    // a five tile scene crossing therefore played ONE footstep for all five tiles (card t_5abdc28d, the dropped
+    // steps). The rail now counts its steps by the pixels it actually walks, in pp_world_move_step, so its cadence
+    // is the free walk's cadence and a long crossing is heard for as long as it lasts.
     _hero.from_x = _hero.px;
     _hero.from_y = _hero.py;
     _hero.to_x = _tx * PP_TILE;
@@ -455,6 +472,10 @@ function pp_world_start_move(_world, _tx, _ty, _steps_per_tile) {
 function pp_world_move_step(_world) {
     var _hero = _world.hero;
     if (!_hero.moving) return;
+    // The pixels he covers this step are what the feet count (card t_5abdc28d): the rail used to fire one event for
+    // the whole move, so a scene that walks him five tiles was heard once.
+    var _px0 = _hero.px;
+    var _py0 = _hero.py;
     _hero.steps += 1;
     _hero.walking = true;
     _hero.walk_anim = floor(_hero.steps / 4) mod 2;
@@ -467,6 +488,9 @@ function pp_world_move_step(_world) {
         _hero.walk_anim = 0;
         _hero.steps = _hero.total;
         pp_world_sync_tile(_hero);
+        // The landing step is counted before the hatch, so the tile he arrives on and the step that brought him
+        // there are one moment in the queue.
+        pp_world_emit_steps(_world, _hero, point_distance(_px0, _py0, _hero.px, _hero.py));
         // Card SFX-WIRE: a hatch is a tile, not a trigger, so the sound fires when the hero lands on one.
         var _kind = pp_map_tile_kind(_world.map, _hero.tx, _hero.ty);
         if (string_pos("hatch", _kind) > 0) pp_audio_play("door_hatch");
@@ -474,6 +498,7 @@ function pp_world_move_step(_world) {
     }
     _hero.px = floor(lerp(_hero.from_x, _hero.to_x, _t));
     _hero.py = floor(lerp(_hero.from_y, _hero.to_y, _t));
+    pp_world_emit_steps(_world, _hero, point_distance(_px0, _py0, _hero.px, _hero.py));
 }
 
 /// Ask for a whole screen flash (card t_531bc76c): N frames of the frame flooded in one role the room's palette set

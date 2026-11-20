@@ -585,7 +585,10 @@ def test_the_walk_cycle_and_the_tile_are_read_from_the_distance_and_the_feet():
     cycle = function_body(OVERWORLD_GML, "pp_world_free_step")
     assert "_hero.walk_px += _dist" in cycle, cycle
     assert "PP_WALK_FRAME_PX" in cycle, "the cycle is not timed to distance walked"
-    assert "PP_FOOTSTEP_PX" in cycle, "the footstep is no longer counted in pixels"
+    assert "pp_world_emit_steps(_world, _hero, _dist)" in cycle, (
+        "the footstep is no longer counted in pixels: card t_5abdc28d moved the counting into pp_world_emit_steps")
+    feet = function_body(OVERWORLD_GML, "pp_world_emit_steps")
+    assert "PP_FOOTSTEP_PX" in feet, "the shared counter does not charge the footstep in pixels"
     sync = function_body(OVERWORLD_GML, "pp_world_sync_tile")
     assert "pp_world_tile_at(_hero.px, _hero.py)" in sync, sync
     tile = function_body(OVERWORLD_GML, "pp_world_tile_at")

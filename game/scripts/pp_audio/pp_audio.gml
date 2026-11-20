@@ -805,9 +805,9 @@ function pp_audio_play_theme(_a) {
     return false;
 }
 
-/// Ask for an effect by name. Returns true when a sound was played, false when the cue is silent because its sound
-/// has not arrived yet. Every request is recorded and every play writes one log line, so a scripted run can be
-/// read back and checked cue by cue.
+/// Ask for an effect by name at PP_AUDIO_GAIN_SFX, the one level the mix keeps for effects; without it the engine's own
+/// default of 1.0 is the level, above what spec 12 declares (card t_5abdc28d). Returns true when a sound was played,
+/// false when its sound has not arrived; every play writes one log line, so a scripted run can be read cue by cue.
 function pp_audio_play(_cue) {
     if (!is_struct(global.pp)) return false;
     var _a = pp_audio_state();
@@ -838,7 +838,7 @@ function pp_audio_play(_cue) {
         _a.silent += 1;
         return false;
     }
-    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, false);
+    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, false, PP_AUDIO_GAIN_SFX);
     _a.played += 1;
     show_debug_message("PP audio: " + string(_cue) + " played, instance " + string(_inst));
     return true;
