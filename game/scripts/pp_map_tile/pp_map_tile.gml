@@ -567,6 +567,9 @@ function pp_map_tile_set_for_room(_room_palette) {
     // Card PP-INTRO: the two S1 sets, for a map that names them by room palette without a tileset field.
     if (_id == "halls_day") return PP_TILE_SET_HALLS;
     if (_id == "halls_court_day") return PP_TILE_SET_WESSEX_COURT;
+    // Card t_16be17dc: the car park's own set draws the same sheet, so a row that names the palette and no tileset
+    // still gets the Wessex table instead of the ship's.
+    if (_id == "halls_carpark_day") return PP_TILE_SET_WESSEX_COURT;
     return PP_TILE_SET_SHIP;
 }
 

@@ -131,6 +131,18 @@ def test_the_car_park_generator_is_current():
         "data/room_palettes.json is stale against tools/make_car_park.py; run it"
 
 
+def test_the_car_park_set_resolves_the_wessex_tile_table():
+    """The room palette id is what `pp_map_tile_set_for_room` keys on when a row names no sheet, so a set of its own
+    needs its own branch: without one, a row that names only the palette would draw the ship's tiles."""
+    text = read_text("game/scripts/pp_map_tile/pp_map_tile.gml")
+    start = text.index("function pp_map_tile_set_for_room")
+    body = text[start:text.index("\n}", start)]
+    assert 'if (_id == "%s") return PP_TILE_SET_WESSEX_COURT;' % park.ROOM_PALETTE in body, \
+        "the car park's set has no tile table branch, so a row without a tileset field would draw the ship's tiles"
+    # The room's own row names the sheet, so the branch is a fallback and not the path this row takes.
+    assert maps()[park.MAP_ID]["tileset"] == court.SHEET_NAME
+
+
 def test_the_bays_and_the_lane_are_walkable_and_the_walls_are_not():
     row = maps()[park.MAP_ID]
     for name, spawn in row["spawns"].items():
