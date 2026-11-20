@@ -32,11 +32,10 @@ CC BY-SA 2.0. Only their colours were measured; no pixel of either is in this sh
 | `moss_3` | $1B | #00a844 | the lit leaf |
 | `paper` | $20 | #f8f8f8 | window frames, white paint, the sign plate |
 | `sea_1` | $0C | #004058 | the deep shade: joints, glass in shadow |
-| `sea_3` | $21 | #3cbcfc | the sky in a window |
-| `sea_4` | $31 | #a4e4fc | the lit glass of the entrance |
+| `sea_3` | $21 | #3cbcfc | the sky in the glass of a window |
 | `stone_2` | $08 | #503000 | the mortar and the dark wood |
 
-The sheet spends 15 of the 25 colours a screen may carry (spec 13).
+The sheet spends 14 of the 25 colours a screen may carry (spec 13).
 
 ## The tiles
 
@@ -59,7 +58,7 @@ The sheet spends 15 of the 25 colours a screen may carry (spec 13).
 | 14 | `e` | `tree_1` | above | yes | `moss_2` `moss_3` `stone_2` |
 | 15 | `f` | `eave_0` | ground | yes | `grey_4` `grey_5` `paper` |
 | 16 | `g` | `brick_wall_1` | ground | yes | `blood_3` `blood_4` `stone_2` |
-| 17 | `h` | `brick_window_0` | ground | yes | `blood_3` `paper` `sea_4` |
+| 17 | `h` | `brick_window_0` | ground | yes | `blood_3` `paper` `sea_3` |
 | 18 | `i` | `brick_wall_2` | ground | yes | `blood_3` `blood_4` `stone_2` |
 | 19 | `j` | `entrance_door_1` | ground | no | `gold_4` `paper` `sea_1` |
 | 20 | `k` | `brick_window_1` | ground | yes | `blood_3` `paper` `sea_3` |

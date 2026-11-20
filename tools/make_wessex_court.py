@@ -42,7 +42,7 @@ Outputs:
     assets/tiles/wessex_court/wessex_court_tiles.png   the copy the class file points at
     data/tile_classes_wessex_court.json                glyph, name, solid, plane, under, per tile
     data/maps/all.json                                 the wessex_lane_montefiore_court row
-    data/room_palettes.json                            the halls_court_day set, appended
+    data/room_palettes.json                            the halls_court_day set, spliced by id (other sets kept)
     game/scripts/pp_map_tile/pp_map_tile.gml           the WESSEX-COURT-ROWS block
     output/wessex_court/frame_1x.png                   the whole map, composited, 1x
     output/wessex_court/frame_3x.png                   the same at 3x
@@ -87,10 +87,15 @@ END = "// WESSEX-COURT-ROWS END"
 
 W, H = 32, 24
 
-# The 2C02 entries this sheet spends, sixteen of them, which is the per screen cap (spec 13). A role name
-# resolves to one entry, and the pair is written into the manifest so a reader audits the bridge instead
-# of trusting it. Entries are the ones make_style_b_places.py and make_quay_tiles.py already use, plus
-# the three greens the site's own hedges and lawns measured.
+# The 2C02 entries this sheet spends, fifteen of them, which is the per screen cap (spec 13) minus the two roles the
+# room palette set declares beyond the drawing (`text` and `dim`). A role name resolves to one entry, and the pair is
+# written into the manifest so a reader audits the bridge instead of trusting it. Entries are the ones
+# make_style_b_places.py and make_quay_tiles.py already use, plus the greens the site's own hedges and lawns measured.
+#
+# Card t_16be17dc: `sea_4` used to be a sixteenth entry, the pale glass of the second window variant, and it was the
+# one entry no other part of the sheet reached. The set cannot carry fifteen sheet colours plus `text` and `dim`
+# without going over the cap, so the pale glass is gone and the second window variant is drawn as a transom instead
+# (see brick_window): one glass tone, two window tiles, one entry free for `dim`.
 ROLE = {
     "ink": 15,        # $0F #000000, the shared backdrop
     "paper": 32,      # $20 #f8f8f8, window frames, white paint, the sign plate
@@ -99,7 +104,6 @@ ROLE = {
     "grey_5": 16,     # $10 #bcbcbc, the lit concrete and the kerb
     "sea_1": 12,      # $0C #004058, the deep shade: joints, glass in shadow, wet edges
     "sea_3": 33,      # $21 #3cbcfc, the sky in a window
-    "sea_4": 49,      # $31 #a4e4fc, the lit glass
     "blood_3": 7,     # $07 #881400, the dark brick and the sign border
     "blood_4": 23,    # $17 #e45c10, the brick face
     "stone_2": 8,     # $08 #503000, the mortar, dark wood, a bin base
@@ -218,12 +222,21 @@ def brick(v):
 
 
 def brick_window(v):
+    """A window in the brick front: a dark reveal, a white frame, the sky in the glass, and two mullions.
+
+    The two variants differ by the transom across the glass rather than by a second glass tone. Card t_16be17dc: the
+    pale glass `sea_4` was the one colour of the sheet no other glyph reached, so it was the colour that had to go for
+    the room set to carry `text` and `dim` inside the 16 cap. Variant 1 is the plain window and is what the car park's
+    own positions hash to, so its picture is unchanged; variant 0 gains the transom that keeps it a distinct tile.
+    """
     g = cell()
     box(g, 0, 0, 15, 15, "blood_3")
     box(g, 2, 2, 13, 13, "paper")
-    box(g, 4, 4, 11, 11, "sea_3" if v else "sea_4")
+    box(g, 4, 4, 11, 11, "sea_3")
     vline(g, 7, 4, 11, "paper")
     vline(g, 8, 4, 11, "paper")
+    if not v:
+        hline(g, 7, 4, 11, "paper")
     return g
 
 
@@ -809,27 +822,47 @@ def map_row(tiles, grid, layout):
 
 
 def palette_entries(used):
-    """The room palette set: exactly the roles the sheet spends, in declaration order, so the set and the sheet cannot
-    disagree about a colour. A role the drawing never used would be a colour the set claims and the map never spends.
+    """The room palette set this tool owns: exactly the roles the sheet spends, in declaration order, so the set and
+    the sheet cannot disagree about a colour, plus the two roles the set must carry without drawing them.
 
-    Card PP-CUTSCENE-REAL (t_83c3840b): one role is declared beyond the sheet, `text`. The halls_car_park room in this
-    same set is the first room in it with a dialogue box, and a set that does not declare text draws the box's words as
-    PP_COLOUR_MISSING. It is not a sheet colour (the sheet paints no words), so it stays out of the indices below.
+    Card PP-CUTSCENE-REAL (t_83c3840b): `text`. A set that does not name it draws a dialogue box's words as
+    PP_COLOUR_MISSING, and this set serves rooms that say lines.
+
+    Card t_16be17dc: `dim`. `pp_map_kind_colour` draws the door and hatch fallback in it, and appearance only resolves
+    if EVERY set names it, so every set carries it. Neither `text` nor `dim` is a sheet colour (the sheet paints no
+    words and no fallback), so neither is in the map's `palette_indices`; declaring them is what the cap is spent on,
+    and it is why the sheet itself now spends fifteen entries instead of sixteen.
     """
     roles = [role for role in ROLE if role in set(used)]
-    # Card PP-CUTSCENE-REAL (t_83c3840b): `text` is declared beyond the sheet. The car park shares this set and its
-    # dialogue box draws in the shared text role; without the name the box draws PP_COLOUR_MISSING. It is not a sheet
-    # colour, so it stays out of the indices below. 15 sheet colours plus text is 16, the screen cap (spec 13): `dim`,
-    # which the door and hatch drawing also asks for, cannot be added on top, so the car park's door still draws it as
-    # PP_COLOUR_MISSING and the fix is a set of its own with two sheet roles fewer (a card of its own).
-    if "text" not in roles:
-        roles.append("text")
+    for extra in ("text", "dim"):
+        if extra not in roles:
+            roles.append(extra)
     return [
         {"id": ROOM_PALETTE,
          "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens "
                  "of hedge and lawn, the lit glass of the entrance and the gold of its sign",
          "roles": roles}
     ]
+
+
+def splice_sets(text, entries):
+    """Replace each set this tool owns by id and leave every set it does not own byte for byte alone.
+
+    Card t_16be17dc: `halls_carpark_day` lives in the same file and is written by `tools/make_car_park.py`. A writer
+    that rebuilt the list would delete it, and the car park's row would then name a set the file no longer carries, so
+    the splice is per id. The last three lines are the guard: a text that lost a set it did not write is refused
+    rather than written, because a `--check` that has quietly deleted another room's colours is worse than a divergence.
+    """
+    owned = set(entry["id"] for entry in entries)
+    had = re.findall(r'\n      "id": "([a-z0-9_]+)"', text)
+    out = text
+    for entry in entries:
+        out = splice_set(out, entry)
+    now = set(re.findall(r'\n      "id": "([a-z0-9_]+)"', out))
+    lost = sorted(set_id for set_id in had if set_id not in owned and set_id not in now)
+    if lost:
+        raise SystemExit("the palette splice lost sets it does not own: %s" % ", ".join(lost))
+    return out
 
 
 def page_text(tiles, used):
@@ -859,8 +892,8 @@ def page_text(tiles, used):
         "ink": "the shared backdrop $0F", "paper": "window frames, white paint, the sign plate",
         "grey_3": "the tarmac, 93.3 percent of the photograph's ground band",
         "grey_4": "concrete in shadow", "grey_5": "lit concrete and the kerb",
-        "sea_1": "the deep shade: joints, glass in shadow", "sea_3": "the sky in a window",
-        "sea_4": "the lit glass of the entrance", "blood_3": "the dark brick around a window",
+        "sea_1": "the deep shade: joints, glass in shadow", "sea_3": "the sky in the glass of a window",
+        "blood_3": "the dark brick around a window",
         "blood_4": "the brick face, 17.3 percent of the building band of the photograph",
         "stone_2": "the mortar and the dark wood", "moss_1": "hedge shadow and the bin body",
         "moss_2": "the lawn", "moss_3": "the lit leaf", "gold_2": "painted metal",
@@ -983,7 +1016,7 @@ def main():
     text_rooms = read(ROOMS)
     new_maps = splice_room(text_maps, MAP_ID, room)
     new_maps = add_room_exit(new_maps)
-    new_rooms = splice_set(text_rooms, palette_entries(used)[0])
+    new_rooms = splice_sets(text_rooms, palette_entries(used))
     new_gml = splice_block(text_gml, gml_block(tiles), BEGIN, END)
     new_gml = splice_block(new_gml, halls_block(), "// HALLS-ROWS BEGIN", "// HALLS-ROWS END")
 

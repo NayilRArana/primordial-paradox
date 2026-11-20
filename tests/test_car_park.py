@@ -2,8 +2,8 @@
 
 The card asks for four things this file can prove from the data alone:
 
-1. a car park beside the halls that reads as one, drawn at the shipped scale in the shipped style, with no new art
-   and no new palette,
+1. a car park beside the halls that reads as one, drawn at the shipped scale in the shipped style, with no new art and
+   a palette set measured from its own cells rather than borrowed,
 2. a cold boot to control with no input, which is the intro playing to its end on its own holds,
 3. the intro's beats in the card's order, with a cut to black that reaches black and a merge that is not silent,
 4. the quay arriving after the car park, and control handed to the player there.
@@ -83,25 +83,52 @@ def test_the_car_park_spends_no_art_the_sheet_does_not_carry():
         "the car park carries a legend of its own; one sheet means one legend"
 
 
-def test_the_car_park_spends_no_new_palette():
+def test_the_car_park_has_its_own_set_inside_the_cap():
+    """Card t_16be17dc: the room names a set of its own, that set answers every role the room draws, and it fits.
+
+    The courtyard's set is spent on the courtyard's sheet colours, so `text` and `dim` cannot both ride on it. This
+    room's set is measured from this room's own cells: every role the cells paint, plus the two roles a set has to
+    answer without drawing them. The picture is still the courtyard's, so no new art, but the colours are this room's.
+    """
     row = maps()[park.MAP_ID]
     yard = maps()[court.MAP_ID]
     assert row["tileset"] == yard["tileset"], "the car park draws from a different sheet"
-    assert row["room_palette"] == yard["room_palette"], \
-        "the car park claims room palette %r; the courtyard's colours are %r" % (row["room_palette"], yard["room_palette"])
-    assert row["palette_indices"] == yard["palette_indices"], "the car park spends a different set of roles"
+    assert row["tile_legend"] == yard["tile_legend"], "one sheet means one legend"
+
+    sets = {entry["id"]: entry for entry in read_json("data/room_palettes.json")["sets"]}
+    assert row["room_palette"] == park.ROOM_PALETTE, \
+        "the car park names %r, and its own set is %r" % (row["room_palette"], park.ROOM_PALETTE)
+    assert row["room_palette"] in sets, "the car park names a set the palette file does not carry"
+    roles = sets[row["room_palette"]]["roles"]
+    assert len(roles) <= 16, "the car park's set declares %d roles, the cap is 16" % len(roles)
+    for role in ("text", "dim"):
+        assert role in roles, "the car park's set does not declare %r, so the room draws it as PP_COLOUR_MISSING" % role
+
+    # Every role the room's own cells paint is in the set, and every sheet role the set names is a role it paints.
+    spent = park.roles_spent(park.load_layout())
+    assert spent <= set(roles), "the room paints %s, which its set does not declare" % sorted(spent - set(roles))
+    assert set(roles) - spent == {"text", "dim"}, \
+        "the set claims %s, which the room's cells never paint" % sorted(set(roles) - spent - {"text", "dim"})
+    assert row["palette_indices"] == sorted({court.ROLE[role] for role in roles if role in court.ROLE}), \
+        "the row's palette_indices are not what its own set resolves to"
     assert row["music"] == park.MUSIC
 
 
 def test_the_car_park_generator_is_current():
-    """The committed row is exactly what the tool writes, which is what --check compares in the build's own words."""
+    """The committed row and set are exactly what the tool writes, which is what --check compares in the build's words."""
     layout = park.load_layout()
     index, by_glyph = park.sheet_index()
     grid, collision, _missing = park.paint(layout, index, by_glyph)
-    room = park.map_row(grid, collision)
+    spent = park.roles_spent(layout)
+    room = park.map_row(grid, collision, spent)
     rebuilt = json.loads(court.splice_room(read_text("data/maps/all.json"), park.MAP_ID, room))
     assert rebuilt == read_json("data/maps/all.json"), \
         "data/maps/all.json is stale against tools/make_car_park.py; run it"
+
+    entry = park.palette_entry(spent)
+    rebuilt_palette = json.loads(court.splice_sets(read_text("data/room_palettes.json"), [entry]))
+    assert rebuilt_palette == read_json("data/room_palettes.json"), \
+        "data/room_palettes.json is stale against tools/make_car_park.py; run it"
 
 
 def test_the_bays_and_the_lane_are_walkable_and_the_walls_are_not():

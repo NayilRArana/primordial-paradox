@@ -4,14 +4,23 @@
 Card PP-CUTSCENE-REAL (t_83c3840b). B1, B2 and B3 happen in a car park beside the halls, so the intro needs a
 room that reads as one in the same overworld style the rest of Primordial Paradox ships in. It is drawn with the
 S1 sheet that already exists (`game/sprites_src/env/halls/wessex_court_tiles.png`, painted by
-`tools/make_wessex_court.py`), so the tile scale, the palette set and the 2C02 colour discipline are not a second
-set of decisions: this tool paints the same 22 glyphs with the same painters, at the same 16 px tile, in the same
-room set `halls_court_day`.
+`tools/make_wessex_court.py`), so the tile scale and the 2C02 colour discipline are not a second set of decisions:
+this tool paints the same 22 glyphs with the same painters, at the same 16 px tile.
+
+Card t_16be17dc: the room has a palette set of its own, `halls_carpark_day`, and it is measured rather than copied.
+The courtyard's set was spent on the courtyard's sheet colours, and a set can only carry sixteen names, so `text`
+(the dialogue box) and `dim` (the door and hatch fallback) could not both fit beside fifteen of them. `dim` has to be
+in every set, because `pp_map_kind_colour` draws the door fallback in it, so the sheet gave up `sea_4`: the pale glass
+no glyph but the window reached. The sheet now spends fourteen colours, this room's cells paint fourteen of them, and
+both sets hold fourteen sheet roles plus `text` and `dim`: sixteen names, exactly the cap. The two sets read the same
+today, which is a measurement and not a copy: each is generated from its own room's drawing, so tomorrow's added glyph
+moves the set of the room that paints it and leaves the other room's cap alone.
 
 What this tool owns:
 
     tools/halls_car_park_layout.txt               the authored layout (created once, then read)
     data/maps/all.json                            the `halls_car_park` row
+    data/room_palettes.json                       the `halls_carpark_day` set, spliced by id (others kept)
     output/halls_car_park/frame_1x.png            the whole room composited, 1x (preview, gitignored)
     output/halls_car_park/frame_3x.png            the same at 3x (preview, gitignored)
 
@@ -46,8 +55,15 @@ MAP_NAME = "B1 CAR PARK: Montefiore Halls reception forecourt"
 W, H = court.W, court.H          # 32 x 24, the same room size and tile scale as the courtyard
 LAYOUT = os.path.join(HERE, "halls_car_park_layout.txt")
 MAPS = os.path.join(ROOT, "data", "maps", "all.json")
+ROOMS = os.path.join(ROOT, "data", "room_palettes.json")
 PREVIEW_DIR = os.path.join(ROOT, "output", "halls_car_park")
 CARD = "PP-CUTSCENE-REAL (t_83c3840b)"
+
+# Card t_16be17dc: the room's own palette set, apart from the courtyard's `halls_court_day`. The roles are measured from
+# this room's cells, not copied from the courtyard, and the two non drawing roles are the ones every set must answer.
+ROOM_PALETTE = "halls_carpark_day"
+SET_NOTE = ("the reception forecourt in daylight: brick and the grey of tarmac, paving and roof, the two greens of "
+            "the lawn and the hedge and the gold of the entrance, plus text for the box and dim for the door edges")
 
 # The room's music. PP-02 is the drive cue (London to Southampton), which is the music the two of them were in
 # the car to, and a car park is the end of that drive. The engine and the doors are effects, not music.
@@ -194,9 +210,41 @@ def paint(layout, index, by_glyph):
     return grid, collision, missing
 
 
-def map_row(grid, collision):
+def roles_spent(layout):
+    """Every role this room's own cells paint, measured from the painters rather than assumed from the courtyard's set.
+
+    Card t_16be17dc: this is the measurement the room's palette set is built from. A role the room never paints would
+    be a colour its set claims and its picture never spends; a role it paints and its set does not name draws
+    PP_COLOUR_MISSING. Measuring the painters instead of copying the courtyard's list keeps both out.
+    """
+    spent = set()
+    for y, line in enumerate(layout):
+        for x, glyph in enumerate(line):
+            variants = court.VARIANT_CHANCE[glyph]
+            variant = court.hsh(x, y, 1) % variants if variants > 1 else 0
+            g = court.PAINTER[glyph](variant)
+            spent |= {c for row in g for c in row if c}
+    return spent
+
+
+def palette_entry(spent):
+    """The room's own palette set: the roles its cells paint, in the sheet's declaration order, plus `text` and `dim`.
+
+    `text` is the dialogue box's ink and `dim` is the door and hatch fallback's colour; neither is a role the drawing
+    paints, and both have to be named or the room draws them as PP_COLOUR_MISSING. Sixteen names at most, which is the
+    cap (spec 13), and this set reaches sixteen exactly.
+    """
+    roles = [role for role in court.ROLE if role in spent]
+    for extra in ("text", "dim"):
+        if extra not in roles:
+            roles.append(extra)
+    return {"id": ROOM_PALETTE, "note": SET_NOTE, "roles": roles}
+
+
+def map_row(grid, collision, spent):
     # The legend is the shipped sheet's own: character to class name, exactly as the courtyard row carries it,
-    # because both rooms draw the same 35 tiles from the same class file.
+    # because both rooms draw the same tiles from the same class file. The colours are this room's, though: the set it
+    # names is its own and the indices are the entries that set resolves to, which is what the palette rule compares.
     court_row = [m for m in json.loads(read(MAPS))["maps"] if m["id"] == court.MAP_ID][0]
     return {
         "id": MAP_ID,
@@ -204,12 +252,12 @@ def map_row(grid, collision):
         "width": W,
         "height": H,
         "tileset": court.SHEET_NAME,
-        "room_palette": court.ROOM_PALETTE,
+        "room_palette": ROOM_PALETTE,
         "music": MUSIC,
         "tile_legend": dict(court_row["tile_legend"]),
         "tiles": grid,
         "collision": collision,
-        "palette_indices": list(court_row["palette_indices"]),
+        "palette_indices": sorted({court.ROLE[role] for role in spent if role in court.ROLE}),
         "spawns": {"start": dict(SPAWN_START), "from_reception": dict(SPAWN_DOOR)},
         "triggers": [],
         "actors": [],
@@ -238,15 +286,24 @@ def main():
     layout = load_layout()
     index, by_glyph = sheet_index()
     grid, collision, missing = paint(layout, index, by_glyph)
-    room = map_row(grid, collision)
+    spent = roles_spent(layout)
+    room = map_row(grid, collision, spent)
+    entry = palette_entry(spent)
 
     text_maps = read(MAPS)
     new_maps = court.splice_room(text_maps, MAP_ID, room)
     json.loads(new_maps)
+    text_rooms = read(ROOMS)
+    new_rooms = court.splice_sets(text_rooms, [entry])
+    json.loads(new_rooms)
 
     if check:
-        stale = new_maps != text_maps
-        print("STALE: data/maps/all.json" if stale else "the car park row is current")
+        stale = []
+        if new_maps != text_maps:
+            stale.append("data/maps/all.json")
+        if new_rooms != text_rooms:
+            stale.append("data/room_palettes.json")
+        print("STALE: " + ", ".join(stale) if stale else "the car park row and set are current")
         return 1 if stale else 0
 
     write = {}
@@ -254,6 +311,8 @@ def main():
         write[LAYOUT] = "\n".join(layout) + "\n"
     if new_maps != text_maps:
         write[MAPS] = new_maps
+    if new_rooms != text_rooms:
+        write[ROOMS] = new_rooms
     for path, body in write.items():
         with io.open(path, "w", encoding="utf-8", newline="") as handle:
             handle.write(body)
@@ -264,6 +323,8 @@ def main():
           % (MAP_ID, W, H, walkable, W * H, len(set("".join(grid)))))
     print("make_car_park: spawns start %d,%d and from_reception %d,%d, music %s"
           % (SPAWN_START["x"], SPAWN_START["y"], SPAWN_DOOR["x"], SPAWN_DOOR["y"], MUSIC))
+    print("make_car_park: room set %s, %d sheet roles plus text and dim, %d palette indices"
+          % (ROOM_PALETTE, len(entry["roles"]) - 2, len(room["palette_indices"])))
     for glyph, variant, x, y, alt in missing:
         print("make_car_park: glyph %r variant %d at %d,%d is not on the sheet, drew variant %d"
               % (glyph, variant, x, y, alt))

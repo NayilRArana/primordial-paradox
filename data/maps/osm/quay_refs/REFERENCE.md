@@ -36,13 +36,15 @@ The car park is **not** an OSM rasterisation, and it does not pretend to be one.
   reception at the front of the block, an apron in front of it, the bays in front of that, one exit lane at the
   west end, and no through traffic.
 * Drawn by: `tools/make_car_park.py`, which paints the same 22 glyphs with the same painters as the courtyard
-  (`tools/make_wessex_court.py`), at the same 16 px tile, in the same room set, `halls_court_day`. Every cell is
+  (`tools/make_wessex_court.py`), at the same 16 px tile, in a room set of its own, `halls_carpark_day`. Every cell is
   matched by pixels against the 35 tiles `game/sprites_src/env/halls/wessex_court_tiles.png` already holds, so the
-  room carries no new art, no new palette decision and no second cut of the sheet. The layout is
-  `tools/halls_car_park_layout.txt`.
-* Colour: the room set is the courtyard's, and the courtyard's colour basis is the Montefiore photograph measured
-  in `wessex_refs/REFERENCE.md` (brick against grey concrete and grey sky, nothing saturated). Nothing new was
-  measured for this room, because it spends no colour the courtyard does not.
+  room carries no new art and no second cut of the sheet. The layout is `tools/halls_car_park_layout.txt`.
+* Colour: the room's entries are the courtyard's, and the courtyard's colour basis is the Montefiore photograph
+  measured in `wessex_refs/REFERENCE.md` (brick against grey concrete and grey sky, nothing saturated). Nothing new was
+  measured for this room. Its set is its own because the courtyard's set was spent on the sheet's colours: this room's
+  cells paint fourteen of them, so `halls_carpark_day` is fourteen sheet roles plus `text` for the dialogue box and
+  `dim` for the door edges, sixteen names, inside the sixteen colour cap (card t_16be17dc). It spends no `sea_4`, and
+  the sheet no longer spends it either.
 * Not used: no pixel is copied, cropped, traced or resampled from any photograph or map image. The extract is read
   for order, the room is drawn from rectangles in a Python tool, and `tests/test_car_park.py` refuses a map row
   whose cells are not the shipped sheet's own tiles.

@@ -1358,8 +1358,7 @@
         32,
         33,
         40,
-        45,
-        49
+        45
       ],
       "spawns": {
         "start": {
@@ -1398,7 +1397,7 @@
       "width": 32,
       "height": 24,
       "tileset": "wessex_court_tiles",
-      "room_palette": "halls_court_day",
+      "room_palette": "halls_carpark_day",
       "music": "PP-02",
       "tile_legend": {
         "0": "wall",
@@ -1503,8 +1502,7 @@
         32,
         33,
         40,
-        45,
-        49
+        45
       ],
       "spawns": {
         "start": {
