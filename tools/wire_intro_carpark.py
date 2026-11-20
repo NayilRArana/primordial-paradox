@@ -157,7 +157,10 @@ def scene_rows():
         {"cmd": "move", "actor": "konrad", "dir": "down", "tiles": 4},
         {"cmd": "sfx", "id": "door_hatch"},
         {"cmd": "ambience", "id": "car_engine_loop", "gain": 0.26},
+        # B5: the cut to black, and a hold on it, because a cut that is replaced by the next scene's fade in on the
+        # next frame is a flash of black rather than a cut.
         {"cmd": "fade", "mode": "out", "steps": 1},
+        {"cmd": "wait", "steps": 45},
         {"cmd": "ambience", "stop": True},
         {"cmd": "end"},
     ]

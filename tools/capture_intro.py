@@ -69,20 +69,25 @@ FPS = 8
 SHOWN_FPS = 30
 
 # Each beat is the log line the game writes when the beat happens, and how far after it to take the still. The
-# offset is measured from the line's own arrival, so a slower machine moves the still with the beat.
+# offset is measured from the line's own arrival, so a slower machine moves the still with the beat. `nth` picks a
+# repeated line: the car park cuts to black twice, and B2 is the first cut while B5 is the second.
 BEATS = [
-    ("b1", "PP audio: ambience park_ambient loop started", 1.2,
-     "B1 the car park: the engine off, the breeze, the two of them by the bays"),
-    ("b3", "PP say: c_urien_call", 1.2,
-     "B3 back outside: Urien calls from the door, Zander answers him"),
-    ("b4", "PP audio: ambience car_engine_loop loop started", 1.5,
-     "B4 the drive out: the car again, the lane, the rain"),
-    ("b6", "PP audio: ambience water_quay loop started", 2.0,
-     "B6 the quay: the hurricane, the water, the two of them on the arrival street"),
-    ("b7", "PP audio: merge_swell played", 0.35,
-     "B7 the merge: Konrad's sprite walking into Zander's"),
-    ("b8", "PP scene: s0_quay end", 1.0,
-     "B8 control: the merge done, the player on the quay"),
+    {"id": "b1", "needle": "PP audio: ambience park_ambient loop started", "after": 1.2,
+     "why": "B1 the car park: the engine off, the breeze, the two of them by the bays"},
+    {"id": "b2", "needle": "PP scene: cut out at s0_carpark", "after": 1.0,
+     "why": "B2 the cut to black, held"},
+    {"id": "b3", "needle": "PP say: c_urien_call", "after": 1.2,
+     "why": "B3 back outside: Urien calls from the door, Zander answers him"},
+    {"id": "b4", "needle": "PP audio: ambience car_engine_loop loop started", "after": 1.5,
+     "why": "B4 the drive out: the car again, the lane, the rain"},
+    {"id": "b5", "needle": "PP scene: cut out at s0_carpark", "nth": 2, "after": 0.45,
+     "why": "B5 the second cut to black, held"},
+    {"id": "b6", "needle": "PP audio: ambience water_quay loop started", "after": 2.0,
+     "why": "B6 the quay: the hurricane, the water, the two of them on the arrival street"},
+    {"id": "b7", "needle": "PP audio: merge_swell played", "after": -0.6,
+     "why": "B7 the merge: Konrad's sprite one tile from Zander's, the frame before they overlap"},
+    {"id": "b8", "needle": "PP scene: s0_quay end", "after": 1.0,
+     "why": "B8 control: the merge done, the player on the quay"},
 ]
 
 TITLE_KEYS = [("enter", 2.6), ("enter", 3.4)]   # PRESS START, then NEW GAME
@@ -231,6 +236,8 @@ def main():
     rect = None
     pressed = []
     beats = {}
+    transcript = []
+    seen_counts = {}
     try:
         window = ct.find_window(lambda hwnd, pid, title, visible, rect: pid == process.pid, 25.0)
         if window is None:
@@ -261,13 +268,25 @@ def main():
                     print("key %s at %.1f s: %s" % (name, elapsed, ok))
             lines, offset = read_new(game_log, offset)
             for line in lines:
-                for name, needle, after, _why in BEATS:
-                    if name not in beats and needle in line:
-                        beats[name] = {"at": round(elapsed, 2), "line": line, "after": after}
-                        print("beat %s at %.1f s: %s" % (name, elapsed, line))
+                # The game's own log has no clock. The capture has one, so every line is stamped on the way past and
+                # the transcript written at the end is what "each beat with a timestamp" means here.
+                transcript.append((round(elapsed, 2), line))
+                # Count each needle once per line, not once per beat: two beats can watch the same line (the first
+                # cut and the second), and a per beat counter would let the second fire on the first cut's line.
+                for needle in {beat["needle"] for beat in BEATS if beat["needle"] in line}:
+                    seen_counts[needle] = seen_counts.get(needle, 0) + 1
+                for beat in BEATS:
+                    if beat["id"] in beats:
+                        continue
+                    if beat["needle"] not in line:
+                        continue
+                    if seen_counts.get(beat["needle"], 0) != beat.get("nth", 1):
+                        continue
+                    beats[beat["id"]] = {"at": round(elapsed, 2), "line": line, "after": beat["after"]}
+                    print("beat %s at %.1f s: %s" % (beat["id"], elapsed, line))
             if elapsed >= args.seconds:
                 break
-            if all(name in beats for name, _n, _a, _w in BEATS) and elapsed > max(b["at"] for b in beats.values()) + 2.5:
+            if all(beat["id"] in beats for beat in BEATS) and elapsed > max(b["at"] for b in beats.values()) + 2.5:
                 break
             time.sleep(0.1)
         stop.set()
@@ -307,37 +326,46 @@ def main():
                "keys": [{"key": k, "at": round(at, 2), "sent": ok} for k, at, ok in pressed],
                "beats": {}, "stills": {}}
     stills_ok = True
-    for name, _needle, _after, why in BEATS:
-        beat = beats.get(name)
-        if not beat:
+    for beat in BEATS:
+        got = beats.get(beat["id"])
+        if not got:
             continue
-        wanted = t_zero + beat["at"] + beat["after"]
+        wanted = t_zero + got["at"] + beat["after"]
         nearest = min(frames, key=lambda item: abs(item[1] - wanted))
-        path = os.path.join(OUT_DIR, "intro-%s_%s.png" % (stamp, name))
-        try:
-            os.replace(nearest[2], path)
-        except OSError:
-            shutil.copyfile(nearest[2], path)
+        path = os.path.join(OUT_DIR, "intro-%s_%s.png" % (stamp, beat["id"]))
+        # A copy, never a move: two beats can name the same frame (the cut and the beat after it sit close), and a
+        # move takes the file the second still needs.
+        shutil.copyfile(nearest[2], path)
         at = nearest[1] - t_zero
-        receipt["stills"][name] = {"path": path, "frame": nearest[0], "at": round(at, 2), "why": why}
-        beat["frame"] = nearest[0]
-        print("still %s from frame %d at %.2f s: %s" % (name, nearest[0], at, path))
+        receipt["stills"][beat["id"]] = {"path": path, "frame": nearest[0], "at": round(at, 2), "why": beat["why"]}
+        got["frame"] = nearest[0]
+        print("still %s from frame %d at %.2f s: %s" % (beat["id"], nearest[0], at, path))
         if not (os.path.isfile(path) and os.path.getsize(path) > 1000):
             stills_ok = False
-            print("still %s is empty" % name)
+            print("still %s is empty" % beat["id"])
     receipt["beats"] = beats
+
+    transcript_path = os.path.join(OUT_DIR, "intro-%s.log" % stamp)
+    with io.open(transcript_path, "w", encoding="utf-8") as handle:
+        handle.write("# the game's run log, stamped by tools/capture_intro.py at the moment each line arrived\n")
+        handle.write("# card %s, recording %s, seconds are from the first copied frame\n" % (CARD, stamp))
+        handle.write("# beats: %s\n" % ", ".join("%s=%.2fs" % (k, v["at"]) for k, v in sorted(beats.items())))
+        for at, line in transcript:
+            handle.write("%8.2f  %s\n" % (at, line))
+    receipt["transcript"] = transcript_path
+    print("transcript %s (%d lines)" % (transcript_path, len(transcript)))
 
     receipt_path = os.path.join(OUT_DIR, "intro-%s.json" % stamp)
     with io.open(receipt_path, "w", encoding="utf-8") as handle:
         json.dump(receipt, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
 
-    missing = [name for name, _n, _a, _w in BEATS if name not in beats]
+    missing = [beat["id"] for beat in BEATS if beat["id"] not in beats]
     print("")
     print("recorded %s (%.1f MB, %d frames)" % (video, os.path.getsize(video) / (1024.0 * 1024.0), len(frames)))
-    for name, _needle, _after, why in BEATS:
-        beat = beats.get(name)
-        print("  %s %s" % (name, ("%.1f s  %s" % (beat["at"], why)) if beat else "MISSING"))
+    for beat in BEATS:
+        got = beats.get(beat["id"])
+        print("  %s %s" % (beat["id"], ("%.1f s  %s" % (got["at"], beat["why"])) if got else "MISSING"))
     print("receipt %s" % receipt_path)
     if missing:
         print("these beats were not seen in the log: %s" % ", ".join(missing))

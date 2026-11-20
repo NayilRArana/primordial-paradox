@@ -49,12 +49,12 @@ The car park is **not** an OSM rasterisation, and it does not pretend to be one.
 
 ## What is in this folder
 
-| file | what it is |
-|---|---|
-| `REFERENCE.md` | this page |
-| `../southampton_town_quay_base.json` | the OSM traced room, ODbL 1.0 (in `data/maps/osm/`, not in this folder, as the Wessex extract is) |
-| `../southampton_town_quay.json` | the v2 redraw the game loads |
-| `../wessex_lane_montefiore_area.json` | the halls site extract the car park's order comes from |
+| file | bytes | what it is |
+|---|---|---|
+| `REFERENCE.md` | 4,389 | this page |
+| `../southampton_town_quay_base.json` | 8,981 | the OSM traced room, OpenStreetMap contributors, ODbL 1.0 (in `data/maps/osm/`, not in this folder, as the Wessex extract is) |
+| `../southampton_town_quay.json` | 22,523 | the v2 redraw the game loads |
+| `../wessex_lane_montefiore_area.json` | 658,973 | the halls site extract the car park's order comes from, OpenStreetMap contributors, ODbL 1.0 |
 
 The car park's own row is `halls_car_park` in `data/maps/all.json`; its generator, layout and preview live beside
 the courtyard's in `tools/` and `output/`.
