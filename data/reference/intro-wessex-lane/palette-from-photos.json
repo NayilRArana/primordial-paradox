@@ -1,0 +1,387 @@
+{
+ "source": "Measured from the three photographs photos.json records, 12 colour median cut plus a 3 by 3 region mean per photograph; the sampler is the one CREDITS.md describes",
+ "licence": "The photographs are CC BY-SA 2.0 or CC BY-SA 3.0 as each entry's own licence field says; these are measurements of them, not copied pixels",
+ "photos": {
+ "photo-03.jpg": {
+  "title": "File:Montefiore halls of residence - geograph.org.uk - 1974863.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg",
+  "licence": "CC BY-SA 2.0",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/profile/3176\">Hugh Venables</a>\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg#P170\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+  "dominant": [
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "share_pct": 16.77
+   },
+   {
+    "hex": "#54575A",
+    "rgb": [
+     84,
+     87,
+     90
+    ],
+    "share_pct": 12.46
+   },
+   {
+    "hex": "#222421",
+    "rgb": [
+     34,
+     36,
+     33
+    ],
+    "share_pct": 11.27
+   },
+   {
+    "hex": "#656466",
+    "rgb": [
+     101,
+     100,
+     102
+    ],
+    "share_pct": 10.89
+   },
+   {
+    "hex": "#635E5D",
+    "rgb": [
+     99,
+     94,
+     93
+    ],
+    "share_pct": 10.88
+   },
+   {
+    "hex": "#47413F",
+    "rgb": [
+     71,
+     65,
+     63
+    ],
+    "share_pct": 10.8
+   },
+   {
+    "hex": "#C58961",
+    "rgb": [
+     197,
+     137,
+     97
+    ],
+    "share_pct": 7.28
+   },
+   {
+    "hex": "#7F7B76",
+    "rgb": [
+     127,
+     123,
+     118
+    ],
+    "share_pct": 6.18
+   },
+   {
+    "hex": "#6A6C6E",
+    "rgb": [
+     106,
+     108,
+     110
+    ],
+    "share_pct": 6.07
+   },
+   {
+    "hex": "#FCFFFF",
+    "rgb": [
+     252,
+     255,
+     255
+    ],
+    "share_pct": 4.41
+   },
+   {
+    "hex": "#E0DEDB",
+    "rgb": [
+     224,
+     222,
+     219
+    ],
+    "share_pct": 2.37
+   },
+   {
+    "hex": "#FFFFFE",
+    "rgb": [
+     255,
+     255,
+     254
+    ],
+    "share_pct": 0.61
+   }
+  ],
+  "regions_3x3": {
+   "r0c0": "#E2E2E1",
+   "r0c1": "#F1EEEC",
+   "r0c2": "#BB9881",
+   "r1c0": "#464B4B",
+   "r1c1": "#635F5A",
+   "r1c2": "#544C48",
+   "r2c0": "#585B5E",
+   "r2c1": "#5E5E5F",
+   "r2c2": "#615F61"
+  }
+ },
+ "photo-05.jpg": {
+  "title": "File:Montefiore House 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Montefiore_House_3.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/User:Supposed\" class=\"extiw\" title=\"wikipedia:User:Supposed\">Supposed</a> at <a href=\"https://en.wikipedia.org/wiki/\" class=\"extiw\" title=\"wikipedia:\">English Wikipedia</a>",
+  "dominant": [
+   {
+    "hex": "#DCDEF3",
+    "rgb": [
+     220,
+     222,
+     243
+    ],
+    "share_pct": 12.32
+   },
+   {
+    "hex": "#92857F",
+    "rgb": [
+     146,
+     133,
+     127
+    ],
+    "share_pct": 11.64
+   },
+   {
+    "hex": "#4C3023",
+    "rgb": [
+     76,
+     48,
+     35
+    ],
+    "share_pct": 11.25
+   },
+   {
+    "hex": "#282114",
+    "rgb": [
+     40,
+     33,
+     20
+    ],
+    "share_pct": 11.05
+   },
+   {
+    "hex": "#847A75",
+    "rgb": [
+     132,
+     122,
+     117
+    ],
+    "share_pct": 10.09
+   },
+   {
+    "hex": "#8B817C",
+    "rgb": [
+     139,
+     129,
+     124
+    ],
+    "share_pct": 8.14
+   },
+   {
+    "hex": "#62402D",
+    "rgb": [
+     98,
+     64,
+     45
+    ],
+    "share_pct": 7.99
+   },
+   {
+    "hex": "#786D67",
+    "rgb": [
+     120,
+     109,
+     103
+    ],
+    "share_pct": 7.37
+   },
+   {
+    "hex": "#4C3F34",
+    "rgb": [
+     76,
+     63,
+     52
+    ],
+    "share_pct": 6.91
+   },
+   {
+    "hex": "#F0F1FC",
+    "rgb": [
+     240,
+     241,
+     252
+    ],
+    "share_pct": 6.38
+   },
+   {
+    "hex": "#655549",
+    "rgb": [
+     101,
+     85,
+     73
+    ],
+    "share_pct": 5.05
+   },
+   {
+    "hex": "#B7B2B9",
+    "rgb": [
+     183,
+     178,
+     185
+    ],
+    "share_pct": 1.81
+   }
+  ],
+  "regions_3x3": {
+   "r0c0": "#A59EAB",
+   "r0c1": "#A0979E",
+   "r0c2": "#ABA1A2",
+   "r1c0": "#483B2F",
+   "r1c1": "#5A4536",
+   "r1c2": "#645244",
+   "r2c0": "#655C54",
+   "r2c1": "#837974",
+   "r2c2": "#918780"
+  }
+ },
+ "photo-07.jpg": {
+  "title": "File:Wessex Lane Halls from Skybus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wessex_Lane_Halls_from_Skybus.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Severecci&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Severecci (page does not exist)\">Severecci</a>",
+  "dominant": [
+   {
+    "hex": "#50514D",
+    "rgb": [
+     80,
+     81,
+     77
+    ],
+    "share_pct": 12.49
+   },
+   {
+    "hex": "#67715C",
+    "rgb": [
+     103,
+     113,
+     92
+    ],
+    "share_pct": 12.34
+   },
+   {
+    "hex": "#24222B",
+    "rgb": [
+     36,
+     34,
+     43
+    ],
+    "share_pct": 9.38
+   },
+   {
+    "hex": "#695964",
+    "rgb": [
+     105,
+     89,
+     100
+    ],
+    "share_pct": 9.36
+   },
+   {
+    "hex": "#393A39",
+    "rgb": [
+     57,
+     58,
+     57
+    ],
+    "share_pct": 9.17
+   },
+   {
+    "hex": "#80747E",
+    "rgb": [
+     128,
+     116,
+     126
+    ],
+    "share_pct": 8.52
+   },
+   {
+    "hex": "#A88A9D",
+    "rgb": [
+     168,
+     138,
+     157
+    ],
+    "share_pct": 7.56
+   },
+   {
+    "hex": "#9A788D",
+    "rgb": [
+     154,
+     120,
+     141
+    ],
+    "share_pct": 7.32
+   },
+   {
+    "hex": "#414B3E",
+    "rgb": [
+     65,
+     75,
+     62
+    ],
+    "share_pct": 7.12
+   },
+   {
+    "hex": "#AD9AA0",
+    "rgb": [
+     173,
+     154,
+     160
+    ],
+    "share_pct": 6.8
+   },
+   {
+    "hex": "#CFC1C7",
+    "rgb": [
+     207,
+     193,
+     199
+    ],
+    "share_pct": 5.38
+   },
+   {
+    "hex": "#86877B",
+    "rgb": [
+     134,
+     135,
+     123
+    ],
+    "share_pct": 4.56
+   }
+  ],
+  "regions_3x3": {
+   "r0c0": "#887D8D",
+   "r0c1": "#867988",
+   "r0c2": "#7F7981",
+   "r1c0": "#6C636B",
+   "r1c1": "#82727D",
+   "r1c2": "#857F80",
+   "r2c0": "#40392F",
+   "r2c1": "#4B483A",
+   "r2c2": "#4C523C"
+  }
+ }
+}
+}

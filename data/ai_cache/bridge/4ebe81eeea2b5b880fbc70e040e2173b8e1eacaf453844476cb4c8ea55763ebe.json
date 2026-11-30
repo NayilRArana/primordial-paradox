@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "I WRITE WHAT YOU TELL ME.",
+      "NO NAME MEANS NO PASS."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-27T22:45:49Z",
+  "key": "4ebe81eeea2b5b880fbc70e040e2173b8e1eacaf453844476cb4c8ea55763ebe",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 34,
+    "player_sha256": "af56cbceb8b8af8bd34f49abe864753db232d4bdef1ed3fb3ad9a866691b1ace",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ddb94fda0edc6d46db05de7c53330e8098e09d6f75d45dcca80ec82a30c20895",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:067823e51a1fd885:2626 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"effects_reviewed\": 5, \"issues\": [{\"effect\": \"tipsy\", \"problem\": \"Triple slow stacking: speed_multiplier 50%, arena_move 50%, and turn_order_penalty all do the same thing, making it a total lockout in dodge arena. 3 turns is long for a crowd-control debuff from a consumable (warm_lager) and enemy_attack.\", \"fix\": \"Pick one slow: keep speed/turn-order, drop arena_move to 75% or remove it. Reduce to 2 turns, or make warm_lager self-only with a benefit to offset.\"}, {\"effect\": \"high\", \"problem\": \"50% command_swap with a 5-command pool is pure RNG frustration, not strategy - FIGHT becoming ITEM wastes a turn and an item. No cure listed, and 3 turns at 50% means ~1.5 forced wrong commands per infliction, too swingy for a dodge arena boss.\", \"fix\": \"Lower to 25-30%, swap only to adjacent/similar commands (FIGHT<->POWER, TALK<->SPARE), never ITEM. Add a cure (e.g. builders_tea or sobering item) and reduce to 2 turns.\"}, {\"effect\": \"hungover\", \"problem\": \"Useless: 1 HP x 5 turns = 5 HP total, and can_kill:false means it does nothing at low HP. Curing it with builders_tea costs more than the damage it prevents, so no player will ever use the cure.\", \"fix\": \"Make tick scale (% max HP, e.g. 3-5%) or remove can_kill:false and raise to 2-3 HP. Shorten to 3 turns. Make builders_tea cheap/common or also cure Tipsy/High so the cure is worth it.\"}, {\"effect\": \"snow\", \"problem\": \"Massively overpowered: actions_per_turn:2 for 2 turns with refresh stacking and no cost/cooldown. Triple_espresso becomes a guaranteed double-DPS win button. Self-only is good, but still dominates every other consumable.\", \"fix\": \"Add a downside: HP drain per extra action, accuracy/Speed penalty, or 1 extra action only on the first turn. Increase espresso cost/cooldown, reduce duration to 1-2 turns but block refresh while active, or limit to non-FIGHT commands.\"}, {\"effect\": \"charm\", \"problem\": \"Naming/theme mismatch and wasted duration: name Charm but inflict_line says 'overwhelmed' - reads like a different effect. Duration 2 turns is meaningless if it only skips the next attack, and refresh stacking wastes a second application. Applied_by lynx_africa/molly_item is unclear/confusing.\", \"fix\": \"Rename to Overwhelmed or change line to '* {target} is Charmed.' Make duration 1 (next attack only) and stacking 'ignore' if already active. Clarify which skills/items apply it and add a resistance for bosses.\"}], \"balance_score\": 4, \"most_fun\": \"high\", \"least_fun\": \"hungover\"}",
+    "usage": {
+      "completion_tokens": 876,
+      "completion_tokens_details": {
+        "reasoning_tokens": 213
+      },
+      "prompt_tokens": 821,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1697
+    }
+  }
+}

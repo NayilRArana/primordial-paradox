@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "314c97e5d202505f0454155ea474d69e85b71e38ef6e3b8480d3eda43c2dc9be",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:19Z",
+  "request": {
+    "image_bytes": 533,
+    "image_sha256": "33a0d969ec8e4425a20965881f8e7a84eb9114f08628dc3221bf533bb410955e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 3, \"read\": 6, \"charm\": 5, \"problems\": [\"Right slime's dome and left slime's body use smooth green-to-yellow vertical gradients across ~6+ shades, which NES flat palette cannot render\", \"Outer silhouettes of both slimes show soft anti-aliased green/black fringe pixels instead of crisp 1px hand-placed NES outlines\", \"Large right slime exceeds 4 colours per 8x8 tile - dark green, mid green, light green, yellow-green, white highlight, black outline and eye all in overlapping tiles\", \"Eyes and highlights on both slimes are blurred glowing blobs rather than distinct 2-4 pixel NES sprites, making faces muddy at 256x240 scale\", \"Right slime is ~3x the left slime with identical shape and texture, giving it a copy-pasted AI-generated proportion with no tile-based variation or dithering\"], \"best_feature\": \"Two distinct slime silhouettes against black read instantly as enemies and the limited green-on-black palette concept is charmingly simple\"}",
+    "usage": {
+      "completion_tokens": 350,
+      "completion_tokens_details": {
+        "reasoning_tokens": 113
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 627
+    }
+  }
+}

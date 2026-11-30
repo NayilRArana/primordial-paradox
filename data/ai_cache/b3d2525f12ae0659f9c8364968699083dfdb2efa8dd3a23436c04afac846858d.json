@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b3d2525f12ae0659f9c8364968699083dfdb2efa8dd3a23436c04afac846858d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:10Z",
+  "request": {
+    "image_bytes": 1138127,
+    "image_sha256": "e96a478f2450462ea58b5f0a715b38089e097a0132c3917ac4a402f6a693e6f0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1e29d4b919d3fd11:893 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Character is female-presenting in a grey/blue hoodie with large background lightning, no earbuds or light-blue bomber.\"}",
+    "usage": {
+      "completion_tokens": 269,
+      "completion_tokens_details": {
+        "reasoning_tokens": 213
+      },
+      "prompt_tokens": 1206,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1475
+    }
+  }
+}

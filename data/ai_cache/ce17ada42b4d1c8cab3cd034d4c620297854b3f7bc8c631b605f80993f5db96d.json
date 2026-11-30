@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ce17ada42b4d1c8cab3cd034d4c620297854b3f7bc8c631b605f80993f5db96d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:43Z",
+  "request": {
+    "image_bytes": 2665,
+    "image_sha256": "36d7577c509a9e9e66c8f572f70a102753eb197277c2e5d2299fcb3574c9a75d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 7, \"charm\": 8, \"problems\": [\"Top-left text/sign tile has simulated lettering far smaller than 8x8, becoming unreadable muddy pixel noise rather than legible hand-pixeled glyphs\", \"Bottom-right solid black and blue rectangles are flat empty fills with no tile detail, breaking the illusion of a usable NES background tile\", \"Clock / circular gauge tiles in top-center row pack multiple concentric rings and hands into one 8x8 cell, exceeding readable detail and likely 4-color-per-tile limit\", \"Central red carpet area uses a repeating diamond pattern that is so dense it reads as visual noise at NES resolution and lacks clear border/transition tiles\", \"Small furniture icons in the second row from top - chairs, tables, and wall items - have thin 1-pixel outlines that merge with the brown wood background, reducing silhouette contrast\"], \"best_feature\": \"The central red-carpet hallway with gold trim and doorframes gives an instantly readable, charming RPG interior focal point using the limited palette very effectively\"}",
+    "usage": {
+      "completion_tokens": 412,
+      "completion_tokens_details": {
+        "reasoning_tokens": 181
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 706
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "setback",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THEN I CANNOT WRITE IT.",
+      "NO NAME, NO PASS."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:58Z",
+  "key": "2e9d4af225032be87f2307817f0b716231434c0e6507431d3c6875d49aa3ba68",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 31,
+    "player_sha256": "6c648ac11ee0cd691518a1297a79b17966366b224198ddc9a60fecc1869aeea8",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

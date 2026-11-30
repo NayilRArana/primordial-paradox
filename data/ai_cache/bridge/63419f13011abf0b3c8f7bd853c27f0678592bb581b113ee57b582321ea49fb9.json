@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "WHERE IS THE WAY OFF?",
+      "WHERE IS THE WAY OFF?"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:37Z",
+  "key": "63419f13011abf0b3c8f7bd853c27f0678592bb581b113ee57b582321ea49fb9",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 26,
+    "player_sha256": "7b3e048102827ffc3c9912c0b55af11a5e9c44697ddb190f9b383007b173978c",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

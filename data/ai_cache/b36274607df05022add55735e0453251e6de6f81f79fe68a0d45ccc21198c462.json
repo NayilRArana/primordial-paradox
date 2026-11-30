@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b36274607df05022add55735e0453251e6de6f81f79fe68a0d45ccc21198c462",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:11Z",
+  "request": {
+    "image_bytes": 1065735,
+    "image_sha256": "ff6c13d0cd2393d7b7270b14cf23b799d79b273639f88c821d4004db4de938bd",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1e29d4b919d3fd11:893 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Looks female with no earbuds, non-plain lightning background, and no thunderbolt weapon despite light blue jacket and painterly style.\"}",
+    "usage": {
+      "completion_tokens": 250,
+      "completion_tokens_details": {
+        "reasoning_tokens": 191
+      },
+      "prompt_tokens": 1206,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1456
+    }
+  }
+}

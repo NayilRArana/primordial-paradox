@@ -1,0 +1,437 @@
+{
+ "format": 1,
+ "kind": "talk_offline",
+ "owner": "mercy-lane",
+ "rule": "Offline judge for typed TALK when no bridge answers (replay build, bridge down, timeout). Read by pp_talk_live_offline_answer in pp_talk_live.gml. Words are lowercase whole words; hostile beats kind unless negated; the card's own weak_topics keywords (data/talk_cards.json) make a line relevant. Deltas are clamped to the talk row (20, 10, 5, -10). Reactions drafted with Muse Ember 2026-11-28 and cleaned to the NES alphabet, 28 columns.",
+ "rules": {
+  "kind": [
+   "friend",
+   "sorry",
+   "thanks",
+   "thank",
+   "please",
+   "help",
+   "care",
+   "kind",
+   "gentle",
+   "peace",
+   "safe",
+   "hope",
+   "warm",
+   "glad",
+   "proud",
+   "brave",
+   "noble",
+   "welcome",
+   "mercy",
+   "forgive",
+   "trust",
+   "heart",
+   "smile",
+   "cheers",
+   "bless",
+   "honor",
+   "respect",
+   "support",
+   "comfort",
+   "assist",
+   "praise",
+   "hello",
+   "hi",
+   "love",
+   "understand",
+   "listen",
+   "lonely",
+   "good",
+   "nice",
+   "fine",
+   "sleep",
+   "rest",
+   "hungry",
+   "food",
+   "share",
+   "calm",
+   "easy"
+  ],
+  "hostile": [
+   "idiot",
+   "fool",
+   "coward",
+   "loser",
+   "weak",
+   "dumb",
+   "stupid",
+   "jerk",
+   "pest",
+   "brat",
+   "clown",
+   "villain",
+   "monster",
+   "beast",
+   "thief",
+   "liar",
+   "cheat",
+   "bully",
+   "scum",
+   "trash",
+   "filth",
+   "rot",
+   "doom",
+   "curse",
+   "kill",
+   "hurt",
+   "crush",
+   "smash",
+   "attack",
+   "threaten",
+   "die",
+   "shut",
+   "ugly",
+   "hate",
+   "useless",
+   "pathetic",
+   "moron",
+   "fat",
+   "stink",
+   "stinks",
+   "worthless"
+  ],
+  "calm_phrases": [
+   "i do not want to fight",
+   "lets stay calm",
+   "let us stay calm",
+   "no need for trouble",
+   "we can talk first",
+   "i mean no harm",
+   "take it easy",
+   "lets be civil",
+   "let us be civil",
+   "i am here to help",
+   "lets find a way out",
+   "i am not your enemy",
+   "i will not hurt you",
+   "i come in peace"
+  ],
+  "negators": [
+   "not",
+   "no",
+   "never",
+   "dont",
+   "do not",
+   "wont",
+   "cant"
+  ],
+  "delta": {
+   "soften": 20,
+   "nudge": 10,
+   "kind_only": 5,
+   "angry": -10
+  },
+  "enemy_words": {}
+ },
+ "reactions": {
+  "navy_sailor": {
+   "warm": [
+    "OH. THAT HITS HOME.",
+    "MY TIRED HEART WARMS."
+   ],
+   "nudge": [
+    "HEH. NOT BAD, KID.",
+    "A TINY SMILE WINS."
+   ],
+   "flat": [
+    "STILL ON WATCH HERE.",
+    "SAME SEA. SAME ME."
+   ],
+   "angry": [
+    "EYES UP. MIND YOUR TONE.",
+    "I KEPT WATCH. RESPECT IT."
+   ]
+  },
+  "percy": {
+   "warm": [
+    "A FINE WORD. I BOW.",
+    "YOU SPEAK LIKE A CAPTAIN."
+   ],
+   "nudge": [
+    "HMPH. AT LEAST YOU TRY.",
+    "NOTED. I SHALL ALLOW IT."
+   ],
+   "flat": [
+    "UNMOVED. AS A STATUE.",
+    "MY GOD SEES ALL. HUSH."
+   ],
+   "angry": [
+    "HOW DARE YOU SPEAK SO?",
+    "THAT INSULT COSTS YOU."
+   ]
+  },
+  "percy_phase2": {
+   "warm": [
+    "THE VEIL TEARS. I FEEL.",
+    "YOU WOUNDED MY PRIDE."
+   ],
+   "nudge": [
+    "HMPH. A CRACK SPREADS.",
+    "THE VEIL SHIFTS. WAIT."
+   ],
+   "flat": [
+    "I STAND. STILL. STIFF.",
+    "MY VEIL HIDES NOTHING NOW."
+   ],
+   "angry": [
+    "YOU TORE MY VEIL. RAGE.",
+    "MY GOD WATCHES YOUR END."
+   ]
+  },
+  "deck_hound": {
+   "warm": [
+    "TAIL WAGS. YOU ARE KIND.",
+    "GOOD HUMAN. GOOD WORDS."
+   ],
+   "nudge": [
+    "EAR TWITCH. I NOTICE.",
+    "A SOFT GROWL FADES."
+   ],
+   "flat": [
+    "I GUARD THE ROPES.",
+    "NO WAG. NO WORRY."
+   ],
+   "angry": [
+    "GROWL! BACK OFF NOW.",
+    "I BITE TONE LIKE THAT."
+   ]
+  },
+  "morgan": {
+   "warm": [
+    "BRISK. BUT I LIKE IT.",
+    "YOU PASSED MY BRIEF CHECK."
+   ],
+   "nudge": [
+    "MILD. WE MOVE ON.",
+    "ACCEPTABLE. BARELY SO."
+   ],
+   "flat": [
+    "I AM BORED. NEXT.",
+    "NO TIME FOR THAT."
+   ],
+   "angry": [
+    "UNACCEPTABLE. STEP BACK.",
+    "I LOG THAT INSULT."
+   ]
+  },
+  "deck_rat": {
+   "warm": [
+    "SHINY WORDS. I SHARE MINE.",
+    "SQUEAK! YOU SPOIL ME."
+   ],
+   "nudge": [
+    "CHEESE YES. WORDS MAYBE.",
+    "A QUICK NIBBLE OF PRAISE."
+   ],
+   "flat": [
+    "I STEAL. I DO NOT CARE.",
+    "MINE. ALL MINE. MOVING ON."
+   ],
+   "angry": [
+    "SQUEAK OFF. YOU GREEDY.",
+    "I BITE CHEESE AND TOES."
+   ]
+  },
+  "gull": {
+   "warm": [
+    "SQUAWK! THAT WAS NICE.",
+    "MINE! NO. YOURS. THANKS."
+   ],
+   "nudge": [
+    "SQUAWK. LOUD BUT FINE.",
+    "A RUDE NOD FROM ME."
+   ],
+   "flat": [
+    "SQUAWK. I HEARD NOTHING.",
+    "LOUD GULL. ZERO FEELINGS."
+   ],
+   "angry": [
+    "SQUAWK! YOU INSULTED ME.",
+    "I WILL SCREAM ALL DAY."
+   ]
+  },
+  "rogue_wave": {
+   "warm": [
+    "OLD WATER WEEPS. WARM.",
+    "YOUR WORDS ROLL DEEP."
+   ],
+   "nudge": [
+    "A SLOW RIPPLE STIRS.",
+    "THE TIDE SHIFTS A BIT."
+   ],
+   "flat": [
+    "I AM ANCIENT. UNMOVED.",
+    "WAVES DO NOT BLUSH."
+   ],
+   "angry": [
+    "ROAR. THE DEEP AWAKES.",
+    "I CRASH FOR FAR LESS."
+   ]
+  },
+  "rope_knot": {
+   "warm": [
+    "UNTANGLED. I FEEL LOOSE.",
+    "YOUR WORDS LOOSEN ME."
+   ],
+   "nudge": [
+    "A GRUMBLE. A SOFT ONE.",
+    "ONE LOOP FEELS WARMER."
+   ],
+   "flat": [
+    "TANGLED. STUBBORN. STILL.",
+    "I KNOT. I DO NOT FEEL."
+   ],
+   "angry": [
+    "GRR. YOU PULL WRONG WAY.",
+    "I TIE TIGHTER FOR THAT."
+   ]
+  },
+  "bilge_slime": {
+   "warm": [
+    "WOBBLE HAPPY. THANK YOU.",
+    "SAD SLIME FEELS LIGHT."
+   ],
+   "nudge": [
+    "A SOFT BLORP OF JOY.",
+    "I BLINK. GOOEY AND GLAD."
+   ],
+   "flat": [
+    "I AM SLIME. I DRIP ON.",
+    "NO FEELINGS. JUST DRIP."
+   ],
+   "angry": [
+    "NO! DO NOT CALL ME THAT.",
+    "I CRY AND SLIDE AWAY."
+   ]
+  },
+  "petty_officer": {
+   "warm": [
+    "BRISK. BUT I LIKE IT.",
+    "YOU PASSED MY BRIEF CHECK."
+   ],
+   "nudge": [
+    "MILD. WE MOVE ON.",
+    "ACCEPTABLE. BARELY SO."
+   ],
+   "flat": [
+    "I AM BORED. NEXT.",
+    "NO TIME FOR THAT."
+   ],
+   "angry": [
+    "UNACCEPTABLE. STEP BACK.",
+    "I LOG THAT INSULT."
+   ]
+  },
+  "default": {
+   "warm": [
+    "THAT LANDED. GO ON.",
+    "I FEEL A LITTLE BETTER."
+   ],
+   "nudge": [
+    "HM. NOT BAD.",
+    "I LISTEN, A LITTLE."
+   ],
+   "flat": [
+    "I HEARD YOU. NOTHING.",
+    "THAT DID NOT MOVE ME."
+   ],
+   "angry": [
+    "THAT WAS UNKIND.",
+    "YOU WILL REGRET THAT."
+   ]
+  }
+ },
+ "waiting": {
+  "navy_sailor": "THE SAILOR CONSIDERS IT",
+  "percy": "PERCY WEIGHS YOUR WORDS",
+  "percy_phase2": "PERCY PAUSES TO THINK",
+  "deck_hound": "THE HOUND WATCHES CLOSE",
+  "morgan": "MORGAN STUDIES THE FORM",
+  "deck_rat": "THE RAT SNIFFS THE AIR",
+  "gull": "THE GULL SCREAMS LOUDLY",
+  "rogue_wave": "THE WAVE RISES SLOWLY",
+  "rope_knot": "THE KNOT TIGHTENS UP",
+  "bilge_slime": "THE SLIME BUBBLES SOFT",
+  "petty_officer": "THE OFFICER CHECKS PAPERS",
+  "default": "THEY CONSIDER IT"
+ },
+ "suggestions": {
+  "navy_sailor": [
+   "hello friend how was your watch please",
+   "thanks for sharing you seem tired friend",
+   "glad to help may the sea stay calm friend"
+  ],
+  "percy": [
+   "please speak plain friend i am glad",
+   "hello friend the sea looks calm today",
+   "thanks friend percy i care for you"
+  ],
+  "percy_phase2": [
+   "hello friend what is the veil please",
+   "thanks friend speak plain i am glad",
+   "please help friend the sea stays calm"
+  ],
+  "deck_hound": [
+   "hello friend is the rope safe please",
+   "thanks friend the salt smells calm",
+   "glad to stay friend quiet rest please"
+  ],
+  "morgan": [
+   "hello friend please sign the form",
+   "thanks friend glad to teach a lad",
+   "please help friend i have the paper"
+  ],
+  "deck_rat": [
+   "hello friend please share food",
+   "thanks friend glad to use the hatch",
+   "please stay safe friend eat cheese"
+  ],
+  "gull": [
+   "hello friend please share chips",
+   "thanks friend glad to fly up high",
+   "please help friend find bread safe"
+  ],
+  "rogue_wave": [
+   "hello friend how does the tide pull",
+   "thanks friend glad to see the ocean",
+   "please friend tell me of the tide"
+  ],
+  "rope_knot": [
+   "hello friend please help untie",
+   "thanks friend glad to hold safe",
+   "please friend i can untie you"
+  ],
+  "bilge_slime": [
+   "hello friend glad to give you company",
+   "please stay safe friend it feels warm",
+   "thanks friend i am glad to talk"
+  ],
+  "petty_officer": [
+   "hello friend please sign the form",
+   "thanks friend glad to teach a lad",
+   "please help friend i have the paper"
+  ],
+  "default": [
+   "hello friend how are you",
+   "please friend i mean no harm",
+   "thanks friend i am glad to help"
+  ]
+ },
+ "strings": {
+  "hint_typing": "TYPE, ENTER TO SEND",
+  "hint_keys2": "ESC: BACK",
+  "idea": "TAB: IDEA",
+  "try": "TRY",
+  "hostile": "THAT DID NOT HELP.",
+  "repeat": "ALREADY SAID THAT.",
+  "repeat_note": "ALREADY SAID THAT.",
+  "empty_hint": "TYPE, OR PRESS TAB",
+  "confused_pre": "TRY:"
+ }
+}

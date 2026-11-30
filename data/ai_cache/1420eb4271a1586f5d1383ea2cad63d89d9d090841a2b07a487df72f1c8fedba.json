@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1420eb4271a1586f5d1383ea2cad63d89d9d090841a2b07a487df72f1c8fedba",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:17Z",
+  "request": {
+    "image_bytes": 856123,
+    "image_sha256": "f64d39bf4e9570cc8622bc5fcf2b5d1e6a1b9d4d840caa5a3aa429055e3592b2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:41971894cac961fd:974 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Battle pose is front 3/4 not side-facing right, and lacks bident, helm, and gem accents.\"}",
+    "usage": {
+      "completion_tokens": 293,
+      "completion_tokens_details": {
+        "reasoning_tokens": 237
+      },
+      "prompt_tokens": 1226,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1519
+    }
+  }
+}

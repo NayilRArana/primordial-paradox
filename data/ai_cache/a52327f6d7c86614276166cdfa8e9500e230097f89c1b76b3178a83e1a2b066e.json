@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a52327f6d7c86614276166cdfa8e9500e230097f89c1b76b3178a83e1a2b066e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:23Z",
+  "request": {
+    "image_bytes": 1675,
+    "image_sha256": "aa7865ff973eff8502086223f45dbd8333320f6f53776b59f8d643add42cddc0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 9, \"read\": 6, \"charm\": 7, \"problems\": [\"Rightmost ~32px column is a solid black void - muddy/unreadable black rectangle cutting off the brown brick tile pattern, with no silhouette or tile detail to read as a doorway or edge\", \"Center horizontal white skull/bone strip (~y=104-120, x=16-224) is one long repetitive 8x8 tile repeated ~26 times - readable as a platform but monotonous and loses individual tile charm, reads as AI fill rather than hand-varied placement\", \"Three blue circular clock/clockwork sprites at top (x~32, x~128, x~224) have identical highlight pixels and no hand/face detail at this size - at a glance ambiguous, read as generic blue orbs not identifiable objects\", \"Lower 2/3 brown brick field (y=144-240) tiles have near-identical reddish-brown fills with only a single darker offset line per 8x8 tile - low contrast between adjacent tiles makes the grid muddy and hard to parse as separate bricks vs flat wall\", \"Top border band (y=0-48) uses a darker red-brown row with small orange diamond marks that are too small/low-contrast against the brick pattern behind them - unreadable decorative elements that blend into the background bricks\"], \"best_feature\": \"Blue clock sprites against the warm brown brick palette - high-contrast, flat-shaded, instantly pop as interactive objects in a very NES tile-based style\"}",
+    "usage": {
+      "completion_tokens": 458,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 768
+    }
+  }
+}

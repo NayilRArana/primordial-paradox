@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "INLAND? HOW?"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:29Z",
+  "key": "3f7681dd74b3cf38c78705c4c7c0f8c6a4f874ae356b0ceed07597ec624a43c1",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 22,
+    "player_sha256": "08ec7e979285bf75ae30c96b2465062529521f5fd699d81a9d43fc826c113e1a",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "338a095f2bf6dd6699afa09194adeffc05800b66933ebe075d09a575b977defb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:55Z",
+  "request": {
+    "image_bytes": 479,
+    "image_sha256": "ca0bd55e22e9bc303017c6c3aea7408cf30907c6e33c872b82c33b99dfa9c906",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 5, \"read\": 4, \"charm\": 5, \"problems\": [\"Center vertical column: white/blue shapes blur together with soft anti-aliased edges, not crisp 8x8 pixel art\", \"Repeated motifs across the strip exceed NES 4-color-per-8x8-tile limits in several tiles, with blue, white, light-blue and dark shading co-occurring\", \"Left and right edge columns are muddy and unreadable at glance - no clear silhouette for a character or background object\", \"Proportions repeat identically down the strip with no variation, looking AI-tiled/generated rather than hand-pixeled with intentional variation\", \"Gradient-like light-blue to white transitions on the central figures violate flat NES palette shading\"], \"best_feature\": \"High-contrast blue and white repeating motif gives a bold, poster-like rhythm that could work as a background pattern\"}",
+    "usage": {
+      "completion_tokens": 309,
+      "completion_tokens_details": {
+        "reasoning_tokens": 117
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 588
+    }
+  }
+}

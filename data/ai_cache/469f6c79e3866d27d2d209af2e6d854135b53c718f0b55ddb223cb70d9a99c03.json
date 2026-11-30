@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "469f6c79e3866d27d2d209af2e6d854135b53c718f0b55ddb223cb70d9a99c03",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:01Z",
+  "request": {
+    "image_bytes": 1213542,
+    "image_sha256": "663f03e50414829f9b68f3e1e90c825e305283a67b03284feb4704676e5212d8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ee08e881900c69a9:811 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"NO\", \"NO\", \"NO\", \"YES\"], \"note\": \"Old bearded man in robes against a cosmic background, without a clearly visible spear.\"}",
+    "usage": {
+      "completion_tokens": 243,
+      "completion_tokens_details": {
+        "reasoning_tokens": 193
+      },
+      "prompt_tokens": 1182,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1425
+    }
+  }
+}

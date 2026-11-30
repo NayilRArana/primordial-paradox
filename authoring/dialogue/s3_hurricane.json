@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "kind": "dialogues",
+  "dialogue": [
+    {
+      "id": "s3_arrival",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Rain crosses Town Quay.",
+            "* The Itchen is sideways."
+          ]
+        },
+        {
+          "speaker": "percy",
+          "lines": [
+            "* \"Why are you smiling?\""
+          ],
+          "portrait": "percy"
+        },
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"Home, possibly.\""
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Like home.",
+          "sets": [
+            "s3_reply_home"
+          ],
+          "goto": "s3_reply_home"
+        },
+        {
+          "label": "Just rain.",
+          "sets": [
+            "s3_reply_rain"
+          ],
+          "goto": "s3_reply_rain"
+        }
+      ]
+    },
+    {
+      "id": "s3_reply_home",
+      "speaker": "percy",
+      "pages": [
+        {
+          "speaker": "percy",
+          "lines": [
+            "* \"Move home, then.\""
+          ],
+          "portrait": "percy"
+        }
+      ]
+    },
+    {
+      "id": "s3_reply_rain",
+      "speaker": "percy",
+      "pages": [
+        {
+          "speaker": "percy",
+          "lines": [
+            "* \"This is not rain.\""
+          ],
+          "portrait": "percy"
+        }
+      ]
+    },
+    {
+      "id": "s3_denial",
+      "speaker": "zander",
+      "pages": [
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"I did not do that.\""
+          ]
+        },
+        {
+          "speaker": "percy",
+          "lines": [
+            "* \"Nobody asked.\""
+          ],
+          "portrait": "percy"
+        }
+      ]
+    },
+    {
+      "id": "s3_storm_manual",
+      "speaker": "sailor",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* A soaked manual."
+          ]
+        },
+        {
+          "speaker": "sailor",
+          "lines": [
+            "* \"Page twelve says\"",
+            "* \"consult page twelve.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_wind_arrest",
+      "speaker": "sailor",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Wind arrest."
+          ]
+        },
+        {
+          "speaker": "sailor",
+          "lines": [
+            "* \"Wind! You are under\"",
+            "* \"arrest!\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_filming",
+      "speaker": "sailor",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Vertical video."
+          ]
+        },
+        {
+          "speaker": "sailor",
+          "lines": [
+            "* \"Sir, sound calm.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_percy_parking",
+      "speaker": "percy",
+      "pages": [
+        {
+          "speaker": "percy",
+          "lines": [
+            "* \"My car: double yellows.\"",
+            "* \"Can a hurricane validate",
+            "* parking?\""
+          ],
+          "portrait": "percy"
+        }
+      ]
+    },
+    {
+      "id": "s3_improvement",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "percy",
+          "lines": [
+            "* \"One last improvement.\"",
+            "* \"Men.\""
+          ],
+          "portrait": "percy"
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* The wind takes his cap."
+          ]
+        },
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"Approved.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_sincere",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Percy gives a sailor",
+            "* his dry gloves."
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Zeus walks into the rain."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_check_cloud",
+      "speaker": "zander",
+      "lines": [
+        "* \"My cloud is enjoying this.\""
+      ]
+    },
+    {
+      "id": "s3_check_wind",
+      "speaker": "zander",
+      "lines": [
+        "* \"That wind has excellent timing.\""
+      ]
+    },
+    {
+      "id": "s3_check_bollard",
+      "speaker": "zander",
+      "lines": [
+        "* \"The bollard is winning.\""
+      ]
+    }
+  ]
+}

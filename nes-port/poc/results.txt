@@ -1,0 +1,48 @@
+POCDIR=/var/lib/sandbox/sessions/main/files/poc
+START 2026-10-27T12:48:52Z
+downloading cc65 V2.19 source
+cc65 make exit 0
+cc65 built at /var/lib/sandbox/sessions/main/files/poc/cc65-2.19
+CA65=/var/lib/sandbox/sessions/main/files/poc/cc65-2.19/bin/ca65
+LD65=/var/lib/sandbox/sessions/main/files/poc/cc65-2.19/bin/ld65
+--- assemble ---
+ca65 exit 0
+--- link ---
+ld65 exit 0
+boot.nes bytes: 24592
+--- iNES header (first 16 bytes, hex) ---
+000000 4e 45 53 1a 01 01 00 00 00 00 00 00 00 00 00 00
+000010
+WARN: could not install SDL2/GL libraries
+libsdl2 present: 1
+downloading Mesen 2.1.1 Linux x64
+MESEN_BIN=/var/lib/sandbox/sessions/main/files/poc/mesen/Mesen
+--- ldd of Mesen (dynamic deps, first 40) ---
+	linux-vdso.so.1 (0x00007f642d031000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f642d003000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f642cf13000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f642680c000)
+	/lib64/ld-linux-x86-64.so.2 (0x000055e3c47e0000)
+wrote Mesen settings (Mesen2 and MesenCE locations, UTF-8 BOM)
+wrote capture.lua
+--- run Mesen headless (300 frames, SDL dummy drivers) ---
+------------------------------------------------------
+Loading rom: boot.nes
+File CRC32: 0x4766FD90
+------------------------------------------------------
+[DB] Initialized - 10655 games in DB
+PRG CRC32: 0x8E8C5844
+PRG+CHR CRC32: 0xCCFA638A
+[iNes] Mapper: 0 Sub: 0
+[iNes] PRG ROM: 16 KB
+[iNes] CHR ROM: 8 KB
+[iNes] Mirroring: Horizontal
+[iNes] Battery: No
+[DB] Game not found in database
+mesen exit 0
+boot.png bytes: 2053
+--- output files ---
+-rw------- 1 2000 2000 24592 Oct 27 08:50 boot.nes
+-rw------- 1 2000 2000  2053 Oct 27 08:50 boot.png
+-rw------- 1 2000 2000 16384 Oct 27 08:50 prg.bin
+DONE 2026-10-27T12:50:18Z

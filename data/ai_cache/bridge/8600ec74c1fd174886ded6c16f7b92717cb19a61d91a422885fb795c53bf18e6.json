@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "setback",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "STEP BACK FROM THE GATE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:12Z",
+  "key": "8600ec74c1fd174886ded6c16f7b92717cb19a61d91a422885fb795c53bf18e6",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 31,
+    "player_sha256": "9a751759e3b309ab967035627d56347812889fca54cc68d80ee696cd2ec334ed",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

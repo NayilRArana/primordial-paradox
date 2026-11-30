@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "AYE, THE SKY TURNS DARK.",
+      "RAIN WILL COME SOON."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:20Z",
+  "key": "94e4a9231b410a49b14be26e70135e2c08fe6d901ef814ad3401174730b2b05a",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 26,
+    "player_sha256": "d6800ac6c32586a38fd0f6d61aa6ea2372c946b392da2e1cacead7b37b872b78",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

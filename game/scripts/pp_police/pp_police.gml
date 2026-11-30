@@ -1,0 +1,249 @@
+/// pp_police: the WANTED / HEAT system (2026-12-01). Heat 0 to 5 comes from the kill count only (data\project.json heat):
+/// heat = max(0, stars(kills) - floor(calm_steps / decay_steps)). At heat 1 or more, police roam the open maps, patrol,
+/// chase on sight and start a police fight (encounter id = the police enemy id) on touch. Every number is data. The pure
+/// functions (pp_police_stars, pp_police_heat_of, pp_police_ai, pp_police_los, pp_police_scale) are mirrored in
+/// tests\test_police.py. Never runs during a scene, dialogue, menu, shop or pending battle (pp_overworld_step returns first).
+
+#macro PP_POLICE_SHEET "police_ow_v1"
+
+function pp_police_cfg() {
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && is_struct(global.pp_data.project)
+        && variable_struct_exists(global.pp_data.project, "heat")) return global.pp_data.project.heat;
+    return undefined;
+}
+
+/// Stars (0 to 5) for a kill count: the number of star_kills thresholds reached.
+function pp_police_stars(_kills, _thresholds) {
+    var _s = 0;
+    for (var i = 0; i < array_length(_thresholds); i++) if (_kills >= _thresholds[i]) _s = i + 1;
+    return _s;
+}
+
+/// Heat from kills and the steps since the last kill.
+function pp_police_heat_of(_kills, _calm_steps, _thresholds, _decay_steps) {
+    return max(0, pp_police_stars(_kills, _thresholds) - floor(_calm_steps / max(1, _decay_steps)));
+}
+
+/// The heat now. Tracks the kill count in global.pp_heat; a new kill resets the calm clock.
+function pp_police_heat() {
+    var _c = pp_police_cfg();
+    if (is_undefined(_c) || !variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return 0;
+    if (!variable_global_exists("pp_heat") || !is_struct(global.pp_heat)) global.pp_heat = { kills: -1, calm: 0 };
+    return pp_police_heat_of(pp_ledger_kills(global.pp_ledger), global.pp_heat.calm, _c.star_kills, _c.decay_steps);
+}
+
+/// One overworld step of the heat clock (call once per free walk step).
+function pp_police_heat_tick() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return;
+    if (!variable_global_exists("pp_heat") || !is_struct(global.pp_heat)) global.pp_heat = { kills: -1, calm: 0 };
+    var _k = pp_ledger_kills(global.pp_ledger);
+    if (_k != global.pp_heat.kills) {
+        if (_k > global.pp_heat.kills && global.pp_heat.kills >= 0) global.pp_heat.calm = 0;
+        global.pp_heat.kills = _k;
+    }
+    global.pp_heat.calm += 1;
+}
+
+/// The chase state machine. state "patrol" or "chase"; returns { state, lost }. Sight starts a chase; losing sight for
+/// lose_steps ends it; an inactive world (scene, menu) always drops back to patrol.
+function pp_police_ai(_state, _lost, _seen, _active, _lose_steps) {
+    if (!_active) return { state: "patrol", lost: 0 };
+    if (_state == "patrol") return _seen ? { state: "chase", lost: 0 } : { state: "patrol", lost: 0 };
+    if (_seen) return { state: "chase", lost: 0 };
+    if (_lost + 1 >= _lose_steps) return { state: "patrol", lost: 0 };
+    return { state: "chase", lost: _lost + 1 };
+}
+
+/// Line of sight between two tiles, stepping the straight line and asking pp_map_walkable for each tile.
+function pp_police_los(_map, _ax, _ay, _bx, _by) {
+    var _n = max(abs(_bx - _ax), abs(_by - _ay));
+    for (var i = 1; i < _n; i++) {
+        var _tx = round(_ax + (_bx - _ax) * i / _n);
+        var _ty = round(_ay + (_by - _ay) * i / _n);
+        if (!pp_map_walkable(_map, _tx, _ty)) return false;
+    }
+    return true;
+}
+
+/// The type row for a slot: slot 0 is the current heat's type, slot 1 one heat lower, down to tier 1; the Detective
+/// takes the last slot at max heat until his done flag is set. Returns the type struct { id, tier, look, chase }.
+function pp_police_type_for(_heat, _slot, _total) {
+    var _c = pp_police_cfg();
+    var _d = _c.detective;
+    if (_heat >= _d.heat && _slot == _total - 1 && _total >= 3 && !pp_ledger_flag(global.pp_ledger, _d.done_flag)) {
+        return { id: _d.id, tier: _d.heat, look: _d.look, chase: _d.chase };
+    }
+    var _tier = clamp(_heat - _slot, 1, array_length(_c.types));
+    return _c.types[_tier - 1];
+}
+
+/// The heat scaled enemy: a copy with more hp, a higher attack, a faster base and a higher band, never a weaker one.
+/// extra = heat - tier (0 or more). Non police enemies and heat 0 come back untouched.
+function pp_police_scale(_enemy) {
+    var _c = pp_police_cfg();
+    if (is_undefined(_c) || !is_struct(_enemy) || string_pos("police_", string(_enemy.id)) != 1) return _enemy;
+    var _heat = pp_police_heat();
+    var _tier = 1;
+    for (var i = 0; i < array_length(_c.types); i++) if (_c.types[i].id == _enemy.id) _tier = _c.types[i].tier;
+    if (_enemy.id == _c.detective.id) _tier = _c.detective.heat;
+    var _extra = max(0, _heat - _tier);
+    if (_extra <= 0) return _enemy;
+    var _e = variable_clone(_enemy);
+    _e.max_hp = ceil(_enemy.max_hp * (1 + _c.scale.hp_per_extra * _extra));
+    _e.attack = { min: _enemy.attack.min + _c.scale.attack_per_extra * _extra, max: _enemy.attack.max + _c.scale.attack_per_extra * _extra };
+    _e.heat_band = min(2, _extra);
+    _e.heat_speed = min(1.3, 1 + _c.scale.speed_per_extra * _extra);
+    return _e;
+}
+
+/// Folds the heat band and speed of a scaled police enemy into the mercy intensity {band, speed_mult, fx_power}.
+function pp_police_intensity(_enemy, _out) {
+    if (!variable_struct_exists(_enemy, "heat_band")) return _out;
+    return { band: max(_out.band, _enemy.heat_band), speed_mult: min(1.3, max(_out.speed_mult, _enemy.heat_speed)), fx_power: max(_out.fx_power, 1 + _enemy.heat_band) };
+}
+
+function pp_police_open_map(_world) {
+    var _c = pp_police_cfg();
+    if (is_undefined(_c)) return false;
+    for (var i = 0; i < array_length(_c.maps); i++) if (_c.maps[i] == _world.map.id) return true;
+    return false;
+}
+
+function pp_police_walkable_px(_world, _px, _py) {
+    return !pp_world_blocked(_world, _px, _py);
+}
+
+/// Plan and place the roster for the current heat on this map: count_by_heat officers, far from the hero.
+function pp_police_spawn(_world, _heat) {
+    var _c = pp_police_cfg();
+    _world.police = [];
+    _world.police_heat = _heat;
+    if (_heat <= 0) return;
+    var _total = _c.count_by_heat[min(_heat, array_length(_c.count_by_heat) - 1)];
+    var _rng = pp_rng_new(20261201 + _heat * 131 + string_length(string(_world.map.id)));
+    var _w = _world.map.width;
+    var _h = _world.map.height;
+    var _placed = 0;
+    var _tries = 0;
+    while (_placed < _total && _tries < 400) {
+        _tries += 1;
+        var _tx = pp_rng_int(_rng, 1, _w - 2);
+        var _ty = pp_rng_int(_rng, 1, _h - 2);
+        if (!pp_map_walkable(_world.map, _tx, _ty)) continue;
+        if (max(abs(_tx - _world.hero.tx), abs(_ty - _world.hero.ty)) < _c.spawn_min_tiles) continue;
+        if (!pp_police_walkable_px(_world, _tx * PP_TILE, _ty * PP_TILE)) continue;
+        var _t = pp_police_type_for(_heat, _placed, _total);
+        array_push(_world.police, { type: _t, px: _tx * PP_TILE, py: _ty * PP_TILE, hx: _tx, hy: _ty, goal_x: _tx * PP_TILE, goal_y: _ty * PP_TILE,
+                                    state: "patrol", lost: 0, wait: 0, bob: 0 });
+        _placed += 1;
+    }
+}
+
+/// Move one officer toward a pixel goal at speed px/step, one axis at a time, sliding on walls.
+function pp_police_move(_world, _o, _gx, _gy, _speed) {
+    var _dx = _gx - _o.px;
+    var _dy = _gy - _o.py;
+    var _d = max(abs(_dx), abs(_dy), 0.001);
+    var _vx = clamp(_dx, -_speed, _speed) * (abs(_dx) / _d);
+    var _vy = clamp(_dy, -_speed, _speed) * (abs(_dy) / _d);
+    if (pp_police_walkable_px(_world, _o.px + _vx, _o.py)) _o.px += _vx;
+    if (pp_police_walkable_px(_world, _o.px, _o.py + _vy)) _o.py += _vy;
+}
+
+/// One step of all police. Returns true when a touch started a police fight (the caller then ends its step).
+function pp_police_step(_world) {
+    var _c = pp_police_cfg();
+    if (is_undefined(_c)) return false;
+    pp_police_heat_tick();
+    if (!pp_police_open_map(_world)) { _world.police = []; return false; }
+    var _heat = pp_police_heat();
+    if (!variable_struct_exists(_world, "police") || !variable_struct_exists(_world, "police_map") || _world.police_map != _world.map.id
+        || (variable_struct_exists(_world, "police_heat") && _world.police_heat != _heat)) {
+        _world.police_map = _world.map.id;
+        _world.police_cool = _c.respawn_steps;
+        pp_police_spawn(_world, _heat);
+    }
+    if (_heat <= 0) return false;
+    if (_world.police_cool > 0) _world.police_cool -= 1;
+    var _grace = (variable_struct_exists(_world, "police_grace") && _world.police_grace > 0);
+    if (_grace) _world.police_grace -= 1;
+    var _hero = _world.hero;
+    var _hb = pp_world_feet_box(_hero.px, _hero.py);
+    var _speed = PP_WALK_STEP_PX;
+    for (var i = 0; i < array_length(_world.police); i++) {
+        var _o = _world.police[i];
+        var _tx = floor((_o.px + PP_TILE * 0.5) / PP_TILE);
+        var _ty = floor((_o.py + PP_TILE * 0.5) / PP_TILE);
+        var _dist = max(abs(_tx - _hero.tx), abs(_ty - _hero.ty));
+        var _seen = (_dist <= _c.sight_tiles[min(_heat, array_length(_c.sight_tiles) - 1)]) && pp_police_los(_world.map, _tx, _ty, _hero.tx, _hero.ty);
+        var _next = pp_police_ai(_o.state, _o.lost, _seen, true, _c.lose_steps);
+        _o.state = _next.state;
+        _o.lost = _next.lost;
+        _o.bob = (_o.bob + 1) mod 16;
+        if (_o.state == "chase") {
+            pp_police_move(_world, _o, _hero.px, _hero.py, _speed * _o.type.chase);
+        } else if (_o.wait > 0) {
+            _o.wait -= 1;
+        } else {
+            if (abs(_o.goal_x - _o.px) < 1 && abs(_o.goal_y - _o.py) < 1) {
+                var _r = _c.patrol_radius_tiles;
+                var _gx = _o.hx + irandom_range(-_r, _r);
+                var _gy = _o.hy + irandom_range(-_r, _r);
+                if (pp_map_walkable(_world.map, _gx, _gy)) { _o.goal_x = _gx * PP_TILE; _o.goal_y = _gy * PP_TILE; }
+                _o.wait = 40;
+            } else {
+                var _bx = _o.px;
+                var _by = _o.py;
+                pp_police_move(_world, _o, _o.goal_x, _o.goal_y, _c.patrol_speed);
+                if (_bx == _o.px && _by == _o.py) { _o.goal_x = _o.px; _o.goal_y = _o.py; }
+            }
+        }
+        var _ob = pp_world_feet_box(_o.px, _o.py);
+        if (!_grace && _world.trigger_lock <= 0 && _world.battle_request == "" && pp_world_boxes_overlap(_hb, _ob)) {
+            _world.police_engaged = i;
+            pp_overworld_start_encounter(_world, _o.type.id);
+            return true;
+        }
+    }
+    return false;
+}
+
+/// A police fight is over: that officer leaves the map (killed or spared), the rest stand down for the grace window.
+function pp_police_battle_finished(_world, _encounter_id, _outcome) {
+    if (string_pos("police_", string(_encounter_id)) != 1 || !variable_struct_exists(_world, "police")) return;
+    var _c = pp_police_cfg();
+    if (variable_struct_exists(_world, "police_engaged") && _world.police_engaged >= 0 && _world.police_engaged < array_length(_world.police)) {
+        array_delete(_world.police, _world.police_engaged, 1);
+    }
+    _world.police_engaged = -1;
+    _world.police_grace = is_undefined(_c) ? 60 : _c.touch_grace_steps;
+    for (var i = 0; i < array_length(_world.police); i++) { _world.police[i].state = "patrol"; _world.police[i].lost = 0; }
+}
+
+function pp_police_draw(_world, _ox, _oy) {
+    if (!variable_struct_exists(_world, "police") || pp_police_heat() <= 0) return;
+    for (var i = 0; i < array_length(_world.police); i++) {
+        var _o = _world.police[i];
+        var _sx = floor(_o.px) - floor(_world.cam_x) + _ox;
+        var _sy = floor(_o.py) - floor(_world.cam_y) + _oy - ((_o.state == "chase" && _o.bob < 8) ? 1 : 0);
+        if (!pp_art_draw(PP_POLICE_SHEET, _o.type.look, _sx, _sy, PP_UNTINTED, 1)) {
+            draw_set_colour(pp_role_colour("hazard"));
+            draw_rectangle(_sx + 4, _sy + 3, _sx + 11, _sy + 15, false);
+        }
+        if (_o.state == "chase") pp_font_draw("!", _sx + 6, _sy - 8, 1);
+    }
+}
+
+/// The heat row: HEAT and five cells, lit by heat, drawn only when heat is above 0 (under the storm MERCY row on the quay).
+function pp_police_hud_draw(_world) {
+    var _heat = pp_police_heat();
+    if (_heat <= 0) return;
+    var _y = pp_storm_active(_world) ? PP_STORM_HUD_Y + 8 : PP_STORM_HUD_Y;
+    var _right = PP_FRAME_W - 8;
+    var _x = _right - 5 * 6;
+    pp_font_draw("HEAT", _x - 4 - pp_font_width("HEAT"), _y, 1);
+    for (var c = 0; c < 5; c++) {
+        draw_set_colour(pp_role_colour((c < _heat) ? "text" : "dim"));
+        draw_rectangle(_x + c * 6, _y, _x + c * 6 + 4, _y + 4, false);
+    }
+}

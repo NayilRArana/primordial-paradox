@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f9e69960b6aa03499b03df8f6cb65b76a1e3d9cd2f19a4c31f9cb00de4c34e04",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:03Z",
+  "request": {
+    "image_bytes": 1098230,
+    "image_sha256": "dcbd139e13030aab7fdc02071a69e2eea60afec13921f08730b6d7da8226dafa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0dc315a221c85161:817 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Waist-up in modern suit with painterly silver hair, but facing left with aged features and no spear in this overworld variant.\"}",
+    "usage": {
+      "completion_tokens": 323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 264
+      },
+      "prompt_tokens": 1183,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1506
+    }
+  }
+}

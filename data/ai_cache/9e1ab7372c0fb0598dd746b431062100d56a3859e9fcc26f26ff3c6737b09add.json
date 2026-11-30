@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9e1ab7372c0fb0598dd746b431062100d56a3859e9fcc26f26ff3c6737b09add",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:27Z",
+  "request": {
+    "image_bytes": 564407,
+    "image_sha256": "6b1d3ca0d7b6a20a36668338dc346447be3cca14e9c086f6f50d76a3b77eefdc",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:03b70fcca2a60cc7:950 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Battle pose is 3/4 front not side-facing right, missing lanyard badge, and weapon is a scimitar not a sickle.\"}",
+    "usage": {
+      "completion_tokens": 247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 184
+      },
+      "prompt_tokens": 1221,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1468
+    }
+  }
+}

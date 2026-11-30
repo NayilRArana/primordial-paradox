@@ -1,0 +1,120 @@
+{
+  "bpm": 160.0,
+  "breaths": 10,
+  "bytes_in": 21656,
+  "bytes_out": 33866,
+  "changed_fraction": 0.9229,
+  "division": 480,
+  "envelope_points": 2825,
+  "fills": 5,
+  "floor_misses": 182,
+  "grace_notes": 1,
+  "loop_period_bars": 8,
+  "midi_in": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_03_quay_storm_v2\\pp_03_quay_storm_v2.mid",
+  "midi_out": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_03_quay_storm_v2\\pp_03_quay_storm_v2_humanized.mid",
+  "mordents": 1,
+  "motif": {
+    "bars": 2,
+    "returns": 4,
+    "start_bar": 2,
+    "third_return_bar": 26
+  },
+  "notes": 2413,
+  "notes_by_track": {
+    "conductor": {
+      "changed": 0,
+      "floor_misses": 0,
+      "notes": 0,
+      "role": "other"
+    },
+    "dpcm": {
+      "changed": 276,
+      "floor_misses": 5,
+      "notes": 281,
+      "role": "kick"
+    },
+    "noise": {
+      "changed": 624,
+      "floor_misses": 96,
+      "notes": 704,
+      "role": "drums"
+    },
+    "pulse 1": {
+      "changed": 584,
+      "floor_misses": 80,
+      "notes": 624,
+      "role": "arpeggio"
+    },
+    "pulse 2": {
+      "changed": 126,
+      "floor_misses": 0,
+      "notes": 127,
+      "role": "echo"
+    },
+    "triangle": {
+      "changed": 302,
+      "floor_misses": 0,
+      "notes": 336,
+      "role": "bass"
+    },
+    "vrc6 pulse a": {
+      "changed": 184,
+      "floor_misses": 1,
+      "notes": 192,
+      "role": "melody"
+    },
+    "vrc6 pulse b": {
+      "changed": 64,
+      "floor_misses": 0,
+      "notes": 64,
+      "role": "counter"
+    },
+    "vrc6 saw": {
+      "changed": 67,
+      "floor_misses": 0,
+      "notes": 88,
+      "role": "pad"
+    }
+  },
+  "notes_changed": 2227,
+  "notes_in": 2413,
+  "notes_out": 2421,
+  "onset_frames": 0.0,
+  "onset_shifts": 0,
+  "ornament_notes": [
+    [
+      47040,
+      72
+    ],
+    [
+      47940,
+      65
+    ],
+    [
+      48000,
+      67
+    ],
+    [
+      48060,
+      68
+    ],
+    [
+      48120,
+      67
+    ]
+  ],
+  "section_bars": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48
+  ],
+  "seed": 20261021,
+  "sha256_in": "94709e889f58f551097ed0eb7b52acb28546e3be0bac557428656efe42fba400",
+  "sha256_out": "737cb09ab08ef25c1591eac07b3882a744c41f34ee99366717942b7fe51ac2b4",
+  "tempo_us": 375000,
+  "ticks_per_frame": 21.3333,
+  "vibrato_notes": 48
+}

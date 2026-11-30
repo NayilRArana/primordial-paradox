@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THANK YOU, SON."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:06Z",
+  "key": "a3ee21179b161d0dcf1bd9145a155d0066e19d26ee2b4e3aad82f083281212b6",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 25,
+    "player_sha256": "8f7c6a742bb030ebf8eda1b82299d4948a0a33a78503d38021eacf6f750dc34d",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

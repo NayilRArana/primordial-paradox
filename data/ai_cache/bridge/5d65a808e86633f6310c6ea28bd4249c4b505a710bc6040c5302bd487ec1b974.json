@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "NYE. AT THE DESK."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-27T22:45:46Z",
+  "key": "5d65a808e86633f6310c6ea28bd4249c4b505a710bc6040c5302bd487ec1b974",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 19,
+    "player_sha256": "0519f5fe7714c441b43296bae01795f0cc769781f00e60477d36022eec6e7b3d",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "IT WILL DO FOR NOW."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:45Z",
+  "key": "cc7ab01839925b37b83a4ce013d233af1941d99d7a1007e483f2625176bda043",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 20,
+    "player_sha256": "4141d477c238e9fa4089cac69d66631fc778a0e3b0d56583a26b5d3f108f6bc0",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,143 @@
+{
+  "source": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_05_small_ship_v5\\pp_05_small_ship_v5.mid",
+  "card": "t_7473f5bb",
+  "tempo_bpm": 128.0,
+  "bars": 32,
+  "seconds": 60.0,
+  "tracks_in": [
+    {
+      "name": "meta",
+      "notes": 0
+    },
+    {
+      "name": "vrc6 pulse a",
+      "notes": 101
+    },
+    {
+      "name": "vrc6 pulse b",
+      "notes": 8
+    },
+    {
+      "name": "vrc6 saw",
+      "notes": 36
+    },
+    {
+      "name": "pulse 1",
+      "notes": 26
+    },
+    {
+      "name": "pulse 2",
+      "notes": 412
+    },
+    {
+      "name": "triangle",
+      "notes": 32
+    },
+    {
+      "name": "noise",
+      "notes": 308
+    },
+    {
+      "name": "dpcm",
+      "notes": 207
+    }
+  ],
+  "kit": {
+    "noise_notes": 326,
+    "dpcm_notes": 223,
+    "noise_velocity_steps": 64,
+    "dpcm_velocity_steps": 64,
+    "rungs": {
+      "2_bar": 16,
+      "4_bar": 8,
+      "8_bar": 4,
+      "16_bar": 2
+    },
+    "distinct_noise_pitches": [
+      3,
+      4,
+      5,
+      7,
+      9,
+      11
+    ],
+    "fills": "snare roll into every 8 bar boundary (bars 7, 15, 23, 31), descending toms on 8, 16, 24 and 32",
+    "bar_32": "kick and snare stop after beat 2, toms and one closing snare carry the seam"
+  },
+  "third_return": {
+    "bars": [
+      9,
+      10
+    ],
+    "before": [
+      [
+        18247,
+        18480,
+        67,
+        88
+      ],
+      [
+        18481,
+        18720,
+        65,
+        84
+      ]
+    ],
+    "after": [
+      [
+        18247,
+        18480,
+        69,
+        90
+      ],
+      [
+        18481,
+        18720,
+        67,
+        86
+      ]
+    ],
+    "surface": "bar 10 ends G4 F4 in the statement and A4 G4 on the third return",
+    "why": "the meter's third return window is 30 to 85 percent the same; a copy scored 3.2 of 8"
+  },
+  "human": {
+    "lead_notes": 101,
+    "lead_nudged": 51,
+    "vibrato": "depth 8 on the A sections, 10 on the development and reprise, onset 1 to 2 eighths",
+    "duty": "VRC6 pulse a duty 5 on bars 17 to 24 (the B section), 3 everywhere else",
+    "gates": "every note released 14 to 46 ticks short, long notes held closer to full",
+    "contour": "bar downbeats plus 4 velocity, tails minus 5, plus a 2 in 5 per note spread",
+    "kit": "hats swing 9 to 15 ticks, toms 0 to 6, snare and kick 0 to 5, velocity spread 90 to 110 percent"
+  },
+  "bass": {
+    "bars": [
+      17,
+      24
+    ],
+    "replaced": 8,
+    "added": 64,
+    "shape": "eighth note pedal on each bar's own root, a fifth lift on the last eighth",
+    "why": "rhythmic drive under the high B section without changing the harmony"
+  },
+  "colour": {
+    "bar_27": "Bb3 held from beat 3, the flat ninth of A7, over the existing chromatic climb",
+    "bar_28": "resolves down by step to A3 on the downbeat, an 9 to 1 resolution",
+    "rule": "prepared (the climb), resolved by step, and not on the first or last note of a statement (F1)"
+  },
+  "ending": {
+    "dropped_notes": 0,
+    "tracks_dropped": [
+      "vrc6 pulse b"
+    ],
+    "tracks_thinned": [
+      "vrc6 saw",
+      "pulse 2"
+    ],
+    "thinned_notes": 8,
+    "pickup": "triangle F2 on the and of 4 in bar 32, a rising step into bar 1's F4 lead",
+    "bar_32_kit": "toms and one closing snare stay, so the seam has a floor"
+  },
+  "notes_out": 1222,
+  "voices": 8,
+  "midi_out": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_05_small_ship_v6\\pp_05_small_ship_v6.mid"
+}

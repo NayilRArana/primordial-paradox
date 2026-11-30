@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e162ae026d5053b60e08207563954cc0bb3d265d99b8a97cc67d56a6524260f5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:de5c381385568c28:1048 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"speaker\": \"kronos\", \"entries_reviewed\": 3, \"issues\": [{\"id\": \"s1_approach_lines_2-voice\", \"problem\": \"Kronos sounds like a tutorial narrator, not an owner. 'You are in the small room.' / 'The letter said the room / with the desk under the / window.' is bland procedural filler with no threat, possessiveness, or status. 'I wrote the letter. I asked / for the small one.' is flat confession rather than a warning.\", \"fix\": \"Give Kronos a proprietary, clipped warning in the same register as 2: \\\"A LETTER ASKED FOR / THIS ROOM. I SENT YOU.\\\" / \\\"SMALL WAS MY CHOICE. / REMEMBER THAT.\\\" Keep lines under 28 chars.\"}, {\"id\": \"s1_courtyard_lines_2-narration\", \"problem\": \"Narration '*' stage directions break Kronos' voice and NES speaker-box consistency: '* He does not raise his / voice. That is the part that / lands.' tells rather than shows, and is attributed to a speaking entry. Tone is explanatory, not in-character. 'You have a timetable I have / seen.' is also vague filler - no specific consequence.\", \"fix\": \"Cut narration or move to narrator box. Make the threat specific and possessive: \\\"I HAVE SEEN YOUR / TIMETABLE.\\\" / \\\"SECOND YEAR, A PAPER / WILL DECIDE YOU.\\\" / \\\"NOT A HOPE. A PAPER.\\\"\"}, {\"id\": \"s1_courtyard_lines_2-tone\", \"problem\": \"Engagement is cryptic to the point of muddled. 'Second year you will have a / paper. Not a hope of one. A / paper.' repeats without stakes - the player does not learn what the paper costs or who controls it.\", \"fix\": \"Add stake in Kronos' controlled voice: \\\"SECOND YEAR, ONE PAPER / DECIDES IF YOU STAY.\\\" / \\\"I WILL SIGN IT. OR NOT.\\\"\"}, {\"id\": \"s1_room_lines_3-narration\", \"problem\": \"'* The radiator ticks. It / stops while he is speaking.' is generic atmospheric filler, breaks the 3-line speaker format, and dilutes Kronos' strongest possessive address. It also implies a non-speaker line in a kronos entry.\", \"fix\": \"Delete, or if needed as narrator: \\\"THE RADIATOR TICKS. / IT STOPS.\\\" Use the freed lines for Kronos: \\\"EVERY DOOR, I PAID FOR.\\\" / \\\"DO NOT EMBARRASS ME / BEFORE PEOPLE WHO MATTER.\\\"\"}, {\"id\": \"all-nes-fit\", \"problem\": \"Text technically fits 28 chars and uppercase, but several entries use 3+ quoted blocks in one entry, risking overflow / paging confusion on a 3-line box, and punctuation / lower-case in source must be normalized to the 46-glyph uppercase set.\", \"fix\": \"Split into one 3-line box per entry, <=28 chars per line, uppercase only, no '*' narration inside speaker entries.\"}], \"voice_score\": 6, \"best\": \"s1_room_lines_3 - 'I built this. Every door / you walk through, I paid for / it.' and 'Do not embarrass me in / front of people who matter.' Consistent possessive, status-obsessed, quietly threatening Kronos; clear engagement and stakes.\", \"weakest\": \"s1_approach_lines_2 - Procedural room description and flat letter confession; Kronos disappears as a character and becomes exposition filler.\"}",
+    "usage": {
+      "completion_tokens": 1160,
+      "completion_tokens_details": {
+        "reasoning_tokens": 387
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1465
+    }
+  }
+}

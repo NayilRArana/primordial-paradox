@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE KETTLE WILL DO FINE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:55Z",
+  "key": "76dff0f493ae922056277cdbe8b830ba6426d49f685f0418588e9ce16e92647c",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 29,
+    "player_sha256": "b475e4cd82776ba134ed765a3bcc38b7efd15d6bbde1203357ce43d4b8c98e54",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

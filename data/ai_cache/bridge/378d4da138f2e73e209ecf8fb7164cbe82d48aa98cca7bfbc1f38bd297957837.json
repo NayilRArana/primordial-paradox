@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "NAYIL ARANA. NOTED."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:44Z",
+  "key": "378d4da138f2e73e209ecf8fb7164cbe82d48aa98cca7bfbc1f38bd297957837",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 23,
+    "player_sha256": "b3f4a7becdd348666723687151807495ae3e34617101a8bb9009b7ad622c05fe",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

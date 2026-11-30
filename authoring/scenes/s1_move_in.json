@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "kind": "scenes",
+  "scenes": [
+    {
+      "id": "s1_move_in",
+      "name": "S1 MOVE-IN: Wessex Lane Halls, Montefiore",
+      "map": "wessex_lane_montefiore",
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "commands": [
+        {
+          "cmd": "say",
+          "id": "s1_arrival"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_improvement"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_knife"
+        },
+        {
+          "cmd": "setflag",
+          "name": "has_dads_good_knife",
+          "value": true
+        },
+        {
+          "cmd": "say",
+          "id": "s1_departure"
+        },
+        {
+          "cmd": "setflag",
+          "name": "s1_anger_swallowed",
+          "value": true
+        },
+        {
+          "cmd": "say",
+          "id": "s1_laundry_button"
+        },
+        {
+          "cmd": "say",
+          "id": "s1_goodbye"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    }
+  ]
+}

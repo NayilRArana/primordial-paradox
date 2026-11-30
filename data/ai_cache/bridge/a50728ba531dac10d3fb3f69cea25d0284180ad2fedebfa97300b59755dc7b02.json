@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "PERCY. WHO IS THAT."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:10Z",
+  "key": "a50728ba531dac10d3fb3f69cea25d0284180ad2fedebfa97300b59755dc7b02",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 14,
+    "player_sha256": "4174ffc8539f727cd346820f658eea930d6dc7b61b49621c8180ed5b2677e15a",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

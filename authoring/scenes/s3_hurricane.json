@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "kind": "scenes",
+  "scenes": [
+    {
+      "id": "s3_hurricane",
+      "name": "S3 HURRICANE: Town Quay, gameplay handoff",
+      "map": "southampton_town_quay",
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "commands": [
+        {
+          "cmd": "sfx",
+          "id": "thunder_soft"
+        },
+        {
+          "cmd": "flash",
+          "steps": 2
+        },
+        {
+          "cmd": "say",
+          "id": "s3_arrival"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_denial"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_storm_manual"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_wind_arrest"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_filming"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_percy_parking"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_improvement"
+        },
+        {
+          "cmd": "say",
+          "id": "s3_sincere"
+        },
+        {
+          "cmd": "setflag",
+          "name": "s3_gameplay_ready",
+          "value": true
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    }
+  ]
+}

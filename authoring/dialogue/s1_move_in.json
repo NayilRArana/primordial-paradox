@@ -1,0 +1,263 @@
+{
+  "format": 1,
+  "kind": "dialogues",
+  "dialogue": [
+    {
+      "id": "s1_arrival",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"Montefiore. Good.\"",
+            "* \"Your room has a desk.\"",
+            "* \"Use both.\""
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"Aim for a first, Zander.\"",
+            "* \"Six rooms on your floor.\"",
+            "* \"Beat five.\""
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Konrad eats your snacks.",
+            "* \"Research,\" he says."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_improvement",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"One last improvement.\"",
+            "* \"Be exceptional.\""
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Thanks, Dad.",
+          "sets": [
+            "s1_reply_thanks"
+          ],
+          "goto": "s1_reply_thanks"
+        },
+        {
+          "label": "Average.",
+          "sets": [
+            "s1_reply_average"
+          ],
+          "goto": "s1_reply_average"
+        },
+        {
+          "label": "My snacks.",
+          "sets": [
+            "s1_reply_snacks"
+          ],
+          "goto": "s1_reply_snacks"
+        }
+      ]
+    },
+    {
+      "id": "s1_reply_thanks",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"You are welcome.\"",
+            "* \"Make it count.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_reply_average",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"Average is a hobby.\"",
+            "* \"Choose a better one.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_reply_snacks",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"I could eat you up.\"",
+            "* \"You were always filling.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_knife",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Konrad packs a knife.",
+            "* Dad's Good Knife."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"For sandwiches.\"",
+            "* \"Difficult packaging.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_departure",
+      "speaker": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"Ring after your lecture.\"",
+            "* \"Before is needy.\"",
+            "* \"After is data.\""
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* You swallow your anger.",
+            "* Your cloud darkens."
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He takes the last snack."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_laundry_button",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Laundry card: DECLINED."
+          ]
+        },
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"A worthy opponent.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_goodbye",
+      "speaker": "zander",
+      "pages": [
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"Thanks for driving, Dad.\""
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "lines": [
+            "* \"Any time, Zander.\""
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He holds the door open.",
+            "* You let him."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1_check_moving_box",
+      "speaker": "narrator",
+      "lines": [
+        "* BOX: One book, twelve cables, and a jumper your father calls optimistic."
+      ]
+    },
+    {
+      "id": "s1_check_bed",
+      "speaker": "narrator",
+      "lines": [
+        "* BED: So tightly tucked it has already disappointed your father."
+      ]
+    },
+    {
+      "id": "s1_check_kettle",
+      "speaker": "narrator",
+      "lines": [
+        "* KETTLE: Two cups, or one mug with postgraduate ambitions."
+      ]
+    },
+    {
+      "id": "s1_check_poster",
+      "speaker": "narrator",
+      "lines": [
+        "* POSTER: The beach looks warm. The small print says STUDIO."
+      ]
+    },
+    {
+      "id": "s1_check_laundry_card",
+      "speaker": "narrator",
+      "lines": [
+        "* LAUNDRY SIGN: Card only. Exact change has lost its tenure."
+      ]
+    },
+    {
+      "id": "s1_check_bin",
+      "speaker": "narrator",
+      "lines": [
+        "* BIN: Six welcome leaflets and one brave fork."
+      ]
+    },
+    {
+      "id": "s1_check_room_key",
+      "speaker": "narrator",
+      "lines": [
+        "* ROOM KEY: Opens your room. Adulthood remains locked."
+      ]
+    },
+    {
+      "id": "s1_check_snack_bag",
+      "speaker": "narrator",
+      "lines": [
+        "* SNACK BAG: Empty except for the academic concept of crisps."
+      ]
+    },
+    {
+      "id": "s1_check_knife_case",
+      "speaker": "narrator",
+      "lines": [
+        "* KNIFE CASE: Dad's Good Knife, professionally sandwich adjacent."
+      ]
+    }
+  ]
+}

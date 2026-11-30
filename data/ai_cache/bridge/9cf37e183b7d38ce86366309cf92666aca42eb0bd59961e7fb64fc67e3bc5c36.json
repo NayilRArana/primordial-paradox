@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "LOVELY INDEED. THE SKY IS",
+      "GREY, BUT PROMISING."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:09Z",
+  "key": "9cf37e183b7d38ce86366309cf92666aca42eb0bd59961e7fb64fc67e3bc5c36",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 23,
+    "player_sha256": "011bdf3d4ff0a09aff18c9b9aef1be0bb67af3a124163c17e87c26b631ba38ad",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

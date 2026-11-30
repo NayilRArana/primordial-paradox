@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "soften",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [
+      "mood_mapped"
+    ],
+    "source": "meta",
+    "text": [
+      "IT HAS GONE COLD, YES."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:54Z",
+  "key": "0851c4b1a958f54acb7d92bc8a5f3910f209889bae6cce4ea68b1b510e7d0b07",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 23,
+    "player_sha256": "64ac94936a52e5e3e14f33495e30a9b39f47b64a2a41b7ff4e0f2a3446022c51",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

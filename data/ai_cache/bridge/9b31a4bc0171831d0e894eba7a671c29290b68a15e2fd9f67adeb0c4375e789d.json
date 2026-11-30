@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "NO. I SHOULD GO SOON."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:56Z",
+  "key": "9b31a4bc0171831d0e894eba7a671c29290b68a15e2fd9f67adeb0c4375e789d",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 24,
+    "player_sha256": "56d0797d4f458ad0ae6deecde2b04eb8b9194a2c6a2a9c15b4642dff7b0438e5",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

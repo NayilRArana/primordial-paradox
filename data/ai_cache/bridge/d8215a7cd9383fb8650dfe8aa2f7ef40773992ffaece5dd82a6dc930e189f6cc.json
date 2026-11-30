@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "YES. IT IS IN THE BAG."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:05Z",
+  "key": "d8215a7cd9383fb8650dfe8aa2f7ef40773992ffaece5dd82a6dc930e189f6cc",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 23,
+    "player_sha256": "0aee02fd85462b0841dc4090ef619b5096fb968d246ec266975086d2e275c0b9",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

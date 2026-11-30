@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE GANGWAY IS OPEN.",
+      "IT SAILS SOON."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:51Z",
+  "key": "262cc75829968d13a8e8b549611d81892e6844e6d32647d9f98b67c995c9857f",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 20,
+    "player_sha256": "d3acdc714c64af03d76f8bc98a55aa474d2ed96ca8cbf6a43f01df4c1cfe5799",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

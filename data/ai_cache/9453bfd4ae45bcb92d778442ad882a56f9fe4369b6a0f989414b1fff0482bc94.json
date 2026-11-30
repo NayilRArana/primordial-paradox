@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9453bfd4ae45bcb92d778442ad882a56f9fe4369b6a0f989414b1fff0482bc94",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:11Z",
+  "request": {
+    "image_bytes": 549,
+    "image_sha256": "abd456ac8292c36a1e55b40d844dbba30f2bb849b164fa7cae3c3c356f0dca8f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 5, \"charm\": 5, \"problems\": [\"Edges around the blue armor/helmet shapes show soft light-blue halos and gradient shading that NES 8x8 tiles cannot render - should be 1-pixel hard steps.\", \"Individual 8x8 tiles in the torso/leg areas use 5-6 colors including black, dark blue, mid blue, light blue, white, and skin/gray, exceeding the 4-color-per-tile NES limit.\", \"The center figure's torso and legs are muddy - dark blue on black background with no outline, causing the silhouette to bleed into the background at thumbnail size.\", \"Proportions are inconsistent between the three figures: heads/helmets are oversized relative to short torsos and tiny legs, making them read as chibi icons rather than RPG sprites.\", \"Features look AI-generated: symmetrical but noisy pixel clusters, inconsistent pixel size, and speckled dithering in the white chest details rather than clean hand-placed 8x8 patterns.\"], \"best_feature\": \"The high-contrast blue-and-white color blocking gives the figures a bold, instantly recognizable silhouette against the black background despite the palette violations.\"}",
+    "usage": {
+      "completion_tokens": 408,
+      "completion_tokens_details": {
+        "reasoning_tokens": 150
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 685
+    }
+  }
+}

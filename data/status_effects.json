@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "kind": "status_effects",
+  "status_effects": [
+    {
+      "id": "tipsy",
+      "name": "Tipsy",
+      "description": "Speed halved. Slow on the dodge arena, last in turn order.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "speed_multiplier_percent": 50,
+      "arena_move_multiplier_percent": 50,
+      "turn_order_penalty": true,
+      "applied_by": ["warm_lager", "enemy_attack"],
+      "inflict_line": "* {target} is Tipsy.",
+      "expire_line": "* {target} sobers up."
+    },
+    {
+      "id": "high",
+      "name": "High",
+      "description": "Commands get swapped at random. FIGHT may become TALK.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "command_swap_chance_percent": 50,
+      "swap_pool": ["FIGHT", "POWER", "TALK", "SPARE", "ITEM"],
+      "applied_by": ["dodgy_brownie", "enemy_attack"],
+      "inflict_line": "* {target} is High.",
+      "expire_line": "* {target} comes down."
+    },
+    {
+      "id": "hungover",
+      "name": "Hungover",
+      "description": "Lose 2 HP at the end of every turn. Builders Tea cures it.",
+      "duration_turns": 4,
+      "stacking": "refresh",
+      "tick_effect": "hp_loss",
+      "tick_amount": 2,
+      "tick_timing": "end_of_turn",
+      "can_kill": false,
+      "cured_by": ["builders_tea"],
+      "applied_by": ["cold_kebab", "enemy_attack"],
+      "inflict_line": "* {target} is Hungover.",
+      "tick_line": "* {target} feels dreadful.",
+      "expire_line": "* The hangover lifts."
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "description": "Wired. Act twice per turn.",
+      "duration_turns": 2,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "actions_per_turn": 2,
+      "self_only": true,
+      "applied_by": ["triple_espresso"],
+      "inflict_line": "* You are wired.",
+      "expire_line": "* The shakes wear off."
+    },
+    {
+      "id": "charm",
+      "name": "Charm",
+      "description": "Target skips its next attack.",
+      "duration_turns": 2,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "skip_attack": true,
+      "applied_by": ["lynx_africa"],
+      "inflict_line": "* {target} is overwhelmed.",
+      "expire_line": "* {target} recovers."
+    },
+    {
+      "id": "blind",
+      "name": "Blind",
+      "description": "Target misses its next attack.",
+      "duration_turns": 1,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "skip_attack": true,
+      "applied_by": ["bear_spray"],
+      "inflict_line": "* {target} cannot see.",
+      "expire_line": "* {target} blinks it clear."
+    }
+  ]
+}

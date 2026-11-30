@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "setback",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "STAND CLEAR OF THE GATE.",
+      "SHOW YOUR NAME."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:14Z",
+  "key": "e8c4b50507f1a047b328d5fc61f7e3446bcd392fab21d16818260f8c419d9955",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 35,
+    "player_sha256": "f341771a66497c59208987cc87d2b9ed9fe49e753dd97e8ba571e48affaf4a7f",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

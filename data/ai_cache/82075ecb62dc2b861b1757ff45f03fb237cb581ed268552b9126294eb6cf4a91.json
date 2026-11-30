@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "82075ecb62dc2b861b1757ff45f03fb237cb581ed268552b9126294eb6cf4a91",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:14Z",
+  "request": {
+    "image_bytes": 889262,
+    "image_sha256": "ab156cdd41bb3dc6fe59b6d7e0d56953e36946570fd89976e3f3555372d0adf7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:93975be7d68606b2:899 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"NO\"], \"note\": \"Character appears female with ponytail not messy hair/male look, and jacket has 'NES' text.\"}",
+    "usage": {
+      "completion_tokens": 222,
+      "completion_tokens_details": {
+        "reasoning_tokens": 168
+      },
+      "prompt_tokens": 1207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1429
+    }
+  }
+}

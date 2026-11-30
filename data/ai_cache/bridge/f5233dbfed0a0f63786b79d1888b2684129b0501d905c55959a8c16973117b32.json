@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "MY BAG IS GONE TOO!",
+      "WHERE IS THE FERRY?"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:36Z",
+  "key": "f5233dbfed0a0f63786b79d1888b2684129b0501d905c55959a8c16973117b32",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 15,
+    "player_sha256": "a48ca3426bd8280d36e258d8348411c79ade4f8ba1f49cf67190d28c08e3d5a3",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

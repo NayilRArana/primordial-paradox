@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "28a159befe99a12682e2942f0a2429559b9f52c97d5fbac650ac777909509bd9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:12Z",
+  "request": {
+    "image_bytes": 625,
+    "image_sha256": "a9a55e0621095a70d25c78374a7042b916f901122a88ada1ac8961acd1fbab0e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 6, \"charm\": 5, \"problems\": [\"All duck body edges are anti-aliased / gradient-looking with intermediate yellow-brown tones between the yellow fill and black background, which a real NES 8x8 tile cannot produce\", \"Multiple 8x8 tiles on the duck wings and bellies use 5+ colors including transparent - main yellow, light yellow highlight, orange/brown shading, dark outline, and black - exceeding the NES limit of 4 colors per tile / 3 per sprite palette\", \"The brown duck at bottom-left loses its silhouette against the pure black background - its brown outline and shadow tones blend into the background with no contrast separation\", \"The three ducks are floating repeats with no ground, shadow, or tile alignment - feet/beaks do not sit on an 8x8 grid and their sizes are inconsistent with each other, suggesting copy-paste AI generation rather than hand-pixeled sprites\", \"Beak and eye details are 1-2 pixel blobs merged into the body shading - at 256x240 scale the eye is unreadable and the orange beak has a soft, non-pixel-perfect transition\"], \"best_feature\": \"Simple, high-contrast yellow duck silhouette reads instantly at a glance despite the other technical flaws\"}",
+    "usage": {
+      "completion_tokens": 431,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 708
+    }
+  }
+}

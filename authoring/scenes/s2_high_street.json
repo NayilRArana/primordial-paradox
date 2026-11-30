@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "kind": "scenes",
+  "scenes": [
+    {
+      "id": "s2_high_street",
+      "name": "S2 HIGH STREET: Southampton, rain getting serious",
+      "map": "southampton_high_street",
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "commands": [
+        {
+          "cmd": "say",
+          "id": "s2_meet_old_man"
+        },
+        {
+          "cmd": "say",
+          "id": "s2_knife"
+        },
+        {
+          "cmd": "say",
+          "id": "s2_sandwich_choice"
+        },
+        {
+          "cmd": "say",
+          "id": "s2_sky_darkens"
+        },
+        {
+          "cmd": "say",
+          "id": "s2_rain_button"
+        },
+        {
+          "cmd": "say",
+          "id": "s2_sincere"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    }
+  ]
+}

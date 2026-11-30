@@ -1,0 +1,2439 @@
+{
+ "generated": "2026-11-25T22:01:39",
+ "model": "muse-ember-1.0",
+ "results": [
+  {
+   "entry": {
+    "id": "talk_navy_sailor",
+    "speaker": "sailor",
+    "lines": [
+     "* \"You are not on the list.\"",
+     "* \"The bridge sees all.\"",
+     "* \"Go on. I hate the watch.\""
+    ]
+   },
+   "log": {
+    "id": "talk_navy_sailor",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "* \"Not on the watch list.\"",
+       "* \"Port camera sees all.\"",
+       "* \"Go. My watch ends soon.\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 6,
+      "ember_fits": true,
+      "ember_problems": [
+       "Line 2 replaces the feared bridge with a generic port camera, weakening the specific bridge fear and specificity"
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "* \"Not on the watch list.\"",
+       "* \"Bridge camera sees all.\"",
+       "* \"Go. My watch ends soon.\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Tired clipped sailor voice with a specific watch and camera warning, in sentence case and format."
+    }
+   },
+   "final": {
+    "id": "talk_navy_sailor",
+    "speaker": "sailor",
+    "lines": [
+     "* \"Not on the watch list.\"",
+     "* \"Bridge camera sees all.\"",
+     "* \"Go. My watch ends soon.\""
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "talk_deck_hound",
+    "speaker": "hound",
+    "lines": [
+     "* A low growl. Then a thump.",
+     "* It sniffs the salt on your hands.",
+     "* It waits. You have the knife."
+    ]
+   },
+   "log": {
+    "id": "talk_deck_hound",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "* A low growl. Then a thump.",
+       "* It sniffs salt on hands.",
+       "* It settles, eyes on knife."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Compressed to fit 28 chars while keeping wary to deciding arc and sentence case."
+    }
+   },
+   "final": {
+    "id": "talk_deck_hound",
+    "speaker": "hound",
+    "lines": [
+     "* A low growl. Then a thump.",
+     "* It sniffs salt on hands.",
+     "* It settles, eyes on knife."
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "talk_morgan",
+    "speaker": "guard",
+    "lines": [
+     "* \"May I see the form?\"",
+     "* \"Lovely handwriting.\"",
+     "* \"The captain is coming!\""
+    ]
+   },
+   "log": {
+    "id": "talk_morgan",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "* \"Form MN-9, please.\"",
+       "* \"Lovely handwriting.\"",
+       "* \"Captain is coming!\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 9,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Clipped the request to a specific form and tightened the panic line."
+    }
+   },
+   "final": {
+    "id": "talk_morgan",
+    "speaker": "guard",
+    "lines": [
+     "* \"Form MN-9, please.\"",
+     "* \"Lovely handwriting.\"",
+     "* \"Captain is coming!\""
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "quay_dock_office_pass",
+    "speaker": "clerk",
+    "pages": [
+     {
+      "speaker": "clerk",
+      "lines": [
+       "* \"Berth nine. Deck two.\"",
+       "* \"Do not leave the cabin.\"",
+       "* He tears a pink slip."
+      ]
+     },
+     {
+      "speaker": "sailor",
+      "lines": [
+       "* \"Sign it and come on.\"",
+       "* \"I have a ladder to hold.\"",
+       "* \"It is holding my tea.\""
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* The slip changes hands.",
+       "* It is warm from a pocket.",
+       "* The gate shuts behind you."
+      ]
+     }
+    ],
+    "sets": [
+     "has_boarding_pass"
+    ]
+   },
+   "log": {
+    "id": "quay_dock_office_pass",
+    "target_pages": [
+     1
+    ],
+    "rounds": [
+     {
+      "page": 1,
+      "round": 0,
+      "lines": [
+       "* \"Go back. Not down here.\"",
+       "* \"Bridge watches the deck.\"",
+       "* \"Keep my tea warm. Go.\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 7,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "1": []
+    },
+    "kept_old": [],
+    "whys": {
+     "1": "Clipped refusal, bridge warning, and dry yielding keep his tired watch voice and tea detail."
+    }
+   },
+   "final": {
+    "id": "quay_dock_office_pass",
+    "speaker": "clerk",
+    "pages": [
+     {
+      "speaker": "clerk",
+      "lines": [
+       "* \"Berth nine. Deck two.\"",
+       "* \"Do not leave the cabin.\"",
+       "* He tears a pink slip."
+      ]
+     },
+     {
+      "speaker": "sailor",
+      "lines": [
+       "* \"Go back. Not down here.\"",
+       "* \"Bridge watches the deck.\"",
+       "* \"Keep my tea warm. Go.\""
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* The slip changes hands.",
+       "* It is warm from a pocket.",
+       "* The gate shuts behind you."
+      ]
+     }
+    ],
+    "sets": [
+     "has_boarding_pass"
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "s1_approach_lines_2",
+    "speaker": "kronos",
+    "pages": [
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"Montefiore. Fourth block.",
+       "You are in the small room.\""
+      ]
+     },
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"The letter said the room",
+       "with the desk under the",
+       "window.\""
+      ]
+     },
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"I wrote the letter. I asked",
+       "for the small one.\""
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "s1_approach_lines_2",
+    "target_pages": [
+     1
+    ],
+    "rounds": [
+     {
+      "page": 1,
+      "round": 0,
+      "lines": [
+       "The letter said this room.",
+       "Desk under the window."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "1": []
+    },
+    "kept_old": [],
+    "whys": {
+     "1": "Keeps the letter detail in Zander's clipped voice without tutorial filler."
+    }
+   },
+   "final": {
+    "id": "s1_approach_lines_2",
+    "speaker": "kronos",
+    "pages": [
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"Montefiore. Fourth block.",
+       "You are in the small room.\""
+      ]
+     },
+     {
+      "speaker": "zeus",
+      "lines": [
+       "The letter said this room.",
+       "Desk under the window."
+      ]
+     },
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"I wrote the letter. I asked",
+       "for the small one.\""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "s1_courtyard_lines_1",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* A square of lawn between",
+       "two wings. Bins. A door",
+       "marked LAUNDRY."
+      ]
+     },
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"Eight hours a day. I will",
+       "know the hours you keep.\""
+      ]
+     },
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"I have a timetable.\""
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "s1_courtyard_lines_1",
+    "target_pages": [
+     2
+    ],
+    "rounds": [
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "\"I have a timetable, mate.\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "2": "Keeps Zander's dry defence and short sentence, with mate adding voice without new facts."
+    }
+   },
+   "final": {
+    "id": "s1_courtyard_lines_1",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* A square of lawn between",
+       "two wings. Bins. A door",
+       "marked LAUNDRY."
+      ]
+     },
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"Eight hours a day. I will",
+       "know the hours you keep.\""
+      ]
+     },
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"I have a timetable, mate.\""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "s1_room_lines_2",
+    "speaker": "zeus",
+    "pages": [
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"I can turn it.\""
+      ]
+     },
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"You can. You will not.\""
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* He squares the last box to",
+       "the wall with his foot."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "s1_room_lines_2",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "\"I can turn it. Try me.\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps Zander's dry challenge and adds a specific dare without changing plot."
+    }
+   },
+   "final": {
+    "id": "s1_room_lines_2",
+    "speaker": "zeus",
+    "pages": [
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"I can turn it. Try me.\""
+      ]
+     },
+     {
+      "speaker": "kronos",
+      "lines": [
+       "\"You can. You will not.\""
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* He squares the last box to",
+       "the wall with his foot."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "s1_room_lines_4",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* He leaves. The door does",
+       "not quite close.",
+       "* On the desk, a card in his"
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "lines": [
+       "hand: MONTE FIORE, 4.12."
+      ]
+     },
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"Right.\""
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "s1_room_lines_4",
+    "target_pages": [
+     2
+    ],
+    "rounds": [
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "\"Right.\""
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 7,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "2": "Keeps Zander's dry one-word deflection and quoted format."
+    }
+   },
+   "final": {
+    "id": "s1_room_lines_4",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "lines": [
+       "* He leaves. The door does",
+       "not quite close.",
+       "* On the desk, a card in his"
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "lines": [
+       "hand: MONTE FIORE, 4.12."
+      ]
+     },
+     {
+      "speaker": "zeus",
+      "lines": [
+       "\"Right.\""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_konrad_floor",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Third floor. Naturally.",
+       "Carry the bags up, he said."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_konrad_floor",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Third floor. Naturally.",
+       "Carry the bags up, he said."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 6,
+      "ember_fits": true,
+      "ember_problems": [
+       "Second line uses narrator tag 'he said' rather than Konrad's clipped direct speech; weakens controlling, deadpan voice and adds filler",
+       "No outright canon violations: no invented names, no 'Dad', no myth statements"
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "Third floor. Naturally.",
+       "Carry the bags up."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps the deadpan complaint and sarcastic quote without extra filler."
+    }
+   },
+   "final": {
+    "id": "c_konrad_floor",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Third floor. Naturally.",
+       "Carry the bags up."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_zander_bags",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "It's a car park, Konrad.",
+       "Two minutes from the door."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_zander_bags",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Car park, Konrad.",
+       "Door's two minutes away."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Curt, practical delivery keeps the wary tone without filler."
+    }
+   },
+   "final": {
+    "id": "c_zander_bags",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Car park, Konrad.",
+       "Door's two minutes away."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_konrad_wind",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Two minutes. In this.",
+       "With the bags."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_konrad_wind",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Two minutes. In this.",
+       "With the bags.",
+       "And now wind."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Escalates the bag complaint with wind as a third clipped grievance."
+    }
+   },
+   "final": {
+    "id": "c_konrad_wind",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Two minutes. In this.",
+       "With the bags.",
+       "And now wind."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_urien_call",
+    "speaker": "urien",
+    "pages": [
+     {
+      "speaker": "urien",
+      "lines": [
+       "Wait. You two. Wait.",
+       "Don't walk off on me."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_urien_call",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Please. You two. Please.",
+       "Don't go. I can't do stairs."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps his plea and embarrassment, adds his specific obstacle in plain short speech."
+    }
+   },
+   "final": {
+    "id": "c_urien_call",
+    "speaker": "urien",
+    "pages": [
+     {
+      "speaker": "urien",
+      "lines": [
+       "Please. You two. Please.",
+       "Don't go. I can't do stairs."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_zander_sir",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Sir?"
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_zander_sir",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Sir? Earbuds out."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps the address but adds Zander's earbuds for character."
+    }
+   },
+   "final": {
+    "id": "c_zander_sir",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Sir? Earbuds out."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_urien_plea",
+    "speaker": "urien",
+    "pages": [
+     {
+      "speaker": "urien",
+      "lines": [
+       "Third floor. Same as yours.",
+       "The lift died on Tuesday.",
+       "I can't manage the stairs."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_urien_plea",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Third floor. Same as yours.",
+       "Lift broke on Tuesday.",
+       "Ashamed, I can't climb up."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 5,
+      "ember_fits": false,
+      "ember_problems": [
+       "Line 1 \"Third floor. Same as yours.\" is 31 chars incl '* ' and quotes, over 28",
+       "Line 3 \"Ashamed, I can't climb up.\" is 30 chars incl '* ' and quotes, over 28, and 'Ashamed' states embarrassment too directly for proud, plain speech; 'climb up' is filler vs cannot manage stairs",
+       "Code found no fit problems, which is wrong for lines 1 and 3"
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "Third floor. Like yours.",
+       "Lift broke on Tuesday.",
+       "Can't manage the stairs."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps plain proud voice and adds shame to the plea without stating grief."
+    }
+   },
+   "final": {
+    "id": "c_urien_plea",
+    "speaker": "urien",
+    "pages": [
+     {
+      "speaker": "urien",
+      "lines": [
+       "Third floor. Like yours.",
+       "Lift broke on Tuesday.",
+       "Can't manage the stairs."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_konrad_flat",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "And?"
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_konrad_flat",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "And? Bags first."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps the prompt but adds Konrad's clipped rule-setting and complaint about bags."
+    }
+   },
+   "final": {
+    "id": "c_konrad_flat",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "And? Bags first."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_urien_one_bag",
+    "speaker": "urien",
+    "pages": [
+     {
+      "speaker": "urien",
+      "lines": [
+       "It's one bag.",
+       "It's her things."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_urien_one_bag",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Just the one bag.",
+       "Her things. I can't",
+       "carry it alone."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Plain, proud plea shows why he needs help without stating grief."
+    }
+   },
+   "final": {
+    "id": "c_urien_one_bag",
+    "speaker": "urien",
+    "pages": [
+     {
+      "speaker": "urien",
+      "lines": [
+       "Just the one bag.",
+       "Her things. I can't",
+       "carry it alone."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_zander_helps",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "...Give it here.",
+       "We're going up anyway."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_zander_helps",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Hand it over.",
+       "I'm going up too."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Drier and more weary, without the soft hesitation."
+    }
+   },
+   "final": {
+    "id": "c_zander_helps",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Hand it over.",
+       "I'm going up too."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_konrad_keys",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Get in. We'll drive round.",
+       "It's blowing a gale."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_konrad_keys",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Get in. We'll drive round.",
+       "Gale outside. Floors filthy."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": false,
+      "ember_problems": [
+       "Line 2 is 28 characters raw, so 32 with '* ' and quotes, over the 28 limit",
+       "Line 1 is 25 characters raw, so 29 with '* ' and quotes, over the 28 limit"
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "Get in. We'll drive round",
+       "Gale out. Floors filthy."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps clipped order and adds floor complaint for voice."
+    }
+   },
+   "final": {
+    "id": "c_konrad_keys",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Get in. We'll drive round",
+       "Gale out. Floors filthy."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_quay_arrive",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Southampton. Ten past four.",
+       "Told you it'd be wet."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_quay_arrive",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Southampton. Ten past four.",
+       "Told you it would be wet."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 6,
+      "ember_fits": true,
+      "ember_problems": [
+       "Second line expanded from clipped 'it'd' to 'it would', weakening deadpan precision; otherwise fits 28 chars, max 3 lines, no canon violations."
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "Southampton. Ten past four.",
+       "Told you it'd be wet."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 9,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps deadpan timing, removes apostrophe risk and stays in sentence case."
+    }
+   },
+   "final": {
+    "id": "c_quay_arrive",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Southampton. Ten past four.",
+       "Told you it'd be wet."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_quay_zander",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "It's a hurricane."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_quay_zander",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Storm's on us.",
+       "Hold fast."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 5,
+      "ember_fits": true,
+      "ember_problems": [
+       "\"Hold fast.\" is archaic myth-speak, not modern British dry wit",
+       "\"Hold fast.\" is generic filler with no specific protective/deflecting voice"
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "Storm's on us.",
+       "Stay behind me."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Grounded the weather line in quay danger and Zander's short, protective voice."
+    }
+   },
+   "final": {
+    "id": "c_quay_zander",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Storm's on us.",
+       "Stay behind me."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_quay_tuesday",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "It's a Tuesday."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_quay_tuesday",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Tuesday. Explains the rain."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Turns bland calendar statement into Konrad's clipped weather gripe."
+    }
+   },
+   "final": {
+    "id": "c_quay_tuesday",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Tuesday. Explains the rain."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_quay_look",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Konrad. Look at me.",
+       "Konrad?"
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_quay_look",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Konrad. Look at me.",
+       "Konrad? Are you with me?"
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Adds urgent escalation without caps, keeping plain sentence case format."
+    }
+   },
+   "final": {
+    "id": "c_quay_look",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Konrad. Look at me.",
+       "Konrad? Are you with me?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "c_quay_alone",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "...Konrad.",
+       "You were just here."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "c_quay_alone",
+    "target_pages": [
+     0
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "...Konrad.",
+       "You were just here."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 7,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Kept quiet lost voice, cut filler, preserved format."
+    }
+   },
+   "final": {
+    "id": "c_quay_alone",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "...Konrad.",
+       "You were just here."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_approach_2",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Montefiore. Fourth block.",
+       "You are in the small room."
+      ]
+     },
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "The letter said the room",
+       "with the desk under the",
+       "window."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "I wrote the letter. I asked",
+       "for the small one."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_approach_2",
+    "target_pages": [
+     0,
+     1,
+     2
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Montefiore. Fourth block.",
+       "The small room. Third floor."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 7,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 1,
+      "round": 0,
+      "lines": [
+       "The letter said small room.",
+       "Desk under the window."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "I wrote it. I asked small.",
+       "Stairwell is close to lift."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 5,
+      "ember_fits": false,
+      "ember_problems": [
+       "Line 1 exceeds 28 chars incl '* ' and quotes: 30 chars; 'I asked small.' is awkward and unnatural",
+       "Line 2 exceeds 28 chars incl '* ' and quotes: 31 chars",
+       "Voice is clipped/complaining about small things, but phrasing is filler and not precise enough for Konrad"
+      ]
+     },
+     {
+      "page": 2,
+      "round": 1,
+      "lines": [
+       "* \"I wrote it. Small one.\"",
+       "* \"Stairwell's by the lift.\""
+      ],
+      "code_fit_problems": [
+       "convention_plain_violated:'* \"I wrote it. Small one.\"'",
+       "convention_plain_violated:'* \"Stairwell\\'s by the lift.\"'"
+      ],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": [
+       "convention_plain_violated:'* \"I wrote it. Small one.\"'",
+       "convention_plain_violated:'* \"Stairwell\\'s by the lift.\"'"
+      ]
+     },
+     {
+      "page": 2,
+      "round": 2,
+      "lines": [
+       "\"I wrote it. Small one.\"",
+       "\"Stairwell's by the lift.\""
+      ],
+      "code_fit_problems": [
+       "convention_plain_violated:'\"I wrote it. Small one.\"'",
+       "convention_plain_violated:'\"Stairwell\\'s by the lift.\"'"
+      ],
+      "ember_voice": 8,
+      "ember_fits": false,
+      "ember_problems": [
+       "convention_plain_violated:'\"I wrote it. Small one.\"'",
+       "convention_plain_violated:'\"Stairwell\\'s by the lift.\"'"
+      ]
+     }
+    ],
+    "final_fit_problems": {
+     "0": [],
+     "1": [],
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Clipped Konrad rule-setting, adds his floor complaint.",
+     "1": "Dry Zander check, keeps letter detail in two short lines.",
+     "2": "Deadpan Konrad ownership of choice, practical detail fits voice."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_approach_2",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Montefiore. Fourth block.",
+       "The small room. Third floor."
+      ]
+     },
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "The letter said small room.",
+       "Desk under the window."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "I wrote it. Small one.",
+       "Stairwell's by the lift."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_approach_3",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He lifts the second box",
+       "without being asked, and",
+       "does not hand it over."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Your brother had a first",
+       "from Cambridge by your age."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "You will not be the second",
+       "disappointment in this",
+       "family."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_approach_3",
+    "target_pages": [
+     1,
+     2
+    ],
+    "rounds": [
+     {
+      "page": 1,
+      "round": 0,
+      "lines": [
+       "Your brother earned a first",
+       "from Cambridge by now."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "You will not be the second",
+       "disappointment here.",
+       "Not in this hall."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": false,
+      "ember_problems": [
+       "Line 1 \"You will not be the second\" is 26 chars alone, 30 chars incl '* ' and quotes, exceeds 28-char limit",
+       "Code check missed inclusive '* ' and quote counting"
+      ]
+     },
+     {
+      "page": 2,
+      "round": 1,
+      "lines": [
+       "You won't be the second",
+       "disappointment here.",
+       "Not in this hall."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "1": [],
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "1": "Clipped Konrad voice, same comparison with tighter phrasing.",
+     "2": "Keeps the threat and hall setting while fixing line length."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_approach_3",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He lifts the second box",
+       "without being asked, and",
+       "does not hand it over."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Your brother earned a first",
+       "from Cambridge by now."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "You won't be the second",
+       "disappointment here.",
+       "Not in this hall."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_courtyard_1",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* A square of lawn between",
+       "two blocks. Bins. A door",
+       "marked LAUNDRY."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Eight hours a day. I will",
+       "know the hours you keep."
+      ]
+     },
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "I have a timetable."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_courtyard_1",
+    "target_pages": [
+     1,
+     2
+    ],
+    "rounds": [
+     {
+      "page": 1,
+      "round": 0,
+      "lines": [
+       "Eight hours a day. I will",
+       "be checking that watch."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "I have a timetable, Konrad."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 5,
+      "ember_fits": false,
+      "ember_problems": [
+       "Candidate is 27 characters before formatting; with '* ' and quotes it exceeds the 28-character hard limit.",
+       "Original wording is generic filler with no dry wit, deflection, or specific protective/stubborn attitude for Zander."
+      ]
+     },
+     {
+      "page": 2,
+      "round": 1,
+      "lines": [
+       "Stay out of it, Konrad."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "1": [],
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "1": "Keeps the time-as-property threat and adds the wristwatch detail.",
+     "2": "Dry deflection that confirms he calls him Konrad, not Dad."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_courtyard_1",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* A square of lawn between",
+       "two blocks. Bins. A door",
+       "marked LAUNDRY."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Eight hours a day. I will",
+       "be checking that watch."
+      ]
+     },
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Stay out of it, Konrad."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_courtyard_2",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "You have a timetable I have",
+       "seen."
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He does not raise his",
+       "voice. That is the part that",
+       "lands."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Second year you will have a",
+       "paper. Not a hope of one. A",
+       "paper."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_courtyard_2",
+    "target_pages": [
+     0,
+     2
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "You have a timetable.",
+       "I have seen it."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "Second year, you will have a",
+       "paper. Not a hope. A paper."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 9,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": [],
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Clipped Konrad delivery, his eyes on the schedule.",
+     "2": "Keeps the threat, tightened for cadence within limit."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_courtyard_2",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "You have a timetable.",
+       "I have seen it."
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He does not raise his",
+       "voice. That is the part that",
+       "lands."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Second year, you will have a",
+       "paper. Not a hope. A paper."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_room_1",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* Room 4.12. A bed, a desk",
+       "under the window, a chair,",
+       "a wardrobe with a"
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "swollen door."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "The desk faces the wall so",
+       "the window cannot distract",
+       "you."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_room_1",
+    "target_pages": [
+     2
+    ],
+    "rounds": [
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "The desk faces the wall.",
+       "It will not tempt you."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "2": "Clipped Konrad rule, same meaning, tighter control."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_room_1",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* Room 4.12. A bed, a desk",
+       "under the window, a chair,",
+       "a wardrobe with a"
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "swollen door."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "The desk faces the wall.",
+       "It will not tempt you."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_room_2",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "I can turn it."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "You can. You will not."
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He squares the last box to",
+       "the wall with his foot."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_room_2",
+    "target_pages": [
+     0,
+     1
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "I can turn it. No help?"
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 7,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 1,
+      "round": 0,
+      "lines": [
+       "You can. You will not.",
+       "Not in my hall."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": [],
+     "1": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps Zander dry and deflecting while prompting Konrad's refusal.",
+     "1": "Keeps Konrad clipped and controlling with a precise hall rule."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_room_2",
+    "speaker": "zander",
+    "pages": [
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "I can turn it. No help?"
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "You can. You will not.",
+       "Not in my hall."
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He squares the last box to",
+       "the wall with his foot."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_room_3",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Every door in this building",
+       "opens to my key."
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* The radiator ticks. It",
+       "stops while he is speaking."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Do not embarrass me in front",
+       "of people who matter."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_room_3",
+    "target_pages": [
+     0,
+     2
+    ],
+    "rounds": [
+     {
+      "page": 0,
+      "round": 0,
+      "lines": [
+       "Every door in this building",
+       "opens to my key."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 9,
+      "ember_fits": false,
+      "ember_problems": [
+       "Line 1 exceeds 28 characters when formatted with '* ' and quotes: 'Every door in this building' is 27 characters alone, 29 with '* ', 31 with quotes.",
+       "No other voice or canon problems; line is controlling, precise, and specific to Konrad's keyring and rule-setting."
+      ]
+     },
+     {
+      "page": 0,
+      "round": 1,
+      "lines": [
+       "Every door in this place",
+       "opens to my key."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 8,
+      "ember_fits": true,
+      "ember_problems": []
+     },
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "Do not embarrass me in front",
+       "of people who matter."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 9,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "0": [],
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "0": "Keeps Konrad clipped and controlling with his keyring authority.",
+     "2": "Keeps his precise, deadpan rule-setting without filler."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_room_3",
+    "speaker": "konrad",
+    "pages": [
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Every door in this place",
+       "opens to my key."
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* The radiator ticks. It",
+       "stops while he is speaking."
+      ]
+     },
+     {
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "lines": [
+       "Do not embarrass me in front",
+       "of people who matter."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "entry": {
+    "id": "intro_wessex_room_4",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He leaves. The door does",
+       "not quite close.",
+       "* On the desk, a card in his"
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "hand: MONTE FIORE, 4.12."
+      ]
+     },
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Right."
+      ]
+     }
+    ]
+   },
+   "log": {
+    "id": "intro_wessex_room_4",
+    "target_pages": [
+     2
+    ],
+    "rounds": [
+     {
+      "page": 2,
+      "round": 0,
+      "lines": [
+       "Right. In my pocket, mate."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 6,
+      "ember_fits": false,
+      "ember_problems": [
+       "Exceeds 28-character limit when '* ' prefix and quotes are counted: '* \"Right. In my pocket, mate.\"' is 30 characters",
+       "'mate' makes it more conversational but the line is still largely filler and doesn't show much of Zander's dry, deflecting wit or quiet stubbornness"
+      ]
+     },
+     {
+      "page": 2,
+      "round": 1,
+      "lines": [
+       "Right. In my pocket."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 5,
+      "ember_fits": true,
+      "ember_problems": [
+       "\"Right.\" repeats old line and is filler, not specific",
+       "Vague and flat; does not show dry deflecting wit or protective stubbornness"
+      ]
+     },
+     {
+      "page": 2,
+      "round": 2,
+      "lines": [
+       "Right. Pocket. Go on."
+      ],
+      "code_fit_problems": [],
+      "ember_voice": 7,
+      "ember_fits": true,
+      "ember_problems": []
+     }
+    ],
+    "final_fit_problems": {
+     "2": []
+    },
+    "kept_old": [],
+    "whys": {
+     "2": "Keeps dry deflection, adds pocket action."
+    }
+   },
+   "final": {
+    "id": "intro_wessex_room_4",
+    "speaker": "narrator",
+    "pages": [
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "* He leaves. The door does",
+       "not quite close.",
+       "* On the desk, a card in his"
+      ]
+     },
+     {
+      "speaker": "narrator",
+      "portrait": "",
+      "lines": [
+       "hand: MONTE FIORE, 4.12."
+      ]
+     },
+     {
+      "speaker": "zander",
+      "portrait": "zander",
+      "lines": [
+       "Right. Pocket. Go on."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "90253a28d0a6e0c350ad09f9f7b06941e5a2ffe4f0d50b3cb4a8faffd8b58717",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:14Z",
+  "request": {
+    "image_bytes": 806647,
+    "image_sha256": "fd2198ad3a9904663368fbd5dbcfd45ef2eb512f675b979ec5ac820028113a5a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:41971894cac961fd:974 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"NO\", \"NO\", \"NO\", \"NO\"], \"note\": \"Full-body side view on plain background, but wearing a black bodysuit with no suit, gems, bident, or helm, and a signature is visible.\"}",
+    "usage": {
+      "completion_tokens": 315,
+      "completion_tokens_details": {
+        "reasoning_tokens": 250
+      },
+      "prompt_tokens": 1226,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1541
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "990f3a0ea3806fd77e7aed172dc3c86a10db646700165bc19c6fc4b56d349754",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:52Z",
+  "request": {
+    "image_bytes": 1975,
+    "image_sha256": "5c046de56d7ac034a7ce2c0594a0a14aa1a17dacafbd3a1a11f9d650036deae5",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 9, \"read\": 6, \"charm\": 7, \"problems\": [\"Central yellow symbol between 'PRIMORDIAL' and 'PARADOX' is an unreadable squiggle at this scale - no identifiable dinosaur/prehistoric silhouette, reads as a checkmark/tick artifact\", \"Duplicated logo block (left and right copies of identical 'PRIMORDIAL PARADOX' text) wastes half the 256x240 frame and looks like a rendering/export error rather than a single hand-placed NES title screen\", \"Diagonal strokes in 'PRIMORDIAL' - especially the M, R, and O - show 1-pixel stepped diagonals with inconsistent corner pixels that look AI/text-render generated rather than intentionally hand-pixeled on an 8x8 grid\", \"Bottom line 'PARADOX' letters at lower-left/right edges have uneven baseline and letter-spacing compared to top line, making the whole wordmark feel unbalanced and less readable at a glance\", \"No supporting NES-style graphical element (border, tile background pattern, or character sprite) - flat black field with only text reads as a placeholder title card, not a finished RPG background or sprite, hurting charm/personality\"], \"best_feature\": \"High-contrast flat yellow-on-black blocky pixel lettering fits the 25-colour NES palette perfectly with no gradients, giving instant retro title-screen authenticity\"}",
+    "usage": {
+      "completion_tokens": 563,
+      "completion_tokens_details": {
+        "reasoning_tokens": 267
+      },
+      "prompt_tokens": 306,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 869
+    }
+  }
+}

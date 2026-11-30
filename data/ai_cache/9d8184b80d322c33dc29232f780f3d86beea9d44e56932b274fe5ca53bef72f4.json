@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9d8184b80d322c33dc29232f780f3d86beea9d44e56932b274fe5ca53bef72f4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:08Z",
+  "request": {
+    "image_bytes": 692,
+    "image_sha256": "7595ffeb9cc910c45340bc8f693a7314e24826744d97e6a7f7e09c7b62afbb7d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 6, \"charm\": 5, \"problems\": [\"Sprite frames are repeated in a uniform 1-row strip across the full width, which reads as a test/animation strip rather than a game screen, sprite sheet with transparent padding, or in-game placement\", \"The solid dark-blue background fills >90% of the image with no tiles, ground, or 8x8 grid variation - NES backgrounds are tile-based and rarely a single flat field this large\", \"Each character instance uses white highlights on mid-blue on dark-blue with low internal contrast in the torso/leg area - at this scale the mid-tones merge and only the white head/feet pixels read clearly\", \"No dark outline or distinct shadow pixels around the silhouette in most frames - NES sprites typically use a 1px dark outline to separate from blue backgrounds, so edges bleed into the background\", \"Identical spacing and identical poses with no walk-cycle variation between frames makes it look procedurally stamped/AI-tiled rather than hand-pixeled animation frames with deliberate frame differences\"], \"best_feature\": \"Clean flat blue/white NES palette with pixel-perfect, non-anti-aliased edges and a consistent readable humanoid silhouette repeated across frames\"}",
+    "usage": {
+      "completion_tokens": 418,
+      "completion_tokens_details": {
+        "reasoning_tokens": 152
+      },
+      "prompt_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 702
+    }
+  }
+}

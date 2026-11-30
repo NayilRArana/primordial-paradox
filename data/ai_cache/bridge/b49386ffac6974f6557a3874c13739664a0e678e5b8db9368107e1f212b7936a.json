@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "NOTED. IT IS WEATHER."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:52Z",
+  "key": "b49386ffac6974f6557a3874c13739664a0e678e5b8db9368107e1f212b7936a",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 27,
+    "player_sha256": "b98cb3ebb9e0788bf242cbe6b748ebf4c11e1de73aa7a5f53e66ef5e6a6120ff",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,1233 @@
+{
+ "source": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_03_harbor_v5\\pp_03_harbor_v5.mid",
+ "out": "C:\\Users\\naran\\AppData\\Local\\hermes\\profiles\\musician\\cache\\scratch\\harbor_r6\\pp_03_harbor_v6_draft.mid",
+ "history": [
+  {
+   "round": 1,
+   "raw": 114,
+   "strong": 4
+  },
+  {
+   "round": 2,
+   "raw": 59,
+   "strong": 1
+  }
+ ],
+ "edits": [
+  {
+   "bar": 18,
+   "beat": 1.0,
+   "voice": "triangle",
+   "from": "B2",
+   "to": "G2",
+   "dissonances": 3,
+   "after": 0
+  },
+  {
+   "bar": 18,
+   "beat": 1.0,
+   "voice": "vrc6 pulse b",
+   "from": "B4",
+   "to": "G4",
+   "dissonances": 3,
+   "after": 0
+  },
+  {
+   "bar": 21,
+   "beat": 1.0,
+   "voice": "vrc6 pulse b",
+   "from": "G4",
+   "to": "F4",
+   "dissonances": 4,
+   "after": 0
+  },
+  {
+   "bar": 23,
+   "beat": 1.0,
+   "voice": "vrc6 pulse b",
+   "from": "G4",
+   "to": "F4",
+   "dissonances": 4,
+   "after": 0
+  },
+  {
+   "bar": 1,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "A3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 2,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 2,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 2,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 3,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "A3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 4,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 4,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 4,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 5,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "A3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 6,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 6,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 7,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 7,
+   "beat": 3.0,
+   "voice": "pulse 1",
+   "from": "F3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 8,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 8,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 8,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 9,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "A3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 10,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 10,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 10,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 11,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 11,
+   "beat": 3.0,
+   "voice": "pulse 1",
+   "from": "F3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 12,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 12,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 12,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 13,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "A3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 14,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 14,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 14,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 15,
+   "beat": 3.0,
+   "voice": "pulse 1",
+   "from": "D3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 16,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 16,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 16,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 17,
+   "beat": 4.0,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "E5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 17,
+   "beat": 4.0,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "G#3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 18,
+   "beat": 1.5,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "B4",
+   "dissonances": 6,
+   "after": 2
+  },
+  {
+   "bar": 18,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "D3",
+   "to": "A3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 18,
+   "beat": 2.0,
+   "voice": "triangle",
+   "from": "D3",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 18,
+   "beat": 2.0,
+   "voice": "vrc6 pulse b",
+   "from": "D4",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 18,
+   "beat": 4.0,
+   "voice": "pulse 2",
+   "from": "G4",
+   "to": "B4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 18,
+   "beat": 4.0,
+   "voice": "pulse 1",
+   "from": "D3",
+   "to": "G3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 19,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "A4",
+   "to": "C5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 19,
+   "beat": 2.0,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "A2",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 20,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "E5",
+   "to": "G5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 20,
+   "beat": 2.0,
+   "voice": "triangle",
+   "from": "B2",
+   "to": "E3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 21,
+   "beat": 4.0,
+   "voice": "pulse 2",
+   "from": "F5",
+   "to": "A5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 21,
+   "beat": 4.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G#3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 22,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "E4",
+   "to": "C4",
+   "dissonances": 3,
+   "after": 0
+  },
+  {
+   "bar": 22,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "F5",
+   "to": "C5",
+   "dissonances": 6,
+   "after": 0
+  },
+  {
+   "bar": 22,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "E5",
+   "to": "G5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 22,
+   "beat": 3.0,
+   "voice": "pulse 2",
+   "from": "D#5",
+   "to": "E5",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 23,
+   "beat": 4.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "A3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 23,
+   "beat": 4.0,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "A4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 23,
+   "beat": 4.0,
+   "voice": "triangle",
+   "from": "F#2",
+   "to": "C2",
+   "dissonances": 3,
+   "after": 0
+  },
+  {
+   "bar": 25,
+   "beat": 1.5,
+   "voice": "pulse 2",
+   "from": "A4",
+   "to": "C5",
+   "dissonances": 4,
+   "after": 0
+  },
+  {
+   "bar": 25,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "G3",
+   "to": "A3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 25,
+   "beat": 2.0,
+   "voice": "triangle",
+   "from": "G2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 25,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "B4",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 25,
+   "beat": 3.0,
+   "voice": "pulse 2",
+   "from": "D5",
+   "to": "C5",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 26,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 26,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 26,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "B4",
+   "to": "E5",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 26,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 26,
+   "beat": 3.5,
+   "voice": "pulse 2",
+   "from": "A4",
+   "to": "C5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 27,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 27,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "A4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 27,
+   "beat": 3.0,
+   "voice": "pulse 1",
+   "from": "F3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 27,
+   "beat": 3.0,
+   "voice": "pulse 2",
+   "from": "D5",
+   "to": "C5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 28,
+   "beat": 1.5,
+   "voice": "triangle",
+   "from": "A2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 28,
+   "beat": 1.5,
+   "voice": "vrc6 pulse b",
+   "from": "C4",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 28,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "B4",
+   "to": "E5",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 28,
+   "beat": 2.5,
+   "voice": "triangle",
+   "from": "E2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 28,
+   "beat": 3.5,
+   "voice": "pulse 2",
+   "from": "A4",
+   "to": "C5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 29,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "B4",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 30,
+   "beat": 1.5,
+   "voice": "pulse 2",
+   "from": "G5",
+   "to": "F5",
+   "dissonances": 3,
+   "after": 0
+  },
+  {
+   "bar": 30,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "E5",
+   "to": "G5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 31,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "C5",
+   "to": "D5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 31,
+   "beat": 3.0,
+   "voice": "pulse 1",
+   "from": "D3",
+   "to": "A3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 31,
+   "beat": 3.0,
+   "voice": "pulse 2",
+   "from": "D5",
+   "to": "A4",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 31,
+   "beat": 4.0,
+   "voice": "pulse 2",
+   "from": "E5",
+   "to": "C5",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 31,
+   "beat": 4.0,
+   "voice": "pulse 1",
+   "from": "F3",
+   "to": "G3",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 31,
+   "beat": 4.5,
+   "voice": "pulse 1",
+   "from": "A3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 32,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "G#3",
+   "to": "B3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 32,
+   "beat": 2.0,
+   "voice": "triangle",
+   "from": "G#2",
+   "to": "B2",
+   "dissonances": 2,
+   "after": 0
+  },
+  {
+   "bar": 32,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "D5",
+   "to": "E5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 18,
+   "beat": 1.0,
+   "voice": "triangle",
+   "from": "G2",
+   "to": "rest",
+   "why": "no pitch inside the key removes the clash"
+  },
+  {
+   "bar": 2,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 2,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 2,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 4,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 4,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 4,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 4,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 6,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 6,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 8,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 8,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 8,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 8,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 10,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 10,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 10,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 10,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 12,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 12,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 12,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 12,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 14,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 14,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 14,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 14,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 16,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 16,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 16,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 16,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 18,
+   "beat": 1.5,
+   "voice": "pulse 2",
+   "from": "B4",
+   "to": "E5",
+   "dissonances": 3,
+   "after": 1
+  },
+  {
+   "bar": 21,
+   "beat": 4.0,
+   "voice": "pulse 2",
+   "from": "A5",
+   "to": "F5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 26,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 26,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 26,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 26,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 27,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "A4",
+   "to": "G4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 28,
+   "beat": 1.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "E4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 28,
+   "beat": 1.5,
+   "voice": "vrc6 saw",
+   "from": "A3",
+   "to": "G#3",
+   "why": "whole chord re-voiced: a single note could not keep it a triad"
+  },
+  {
+   "bar": 28,
+   "beat": 2.0,
+   "voice": "pulse 1",
+   "from": "C3",
+   "to": "G3",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 28,
+   "beat": 2.5,
+   "voice": "pulse 1",
+   "from": "E3",
+   "to": "C4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 30,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "F5",
+   "to": "E5",
+   "dissonances": 4,
+   "after": 0
+  },
+  {
+   "bar": 30,
+   "beat": 2.0,
+   "voice": "vrc6 pulse b",
+   "from": "E4",
+   "to": "G4",
+   "dissonances": 2,
+   "after": 1
+  },
+  {
+   "bar": 30,
+   "beat": 3.0,
+   "voice": "pulse 2",
+   "from": "D5",
+   "to": "C5",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 32,
+   "beat": 2.0,
+   "voice": "pulse 2",
+   "from": "E5",
+   "to": "B4",
+   "dissonances": 1,
+   "after": 0
+  },
+  {
+   "bar": 32,
+   "beat": 2.5,
+   "voice": "pulse 2",
+   "from": "E5",
+   "to": "D5",
+   "dissonances": 1,
+   "after": 0
+  }
+ ],
+ "before": {
+  "by_class": {
+   "suspension": 17,
+   "appoggiatura": 17,
+   "passing": 21,
+   "neighbour": 2,
+   "anticipation": 0,
+   "raw clash": 114
+  },
+  "raw_total": 114,
+  "strong_raw": 4
+ },
+ "after": {
+  "by_class": {
+   "suspension": 1,
+   "appoggiatura": 13,
+   "passing": 13,
+   "neighbour": 1,
+   "anticipation": 0,
+   "raw clash": 14
+  },
+  "raw_total": 14,
+  "strong_raw": 12
+ }
+}

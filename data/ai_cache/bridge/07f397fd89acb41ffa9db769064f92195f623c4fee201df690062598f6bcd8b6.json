@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "I AM HOLDING! I AM HOLDING!"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:32Z",
+  "key": "07f397fd89acb41ffa9db769064f92195f623c4fee201df690062598f6bcd8b6",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 23,
+    "player_sha256": "05ab2856d5bcd40b8c7dc7647985be9a9d20ba06879df9f2ffc419cb4af008ca",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

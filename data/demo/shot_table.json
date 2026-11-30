@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "written": "2026-11-01",
+  "source": "knowledge/DEMO-SCRIPT.md section 1 (the six shots at a glance), section 3 (S1 to S6, second by second) and the S5 and S6 sub-shot paragraphs. The numbers are the document's own steps, read back through the 60 step a second clock, so a row here and a row there cannot drift without the validator saying so.",
+  "why": "One command plays one documented take: this file is the shot table as data. tools/play_demo.py reads a table by name, plays the script the table names, and then asks the game's own log whether each shot's line was written. Card t_fb7e8271 made the file; card t_866814e6 made `full` the 180 s take the card asks for and kept the 253.5 s three fight take as full-three.",
+  "narration": {
+    "used": false,
+    "note": "The recorder draws no text on the frame and writes no narrator line into the video: the shots are the game's own pixels, and the captions DEMO-SCRIPT.md names belong to the edit (R44), not to this take. A table row that carries a narrator, narration or voiceover field is refused by the validator, so the take cannot grow a voice over quietly."
+  },
+  "tables": {
+    "full": {
+      "name": "full",
+      "title": "the six shots of knowledge/DEMO-SCRIPT.md section 3 played in one take on the quay only route: Morgan spared at the gate, Percy spared at the pier, the credits. 221.0 s",
+      "script": "data/demo/run_002.json",
+      "fps": 60,
+      "total_seconds": 221.0,
+      "tolerance_seconds": 1.0,
+      "take_band_seconds": [
+        211.0,
+        231.0
+      ],
+      "end_step": 13260,
+      "clock_note": "221.00 s is 13,260 steps at 60 a second, the sum of the six rows below. The board used to run 253.50 s and the extra 32.50 s was the dock office, the boarding pass and the ship's deck, log and office, four rooms the quay only route cannot reach (28d407a2). A plan cannot outrank its own sources: when the route moved, the lengths that belonged to the retired rooms went with them.",
+      "required_beats": [
+        "S1 title",
+        "S2 crawl",
+        "S3 quay",
+        "S4 morgan talk",
+        "S4 morgan fight",
+        "S5 spare",
+        "S6 percy talk",
+        "S6 percy fight",
+        "S6 credits"
+      ],
+      "shots": [
+        {
+          "id": "S1",
+          "title": "the title, PRESS START, NEW GAME",
+          "seconds": 16.0,
+          "start_step": 0,
+          "end_step": 960,
+          "markers": [
+            "S1 title"
+          ],
+          "on_screen": "the attract loop of rm_pp_title, the car, the storm cloud, the logo, then the menu with CONTINUE in the second ink",
+          "inputs": "none until 7.00 s, then enter twice"
+        },
+        {
+          "id": "S2",
+          "title": "the crawl",
+          "seconds": 13.0,
+          "start_step": 960,
+          "end_step": 1740,
+          "markers": [
+            "S2 crawl"
+          ],
+          "on_screen": "the crawl over the star field, one row at a time, no page skipped",
+          "inputs": "confirm held from 22.00 s to 27.00 s, then released"
+        },
+        {
+          "id": "S3",
+          "title": "the intro's last beats and the quay's own arrival in the hurricane",
+          "seconds": 10.033,
+          "start_step": 1740,
+          "end_step": 2342,
+          "markers": [
+            "S3 quay"
+          ],
+          "on_screen": "the car park and the quay arrival scenes (s0_carpark, s0_quay) finishing, the fade, then southampton_town_quay at (24,1) with pp_storm drawing the hurricane over it",
+          "inputs": "cancel held at 38.30 s to leave the intro early, which is the only press this row needs"
+        },
+        {
+          "id": "S4",
+          "title": "the walk to Morgan's corner, his page and his talk box, and Morgan at the gate",
+          "seconds": 61.033,
+          "start_step": 2342,
+          "end_step": 6004,
+          "markers": [
+            "S4 morgan talk",
+            "S4 morgan fight"
+          ],
+          "on_screen": "the quay, the walk down and west with footsteps, Morgan at (6,9), his page, the talk box answer, the battle frame and four turns ending in SPARE",
+          "inputs": "held directions for the walk, a confirm beside Morgan, two presses a page, one press to close the answer, then Down Down confirm for TALK, a panel pick for each of three talks, Down and confirm for SPARE"
+        },
+        {
+          "id": "S5",
+          "title": "the spare's pages, the walk south over the open bridge, and the quay's own save",
+          "seconds": 12.267,
+          "start_step": 6004,
+          "end_step": 6740,
+          "markers": [
+            "S5 spare"
+          ],
+          "on_screen": "quay_morgan_after_spare's two pages, the quay with the wind dropped, the 336 step walk south east to the pier, the Saving panel and the chime",
+          "inputs": "four confirms for the pages, eight held directions for the walk, two confirms on the pier save"
+        },
+        {
+          "id": "S6",
+          "title": "Percy at the pier: two blows, two talks, the spare, the party and the credits",
+          "seconds": 108.667,
+          "start_step": 6740,
+          "end_step": 13260,
+          "markers": [
+            "S6 percy talk",
+            "S6 percy fight",
+            "S6 credits"
+          ],
+          "on_screen": "Percy at (23,37), quay_percy_pre's three pages, the battle frame at 40 hp, two FIGHTs with the bar, two TALKs, SPARE at trust 4, quay_percy_after_spare's three pages, then the spare credits roll",
+          "inputs": "a confirm beside Percy, two presses a page, Down and confirm on FIGHT twice with a press at each bar, Down and confirm twice for TALK, Down and confirm for SPARE, six presses for the pages, and no press on the credits"
+        }
+      ],
+      "why": "One plan of record for the recorder, retimed to the quay only route (card t_23737adc). The recorder plays one take of the six shots knowledge/DEMO-SCRIPT.md section 3 shapes, in the order data/slice.json walks them: title, crawl, quay, morgan, percy. The retired rows are named here so the next author does not put them back: S3 was the drive (no route step and no capture), S4's gate checkpoint was quay_gate_checkpoint (zero hits in the source data and the GML), S5 was the dock office and the boarding pass (no trigger leads into the office, and there is no boarding step), and S6 was the deck watch, the ship's log and Percy's office fight (the ship is off the route). The wind gate row is retired from THIS take for the same measured reason: the tape's walk reaches Morgan along row 9 and never enters the bridge tiles at rows 32, so a gate beat here would name a line the take cannot print. The wind is in the cut's own S4 segment, which was recorded on the doors take. The 180 s cut (data/slice.json shots, tools/demo_cut_180.py) is a different instrument and keeps its own clock: it composes several short captures, so its 180.00 s is not this take's length."
+    },
+    "talk-win": {
+      "name": "talk-win",
+      "title": "the S6 talking win alone: the deck, TALK three times, SPARE, the ship's log save",
+      "script": "data/demo/run_talk_win.json",
+      "fps": 60,
+      "total_seconds": 134.33,
+      "tolerance_seconds": 1.0,
+      "take_band_seconds": [
+        115.0,
+        165.0
+      ],
+      "end_step": 8060,
+      "clock_note": "One take, one launch, one deck. 134.33 s is 8,060 steps at 60 a second. The fight rows are driven by the game's own log lines, so a press cannot land on a board or a dodge: each one names the line it waits on and carries the fallback step the run uses if the log is block buffered.",
+      "why": "Card t_e48b13a6: the talking win as a path the demo harness can select by name, without the 180 s take around it and without a person at the keyboard. It is the same fight and the same save the submission take uses, started on the deck through PP_ROUTE_HOLD=drive.",
+      "required_beats": [
+        "S1 title",
+        "S2 crawl",
+        "S6 talk fight",
+        "S6 ship log save"
+      ],
+      "shots": [
+        {
+          "id": "TW1",
+          "title": "the title, the crawl, the walk to the Deck Watch and the talking win",
+          "seconds": 109.33,
+          "start_step": 0,
+          "end_step": 6560,
+          "markers": [
+            "S1 title",
+            "S2 crawl",
+            "S6 talk fight"
+          ],
+          "on_screen": "the attract, PRESS START, the crawl, the deck at 2,7, the press on the Deck Watch's own tile, the command list, the TALK panel with the meter climbing 0 to 20 to 40 to 60, then SPARE and the peaceful end",
+          "inputs": "enter twice, right held 19 steps, a confirm on the trigger, two downs and the TALK panel three times, then down and a confirm on SPARE"
+        },
+        {
+          "id": "TW2",
+          "title": "the ship's log and its save",
+          "seconds": 25.0,
+          "start_step": 6560,
+          "end_step": 8060,
+          "markers": [
+            "S6 ship log save"
+          ],
+          "on_screen": "the doorway at (3,6), the log's two pages, the hero walked to the save point at (3,2) with save_jingle over the written page",
+          "inputs": "left held 5 steps, up held 7, a confirm on the doorway, four presses for the two pages, and no press after them"
+        }
+      ]
+    },
+    "command-win": {
+      "name": "command-win",
+      "title": "the S6 single command win: the deck, the hound ended by ONE FIGHT, the ship's log save",
+      "script": "data/demo/run_command_win.json",
+      "fps": 60,
+      "total_seconds": 129.33,
+      "tolerance_seconds": 1.0,
+      "take_band_seconds": [
+        110.0,
+        160.0
+      ],
+      "end_step": 7760,
+      "clock_note": "One take, one launch, one deck. 129.33 s is 7,760 steps at 60 a second. The Deck Watch is cleared first because the deck is a corridor: its trigger at (4,7) sits west of the hound's at (6,7), so no walk reaches the hound without passing it. The hound then falls to one Confirm on FIGHT, because it carries 2 hp and 2 is the floor of the game's own damage.",
+      "why": "Card t_e48b13a6: the single command win as a path the demo harness can select by name. The win it proves is the hound's, the only fight on the deck a single command can end.",
+      "required_beats": [
+        "S1 title",
+        "S2 crawl",
+        "S6 hound fight",
+        "S6 ship log save"
+      ],
+      "shots": [
+        {
+          "id": "CW1",
+          "title": "the title, the crawl, the watch cleared, the hound ended by one FIGHT",
+          "seconds": 104.33,
+          "start_step": 0,
+          "end_step": 6260,
+          "markers": [
+            "S1 title",
+            "S2 crawl",
+            "S6 hound fight"
+          ],
+          "on_screen": "the attract, PRESS START, the crawl, the deck at 2,7, the Deck Watch's two blows, the walk east, the hound's intro and one Confirm on FIGHT that ends it",
+          "inputs": "enter twice, right held 19 steps, a confirm on the trigger, FIGHT twice with the bar, right held 19 steps, a confirm on the hound's trigger, one confirm on FIGHT"
+        },
+        {
+          "id": "CW2",
+          "title": "the ship's log and its save",
+          "seconds": 25.0,
+          "start_step": 6260,
+          "end_step": 7760,
+          "markers": [
+            "S6 ship log save"
+          ],
+          "on_screen": "the doorway at (3,6), the log's two pages, the hero walked to the save point at (3,2) with save_jingle over the written page",
+          "inputs": "left held 21 steps, up held 7, a confirm on the doorway, four presses for the two pages, and no press after them"
+        }
+      ]
+    }
+  }
+}

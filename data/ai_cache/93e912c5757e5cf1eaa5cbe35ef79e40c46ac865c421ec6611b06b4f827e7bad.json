@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "93e912c5757e5cf1eaa5cbe35ef79e40c46ac865c421ec6611b06b4f827e7bad",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:01Z",
+  "request": {
+    "image_bytes": 1298,
+    "image_sha256": "a8e52ca8b45ce4f564af1ec15f9488ca87deecdc0256eeb2b6f37e1318fa81ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 6, \"read\": 5, \"charm\": 6, \"problems\": [\"Orange hat/hood top edge shows soft, anti-aliased transition pixels between orange and dark background, not clean stepped NES edges\", \"Blue robe/body tiles in center contain 5+ colors in single 8x8 tiles (light blue, dark blue, black outline, skin, orange trim) exceeding 4-color-per-tile limit\", \"Face/skin region is muddy black and peach pixels with no clear eyes/mouth silhouette, hard to read at a glance\", \"Lower robe hem has uneven, AI-generated pixel noise and disconnected blue pixels instead of deliberate hand-pixeled straight hem\", \"Proportions are squat and wide for shoulders vs narrow feet, making character read as a blob rather than a standing RPG sprite\"], \"best_feature\": \"Bold high-contrast blue and orange palette pairing that gives the sprite clear silhouette and NES-era personality despite pixel noise\"}",
+    "usage": {
+      "completion_tokens": 308,
+      "completion_tokens_details": {
+        "reasoning_tokens": 100
+      },
+      "prompt_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 588
+    }
+  }
+}

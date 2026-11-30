@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fd0289b097d88b0eafc7eb130927d7a54da8a1316c7c6c13d4cff0db7470af02",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:34Z",
+  "request": {
+    "image_bytes": 2306,
+    "image_sha256": "cccf55a42ddd515866b7fdcdfd280803cc29ff47b44625aebfc231aa25a2784a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 6, \"read\": 7, \"charm\": 6, \"problems\": [\"Union Jack flag in top-center: red/white/blue cross diagonals are jagged and inconsistent, with stray single pixels and too many colours crowded into its roughly 4x4 tile area, looking AI-smeared rather than hand-pixeled\", \"Blue globe on left desk: circular edge is pixelated but the black landmass silhouette and light-blue highlight create a muddy, unreadable shape at 8x8 scale, and the stand below merges into the black desk line\", \"Right-side monitor/screen: small blue pixel clusters and white grid lines are noisy and unreadable, exceeding the 4-colour-per-tile limit with blue, white, black, purple/pink and yellow speckles in adjacent tiles\", \"Grey paneled wall across top: vertical panel lines are uneven in spacing and thickness, and the yellow picture frame / desk trim uses a mustard yellow against brown that reads as anti-aliased edge fringe rather than flat NES shading\", \"Center-right wall icons (triangle and clock): clock face at ~16x16 pixels has ambiguous hands and rim colour, and the triangle icon is too small and low-contrast against grey to be identifiable at a glance\"], \"best_feature\": \"Red carpet with repeating yellow diamond pattern across bottom third - flat, high-contrast, perfectly NES-grid-aligned and instantly readable\"}",
+    "usage": {
+      "completion_tokens": 411,
+      "completion_tokens_details": {
+        "reasoning_tokens": 112
+      },
+      "prompt_tokens": 328,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 739
+    }
+  }
+}

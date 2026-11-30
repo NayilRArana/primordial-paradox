@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c4e03679ceda59daf9d8f49b12d131ab2e52e415399ed84cd9d87768374ca634",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:32Z",
+  "request": {
+    "image_bytes": 965277,
+    "image_sha256": "5377b3115ea361214ed8ad38898d9a1dc26685089ebd4262ff97f241bd81d94f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0c068b27f57487cf:953 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"Suit is modern and painterly on plain background, but tie and closed collar replace open-collar shirt and lanyard badge.\"}",
+    "usage": {
+      "completion_tokens": 207,
+      "completion_tokens_details": {
+        "reasoning_tokens": 149
+      },
+      "prompt_tokens": 1222,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1429
+    }
+  }
+}

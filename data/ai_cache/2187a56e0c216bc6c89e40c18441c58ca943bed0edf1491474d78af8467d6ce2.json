@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2187a56e0c216bc6c89e40c18441c58ca943bed0edf1491474d78af8467d6ce2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:03Z",
+  "request": {
+    "image_bytes": 1159,
+    "image_sha256": "71d39563c9e99262a03a0890c8bd7776a509042c32d5b2a502b56c0cbc0c89a0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 6, \"read\": 5, \"charm\": 5, \"problems\": [\"Leg and torso junctions in all figures show blended cyan/turquoise fringe pixels that look anti-aliased/gradient, not hard NES 1-bit edges\", \"Single walking figures at top-left and center use 6-7 shades of blue/cyan/white in overlapping 8x8 tiles, exceeding the 4-color-per-tile NES limit\", \"Lower legs/feet in the bottom two rows merge into muddy dark-blue blobs with no clear leg separation at this size\", \"Head/helmet area is proportionally huge and featureless in several frames, reading as a blob rather than a distinct head/face\", \"Frame-to-frame limb positions are incoherent and AI-generated looking - arms/legs appear, disappear, and change length between adjacent sprites instead of clean hand-pixeled animation\"], \"best_feature\": \"Consistent flat cyan-on-black silhouette and strict 25-color palette discipline across all frames\"}",
+    "usage": {
+      "completion_tokens": 355,
+      "completion_tokens_details": {
+        "reasoning_tokens": 139
+      },
+      "prompt_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 635
+    }
+  }
+}

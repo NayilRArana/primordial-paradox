@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "A BIT, BUT I LIKE IT.",
+      "RAIN BUILDS THE SKY."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:13Z",
+  "key": "e4a2627bc99c7d0a4626d8d7b77ebdf315c01ab8e1bb6dfc0b5fb4e323fce262",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 32,
+    "player_sha256": "afd999ccbc377bc73b726329905c9be7c8961f450f937798ad09054778cf2040",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

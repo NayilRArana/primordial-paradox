@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "59025cdd553e1b30aa5c08189ec527cda4d11ee88ed62fa14f5873caeb218062",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:36Z",
+  "request": {
+    "image_bytes": 192,
+    "image_sha256": "1d7e489b5e4b4800eb21faaa7bd41b4267fb7f90fa86a1f7c32c6ba4d0eb0d0b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 2, \"charm\": 3, \"problems\": [\"Entire 256x240 canvas is 9 solid vertical bars with no sprite/background subject - nothing identifiable as an RPG object, character, or environment\", \"No 8x8 tile structure, shading, or detail visible in any bar - bars are flat fills wider than an 8x8 tile with no per-tile 4-colour constraint applied\", \"No silhouette or contrast grouping - adjacent green/red/orange bars in left-center have similar luminance and no outline, making even the bar boundaries unclear at a glance\", \"Palette presentation is a test-strip, not in-game use - no transparent tile, no attribute pattern, and no demonstration of sprite vs background palette separation\", \"No hand-pixeled features, expressions, or proportions to evaluate - image reads as a generated colour swatch, not hand-placed pixels at 8x8 grid\"], \"best_feature\": \"Perfectly flat, unblended vertical colour bars with hard pixel edges and no gradients or anti-aliasing, showing NES-palette colours faithfully\"}",
+    "usage": {
+      "completion_tokens": 446,
+      "completion_tokens_details": {
+        "reasoning_tokens": 207
+      },
+      "prompt_tokens": 281,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 727
+    }
+  }
+}

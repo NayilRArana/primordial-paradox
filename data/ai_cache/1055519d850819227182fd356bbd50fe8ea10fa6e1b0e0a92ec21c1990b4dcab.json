@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1055519d850819227182fd356bbd50fe8ea10fa6e1b0e0a92ec21c1990b4dcab",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:04Z",
+  "request": {
+    "image_bytes": 986451,
+    "image_sha256": "291414f3d16868d31d2b2628f4abaf5c9331fbfdc6fe98b3c301997589ef15e6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0dc315a221c85161:817 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Overworld portrait is waist-up modern suiting but faces left, looks aged rather than ethereal, and has no spear.\"}",
+    "usage": {
+      "completion_tokens": 279,
+      "completion_tokens_details": {
+        "reasoning_tokens": 222
+      },
+      "prompt_tokens": 1183,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1462
+    }
+  }
+}

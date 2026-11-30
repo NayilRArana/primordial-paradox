@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f9d9b5db8f768fc35daedcf21ff3f2d239fc3a82be0611ff62f2ea09f5ad7800",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f127cce4ee8a5e53:539 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"speaker\": \"sailor\", \"entries_reviewed\": 1, \"issues\": [{\"id\": \"talk_navy_sailor_1\", \"problem\": \"Bland filler / vague. 'THE BRIDGE SEES ALL.' has no voice, no actionable info, and feels like generic exposition. Fit is OK (20/28 chars).\", \"fix\": \"Replace with specific sailor voice and hint: 'PORT SIDE CAMERA HIDES NOTHING.' (29 inc brackets? 28: PORT SIDE CAMERA HIDES NOTHING = 28) or 'BRIDGE LIGHT SCANS THE DOCK.' (27)\"}, {\"id\": \"talk_navy_sailor_2\", \"problem\": \"Tone inconsistency. 'GO ON. I HATE THE WATCH.' is contradictory and under-motivated - if he hates the watch, why let player through? Also flat resignation, low engagement.\", \"fix\": \"Make disgruntled but helpful with character detail: 'GO ON. NIGHT WATCH OWES ME.' (26) or 'GO ON. I AM DONE HERE.' (21)\"}, {\"id\": \"talk_navy_sailor_0\", \"problem\": \"Voice is generic guard, not sailor-specific. No navy flavor, slang, fatigue, or personality beyond function. Lines 1-3 could be any NPC.\", \"fix\": \"Add sailor texture within limit, e.g.: 'YOU ARE NOT ON THE LIST.' -> 'LIST SAYS NO, LANDLUBBER.' (24) to establish hierarchy and voice.\"}], \"voice_score\": 5, \"best\": \"You are not on the list.\", \"weakest\": \"The bridge sees all.\"}",
+    "usage": {
+      "completion_tokens": 620,
+      "completion_tokens_details": {
+        "reasoning_tokens": 256
+      },
+      "prompt_tokens": 162,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 782
+    }
+  }
+}

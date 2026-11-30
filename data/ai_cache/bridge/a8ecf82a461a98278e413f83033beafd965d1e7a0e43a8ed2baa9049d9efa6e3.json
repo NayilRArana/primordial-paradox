@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "I WILL SORT THE CARD."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:59Z",
+  "key": "a8ecf82a461a98278e413f83033beafd965d1e7a0e43a8ed2baa9049d9efa6e3",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 30,
+    "player_sha256": "8a74518c549b4bbfc26015b5679bb9b86a78164d849a444f8d6238fa96eeec8e",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

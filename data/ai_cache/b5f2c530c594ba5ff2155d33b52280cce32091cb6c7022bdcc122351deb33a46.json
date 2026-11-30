@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b5f2c530c594ba5ff2155d33b52280cce32091cb6c7022bdcc122351deb33a46",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:16Z",
+  "request": {
+    "image_bytes": 682,
+    "image_sha256": "b1192c85ec8257850242b463458682fde1bf5d9e2a76806e82141362ac353930",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 6, \"charm\": 5, \"problems\": [\"Top-left and top-right sprites: blue body shading uses 5+ intermediate blue/cyan shades with soft gradient transitions, violating the 4-colors-per-8x8-tile NES limit and flat-shading rule\", \"All four sprites: outer silhouette edges show anti-aliased/light-blue fringe pixels against the black background, especially on the rounded bottom curve of the bottom-left and bottom-right sprites\", \"Bottom-left and bottom-right sprites: cropped/off-screen lower halves and overlapping heads create a muddy, unreadable mass with no clear ground line or shadow, making it unclear if they are standing on anything\", \"Center of each sprite: two white eye pixels with black pupils are too small and identical, with no mouth or distinguishing features, so the four sprites are indistinguishable despite apparent duplication\", \"Proportions: heads/bodies are nearly perfect circles wider than tall with no neck, feet, or limbs, looking like AI-generated blobs rather than hand-pixeled NES RPG characters with tile-aligned 8x8 construction\"], \"best_feature\": \"Simple high-contrast black/white eyes on bright blue give an instantly readable, charming mascot silhouette at thumbnail size\"}",
+    "usage": {
+      "completion_tokens": 406,
+      "completion_tokens_details": {
+        "reasoning_tokens": 141
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 683
+    }
+  }
+}

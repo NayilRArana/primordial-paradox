@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE LIFEBOAT STATION!",
+      "PAST THE FERRY, GO!"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:30Z",
+  "key": "4b0b7aadc599ffe77384795053834d2f0f2b6abdfea456af06eaef6da146cdae",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 24,
+    "player_sha256": "8d6bb80dbeeada96f3f92009688fc690cc312886542b6765c8962757c4ff7baa",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

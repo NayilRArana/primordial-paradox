@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "CAPTAIN?",
+      "STAND STILL."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:11Z",
+  "key": "4cdd2bcf0175a2445fdbbb709905afd7c66b210c7df9a6829f2cf3924f3568b0",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 24,
+    "player_sha256": "2b88a8a78a585b05867107a2da257768d63502277907f72df2485eee8cb75503",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bfa5b68421e1324482cdf701cbad04f2e91b35475449e3a6608b00c26b88ad2b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:20Z",
+  "request": {
+    "image_bytes": 1075238,
+    "image_sha256": "ddd1c2e34ae308536bc1cc5761b0f03e0851e70591ce2e091bc1d1c439b0e03f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bdb078ec675adce2:971 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"YES\", \"NO\", \"YES\"], \"note\": \"Matches suit and style but god form lacks visible bident and helm.\"}",
+    "usage": {
+      "completion_tokens": 225,
+      "completion_tokens_details": {
+        "reasoning_tokens": 179
+      },
+      "prompt_tokens": 1226,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1451
+    }
+  }
+}

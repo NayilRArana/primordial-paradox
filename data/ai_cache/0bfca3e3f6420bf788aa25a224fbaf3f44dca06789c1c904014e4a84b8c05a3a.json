@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0bfca3e3f6420bf788aa25a224fbaf3f44dca06789c1c904014e4a84b8c05a3a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:21Z",
+  "request": {
+    "image_bytes": 1077005,
+    "image_sha256": "52f1712f6f24bbeab6734ef9b20607b62ff0edae35c54d19daa5085906503e34",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bdb078ec675adce2:971 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Waist-up 3/4 painterly portrait in a black suit, but no visible gem accents and no bident or helm for the god variant.\"}",
+    "usage": {
+      "completion_tokens": 193,
+      "completion_tokens_details": {
+        "reasoning_tokens": 130
+      },
+      "prompt_tokens": 1226,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1419
+    }
+  }
+}

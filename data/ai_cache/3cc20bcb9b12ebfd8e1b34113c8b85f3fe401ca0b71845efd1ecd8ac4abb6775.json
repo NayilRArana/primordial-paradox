@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3cc20bcb9b12ebfd8e1b34113c8b85f3fe401ca0b71845efd1ecd8ac4abb6775",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:73ed44f24b1c930d:1633 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\n  \"name\": \"Percy Skye (Poseidon) - Concept Art Brief for SDXL\",\n  \"overworld_prompt\": \"Painterly semi-realistic character portrait, waist-up, 3/4 view, plain grey background, stocky 23-year-old British man, fuller ginger-brown beard, modern Royal Navy Lieutenant, navy blazer with lieutenant rank stripes, white shirt, dark tie, no weapon, friendly overworld expression, NES RPG character design\",\n  \"god_form_prompt\": \"Painterly semi-realistic character portrait, waist-up, 3/4 view, plain dark background, stocky 23-year-old ginger-brown bearded man as Poseidon, modern Royal Navy jacket, holding ornate trident diagonally across chest clearly visible, subtle teal water light glow, sea spray aura around shoulders\",\n  \"battle_prompt\": \"Painterly semi-realistic character portrait, waist-up, side view facing right, plain background, stocky 23-year-old ginger-brown bearded Royal Navy Lieutenant in modern navy jacket, battle pose thrusting large trident forward prominent in foreground, teal sea spray effect, NES RPG sprite source art\",\n  \"negative_prompt\": \"19th century admiral, Victorian uniform, historical naval coat, gold epaulettes, bicorne hat, captain hat, tricorn, ancient Greek armor, bronze armor, toga, laurel wreath, muscle cuirass, old man, grey beard, white hair, anime, cartoon, chibi, pixel art, 3D render, photorealistic, blurry, extra limbs, missing weapon, trident cropped, busy background, ship interior, corridors, bulkheads, wardroom, text, watermark\",\n  \"review_checklist\": [\n    \"Is the character a stocky 23-year-old with fuller ginger-to-brown beard, not an old/19th-century admiral?\",\n    \"Is he wearing a MODERN Royal Navy jacket with lieutenant rank stripes, white shirt, and dark tie, with NO ancient armor, toga, or historical uniform?\",\n    \"Overworld: Is there NO weapon visible? God/Battle: Is a large trident clearly visible and not cropped or missing?\",\n    \"Is the style painterly, semi-realistic, waist-up, with a plain background (not pixel art, anime, or a busy ship interior)?\",\n    \"God/Battle only: Is there a subtle teal water light / sea spray aura that does not obscure the face, clothing, or trident?\"\n  ]\n}",
+    "usage": {
+      "completion_tokens": 604,
+      "completion_tokens_details": {
+        "reasoning_tokens": 77
+      },
+      "prompt_tokens": 381,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 985
+    }
+  }
+}

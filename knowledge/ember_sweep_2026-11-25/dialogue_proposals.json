@@ -1,0 +1,490 @@
+{
+ "format": 1,
+ "kind": "dialogues",
+ "note": "PROPOSAL ONLY, not applied. Same schema as data/dialogue/all.json; each entry is a full replacement of the entry with the same id. Pages not listed in DIALOGUE_OLD_VS_NEW.md as changed are byte identical to the original. Every line is at most 28 chars and every page at most 3 lines (checked in code).",
+ "dialogue": [
+  {
+   "id": "talk_navy_sailor",
+   "speaker": "sailor",
+   "lines": [
+    "* \"Not on the watch list.\"",
+    "* \"Bridge camera sees all.\"",
+    "* \"Go. My watch ends soon.\""
+   ]
+  },
+  {
+   "id": "talk_deck_hound",
+   "speaker": "hound",
+   "lines": [
+    "* A low growl. Then a thump.",
+    "* It sniffs salt on hands.",
+    "* It settles, eyes on knife."
+   ]
+  },
+  {
+   "id": "talk_morgan",
+   "speaker": "guard",
+   "lines": [
+    "* \"Form MN-9, please.\"",
+    "* \"Lovely handwriting.\"",
+    "* \"Captain is coming!\""
+   ]
+  },
+  {
+   "id": "s1_approach_lines_2",
+   "speaker": "kronos",
+   "pages": [
+    {
+     "speaker": "kronos",
+     "lines": [
+      "\"Montefiore. Fourth block.",
+      "You are in the small room.\""
+     ]
+    },
+    {
+     "speaker": "zeus",
+     "lines": [
+      "The letter said this room.",
+      "Desk under the window."
+     ]
+    },
+    {
+     "speaker": "kronos",
+     "lines": [
+      "\"I wrote the letter. I asked",
+      "for the small one.\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1_courtyard_lines_1",
+   "speaker": "narrator",
+   "pages": [
+    {
+     "speaker": "narrator",
+     "lines": [
+      "* A square of lawn between",
+      "two wings. Bins. A door",
+      "marked LAUNDRY."
+     ]
+    },
+    {
+     "speaker": "kronos",
+     "lines": [
+      "\"Eight hours a day. I will",
+      "know the hours you keep.\""
+     ]
+    },
+    {
+     "speaker": "zeus",
+     "lines": [
+      "\"I have a timetable, mate.\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1_room_lines_2",
+   "speaker": "zeus",
+   "pages": [
+    {
+     "speaker": "zeus",
+     "lines": [
+      "\"I can turn it. Try me.\""
+     ]
+    },
+    {
+     "speaker": "kronos",
+     "lines": [
+      "\"You can. You will not.\""
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "lines": [
+      "* He squares the last box to",
+      "the wall with his foot."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_konrad_floor",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Third floor. Naturally.",
+      "Carry the bags up."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_zander_bags",
+   "speaker": "zander",
+   "pages": [
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "Car park, Konrad.",
+      "Door's two minutes away."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_konrad_wind",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Two minutes. In this.",
+      "With the bags.",
+      "And now wind."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_urien_call",
+   "speaker": "urien",
+   "pages": [
+    {
+     "speaker": "urien",
+     "lines": [
+      "Please. You two. Please.",
+      "Don't go. I can't do stairs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_zander_sir",
+   "speaker": "zander",
+   "pages": [
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "Sir? Earbuds out."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_urien_plea",
+   "speaker": "urien",
+   "pages": [
+    {
+     "speaker": "urien",
+     "lines": [
+      "Third floor. Like yours.",
+      "Lift broke on Tuesday.",
+      "Can't manage the stairs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_konrad_flat",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "And? Bags first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_urien_one_bag",
+   "speaker": "urien",
+   "pages": [
+    {
+     "speaker": "urien",
+     "lines": [
+      "Just the one bag.",
+      "Her things. I can't",
+      "carry it alone."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_zander_helps",
+   "speaker": "zander",
+   "pages": [
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "Hand it over.",
+      "I'm going up too."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_quay_zander",
+   "speaker": "zander",
+   "pages": [
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "Storm's on us.",
+      "Stay behind me."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_quay_tuesday",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Tuesday. Explains the rain."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_quay_look",
+   "speaker": "zander",
+   "pages": [
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "Konrad. Look at me.",
+      "Konrad? Are you with me?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_approach_2",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Montefiore. Fourth block.",
+      "The small room. Third floor."
+     ]
+    },
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "The letter said small room.",
+      "Desk under the window."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "I wrote the letter. I asked",
+      "for the small one."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_approach_3",
+   "speaker": "narrator",
+   "pages": [
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "* He lifts the second box",
+      "without being asked, and",
+      "does not hand it over."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Your brother earned a first",
+      "from Cambridge by now."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "You won't be the second",
+      "disappointment here.",
+      "Not in this hall."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_courtyard_1",
+   "speaker": "narrator",
+   "pages": [
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "* A square of lawn between",
+      "two blocks. Bins. A door",
+      "marked LAUNDRY."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Eight hours a day. I will",
+      "be checking that watch."
+     ]
+    },
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "I have a timetable."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_courtyard_2",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "You have a timetable.",
+      "I have seen it."
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "* He does not raise his",
+      "voice. That is the part that",
+      "lands."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Second year, you will have a",
+      "paper. Not a hope. A paper."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_room_1",
+   "speaker": "narrator",
+   "pages": [
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "* Room 4.12. A bed, a desk",
+      "under the window, a chair,",
+      "a wardrobe with a"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "swollen door."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "The desk faces the wall.",
+      "It will not tempt you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_room_2",
+   "speaker": "zander",
+   "pages": [
+    {
+     "speaker": "zander",
+     "portrait": "zander",
+     "lines": [
+      "I can turn it."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "You can. You will not.",
+      "Not in my hall."
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "* He squares the last box to",
+      "the wall with his foot."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro_wessex_room_3",
+   "speaker": "konrad",
+   "pages": [
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Every door in this place",
+      "opens to my key."
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "portrait": "",
+     "lines": [
+      "* The radiator ticks. It",
+      "stops while he is speaking."
+     ]
+    },
+    {
+     "speaker": "konrad",
+     "portrait": "konrad",
+     "lines": [
+      "Do not embarrass me in front",
+      "of people who matter."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "kind": "slice",
+  "map": "southampton_town_quay",
+  "spawn": "start",
+  "scene": "quay_arrival",
+  "encounter": "morgan_gate",
+  "shots": {
+    "why": "knowledge/DEMO-SCRIPT.md section 1 is the demo's shape: six shots, one caption each, 180.00 s. This table carries that shape inside the route data, so the demo the build walks and the demo the cut shows cannot drift apart. The route below is what the game plays; a shot names the route steps its picture is taken from, and S4 and S5 share `quay` and `morgan` because one scene holds two shots.",
+    "source": "knowledge/DEMO-SCRIPT.md",
+    "steps_per_second": 60,
+    "total_seconds": 180.0,
+    "total_steps": 10800,
+    "title_card": {
+      "why": "Judge panel fix 3 of 2026-11-16 (card t_b231fe46). The 2026-11-14 panel (card t_5876de50) asked for a card in the first seconds and the 2026-11-15 panel (card t_379273cc) raised the hold to five; the 2026-11-16 panel then judged a still at 15.0 s from what is now the only S1 footage on disk, the 2026-10-26 attract, and saw blue bands with one caption and no readable word. So the card now holds S1's whole scripted 16.00 s (0:00.00 to 0:16.00) and is drawn opaque, which replaces that picture instead of dimming it: the opening states the game's name, what it is, the Meta talk judge's model id read from tools/meta_client.py at draw time, the controls from pp_input's own bindings, the boot menu with CONTINUE marked off because a cold boot has nothing saved, the NES limits, and the S1 caption verbatim. The words and the menu are tools/video_builder.py's title_card_lines() and TITLE_MENU_ROWS; nothing here retypes an id. S1 keeps its 16.00 s, so the cut still sums to 180.00 s.",
+      "clock": ["0:00.00", "0:16.00"],
+      "seconds": 16.0,
+      "steps": 960,
+      "route_steps": ["title"],
+      "held_by": "S1",
+      "picture_seconds": 0.0,
+      "names": ["PRIMORDIAL PARADOX", "CONTROLS: ARROWS MOVE, Z CONFIRM, X CANCEL, TAB START", "BOOT MENU: NEW GAME, CONTINUE (dim), SETTINGS, QUIT", "NES LIMITS: 256x240, 16 COLOURS, NO NETWORK"],
+      "judge_role": "chat",
+      "drawn_by": "tools/video_builder.py"
+    },
+    "rows": [
+      {
+        "id": "S1",
+        "clock": ["0:00.00", "0:16.00"],
+        "seconds": 16.0,
+        "steps": 960,
+        "route_steps": ["title"],
+        "title_card_seconds": 16.0,
+        "caption": "Cold boot to menu takes 14 seconds. CONTINUE is dim, because nothing is saved yet."
+      },
+      {
+        "id": "S2",
+        "clock": ["0:16.00", "0:29.00"],
+        "seconds": 13.0,
+        "steps": 780,
+        "route_steps": ["crawl"],
+        "caption": "The crawl runs 1,238 steps. Hold confirm to read it faster; no page is skipped."
+      },
+      {
+        "id": "S3",
+        "clock": ["0:29.00", "0:39.00"],
+        "seconds": 10.0,
+        "steps": 600,
+        "route_steps": ["quay"],
+        "caption": "Town Quay in the hurricane. The storm runs on its own seeded clock, 8 step flashes over a real Southampton block."
+      },
+      {
+        "id": "S4",
+        "clock": ["0:39.00", "1:18.00"],
+        "seconds": 39.0,
+        "steps": 2340,
+        "route_steps": ["quay", "morgan"],
+        "caption": "Morgan asks three things and two answers are enough. No reply can lose the talk, and the wind drops when he does."
+      },
+      {
+        "id": "S5",
+        "clock": ["1:18.00", "1:50.00"],
+        "seconds": 32.0,
+        "steps": 1920,
+        "route_steps": ["morgan"],
+        "caption": "Three replies, each a row of data/meta_bake.json, and a WILL bar that only goes up."
+      },
+      {
+        "id": "S6",
+        "clock": ["1:50.00", "3:00.00"],
+        "seconds": 70.0,
+        "steps": 4200,
+        "route_steps": ["percy"],
+        "caption": "Percy is talked down, the storm ends, the credits name the Meta models; play the build offline from the repo."
+      }
+    ]
+  },
+  "route": {
+    "first": "title",
+    "steps": [
+      {
+        "id": "title",
+        "kind": "title",
+        "label": "the title screen",
+        "room": "rm_pp_title",
+        "next": "crawl"
+      },
+      {
+        "id": "crawl",
+        "kind": "crawl",
+        "label": "the intro crawl",
+        "text": "intro_text",
+        "next": "carpark"
+      },
+      {
+        "id": "carpark",
+        "kind": "scene",
+        "label": "the car park outside Montefiore Halls",
+        "scene": "s0_carpark",
+        "next": "arrive"
+      },
+      {
+        "id": "arrive",
+        "kind": "scene",
+        "label": "the Town Quay, first sight of the storm",
+        "scene": "s0_quay",
+        "next": "quay"
+      },
+      {
+        "id": "quay",
+        "kind": "map",
+        "label": "the Town Quay in the hurricane",
+        "map": "southampton_town_quay",
+        "spawn": "start",
+        "next": "morgan"
+      },
+      {
+        "id": "morgan",
+        "kind": "scene",
+        "label": "Captain Morgan: talk or fight",
+        "scene": "quay_morgan_encounter",
+        "player": true,
+        "next": "percy"
+      },
+      {
+        "id": "percy",
+        "kind": "scene",
+        "label": "Percy at the bridge: talk or fight, then the credits",
+        "scene": "quay_percy_encounter",
+        "player": true,
+        "next": ""
+      }
+    ]
+  }
+}

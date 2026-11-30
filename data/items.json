@@ -1,0 +1,289 @@
+{
+  "format": 1,
+  "kind": "items",
+  "items": [
+    {
+      "id": "dads_good_knife",
+      "kind": "weapon",
+      "name": "Dad's Good Knife",
+      "description": "Steel, wood, and thirty years of being the good one.",
+      "attack_line": "* You brandish {name}. You feel judged.",
+      "damage_line": "* It lands for {damage}. Nobody mentions the sandwiches.",
+      "damage_min": 2,
+      "damage_max": 12,
+      "hits": 1,
+      "hit_chance": 100,
+      "sprite": "spr_pp_knife",
+      "icon_frame": 0,
+      "slash_frames": [
+        1,
+        2,
+        3
+      ],
+      "balance_note": "Card PP-KNIFE: the numbers the FIGHT bar already gave, 2 to 12 scaled by the 60 step sweep and the actor's multiplier, one hit at 100 percent (JRPG-MECHANICS decision 4). The knife replaced the wording, not the arithmetic: tests/test_knife.py holds these two numbers equal to PP_FIGHT_DAMAGE_MIN and PP_FIGHT_DAMAGE_MAX, so editing one without the other fails.",
+      "name_note": "Card PP-KNIFE: this is the ONE field the name lives in. The battle attack line, the damage line, the menu row and the sprite's own sidecar all read it, so Nayil renames the knife here and nothing else moves. Working name; the final one comes from PP-SCENES-1."
+    },
+    {
+        "id": "master_bolt",
+        "kind": "weapon",
+        "name": "Master Bolt",
+        "wielder": "zander",
+        "description": "The lightning bolt that ends arguments.",
+        "attack_line": "* ZANDER hurls the {name}.",
+        "damage_line": "* It lands for {damage}. Thunder follows.",
+        "damage_min": 2,
+        "damage_max": 12,
+        "hits": 1,
+        "hit_chance": 100,
+        "sprite": "spr_pp_master_bolt",
+        "icon_frame": 0,
+        "slash_frames": [
+          1,
+          2,
+          3
+        ],
+        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      },
+      {
+        "id": "adamantine_scythe",
+        "kind": "weapon",
+        "name": "Adamantine Scythe",
+        "wielder": "konrad",
+        "description": "An unbreakable blade, grey as old weather.",
+        "attack_line": "* KONRAD swings the {name}.",
+        "damage_line": "* It lands for {damage}. Time bends.",
+        "damage_min": 2,
+        "damage_max": 12,
+        "hits": 1,
+        "hit_chance": 100,
+        "sprite": "spr_pp_adamantine_scythe",
+        "icon_frame": 0,
+        "slash_frames": [
+          1,
+          2,
+          3
+        ],
+        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      },
+      {
+        "id": "bident",
+        "kind": "weapon",
+        "name": "Bident",
+        "wielder": "hadrian",
+        "description": "Two prongs and a helm nobody can see.",
+        "attack_line": "* HADRIAN thrusts the {name}.",
+        "damage_line": "* It lands for {damage}. Quietly.",
+        "damage_min": 2,
+        "damage_max": 12,
+        "hits": 1,
+        "hit_chance": 100,
+        "sprite": "spr_pp_bident",
+        "icon_frame": 0,
+        "slash_frames": [
+          1,
+          2,
+          3
+        ],
+        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      },
+      {
+        "id": "trident",
+        "kind": "weapon",
+        "name": "Trident",
+        "wielder": "percy",
+        "description": "The sea's own fork.",
+        "attack_line": "* PERCY raises the {name}.",
+        "damage_line": "* It lands for {damage}. Spray everywhere.",
+        "damage_min": 2,
+        "damage_max": 12,
+        "hits": 1,
+        "hit_chance": 100,
+        "sprite": "spr_pp_trident",
+        "icon_frame": 0,
+        "slash_frames": [
+          1,
+          2,
+          3
+        ],
+        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      },
+    {
+      "id": "salve",
+      "name": "Salt Salve",
+      "heal": 6,
+      "max_carry": 8
+    },
+    {
+      "id": "cornish_pasty",
+      "kind": "heal",
+      "name": "Cornish Pasty",
+      "description": "Still warm from Greggs. Probably.",
+      "heal": 10,
+      "max_carry": 5,
+      "use_lines": [
+        "* You eat the pasty. Warm.",
+        "* HP restored."
+      ]
+    },
+    {
+      "id": "chip_butty",
+      "kind": "heal",
+      "name": "Chip Butty",
+      "description": "Carbs on carbs. The student way.",
+      "heal": 6,
+      "max_carry": 8,
+      "use_lines": [
+        "* Carbs on carbs.",
+        "* HP restored."
+      ]
+    },
+    {
+      "id": "full_english",
+      "kind": "heal",
+      "name": "Full English",
+      "description": "Beans, egg, toast, bacon, sausage, more beans. No tomato.",
+      "heal": 20,
+      "max_carry": 3,
+      "use_lines": [
+        "* You eat everything.",
+        "* HP fully restored."
+      ]
+    },
+    {
+      "id": "builders_tea",
+      "kind": "cure",
+      "name": "Builders Tea",
+      "description": "Two sugars. No discussion.",
+      "cures": "hungover",
+      "max_carry": 6,
+      "use_lines": [
+        "* Two sugars.",
+        "* The hangover lifts."
+      ]
+    },
+    {
+      "id": "irn_bru",
+      "kind": "will_heal",
+      "name": "Irn-Bru",
+      "description": "Made in Scotland from girders.",
+      "will_heal": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You drink the Bru.",
+        "* WILL restored."
+      ]
+    },
+    {
+      "id": "pot_noodle",
+      "kind": "heal",
+      "name": "Pot Noodle",
+      "description": "Beef and tomato. The safe choice.",
+      "heal": 4,
+      "max_carry": 10,
+      "use_lines": [
+        "* Beef and tomato.",
+        "* HP restored."
+      ]
+    },
+    {
+      "id": "warm_lager",
+      "kind": "inflict",
+      "name": "Warm Lager",
+      "description": "Found behind a radiator in halls. Still warm. Still flat.",
+      "inflicts": "tipsy",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 4,
+      "use_lines": [
+        "* You throw the warm can.",
+        "* {enemy} is Tipsy."
+      ]
+    },
+    {
+      "id": "dodgy_brownie",
+      "kind": "inflict",
+      "name": "Dodgy Brownie",
+      "description": "From the third floor kitchen. Best not to ask.",
+      "inflicts": "high",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* You offer the brownie.",
+        "* {enemy} is High."
+      ]
+    },
+    {
+      "id": "cold_kebab",
+      "kind": "inflict",
+      "name": "Cold Kebab",
+      "description": "The polystyrene has seen days. So has the lamb.",
+      "inflicts": "hungover",
+      "target": "enemy",
+      "duration_turns": 5,
+      "max_carry": 4,
+      "use_lines": [
+        "* You throw the cold kebab.",
+        "* {enemy} is Hungover."
+      ]
+    },
+    {
+      "id": "triple_espresso",
+      "kind": "inflict",
+      "name": "Triple Espresso",
+      "description": "Library vending machine. Your hands are shaking already.",
+      "inflicts": "snow",
+      "target": "self",
+      "duration_turns": 2,
+      "max_carry": 3,
+      "use_lines": [
+        "* You down three shots.",
+        "* You are wired."
+      ]
+    },
+    {
+      "id": "lynx_africa",
+      "kind": "inflict",
+      "name": "Lynx Africa",
+      "description": "The whole can. All at once. It is devastating.",
+      "inflicts": "charm",
+      "target": "enemy",
+      "duration_turns": 2,
+      "max_carry": 2,
+      "use_lines": [
+        "* You spray the whole can.",
+        "* {enemy} is overwhelmed."
+      ]
+    },
+    {
+      "id": "bear_spray",
+      "kind": "attack",
+      "name": "Bear Spray",
+      "description": "For bears. There are no bears in Southampton.",
+      "damage": 8,
+      "target": "enemy",
+      "inflicts": "blind",
+      "duration_turns": 1,
+      "max_carry": 2,
+      "use_lines": [
+        "* You spray. It hits.",
+        "* {enemy} cannot see."
+      ]
+    },
+    {
+      "id": "brick",
+      "kind": "attack",
+      "name": "Brick",
+      "description": "Red. Heavy. From the halls car park.",
+      "damage": 15,
+      "target": "enemy",
+      "single_use": true,
+      "buyable": false,
+      "max_carry": 1,
+      "use_lines": [
+        "* You throw the brick.",
+        "* It is very effective."
+      ]
+    }
+  ]
+}

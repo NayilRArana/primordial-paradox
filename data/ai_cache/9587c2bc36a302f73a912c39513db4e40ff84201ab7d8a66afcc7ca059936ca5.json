@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9587c2bc36a302f73a912c39513db4e40ff84201ab7d8a66afcc7ca059936ca5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b666e5dd5dbb8719:1678 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\n  \"name\": \"Konrad Skye (Kronos) - Concept Art Brief for SDXL\",\n  \"overworld_prompt\": \"painterly semi-realistic portrait, waist-up, 3/4 view, plain background, 47-year-old handsome distinguished man, long blond hair streaked white and grey tied back, neat close beard, charcoal blazer over open collar shirt, lanyard badge, laptop bag strap, wristwatch, modern British university AI researcher, no weapon\",\n  \"god_form_prompt\": \"painterly semi-realistic portrait, waist-up, 3/4 view, plain background, 47-year-old handsome distinguished man, long blond hair streaked white and grey loose, neat close beard, charcoal blazer over open collar shirt, holding ornate golden sickle, subtle hourglass sands and time distortion aura, modern British researcher as Kronos\",\n  \"battle_prompt\": \"painterly semi-realistic character, side view facing right, waist-up, plain background, 47-year-old handsome distinguished man, long blond hair streaked white and grey tied back, neat close beard, charcoal blazer over open collar shirt, prominent golden sickle raised in battle pose, subtle hourglass sands aura, modern British researcher as Kronos\",\n  \"negative_prompt\": \"white lab coat, doctor, medical scrubs, ancient Greek armor, toga, laurel wreath, young man, clean-shaven, short hair, brown hair, black hair, no grey streaks, no white streaks, bald, cartoon, anime, pixel art, chibi, photorealistic photo, 3d render, fantasy robe, crown, multiple weapons, gun, blurry, deformed hands, extra fingers\",\n  \"review_checklist\": [\n    \"Is the character a 47-year-old handsome distinguished man with long blond hair streaked with white and grey and a neat close beard? (Yes/No)\",\n    \"Is he wearing a charcoal blazer or dark knit over an open collar shirt with a lanyard badge, laptop bag, and wristwatch, with NO white lab coat and NO ancient armor? (Yes/No)\",\n    \"Is the image a painterly semi-realistic waist-up portrait in 3/4 view (or side view facing right for battle) on a plain background? (Yes/No)\",\n    \"For god_form and battle prompts only: Is a golden sickle clearly visible and prominent, with subtle hourglass sands / time distortion aura and NO other weapons? (Yes/No)\",\n    \"Is the image free of cartoon/anime/chibi style, photorealism, deformed hands, and extra fingers, suitable for downscaling to NES pixel art? (Yes/No)\"\n  ]\n}",
+    "usage": {
+      "completion_tokens": 705,
+      "completion_tokens_details": {
+        "reasoning_tokens": 140
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1102
+    }
+  }
+}

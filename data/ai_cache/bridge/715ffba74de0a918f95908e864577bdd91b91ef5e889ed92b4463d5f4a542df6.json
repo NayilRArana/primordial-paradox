@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "I WOULD NOT LEAVE IT."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:46Z",
+  "key": "715ffba74de0a918f95908e864577bdd91b91ef5e889ed92b4463d5f4a542df6",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 29,
+    "player_sha256": "b3836cda5c6293ebad2e58b354579c4fa3b50fa4c0306d45eda9188690c3d321",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

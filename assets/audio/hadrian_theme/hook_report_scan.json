@@ -1,0 +1,163 @@
+{
+  "bars": 32,
+  "criteria": [
+    {
+      "criterion": "contour",
+      "fraction": 0.0,
+      "ideal": "every return arch or pedal",
+      "key": "contour",
+      "measured": "0 of 7 returns are arch or pedal (- - - - - - -)",
+      "pass": false,
+      "points": 0.0,
+      "suggestion": "the phrase wanders; shape it as an arch (rise to one peak then fall) or hold a pedal pitch",
+      "weight": 10
+    },
+    {
+      "criterion": "variation on the third return",
+      "fraction": 0.4,
+      "ideal": "30 to 85% the same",
+      "key": "third_return",
+      "measured": "100% the same as the first return",
+      "pass": false,
+      "points": 3.2,
+      "suggestion": "the third return is a copy (100% the same); change the ending, add a passing note or start it on a different chord tone",
+      "weight": 8
+    },
+    {
+      "criterion": "leaps per motif",
+      "fraction": 0.5,
+      "ideal": "exactly 1",
+      "key": "leaps_per_motif",
+      "measured": "0 leaps",
+      "pass": false,
+      "points": 4.0,
+      "suggestion": "the motif has 0 leaps; one leap (5 or more semitones) per motif is what makes it sing",
+      "weight": 8
+    },
+    {
+      "criterion": "motif coverage",
+      "fraction": 1.0,
+      "ideal": "at least 60%",
+      "key": "motif_coverage",
+      "measured": "61% of 46 notes inside the motif",
+      "pass": true,
+      "points": 20.0,
+      "suggestion": "",
+      "weight": 20
+    },
+    {
+      "criterion": "motif returns",
+      "fraction": 1.0,
+      "ideal": "at least 3",
+      "key": "motif_returns",
+      "measured": "7 returns",
+      "pass": true,
+      "points": 12.0,
+      "suggestion": "",
+      "weight": 12
+    },
+    {
+      "criterion": "hook cell",
+      "fraction": 1.0,
+      "ideal": "2 to 6 notes with a repeated rhythm cell",
+      "key": "hook_cell",
+      "measured": "6 notes, rhythm 2/2/4/4/2/2 repeated 3 times",
+      "pass": true,
+      "points": 10.0,
+      "suggestion": "",
+      "weight": 10
+    },
+    {
+      "criterion": "steps over leaps",
+      "fraction": 1.0,
+      "ideal": "at least 65% steps",
+      "key": "step_ratio",
+      "measured": "67% steps (2 of 3 intervals), 0 leaps",
+      "pass": true,
+      "points": 12.0,
+      "suggestion": "",
+      "weight": 12
+    },
+    {
+      "criterion": "range",
+      "fraction": 1.0,
+      "ideal": "at most 18 semitones",
+      "key": "range",
+      "measured": "9 semitones (68 to 77)",
+      "pass": true,
+      "points": 8.0,
+      "suggestion": "",
+      "weight": 8
+    },
+    {
+      "criterion": "repeated pitch",
+      "fraction": 1.0,
+      "ideal": "at least 1",
+      "key": "repeat_pitch",
+      "measured": "1 repeated pitches in a row",
+      "pass": true,
+      "points": 6.0,
+      "suggestion": "",
+      "weight": 6
+    },
+    {
+      "criterion": "loop length",
+      "fraction": 1.0,
+      "ideal": "8 or 16 or 32 bars",
+      "key": "loop_length",
+      "measured": "32 bars",
+      "pass": true,
+      "points": 6.0,
+      "suggestion": "",
+      "weight": 6
+    }
+  ],
+  "grammar": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\knowledge\\MUSIC-HOOK-GRAMMAR.md",
+  "grid": "sixteenth",
+  "melody_track": "vrc6 pulse a",
+  "midi_tracks": [
+    "meta",
+    "vrc6 pulse a",
+    "vrc6 pulse b",
+    "vrc6 saw",
+    "pulse 1",
+    "pulse 2",
+    "triangle",
+    "noise",
+    "dpcm"
+  ],
+  "motif": {
+    "bars": 1,
+    "coverage": 0.6087,
+    "notes": 4,
+    "occurrence_bars": [
+      1,
+      5,
+      9,
+      12,
+      17,
+      21,
+      25
+    ],
+    "returns": 7,
+    "start_bar": 0
+  },
+  "notes": 46,
+  "points": 81.2,
+  "score": 81,
+  "source": "D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\hadrian_theme\\hadrian_theme.mid",
+  "suggestions": [
+    "the phrase wanders; shape it as an arch (rise to one peak then fall) or hold a pedal pitch",
+    "the third return is a copy (100% the same); change the ending, add a passing note or start it on a different chord tone",
+    "the motif has 0 leaps; one leap (5 or more semitones) per motif is what makes it sing"
+  ],
+  "tempo_us": 652174,
+  "weakest": {
+    "criterion": "contour",
+    "fraction": 0.0,
+    "key": "contour",
+    "of": 10,
+    "points": 0.0
+  },
+  "weights_total": 100
+}

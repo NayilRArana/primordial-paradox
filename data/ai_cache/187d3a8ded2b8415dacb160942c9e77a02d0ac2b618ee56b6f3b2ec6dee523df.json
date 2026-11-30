@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "187d3a8ded2b8415dacb160942c9e77a02d0ac2b618ee56b6f3b2ec6dee523df",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:08Z",
+  "request": {
+    "image_bytes": 1073926,
+    "image_sha256": "f8b8a924f813871111b51191ac4d58553b74b633f19389c8d7f6ab5268619e1e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:77d85f649857b0fb:896 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Wrong facing, gender, hairstyle and no earbuds, with a heart-shaped lightning effect instead of a thunderbolt weapon.\"}",
+    "usage": {
+      "completion_tokens": 272,
+      "completion_tokens_details": {
+        "reasoning_tokens": 215
+      },
+      "prompt_tokens": 1206,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1478
+    }
+  }
+}

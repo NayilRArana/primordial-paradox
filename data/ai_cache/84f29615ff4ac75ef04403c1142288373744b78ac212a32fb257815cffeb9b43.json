@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "84f29615ff4ac75ef04403c1142288373744b78ac212a32fb257815cffeb9b43",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:40Z",
+  "request": {
+    "image_bytes": 977297,
+    "image_sha256": "50cec4e8c1df98b40f57f1ccf5b302bfe3d7ab3b5f66e676a09fde913d3cf969",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:eee64e4c02c9a06b:864 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"Modern uniform with torch on plain background, but officer-style dress without hi-vis vest or shoulder radio.\"}",
+    "usage": {
+      "completion_tokens": 258,
+      "completion_tokens_details": {
+        "reasoning_tokens": 206
+      },
+      "prompt_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1453
+    }
+  }
+}

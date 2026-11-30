@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e847eb80c55b49171cd1436ecfcc20bdfc2cc00678241ee7a7e43a6d2928053d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e14411000dea3f92:1605 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\n  \"name\": \"Zander Skye (Zeus) - Primordial Paradox Concept Art Brief for SDXL on Kaggle\",\n  \"overworld_prompt\": {\n    \"prompt\": \"Painterly semi-realistic waist-up 3/4 portrait of Zander Skye, 19-year-old British university student, youthful energetic build, messy blond hair, oversized light blue bomber jacket, white earbuds in ears, slight static sparks from hair, small storm cloud overhead, plain light-grey background, modern Britain\",\n    \"describe_first\": \"1. 19-year-old youthful face and messy blond hair, 2. Oversized LIGHT BLUE bomber jacket over modern student clothes, 3. White earbuds (not headphones), 4. Waist-up 3/4 view, painterly semi-realistic style, 5. Small static sparks from hair and tiny storm cloud, plain background\",\n    \"avoid\": \"Avoid headphones, over-ear headphones, green jacket, ancient Greek armor, toga, laurel wreath, muscular god body, full-body, photorealistic, anime, chibi\",\n    \"negative_prompt\": \"headphones, over-ear headphones, green jacket, ancient armor, Greek armor, toga, laurel, muscular, old man, beard, photoreal, anime, chibi, pixel art, full body, busy background, text, watermark\"\n  },\n  \"god_form_prompt\": {\n    \"prompt\": \"Painterly semi-realistic waist-up 3/4 portrait of Zander Skye as Zeus, 19-year-old, messy blond hair, oversized light blue bomber jacket, white earbuds, holding small crackling thunderbolt weapon, static sparks aura, small storm cloud, plain light-grey background, modern clothes not ancient armor\",\n    \"describe_first\": \"1. Same Zander identity: 19, messy blond hair, light blue bomber jacket, earbuds, 2. Thunderbolt weapon held prominently with small sparks, 3. Subtle static aura effect around hair and shoulders, 4. Waist-up 3/4 view, semi-realistic painterly, 5. Plain background for NES downscaling\",\n    \"avoid\": \"Avoid replacing modern outfit with ancient armor/toga, headphones, making him old/bearded/muscular like classic Zeus, oversized lightning explosion hiding face, photorealism\",\n    \"negative_prompt\": \"ancient armor, Greek armor, toga, laurel wreath, old Zeus, beard, muscular bodybuilder, headphones, green jacket, lightning explosion, photoreal, anime, pixel art, full body, background scenery, text\"\n  },\n  \"battle_prompt\": {\n    \"prompt\": \"Painterly semi-realistic side-view battle pose facing right, Zander Skye 19, messy blond hair, oversized light blue bomber jacket, earbuds, raising glowing thunderbolt weapon prominently, static sparks and small storm cloud, waist-up, plain light-grey background, energetic modern student\",\n    \"describe_first\": \"1. Side view facing right, battle stance, waist-up, 2. Light blue bomber jacket and earbuds - modern not ancient, 3. Messy blond hair, youthful 19 face in profile, 4. Thunderbolt weapon raised and prominent with sparks, 5. Small storm cloud overhead, plain background\",\n    \"avoid\": \"Avoid front view, headphones, green jacket, ancient armor, sword instead of thunderbolt, weapon hidden, full-body RPG sprite, photoreal, anime\",\n    \"negative_prompt\": \"front view, facing left, headphones, green jacket, ancient armor, sword, dagger, shield, old man, beard, photoreal, anime, chibi, pixel art, full body, complex background, text, watermark\"\n  },\n  \"negative_prompt\": \"headphones, over-ear headphones, green jacket, ancient armor, Greek armor, toga, laurel wreath, old man, beard, muscular, photorealistic, anime, chibi, pixel art, 3D render, full body, busy background, text, watermark, blurry, deformed hands\",\n  \"review_checklist\": [\n    \"Is the character 19 years old with messy blond hair, youthful and energetic, not old/bearded/muscular?\",\n    \"Is he wearing an oversized LIGHT BLUE bomber jacket and modern clothes, with NO ancient armor, toga, or laurel?\",\n    \"Are there white earbuds in his ears, and NO headphones of any kind?\",\n    \"Is the portrait waist-up, painterly semi-realistic, on a plain background, with correct view (3/4 for overworld/god form, side-facing-right for battle)?\",\n    \"Are divine elements present but subtle and correct: thunderbolt weapon (god/battle only, not overworld), static sparks from hair, and a small storm cloud, without obscuring the face?\"\n  ]\n}",
+    "usage": {
+      "completion_tokens": 1049,
+      "completion_tokens_details": {
+        "reasoning_tokens": 36
+      },
+      "prompt_tokens": 368,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1417
+    }
+  }
+}

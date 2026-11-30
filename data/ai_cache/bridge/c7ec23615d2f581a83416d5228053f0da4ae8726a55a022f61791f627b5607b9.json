@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "OH YES PLEASE, FRIEND."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:19Z",
+  "key": "c7ec23615d2f581a83416d5228053f0da4ae8726a55a022f61791f627b5607b9",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 20,
+    "player_sha256": "1cffd2d83796e9dfaea922a6d2107d3527fef946c8dae8b30232309a074de885",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8bd14fbd29c45d76d3f8b986ac950b67de94e4b89a950a1c4af92bf714858e37",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:55Z",
+  "request": {
+    "image_bytes": 961757,
+    "image_sha256": "407bbdda084023f55afff60061e08a28e4751e92556f6116f8a333a245bf9edb",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:78e9aec13608fbda:964 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"Front-facing portrait in grey uniform, not 3/4 navy lieutenant look, but modern, weaponless and painterly.\"}",
+    "usage": {
+      "completion_tokens": 192,
+      "completion_tokens_details": {
+        "reasoning_tokens": 135
+      },
+      "prompt_tokens": 1225,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1417
+    }
+  }
+}

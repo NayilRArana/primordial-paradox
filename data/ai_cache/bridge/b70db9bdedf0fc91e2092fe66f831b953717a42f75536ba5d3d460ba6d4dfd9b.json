@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE RAIN IS NO CONCERN OF M",
+      "OVE ALONG, PLEASE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:17Z",
+  "key": "b70db9bdedf0fc91e2092fe66f831b953717a42f75536ba5d3d460ba6d4dfd9b",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 32,
+    "player_sha256": "3380b9fa5e6ff35305e6491dda10e785ed65b72b4e9375254f2ffeed98e18703",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

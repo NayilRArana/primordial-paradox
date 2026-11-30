@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "42031df1bd16e1c60577eebafbfc02af78f2df551c5399a2f5970e4f79938f5d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:38Z",
+  "request": {
+    "image_bytes": 3708,
+    "image_sha256": "498de86b35eba1412aed05a10a2ea5c75be70150e8912648fe2efe3e5c9e96d5",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 6, \"charm\": 7, \"problems\": [\"Center-left blue building tiles use 5+ colors per 8x8 tile including light blue, dark blue, white, black, and tan, exceeding the NES 4-color per tile limit\", \"Tiny shop signs and window text in the middle storefronts are muddy 1-2 pixel blobs with no legible letters, looking AI-generated rather than hand-pixeled signage\", \"The dark red/brown awning and doorway area in the center is a low-contrast muddy mass where roof, door, and shadow merge unreadably\", \"Window grids on the tan and yellow buildings on the right are inconsistent in size and alignment, with some windows 3px and others 6px, breaking the 8x8 pixel grid\", \"Anti-aliased-looking diagonal tree canopies and sloped roofs in the upper middle create grey intermediate pixels instead of crisp NES stepped pixel edges\"], \"best_feature\": \"Vibrant, varied storefront facades with distinct building colors giving strong street-level personality despite palette overuse\"}",
+    "usage": {
+      "completion_tokens": 405,
+      "completion_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 697
+    }
+  }
+}

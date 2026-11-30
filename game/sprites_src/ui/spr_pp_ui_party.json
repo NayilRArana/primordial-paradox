@@ -1,0 +1,16 @@
+{
+  "name": "spr_pp_ui_party",
+  "frame_w": 24,
+  "frame_h": 32,
+  "frames": 1,
+  "frames_detail": [
+    "idle placeholder"
+  ],
+  "pixels": "24x32",
+  "colours": {
+    "outline": 15,
+    "rim": 48,
+    "body": 0
+  },
+  "rule": "24x32 is one sprite rect, so 3 colours plus transparency for the whole block"
+}

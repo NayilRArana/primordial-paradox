@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "kind": "tileset",
+  "name": "wessex_court_tiles",
+  "image": "wessex_court_tiles.png",
+  "card": "PP-INTRO (t_def3d8fc): the Wessex Lane courtyard set, cut from one drawn frame by tools/make_wessex_court.py, glyph to index in data/tile_classes_wessex_court.json",
+  "columns": 16,
+  "rows": 3,
+  "frames": 35,
+  "frame_w": 16,
+  "frame_h": 16,
+  "imagewidth": 256,
+  "imageheight": 48,
+  "tilecount": 35,
+  "tile_size": 16,
+  "margin": 0,
+  "spacing": 0,
+  "backdrop": {
+    "entry": 15,
+    "hex": "#000000"
+  },
+  "role_entries": {
+    "ink": 15,
+    "paper": 32,
+    "grey_3": 45,
+    "grey_4": 0,
+    "grey_5": 16,
+    "sea_1": 12,
+    "sea_3": 33,
+    "blood_3": 7,
+    "blood_4": 23,
+    "stone_2": 8,
+    "moss_1": 10,
+    "moss_2": 26,
+    "moss_3": 27,
+    "gold_4": 40
+  },
+  "map": "wessex_lane_montefiore_court",
+  "room_palette": "halls_court_day",
+  "rule": "NES: one shared backdrop $0F, a 16x16 area carries at most three colours besides it, at most 25 colours on screen; every pixel is a 2C02 output"
+}

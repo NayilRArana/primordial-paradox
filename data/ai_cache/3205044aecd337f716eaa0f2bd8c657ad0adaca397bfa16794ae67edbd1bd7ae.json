@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3205044aecd337f716eaa0f2bd8c657ad0adaca397bfa16794ae67edbd1bd7ae",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:51Z",
+  "request": {
+    "image_bytes": 1129559,
+    "image_sha256": "d08221694dbb08eb50fa456464807c414c7eb2c3a43cb20ada4eecbdb0015a72",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:def71e867bfc0761:958 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Waist-up 3/4 portrait in modern uniform with painterly style, but background is brush-stroked not plain, shirt is teal not white, and no trident is visible.\"}",
+    "usage": {
+      "completion_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 219
+      },
+      "prompt_tokens": 1224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1515
+    }
+  }
+}

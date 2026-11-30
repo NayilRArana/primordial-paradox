@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "677116fbe3c3b746b2c465a2185c8bd2d75ebdd5bc821ce5242f1c99c28a1006",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:44Z",
+  "request": {
+    "image_bytes": 840721,
+    "image_sha256": "3cc77b49c483d082b76442f8d14376b258172affb92638cc4dd4e2203dc819e8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:23f026fec29a1f00:870 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Waist-up modern uniform on plain background in painterly style, but missing high-visibility vest, shoulder radio, and any clipboard or torch.\"}",
+    "usage": {
+      "completion_tokens": 297,
+      "completion_tokens_details": {
+        "reasoning_tokens": 236
+      },
+      "prompt_tokens": 1196,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1493
+    }
+  }
+}

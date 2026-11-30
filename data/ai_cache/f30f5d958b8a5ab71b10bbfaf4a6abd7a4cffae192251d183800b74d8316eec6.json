@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f30f5d958b8a5ab71b10bbfaf4a6abd7a4cffae192251d183800b74d8316eec6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:39Z",
+  "request": {
+    "image_bytes": 1867,
+    "image_sha256": "695f061d313d7fd2359f4c8643140d21da441a88f24369ba940165a74b0dc739",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 3, \"read\": 2, \"charm\": 3, \"problems\": [\"Top-center around the clock icon: anti-aliased white/gray edges and soft gradients on the blue background tiles, impossible on NES\", \"Upper-middle row of black square tiles: each 8x8 tile contains 5+ colors including tiny white/orange dots and gray shading, exceeding the 4-color-per-tile limit\", \"Center large gray platform area: muddy, unreadable overlapping rectangles with no clear silhouette, reads as AI-generated noise rather than hand-pixeled level design\", \"Bottom third golden-brown brick region: too many subtly different yellows/browns in single tiles creating gradient-like banding and muddy texture, not flat NES shading\", \"Left blue horizontal band: pixels bleed across 8x8 grid boundaries with irregular 1px offsets, breaking pixel-perfect NES tile alignment\"], \"best_feature\": \"The high-contrast horizontal gold brick band in the lower half gives a vaguely NES Zelda-like dungeon floor feel despite the noise\"}",
+    "usage": {
+      "completion_tokens": 323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 93
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 621
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b115bea30031d4e14611e9f1b07b4fc4b57e239193260920b5d7fb4db9554642",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:57Z",
+  "request": {
+    "image_bytes": 447,
+    "image_sha256": "769e97cf188e1a9602197f886c85b5ba9457f56d4532fc4f10da54d1556d89ce",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 6, \"charm\": 7, \"problems\": [\"Face region in center of each sprite is only ~4x4 pixels of skin tone with 1-pixel black eyes, becoming muddy and unreadable at normal NES size\", \"Hair region at top of each sprite uses orange, dark orange/brown, and light peach highlights in a single 8x8 tile cluster, pushing toward the 4-color-per-tile NES limit and softening the silhouette\", \"Repeated identical sprite copies across the 256px-wide strip create a tiled wallpaper effect with no variation in pose, frame, or palette, which reads as a sprite sheet test rather than an in-game character\", \"Leg/pants region in blue at bottom center has almost no shading or leg separation, making left and right legs merge into a single blue block\", \"Head-to-body proportion is extremely chibi with head taking ~50% of height and arms only 1-2 pixels wide at sides, limiting expressive animation space\"], \"best_feature\": \"High-contrast orange hair against black background and blue outfit gives instant, readable silhouette despite tiny size\"}",
+    "usage": {
+      "completion_tokens": 423,
+      "completion_tokens_details": {
+        "reasoning_tokens": 178
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 702
+    }
+  }
+}

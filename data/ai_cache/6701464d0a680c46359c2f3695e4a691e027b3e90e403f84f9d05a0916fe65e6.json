@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6701464d0a680c46359c2f3695e4a691e027b3e90e403f84f9d05a0916fe65e6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:07Z",
+  "request": {
+    "image_bytes": 973,
+    "image_sha256": "a3a8545dfafe393cf07984743a67107a4121b3b90a208eec6f785bc7ab6d6929",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 2, \"charm\": 3, \"problems\": [\"Entire frame is ~90% solid black background - no NES background tile grid, ground plane, or palette variation, wastes 256x240 resolution\", \"All sprites are rendered at ~16-24px tall in center of frame, far too small for NES RPG character sprites which should be 16x32 or 16x48 and fill their tile\", \"White figures in middle row have grey anti-aliased halos / dithered edges against black, not crisp 1px flat NES pixels, and exceed 4-color-per-8x8-tile logic\", \"Silhouettes are muddy and unreadable - heads, bodies, and weapons merge into single white blobs with no dark outline, shade, or eye/detail pixels\", \"Sprites look AI-generated / blob-scaled rather than hand-pixeled: irregular widths, no consistent 8x8 pixel grid alignment, no tile-based construction, uneven spacing across the sheet\"], \"best_feature\": \"High-contrast white-on-black silhouette concept, if enlarged, outlined, and put on a proper 3-color NES background would read as intentional minimal sprites\"}",
+    "usage": {
+      "completion_tokens": 370,
+      "completion_tokens_details": {
+        "reasoning_tokens": 112
+      },
+      "prompt_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 650
+    }
+  }
+}

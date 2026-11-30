@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "OH, THE SKY TELLS PLENTY.",
+      "RAIN BY THE NEXT BUS."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:23Z",
+  "key": "7f6edee657845d6e7093af0c52077e8ef7cfbfeb0fb64c9a659566702d68c76d",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 29,
+    "player_sha256": "575e24891b00c4fa880b6a1bbc930b016d7f5039d7180017f68a3e6d772487d6",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

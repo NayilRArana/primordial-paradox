@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "AVERAGE IS FINE.",
+      "NOT HERE, IT IS NOT."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:02Z",
+  "key": "d9389dae2631f85d09d19b2bb3fe636067f88b7cdae7b8c153aa83c089115e0d",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 26,
+    "player_sha256": "d4601724f8795c91b22f0c7793b5584829ae0ae52e59feaa9c2102fb37374542",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

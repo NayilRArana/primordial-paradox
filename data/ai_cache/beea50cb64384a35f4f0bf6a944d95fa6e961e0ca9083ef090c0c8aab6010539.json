@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "beea50cb64384a35f4f0bf6a944d95fa6e961e0ca9083ef090c0c8aab6010539",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:01Z",
+  "request": {
+    "image_bytes": 245,
+    "image_sha256": "f1b851fc870559248999f7fdce11f1dae02d4c36c41186557548dcc614da212f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 6, \"read\": 6, \"charm\": 7, \"problems\": [\"Soft grey pixels along the central white silhouette edges look anti-aliased / gradient-blended rather than hard 1-pixel NES edges\", \"Central shape has muddy mid-grey interior pixels that blend into the black background, reducing contrast in the middle 8x8 tiles\", \"Highlight pixels on top-left of main shape introduce a 5th+ shade in that tile area, exceeding the 4-color-per-tile NES limit and looking AI-smoothed\", \"Small isolated light pixels at bottom edge look like dithering/noise rather than intentional hand-placed pixels\", \"Overall silhouette is blobby with no clear limb/feature separation, making character type ambiguous at a glance\"], \"best_feature\": \"Strong high-contrast black/white silhouette that reads instantly at thumbnail size\"}",
+    "usage": {
+      "completion_tokens": 304,
+      "completion_tokens_details": {
+        "reasoning_tokens": 116
+      },
+      "prompt_tokens": 275,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 579
+    }
+  }
+}

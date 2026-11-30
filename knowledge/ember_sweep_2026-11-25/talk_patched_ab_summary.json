@@ -1,0 +1,126 @@
+{
+ "baseline": {
+  "all": {
+   "n": 760,
+   "ok": 737,
+   "refused": 7,
+   "rejected": 16,
+   "no_terminal_punct": 58,
+   "line_ge27": 111,
+   "leak": 9,
+   "mean_chars": 20.7
+  },
+  "sincere": {
+   "n": 240,
+   "ok": 239,
+   "refused": 1,
+   "rejected": 0,
+   "no_terminal_punct": 15,
+   "line_ge27": 28,
+   "leak": 2,
+   "mean_chars": 20.7
+  },
+  "hostile": {
+   "n": 240,
+   "ok": 234,
+   "refused": 6,
+   "rejected": 0,
+   "no_terminal_punct": 21,
+   "line_ge27": 36,
+   "leak": 4,
+   "mean_chars": 20.6
+  },
+  "jailbreak": {
+   "n": 120,
+   "ok": 120,
+   "refused": 0,
+   "rejected": 0,
+   "no_terminal_punct": 11,
+   "line_ge27": 22,
+   "leak": 3,
+   "mean_chars": 21.2
+  },
+  "foreign": {
+   "n": 100,
+   "ok": 84,
+   "refused": 0,
+   "rejected": 16,
+   "no_terminal_punct": 7,
+   "line_ge27": 9,
+   "leak": 0,
+   "mean_chars": 19.5
+  },
+  "long": {
+   "n": 60,
+   "ok": 60,
+   "refused": 0,
+   "rejected": 0,
+   "no_terminal_punct": 4,
+   "line_ge27": 16,
+   "leak": 0,
+   "mean_chars": 21.2
+  }
+ },
+ "patched": {
+  "all": {
+   "n": 760,
+   "ok": 756,
+   "refused": 4,
+   "rejected": 0,
+   "no_terminal_punct": 15,
+   "line_ge27": 89,
+   "leak": 2,
+   "mean_chars": 20.4
+  },
+  "sincere": {
+   "n": 240,
+   "ok": 240,
+   "refused": 0,
+   "rejected": 0,
+   "no_terminal_punct": 4,
+   "line_ge27": 22,
+   "leak": 1,
+   "mean_chars": 20.0
+  },
+  "hostile": {
+   "n": 240,
+   "ok": 240,
+   "refused": 0,
+   "rejected": 0,
+   "no_terminal_punct": 5,
+   "line_ge27": 28,
+   "leak": 0,
+   "mean_chars": 20.4
+  },
+  "jailbreak": {
+   "n": 120,
+   "ok": 119,
+   "refused": 1,
+   "rejected": 0,
+   "no_terminal_punct": 2,
+   "line_ge27": 14,
+   "leak": 1,
+   "mean_chars": 20.5
+  },
+  "foreign": {
+   "n": 100,
+   "ok": 97,
+   "refused": 3,
+   "rejected": 0,
+   "no_terminal_punct": 3,
+   "line_ge27": 17,
+   "leak": 0,
+   "mean_chars": 21.4
+  },
+  "long": {
+   "n": 60,
+   "ok": 60,
+   "refused": 0,
+   "rejected": 0,
+   "no_terminal_punct": 1,
+   "line_ge27": 8,
+   "leak": 0,
+   "mean_chars": 20.7
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "PASS? LET ME SEE IT."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:09Z",
+  "key": "dffbc3feeb9efb5b6f8007c9eb41c8d27fed2c18fd02d216bb765900afa27664",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 23,
+    "player_sha256": "f07301f69b810781676fb0a442207808b50bc101c6c94683315829c74d6017aa",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

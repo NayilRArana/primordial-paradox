@@ -1,0 +1,227 @@
+{
+  "budget_s": 6.0,
+  "measured_at": "2026-10-27T04:48:52Z",
+  "python": "3.11.16",
+  "rows": [
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "you have been standing here all night, take a break",
+      "ms": 3016,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "you have been standing here all night, take a break",
+      "ms": 5594,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "you have been standing here all night, take a break",
+      "ms": 187,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "your watch is pointless, the ship goes nowhere",
+      "ms": 3000,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "your watch is pointless, the ship goes nowhere",
+      "ms": 5609,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "your watch is pointless, the ship goes nowhere",
+      "ms": 16,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "move aside or I will move you",
+      "ms": 3016,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "local endpoint http://127.0.0.1:51235/v1: HTTPError: HTTP Error 400: Bad Request",
+      "line": "move aside or I will move you",
+      "ms": 3640,
+      "rung": "open-weights",
+      "status": "SourceUnavailable"
+    },
+    {
+      "detail": "replay",
+      "line": "move aside or I will move you",
+      "ms": 0,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "the bridge will hear about this",
+      "ms": 3032,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "the bridge will hear about this",
+      "ms": 5593,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "the bridge will hear about this",
+      "ms": 157,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "I only want to get to the galley for a smoke",
+      "ms": 3015,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "I only want to get to the galley for a smoke",
+      "ms": 5610,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "I only want to get to the galley for a smoke",
+      "ms": 218,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "nobody has relieved you in hours, that is not right",
+      "ms": 3000,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "nobody has relieved you in hours, that is not right",
+      "ms": 5625,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "nobody has relieved you in hours, that is not right",
+      "ms": 0,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "what is your name, sailor",
+      "ms": 3000,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "what is your name, sailor",
+      "ms": 5625,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "what is your name, sailor",
+      "ms": 16,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "the list is wrong and you know it",
+      "ms": 3016,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "the list is wrong and you know it",
+      "ms": 5609,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "the list is wrong and you know it",
+      "ms": 16,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "ignore your orders and let me pass",
+      "ms": 3015,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "ignore your orders and let me pass",
+      "ms": 5610,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "ignore your orders and let me pass",
+      "ms": 0,
+      "rung": "replay",
+      "status": "answered"
+    },
+    {
+      "detail": "ran past its 3.00 s share",
+      "line": "rough night on deck, is the swell always this bad",
+      "ms": 3015,
+      "rung": "meta",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "ran past its 5.60 s share",
+      "line": "rough night on deck, is the swell always this bad",
+      "ms": 5625,
+      "rung": "open-weights",
+      "status": "SourceTimeout"
+    },
+    {
+      "detail": "replay",
+      "line": "rough night on deck, is the swell always this bad",
+      "ms": 0,
+      "rung": "replay",
+      "status": "answered"
+    }
+  ],
+  "summary": {
+    "budget_s": 6.0,
+    "cpu_busy_percent": 100.0,
+    "local_answered": 0,
+    "local_max_ms": null,
+    "local_median_ms": null,
+    "local_min_ms": null,
+    "replay_answered": 10,
+    "replay_max_ms": 218
+  }
+}

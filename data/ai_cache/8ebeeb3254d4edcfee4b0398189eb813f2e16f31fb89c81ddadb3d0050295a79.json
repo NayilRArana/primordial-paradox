@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8ebeeb3254d4edcfee4b0398189eb813f2e16f31fb89c81ddadb3d0050295a79",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:09Z",
+  "request": {
+    "image_bytes": 544,
+    "image_sha256": "a47a8f16d22342c45391708aed63f501cdbd9ae284ebec7c423297d3d11d1fa3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 5, \"read\": 4, \"charm\": 5, \"problems\": [\"Anti-aliased / gradient-looking fringing around the helmets and shoulder pauldrons of all four figures, with intermediate blue-purple pixels that NES 8x8 tiles cannot produce with flat shading\", \"Too many colors in individual 8x8 tiles on the torso armor - black, white, light blue, medium blue, and purple highlights coexist in the same chest tile, exceeding the NES 4-color-per-tile limit including transparency\", \"Muddy, unreadable midsections: the four figures have nearly identical dark silhouettes against the black background, with waist/leg pixels blending into the background at this scale\", \"Proportions look wrong for the apparent character type: oversized helmet/pauldron blocks stacked on a very short, narrow torso make them read as top-heavy blocks rather than humanoid RPG sprites\", \"Features look AI-generated rather than hand-pixeled: asymmetrical stray highlight pixels on faces/visors and inconsistent edge steps on arms that do not align to the 8x8 pixel grid or repeat cleanly like authored NES sprites\"], \"best_feature\": \"Consistent limited purple/blue palette across all four figures gives a cohesive, game-like set identity despite the flaws\"}",
+    "usage": {
+      "completion_tokens": 436,
+      "completion_tokens_details": {
+        "reasoning_tokens": 161
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 713
+    }
+  }
+}

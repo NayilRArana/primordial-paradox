@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "SHE SAILS AT THE NEXT TIDE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:50Z",
+  "key": "b103ca18609e6164c32a9f822f4d2b84f468ddc48382453d51bbb85acbe2d83d",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 19,
+    "player_sha256": "062a216062ec6b9e3757ccf30069e1854ee0976a74fb4a6289df1e9c39847f99",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

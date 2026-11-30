@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f8a62fce630d989eb161d6d809a6434e3dadf2ddf12be101f68752c4aae76b3c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:06Z",
+  "request": {
+    "image_bytes": 245,
+    "image_sha256": "d66fab0427341df9cc2b475604253d976cb02ab877842df26aeb131a14a397f2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 5, \"charm\": 5, \"problems\": [\"Centre sprite edges show soft anti-aliased / gradient blending instead of hard 1px NES pixel steps\", \"Background tiles in the upper and lower regions use more than 4 colours per 8x8 tile with dithered shading NES hardware cannot display\", \"Dark outline pixels around the main figure bleed into the black background creating a muddy, low-contrast silhouette in the middle 64x64px region\", \"Proportions of the head/torso are oversized and inconsistent for an NES RPG sprite, with no clear 8x8 tile alignment in the limbs\", \"Small facial / detail pixels in the centre look AI-smoothed and noisy rather than hand-placed, with isolated single-pixel colour variation typical of upscaled generation\"], \"best_feature\": \"Overall blocky silhouette and limited dark palette give it a vaguely retro RPG battle-sprite read at thumbnail size\"}",
+    "usage": {
+      "completion_tokens": 336,
+      "completion_tokens_details": {
+        "reasoning_tokens": 125
+      },
+      "prompt_tokens": 275,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 611
+    }
+  }
+}

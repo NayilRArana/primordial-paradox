@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b45161c5da5ae626e616393d07370dcc61159afb82006dd39f86afdbd5548355",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:17Z",
+  "request": {
+    "image_bytes": 689,
+    "image_sha256": "cf4741b3bc6b27d68da90382a8b72bebd8452e9c6cb01ab1fd7b0d8113ab002f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 8, \"read\": 4, \"charm\": 5, \"problems\": [\"Bottom-right icon is cropped by the frame edge - NES sprites/backgrounds would not be clipped mid-shape like this\", \"Three identical copies of the same yellow ring in a 2x2 grid with no variation, shading difference, or tile context - looks like repeated AI output, not a designed NES scene\", \"Center red/pink 2-3 pixel details in each ring are muddy and unreadable at normal size, merging into the yellow outline\", \"Vast empty pure-black background occupies most of the 256x240 field with no floor, tile grid, or foreground/background separation for an RPG\", \"All-yellow silhouette with only black negative space inside the rings gives low shape definition - at a glance reads as abstract blobs/flowers, not an identifiable RPG item, enemy, or character\"], \"best_feature\": \"Bold, symmetric, chunky yellow pixel loops with clean flat edges and a strict 3-colour NES palette\"}",
+    "usage": {
+      "completion_tokens": 397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 176
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 674
+    }
+  }
+}

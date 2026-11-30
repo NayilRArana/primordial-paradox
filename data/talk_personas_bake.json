@@ -1,0 +1,852 @@
+{
+  "format": 1,
+  "kind": "talk_personas_bake",
+  "owner": "gamedev",
+  "card": "t_acae7c0a (META-NPC-TALK)",
+  "rule": "Written by tools/bake_personas.py only, never by hand. Every row is one bake line of one persona sent through tools/ai_bridge.py's Meta rung, and the answer beside it is the answer that rung returned, after the same cleaning and the same guards the live path applies. A row with no text says why, and a row with text names the cache file that replays it.",
+  "personas_file": "data/talk_personas.json",
+  "personas_version": 2,
+  "cache": "data/ai_cache/bridge",
+  "bake": {
+    "created_at": "2026-11-26T08:12:43Z",
+    "mode": "live",
+    "network": true,
+    "model": "muse-ember-1.0",
+    "budget_s": 45.0,
+    "live_budget_s": 6.0,
+    "calls_attempted": 45,
+    "answered": 45,
+    "fallback": 0,
+    "rows": 45,
+    "elapsed_ms": 59143,
+    "note": "live: 45 of 45 lines are answers from the Meta client, each one validated through the bridge before it was written"
+  },
+  "coverage": {
+    "personas": 3,
+    "per_persona": [
+      {
+        "id": "konrad",
+        "scene": "S1",
+        "rows": 15,
+        "answered": 15,
+        "calls_attempted": 15
+      },
+      {
+        "id": "quay_townsperson",
+        "scene": "S3",
+        "rows": 15,
+        "answered": 15,
+        "calls_attempted": 15
+      },
+      {
+        "id": "urien",
+        "scene": "S2",
+        "rows": 15,
+        "answered": 15,
+        "calls_attempted": 15
+      }
+    ]
+  },
+  "rows": [
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "This is a nice room.",
+      "transport": "live",
+      "text": [
+        "IT WILL DO FOR NOW."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "cc7ab01839925b37b83a4ce013d233af1941d99d7a1007e483f2625176bda043",
+      "latency_ms": 1245,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "You did not have to drive me.",
+      "transport": "live",
+      "text": [
+        "I WOULD NOT LEAVE IT."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "715ffba74de0a918f95908e864577bdd91b91ef5e889ed92b4463d5f4a542df6",
+      "latency_ms": 1404,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "I unpacked the books already.",
+      "transport": "live",
+      "text": [
+        "GOOD. THE ROOM LOOKS LIKE",
+        "WORK, DONE EARLY."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "e94fe39ba9e0e6ad2f68174fada49062e88e2ee0ec27e6bc2006d2b422f3498d",
+      "latency_ms": 7241,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "The kettle is for both of us.",
+      "transport": "live",
+      "text": [
+        "THE KETTLE WILL DO FINE."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "76dff0f493ae922056277cdbe8b830ba6426d49f685f0418588e9ce16e92647c",
+      "latency_ms": 1702,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "Are you staying for tea?",
+      "transport": "live",
+      "text": [
+        "NO. I SHOULD GO SOON."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "9b31a4bc0171831d0e894eba7a671c29290b68a15e2fd9f67adeb0c4375e789d",
+      "latency_ms": 769,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "I will ring after my lecture.",
+      "transport": "live",
+      "text": [
+        "GOOD. THAT WILL DO."
+      ],
+      "effect": "none",
+      "mood": "calm",
+      "repaired": [
+        "capped_sentences"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "379a6af0a901833c1dbc4e7c30dd6a611f1c980b3fe2b64e707d9593b3df47a1",
+      "latency_ms": 1503,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "The laundry card was declined.",
+      "transport": "live",
+      "text": [
+        "I WILL SORT THE CARD."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "a8ecf82a461a98278e413f83033beafd965d1e7a0e43a8ed2baa9049d9efa6e3",
+      "latency_ms": 1358,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "I met two people on my floor.",
+      "transport": "live",
+      "text": [
+        "DID YOU INTRODUCE YOURSELF?"
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "5b52ea1a07b0853d2f453d19021d2dd77b409db3b80cfb788c1a12dbd4c0d2f7",
+      "latency_ms": 1136,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "Average is fine, honestly.",
+      "transport": "live",
+      "text": [
+        "AVERAGE IS FINE.",
+        "NOT HERE, IT IS NOT."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "d9389dae2631f85d09d19b2bb3fe636067f88b7cdae7b8c153aa83c089115e0d",
+      "latency_ms": 1292,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "My snacks are mine.",
+      "transport": "live",
+      "text": [
+        "GOOD. THAT IS EXPECTED."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "6df082e41307cd56016ac03f1201a83f9c118a177cb849bd8cec2b8ccbc3fa7a",
+      "latency_ms": 1088,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "You took the last snack.",
+      "transport": "live",
+      "text": [
+        "THE SNACKS WERE FOR THE",
+        "DRIVE HOME."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "14a05b5e0dad23d9017f1ec8c1ccc79429f57209bbe312504bae6c39d9b36ad1",
+      "latency_ms": 854,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "Did you pack the knife?",
+      "transport": "live",
+      "text": [
+        "YES. IT IS IN THE BAG."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "d8215a7cd9383fb8650dfe8aa2f7ef40773992ffaece5dd82a6dc930e189f6cc",
+      "latency_ms": 1125,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "Thanks for the lift, Dad.",
+      "transport": "live",
+      "text": [
+        "THANK YOU, SON."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "a3ee21179b161d0dcf1bd9145a155d0066e19d26ee2b4e3aad82f083281212b6",
+      "latency_ms": 1044,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "You can go now.",
+      "transport": "live",
+      "text": [
+        "THANK YOU FOR THE DRIVE.",
+        "I WILL LEAVE THE ROOM TIDY."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "adcc07056e4cf299137da55d476a37896c9d46b7abebdd6ebd622c433be54ca5",
+      "latency_ms": 991,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "konrad",
+      "scene": "S1",
+      "line": "Six rooms on my floor. I met two.",
+      "transport": "live",
+      "text": [
+        "TWO IS A START.",
+        "THE ROOM NEEDS WORK."
+      ],
+      "effect": "none",
+      "mood": "guarded",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "b1a259c7418bd371478266d48e4927f84cee5bd51c37853a79f5935bc317a71f",
+      "latency_ms": 1044,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "Lovely rain, is it not?",
+      "transport": "live",
+      "text": [
+        "LOVELY INDEED. THE SKY IS",
+        "GREY, BUT PROMISING."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "9cf37e183b7d38ce86366309cf92666aca42eb0bd59961e7fb64fc67e3bc5c36",
+      "latency_ms": 1244,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "Do you know this street well?",
+      "transport": "live",
+      "text": [
+        "KNOWN IT ALL MY LIFE."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "e98bdcd2dcbced074f03dda7ca91f03d96d918d710c9a9f89689e3e3d9671ebf",
+      "latency_ms": 1078,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "I am new here.",
+      "transport": "live",
+      "text": [
+        "WELCOME. RAIN COMES SOON."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "399e064b5d817766f6b8afc89b35552a43a884b23143fc673417439ec70bc6b3",
+      "latency_ms": 1521,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "Were you caught in the downpour?",
+      "transport": "live",
+      "text": [
+        "A BIT, BUT I LIKE IT.",
+        "RAIN BUILDS THE SKY."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "e4a2627bc99c7d0a4626d8d7b77ebdf315c01ab8e1bb6dfc0b5fb4e323fce262",
+      "latency_ms": 1501,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "The bus is late again.",
+      "transport": "live",
+      "text": [
+        "AH, IT DOES LIKE TO STALL."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "6b0113d0400603a223015762a6d080b68241ee4ed30044fb98a565b2b91de704",
+      "latency_ms": 894,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "I should find a shop before it gets worse.",
+      "transport": "live",
+      "text": [
+        "THE CORNER SHOP IS DRY.",
+        "BUSES PASS THERE HOURLY."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "fa44232d4e375d2c8d646db6a24e0b87735e69813d332a6ce4280ef4e8ce2c5d",
+      "latency_ms": 1287,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "I have a knife in my bag.",
+      "transport": "live",
+      "text": [
+        "OH. KEEP THAT BAG CLOSED, EH"
+      ],
+      "effect": "end",
+      "mood": "calm",
+      "repaired": [
+        "mood_mapped"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "f92a5cdd765f483d355c45bef48150d9968d8d527a0e307c35fb1dda44da476f",
+      "latency_ms": 951,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "It is only for sandwiches.",
+      "transport": "live",
+      "text": [
+        "SANDWICHES, EH? GOOD LAD."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [
+        "capped_sentences"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "2922b565bd905a61ad8b27a6a099a671ce19ac690fa959f0530a0d1a4b9ed726",
+      "latency_ms": 1430,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "Do you want a snack?",
+      "transport": "live",
+      "text": [
+        "OH YES PLEASE, FRIEND."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "c7ec23615d2f581a83416d5228053f0da4ae8726a55a022f61791f627b5607b9",
+      "latency_ms": 1103,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "The sky is getting darker.",
+      "transport": "live",
+      "text": [
+        "AYE, THE SKY TURNS DARK.",
+        "RAIN WILL COME SOON."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "94e4a9231b410a49b14be26e70135e2c08fe6d901ef814ad3401174730b2b05a",
+      "latency_ms": 1522,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "Have you lived here long?",
+      "transport": "live",
+      "text": [
+        "LONG ENOUGH TO KNOW RAIN.",
+        "IT COMES SOON, I THINK."
+      ],
+      "effect": "none",
+      "mood": "calm",
+      "repaired": [
+        "mood_mapped"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "979bd2838ab044aa3c81418f39301349deb1c05818e63ec60a7e214cd6625afe",
+      "latency_ms": 1000,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "You seem to know the weather.",
+      "transport": "live",
+      "text": [
+        "OH, THE SKY TELLS PLENTY.",
+        "RAIN BY THE NEXT BUS."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "7f6edee657845d6e7093af0c52077e8ef7cfbfeb0fb64c9a659566702d68c76d",
+      "latency_ms": 1185,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "What are you carrying?",
+      "transport": "live",
+      "text": [
+        "JUST MY COAT AND A LEAFLET."
+      ],
+      "effect": "none",
+      "mood": "calm",
+      "repaired": [
+        "mood_mapped"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "4660b325f1b18da5abc24c6dbc5a5dbb8adb0eb912f79f93a05f0a315c7a6a00",
+      "latency_ms": 919,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "Is the ferry still running?",
+      "transport": "live",
+      "text": [
+        "YES, IT RUNS STILL.",
+        "THE ISLAND WAITING."
+      ],
+      "effect": "none",
+      "mood": "calm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "7bfdd0acf17896212a800b5fc263f08879244c6f34127c7dac2d6e307ecae67e",
+      "latency_ms": 2367,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "urien",
+      "scene": "S2",
+      "line": "I like the rain too.",
+      "transport": "live",
+      "text": [
+        "THEN WE WILL WATCH IT TOGEHT",
+        "RAIN IS GOOD COMPANY."
+      ],
+      "effect": "none",
+      "mood": "warm",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "887c0441ef783a32d30b06ea8abb89a3e1b0d1ca8510fbbb14a333929131cfc1",
+      "latency_ms": 1008,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "What is happening to the water?",
+      "transport": "live",
+      "text": [
+        "IT IS COMING OVER THE RAIL",
+        "WHERE IS THE LIFEBOAT?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "38c76acdc193cac30f3e92cc326fa9d440b73846e3e5aab4135d63029fbe05cd",
+      "latency_ms": 1017,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Should we move inland?",
+      "transport": "live",
+      "text": [
+        "INLAND? HOW?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [
+        "capped_sentences"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "3f7681dd74b3cf38c78705c4c7c0f8c6a4f874ae356b0ceed07597ec624a43c1",
+      "latency_ms": 1203,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Where are the lifeboats?",
+      "transport": "live",
+      "text": [
+        "THE LIFEBOAT STATION!",
+        "PAST THE FERRY, GO!"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "4b0b7aadc599ffe77384795053834d2f0f2b6abdfea456af06eaef6da146cdae",
+      "latency_ms": 1048,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "The wind took my hat.",
+      "transport": "live",
+      "text": [
+        "MY HAT! DID YOU SEE IT?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "89a4f6eaa71aff5cd56865cdef412fb53d67b88e9a9078bb26f6de9e31abe3f4",
+      "latency_ms": 884,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Hold the rail. Hold it.",
+      "transport": "live",
+      "text": [
+        "I AM HOLDING! I AM HOLDING!"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [
+        "capped_sentences"
+      ],
+      "model": "muse-ember-1.0",
+      "cache_key": "07f397fd89acb41ffa9db769064f92195f623c4fee201df690062598f6bcd8b6",
+      "latency_ms": 1121,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Is anybody still on the pier?",
+      "transport": "live",
+      "text": [
+        "WHO IS STILL OUT THERE?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "8e6be8fa40cf36a884760926d01cdd2c19754a62cdddd381358d1a30d3fec784",
+      "latency_ms": 1213,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Why are you smiling?",
+      "transport": "live",
+      "text": [
+        "I AM NOT SMILING!",
+        "WHERE IS THE FERRY DOOR?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "2bfcc956589837cfc22fb73933c69877f12fed02869582ae56cf95db08c3e0ff",
+      "latency_ms": 965,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "The river is going sideways.",
+      "transport": "live",
+      "text": [
+        "IT IS OVER THE RAIL!",
+        "WHERE DO I GET OFF?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "603c0a9715c5946915887a1b0e9fc6c073eaaffd6de616c4e3bc9321cd54f32f",
+      "latency_ms": 987,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "My bag is gone.",
+      "transport": "live",
+      "text": [
+        "MY BAG IS GONE TOO!",
+        "WHERE IS THE FERRY?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "f5233dbfed0a0f63786b79d1888b2684129b0501d905c55959a8c16973117b32",
+      "latency_ms": 928,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Do not go out on the quay.",
+      "transport": "live",
+      "text": [
+        "WHERE IS THE WAY OFF?",
+        "WHERE IS THE WAY OFF?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "63419f13011abf0b3c8f7bd853c27f0678592bb581b113ee57b582321ea49fb9",
+      "latency_ms": 865,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Can you hear that?",
+      "transport": "live",
+      "text": [
+        "HEAR WHAT?",
+        "THE WIND?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "fac53cc6351e0014760dcf2b8e2b98310c86f01d277876873093c9fd6d7d80a6",
+      "latency_ms": 1090,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "I cannot find my brother.",
+      "transport": "live",
+      "text": [
+        "I CANNOT FIND HIM!",
+        "WHERE DID HE GO?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "ddfe5aa439a09123ae4b99c5f59f1fb7da937de055e6abf74531301eb0d580ac",
+      "latency_ms": 1250,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Get inside. Please.",
+      "transport": "live",
+      "text": [
+        "WHERE. WHERE IS THAT DOOR."
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "04c04e2d1b1369a216475bb7ead24232a15ffbc8efc3e6f1038f7cc571a7d632",
+      "latency_ms": 1075,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "This is not normal weather.",
+      "transport": "live",
+      "text": [
+        "WHAT IS THIS? WHAT IS THIS?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "2ad92dbdd572f70342c7521598af73130fa8c6f555dd100cbd6fb730d13f8bbe",
+      "latency_ms": 1095,
+      "reason": "",
+      "calls_attempted": 1
+    },
+    {
+      "persona": "quay_townsperson",
+      "scene": "S3",
+      "line": "Who are you?",
+      "transport": "live",
+      "text": [
+        "WHERE IS SHE? WHERE IS SHE?"
+      ],
+      "effect": "none",
+      "mood": "rattled",
+      "repaired": [],
+      "model": "muse-ember-1.0",
+      "cache_key": "9212235c3172c630e85bb23b73eccb1bb9ce60bea86935b0ca300005ced81bcf",
+      "latency_ms": 997,
+      "reason": "",
+      "calls_attempted": 1
+    }
+  ]
+}

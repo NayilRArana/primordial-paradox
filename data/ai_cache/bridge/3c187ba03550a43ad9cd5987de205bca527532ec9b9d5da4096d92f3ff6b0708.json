@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "effect": "soften",
+    "model": "microsoft_phi-4-mini-instruct",
+    "mood": "guarded",
+    "repaired": [
+      "dropped_chars",
+      "truncated"
+    ],
+    "source": "open-weights",
+    "text": [
+      "WRITING IS NOT THE POINT.",
+      "LINE 2 LET US FOCUS ON WHAT"
+    ]
+  },
+  "created_at": "2026-11-17T05:38:41Z",
+  "endpoint": "http://127.0.0.1:51235/v1",
+  "key": "3c187ba03550a43ad9cd5987de205bca527532ec9b9d5da4096d92f3ff6b0708",
+  "kind": "talk",
+  "model": "microsoft_phi-4-mini-instruct",
+  "network": false,
+  "request": {
+    "encounter_id": "morgan_gate",
+    "npc": "morgan",
+    "player_chars": 19,
+    "player_sha256": "35fe3888d434e89dba0da1600d02e2bfc6d3a8f0c65dcbc2deb7d1587e9f4710",
+    "scene": "fight"
+  },
+  "source": "open-weights"
+}

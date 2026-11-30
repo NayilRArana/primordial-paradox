@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "32ff66a80f844fc522d6e1acd9d18c7888782dfca2fe41ccd5c247069913f904",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:05Z",
+  "request": {
+    "image_bytes": 1292,
+    "image_sha256": "8d4cdc5e195494e09a210084d68c72ebab87ca0fad26e77b794f6943d62e6b7f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 5, \"charm\": 6, \"problems\": [\"Anti-aliased, soft yellow-orange edges on all top-row sprites - NES 8x8 tiles cannot do gradient blending, edges should be hard pixel steps\", \"More than 4 colors per 8x8 tile in the central sprite bodies - black, white highlight, pale yellow, mid orange, dark orange, and brown outline exceed the 3+transparent NES limit\", \"Bottom-center hanging elements are muddy and unreadable - thin 1px white/brown drops against black background merge into noise\", \"Proportions look wrong - oversized rectangular tops with tiny, almost invisible stems make silhouettes read as blobs rather than distinct objects\", \"Glossy highlight spots and inconsistent pixel-aligned shading look AI-generated / upscaled rather than hand-pixeled on a strict 8x8 grid\"], \"best_feature\": \"Repeating top-row motif gives a readable rhythm and bold high-contrast yellow silhouette that hints at a real NES tile set\"}",
+    "usage": {
+      "completion_tokens": 354,
+      "completion_tokens_details": {
+        "reasoning_tokens": 128
+      },
+      "prompt_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 634
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE LEDGER NEEDS A NAME.",
+      "NO NAME, NO PASS."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:59Z",
+  "key": "ae3f040759500cc1dd2b8bebb802df3c723e568239022098fbcba3b8fa033c91",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 23,
+    "player_sha256": "8999b6adb0587adee4c59891fe4ad45a7e67309d03c02a6e929fcaa799caf09c",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

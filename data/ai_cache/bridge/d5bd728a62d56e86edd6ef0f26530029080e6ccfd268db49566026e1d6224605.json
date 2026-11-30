@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "setback",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "IT STAYS SHUT.",
+      "NO NAMES TODAY."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:07Z",
+  "key": "d5bd728a62d56e86edd6ef0f26530029080e6ccfd268db49566026e1d6224605",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 28,
+    "player_sha256": "11c3b8a5084a17f15d87e1c70eabc772fe4fe3a08b959acb494f16398574019e",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

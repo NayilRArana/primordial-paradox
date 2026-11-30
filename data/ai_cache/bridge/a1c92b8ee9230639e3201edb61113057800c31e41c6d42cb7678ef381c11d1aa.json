@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "STATE YOUR CREW."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:02Z",
+  "key": "a1c92b8ee9230639e3201edb61113057800c31e41c6d42cb7678ef381c11d1aa",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 24,
+    "player_sha256": "09e5f8424fd41c9546860f1bb12da33ce031fdf86e0ad53e6d154cb20c15cb21",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

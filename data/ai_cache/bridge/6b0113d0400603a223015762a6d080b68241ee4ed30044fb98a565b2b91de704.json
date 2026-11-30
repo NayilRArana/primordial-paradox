@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "AH, IT DOES LIKE TO STALL."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:14Z",
+  "key": "6b0113d0400603a223015762a6d080b68241ee4ed30044fb98a565b2b91de704",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 22,
+    "player_sha256": "d602e1fde6518075a10ca984965b1d15405718e1fa2dbcf5bcbb4e4a980ad33a",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

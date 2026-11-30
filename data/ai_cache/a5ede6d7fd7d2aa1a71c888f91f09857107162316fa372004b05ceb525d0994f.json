@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a5ede6d7fd7d2aa1a71c888f91f09857107162316fa372004b05ceb525d0994f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f71dd30163b9ce31:1710 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"name\": \"Haidrian Skye (Hades) - Concept Art Brief: 27yo data centre CEO, sleek handsome pale with dark circles, dark groomed hair, black tailored suit with large glowing gem tie pin/cufflinks/studs/ring, modern Britain, NO ancient armor in modern scenes. Painterly semi-realistic waist-up 3/4 portrait, plain background, cold shadow wisps. Downscale-ready for NES pixel art. Known issues: gems invisible, god form became robot/skull mask, helm must be plain bronze Corinthian style, not ornate.\", \"overworld_prompt\": \"FIRST: waist-up 3/4 painterly portrait, pale handsome 27yo man, dark circles, dark groomed hair, black tailored suit, LARGE glowing gem tie pin centered on chest, gem cufflinks, studs, ring, cold shadow wisps, plain background. AVOID: weapon, helm, armor, skull, robot, ancient clothes. Negative: bident, helm, armor, spear, skull mask, robot, neon, busy background\", \"god_form_prompt\": \"FIRST: same man in black tailored suit with LARGE glowing gem tie pin in center chest, holding dark BIDENT two-pronged spear, plain bronze Corinthian HELM OF INVISIBILITY on head, cold blue shadow wisps aura, waist-up 3/4 painterly portrait, plain background. AVOID: robot, skull mask, ornate helm, ancient armor, full armor suit. Negative: robot, skull, ornate armor, sci-fi, extra prongs, invisible helm\", \"battle_prompt\": \"FIRST: side view facing right, waist-up battle pose, man in black tailored suit with LARGE glowing gem tie pin, plain bronze Corinthian helm, PROMINENT dark BIDENT spear thrust forward, cold shadow wisps, painterly semi-realistic, plain background. AVOID: front view, robot skull mask, ancient armor, small invisible gems. Negative: front-facing, robot, skull, armor, ornate helm, dull gems, extra weapons\", \"negative_prompt\": \"robot, skull mask, skull face, sci-fi armor, full body armor, ancient armor in modern scene, ornate helm, horned helm, invisible gems, tiny gems, no gem pin, extra spear prongs, trident, busy background, photorealistic, 3d render, neon cyberpunk, blurry, extra fingers\", \"review_checklist\": [\"1. Is he a pale handsome 27yo man in a NORMAL black tailored suit (no ancient armor), waist-up 3/4 or specified view on plain background? YES/NO\", \"2. Is a LARGE glowing gem clearly visible on tie pin (plus cufflinks/studs/ring), not tiny/invisible? YES/NO\", \"3. Is he human with normal face, NOT a robot/skull mask, and helm if present is plain bronze Corinthian style? YES/NO\", \"4. Does god/battle version hold a correct two-pronged BIDENT prominently, with cold shadow wisps, and no trident/extra weapons? YES/NO\", \"5. Is style painterly semi-realistic, readable/downscalable to NES pixel art, with no busy background or photoreal/3D look? YES/NO\"]}",
+    "usage": {
+      "completion_tokens": 855,
+      "completion_tokens_details": {
+        "reasoning_tokens": 165
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1267
+    }
+  }
+}

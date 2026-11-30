@@ -1,0 +1,127 @@
+{
+ "audio_key_top3": [
+  [
+   0.669,
+   "A major"
+  ],
+  [
+   0.613,
+   "E major"
+  ],
+  [
+   0.454,
+   "E minor"
+  ]
+ ],
+ "audio_tempo": {
+  "full_band": {
+   "bar_seconds": 1.6665,
+   "bpm": 144.02,
+   "peak_autocorr": 0.885
+  },
+  "kick_band": {
+   "bar_seconds": 1.6664,
+   "bpm": 144.02,
+   "peak_autocorr": 0.529
+  }
+ },
+ "bars": 32,
+ "beats_per_bar": 4,
+ "bpm": 144,
+ "cue_gate": {
+  "exit": 1,
+  "stdout": "assets/audio/pp_15b_credits_spare_v3/pp_15b_credits_spare_v3.mid: REFUSED"
+ },
+ "cue_gate_summary": [
+  "G1 CP-01 raw clashes on a strong beat: 2   G2 CP-09 parallel perfect intervals: 2",
+  "state: REFUSED   a new cue must land with no raw clash on a strong beat and no parallel perfect interval between the outer voices"
+ ],
+ "declared_key": "A major",
+ "delivered": {
+  "loudness": {
+   "integrated_lufs": -14.08,
+   "lra_lu": 1.3,
+   "offset": 0.14,
+   "threshold": -24.08,
+   "true_peak_dbtp": -1.08
+  },
+  "mean_volume_db": -12.2,
+  "samples": 2352000,
+  "seconds": 53.3333
+ },
+ "loop_samples": 2352000,
+ "master_attempts": [
+  {
+   "dbtp": -1.62,
+   "gain_db": 0.0,
+   "limit_db": -1.9,
+   "lufs": -17.35
+  },
+  {
+   "dbtp": -0.39,
+   "gain_db": 3.35,
+   "limit_db": -1.9,
+   "lufs": -14.33
+  },
+  {
+   "dbtp": -0.88,
+   "gain_db": 3.68,
+   "limit_db": -2.66,
+   "lufs": -14.3
+  },
+  {
+   "dbtp": -1.14,
+   "gain_db": 3.98,
+   "limit_db": -2.93,
+   "lufs": -14.21
+  },
+  {
+   "dbtp": -1.08,
+   "gain_db": 4.19,
+   "limit_db": -2.93,
+   "lufs": -14.08
+  }
+ ],
+ "midi_key_top3": [
+  [
+   0.864,
+   "A major"
+  ],
+  [
+   0.743,
+   "E major"
+  ],
+  [
+   0.56,
+   "D major"
+  ]
+ ],
+ "notes": {
+  "dpcm": 128,
+  "noise": 392,
+  "pulse 1": 160,
+  "pulse 2": 112,
+  "triangle": 184,
+  "vrc6 pulse a": 192,
+  "vrc6 pulse b": 96,
+  "vrc6 saw": 32
+ },
+ "periodicity_max_abs_diff_first_second": 0.522858,
+ "periodicity_max_abs_diff_whole": 0.62851,
+ "periodicity_rms_diff_db": -26.43,
+ "periodicity_share_samples_differing": 0.39847,
+ "seam": {
+  "body_rms_dbfs": -12.19,
+  "head_rms_dbfs": -10.56,
+  "loop_end_sample": 2352000,
+  "loop_seconds": 53.333333,
+  "loop_start_sample": 0,
+  "seam_level_delta_db": 0.73,
+  "step_reference_dbfs": -8.5,
+  "tail_rms_dbfs": -11.46,
+  "verdict": "clean",
+  "wrap_jump_dbfs": -39.29
+ },
+ "slug": "pp_15b_credits_spare_v3",
+ "title": "Mercy (take C)"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "pp-nes-poc3",
+  "started": "2026-10-27 05:48:18",
+  "files": [
+    "build.sh",
+    "boot.s",
+    "nrom.cfg",
+    "header.bin",
+    "palette.bin",
+    "nametable.bin",
+    "assets.chr"
+  ],
+  "upload_attempts": 1,
+  "agent": {
+    "status": "completed",
+    "turn_id": "turn_854163c2647d7c3f73ad9b7458f0a13d_1",
+    "question": "",
+    "summary": "Build completed successfully. Verified that results.txt, boot.nes, and boot.png exist.\n\nFull contents of poc/results.txt:\n\n```\nPOCDIR=/var/lib/sandbox/sessions/main/files/poc\nSTART 2026-10-27T12:48:52Z\ndownloading cc65 V2.19 source\ncc65 make exit 0\ncc65 built at /var/lib/sandbox/sessions/main/files/poc/cc65-2.19\nCA65=/var/lib/sandbox/sessions/main/files/poc/cc65-2.19/bin/ca65\nLD65=/var/lib/sandbox/sessions/main/files/poc/cc65-2.19/bin/ld65\n--- assemble ---\nca65 exit 0\n--- link ---\nld65 exit 0\nboot.nes bytes: 24592\n--- iNES header (first 16 bytes, hex) ---\n000000 4e 45 53 1a 01 01 00 00 00 00 00 00 00 00 00 00\n000010\nWARN: could not install SDL2/GL libraries\nlibsdl2 present: 1\ndownloading Mesen 2.1.1 Linux x64\nMESEN_BIN=/var/lib/sandbox/sessions/main/files/poc/mesen/Mesen\n--- ldd of Mesen (dynamic deps, first 40) ---\n\tlinux-vdso.so.1 (0x00007f642d031000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f642d003000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f642cf13000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f642680c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000055e3c47e0000)\nwrote Mesen settings (Mesen2 and MesenCE locations, UTF-8 BOM)\nwrote capture.lua\n--- run Mesen headless (300 frames, SDL dummy drivers) ---\n------------------------------------------------------\nLoading rom: boot.nes\nFile CRC32: 0x4766FD90\n------------------------------------------------------\n[DB] Initialized - 10655 games in DB\nPRG CRC32: 0x8E8C5844\nPRG+CHR CRC32: 0xCCFA638A\n[iNes] Mapper: 0 Sub: 0\n[iNes] PRG ROM: 16 KB\n[iNes] CHR ROM: 8 KB\n[iNes] Mirroring: Horizontal\n[iNes] Battery: No\n[DB] Game not found in database\nmesen exit 0\nboot.png bytes: 2053\n--- output files ---\n-rw------- 1 2000 2000 24592 Oct 27 08:50 boot.nes\n-rw------- 1 2000 2000  2053 Oct 27 08:50 boot.png\n-rw------- 1 2000 2000 16384 Oct 27 08:50 prg.bin\nDONE 2026-10-27T12:50:18Z\n```",
+    "artifacts": [
+      {
+        "filename": "",
+        "id": ""
+      },
+      {
+        "filename": "",
+        "id": ""
+      },
+      {
+        "filename": "",
+        "id": ""
+      },
+      {
+        "filename": "",
+        "id": ""
+      }
+    ],
+    "turns_used": 24,
+    "wall_seconds": 124.9,
+    "est_computer_usd": 0.0062,
+    "llm_usd": 0.01746588,
+    "desktop_link": "",
+    "notes": []
+  },
+  "results.txt_bytes": 1750,
+  "results.txt_sha256": "e56c7f4c706cefafdef1d7838c5d4239916b0b2781fea352f95cd33869dc7090",
+  "boot.nes_bytes": 24592,
+  "boot.nes_sha256": "d5dea5677a9635c903a57d3d268867511a618418fb2f12fc3113e5bb33b36abd",
+  "boot.png_bytes": 2053,
+  "boot.png_sha256": "954a724643c33f1d98a5cd73be7ce627e916dc8d20cc385ad65476ebeea1e544",
+  "finished": "2026-10-27 05:50:49"
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "606edab281ef58e3da2042a3e025e365715e8957af3d015ad1079a573c393a0a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ebab122b4ab9c849:1512 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\n  \"name\": \"Morgan (NPC) - Primordial Paradox Concept Art Brief for SDXL on Kaggle\",\n  \"overworld_prompt\": \"FIRST TO DESCRIBE: Waist-up 3/4 view, mysterious mortal NPC, modern British Southampton quay, normal modern clothes - dark raincoat/trench coat, turtleneck, jeans, holding nothing, painterly semi-realistic, plain neutral background, soft lighting, unknown age/build as average adult, downscalable NES portrait. AVOID: ancient armor, Greek chiton/toga, mythological weapons, aura, god glow, fantasy costume, anime/cartoon style, full body, busy background. PROMPT (77 tokens max): painterly semi-realistic portrait, waist-up 3/4 view, mysterious modern British man, dark trench coat, black turtleneck, plain background, soft light, NES RPG character concept --no weapon, no armor\",\n  \"god_form_prompt\": \"FIRST TO DESCRIBE: Same Morgan face/identity as overworld, revealed god form, modern clothes transformed subtly with mythological weapon held, subtle aura effect, waist-up 3/4 view, painterly semi-realistic, plain background. AVOID: full ancient Greek armor, hoplite helmet, toga replacing modern clothes entirely, overpowered explosion, photorealistic, busy background. Keep modern base outfit recognizable. PROMPT (77 tokens max): painterly semi-realistic portrait, waist-up 3/4 view, same modern man in dark trench coat, holding glowing mythological spear, subtle golden aura, plain background, NES RPG god form concept\",\n  \"battle_prompt\": \"FIRST TO DESCRIBE: Side view facing right, battle pose, weapon prominent in hand, modern clothes (trench coat, turtleneck) NOT ancient armor, painterly semi-realistic, plain background for NES sprite extraction, dynamic stance. AVOID: 3/4 view, front view, ancient armor/shield, magical explosion covering body, multiple weapons, full scenery, chibi/anime. PROMPT (77 tokens max): painterly semi-realistic battle sprite, side view facing right, modern trench coat man, prominent glowing spear held forward, dynamic pose, plain white background, NES RPG concept\",\n  \"negative_prompt\": \"ancient Greek armor, hoplite, toga, chiton, laurel wreath, helmet, sword and shield fantasy, anime, chibi, cartoon, pixel art, photorealistic, 3d render, full body, busy background, scenery, crowd, text, watermark, deformed hands, extra limbs, overexposed aura, explosion, modern car/building in portrait, color palette oversaturation\",\n  \"review_checklist\": [\n    \"1. Is the character waist-up (or side-view battle pose) in 3/4 view (or side view facing right for battle), painterly semi-realistic, centered on a plain background suitable for NES downscaling? YES/NO\",\n    \"2. Are they wearing NORMAL modern clothes (trench coat/turtleneck/jeans) with NO ancient Greek armor, toga, helmet, or laurel in the modern/overworld version? YES/NO\",\n    \"3. Does the overworld version have NO weapon and NO aura, while god/battle versions have ONE clear mythological weapon and only a SUBTLE aura (not explosion)? YES/NO\",\n    \"4. Is it the same consistent Morgan identity (face, dark coat, tanned/mysterious expression) across all three variants, recognizable as a mortal NPC from Southampton Quay? YES/NO\",\n    \"5. Are there NO forbidden artifacts: no anime/chibi style, no photorealism, no busy background/scenery, no text/watermark, no extra limbs/deformed hands? YES/NO\"\n  ]\n}",
+    "usage": {
+      "completion_tokens": 896,
+      "completion_tokens_details": {
+        "reasoning_tokens": 97
+      },
+      "prompt_tokens": 351,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1247
+    }
+  }
+}

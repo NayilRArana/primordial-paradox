@@ -1,0 +1,48 @@
+{
+ "source": "The three photographs this card picked out of commons-candidates.json, with the Commons URLs the API returned, Wikimedia Commons API (action=query, prop=imageinfo, iiprop=extmetadata), fetched 2026-11-20 for the S1 move-in's reference material; credited in data/reference/intro-wessex-lane/CREDITS.md",
+ "licence": "per row: the licence Commons reported for that file (CC BY-SA 2.0, CC BY-SA 3.0 or public domain), and each row's own licence field is the record",
+ "photos": [
+ {
+  "file": "photo-03.jpg",
+  "bytes": 403041,
+  "kind": "jpeg",
+  "title": "File:Montefiore halls of residence - geograph.org.uk - 1974863.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg/1280px-Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 1600,
+  "height": 1200,
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/profile/3176\">Hugh Venables</a>\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg#P170\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+  "licence": "CC BY-SA 2.0",
+  "description": "Montefiore halls of residence\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg#ooui-php-4\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+  "page": "https://commons.wikimedia.org/wiki/File:Montefiore_halls_of_residence_-_geograph.org.uk_-_1974863.jpg"
+ },
+ {
+  "file": "photo-05.jpg",
+  "bytes": 288147,
+  "kind": "jpeg",
+  "title": "File:Montefiore House 3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Montefiore_House_3.jpg/1280px-Montefiore_House_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Montefiore_House_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 2592,
+  "height": 1944,
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/User:Supposed\" class=\"extiw\" title=\"wikipedia:User:Supposed\">Supposed</a> at <a href=\"https://en.wikipedia.org/wiki/\" class=\"extiw\" title=\"wikipedia:\">English Wikipedia</a>",
+  "licence": "CC BY-SA 3.0",
+  "description": "Montefiore House 3 of the <a href=\"https://en.wikipedia.org/wiki/Wessex_Lane_Halls\" class=\"extiw\" title=\"w:Wessex Lane Halls\">Wessex Lane Halls</a>, <a href=\"https://en.wikipedia.org/wiki/University_of_Southampton\" class=\"extiw\" title=\"w:University of Southampton\">University of Southampton</a>.",
+  "page": "https://commons.wikimedia.org/wiki/File:Montefiore_House_3.jpg"
+ },
+ {
+  "file": "photo-07.jpg",
+  "bytes": 481930,
+  "kind": "jpeg",
+  "title": "File:Wessex Lane Halls from Skybus.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Wessex_Lane_Halls_from_Skybus.jpg/1280px-Wessex_Lane_Halls_from_Skybus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Wessex_Lane_Halls_from_Skybus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 3648,
+  "height": 2736,
+  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Severecci&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Severecci (page does not exist)\">Severecci</a>",
+  "licence": "CC BY-SA 3.0",
+  "description": "An image of <a href=\"https://en.wikipedia.org/wiki/Wessex_Lane_Halls\" class=\"extiw\" title=\"en:Wessex Lane Halls\">Wessex Lane Halls</a> of Residence. Top left is Montefiore House, bottom right is Connaught Hall.",
+  "page": "https://commons.wikimedia.org/wiki/File:Wessex_Lane_Halls_from_Skybus.jpg"
+ }
+]
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "38afac0d9071511aa20a8bed0e67d6f186b0ad744fd1fa890b7f6316605250bd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:57Z",
+  "request": {
+    "image_bytes": 910880,
+    "image_sha256": "81e6f81580f355732ce76e21625263e2ae02302153eba54e35ab48f3ed7eab23",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cdfba5ef5a158ff4:814 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"YES\", \"NO\", \"YES\"], \"note\": \"Battle pose in modern suit with white hair, but facing left and energy aura overwhelms the spear.\"}",
+    "usage": {
+      "completion_tokens": 294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 242
+      },
+      "prompt_tokens": 1182,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1476
+    }
+  }
+}

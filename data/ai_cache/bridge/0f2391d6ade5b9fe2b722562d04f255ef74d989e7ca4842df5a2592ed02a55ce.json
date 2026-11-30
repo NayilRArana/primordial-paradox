@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "effect": "soften",
+    "model": "microsoft_phi-4-mini-instruct",
+    "mood": "guarded",
+    "repaired": [
+      "uppercased"
+    ],
+    "source": "open-weights",
+    "text": [
+      "A SMOKE'S GOOD. TAKE IT.",
+      "NAVY SAILOR: NAME?",
+      "SETBACK"
+    ]
+  },
+  "created_at": "2026-11-01T20:14:02Z",
+  "endpoint": "http://127.0.0.1:51235/v1",
+  "key": "0f2391d6ade5b9fe2b722562d04f255ef74d989e7ca4842df5a2592ed02a55ce",
+  "kind": "talk",
+  "model": "microsoft_phi-4-mini-instruct",
+  "network": false,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "navy_sailor",
+    "player_chars": 51,
+    "player_sha256": "a6986d60c4c7d829653f526a6de82a99a5f7a115e74ffcb4d5906c377aa090ab",
+    "scene": "fight"
+  },
+  "source": "open-weights"
+}

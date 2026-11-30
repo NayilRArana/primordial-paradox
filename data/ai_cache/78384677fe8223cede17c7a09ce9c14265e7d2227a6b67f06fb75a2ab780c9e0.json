@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "78384677fe8223cede17c7a09ce9c14265e7d2227a6b67f06fb75a2ab780c9e0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:47Z",
+  "request": {
+    "image_bytes": 1117664,
+    "image_sha256": "ddccd9b4f7b3597118fdd02effe8b24488809ad10a5e204a6f51eab18f6bf6ef",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b76ed24c5a8315ae:961 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"YES\", \"NO\", \"YES\"], \"note\": \"Battle image lacks plain background, side view, and visible trident despite correct uniform and painterly style.\"}",
+    "usage": {
+      "completion_tokens": 196,
+      "completion_tokens_details": {
+        "reasoning_tokens": 143
+      },
+      "prompt_tokens": 1224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1420
+    }
+  }
+}

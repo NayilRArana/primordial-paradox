@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7fd6c65a059906fa9222b1a78165368a178c0eedd5eb65c045962aa477d60c41",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:59Z",
+  "request": {
+    "image_bytes": 1064,
+    "image_sha256": "bf52e2fb3aaf96e1b79ea3414ed0154eec43075c3ca640403eee15d6d9ce600d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 6, \"charm\": 6, \"problems\": [\"Bottom-right figure at the 8x8 tile edge is cropped/truncated mid-body, breaking the pixel grid and looking like a sprite sheet error rather than a deliberate pose\", \"Top row of four identical figures has zero variation in pose, frame, or palette swap - reads as copy-pasted tiles, not hand-pixeled animation frames\", \"Yellow hair/head region on all figures blends with the yellow belt/tunic below, creating a muddy vertical yellow stripe with poor separation between head, torso, and weapon\", \"Blue legs/boots in the lower 8x8 tiles merge into a solid blue block with no clear feet/shadow separation against the black background, reducing silhouette readability\", \"Thin staff/spear held diagonally across the torso is only 1px wide and anti-aliased-looking against the blue tunic, losing its edge in places\"], \"best_feature\": \"Flat 3-color blue/yellow/black palette with hard pixel edges and strong primary-color contrast that fits NES 4-color-per-tile constraints\"}",
+    "usage": {
+      "completion_tokens": 334,
+      "completion_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "prompt_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 614
+    }
+  }
+}

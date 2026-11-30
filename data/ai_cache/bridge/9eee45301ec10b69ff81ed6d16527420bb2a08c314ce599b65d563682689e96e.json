@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "effect": "soften",
+    "model": "microsoft_phi-4-mini-instruct",
+    "mood": "guarded",
+    "repaired": [
+      "truncated",
+      "uppercased"
+    ],
+    "source": "open-weights",
+    "text": [
+      "I DON'T USUALLY BOTHER",
+      "RANK AND RESPECT ARE EARNED"
+    ]
+  },
+  "created_at": "2026-11-17T05:38:41Z",
+  "endpoint": "http://127.0.0.1:51235/v1",
+  "key": "9eee45301ec10b69ff81ed6d16527420bb2a08c314ce599b65d563682689e96e",
+  "kind": "talk",
+  "model": "microsoft_phi-4-mini-instruct",
+  "network": false,
+  "request": {
+    "encounter_id": "morgan_gate",
+    "npc": "morgan",
+    "player_chars": 19,
+    "player_sha256": "0212f1ab368234bc90578b07fb690819bc37942f4fcb8fa0fe428ecb45ed4ec1",
+    "scene": "fight"
+  },
+  "source": "open-weights"
+}

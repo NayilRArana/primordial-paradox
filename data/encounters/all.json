@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "kind": "encounters",
+  "encounters": [
+    {
+      "id": "tutorial_sailors",
+      "background": "ship_deck",
+      "name": "Deck Watch",
+      "enemies": [
+        "navy_sailor"
+      ],
+      "seed": 20261019,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_sailors",
+      "win_dialogue_kill": "navy_win_kill",
+      "win_dialogue_spare": "navy_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "ship_door_open",
+        "sailor_killed"
+      ],
+      "flags_on_spare": [
+        "ship_door_open",
+        "sailor_spared"
+      ],
+      "spare_refuses_on_route": "genocide",
+      "spare_refused_dialogue": "navy_spare_refused",
+      "epilogue_scene": "navy_aftermath",
+      "beat": 28,
+      "beat_id": "hold_encounter_talk",
+      "pacing": {
+        "turns": 3,
+        "seconds_fixed": 27,
+        "seconds_per_turn": 21,
+        "seconds": 90,
+        "source": "PACING-AND-CUTSCENES.md section 9 beat 28 is 90 s, and beats 23 and 28 together give 21 s a turn and 27 s fixed (90 minus 48 is 42 over two extra turns)"
+      },
+      "talk": {
+        "card": "navy_sailor",
+        "card_home": "data/talk_cards.json, id navy_sailor (the specs/16-talk-command.md section 10 card, kept word for word); the fallback lines below stay on this encounter because tests/test_first_fight.py pins them here and no director code reads a card yet, and they are the same three lines as that card's neutral pool",
+        "options_dialogue": "talk_navy_sailor",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Say what you came to say.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "You are not on the list.",
+          "The watch is long. That is all.",
+          "Say what you came to say."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere, so a replay says the same words (specs/16-talk-command.md section 9 step 5)"
+      }
+    },
+    {
+      "id": "deck_hound",
+      "name": "Deck Hound",
+      "enemies": [
+        "deck_hound"
+      ],
+      "seed": 20261022,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_hound",
+      "win_dialogue_kill": "hound_win_kill",
+      "win_dialogue_spare": "hound_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "beat": 23,
+      "beat_id": "first_encounter_hound",
+      "pacing": {
+        "turns": 1,
+        "seconds_fixed": 27,
+        "seconds_per_turn": 21,
+        "seconds": 48,
+        "band_seconds": [
+          45,
+          60
+        ],
+        "source": "PACING-AND-CUTSCENES.md section 9 beat 23 is 48 s at one turn, and data/mechanics/pacing_recipes.json PAC-26 sets first_fight_seconds 45 to 60 with one command win and no loss possible; the 48 s is the FIGHT path, and the TALK path runs to 3 turns for a player who will not press it"
+      },
+      "talk": {
+        "card": "deck_hound",
+        "card_home": "data/talk_cards.json, id deck_hound; the fallback lines below stay on this encounter because tests/test_first_fight.py pins them here and no director code reads a card yet, and with the leading '* ' narration marker removed they are the same three lines as that card's neutral pool",
+        "options_dialogue": "talk_deck_hound",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "* It waits. You have the knife.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "* A low growl. Then a thump.",
+          "* It sniffs the salt on your hands.",
+          "* It waits. You have the knife."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere, so a replay says the same words (specs/16-talk-command.md section 9 step 5)"
+      }
+    },
+    {
+      "id": "deck_collapse",
+      "background": "ship_office",
+      "name": "The Officer's Cabin",
+      "enemies": [
+        "percy"
+      ],
+      "seed": 20261101,
+      "music": "PP-06",
+      "intro_dialogue": "battle_lose",
+      "win_dialogue_kill": "battle_lose",
+      "win_dialogue_spare": "battle_lose",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "beat": 30,
+      "beat_id": "s6_forced_defeat",
+      "forced_defeat": true,
+      "note": "Card t_866814e6. This is DEMO-SCRIPT N1's forced defeat as data: no fight in the slice can be lost, so the S6.4 beat (the defeat that opens the game over and CONTINUE) has nothing to land on. The row carries forced_defeat, which pp_battle_step_intro reads on its first step: the fight's actor is put to 0 and the result is entered before any menu is drawn, so the take gets the fade, the game over card and CONTINUE from the one code path R27 built, in a fixed number of steps. The enemy is Percy and the frame is his cabin because that is where the 180 s take presses it: the officer he came to find is the last thing on screen before the card, and the card's own line reads Percy stands over you. No key is invented and no second defeat path exists; an encounter row without the field behaves exactly as before.",
+      "pacing": {
+        "turns": 0,
+        "seconds_fixed": 9,
+        "seconds_per_turn": 0,
+        "seconds": 9,
+        "band_seconds": [
+          6,
+          14
+        ],
+        "source": "DEMO-SCRIPT section 3, S6.4: 2:51.00 to 3:00.00 is 540 steps of defeat, game over frame and CONTINUE, which is 9 s"
+      }
+    },
+    {
+      "id": "percy",
+      "interrupt_off": true,
+      "background": "quay_town",
+      "name": "Percy, Town Quay",
+      "enemies": [
+        "percy"
+      ],
+      "seed": 771,
+      "music": "PP-06",
+      "intro_dialogue": "quay_percy_intro",
+      "win_dialogue_kill": "quay_percy_win_kill",
+      "win_dialogue_spare": "quay_percy_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 2,
+      "talk_mercy": { "soften": 50, "nudge": 35, "setback": 20, "none": 35 },
+      "flags_on_kill": [
+        "percy_killed",
+        "demo_complete"
+      ],
+      "flags_on_spare": [
+        "percy_spared",
+        "demo_complete"
+      ],
+      "epilogue_scene": "percy_aftermath",
+      "spare_refuses_on_route": "genocide"
+    },
+    {
+      "id": "morgan_gate",
+      "background": "quay_town",
+      "name": "Captain Morgan, Town Quay",
+      "enemies": [
+        "morgan"
+      ],
+      "seed": 20261027,
+      "music": "PP-04",
+      "intro_dialogue": "quay_morgan_intro",
+      "win_dialogue_kill": "quay_morgan_win_kill",
+      "win_dialogue_spare": "quay_morgan_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 2,
+      "talk_mercy": { "soften": 50, "nudge": 35, "setback": 20, "none": 35 },
+      "flags_on_kill": [
+        "morgan_killed",
+        "morgan_resolved"
+      ],
+      "flags_on_spare": [
+        "morgan_spared",
+        "morgan_resolved"
+      ],
+      "talk": {
+        "card": "morgan",
+        "card_home": "data/talk_cards.json, id morgan",
+        "options_dialogue": "talk_morgan",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "* He checks his clipboard.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "* He ticks a box.",
+          "* He sighs at your handwriting.",
+          "* He checks his clipboard."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    }
+  ]
+}

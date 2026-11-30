@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6be9135564a2a4202d3a27183d7261605540c3d1aea4701fea8d8b3d68ca3f85",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:12Z",
+  "request": {
+    "image_bytes": 1019029,
+    "image_sha256": "bbb3bbbf344d62cbc9f61d1cbca6e6c9bf649a8a7606798e4f4b0f8a631fa0d4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:93975be7d68606b2:899 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"NO\"], \"note\": \"Character appears female with headphones and a beige jacket, and a logo text is visible on the clothing.\"}",
+    "usage": {
+      "completion_tokens": 221,
+      "completion_tokens_details": {
+        "reasoning_tokens": 169
+      },
+      "prompt_tokens": 1207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1428
+    }
+  }
+}

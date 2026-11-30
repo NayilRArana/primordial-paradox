@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "kind": "shop",
+  "shops": [
+    {
+      "id": "bargain_booze",
+      "name": "Bargain Booze and Sundries",
+      "location": "town_quay",
+      "npc_line": "Cash or card. No returns. No judgment.",
+      "currency": "gold",
+      "inventory": [
+        {"item": "pot_noodle", "price": 2},
+        {"item": "chip_butty", "price": 4},
+        {"item": "cold_kebab", "price": 5},
+        {"item": "irn_bru", "price": 5},
+        {"item": "cornish_pasty", "price": 8},
+        {"item": "lynx_africa", "price": 10},
+        {"item": "bear_spray", "price": 12},
+        {"item": "full_english", "price": 15}
+      ],
+      "not_sold": ["brick"],
+      "not_sold_note": "The brick is found in Wessex Lane, never bought."
+    }
+  ],
+  "starting_gold": 0,
+  "gold_drops": {
+    "navy_sailor": 3,
+    "deck_hound": 5,
+    "morgan": 15,
+    "percy": 20,
+    "default_new_enemy_range": [5, 15],
+    "default_boss_range": [25, 50]
+  }
+}

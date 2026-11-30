@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "95a409f1ab328a47de473eddad749d153203c3447f4b59956462ba4b74f90a52",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:23Z",
+  "request": {
+    "image_bytes": 941857,
+    "image_sha256": "bc37cd8efe9bc872c075e055616b2881d505c31ad01fc05e2cc3aa944041989a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3b7f35785b5d93b9:977 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"Waist-up 3/4 painterly portrait in modern suit on plain background, but suit is light grey not black and lacks dark circles and specified gem accents.\"}",
+    "usage": {
+      "completion_tokens": 216,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "prompt_tokens": 1227,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1443
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "NAME FOR THE LEDGER."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:01Z",
+  "key": "3c66bf709cc216a2c138a8d4e5aae15a041f36824c0acaf0bb5169c88ac637b4",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 23,
+    "player_sha256": "ce7e641d3c3821f11c55414957280e07fc3a080f6064509d6ceed690f32261f5",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

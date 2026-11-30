@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b631285a5cf1d11ffa2587a0529ec8d9ce95b90ae3803f9139b0f8f05018d453",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a16bb86e9e700683:656 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"speaker\": \"clerk\", \"entries_reviewed\": 1, \"issues\": [{\"id\": \"quay_dock_office_pass\", \"problem\": \"Line 2 'Do not leave the cabin.' is bland, generic filler instruction with no clerk personality, bureaucratic menace, or quay-specific detail.\", \"fix\": \"Replace with voice-specific rule: 'NO CREW PAST BERTH NINE.'\"}, {\"id\": \"quay_dock_office_pass\", \"problem\": \"Narration 'The slip changes hands.' is flat stage direction, wastes a box beat, and breaks the terse dry-humor tone established by the ladder/tea exchange.\", \"fix\": \"Make it characterful and active: 'HE STAMPS IT. LOUD.' or cut and end on the tea joke.\"}, {\"id\": \"quay_dock_office_pass\", \"problem\": \"Opening 'Berth nine. Deck two.' is excellent staccato voice but engagement is low thereafter except one joke; clerk risks reading as generic authority figure.\", \"fix\": \"Add one more bureaucratic quirk/specificity to the pass, e.g. pink slip must be stamped twice, to reinforce obsessive paperwork voice without adding lines.\"}], \"voice_score\": 7, \"best\": \"'I have a ladder to hold.' / 'It is holding my tea.' - perfect dry, deadpan clerk humor, economical and memorable.\", \"weakest\": \"'Do not leave the cabin.' - bland filler, interchangeable with any NPC and offers no world-building or character.\"}",
+    "usage": {
+      "completion_tokens": 670,
+      "completion_tokens_details": {
+        "reasoning_tokens": 338
+      },
+      "prompt_tokens": 196,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 866
+    }
+  }
+}

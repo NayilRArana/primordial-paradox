@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "aadca7f2344f18b967ed1a4c643e81a424481821c67a5cb6a1c73c65415bab63",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:26Z",
+  "request": {
+    "image_bytes": 1547,
+    "image_sha256": "4051c9ac18e4f469ce846e25cdf45400ea2bae41ca2f4aa0f990c35679ce3ac0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 9, \"read\": 5, \"charm\": 4, \"problems\": [\"Far-right ~12% of image is a solid black rectangle with no tile detail, breaking the 8x8 grid and reading as a cropping/masking error rather than NES background art\", \"Red door in center-right is a flat solid-red rectangle with only white outline tags; interior is empty and repetitive, lacking shading or tiles within its multi-tile span\", \"Blue/grey wall tiles across the center are highly repetitive and low-contrast, making the upper wall, lower wall, and floor read as one continuous blue grid with no focal hierarchy\", \"Two small white skull-like sprites at top center-left and top center-right are tiny and ambiguous at this scale, reading as noise rather than identifiable decoration\", \"Bottom blue striped floor band spans full width with uniform horizontal lines and no variation, perspective, or object placement to define ground plane\"], \"best_feature\": \"Red door with white corner brackets and central circular emblem stands out clearly against the blue tile grid\"}",
+    "usage": {
+      "completion_tokens": 387,
+      "completion_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 697
+    }
+  }
+}

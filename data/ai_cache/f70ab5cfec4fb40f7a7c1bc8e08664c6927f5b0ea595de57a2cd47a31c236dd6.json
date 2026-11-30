@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f70ab5cfec4fb40f7a7c1bc8e08664c6927f5b0ea595de57a2cd47a31c236dd6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:35Z",
+  "request": {
+    "image_bytes": 809146,
+    "image_sha256": "057cb363a298b84d5f59f20e836783619c4a1811e79846ae3a5918d3db919449",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7e99c26c9fc62db0:867 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"NO\", \"NO\"], \"note\": \"Full-body side view on plain background in modern officer dress uniform, but with weapons, gold stripes, no hi-vis/radio, and a signature.\"}",
+    "usage": {
+      "completion_tokens": 298,
+      "completion_tokens_details": {
+        "reasoning_tokens": 237
+      },
+      "prompt_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1493
+    }
+  }
+}

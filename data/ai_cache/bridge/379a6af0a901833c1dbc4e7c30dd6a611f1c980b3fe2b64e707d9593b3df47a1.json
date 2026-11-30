@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "GOOD. THAT WILL DO."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:58Z",
+  "key": "379a6af0a901833c1dbc4e7c30dd6a611f1c980b3fe2b64e707d9593b3df47a1",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 29,
+    "player_sha256": "7f49d3aea911bcd6606726a8e2f36b85cc8de72464b61d1fb40113209aa82a40",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

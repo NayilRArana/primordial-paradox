@@ -1,0 +1,152 @@
+{
+  "by_model": {
+    "muse-ember-1.0": {
+      "calls": 2,
+      "output_tokens": 58,
+      "prompt_tokens": 135,
+      "usd": 0.00041525
+    },
+    "muse-image-1.0": {
+      "calls": 1,
+      "output_tokens": 0,
+      "prompt_tokens": 0,
+      "usd": 0.01
+    },
+    "muse-voice-transcribe-1.0": {
+      "calls": 1,
+      "output_tokens": 6,
+      "prompt_tokens": 104,
+      "usd": 0.0001555
+    },
+    "sam-3.1": {
+      "calls": 1,
+      "output_tokens": 8,
+      "prompt_tokens": 78,
+      "usd": 0.0025
+    }
+  },
+  "card": "t_fc0cb4d9",
+  "checks": [
+    {
+      "check": "FAKE UP",
+      "detail": "GET /health at http://127.0.0.1:61628 answered ['muse-ember-1.0', 'muse-image-1.0', 'muse-voice-transcribe-1.0', 'sam-3.1']",
+      "pass": true
+    },
+    {
+      "check": "FIVE KINDS",
+      "detail": "answered: chat, image, segment, transcribe, vision",
+      "pass": true
+    },
+    {
+      "check": "PINNED ONLY",
+      "detail": "refused as asked: MODEL_API_KEY answered 400: {\"error\": {\"message\": \"model 'muse-spark-0.9' is not pinned fo",
+      "pass": true
+    },
+    {
+      "check": "NO EGRESS",
+      "detail": "audit hook saw 0 non-loopback attempt(s)",
+      "pass": true
+    },
+    {
+      "check": "NO PLAYER TEXT",
+      "detail": "absent from the fake's record, the cache, the ledger and this report",
+      "pass": true
+    },
+    {
+      "check": "COST",
+      "detail": "spent 0.000000 USD on 5 call(s); the same calls would have cost 0.013071 USD at list price",
+      "pass": true
+    }
+  ],
+  "kinds": [
+    "chat",
+    "image",
+    "segment",
+    "transcribe"
+  ],
+  "live_requests_off_loopback": 0,
+  "models": [
+    "muse-ember-1.0",
+    "muse-image-1.0",
+    "muse-voice-transcribe-1.0",
+    "sam-3.1"
+  ],
+  "passed": true,
+  "records": [
+    {
+      "answer_b64_chars": 0,
+      "at": 1796043940.643306,
+      "body_bytes": 168,
+      "body_sha256": "32205811a236284916790bf0c74c4e72485aa50be7e69efbed2b66bc531582b1",
+      "kind": "chat",
+      "model": "muse-ember-1.0",
+      "output_tokens": 29,
+      "path": "/v1/chat/completions",
+      "prompt_tokens": 42,
+      "status": 200
+    },
+    {
+      "answer_b64_chars": 0,
+      "at": 1796043940.6750526,
+      "body_bytes": 371,
+      "body_sha256": "2480f7300a6ed6606296992ab40dbe92ce65eeb7a2b88af8ed33073f11b812e5",
+      "kind": "chat",
+      "model": "muse-ember-1.0",
+      "output_tokens": 29,
+      "path": "/v1/chat/completions",
+      "prompt_tokens": 93,
+      "status": 200
+    },
+    {
+      "answer_b64_chars": 96,
+      "at": 1796043940.6762214,
+      "body_bytes": 114,
+      "body_sha256": "2cd3992592b21b9f05c064ef0428f26494f0bc421c07c8e982dd285ab406e91a",
+      "kind": "image",
+      "model": "muse-image-1.0",
+      "output_tokens": 0,
+      "path": "/v1/images/generations",
+      "prompt_tokens": 0,
+      "status": 200
+    },
+    {
+      "answer_b64_chars": 0,
+      "at": 1796043940.6792521,
+      "body_bytes": 312,
+      "body_sha256": "02eecc0c5e122d2a0e2acec8acf4454355a3235ca6d36c6073d3c382e5484794",
+      "kind": "segment",
+      "model": "sam-3.1",
+      "output_tokens": 8,
+      "path": "/v1/responses",
+      "prompt_tokens": 78,
+      "status": 200
+    },
+    {
+      "answer_b64_chars": 0,
+      "at": 1796043940.682109,
+      "body_bytes": 416,
+      "body_sha256": "a1c71fd614bbf4ed629bf5e43d7f38daae25b22029f2e8f8cc6979ddb549686a",
+      "kind": "transcribe",
+      "model": "muse-voice-transcribe-1.0",
+      "output_tokens": 6,
+      "path": "/v1/responses",
+      "prompt_tokens": 104,
+      "status": 200
+    }
+  ],
+  "refusals": [
+    {
+      "at": 1796043940.6830318,
+      "model": "muse-spark-0.9",
+      "path": "/v1/chat/completions",
+      "reason": "model is not pinned for chat (want muse-ember-1.0)"
+    }
+  ],
+  "refused": 1,
+  "requests": 5,
+  "sentinel_chars": 63,
+  "sentinel_sha256": "76c085d2a112124765a26fbe9df574964900648331d39b9d778319424e8d3ee3",
+  "spent_usd": 0.0,
+  "url": "http://127.0.0.1:61628/v1",
+  "would_have_cost_usd": 0.01307075
+}

@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "setback",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE GATE STANDS. SO DO I."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:04Z",
+  "key": "fdf19fb5e72835d5897212442cab146c5e31b2d207e31b68f049e91f4a9cf6eb",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 35,
+    "player_sha256": "825a1e384e7042c645a080c3882414867d24b8693f0089124f84227c7aa54b48",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

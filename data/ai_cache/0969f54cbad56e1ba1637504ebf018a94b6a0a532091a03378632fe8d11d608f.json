@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0969f54cbad56e1ba1637504ebf018a94b6a0a532091a03378632fe8d11d608f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:45Z",
+  "request": {
+    "image_bytes": 1144496,
+    "image_sha256": "df2f3dad726abd5ec9fdc9ea06d66d980e24f0f30fd7f86ddebd09e441535378",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b76ed24c5a8315ae:961 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"YES\", \"NO\", \"YES\"], \"note\": \"Facing left on ocean waves holding a sword instead of a trident, on non-plain background.\"}",
+    "usage": {
+      "completion_tokens": 245,
+      "completion_tokens_details": {
+        "reasoning_tokens": 193
+      },
+      "prompt_tokens": 1224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1469
+    }
+  }
+}

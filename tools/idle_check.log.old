@@ -1,0 +1,1710 @@
+2026-11-03T00:39:26  pin: refused (idle 119 s)
+2026-11-03T00:42:59  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T00:42:59  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T00:42:59  allowed: idle 600 s >= 180 s
+2026-11-03T00:42:59  process list unreadable
+2026-11-03T00:42:59  allowed: idle 600 s >= 180 s
+2026-11-03T00:42:59  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T00:42:59  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T00:42:59  allowed: idle 180 s >= 180 s
+2026-11-03T00:42:59  allowed: idle 600 s >= 180 s
+2026-11-03T00:42:59  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T00:42:59  refused: idle time unreadable
+2026-11-03T00:42:59  overridden by --force
+2026-11-03T00:42:59  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T00:42:59  process list unreadable
+2026-11-03T00:42:59  allowed: idle 600 s >= 180 s
+2026-11-03T00:42:59  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T00:42:59  allowed: idle 200 s >= 180 s
+2026-11-03T00:54:36  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T00:54:36  allowed: idle 600 s >= 180 s
+2026-11-03T00:54:36  refused: idle time unreadable
+2026-11-03T00:54:36  allowed: idle 2266 s >= 180 s
+2026-11-03T00:54:36  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T00:54:36  allowed: idle 200 s >= 180 s
+2026-11-03T00:54:36  overridden by --force
+2026-11-03T00:54:36  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T00:54:36  allowed: idle 180 s >= 180 s
+2026-11-03T00:54:36  allowed: idle 600 s >= 180 s
+2026-11-03T00:54:36  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T00:54:36  refused: idle time unreadable
+2026-11-03T00:54:36  overridden by --force
+2026-11-03T00:54:36  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T00:54:36  process list unreadable
+2026-11-03T00:54:36  allowed: idle 600 s >= 180 s
+2026-11-03T00:54:36  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T00:54:36  allowed: idle 200 s >= 180 s
+2026-11-03T00:54:36  allowed: idle 500 s >= 120 s
+2026-11-03T00:54:36  audio proof: allowed (idle 500 s)
+2026-11-03T00:54:36  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T00:54:36  capture: refused (idle 1 s)
+2026-11-03T00:54:36  allowed: idle 120 s >= 120 s
+2026-11-03T00:54:36  pin: allowed (idle 120 s)
+2026-11-03T00:54:36  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T00:54:36  pin: refused (idle 119 s)
+2026-11-03T00:57:15  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T00:57:15  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T00:57:15  allowed: idle 600 s >= 180 s
+2026-11-03T00:57:15  process list unreadable
+2026-11-03T00:57:15  allowed: idle 600 s >= 180 s
+2026-11-03T00:57:15  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T00:57:15  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T00:57:15  allowed: idle 180 s >= 180 s
+2026-11-03T00:57:15  allowed: idle 600 s >= 180 s
+2026-11-03T00:57:15  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T00:57:15  refused: idle time unreadable
+2026-11-03T00:57:15  overridden by --force
+2026-11-03T00:57:15  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T00:57:15  process list unreadable
+2026-11-03T00:57:15  allowed: idle 600 s >= 180 s
+2026-11-03T00:57:15  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T00:57:15  allowed: idle 200 s >= 180 s
+2026-11-03T01:12:00  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:12:00  allowed: idle 600 s >= 180 s
+2026-11-03T01:12:00  refused: idle time unreadable
+2026-11-03T01:12:00  allowed: idle 3310 s >= 180 s
+2026-11-03T01:12:00  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T01:12:00  allowed: idle 200 s >= 180 s
+2026-11-03T01:12:00  overridden by --force
+2026-11-03T01:12:00  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:12:00  allowed: idle 180 s >= 180 s
+2026-11-03T01:12:00  allowed: idle 600 s >= 180 s
+2026-11-03T01:12:00  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:12:00  refused: idle time unreadable
+2026-11-03T01:12:00  overridden by --force
+2026-11-03T01:12:00  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:12:00  process list unreadable
+2026-11-03T01:12:00  allowed: idle 600 s >= 180 s
+2026-11-03T01:12:00  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:12:00  allowed: idle 200 s >= 180 s
+2026-11-03T01:12:00  allowed: idle 500 s >= 120 s
+2026-11-03T01:12:00  audio proof: allowed (idle 500 s)
+2026-11-03T01:12:00  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T01:12:00  capture: refused (idle 1 s)
+2026-11-03T01:12:00  allowed: idle 120 s >= 120 s
+2026-11-03T01:12:00  pin: allowed (idle 120 s)
+2026-11-03T01:12:00  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T01:12:00  pin: refused (idle 119 s)
+2026-11-03T01:16:38  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:16:38  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T01:16:38  allowed: idle 600 s >= 180 s
+2026-11-03T01:16:38  process list unreadable
+2026-11-03T01:16:38  allowed: idle 600 s >= 180 s
+2026-11-03T01:16:38  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:16:38  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:16:38  allowed: idle 180 s >= 180 s
+2026-11-03T01:16:38  allowed: idle 600 s >= 180 s
+2026-11-03T01:16:38  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:16:38  refused: idle time unreadable
+2026-11-03T01:16:38  overridden by --force
+2026-11-03T01:16:38  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:16:38  process list unreadable
+2026-11-03T01:16:38  allowed: idle 600 s >= 180 s
+2026-11-03T01:16:38  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:16:38  allowed: idle 200 s >= 180 s
+2026-11-03T01:17:46  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:17:46  allowed: idle 600 s >= 180 s
+2026-11-03T01:17:46  refused: idle time unreadable
+2026-11-03T01:17:46  allowed: idle 3656 s >= 180 s
+2026-11-03T01:17:46  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T01:17:46  allowed: idle 200 s >= 180 s
+2026-11-03T01:17:46  overridden by --force
+2026-11-03T01:17:46  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:17:46  allowed: idle 180 s >= 180 s
+2026-11-03T01:17:46  allowed: idle 600 s >= 180 s
+2026-11-03T01:17:46  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:17:46  refused: idle time unreadable
+2026-11-03T01:17:46  overridden by --force
+2026-11-03T01:17:46  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:17:46  process list unreadable
+2026-11-03T01:17:46  allowed: idle 600 s >= 180 s
+2026-11-03T01:17:46  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:17:46  allowed: idle 200 s >= 180 s
+2026-11-03T01:17:46  allowed: idle 500 s >= 120 s
+2026-11-03T01:17:46  audio proof: allowed (idle 500 s)
+2026-11-03T01:17:46  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T01:17:46  capture: refused (idle 1 s)
+2026-11-03T01:17:46  allowed: idle 120 s >= 120 s
+2026-11-03T01:17:46  pin: allowed (idle 120 s)
+2026-11-03T01:17:46  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T01:17:46  pin: refused (idle 119 s)
+2026-11-03T01:20:18  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:20:18  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T01:20:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:20:18  process list unreadable
+2026-11-03T01:20:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:20:18  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:20:18  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:20:18  allowed: idle 180 s >= 180 s
+2026-11-03T01:20:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:20:18  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:20:18  refused: idle time unreadable
+2026-11-03T01:20:18  overridden by --force
+2026-11-03T01:20:18  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:20:18  process list unreadable
+2026-11-03T01:20:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:20:18  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:20:18  allowed: idle 200 s >= 180 s
+2026-11-03T01:42:54  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:42:54  allowed: idle 600 s >= 180 s
+2026-11-03T01:42:54  refused: idle time unreadable
+2026-11-03T01:42:54  allowed: idle 5164 s >= 180 s
+2026-11-03T01:42:54  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T01:42:54  allowed: idle 200 s >= 180 s
+2026-11-03T01:42:54  overridden by --force
+2026-11-03T01:42:54  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:42:54  allowed: idle 180 s >= 180 s
+2026-11-03T01:42:54  allowed: idle 600 s >= 180 s
+2026-11-03T01:42:54  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:42:54  refused: idle time unreadable
+2026-11-03T01:42:54  overridden by --force
+2026-11-03T01:42:54  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:42:54  process list unreadable
+2026-11-03T01:42:54  allowed: idle 600 s >= 180 s
+2026-11-03T01:42:54  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:42:54  allowed: idle 200 s >= 180 s
+2026-11-03T01:42:54  allowed: idle 500 s >= 120 s
+2026-11-03T01:42:54  audio proof: allowed (idle 500 s)
+2026-11-03T01:42:54  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T01:42:54  capture: refused (idle 1 s)
+2026-11-03T01:42:54  allowed: idle 120 s >= 120 s
+2026-11-03T01:42:54  pin: allowed (idle 120 s)
+2026-11-03T01:42:54  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T01:42:54  pin: refused (idle 119 s)
+2026-11-03T01:45:18  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:45:18  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T01:45:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:45:18  process list unreadable
+2026-11-03T01:45:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:45:18  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:45:18  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:45:18  allowed: idle 180 s >= 180 s
+2026-11-03T01:45:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:45:18  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:45:18  refused: idle time unreadable
+2026-11-03T01:45:18  overridden by --force
+2026-11-03T01:45:18  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:45:18  process list unreadable
+2026-11-03T01:45:18  allowed: idle 600 s >= 180 s
+2026-11-03T01:45:18  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:45:18  allowed: idle 200 s >= 180 s
+2026-11-03T01:55:12  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:55:12  allowed: idle 600 s >= 180 s
+2026-11-03T01:55:12  refused: idle time unreadable
+2026-11-03T01:55:12  allowed: idle 5902 s >= 180 s
+2026-11-03T01:55:12  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T01:55:12  allowed: idle 200 s >= 180 s
+2026-11-03T01:55:12  overridden by --force
+2026-11-03T01:55:12  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:55:12  allowed: idle 180 s >= 180 s
+2026-11-03T01:55:12  allowed: idle 600 s >= 180 s
+2026-11-03T01:55:12  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:55:12  refused: idle time unreadable
+2026-11-03T01:55:12  overridden by --force
+2026-11-03T01:55:12  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:55:12  process list unreadable
+2026-11-03T01:55:12  allowed: idle 600 s >= 180 s
+2026-11-03T01:55:12  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:55:12  allowed: idle 200 s >= 180 s
+2026-11-03T01:55:12  allowed: idle 500 s >= 120 s
+2026-11-03T01:55:12  audio proof: allowed (idle 500 s)
+2026-11-03T01:55:12  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T01:55:12  capture: refused (idle 1 s)
+2026-11-03T01:55:12  allowed: idle 120 s >= 120 s
+2026-11-03T01:55:12  pin: allowed (idle 120 s)
+2026-11-03T01:55:12  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T01:55:12  pin: refused (idle 119 s)
+2026-11-03T01:57:28  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:57:28  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T01:57:28  allowed: idle 600 s >= 180 s
+2026-11-03T01:57:28  process list unreadable
+2026-11-03T01:57:28  allowed: idle 600 s >= 180 s
+2026-11-03T01:57:28  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T01:57:28  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T01:57:28  allowed: idle 180 s >= 180 s
+2026-11-03T01:57:28  allowed: idle 600 s >= 180 s
+2026-11-03T01:57:28  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T01:57:28  refused: idle time unreadable
+2026-11-03T01:57:28  overridden by --force
+2026-11-03T01:57:28  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T01:57:28  process list unreadable
+2026-11-03T01:57:28  allowed: idle 600 s >= 180 s
+2026-11-03T01:57:28  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T01:57:28  allowed: idle 200 s >= 180 s
+2026-11-03T11:20:38  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T11:20:38  allowed: idle 600 s >= 180 s
+2026-11-03T11:20:38  refused: idle time unreadable
+2026-11-03T11:20:38  skipped: idle 1 s < 180 s, waited 0 s
+2026-11-03T11:20:38  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T11:20:38  allowed: idle 200 s >= 180 s
+2026-11-03T11:20:38  overridden by --force
+2026-11-03T11:20:38  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T11:20:38  allowed: idle 180 s >= 180 s
+2026-11-03T11:20:38  allowed: idle 600 s >= 180 s
+2026-11-03T11:20:38  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T11:20:38  refused: idle time unreadable
+2026-11-03T11:20:38  overridden by --force
+2026-11-03T11:20:38  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T11:20:38  process list unreadable
+2026-11-03T11:20:38  allowed: idle 600 s >= 180 s
+2026-11-03T11:20:38  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T11:20:38  allowed: idle 200 s >= 180 s
+2026-11-03T11:20:38  allowed: idle 500 s >= 120 s
+2026-11-03T11:20:38  audio proof: allowed (idle 500 s)
+2026-11-03T11:20:38  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T11:20:38  capture: refused (idle 1 s)
+2026-11-03T11:20:38  allowed: idle 120 s >= 120 s
+2026-11-03T11:20:38  pin: allowed (idle 120 s)
+2026-11-03T11:20:38  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T11:20:38  pin: refused (idle 119 s)
+2026-11-03T11:22:44  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T11:22:44  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T11:22:44  allowed: idle 600 s >= 180 s
+2026-11-03T11:22:44  process list unreadable
+2026-11-03T11:22:44  allowed: idle 600 s >= 180 s
+2026-11-03T11:22:44  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T11:22:44  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T11:22:44  allowed: idle 180 s >= 180 s
+2026-11-03T11:22:44  allowed: idle 600 s >= 180 s
+2026-11-03T11:22:44  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T11:22:44  refused: idle time unreadable
+2026-11-03T11:22:44  overridden by --force
+2026-11-03T11:22:44  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T11:22:44  process list unreadable
+2026-11-03T11:22:44  allowed: idle 600 s >= 180 s
+2026-11-03T11:22:44  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T11:22:44  allowed: idle 200 s >= 180 s
+2026-11-03T15:39:50  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T15:39:50  allowed: idle 600 s >= 180 s
+2026-11-03T15:39:50  refused: idle time unreadable
+2026-11-03T15:39:50  skipped: idle 107 s < 180 s, waited 0 s
+2026-11-03T15:39:50  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-03T15:39:50  allowed: idle 200 s >= 180 s
+2026-11-03T15:39:50  overridden by --force
+2026-11-03T15:39:50  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T15:39:50  allowed: idle 180 s >= 180 s
+2026-11-03T15:39:50  allowed: idle 600 s >= 180 s
+2026-11-03T15:39:50  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T15:39:50  refused: idle time unreadable
+2026-11-03T15:39:50  overridden by --force
+2026-11-03T15:39:50  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T15:39:50  process list unreadable
+2026-11-03T15:39:50  allowed: idle 600 s >= 180 s
+2026-11-03T15:39:50  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T15:39:50  allowed: idle 200 s >= 180 s
+2026-11-03T15:39:50  allowed: idle 500 s >= 120 s
+2026-11-03T15:39:50  audio proof: allowed (idle 500 s)
+2026-11-03T15:39:50  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-03T15:39:50  capture: refused (idle 1 s)
+2026-11-03T15:39:50  allowed: idle 120 s >= 120 s
+2026-11-03T15:39:50  pin: allowed (idle 120 s)
+2026-11-03T15:39:50  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-03T15:39:50  pin: refused (idle 119 s)
+2026-11-03T15:42:10  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T15:42:10  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-03T15:42:10  allowed: idle 600 s >= 180 s
+2026-11-03T15:42:10  process list unreadable
+2026-11-03T15:42:10  allowed: idle 600 s >= 180 s
+2026-11-03T15:42:10  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-03T15:42:10  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-03T15:42:10  allowed: idle 180 s >= 180 s
+2026-11-03T15:42:10  allowed: idle 600 s >= 180 s
+2026-11-03T15:42:10  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-03T15:42:10  refused: idle time unreadable
+2026-11-03T15:42:10  overridden by --force
+2026-11-03T15:42:10  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-03T15:42:10  process list unreadable
+2026-11-03T15:42:10  allowed: idle 600 s >= 180 s
+2026-11-03T15:42:10  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-03T15:42:10  allowed: idle 200 s >= 180 s
+2026-11-04T14:36:29  refused: desktop automation codex.exe is running (idle 0 s)
+2026-11-04T14:36:29  demo recording: refused (idle 0 s)
+2026-11-04T14:39:07  refused: desktop automation codex.exe is running (idle 0 s)
+2026-11-04T14:39:07  title capture: refused (idle 0 s)
+2026-11-04T15:17:12  refused: desktop automation codex.exe is running (idle 1560 s)
+2026-11-04T15:17:12  title capture: refused (idle 1560 s)
+2026-11-04T15:20:06  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-04T15:20:06  allowed: idle 600 s >= 180 s
+2026-11-04T15:20:06  refused: idle time unreadable
+2026-11-04T15:20:06  allowed: idle 1734 s >= 180 s
+2026-11-04T15:20:06  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-04T15:20:06  allowed: idle 200 s >= 180 s
+2026-11-04T15:20:06  overridden by --force
+2026-11-04T15:20:06  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-04T15:20:06  allowed: idle 180 s >= 180 s
+2026-11-04T15:20:06  allowed: idle 600 s >= 180 s
+2026-11-04T15:20:06  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-04T15:20:06  refused: idle time unreadable
+2026-11-04T15:20:06  overridden by --force
+2026-11-04T15:20:06  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-04T15:20:06  process list unreadable
+2026-11-04T15:20:06  allowed: idle 600 s >= 180 s
+2026-11-04T15:20:06  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-04T15:20:06  allowed: idle 200 s >= 180 s
+2026-11-04T15:20:06  allowed: idle 500 s >= 120 s
+2026-11-04T15:20:06  audio proof: allowed (idle 500 s)
+2026-11-04T15:20:06  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-04T15:20:06  capture: refused (idle 1 s)
+2026-11-04T15:20:06  allowed: idle 120 s >= 120 s
+2026-11-04T15:20:06  pin: allowed (idle 120 s)
+2026-11-04T15:20:06  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-04T15:20:06  pin: refused (idle 119 s)
+2026-11-04T15:30:44  allowed: idle 120 s >= 120 s
+2026-11-04T15:30:44  pin: allowed (idle 120 s)
+2026-11-04T15:30:44  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-04T15:30:44  pin: refused (idle 119 s)
+2026-11-04T15:30:45  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-04T15:30:45  allowed: idle 600 s >= 180 s
+2026-11-04T15:30:45  refused: idle time unreadable
+2026-11-04T15:30:45  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-04T15:30:45  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-04T15:30:45  allowed: idle 200 s >= 180 s
+2026-11-04T15:30:45  overridden by --force
+2026-11-04T15:30:45  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-04T15:30:45  allowed: idle 180 s >= 180 s
+2026-11-04T15:30:45  allowed: idle 600 s >= 180 s
+2026-11-04T15:30:45  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-04T15:30:45  refused: idle time unreadable
+2026-11-04T15:30:45  overridden by --force
+2026-11-04T15:30:45  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-04T15:30:45  process list unreadable
+2026-11-04T15:30:45  allowed: idle 600 s >= 180 s
+2026-11-04T15:30:45  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-04T15:30:45  allowed: idle 200 s >= 180 s
+2026-11-04T15:30:45  allowed: idle 500 s >= 120 s
+2026-11-04T15:30:45  audio proof: allowed (idle 500 s)
+2026-11-04T15:30:45  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-04T15:30:45  capture: refused (idle 1 s)
+2026-11-11T17:18:57  refused: desktop automation codex.exe is running (idle 233 s)
+2026-11-11T17:21:35  refused: desktop automation codex.exe is running (idle 391 s)
+2026-11-11T17:24:05  refused: desktop automation codex.exe is running (idle 542 s)
+2026-11-11T17:24:05  title capture: refused (idle 542 s)
+2026-11-11T17:34:50  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-11T17:34:50  demo recording: refused (idle 600 s)
+2026-11-11T17:46:42  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-11T17:46:42  allowed: idle 600 s >= 180 s
+2026-11-11T17:46:42  refused: idle time unreadable
+2026-11-11T17:46:42  allowed: idle 1312 s >= 180 s
+2026-11-11T17:46:42  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-11T17:46:42  allowed: idle 200 s >= 180 s
+2026-11-11T17:46:42  overridden by --force
+2026-11-11T17:46:42  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-11T17:46:42  allowed: idle 180 s >= 180 s
+2026-11-11T17:46:42  allowed: idle 600 s >= 180 s
+2026-11-11T17:46:42  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-11T17:46:42  refused: idle time unreadable
+2026-11-11T17:46:42  overridden by --force
+2026-11-11T17:46:42  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-11T17:46:42  process list unreadable
+2026-11-11T17:46:42  allowed: idle 600 s >= 180 s
+2026-11-11T17:46:42  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-11T17:46:42  allowed: idle 200 s >= 180 s
+2026-11-11T17:46:42  allowed: idle 500 s >= 120 s
+2026-11-11T17:46:42  audio proof: allowed (idle 500 s)
+2026-11-11T17:46:42  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-11T17:46:42  capture: refused (idle 1 s)
+2026-11-11T17:46:42  allowed: idle 120 s >= 120 s
+2026-11-11T17:46:42  pin: allowed (idle 120 s)
+2026-11-11T17:46:42  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-11T17:46:42  pin: refused (idle 119 s)
+2026-11-11T17:48:07  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-11T17:48:07  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-11T17:48:07  allowed: idle 600 s >= 180 s
+2026-11-11T17:48:07  process list unreadable
+2026-11-11T17:48:07  allowed: idle 600 s >= 180 s
+2026-11-11T17:48:07  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-11T17:48:07  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-11T17:48:07  allowed: idle 180 s >= 180 s
+2026-11-11T17:48:07  allowed: idle 600 s >= 180 s
+2026-11-11T17:48:07  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-11T17:48:07  refused: idle time unreadable
+2026-11-11T17:48:07  overridden by --force
+2026-11-11T17:48:07  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-11T17:48:07  process list unreadable
+2026-11-11T17:48:07  allowed: idle 600 s >= 180 s
+2026-11-11T17:48:07  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-11T17:48:07  allowed: idle 200 s >= 180 s
+2026-11-11T20:22:11  refused: desktop automation codex.exe is running (idle 1397 s)
+2026-11-11T20:42:03  refused: desktop automation codex.exe is running (idle 692 s)
+2026-11-11T20:42:03  demo recording: refused (idle 692 s)
+2026-11-11T20:42:14  refused: desktop automation codex.exe is running (idle 704 s)
+2026-11-11T20:51:38  refused: desktop automation codex.exe is running (idle 1268 s)
+2026-11-11T21:24:38  refused: desktop automation codex.exe is running (idle 79 s)
+2026-11-11T21:29:38  refused: desktop automation codex.exe is running (idle 92 s)
+2026-11-12T01:13:28  refused: desktop automation codex.exe is running (idle 183 s)
+2026-11-12T01:13:28  title capture: refused (idle 183 s)
+2026-11-12T09:17:37  refused: desktop automation codex.exe is running (idle 6166 s)
+2026-11-12T09:17:37  title capture: refused (idle 6166 s)
+2026-11-12T14:43:23  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T14:43:23  allowed: idle 600 s >= 180 s
+2026-11-12T14:43:23  refused: idle time unreadable
+2026-11-12T14:43:23  allowed: idle 17529 s >= 180 s
+2026-11-12T14:43:23  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-12T14:43:23  allowed: idle 200 s >= 180 s
+2026-11-12T14:43:23  overridden by --force
+2026-11-12T14:43:23  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T14:43:23  allowed: idle 180 s >= 180 s
+2026-11-12T14:43:23  allowed: idle 600 s >= 180 s
+2026-11-12T14:43:23  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-12T14:43:23  refused: idle time unreadable
+2026-11-12T14:43:23  overridden by --force
+2026-11-12T14:43:23  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-12T14:43:23  process list unreadable
+2026-11-12T14:43:23  allowed: idle 600 s >= 180 s
+2026-11-12T14:43:23  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-12T14:43:23  allowed: idle 200 s >= 180 s
+2026-11-12T14:43:23  allowed: idle 500 s >= 120 s
+2026-11-12T14:43:23  audio proof: allowed (idle 500 s)
+2026-11-12T14:43:23  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-12T14:43:23  capture: refused (idle 1 s)
+2026-11-12T14:43:23  allowed: idle 120 s >= 120 s
+2026-11-12T14:43:23  pin: allowed (idle 120 s)
+2026-11-12T14:43:23  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-12T14:43:23  pin: refused (idle 119 s)
+2026-11-12T17:24:47  refused: desktop automation codex.exe is running (idle 27213 s)
+2026-11-12T17:24:47  title capture: refused (idle 27213 s)
+2026-11-12T20:34:05  refused: desktop automation codex.exe is running (idle 3630 s)
+2026-11-12T20:34:05  demo recording: refused (idle 3630 s)
+2026-11-12T21:13:27  refused: desktop automation codex.exe is running (idle 5992 s)
+2026-11-12T21:14:31  refused: desktop automation codex.exe is running (idle 6056 s)
+2026-11-12T21:31:09  refused: desktop automation codex.exe is running (idle 7054 s)
+2026-11-12T21:35:11  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T21:35:11  allowed: idle 600 s >= 180 s
+2026-11-12T21:35:11  refused: idle time unreadable
+2026-11-12T21:35:11  allowed: idle 7296 s >= 180 s
+2026-11-12T21:35:11  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-12T21:35:11  allowed: idle 200 s >= 180 s
+2026-11-12T21:35:11  overridden by --force
+2026-11-12T21:35:11  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T21:35:11  allowed: idle 180 s >= 180 s
+2026-11-12T21:35:11  allowed: idle 600 s >= 180 s
+2026-11-12T21:35:11  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-12T21:35:11  refused: idle time unreadable
+2026-11-12T21:35:11  overridden by --force
+2026-11-12T21:35:11  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-12T21:35:11  process list unreadable
+2026-11-12T21:35:11  allowed: idle 600 s >= 180 s
+2026-11-12T21:35:11  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-12T21:35:11  allowed: idle 200 s >= 180 s
+2026-11-12T21:35:11  allowed: idle 500 s >= 120 s
+2026-11-12T21:35:11  audio proof: allowed (idle 500 s)
+2026-11-12T21:35:11  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-12T21:35:11  capture: refused (idle 1 s)
+2026-11-12T21:35:11  allowed: idle 120 s >= 120 s
+2026-11-12T21:35:11  pin: allowed (idle 120 s)
+2026-11-12T21:35:11  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-12T21:35:11  pin: refused (idle 119 s)
+2026-11-12T21:37:17  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-12T21:37:17  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-12T21:37:17  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:17  process list unreadable
+2026-11-12T21:37:17  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:17  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-12T21:37:17  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T21:37:17  allowed: idle 180 s >= 180 s
+2026-11-12T21:37:17  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:17  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-12T21:37:17  refused: idle time unreadable
+2026-11-12T21:37:17  overridden by --force
+2026-11-12T21:37:17  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-12T21:37:17  process list unreadable
+2026-11-12T21:37:17  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:17  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-12T21:37:17  allowed: idle 200 s >= 180 s
+2026-11-12T21:37:22  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T21:37:22  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:22  refused: idle time unreadable
+2026-11-12T21:37:22  allowed: idle 7427 s >= 180 s
+2026-11-12T21:37:22  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-12T21:37:22  allowed: idle 200 s >= 180 s
+2026-11-12T21:37:22  overridden by --force
+2026-11-12T21:37:22  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T21:37:22  allowed: idle 180 s >= 180 s
+2026-11-12T21:37:22  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:22  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-12T21:37:22  refused: idle time unreadable
+2026-11-12T21:37:22  overridden by --force
+2026-11-12T21:37:22  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-12T21:37:22  process list unreadable
+2026-11-12T21:37:22  allowed: idle 600 s >= 180 s
+2026-11-12T21:37:22  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-12T21:37:22  allowed: idle 200 s >= 180 s
+2026-11-12T21:37:22  allowed: idle 500 s >= 120 s
+2026-11-12T21:37:22  audio proof: allowed (idle 500 s)
+2026-11-12T21:37:22  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-12T21:37:22  capture: refused (idle 1 s)
+2026-11-12T21:37:22  allowed: idle 120 s >= 120 s
+2026-11-12T21:37:22  pin: allowed (idle 120 s)
+2026-11-12T21:37:22  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-12T21:37:22  pin: refused (idle 119 s)
+2026-11-12T21:39:58  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-12T21:39:58  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-12T21:39:58  allowed: idle 600 s >= 180 s
+2026-11-12T21:39:58  process list unreadable
+2026-11-12T21:39:58  allowed: idle 600 s >= 180 s
+2026-11-12T21:39:58  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-12T21:39:58  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-12T21:39:58  allowed: idle 180 s >= 180 s
+2026-11-12T21:39:58  allowed: idle 600 s >= 180 s
+2026-11-12T21:39:58  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-12T21:39:58  refused: idle time unreadable
+2026-11-12T21:39:58  overridden by --force
+2026-11-12T21:39:58  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-12T21:39:58  process list unreadable
+2026-11-12T21:39:58  allowed: idle 600 s >= 180 s
+2026-11-12T21:39:58  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-12T21:39:58  allowed: idle 200 s >= 180 s
+2026-11-12T23:56:22  refused: desktop automation codex.exe is running (idle 15767 s)
+2026-11-13T01:33:31  refused: desktop automation codex.exe is running (idle 21595 s)
+2026-11-13T01:33:31  title capture: refused (idle 21595 s)
+2026-11-13T09:44:13  refused: desktop automation codex.exe is running (idle 188 s)
+2026-11-13T09:44:13  title capture: refused (idle 188 s)
+2026-11-13T09:44:24  refused: desktop automation codex.exe is running (idle 199 s)
+2026-11-13T09:44:24  title capture: refused (idle 199 s)
+2026-11-13T17:53:00  refused: desktop automation codex.exe is running (idle 16890 s)
+2026-11-13T17:53:00  title capture: refused (idle 16890 s)
+2026-11-13T20:36:17  refused: desktop automation codex.exe is running (idle 26687 s)
+2026-11-13T20:36:17  demo recording: refused (idle 26687 s)
+2026-11-13T21:32:36  refused: desktop automation codex.exe is running (idle 2440 s)
+2026-11-13T21:47:14  refused: desktop automation codex.exe is running (idle 3319 s)
+2026-11-13T21:47:14  demo recording: refused (idle 3319 s)
+2026-11-14T01:52:54  refused: desktop automation codex.exe is running (idle 18058 s)
+2026-11-14T01:52:54  title capture: refused (idle 18058 s)
+2026-11-14T02:37:42  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-14T02:37:42  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-14T02:37:42  allowed: idle 600 s >= 180 s
+2026-11-14T02:37:42  process list unreadable
+2026-11-14T02:37:42  allowed: idle 600 s >= 180 s
+2026-11-14T02:37:42  refused: desktop automation codex.exe is running (idle 900 s)
+2026-11-14T02:37:42  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T02:37:42  allowed: idle 180 s >= 180 s
+2026-11-14T02:37:42  allowed: idle 600 s >= 180 s
+2026-11-14T02:37:42  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-14T02:37:42  refused: idle time unreadable
+2026-11-14T02:37:42  overridden by --force
+2026-11-14T02:37:42  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-14T02:37:42  process list unreadable
+2026-11-14T02:37:42  allowed: idle 600 s >= 180 s
+2026-11-14T02:37:42  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-14T02:37:42  allowed: idle 200 s >= 180 s
+2026-11-14T02:40:01  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T02:40:01  allowed: idle 600 s >= 180 s
+2026-11-14T02:40:01  refused: idle time unreadable
+2026-11-14T02:40:01  allowed: idle 1244 s >= 180 s
+2026-11-14T02:40:01  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-14T02:40:01  allowed: idle 200 s >= 180 s
+2026-11-14T02:40:01  overridden by --force
+2026-11-14T02:40:01  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T02:40:01  allowed: idle 180 s >= 180 s
+2026-11-14T02:40:01  allowed: idle 600 s >= 180 s
+2026-11-14T02:40:01  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-14T02:40:01  refused: idle time unreadable
+2026-11-14T02:40:01  overridden by --force
+2026-11-14T02:40:01  refused: desktop automation codex.exe is running (idle 600 s)
+2026-11-14T02:40:01  process list unreadable
+2026-11-14T02:40:01  allowed: idle 600 s >= 180 s
+2026-11-14T02:40:01  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-14T02:40:01  allowed: idle 200 s >= 180 s
+2026-11-14T02:40:01  allowed: idle 500 s >= 120 s
+2026-11-14T02:40:01  audio proof: allowed (idle 500 s)
+2026-11-14T02:40:01  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-14T02:40:01  capture: refused (idle 1 s)
+2026-11-14T02:42:10  allowed: idle 120 s >= 120 s
+2026-11-14T02:42:10  pin: allowed (idle 120 s)
+2026-11-14T02:42:10  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-14T02:42:10  pin: refused (idle 119 s)
+2026-11-14T09:58:35  refused: desktop automation codex.exe is running (idle 472 s)
+2026-11-14T09:58:35  title capture: refused (idle 472 s)
+2026-11-14T17:58:03  refused: desktop automation codex.exe is running (idle 2156 s)
+2026-11-14T17:58:03  title capture: refused (idle 2156 s)
+2026-11-14T20:27:10  refused: desktop automation codex.exe is running (idle 11102 s)
+2026-11-14T20:27:10  demo recording: refused (idle 11102 s)
+2026-11-14T21:10:32  refused: desktop automation codex.exe is running (idle 13705 s)
+2026-11-14T21:12:09  refused: desktop automation codex.exe is running (idle 13802 s)
+2026-11-14T21:13:17  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T21:13:17  allowed: idle 180 s >= 180 s
+2026-11-14T21:13:17  allowed: idle 600 s >= 180 s
+2026-11-14T21:13:17  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-14T21:13:17  refused: idle time unreadable
+2026-11-14T21:13:17  overridden by --force
+2026-11-14T21:13:17  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-14T21:13:17  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-14T21:13:17  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-14T21:13:17  process list unreadable
+2026-11-14T21:13:17  allowed: idle 600 s >= 180 s
+2026-11-14T21:13:17  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-14T21:13:17  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-14T21:13:17  allowed: idle 200 s >= 180 s
+2026-11-14T21:13:18  allowed: idle 13871 s >= 180 s, resident codex.exe
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-14T21:14:15  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-14T21:14:15  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  process list unreadable
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-14T21:14:15  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T21:14:15  allowed: idle 180 s >= 180 s
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-14T21:14:15  refused: idle time unreadable
+2026-11-14T21:14:15  overridden by --force
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-14T21:14:15  process list unreadable
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-14T21:14:15  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-14T21:14:15  allowed: idle 200 s >= 180 s
+2026-11-14T21:14:15  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  refused: idle time unreadable
+2026-11-14T21:14:15  allowed: idle 13928 s >= 180 s
+2026-11-14T21:14:15  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-14T21:14:15  allowed: idle 200 s >= 180 s
+2026-11-14T21:14:15  overridden by --force
+2026-11-14T21:14:15  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-14T21:14:15  allowed: idle 180 s >= 180 s
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-14T21:14:15  refused: idle time unreadable
+2026-11-14T21:14:15  overridden by --force
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-14T21:14:15  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-14T21:14:15  process list unreadable
+2026-11-14T21:14:15  allowed: idle 600 s >= 180 s
+2026-11-14T21:14:15  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-14T21:14:15  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-14T21:14:15  allowed: idle 200 s >= 180 s
+2026-11-14T21:14:15  allowed: idle 500 s >= 120 s
+2026-11-14T21:14:15  audio proof: allowed (idle 500 s)
+2026-11-14T21:14:15  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-14T21:14:15  capture: refused (idle 1 s)
+2026-11-15T02:38:19  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T02:38:19  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T02:38:19  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T02:38:19  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T02:38:19  allowed: idle 600 s >= 180 s
+2026-11-15T02:38:19  process list unreadable
+2026-11-15T02:38:19  allowed: idle 600 s >= 180 s
+2026-11-15T02:38:19  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T02:38:19  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T02:38:19  allowed: idle 180 s >= 180 s
+2026-11-15T02:38:19  allowed: idle 600 s >= 180 s
+2026-11-15T02:38:19  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T02:38:19  refused: idle time unreadable
+2026-11-15T02:38:19  overridden by --force
+2026-11-15T02:38:19  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T02:38:19  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T02:38:19  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T02:38:19  process list unreadable
+2026-11-15T02:38:19  allowed: idle 600 s >= 180 s
+2026-11-15T02:38:19  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T02:38:19  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T02:38:19  allowed: idle 200 s >= 180 s
+2026-11-15T02:40:49  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T02:40:49  allowed: idle 600 s >= 180 s
+2026-11-15T02:40:49  refused: idle time unreadable
+2026-11-15T02:40:49  allowed: idle 1276 s >= 180 s
+2026-11-15T02:40:49  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-15T02:40:49  allowed: idle 200 s >= 180 s
+2026-11-15T02:40:49  overridden by --force
+2026-11-15T02:40:49  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T02:40:49  allowed: idle 180 s >= 180 s
+2026-11-15T02:40:49  allowed: idle 600 s >= 180 s
+2026-11-15T02:40:49  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T02:40:49  refused: idle time unreadable
+2026-11-15T02:40:49  overridden by --force
+2026-11-15T02:40:49  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T02:40:49  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T02:40:49  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T02:40:49  process list unreadable
+2026-11-15T02:40:49  allowed: idle 600 s >= 180 s
+2026-11-15T02:40:49  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T02:40:49  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T02:40:49  allowed: idle 200 s >= 180 s
+2026-11-15T02:40:49  allowed: idle 500 s >= 120 s
+2026-11-15T02:40:49  audio proof: allowed (idle 500 s)
+2026-11-15T02:40:49  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-15T02:40:49  capture: refused (idle 1 s)
+2026-11-15T02:42:59  allowed: idle 120 s >= 120 s
+2026-11-15T02:42:59  pin: allowed (idle 120 s)
+2026-11-15T02:42:59  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-15T02:42:59  pin: refused (idle 119 s)
+2026-11-15T16:08:03  allowed: idle 22733 s >= 120 s, resident codex.exe
+2026-11-15T16:08:03  title capture: allowed (idle 22733 s)
+2026-11-15T16:11:02  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:11:02  allowed: idle 180 s >= 180 s
+2026-11-15T16:11:02  allowed: idle 600 s >= 180 s
+2026-11-15T16:11:02  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:11:02  refused: idle time unreadable
+2026-11-15T16:11:02  overridden by --force
+2026-11-15T16:11:02  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:11:02  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:11:02  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:11:02  process list unreadable
+2026-11-15T16:11:02  allowed: idle 600 s >= 180 s
+2026-11-15T16:11:02  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:11:02  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:11:02  allowed: idle 200 s >= 180 s
+2026-11-15T16:15:00  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:15:00  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T16:15:00  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:15:00  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T16:15:00  allowed: idle 600 s >= 180 s
+2026-11-15T16:15:00  process list unreadable
+2026-11-15T16:15:00  allowed: idle 600 s >= 180 s
+2026-11-15T16:15:00  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:15:00  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:15:00  allowed: idle 180 s >= 180 s
+2026-11-15T16:15:00  allowed: idle 600 s >= 180 s
+2026-11-15T16:15:00  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:15:00  refused: idle time unreadable
+2026-11-15T16:15:00  overridden by --force
+2026-11-15T16:15:00  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:15:00  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:15:00  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:15:00  process list unreadable
+2026-11-15T16:15:00  allowed: idle 600 s >= 180 s
+2026-11-15T16:15:00  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:15:00  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:15:00  allowed: idle 200 s >= 180 s
+2026-11-15T16:16:09  allowed: idle 23219 s >= 180 s, resident codex.exe
+2026-11-15T16:16:14  allowed: idle 23225 s >= 120 s, resident codex.exe
+2026-11-15T16:16:14  demo recording: allowed (idle 23225 s)
+2026-11-15T16:20:36  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:20:36  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T16:20:36  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:20:36  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T16:20:36  allowed: idle 600 s >= 180 s
+2026-11-15T16:20:36  process list unreadable
+2026-11-15T16:20:36  allowed: idle 600 s >= 180 s
+2026-11-15T16:20:36  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:20:36  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:20:36  allowed: idle 180 s >= 180 s
+2026-11-15T16:20:36  allowed: idle 600 s >= 180 s
+2026-11-15T16:20:36  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:20:36  refused: idle time unreadable
+2026-11-15T16:20:36  overridden by --force
+2026-11-15T16:20:36  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:20:36  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:20:36  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:20:36  process list unreadable
+2026-11-15T16:20:36  allowed: idle 600 s >= 180 s
+2026-11-15T16:20:36  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:20:36  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:20:36  allowed: idle 200 s >= 180 s
+2026-11-15T16:35:16  allowed: idle 24366 s >= 120 s, resident codex.exe
+2026-11-15T16:35:16  title capture: allowed (idle 24366 s)
+2026-11-15T16:39:17  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:39:17  allowed: idle 600 s >= 180 s
+2026-11-15T16:39:17  refused: idle time unreadable
+2026-11-15T16:39:17  allowed: idle 24608 s >= 180 s
+2026-11-15T16:39:17  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-15T16:39:17  allowed: idle 200 s >= 180 s
+2026-11-15T16:39:17  overridden by --force
+2026-11-15T16:39:17  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:39:17  allowed: idle 180 s >= 180 s
+2026-11-15T16:39:17  allowed: idle 600 s >= 180 s
+2026-11-15T16:39:17  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:39:17  refused: idle time unreadable
+2026-11-15T16:39:17  overridden by --force
+2026-11-15T16:39:17  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:39:17  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:39:17  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:39:17  process list unreadable
+2026-11-15T16:39:17  allowed: idle 600 s >= 180 s
+2026-11-15T16:39:17  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:39:17  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:39:17  allowed: idle 200 s >= 180 s
+2026-11-15T16:39:17  allowed: idle 500 s >= 120 s
+2026-11-15T16:39:17  audio proof: allowed (idle 500 s)
+2026-11-15T16:39:17  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-15T16:39:17  capture: refused (idle 1 s)
+2026-11-15T16:39:17  allowed: idle 120 s >= 120 s
+2026-11-15T16:39:17  pin: allowed (idle 120 s)
+2026-11-15T16:39:17  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-15T16:39:17  pin: refused (idle 119 s)
+2026-11-15T16:41:56  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:41:56  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T16:41:56  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:41:56  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T16:41:56  allowed: idle 600 s >= 180 s
+2026-11-15T16:41:56  process list unreadable
+2026-11-15T16:41:56  allowed: idle 600 s >= 180 s
+2026-11-15T16:41:56  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:41:56  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:41:56  allowed: idle 180 s >= 180 s
+2026-11-15T16:41:56  allowed: idle 600 s >= 180 s
+2026-11-15T16:41:56  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:41:56  refused: idle time unreadable
+2026-11-15T16:41:56  overridden by --force
+2026-11-15T16:41:56  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:41:56  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:41:56  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:41:56  process list unreadable
+2026-11-15T16:41:56  allowed: idle 600 s >= 180 s
+2026-11-15T16:41:56  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:41:56  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:41:56  allowed: idle 200 s >= 180 s
+2026-11-15T16:57:09  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:57:09  allowed: idle 600 s >= 180 s
+2026-11-15T16:57:09  refused: idle time unreadable
+2026-11-15T16:57:09  allowed: idle 25680 s >= 180 s
+2026-11-15T16:57:09  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-15T16:57:09  allowed: idle 200 s >= 180 s
+2026-11-15T16:57:09  overridden by --force
+2026-11-15T16:57:09  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:57:09  allowed: idle 180 s >= 180 s
+2026-11-15T16:57:09  allowed: idle 600 s >= 180 s
+2026-11-15T16:57:09  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:57:09  refused: idle time unreadable
+2026-11-15T16:57:09  overridden by --force
+2026-11-15T16:57:09  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:57:09  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:57:09  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:57:09  process list unreadable
+2026-11-15T16:57:09  allowed: idle 600 s >= 180 s
+2026-11-15T16:57:09  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:57:09  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:57:09  allowed: idle 200 s >= 180 s
+2026-11-15T16:57:09  allowed: idle 500 s >= 120 s
+2026-11-15T16:57:09  audio proof: allowed (idle 500 s)
+2026-11-15T16:57:09  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-15T16:57:09  capture: refused (idle 1 s)
+2026-11-15T16:57:09  allowed: idle 120 s >= 120 s
+2026-11-15T16:57:09  pin: allowed (idle 120 s)
+2026-11-15T16:57:09  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-15T16:57:09  pin: refused (idle 119 s)
+2026-11-15T16:59:23  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:59:23  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T16:59:23  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:59:23  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T16:59:23  allowed: idle 600 s >= 180 s
+2026-11-15T16:59:23  process list unreadable
+2026-11-15T16:59:23  allowed: idle 600 s >= 180 s
+2026-11-15T16:59:23  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:59:23  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T16:59:23  allowed: idle 180 s >= 180 s
+2026-11-15T16:59:23  allowed: idle 600 s >= 180 s
+2026-11-15T16:59:23  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T16:59:23  refused: idle time unreadable
+2026-11-15T16:59:23  overridden by --force
+2026-11-15T16:59:23  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T16:59:23  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T16:59:23  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T16:59:23  process list unreadable
+2026-11-15T16:59:23  allowed: idle 600 s >= 180 s
+2026-11-15T16:59:23  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T16:59:23  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T16:59:23  allowed: idle 200 s >= 180 s
+2026-11-15T20:05:00  allowed: idle 1721 s >= 120 s, resident codex.exe
+2026-11-15T20:05:00  demo recording: allowed (idle 1721 s)
+2026-11-15T22:04:07  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:04:07  allowed: idle 600 s >= 180 s
+2026-11-15T22:04:07  refused: idle time unreadable
+2026-11-15T22:04:07  allowed: idle 5074 s >= 180 s
+2026-11-15T22:04:07  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-15T22:04:07  allowed: idle 200 s >= 180 s
+2026-11-15T22:04:07  overridden by --force
+2026-11-15T22:04:07  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:04:07  allowed: idle 180 s >= 180 s
+2026-11-15T22:04:07  allowed: idle 600 s >= 180 s
+2026-11-15T22:04:07  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T22:04:07  refused: idle time unreadable
+2026-11-15T22:04:07  overridden by --force
+2026-11-15T22:04:07  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:04:07  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T22:04:07  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:04:07  process list unreadable
+2026-11-15T22:04:07  allowed: idle 600 s >= 180 s
+2026-11-15T22:04:07  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T22:04:07  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T22:04:07  allowed: idle 200 s >= 180 s
+2026-11-15T22:04:07  allowed: idle 500 s >= 120 s
+2026-11-15T22:04:07  audio proof: allowed (idle 500 s)
+2026-11-15T22:04:07  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-15T22:04:07  capture: refused (idle 1 s)
+2026-11-15T22:04:07  allowed: idle 120 s >= 120 s
+2026-11-15T22:04:07  pin: allowed (idle 120 s)
+2026-11-15T22:04:07  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-15T22:04:07  pin: refused (idle 119 s)
+2026-11-15T22:07:14  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:07:14  allowed: idle 600 s >= 180 s
+2026-11-15T22:07:14  refused: idle time unreadable
+2026-11-15T22:07:14  allowed: idle 5261 s >= 180 s
+2026-11-15T22:07:14  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-15T22:07:14  allowed: idle 200 s >= 180 s
+2026-11-15T22:07:14  overridden by --force
+2026-11-15T22:07:14  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:07:14  allowed: idle 180 s >= 180 s
+2026-11-15T22:07:14  allowed: idle 600 s >= 180 s
+2026-11-15T22:07:14  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T22:07:14  refused: idle time unreadable
+2026-11-15T22:07:14  overridden by --force
+2026-11-15T22:07:14  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:07:14  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T22:07:14  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:07:14  process list unreadable
+2026-11-15T22:07:14  allowed: idle 600 s >= 180 s
+2026-11-15T22:07:14  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T22:07:14  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T22:07:14  allowed: idle 200 s >= 180 s
+2026-11-15T22:07:14  allowed: idle 500 s >= 120 s
+2026-11-15T22:07:14  audio proof: allowed (idle 500 s)
+2026-11-15T22:07:14  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-15T22:07:14  capture: refused (idle 1 s)
+2026-11-15T22:07:14  allowed: idle 120 s >= 120 s
+2026-11-15T22:07:14  pin: allowed (idle 120 s)
+2026-11-15T22:07:14  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-15T22:07:14  pin: refused (idle 119 s)
+2026-11-15T22:09:57  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:09:57  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T22:09:57  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:09:57  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T22:09:57  allowed: idle 600 s >= 180 s
+2026-11-15T22:09:57  process list unreadable
+2026-11-15T22:09:57  allowed: idle 600 s >= 180 s
+2026-11-15T22:09:57  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:09:57  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:09:57  allowed: idle 180 s >= 180 s
+2026-11-15T22:09:57  allowed: idle 600 s >= 180 s
+2026-11-15T22:09:57  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T22:09:57  refused: idle time unreadable
+2026-11-15T22:09:57  overridden by --force
+2026-11-15T22:09:57  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:09:57  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T22:09:57  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:09:57  process list unreadable
+2026-11-15T22:09:57  allowed: idle 600 s >= 180 s
+2026-11-15T22:09:57  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T22:09:57  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T22:09:57  allowed: idle 200 s >= 180 s
+2026-11-15T22:11:26  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:11:26  allowed: idle 600 s >= 180 s
+2026-11-15T22:11:26  refused: idle time unreadable
+2026-11-15T22:11:26  allowed: idle 5513 s >= 180 s
+2026-11-15T22:11:26  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-15T22:11:26  allowed: idle 200 s >= 180 s
+2026-11-15T22:11:26  overridden by --force
+2026-11-15T22:11:26  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:11:26  allowed: idle 180 s >= 180 s
+2026-11-15T22:11:26  allowed: idle 600 s >= 180 s
+2026-11-15T22:11:26  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T22:11:26  refused: idle time unreadable
+2026-11-15T22:11:26  overridden by --force
+2026-11-15T22:11:26  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:11:26  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T22:11:26  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:11:26  process list unreadable
+2026-11-15T22:11:26  allowed: idle 600 s >= 180 s
+2026-11-15T22:11:26  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T22:11:26  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T22:11:26  allowed: idle 200 s >= 180 s
+2026-11-15T22:11:26  allowed: idle 500 s >= 120 s
+2026-11-15T22:11:26  audio proof: allowed (idle 500 s)
+2026-11-15T22:11:26  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-15T22:11:26  capture: refused (idle 1 s)
+2026-11-15T22:11:26  allowed: idle 120 s >= 120 s
+2026-11-15T22:11:26  pin: allowed (idle 120 s)
+2026-11-15T22:11:26  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-15T22:11:26  pin: refused (idle 119 s)
+2026-11-15T22:13:59  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:13:59  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-15T22:13:59  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:13:59  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-15T22:13:59  allowed: idle 600 s >= 180 s
+2026-11-15T22:13:59  process list unreadable
+2026-11-15T22:13:59  allowed: idle 600 s >= 180 s
+2026-11-15T22:13:59  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:13:59  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-15T22:13:59  allowed: idle 180 s >= 180 s
+2026-11-15T22:13:59  allowed: idle 600 s >= 180 s
+2026-11-15T22:13:59  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-15T22:13:59  refused: idle time unreadable
+2026-11-15T22:13:59  overridden by --force
+2026-11-15T22:13:59  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-15T22:13:59  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-15T22:13:59  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-15T22:13:59  process list unreadable
+2026-11-15T22:13:59  allowed: idle 600 s >= 180 s
+2026-11-15T22:13:59  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-15T22:13:59  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-15T22:13:59  allowed: idle 200 s >= 180 s
+2026-11-16T00:36:49  allowed: idle 14235 s >= 120 s, resident codex.exe
+2026-11-16T00:36:49  title capture: allowed (idle 14235 s)
+2026-11-16T08:45:46  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T08:45:46  allowed: idle 600 s >= 180 s
+2026-11-16T08:45:46  refused: idle time unreadable
+2026-11-16T08:45:46  allowed: idle 4250 s >= 180 s
+2026-11-16T08:45:46  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-16T08:45:46  allowed: idle 200 s >= 180 s
+2026-11-16T08:45:46  overridden by --force
+2026-11-16T08:45:46  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T08:45:46  allowed: idle 180 s >= 180 s
+2026-11-16T08:45:46  allowed: idle 600 s >= 180 s
+2026-11-16T08:45:46  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T08:45:46  refused: idle time unreadable
+2026-11-16T08:45:46  overridden by --force
+2026-11-16T08:45:46  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T08:45:46  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T08:45:46  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T08:45:46  process list unreadable
+2026-11-16T08:45:46  allowed: idle 600 s >= 180 s
+2026-11-16T08:45:46  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T08:45:46  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T08:45:46  allowed: idle 200 s >= 180 s
+2026-11-16T08:45:46  allowed: idle 500 s >= 120 s
+2026-11-16T08:45:46  audio proof: allowed (idle 500 s)
+2026-11-16T08:45:46  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-16T08:45:46  capture: refused (idle 1 s)
+2026-11-16T08:45:46  allowed: idle 120 s >= 120 s
+2026-11-16T08:45:46  pin: allowed (idle 120 s)
+2026-11-16T08:45:46  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-16T08:45:46  pin: refused (idle 119 s)
+2026-11-16T08:48:13  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T08:48:13  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-16T08:48:13  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T08:48:13  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-16T08:48:13  allowed: idle 600 s >= 180 s
+2026-11-16T08:48:13  process list unreadable
+2026-11-16T08:48:13  allowed: idle 600 s >= 180 s
+2026-11-16T08:48:13  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T08:48:13  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T08:48:13  allowed: idle 180 s >= 180 s
+2026-11-16T08:48:13  allowed: idle 600 s >= 180 s
+2026-11-16T08:48:13  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T08:48:13  refused: idle time unreadable
+2026-11-16T08:48:13  overridden by --force
+2026-11-16T08:48:13  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T08:48:13  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T08:48:13  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T08:48:13  process list unreadable
+2026-11-16T08:48:13  allowed: idle 600 s >= 180 s
+2026-11-16T08:48:13  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T08:48:13  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T08:48:13  allowed: idle 200 s >= 180 s
+2026-11-16T08:49:54  allowed: idle 4497 s >= 120 s, resident codex.exe
+2026-11-16T08:49:54  title capture: allowed (idle 4497 s)
+2026-11-16T10:13:44  allowed: idle 9527 s >= 180 s, resident codex.exe
+2026-11-16T16:41:23  allowed: idle 5293 s >= 120 s, resident codex.exe
+2026-11-16T16:41:23  title capture: allowed (idle 5293 s)
+2026-11-16T16:48:49  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T16:48:49  allowed: idle 600 s >= 180 s
+2026-11-16T16:48:49  refused: idle time unreadable
+2026-11-16T16:48:49  allowed: idle 437 s >= 180 s
+2026-11-16T16:48:49  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-16T16:48:49  allowed: idle 200 s >= 180 s
+2026-11-16T16:48:49  overridden by --force
+2026-11-16T16:48:49  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T16:48:49  allowed: idle 180 s >= 180 s
+2026-11-16T16:48:49  allowed: idle 600 s >= 180 s
+2026-11-16T16:48:49  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T16:48:49  refused: idle time unreadable
+2026-11-16T16:48:49  overridden by --force
+2026-11-16T16:48:49  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T16:48:49  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T16:48:49  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T16:48:49  process list unreadable
+2026-11-16T16:48:49  allowed: idle 600 s >= 180 s
+2026-11-16T16:48:49  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T16:48:49  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T16:48:49  allowed: idle 200 s >= 180 s
+2026-11-16T16:48:49  allowed: idle 500 s >= 120 s
+2026-11-16T16:48:49  audio proof: allowed (idle 500 s)
+2026-11-16T16:48:49  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-16T16:48:49  capture: refused (idle 1 s)
+2026-11-16T16:48:49  allowed: idle 120 s >= 120 s
+2026-11-16T16:48:49  pin: allowed (idle 120 s)
+2026-11-16T16:48:49  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-16T16:48:49  pin: refused (idle 119 s)
+2026-11-16T16:51:51  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T16:51:51  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-16T16:51:51  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T16:51:51  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-16T16:51:51  allowed: idle 600 s >= 180 s
+2026-11-16T16:51:51  process list unreadable
+2026-11-16T16:51:51  allowed: idle 600 s >= 180 s
+2026-11-16T16:51:51  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T16:51:51  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T16:51:51  allowed: idle 180 s >= 180 s
+2026-11-16T16:51:51  allowed: idle 600 s >= 180 s
+2026-11-16T16:51:51  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T16:51:51  refused: idle time unreadable
+2026-11-16T16:51:51  overridden by --force
+2026-11-16T16:51:51  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T16:51:51  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T16:51:51  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T16:51:51  process list unreadable
+2026-11-16T16:51:51  allowed: idle 600 s >= 180 s
+2026-11-16T16:51:51  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T16:51:51  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T16:51:51  allowed: idle 200 s >= 180 s
+2026-11-16T20:06:14  allowed: idle 138 s >= 120 s, resident codex.exe
+2026-11-16T20:06:14  demo recording: allowed (idle 138 s)
+2026-11-16T21:29:11  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T21:29:11  allowed: idle 600 s >= 180 s
+2026-11-16T21:29:11  refused: idle time unreadable
+2026-11-16T21:29:11  allowed: idle 2192 s >= 180 s
+2026-11-16T21:29:11  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-16T21:29:11  allowed: idle 200 s >= 180 s
+2026-11-16T21:29:11  overridden by --force
+2026-11-16T21:29:11  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T21:29:11  allowed: idle 180 s >= 180 s
+2026-11-16T21:29:11  allowed: idle 600 s >= 180 s
+2026-11-16T21:29:11  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T21:29:11  refused: idle time unreadable
+2026-11-16T21:29:11  overridden by --force
+2026-11-16T21:29:11  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:29:11  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T21:29:11  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T21:29:11  process list unreadable
+2026-11-16T21:29:11  allowed: idle 600 s >= 180 s
+2026-11-16T21:29:11  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T21:29:11  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T21:29:11  allowed: idle 200 s >= 180 s
+2026-11-16T21:29:11  allowed: idle 500 s >= 120 s
+2026-11-16T21:29:11  audio proof: allowed (idle 500 s)
+2026-11-16T21:29:11  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-16T21:29:11  capture: refused (idle 1 s)
+2026-11-16T21:29:11  allowed: idle 120 s >= 120 s
+2026-11-16T21:29:11  pin: allowed (idle 120 s)
+2026-11-16T21:29:11  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-16T21:29:11  pin: refused (idle 119 s)
+2026-11-16T21:32:17  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:32:17  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-16T21:32:17  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T21:32:17  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-16T21:32:17  allowed: idle 600 s >= 180 s
+2026-11-16T21:32:17  process list unreadable
+2026-11-16T21:32:17  allowed: idle 600 s >= 180 s
+2026-11-16T21:32:17  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:32:17  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T21:32:17  allowed: idle 180 s >= 180 s
+2026-11-16T21:32:17  allowed: idle 600 s >= 180 s
+2026-11-16T21:32:17  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T21:32:17  refused: idle time unreadable
+2026-11-16T21:32:17  overridden by --force
+2026-11-16T21:32:17  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:32:17  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T21:32:17  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T21:32:17  process list unreadable
+2026-11-16T21:32:17  allowed: idle 600 s >= 180 s
+2026-11-16T21:32:17  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T21:32:17  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T21:32:17  allowed: idle 200 s >= 180 s
+2026-11-16T21:46:45  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T21:46:45  allowed: idle 600 s >= 180 s
+2026-11-16T21:46:45  refused: idle time unreadable
+2026-11-16T21:46:45  allowed: idle 3246 s >= 180 s
+2026-11-16T21:46:45  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-16T21:46:45  allowed: idle 200 s >= 180 s
+2026-11-16T21:46:45  overridden by --force
+2026-11-16T21:46:45  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T21:46:45  allowed: idle 180 s >= 180 s
+2026-11-16T21:46:45  allowed: idle 600 s >= 180 s
+2026-11-16T21:46:45  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T21:46:45  refused: idle time unreadable
+2026-11-16T21:46:45  overridden by --force
+2026-11-16T21:46:45  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:46:45  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T21:46:45  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T21:46:45  process list unreadable
+2026-11-16T21:46:45  allowed: idle 600 s >= 180 s
+2026-11-16T21:46:45  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T21:46:45  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T21:46:45  allowed: idle 200 s >= 180 s
+2026-11-16T21:46:45  allowed: idle 500 s >= 120 s
+2026-11-16T21:46:45  audio proof: allowed (idle 500 s)
+2026-11-16T21:46:45  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-16T21:46:45  capture: refused (idle 1 s)
+2026-11-16T21:46:45  allowed: idle 120 s >= 120 s
+2026-11-16T21:46:45  pin: allowed (idle 120 s)
+2026-11-16T21:46:45  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-16T21:46:45  pin: refused (idle 119 s)
+2026-11-16T21:49:51  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:49:51  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-16T21:49:51  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T21:49:51  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-16T21:49:51  allowed: idle 600 s >= 180 s
+2026-11-16T21:49:51  process list unreadable
+2026-11-16T21:49:51  allowed: idle 600 s >= 180 s
+2026-11-16T21:49:51  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:49:52  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-16T21:49:52  allowed: idle 180 s >= 180 s
+2026-11-16T21:49:52  allowed: idle 600 s >= 180 s
+2026-11-16T21:49:52  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-16T21:49:52  refused: idle time unreadable
+2026-11-16T21:49:52  overridden by --force
+2026-11-16T21:49:52  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-16T21:49:52  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-16T21:49:52  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-16T21:49:52  process list unreadable
+2026-11-16T21:49:52  allowed: idle 600 s >= 180 s
+2026-11-16T21:49:52  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-16T21:49:52  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-16T21:49:52  allowed: idle 200 s >= 180 s
+2026-11-17T00:52:46  allowed: idle 14406 s >= 120 s, resident codex.exe
+2026-11-17T00:52:46  title capture: allowed (idle 14406 s)
+2026-11-17T00:57:45  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-17T00:57:45  allowed: idle 600 s >= 180 s
+2026-11-17T00:57:45  refused: idle time unreadable
+2026-11-17T00:57:45  allowed: idle 292 s >= 180 s
+2026-11-17T00:57:45  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-17T00:57:45  allowed: idle 200 s >= 180 s
+2026-11-17T00:57:45  overridden by --force
+2026-11-17T00:57:45  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-17T00:57:45  allowed: idle 180 s >= 180 s
+2026-11-17T00:57:45  allowed: idle 600 s >= 180 s
+2026-11-17T00:57:45  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-17T00:57:45  refused: idle time unreadable
+2026-11-17T00:57:45  overridden by --force
+2026-11-17T00:57:45  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-17T00:57:45  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-17T00:57:45  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-17T00:57:45  process list unreadable
+2026-11-17T00:57:45  allowed: idle 600 s >= 180 s
+2026-11-17T00:57:45  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-17T00:57:45  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-17T00:57:45  allowed: idle 200 s >= 180 s
+2026-11-17T00:57:45  allowed: idle 500 s >= 120 s
+2026-11-17T00:57:45  audio proof: allowed (idle 500 s)
+2026-11-17T00:57:45  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-17T00:57:45  capture: refused (idle 1 s)
+2026-11-17T00:57:45  allowed: idle 120 s >= 120 s
+2026-11-17T00:57:45  pin: allowed (idle 120 s)
+2026-11-17T00:57:45  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-17T00:57:45  pin: refused (idle 119 s)
+2026-11-17T01:00:58  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-17T01:00:58  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-17T01:00:58  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-17T01:00:58  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-17T01:00:58  allowed: idle 600 s >= 180 s
+2026-11-17T01:00:58  process list unreadable
+2026-11-17T01:00:58  allowed: idle 600 s >= 180 s
+2026-11-17T01:00:58  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-17T01:00:58  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-17T01:00:58  allowed: idle 180 s >= 180 s
+2026-11-17T01:00:58  allowed: idle 600 s >= 180 s
+2026-11-17T01:00:58  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-17T01:00:58  refused: idle time unreadable
+2026-11-17T01:00:58  overridden by --force
+2026-11-17T01:00:58  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-17T01:00:58  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-17T01:00:58  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-17T01:00:58  process list unreadable
+2026-11-17T01:00:58  allowed: idle 600 s >= 180 s
+2026-11-17T01:00:58  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-17T01:00:58  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-17T01:00:58  allowed: idle 200 s >= 180 s
+2026-11-18T02:32:36  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-18T02:32:36  allowed: idle 600 s >= 180 s
+2026-11-18T02:32:36  refused: idle time unreadable
+2026-11-18T02:32:36  allowed: idle 780 s >= 180 s
+2026-11-18T02:32:36  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-18T02:32:36  allowed: idle 200 s >= 180 s
+2026-11-18T02:32:36  overridden by --force
+2026-11-18T02:32:36  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-18T02:32:36  allowed: idle 180 s >= 180 s
+2026-11-18T02:32:36  allowed: idle 600 s >= 180 s
+2026-11-18T02:32:36  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-18T02:32:36  refused: idle time unreadable
+2026-11-18T02:32:36  overridden by --force
+2026-11-18T02:32:36  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-18T02:32:36  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-18T02:32:36  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-18T02:32:36  process list unreadable
+2026-11-18T02:32:36  allowed: idle 600 s >= 180 s
+2026-11-18T02:32:36  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-18T02:32:36  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-18T02:32:36  allowed: idle 200 s >= 180 s
+2026-11-18T02:32:36  allowed: idle 500 s >= 120 s
+2026-11-18T02:32:36  audio proof: allowed (idle 500 s)
+2026-11-18T02:32:36  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-18T02:32:36  capture: refused (idle 1 s)
+2026-11-18T02:33:32  allowed: idle 120 s >= 120 s
+2026-11-18T02:33:32  pin: allowed (idle 120 s)
+2026-11-18T02:33:32  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-18T02:33:32  pin: refused (idle 119 s)
+2026-11-18T02:34:04  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-18T02:34:04  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-18T02:34:04  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-18T02:34:04  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-18T02:34:04  allowed: idle 600 s >= 180 s
+2026-11-18T02:34:04  process list unreadable
+2026-11-18T02:34:04  allowed: idle 600 s >= 180 s
+2026-11-18T02:34:04  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-18T02:34:04  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-18T02:34:04  allowed: idle 180 s >= 180 s
+2026-11-18T02:34:04  allowed: idle 600 s >= 180 s
+2026-11-18T02:34:04  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-18T02:34:04  refused: idle time unreadable
+2026-11-18T02:34:04  overridden by --force
+2026-11-18T02:34:04  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-18T02:34:04  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-18T02:34:04  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-18T02:34:04  process list unreadable
+2026-11-18T02:34:04  allowed: idle 600 s >= 180 s
+2026-11-18T02:34:04  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-18T02:34:04  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-18T02:34:04  allowed: idle 200 s >= 180 s
+2026-11-19T03:37:42  overridden by --force
+2026-11-19T03:37:42  demo recording: allowed (idle 1 s)
+2026-11-20T00:46:32  refused: desktop automation codex.exe is running (idle 144 s)
+2026-11-20T01:36:52  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T01:36:52  allowed: idle 600 s >= 180 s
+2026-11-20T01:36:52  refused: idle time unreadable
+2026-11-20T01:36:52  skipped: idle 105 s < 180 s, waited 0 s
+2026-11-20T01:36:52  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T01:36:52  allowed: idle 200 s >= 180 s
+2026-11-20T01:36:52  overridden by --force
+2026-11-20T01:36:52  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T01:36:52  allowed: idle 180 s >= 180 s
+2026-11-20T01:36:52  allowed: idle 600 s >= 180 s
+2026-11-20T01:36:52  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T01:36:52  refused: idle time unreadable
+2026-11-20T01:36:52  overridden by --force
+2026-11-20T01:36:52  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T01:36:52  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T01:36:52  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T01:36:52  process list unreadable
+2026-11-20T01:36:52  allowed: idle 600 s >= 180 s
+2026-11-20T01:36:52  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T01:36:52  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T01:36:52  allowed: idle 200 s >= 180 s
+2026-11-20T01:36:52  allowed: idle 500 s >= 120 s
+2026-11-20T01:36:52  audio proof: allowed (idle 500 s)
+2026-11-20T01:36:52  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T01:36:52  capture: refused (idle 1 s)
+2026-11-20T01:36:52  allowed: idle 120 s >= 120 s
+2026-11-20T01:36:52  pin: allowed (idle 120 s)
+2026-11-20T01:36:52  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T01:36:52  pin: refused (idle 119 s)
+2026-11-20T01:42:09  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T01:42:09  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-20T01:42:09  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T01:42:09  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-20T01:42:09  allowed: idle 600 s >= 180 s
+2026-11-20T01:42:09  process list unreadable
+2026-11-20T01:42:09  allowed: idle 600 s >= 180 s
+2026-11-20T01:42:09  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T01:42:09  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T01:42:09  allowed: idle 180 s >= 180 s
+2026-11-20T01:42:09  allowed: idle 600 s >= 180 s
+2026-11-20T01:42:09  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T01:42:09  refused: idle time unreadable
+2026-11-20T01:42:09  overridden by --force
+2026-11-20T01:42:09  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T01:42:09  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T01:42:09  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T01:42:09  process list unreadable
+2026-11-20T01:42:09  allowed: idle 600 s >= 180 s
+2026-11-20T01:42:09  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T01:42:09  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T01:42:09  allowed: idle 200 s >= 180 s
+2026-11-20T02:21:32  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T02:21:32  allowed: idle 600 s >= 180 s
+2026-11-20T02:21:32  refused: idle time unreadable
+2026-11-20T02:21:32  skipped: idle 145 s < 180 s, waited 0 s
+2026-11-20T02:21:32  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T02:21:32  allowed: idle 200 s >= 180 s
+2026-11-20T02:21:32  overridden by --force
+2026-11-20T02:21:32  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T02:21:32  allowed: idle 180 s >= 180 s
+2026-11-20T02:21:32  allowed: idle 600 s >= 180 s
+2026-11-20T02:21:32  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T02:21:32  refused: idle time unreadable
+2026-11-20T02:21:32  overridden by --force
+2026-11-20T02:21:32  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:21:32  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T02:21:32  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T02:21:32  process list unreadable
+2026-11-20T02:21:32  allowed: idle 600 s >= 180 s
+2026-11-20T02:21:32  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T02:21:32  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T02:21:32  allowed: idle 200 s >= 180 s
+2026-11-20T02:21:32  allowed: idle 500 s >= 120 s
+2026-11-20T02:21:32  audio proof: allowed (idle 500 s)
+2026-11-20T02:21:32  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T02:21:32  capture: refused (idle 1 s)
+2026-11-20T02:21:32  allowed: idle 120 s >= 120 s
+2026-11-20T02:21:32  pin: allowed (idle 120 s)
+2026-11-20T02:21:32  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T02:21:32  pin: refused (idle 119 s)
+2026-11-20T02:25:08  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:25:08  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-20T02:25:08  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T02:25:08  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-20T02:25:08  allowed: idle 600 s >= 180 s
+2026-11-20T02:25:08  process list unreadable
+2026-11-20T02:25:08  allowed: idle 600 s >= 180 s
+2026-11-20T02:25:08  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:25:08  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T02:25:08  allowed: idle 180 s >= 180 s
+2026-11-20T02:25:08  allowed: idle 600 s >= 180 s
+2026-11-20T02:25:08  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T02:25:08  refused: idle time unreadable
+2026-11-20T02:25:08  overridden by --force
+2026-11-20T02:25:08  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:25:08  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T02:25:08  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T02:25:08  process list unreadable
+2026-11-20T02:25:08  allowed: idle 600 s >= 180 s
+2026-11-20T02:25:08  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T02:25:08  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T02:25:08  allowed: idle 200 s >= 180 s
+2026-11-20T02:41:18  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T02:41:18  allowed: idle 600 s >= 180 s
+2026-11-20T02:41:18  refused: idle time unreadable
+2026-11-20T02:41:18  skipped: idle 82 s < 180 s, waited 0 s
+2026-11-20T02:41:18  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T02:41:18  allowed: idle 200 s >= 180 s
+2026-11-20T02:41:18  overridden by --force
+2026-11-20T02:41:18  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T02:41:18  allowed: idle 180 s >= 180 s
+2026-11-20T02:41:18  allowed: idle 600 s >= 180 s
+2026-11-20T02:41:18  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T02:41:18  refused: idle time unreadable
+2026-11-20T02:41:18  overridden by --force
+2026-11-20T02:41:18  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:41:18  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T02:41:18  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T02:41:18  process list unreadable
+2026-11-20T02:41:18  allowed: idle 600 s >= 180 s
+2026-11-20T02:41:18  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T02:41:18  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T02:41:18  allowed: idle 200 s >= 180 s
+2026-11-20T02:41:18  allowed: idle 500 s >= 120 s
+2026-11-20T02:41:18  audio proof: allowed (idle 500 s)
+2026-11-20T02:41:18  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T02:41:18  capture: refused (idle 1 s)
+2026-11-20T02:41:18  allowed: idle 120 s >= 120 s
+2026-11-20T02:41:18  pin: allowed (idle 120 s)
+2026-11-20T02:41:18  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T02:41:18  pin: refused (idle 119 s)
+2026-11-20T02:45:07  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:45:07  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-20T02:45:07  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T02:45:07  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-20T02:45:07  allowed: idle 600 s >= 180 s
+2026-11-20T02:45:07  process list unreadable
+2026-11-20T02:45:07  allowed: idle 600 s >= 180 s
+2026-11-20T02:45:07  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:45:07  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T02:45:07  allowed: idle 180 s >= 180 s
+2026-11-20T02:45:07  allowed: idle 600 s >= 180 s
+2026-11-20T02:45:07  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T02:45:07  refused: idle time unreadable
+2026-11-20T02:45:07  overridden by --force
+2026-11-20T02:45:07  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T02:45:07  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T02:45:07  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T02:45:07  process list unreadable
+2026-11-20T02:45:07  allowed: idle 600 s >= 180 s
+2026-11-20T02:45:07  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T02:45:07  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T02:45:07  allowed: idle 200 s >= 180 s
+2026-11-20T03:05:46  refused: desktop automation codex.exe is running (idle 34 s)
+2026-11-20T03:09:58  refused: desktop automation codex.exe is running (idle 1 s)
+2026-11-20T03:22:34  allowed: idle 275 s >= 120 s, resident codex.exe
+2026-11-20T03:22:34  demo recording: allowed (idle 275 s)
+2026-11-20T03:29:47  allowed: idle 122 s >= 120 s, resident codex.exe
+2026-11-20T03:29:47  demo recording: allowed (idle 122 s)
+2026-11-20T03:43:14  allowed: idle 132 s >= 120 s, resident codex.exe
+2026-11-20T03:43:14  demo recording: allowed (idle 132 s)
+2026-11-20T03:56:04  refused: desktop automation codex.exe is running (idle 21 s)
+2026-11-20T04:27:09  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T04:27:09  allowed: idle 600 s >= 180 s
+2026-11-20T04:27:09  refused: idle time unreadable
+2026-11-20T04:27:09  allowed: idle 1327 s >= 180 s
+2026-11-20T04:27:09  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T04:27:09  allowed: idle 200 s >= 180 s
+2026-11-20T04:27:09  overridden by --force
+2026-11-20T04:27:09  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T04:27:09  allowed: idle 180 s >= 180 s
+2026-11-20T04:27:09  allowed: idle 600 s >= 180 s
+2026-11-20T04:27:09  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T04:27:09  refused: idle time unreadable
+2026-11-20T04:27:09  overridden by --force
+2026-11-20T04:27:09  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T04:27:09  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T04:27:09  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T04:27:09  process list unreadable
+2026-11-20T04:27:09  allowed: idle 600 s >= 180 s
+2026-11-20T04:27:09  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T04:27:09  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T04:27:09  allowed: idle 200 s >= 180 s
+2026-11-20T04:27:09  allowed: idle 500 s >= 120 s
+2026-11-20T04:27:09  audio proof: allowed (idle 500 s)
+2026-11-20T04:27:09  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T04:27:09  capture: refused (idle 1 s)
+2026-11-20T04:27:09  allowed: idle 120 s >= 120 s
+2026-11-20T04:27:09  pin: allowed (idle 120 s)
+2026-11-20T04:27:09  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T04:27:09  pin: refused (idle 119 s)
+2026-11-20T04:29:27  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T04:29:27  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-20T04:29:27  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T04:29:27  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-20T04:29:27  allowed: idle 600 s >= 180 s
+2026-11-20T04:29:27  process list unreadable
+2026-11-20T04:29:27  allowed: idle 600 s >= 180 s
+2026-11-20T04:29:27  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T04:29:27  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T04:29:27  allowed: idle 180 s >= 180 s
+2026-11-20T04:29:27  allowed: idle 600 s >= 180 s
+2026-11-20T04:29:27  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T04:29:27  refused: idle time unreadable
+2026-11-20T04:29:27  overridden by --force
+2026-11-20T04:29:27  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T04:29:27  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T04:29:27  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T04:29:27  process list unreadable
+2026-11-20T04:29:27  allowed: idle 600 s >= 180 s
+2026-11-20T04:29:27  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T04:29:27  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T04:29:27  allowed: idle 200 s >= 180 s
+2026-11-20T04:31:04  allowed: idle 1561 s >= 180 s, resident codex.exe
+2026-11-20T04:33:02  allowed: idle 1680 s >= 120 s, resident codex.exe
+2026-11-20T04:33:02  intro capture: allowed (idle 1680 s)
+2026-11-20T04:34:50  refused: desktop automation codex.exe is running (idle 99 s)
+2026-11-20T04:36:52  allowed: idle 221 s >= 120 s, resident codex.exe
+2026-11-20T04:36:52  intro capture: allowed (idle 221 s)
+2026-11-20T04:44:37  allowed: idle 458 s >= 120 s, resident codex.exe
+2026-11-20T04:44:37  intro capture: allowed (idle 458 s)
+2026-11-20T04:47:46  allowed: idle 182 s >= 120 s, resident codex.exe
+2026-11-20T04:47:46  intro capture: allowed (idle 182 s)
+2026-11-20T04:52:06  allowed: idle 253 s >= 120 s, resident codex.exe
+2026-11-20T04:52:06  intro capture: allowed (idle 253 s)
+2026-11-20T04:54:15  allowed: idle 123 s >= 120 s, resident codex.exe
+2026-11-20T04:54:15  intro capture: allowed (idle 123 s)
+2026-11-20T05:05:12  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:05:12  allowed: idle 600 s >= 180 s
+2026-11-20T05:05:12  refused: idle time unreadable
+2026-11-20T05:05:12  allowed: idle 650 s >= 180 s
+2026-11-20T05:05:12  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T05:05:12  allowed: idle 200 s >= 180 s
+2026-11-20T05:05:12  overridden by --force
+2026-11-20T05:05:12  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:05:12  allowed: idle 180 s >= 180 s
+2026-11-20T05:05:12  allowed: idle 600 s >= 180 s
+2026-11-20T05:05:12  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T05:05:12  refused: idle time unreadable
+2026-11-20T05:05:12  overridden by --force
+2026-11-20T05:05:12  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:05:12  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T05:05:12  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T05:05:12  process list unreadable
+2026-11-20T05:05:12  allowed: idle 600 s >= 180 s
+2026-11-20T05:05:12  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T05:05:12  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T05:05:12  allowed: idle 200 s >= 180 s
+2026-11-20T05:05:12  allowed: idle 500 s >= 120 s
+2026-11-20T05:05:12  audio proof: allowed (idle 500 s)
+2026-11-20T05:05:12  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T05:05:12  capture: refused (idle 1 s)
+2026-11-20T05:05:12  allowed: idle 120 s >= 120 s
+2026-11-20T05:05:12  pin: allowed (idle 120 s)
+2026-11-20T05:05:12  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T05:05:12  pin: refused (idle 119 s)
+2026-11-20T05:07:30  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:07:30  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-20T05:07:30  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T05:07:30  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-20T05:07:30  allowed: idle 600 s >= 180 s
+2026-11-20T05:07:30  process list unreadable
+2026-11-20T05:07:30  allowed: idle 600 s >= 180 s
+2026-11-20T05:07:30  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:07:30  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:07:30  allowed: idle 180 s >= 180 s
+2026-11-20T05:07:30  allowed: idle 600 s >= 180 s
+2026-11-20T05:07:30  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T05:07:30  refused: idle time unreadable
+2026-11-20T05:07:30  overridden by --force
+2026-11-20T05:07:30  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:07:30  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T05:07:30  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T05:07:30  process list unreadable
+2026-11-20T05:07:30  allowed: idle 600 s >= 180 s
+2026-11-20T05:07:30  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T05:07:30  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T05:07:30  allowed: idle 200 s >= 180 s
+2026-11-20T05:17:32  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:17:32  allowed: idle 600 s >= 180 s
+2026-11-20T05:17:32  refused: idle time unreadable
+2026-11-20T05:17:32  allowed: idle 1391 s >= 180 s
+2026-11-20T05:17:32  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T05:17:32  allowed: idle 200 s >= 180 s
+2026-11-20T05:17:32  overridden by --force
+2026-11-20T05:17:32  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:17:32  allowed: idle 180 s >= 180 s
+2026-11-20T05:17:32  allowed: idle 600 s >= 180 s
+2026-11-20T05:17:32  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T05:17:32  refused: idle time unreadable
+2026-11-20T05:17:32  overridden by --force
+2026-11-20T05:17:32  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:17:32  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T05:17:32  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T05:17:32  process list unreadable
+2026-11-20T05:17:32  allowed: idle 600 s >= 180 s
+2026-11-20T05:17:32  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T05:17:32  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T05:17:32  allowed: idle 200 s >= 180 s
+2026-11-20T05:17:32  allowed: idle 500 s >= 120 s
+2026-11-20T05:17:32  audio proof: allowed (idle 500 s)
+2026-11-20T05:17:32  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T05:17:32  capture: refused (idle 1 s)
+2026-11-20T05:17:32  allowed: idle 120 s >= 120 s
+2026-11-20T05:17:32  pin: allowed (idle 120 s)
+2026-11-20T05:17:32  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T05:17:32  pin: refused (idle 119 s)
+2026-11-20T05:18:44  allowed: idle 1462 s >= 120 s, resident codex.exe
+2026-11-20T05:18:44  intro capture: allowed (idle 1462 s)
+2026-11-20T05:19:49  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:19:49  allowed: idle 600 s >= 180 s
+2026-11-20T05:19:49  refused: idle time unreadable
+2026-11-20T05:19:49  skipped: idle 58 s < 180 s, waited 0 s
+2026-11-20T05:19:49  skipped: idle 10 s < 180 s, waited 60 s
+2026-11-20T05:19:49  allowed: idle 200 s >= 180 s
+2026-11-20T05:19:49  overridden by --force
+2026-11-20T05:19:49  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:19:49  allowed: idle 180 s >= 180 s
+2026-11-20T05:19:49  allowed: idle 600 s >= 180 s
+2026-11-20T05:19:49  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T05:19:49  refused: idle time unreadable
+2026-11-20T05:19:49  overridden by --force
+2026-11-20T05:19:49  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:19:49  allowed: idle 600 s >= 180 s, resident codex.exe
+2026-11-20T05:19:49  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T05:19:49  process list unreadable
+2026-11-20T05:19:49  allowed: idle 600 s >= 180 s
+2026-11-20T05:19:49  allowed: idle 200 s >= 180 s, resident codex.exe
+2026-11-20T05:19:49  skipped: idle 40 s < 180 s, waited 60 s
+2026-11-20T05:19:49  allowed: idle 200 s >= 180 s
+2026-11-20T05:19:49  allowed: idle 500 s >= 120 s
+2026-11-20T05:19:49  audio proof: allowed (idle 500 s)
+2026-11-20T05:19:49  skipped: idle 1 s < 120 s, waited 0 s
+2026-11-20T05:19:49  capture: refused (idle 1 s)
+2026-11-20T05:19:49  allowed: idle 120 s >= 120 s
+2026-11-20T05:19:49  pin: allowed (idle 120 s)
+2026-11-20T05:19:49  skipped: idle 119 s < 120 s, waited 0 s
+2026-11-20T05:19:49  pin: refused (idle 119 s)
+2026-11-20T05:20:00  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:20:00  allowed: idle 900 s >= 180 s, resident codex.exe
+2026-11-20T05:20:00  refused: desktop automation codex.exe is running (idle unreadable)
+2026-11-20T05:20:00  refused: desktop automation codex-computer-use-swift.exe is running (idle 9 s)
+2026-11-20T05:20:00  allowed: idle 600 s >= 180 s
+2026-11-20T05:20:00  process list unreadable
+2026-11-20T05:20:00  allowed: idle 600 s >= 180 s
+2026-11-20T05:20:00  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:20:00  skipped: idle 5 s < 180 s, waited 0 s
+2026-11-20T05:20:00  allowed: idle 180 s >= 180 s
+2026-11-20T05:20:00  allowed: idle 600 s >= 180 s
+2026-11-20T05:20:00  skipped: idle 0 s < 180 s, waited 0 s
+2026-11-20T05:20:00  refused: idle time unreadable
+2026-11-20T05:20:00  overridden by --force
+2026-11-20T05:20:00  refused: desktop automation codex.exe is running (idle 9 s)
+2026-11-20T05:20:00  allowed: idle 600 s >= 180 s, resident codex.exe

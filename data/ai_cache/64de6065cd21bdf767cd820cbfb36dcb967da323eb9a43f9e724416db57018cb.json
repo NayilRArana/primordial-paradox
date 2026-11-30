@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "64de6065cd21bdf767cd820cbfb36dcb967da323eb9a43f9e724416db57018cb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:03Z",
+  "request": {
+    "image_bytes": 242,
+    "image_sha256": "6db6fb63d50916f60ca40f58bfb1a7df5769a75ca5945e29c6346e6fad53451c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 5, \"charm\": 5, \"problems\": [\"Top hair region is not flat-shaded: orange/brown pixels form a smooth gradient with blended intermediate tones across multiple 8x8 tiles, which an NES 4-color-per-tile limit cannot produce\", \"Edge of the silhouette against the black background is anti-aliased - gray/brown fringe pixels around the head and shoulders instead of crisp 1-pixel hard edges\", \"Face region in the centre 8x8 tiles uses more than 4 colors including transparent - skin, shadow, eye, mouth and highlight tones all coexist in one tile without a clear shared palette\", \"Muddy shading under the chin / neck area: dark blue-black pixels merge together with no readable separation between clothing and shadow, hurting silhouette clarity\", \"Hand-pixeled proportions look off: oversized head relative to torso and asymmetrical orange hair mass reads as AI-smoothed icon rather than a deliberate 16x16 / 16x24 NES sprite\"], \"best_feature\": \"Flat primary color blocks in the hair and tunic do evoke NES palette restraint, and the high-contrast silhouette against black keeps it instantly recognizable as a character portrait\"}",
+    "usage": {
+      "completion_tokens": 444,
+      "completion_tokens_details": {
+        "reasoning_tokens": 184
+      },
+      "prompt_tokens": 275,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 719
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "014085f51b60594a608f03377e77c549519924ce9d2407df5a59b22fdbde3044",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:29Z",
+  "request": {
+    "image_bytes": 1012048,
+    "image_sha256": "879e3dbd56dafce2d4e67b98292609eacb12f8d8ad7fb26eff9c170369ee4490",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9c04dbe1eca6e0e1:947 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Man in modern suit holding a large scythe in wheat/sand, with no lanyard badge and non-plain background.\"}",
+    "usage": {
+      "completion_tokens": 274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 215
+      },
+      "prompt_tokens": 1221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1495
+    }
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "author": "Nayil Arana",
+  "copyright": "(c) 2026 Nayil Arana",
+  "font": {
+    "asset": "spr_pp_font8",
+    "glyph_px": 8,
+    "glyphs_source": "game/scripts/pp_font/pp_font.gml, pp_font_glyphs()",
+    "line_chars": 32,
+    "row_px": 8,
+    "rows_max": 30
+  },
+  "format": 1,
+  "frame": [
+    256,
+    240
+  ],
+  "kind": "credits",
+  "licences": [
+    {
+      "asset": "Press Start 2P, rasterised into spr_pp_font8 and the title wordmark",
+      "bytes": 4413,
+      "holder": "Copyright 2012 The Press Start 2P Project Authors",
+      "id": "ofl_pressstart2p",
+      "licence": "SIL Open Font License 1.1",
+      "repo_path": "knowledge/licences/PressStart2P-OFL.txt",
+      "required_line": "Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name \"Press Start 2P\". Licensed under the SIL Open Font License, Version 1.1.",
+      "reserved_name": "Press Start 2P",
+      "sha256": "705960c3281a5765ecc0b59bd4ed7ca59eed165748076bc2fc3e8fdbfeb944b0",
+      "source": "https://github.com/google/fonts/blob/main/ofl/pressstart2p/OFL.txt",
+      "text": "Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name \"Press Start 2P\".\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE."
+    },
+    {
+      "asset": "Street geometry derived from OpenStreetMap data",
+      "bytes": 0,
+      "holder": "(c) OpenStreetMap contributors",
+      "id": "odbl_openstreetmap",
+      "licence": "Open Database Licence (ODbL) 1.0",
+      "repo_path": "data/maps/southampton_sample.json",
+      "required_line": "(c) OpenStreetMap contributors, Open Database Licence (ODbL) 1.0, https://www.openstreetmap.org/copyright",
+      "reserved_name": "",
+      "sha256": "",
+      "source": "https://www.openstreetmap.org/copyright",
+      "text": "(c) OpenStreetMap contributors, Open Database Licence (ODbL) 1.0, https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "notes": "The credits roll (card CREDITS, FINAL-SCOPE 2026-11-03): a scroll drawn with spr_pp_font8, one ink, 77 glyphs, rows of at most 30 characters, centred. roll.sections are shared, roll.variants.<spare|kill> add the closing block about Percy and name the music cue (falls back to music_fallback when the cue is not registered). Meta model names are read from data/meta_bake.json and knowledge/MODELS-USED.md, never invented. The licence notices in licences and sources are data that must travel inside the build and are never drawn whole.",
+  "roll": {
+    "head_h": 18,
+    "hint_steps": 360,
+    "hold_steps": 300,
+    "lead_in_steps": 90,
+    "leave_steps": 45,
+    "line_h": 12,
+    "max_chars": 30,
+    "models": [
+      {
+        "display": "MUSE SPARK 1.3",
+        "model_id": "muse-spark-1.3"
+      },
+      {
+        "display": "MUSE IMAGE 1.0",
+        "model_id": "muse-image-1.0"
+      },
+      {
+        "display": "SAM 3.1",
+        "model_id": "sam-3.1"
+      }
+    ],
+    "music_fade_steps": 30,
+    "section_gap_rows": 2,
+    "sections": [
+      {
+        "id": "title",
+        "rows": [
+          {
+            "style": "title",
+            "text": "PRIMORDIAL PARADOX"
+          },
+          {
+            "style": "text",
+            "text": "A GAME BY NAYILINIST"
+          }
+        ]
+      },
+      {
+        "id": "hackathon",
+        "rows": [
+          {
+            "style": "text",
+            "text": "MADE FOR THE"
+          },
+          {
+            "style": "text",
+            "text": "META GLOBAL AI DEVELOPER"
+          },
+          {
+            "style": "text",
+            "text": "HACKATHON 2026"
+          }
+        ]
+      },
+      {
+        "id": "cast",
+        "rows": [
+          {
+            "style": "heading",
+            "text": "CAST"
+          },
+          {
+            "style": "text",
+            "text": "ZANDER"
+          },
+          {
+            "style": "text",
+            "text": "KONRAD"
+          },
+          {
+            "style": "text",
+            "text": "HADRIAN"
+          },
+          {
+            "style": "text",
+            "text": "PERCY"
+          },
+          {
+            "style": "text",
+            "text": "CAPTAIN MORGAN"
+          },
+          {
+            "style": "text",
+            "text": "AND THE HURRICANE"
+          }
+        ]
+      },
+      {
+        "id": "meta",
+        "rows": [
+          {
+            "style": "heading",
+            "text": "THE META MODELS"
+          },
+          {
+            "style": "text",
+            "text": "MUSE SPARK 1.3"
+          },
+          {
+            "style": "text",
+            "text": "the talk judge"
+          },
+          {
+            "style": "text",
+            "text": "and the art critic"
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "MUSE IMAGE 1.0"
+          },
+          {
+            "style": "text",
+            "text": "concept art"
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "SAM 3.1"
+          },
+          {
+            "style": "text",
+            "text": "cut the pictures out"
+          }
+        ]
+      },
+      {
+        "id": "crew",
+        "rows": [
+          {
+            "style": "heading",
+            "text": "THE BOTS"
+          },
+          {
+            "style": "text",
+            "text": "One human and a crew of"
+          },
+          {
+            "style": "text",
+            "text": "AI agents who drew, wrote,"
+          },
+          {
+            "style": "text",
+            "text": "composed, tested and checked"
+          },
+          {
+            "style": "text",
+            "text": "every single pixel."
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "None of them slept."
+          },
+          {
+            "style": "text",
+            "text": "All of them retried."
+          }
+        ]
+      },
+      {
+        "id": "nodes",
+        "rows": [
+          {
+            "style": "heading",
+            "text": "THE NODES"
+          },
+          {
+            "style": "text",
+            "text": "A desktop"
+          },
+          {
+            "style": "text",
+            "text": "A tiny single board computer"
+          },
+          {
+            "style": "text",
+            "text": "Cloud GPU notebooks"
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "Thank you for the cycles."
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "rows": [
+          {
+            "style": "heading",
+            "text": "ALSO THANKS TO"
+          },
+          {
+            "style": "text",
+            "text": "GAMEMAKER LTS2026"
+          },
+          {
+            "style": "text",
+            "text": "BY YOYO GAMES LTD"
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "PRESS START 2P"
+          },
+          {
+            "style": "text",
+            "text": "BY CODEMAN38"
+          },
+          {
+            "style": "text",
+            "text": "(c) 2012 THE PRESS START 2P"
+          },
+          {
+            "style": "text",
+            "text": "PROJECT AUTHORS"
+          },
+          {
+            "style": "text",
+            "text": "SIL OPEN FONT LICENCE 1.1"
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "MAP DATA"
+          },
+          {
+            "style": "text",
+            "text": "(c) OPENSTREETMAP"
+          },
+          {
+            "style": "text",
+            "text": "CONTRIBUTORS"
+          },
+          {
+            "style": "text",
+            "text": "OPEN DATABASE LICENCE 1.0"
+          },
+          {
+            "style": "text",
+            "text": "openstreetmap.org/copyright"
+          },
+          {
+            "style": "gap"
+          },
+          {
+            "style": "text",
+            "text": "MUSIC, ART AND CODE"
+          },
+          {
+            "style": "text",
+            "text": "ORIGINAL TO THIS PROJECT"
+          }
+        ]
+      }
+    ],
+    "skip_hold_steps": 30,
+    "speed": 0.5,
+    "variants": {
+      "kill": {
+        "closing": {
+          "id": "closing_kill",
+          "rows": [
+            {
+              "style": "heading",
+              "text": "THE STORM IS OVER"
+            },
+            {
+              "style": "text",
+              "text": "The wind has dropped."
+            },
+            {
+              "style": "text",
+              "text": "The sea is very quiet."
+            },
+            {
+              "style": "text",
+              "text": "Percy is gone."
+            },
+            {
+              "style": "text",
+              "text": "The tide remembers."
+            },
+            {
+              "style": "gap"
+            },
+            {
+              "style": "title",
+              "text": "THANK YOU FOR PLAYING"
+            }
+          ]
+        },
+        "music_cue": "PP-15a",
+        "music_fallback": "PP-01"
+      },
+      "spare": {
+        "closing": {
+          "id": "closing_spare",
+          "rows": [
+            {
+              "style": "heading",
+              "text": "THE STORM IS OVER"
+            },
+            {
+              "style": "text",
+              "text": "Percy is himself again."
+            },
+            {
+              "style": "text",
+              "text": "He joins the party."
+            },
+            {
+              "style": "text",
+              "text": "Zander has"
+            },
+            {
+              "style": "text",
+              "text": "a new friend."
+            },
+            {
+              "style": "text",
+              "text": "The sea sends its regards."
+            },
+            {
+              "style": "gap"
+            },
+            {
+              "style": "title",
+              "text": "THANK YOU FOR PLAYING"
+            }
+          ]
+        },
+        "music_cue": "PP-15b",
+        "music_fallback": "PP-01"
+      }
+    }
+  },
+  "sources": [
+    {
+      "holder": "Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net)",
+      "id": "ofl_pressstart2p",
+      "licence": "SIL Open Font License 1.1",
+      "note": "Both URLs in this block belong to the licence document, not to the build. One is where the text was read from; the other is the address the OFL text itself names as its home, so it travels inside the quoted text in licences[0].text. The quoted text is data, copied once and stored at repo_path under the sha256 that entry declares. No GML file names this file, so no code can hand either string to a network call, and the build fetches nothing.",
+      "repo_path": "knowledge/licences/PressStart2P-OFL.txt",
+      "serves": "licences[0], the Press Start 2P licence text",
+      "sha256": "705960c3281a5765ecc0b59bd4ed7ca59eed165748076bc2fc3e8fdbfeb944b0",
+      "url": "https://github.com/google/fonts/blob/main/ofl/pressstart2p/OFL.txt",
+      "urls_inside_the_quoted_text": [
+        "http://scripts.sil.org/OFL"
+      ]
+    },
+    {
+      "holder": "(c) OpenStreetMap contributors",
+      "id": "odbl_openstreetmap",
+      "licence": "Open Database Licence (ODbL) 1.0",
+      "note": "ODbL 1.0 obliges the copyright page address to appear in the attribution notice itself, so the same string is carried three times: as licences[1].required_line, as the place the notice was read from, and inside the notice text. Each copy is a credit line this licence requires the build to keep, not a callable address. The street geometry came from the Overpass download at data/maps/osm/southampton_town_quay.json, which records its own provenance.",
+      "repo_path": "data/maps/southampton_sample.json",
+      "serves": "licences[1], the map data attribution",
+      "url": "https://www.openstreetmap.org/copyright",
+      "urls_inside_the_required_notice": [
+        "https://www.openstreetmap.org/copyright"
+      ]
+    }
+  ]
+}

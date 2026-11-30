@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "I AM WRITING IT DOWN.",
+      "THE SHIP WAITS FOR A NAME."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:00Z",
+  "key": "cbcedbbf4594e53eddb9ace01bdf9cd3b7d1b3ebe9c1d26e23250033f05b0011",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 25,
+    "player_sha256": "5daafb2f4f6ef6ec31772bf7a7801bd17a76d51dea8ca987ef58a8ac2f850062",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

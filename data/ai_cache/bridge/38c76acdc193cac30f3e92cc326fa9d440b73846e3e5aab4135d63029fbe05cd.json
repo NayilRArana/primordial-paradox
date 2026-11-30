@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "IT IS COMING OVER THE RAIL",
+      "WHERE IS THE LIFEBOAT?"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:28Z",
+  "key": "38c76acdc193cac30f3e92cc326fa9d440b73846e3e5aab4135d63029fbe05cd",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 31,
+    "player_sha256": "fc3bae65c6048b50ffb6bbfb1bb52d74fb9d1963dd20a3ee1e35b685949850fe",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

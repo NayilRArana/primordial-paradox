@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "warm",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "SANDWICHES, EH? GOOD LAD."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:18Z",
+  "key": "2922b565bd905a61ad8b27a6a099a671ce19ac690fa959f0530a0d1a4b9ed726",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 26,
+    "player_sha256": "67dd85fc88ffda373fa2683fd47f1e79ebe0bcdfd025102c4c466fe994b06a35",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

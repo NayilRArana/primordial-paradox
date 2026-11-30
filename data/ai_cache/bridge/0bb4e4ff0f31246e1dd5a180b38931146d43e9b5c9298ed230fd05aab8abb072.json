@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "NAME FOR THE LEDGER.",
+      "THE SHIP SAILS SOON."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:49Z",
+  "key": "0bb4e4ff0f31246e1dd5a180b38931146d43e9b5c9298ed230fd05aab8abb072",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 23,
+    "player_sha256": "0b8fe8211039e59083120aa5f090b953a76ec7adafe4c375b8e2da47b779f5ce",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

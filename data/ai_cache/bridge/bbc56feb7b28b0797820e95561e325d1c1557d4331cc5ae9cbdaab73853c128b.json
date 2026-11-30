@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "RAIN. ALL NIGHT."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:06Z",
+  "key": "bbc56feb7b28b0797820e95561e325d1c1557d4331cc5ae9cbdaab73853c128b",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 25,
+    "player_sha256": "b2f49fa7ae272e0a39c4364e29f4eb1f953bfeb6e9ad4b301a39911097e12cff",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

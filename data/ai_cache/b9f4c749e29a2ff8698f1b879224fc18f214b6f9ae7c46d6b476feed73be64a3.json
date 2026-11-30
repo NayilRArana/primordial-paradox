@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b9f4c749e29a2ff8698f1b879224fc18f214b6f9ae7c46d6b476feed73be64a3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:24Z",
+  "request": {
+    "image_bytes": 1298,
+    "image_sha256": "dc5776a78caafba6d229f3ef86cc37ea7faf0683ea13dbccb6a65f941a5fead9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 8, \"read\": 5, \"charm\": 6, \"problems\": [\"Bottom 3 rows: purple/brown brick tiles repeat with high-frequency horizontal stripes that blend into muddy noise at NES scale, no clear ground plane separation\", \"Right edge black vertical building silhouette: solid black rectangle lacks any 8x8 tile detail, windows, or edge highlighting, reads as a rendering artifact rather than a structure\", \"Top sky region: white vertical dashed lines for stars are overly uniform and evenly spaced across the blue field, looks procedurally generated rather than hand-placed pixels\", \"Center blue rectangular band: two stacked flat blue blocks with a thin white dotted line create a featureless void with no horizon, windows, or parallax cues\", \"Top-left and top-center small black windows with blue panes: only 2-3 pixels wide silhouette detail is too small and low-contrast to identify as windows at a glance\"], \"best_feature\": \"High-contrast black roofline silhouette against the solid blue night sky with the small white pixel moon in the top-right corner\"}",
+    "usage": {
+      "completion_tokens": 402,
+      "completion_tokens_details": {
+        "reasoning_tokens": 170
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 712
+    }
+  }
+}

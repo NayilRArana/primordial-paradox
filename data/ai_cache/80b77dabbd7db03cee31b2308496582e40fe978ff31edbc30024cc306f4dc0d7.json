@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "80b77dabbd7db03cee31b2308496582e40fe978ff31edbc30024cc306f4dc0d7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:47Z",
+  "request": {
+    "image_bytes": 480,
+    "image_sha256": "b0167a311ef97cf27fd0d540e542a5ca75637a02dcf252f6433114822c5a9e69",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 2, \"read\": 3, \"charm\": 4, \"problems\": [\"Central vertical blue forms have smooth gradient glows and soft halo edges against black, which NES hardware cannot produce without anti-aliasing/dithering\", \"Each glowing pillar uses far more than 4 colors per 8x8 tile - continuous cyan to deep blue to white gradients in the middle columns\", \"Leftmost and rightmost pillars are muddy and unreadable, merging into black background with no clear silhouette or tile boundaries\", \"Repeated pillars are asymmetrical and blobby with uneven pixel edges, looking AI-generated rather than hand-pixeled to the 8x8 grid\", \"White highlight cores bleed across tile edges with no NES palette quantization, creating smooth bloom instead of flat 25-colour shading\"], \"best_feature\": \"Symmetrical vertical repetition gives a vague sense of rhythm/pillars despite the gradients\"}",
+    "usage": {
+      "completion_tokens": 290,
+      "completion_tokens_details": {
+        "reasoning_tokens": 93
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 569
+    }
+  }
+}

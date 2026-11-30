@@ -1,0 +1,26 @@
+FIGHT  pp_fight_v5_fight.mid          16 bars  22.86 s  notes  611  voices 8
+CALM   pp_fight_v5_calm.mid           16 bars  22.86 s  notes  351  voices 8
+STATES pp_fight_v5_states.mid         32 bars  45.71 s  notes  962  voices 8
+
+seam vrc6 pulse a   OK  fight bar 16 [(0, 480, 74), (480, 480, 74)]  calm bar 1 [(0, 480, 74), (480, 480, 74)]
+seam triangle       OK  fight bar 16 [(0, 1880, 50)]  calm bar 1 [(0, 1880, 50)]
+
+  calm bar  1  5 voices  dpcm, pulse 1, triangle, vrc6 pulse a, vrc6 saw
+  calm bar  2  6 voices  dpcm, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 saw
+  calm bar  3  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar  4  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar  5  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar  6  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar  7  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar  8  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar  9  7 voices  dpcm, noise, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 10  7 voices  dpcm, noise, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 11  7 voices  dpcm, noise, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 12  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 13  8 voices  dpcm, noise, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 14  7 voices  dpcm, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 15  7 voices  dpcm, pulse 1, pulse 2, triangle, vrc6 pulse a, vrc6 pulse b, vrc6 saw
+  calm bar 16  5 voices  dpcm, pulse 2, triangle, vrc6 pulse a, vrc6 saw
+
+voice limits, note lengths and the 8 voice ceiling: clean
+wrote pp_fight_v5_fight.mid, pp_fight_v5_calm.mid, pp_fight_v5_states.mid

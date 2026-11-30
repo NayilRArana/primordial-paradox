@@ -1,0 +1,44 @@
+{
+  "name": "spr_pp_ui_window",
+  "frame_w": 72,
+  "frame_h": 8,
+  "frames": 9,
+  "tiles": [
+    "tl",
+    "t",
+    "tr",
+    "l",
+    "c",
+    "r",
+    "bl",
+    "b",
+    "br"
+  ],
+  "tile_size": 8,
+  "layout": "row major: tl t tr l c r bl b br, 8x8 each",
+  "nine_slice": {
+    "corner": [
+      "tl",
+      "tr",
+      "bl",
+      "br"
+    ],
+    "edge": [
+      "t",
+      "b",
+      "l",
+      "r"
+    ],
+    "fill": [
+      "c"
+    ]
+  },
+  "role": "menu, dialogue, command and status window",
+  "colours": {
+    "outline": 15,
+    "rim": 48,
+    "fill": 2
+  },
+  "style": "B, late NES polish: 1 px ink outline all round, a white rim inside it on the top and left, a second ink pixel as the shadow on the right and bottom",
+  "rule": "3 colours plus the backdrop per 8x8 tile, transparent corner pixel"
+}

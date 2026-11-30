@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7f0298b9f7a1d7d2ff3004f8b8e4078a10e9d4c0180e0897be4abe847ba95505",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:53Z",
+  "request": {
+    "image_bytes": 927421,
+    "image_sha256": "ad2807afbf6b16e4c6818e4221d5943dd557c06ef81b1a4a935edca6c122ffd8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:78e9aec13608fbda:964 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"3/4 waist-up portrait on plain background in modern uniform, but not stocky/full-bearded and jacket is light grey not navy Royal Navy lieutenant uniform.\"}",
+    "usage": {
+      "completion_tokens": 195,
+      "completion_tokens_details": {
+        "reasoning_tokens": 131
+      },
+      "prompt_tokens": 1225,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1420
+    }
+  }
+}

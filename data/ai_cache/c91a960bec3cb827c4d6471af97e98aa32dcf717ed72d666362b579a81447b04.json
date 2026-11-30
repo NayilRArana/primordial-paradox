@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c91a960bec3cb827c4d6471af97e98aa32dcf717ed72d666362b579a81447b04",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:45Z",
+  "request": {
+    "image_bytes": 1583,
+    "image_sha256": "fab4518f5fca13569aa59e064e6511e7fabef658a63a153a5a7be0f3fb0c1826",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 2, \"charm\": 3, \"problems\": [\"Top-left 8x8 tile region: dense white/black noise with >4 colors per tile and no legible pattern, not a usable NES background tile\", \"Center large green rectangle: flat color void with no pixel detail, shading, or tile grid definition - unreadable as floor, wall, or object\", \"Right-edge mid-height yellow/white cluster: truncated, asymmetrical sprite fragment cut off by frame edge, no clear silhouette or facing direction\", \"Bottom-left green/black blocks: muddy high-contrast checker with no consistent 8x16 sprite borders, proportions do not read as stairs, platforms, or terrain\", \"Overall image: no coherent 8x8 grid alignment, edges between black and green regions are irregular and AI-generated looking rather than hand-pixeled tile seams\"], \"best_feature\": \"Flat black/green/white limited palette with hard pixel edges in the lower blocks gives a vaguely NES-blocky feel\"}",
+    "usage": {
+      "completion_tokens": 385,
+      "completion_tokens_details": {
+        "reasoning_tokens": 162
+      },
+      "prompt_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 669
+    }
+  }
+}

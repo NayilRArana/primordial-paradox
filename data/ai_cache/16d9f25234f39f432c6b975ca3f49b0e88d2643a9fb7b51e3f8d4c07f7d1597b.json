@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "16d9f25234f39f432c6b975ca3f49b0e88d2643a9fb7b51e3f8d4c07f7d1597b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:46Z",
+  "request": {
+    "image_bytes": 522,
+    "image_sha256": "c6f2589871d530d7faedc2ae7f648b558192d8ef5957e6c851f02a121c046f78",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 3, \"charm\": 5, \"problems\": [\"Center vertical columns are muddy and repetitive with no clear silhouette separation between the 5 red emblems\", \"Black background negative space between columns is unreadable as any object - no ground line, horizon, or tile boundary\", \"Red/orange/yellow shading in the emblem centers uses more than the NES 4-color-per-8x8-tile limit when combined with black outline, creating gradient-like banding\", \"Jagged diagonal edges on the red shapes show anti-aliased-looking intermediate orange pixels rather than clean 1-pixel NES steps\", \"Proportions and spacing are uniform and AI-generated looking - identical repeated motifs with no hand-placed variation, asymmetry, or character features\"], \"best_feature\": \"Bold flat red-on-black contrast with limited palette that reads as instantly NES-like in color feel\"}",
+    "usage": {
+      "completion_tokens": 387,
+      "completion_tokens_details": {
+        "reasoning_tokens": 193
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 666
+    }
+  }
+}

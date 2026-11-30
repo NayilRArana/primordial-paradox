@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "83a101488a0ff99dd86fdd51eb95ad63539f62e948caca4e0505983860e7c0dd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:50Z",
+  "request": {
+    "image_bytes": 171,
+    "image_sha256": "3492c437c709a3e34b7d9c1abac1978ff2bbc4e9cba892354f05aa760ef154c6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 6, \"charm\": 7, \"problems\": [\"Head/hat region top-center: mixed white, red, and green pixels in same 8x8 tile exceed the 4-color-per-tile limit and create a muddy, unreadable cluster at this scale\", \"Left and right mid-body edges: diagonal silhouette shows single-pixel stair-stepping inconsistent with hand-placed NES pixels, suggesting scaled AI generation rather than a clean 8x8 grid\", \"Center torso area: black and dark shading merges with the pure black background, losing the lower silhouette and making legs/feet indistinguishable from transparent\", \"Red accent pixels on upper body: isolated 1-2px red dots with no clear shape, reading as noise or compression artifacts rather than a deliberate charm/detail feature\", \"Overall proportions: oversized head/shoulder mass relative to narrow lower body makes the character type ambiguous - reads as mushroom, frog, and knight simultaneously\"], \"best_feature\": \"Flat, high-contrast black/white base with restrained red accent that gives it a bold NES silhouette readable even at small size\"}",
+    "usage": {
+      "completion_tokens": 445,
+      "completion_tokens_details": {
+        "reasoning_tokens": 205
+      },
+      "prompt_tokens": 276,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 721
+    }
+  }
+}

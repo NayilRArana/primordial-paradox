@@ -1,0 +1,50 @@
+{
+ "source": "assets/audio/pp_drive_v6/pp_drive_v6_stage2_par.mid",
+ "out": "assets/audio/pp_drive_v6/pp_drive_v6.mid",
+ "before": {
+  "CP-09": 1,
+  "CP-01": 1,
+  "total": 2,
+  "hard": 74
+ },
+ "after": {
+  "CP-09": 0,
+  "CP-01": 1,
+  "total": 1,
+  "hard": 72
+ },
+ "edits": [
+  {
+   "round": 1,
+   "rule": "CP-09",
+   "bar": 65,
+   "beat": 1.0,
+   "voice": "triangle",
+   "from": "E3",
+   "to": "G3",
+   "shift": 3,
+   "after": {
+    "CP-09": 0,
+    "CP-01": 1,
+    "total": 1,
+    "hard": 73
+   }
+  },
+  {
+   "round": 2,
+   "rule": "CP-01",
+   "bar": 81,
+   "beat": 1.0,
+   "voice": "pulse 1",
+   "from": "C5",
+   "to": "B4",
+   "shift": -1,
+   "after": {
+    "CP-09": 0,
+    "CP-01": 1,
+    "total": 1,
+    "hard": 72
+   }
+  }
+ ]
+}

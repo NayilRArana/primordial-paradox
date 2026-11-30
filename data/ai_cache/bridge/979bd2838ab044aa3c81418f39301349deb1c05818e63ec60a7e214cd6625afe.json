@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [
+      "mood_mapped"
+    ],
+    "source": "meta",
+    "text": [
+      "LONG ENOUGH TO KNOW RAIN.",
+      "IT COMES SOON, I THINK."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:21Z",
+  "key": "979bd2838ab044aa3c81418f39301349deb1c05818e63ec60a7e214cd6625afe",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 25,
+    "player_sha256": "52a8920d47f1e159830d603c05ea40dd742e8ee56f2ec4a8c3cf25b4ffe995f8",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

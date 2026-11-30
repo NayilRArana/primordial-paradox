@@ -1,0 +1,494 @@
+{
+  "format": 1,
+  "kind": "tile_classes",
+  "name": "wessex_court",
+  "sheet": "assets/tiles/wessex_court/wessex_court_tiles.png",
+  "columns": 16,
+  "card": "PP-INTRO (t_def3d8fc)",
+  "glyphs": {
+    "#": {
+      "name": "brick_wall",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "w": {
+      "name": "brick_window",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "D": {
+      "name": "entrance_door",
+      "solid": false,
+      "legend": "door",
+      "plane": "ground"
+    },
+    "^": {
+      "name": "roof",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "R": {
+      "name": "roof_ridge",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "e": {
+      "name": "eave",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "H": {
+      "name": "hedge",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "o": {
+      "name": "lawn",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    ":": {
+      "name": "pavement",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    ".": {
+      "name": "court_paving",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    ",": {
+      "name": "tarmac",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    "-": {
+      "name": "bay_line",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    "T": {
+      "name": "tree",
+      "solid": true,
+      "legend": "wall",
+      "plane": "above"
+    },
+    "L": {
+      "name": "lamp",
+      "solid": true,
+      "legend": "wall",
+      "plane": "above"
+    },
+    "S": {
+      "name": "sign_board",
+      "solid": true,
+      "legend": "wall",
+      "plane": "above"
+    },
+    "s": {
+      "name": "sign_post",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "b": {
+      "name": "bike_rack",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "n": {
+      "name": "bin",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "M": {
+      "name": "bin_store",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "x": {
+      "name": "planter",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "c": {
+      "name": "canopy",
+      "solid": false,
+      "legend": "floor",
+      "plane": "above"
+    },
+    "f": {
+      "name": "fence",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    }
+  },
+  "classes": {
+    "0": {
+      "index": 0,
+      "name": "hedge_1",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "1": {
+      "index": 1,
+      "name": "hedge_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "2": {
+      "index": 2,
+      "name": "fence_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "3": {
+      "index": 3,
+      "name": "roof_ridge_1",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "4": {
+      "index": 4,
+      "name": "roof_ridge_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "5": {
+      "index": 5,
+      "name": "pavement_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "6": {
+      "index": 6,
+      "name": "pavement_2",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "7": {
+      "index": 7,
+      "name": "lawn_2",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "8": {
+      "index": 8,
+      "name": "lawn_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "9": {
+      "index": 9,
+      "name": "lawn_1",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "a": {
+      "index": 10,
+      "name": "roof_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "b": {
+      "index": 11,
+      "name": "roof_1",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "c": {
+      "index": 12,
+      "name": "bin_store_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "d": {
+      "index": 13,
+      "name": "bin_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "e": {
+      "index": 14,
+      "name": "tree_1",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "above",
+      "under": -1,
+      "base": "lawn"
+    },
+    "f": {
+      "index": 15,
+      "name": "eave_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "g": {
+      "index": 16,
+      "name": "brick_wall_1",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "h": {
+      "index": 17,
+      "name": "brick_window_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "i": {
+      "index": 18,
+      "name": "brick_wall_2",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "j": {
+      "index": 19,
+      "name": "entrance_door_1",
+      "solid": false,
+      "walkable": true,
+      "trigger": true,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "k": {
+      "index": 20,
+      "name": "brick_window_1",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "l": {
+      "index": 21,
+      "name": "brick_wall_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "m": {
+      "index": 22,
+      "name": "court_paving_2",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "n": {
+      "index": 23,
+      "name": "court_paving_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "o": {
+      "index": 24,
+      "name": "sign_board_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "above",
+      "under": -1,
+      "base": "court_paving"
+    },
+    "p": {
+      "index": 25,
+      "name": "canopy_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "above",
+      "under": -1,
+      "base": "court_paving"
+    },
+    "q": {
+      "index": 26,
+      "name": "bike_rack_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "r": {
+      "index": 27,
+      "name": "court_paving_1",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "s": {
+      "index": 28,
+      "name": "sign_post_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "t": {
+      "index": 29,
+      "name": "lamp_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "above",
+      "under": -1,
+      "base": "lawn"
+    },
+    "u": {
+      "index": 30,
+      "name": "tree_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "above",
+      "under": -1,
+      "base": "lawn"
+    },
+    "v": {
+      "index": 31,
+      "name": "bay_line_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "w": {
+      "index": 32,
+      "name": "tarmac_2",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "x": {
+      "index": 33,
+      "name": "tarmac_1",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "y": {
+      "index": 34,
+      "name": "tarmac_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    }
+  }
+}

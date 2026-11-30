@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "33b785fed7a8b344640b7882442a8856659ed74e1ada1e64726e63557456d2ed",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:48Z",
+  "request": {
+    "image_bytes": 1010220,
+    "image_sha256": "7d504a2593b8b6a83b71ca8e78bd77a1bb1d32e5dc09de15f5f6b829a240f212",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:def71e867bfc0761:958 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Beach background not plain, uniform is light shirt not navy jacket, and weapon is not a clearly visible trident.\"}",
+    "usage": {
+      "completion_tokens": 387,
+      "completion_tokens_details": {
+        "reasoning_tokens": 331
+      },
+      "prompt_tokens": 1224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1611
+    }
+  }
+}

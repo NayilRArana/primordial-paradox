@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3b047f43efe45906c31bbe374fcdf3f635172f58bb01ac26d88f6c398e7306da",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:54Z",
+  "request": {
+    "image_bytes": 311,
+    "image_sha256": "40e816e162212fbc65603de0318a7c09bf21bc67fbcf6b883de820e0f4aefea7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 1, \"read\": 1, \"charm\": 2, \"problems\": [\"Entire blue forms show soft gradient glow and anti-aliased feathered edges, impossible with flat NES palette and no gradients\", \"Blue shapes use many intermediate cyan shades in a single small area, exceeding NES limit of 4 colors per 8x8 tile including transparency\", \"No discernible pixel grid or 8x8 tile structure; edges are smooth and blobby rather than pixel-perfect stepped\", \"Unreadable silhouette in center - black negative space dominates and no identifiable character, object, or background feature can be distinguished at a glance\", \"Top and bottom blue clusters look AI-generated as abstract blobs rather than hand-pixeled sprite features, with no consistent shading or outline\"], \"best_feature\": \"High contrast between black background and bright blue suggests a deliberate limited palette, but execution is unreadable\"}",
+    "usage": {
+      "completion_tokens": 320,
+      "completion_tokens_details": {
+        "reasoning_tokens": 124
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 597
+    }
+  }
+}

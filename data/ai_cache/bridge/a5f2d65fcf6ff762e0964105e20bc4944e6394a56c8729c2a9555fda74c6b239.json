@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "PERCY. SPELLING, PLEASE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:56Z",
+  "key": "a5f2d65fcf6ff762e0964105e20bc4944e6394a56c8729c2a9555fda74c6b239",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 14,
+    "player_sha256": "4174ffc8539f727cd346820f658eea930d6dc7b61b49621c8180ed5b2677e15a",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

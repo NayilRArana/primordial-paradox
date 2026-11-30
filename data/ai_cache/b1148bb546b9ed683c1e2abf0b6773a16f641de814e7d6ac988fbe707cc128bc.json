@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b1148bb546b9ed683c1e2abf0b6773a16f641de814e7d6ac988fbe707cc128bc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:02:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:56ec2bb274ba8c8f:1708 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"name\": \"Uriel / Ouranos (NPC)\", \"overworld_prompt\": \"Painterly semi-realistic waist-up portrait, 3/4 view, ageless ethereal man, tall slender build, flowing silver-white hair, calm starlit eyes, wearing modern charcoal turtleneck and dark blazer, plain light-grey background, soft lighting, NES RPG concept art\", \"god_form_prompt\": \"Painterly semi-realistic waist-up portrait, 3/4 view, Ouranos primordial sky god, ageless ethereal man, silver-white hair, starfield eyes, modern dark turtleneck with subtle cosmos cloak, holding glowing celestial spear, faint sky aura, plain background, NES RPG concept art\", \"battle_prompt\": \"Painterly semi-realistic side view facing right, full battle pose, Ouranos sky god, silver-white hair, modern jacket and trousers, prominent glowing celestial spear raised, subtle cosmic wind aura, plain background, NES RPG concept art\", \"negative_prompt\": \"ancient armor, Greek armor, bronze armor, helmet, laurel wreath, toga, ancient Greek clothing, chibi, pixel art, blurry, extra limbs, deformed hands, text, watermark, busy background, modern weapons, gun\", \"review_checklist\": [\"1. Is the character waist-up (or full battle pose for battle_prompt) in 3/4 view / side view facing right, on a plain background? YES / NO\", \"2. Does the character wear NORMAL modern clothes with NO ancient armor, toga, helmet, or Greek clothing? YES / NO\", \"3. Is the character an ageless, tall, ethereal man with flowing silver-white hair and a cosmic/sky presence? YES / NO\", \"4. In god_form and battle prompts, is the glowing celestial spear clearly visible and prominent, with only a subtle aura? YES / NO\", \"5. Is the style painterly and semi-realistic with no chibi proportions, pixelation, text, watermark, or extra limbs? YES / NO\"]}",
+    "usage": {
+      "completion_tokens": 708,
+      "completion_tokens_details": {
+        "reasoning_tokens": 282
+      },
+      "prompt_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1099
+    }
+  }
+}

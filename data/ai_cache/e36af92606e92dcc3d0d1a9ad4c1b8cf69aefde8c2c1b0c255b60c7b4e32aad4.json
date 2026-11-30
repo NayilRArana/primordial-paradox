@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e36af92606e92dcc3d0d1a9ad4c1b8cf69aefde8c2c1b0c255b60c7b4e32aad4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:48Z",
+  "request": {
+    "image_bytes": 984,
+    "image_sha256": "d48415b6bc45a51f73999f7110262091ff84fbe8b220550144bb69a2322e0579",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 8, \"read\": 9, \"charm\": 4, \"problems\": [\"Entire image is monochrome black-on-white: uses only 2 of the 25 NES colours and no 3-colour / 4-colour background palette groups, so it reads as a ROM font dump rather than an in-game RPG sprite/background\", \"Punctuation cluster at left - ! \\\" # $ % & ' ( ) * + , - . / - - glyphs are narrow, low-contrast and at small size visually merge into a single striped band with no spacing or accent colour to separate them\", \"Lowercase letters in the right third - a through z - have almost identical 8x8 silhouettes with no ascender/descender emphasis beyond a few letters, making e/c/o/s and m/n/u hard to distinguish at a glance\", \"No shading, highlight, or secondary colour anywhere: every glyph is flat 1-bit, so letters lack the NES tile attribute variety (solid, outline, highlight) used for charm and depth in real NES text\", \"AI/font-dump uniformity: perfectly consistent stroke weight, baseline, and tile alignment across all 95 printable characters, with zero hand-pixeled irregularity, kerning variation, or RPG-specific icon silhouettes\"], \"best_feature\": \"Clean, pixel-perfect 8x8 printable ASCII glyph set in a strict grid - instantly readable as an NES tile font sheet\"}",
+    "usage": {
+      "completion_tokens": 482,
+      "completion_tokens_details": {
+        "reasoning_tokens": 172
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 778
+    }
+  }
+}

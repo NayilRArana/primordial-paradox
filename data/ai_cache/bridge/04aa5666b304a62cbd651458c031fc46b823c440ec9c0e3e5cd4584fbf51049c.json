@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "YES. NAME AND PASS."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:57Z",
+  "key": "04aa5666b304a62cbd651458c031fc46b823c440ec9c0e3e5cd4584fbf51049c",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 22,
+    "player_sha256": "dc5abdbc8d7329a3204bda59d5497d0926b30f52dd0359248a7914b2da59ebbe",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

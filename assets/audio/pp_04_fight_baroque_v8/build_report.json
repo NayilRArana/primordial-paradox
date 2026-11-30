@@ -1,0 +1,32 @@
+{
+ "delivered_ogg": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbtp": -0.6
+ },
+ "files": [
+  "pp_04_fight_baroque_v8.mid",
+  "pp_04_fight_baroque_v8.wav",
+  "pp_04_fight_baroque_v8_master.wav",
+  "pp_04_fight_baroque_v8.ogg",
+  "pp_04_fight_baroque_v8.mp3"
+ ],
+ "humanize": false,
+ "loudness_before": {
+  "integrated_lufs": -15.7,
+  "true_peak_dbtp": -0.7
+ },
+ "render_stdout": [
+  "  duration 22.857 s | peak 29203 (-1.00 dBFS) | rms 6685.4 (-13.81 dBFS)",
+  "  loop 16 bars | 1008000 samples | seam sample difference 0 | edge peak head 2283 tail 894",
+  "  voices: dpcm=dpcm, noise=noise, pulse1=pulse 1, pulse2=pulse 2, triangle=triangle",
+  "  renderer: v2 | limiter: soft (knee 0.80) | peak target -1.0 dBFS",
+  "  mp3: D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_04_fight_baroque_v8\\pp_04_fight_baroque_v8.mp3",
+  "  loop json: D:\\AI Agent Automations\\Shared\\projects\\primordial-paradox\\assets\\audio\\pp_04_fight_baroque_v8\\pp_04_fight_baroque_v8_loop.json"
+ ],
+ "rendered_from": "pp_04_fight_baroque_v8.mid",
+ "source_score": "assets\\audio\\pp_04_fight_baroque_v7\\pp_04_fight_baroque_v7.mid",
+ "target": {
+  "ceiling_dbtp": -1.0,
+  "integrated_lufs": -14.0
+ }
+}

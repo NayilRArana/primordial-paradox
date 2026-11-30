@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "41adbd8df0947d833e3caa4dbc52ceec7180c9b4d8910b82d0d55ec0c13a17a4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:30Z",
+  "request": {
+    "image_bytes": 3732,
+    "image_sha256": "f1337889f080a78ec922249a468fa4829529f9378426abc7ebc108359eb5a85d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 7, \"charm\": 8, \"problems\": [\"Sky horizon band in center-right: long horizontal gradient of purples/pinks/oranges transitioning by 1px rows reads as a gradient, not flat NES solid-color tiles, though banded\", \"Center midground tower/boat silhouette: black mass behind lamppost with overlapping mast, hull, and rigging at 1-2px creates muddy unreadable area with no clear shape separation\", \"Right-side ship rigging and mast diagonals: thin diagonal lines alternate black/white in a way that looks anti-aliased/dithered rather than clean 8x8 hand-pixeled edges\", \"Bottom foreground brick wall: ~80% of frame is identically repeated grey brick 8x8 tiles with only sparse black dots, too uniform and empty, and brick mortar lines create flat tiling AI-pattern feel\", \"Roof tiles on left orange building and center blue building: windows, doors, and roof bricks are perfect repeated copies with no per-tile variation or pixel-level imperfection, plus center blue roof section has window-black pixels violating clean 4-color tile readability\"], \"best_feature\": \"Sunset palette contrast between warm orange/blue rooftops and cool purple sky with white star speckles gives strong NES-era RPG town-at-dusk charm and clear skyline silhouette\"}",
+    "usage": {
+      "completion_tokens": 508,
+      "completion_tokens_details": {
+        "reasoning_tokens": 218
+      },
+      "prompt_tokens": 328,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 836
+    }
+  }
+}

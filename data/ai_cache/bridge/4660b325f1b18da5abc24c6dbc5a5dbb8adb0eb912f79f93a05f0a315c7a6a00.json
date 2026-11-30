@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [
+      "mood_mapped"
+    ],
+    "source": "meta",
+    "text": [
+      "JUST MY COAT AND A LEAFLET."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:24Z",
+  "key": "4660b325f1b18da5abc24c6dbc5a5dbb8adb0eb912f79f93a05f0a315c7a6a00",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 22,
+    "player_sha256": "027badea7e24dc612046be3dd5da7c242b7c7c9a687cfef9aed3cf5582eaabb3",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

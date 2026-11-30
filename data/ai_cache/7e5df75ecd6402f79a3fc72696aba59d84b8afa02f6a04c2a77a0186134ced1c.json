@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7e5df75ecd6402f79a3fc72696aba59d84b8afa02f6a04c2a77a0186134ced1c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:58Z",
+  "request": {
+    "image_bytes": 1517,
+    "image_sha256": "b4155c1bebe4bb943b07674b5ce086b1dd0e82a992814514e604f435ae4a11f6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 9, \"read\": 9, \"charm\": 8, \"problems\": [\"The item held in the right hand of each figure (roughly x=36-40) is a muddy, unreadable tan/brown blob - silhouette doesn't read as a specific object\", \"The eye region / black visor band across the face merges with the eyebrows, making facial expression ambiguous at small size\", \"The sparkle/star pixels beside the middle and right figures appear as isolated single white pixels that read as noise rather than intentional effects\", \"The hands are merged into the sleeves with no finger separation, slightly weakening readability of the pose\", \"The shoes are only 2-3 pixels tall and blend into the blue trousers, giving slightly stubby proportions for the legs\"], \"best_feature\": \"The crisp white sailor cap with black band - instantly readable silhouette using only 3 flat colors\"}",
+    "usage": {
+      "completion_tokens": 332,
+      "completion_tokens_details": {
+        "reasoning_tokens": 136
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 627
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "kind": "flags",
+  "flags": [
+    "s1_reply_thanks",
+    "s1_reply_average",
+    "s1_reply_snacks",
+    "s1_anger_swallowed",
+    "has_dads_good_knife",
+    "s2_reply_offer",
+    "s2_reply_keep",
+    "s3_reply_home",
+    "s3_reply_rain",
+    "s3_gameplay_ready"
+  ]
+}

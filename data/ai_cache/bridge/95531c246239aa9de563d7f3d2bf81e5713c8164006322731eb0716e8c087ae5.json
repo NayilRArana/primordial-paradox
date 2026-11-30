@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "NOT EMBER.",
+      "NAVY SAILOR. ON WATCH."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-27T22:45:23Z",
+  "key": "95531c246239aa9de563d7f3d2bf81e5713c8164006322731eb0716e8c087ae5",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "navy_sailor",
+    "player_chars": 25,
+    "player_sha256": "7624439284edbca5bf43e081b8181259cdf453996af6f210367808a4374b6ef6",
+    "scene": "fight"
+  },
+  "source": "meta"
+}

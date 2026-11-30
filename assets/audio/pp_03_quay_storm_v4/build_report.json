@@ -1,0 +1,133 @@
+{
+ "audio_key_top3": [
+  [
+   0.726,
+   "A major"
+  ],
+  [
+   0.709,
+   "A minor"
+  ],
+  [
+   0.593,
+   "E major"
+  ]
+ ],
+ "audio_tempo": {
+  "full_band": {
+   "bar_seconds": 1.4997,
+   "bpm": 160.03,
+   "peak_autocorr": 0.791
+  },
+  "kick_band": {
+   "bar_seconds": 1.4995,
+   "bpm": 160.06,
+   "peak_autocorr": 0.619
+  }
+ },
+ "bars": 32,
+ "beats_per_bar": 4,
+ "bpm": 160,
+ "cue_gate": {
+  "exit": 0,
+  "stdout": "assets/audio/pp_03_quay_storm_v4/pp_03_quay_storm_v4.mid: PASS"
+ },
+ "cue_gate_summary": [
+  "G1 CP-01 raw clashes on a strong beat: 0   G2 CP-09 parallel perfect intervals: 0",
+  "state: PASS   0 raw clashes on a strong beat and 0 parallel perfect fifths or octaves between the outer voices"
+ ],
+ "declared_key": "A minor",
+ "delivered": {
+  "loudness": {
+   "integrated_lufs": -14.07,
+   "lra_lu": 3.6,
+   "offset": 0.25,
+   "threshold": -24.07,
+   "true_peak_dbtp": -1.01
+  },
+  "mean_volume_db": -11.9,
+  "samples": 2116800,
+  "seconds": 48.0
+ },
+ "loop_samples": 2116800,
+ "master_attempts": [
+  {
+   "dbtp": -1.12,
+   "gain_db": 0.0,
+   "limit_db": -1.9,
+   "lufs": -17.4
+  },
+  {
+   "dbtp": -0.38,
+   "gain_db": 3.4,
+   "limit_db": -1.9,
+   "lufs": -14.44
+  },
+  {
+   "dbtp": -0.9,
+   "gain_db": 3.84,
+   "limit_db": -2.67,
+   "lufs": -14.42
+  },
+  {
+   "dbtp": -1.23,
+   "gain_db": 4.26,
+   "limit_db": -2.92,
+   "lufs": -14.31
+  },
+  {
+   "dbtp": -1.17,
+   "gain_db": 4.57,
+   "limit_db": -2.92,
+   "lufs": -14.15
+  },
+  {
+   "dbtp": -1.01,
+   "gain_db": 4.72,
+   "limit_db": -2.92,
+   "lufs": -14.07
+  }
+ ],
+ "midi_key_top3": [
+  [
+   0.819,
+   "A minor"
+  ],
+  [
+   0.817,
+   "A major"
+  ],
+  [
+   0.474,
+   "E major"
+  ]
+ ],
+ "notes": {
+  "dpcm": 184,
+  "noise": 448,
+  "pulse 1": 400,
+  "pulse 2": 0,
+  "triangle": 201,
+  "vrc6 pulse a": 204,
+  "vrc6 pulse b": 53,
+  "vrc6 saw": 56
+ },
+ "periodicity_max_abs_diff_first_second": 0.0,
+ "periodicity_max_abs_diff_whole": 0.0,
+ "periodicity_rms_diff_db": -180.0,
+ "periodicity_share_samples_differing": 0.0,
+ "seam": {
+  "body_rms_dbfs": -11.93,
+  "head_rms_dbfs": -9.83,
+  "loop_end_sample": 2116800,
+  "loop_seconds": 48.0,
+  "loop_start_sample": 0,
+  "seam_level_delta_db": -0.52,
+  "step_reference_dbfs": -8.15,
+  "tail_rms_dbfs": -12.45,
+  "verdict": "clean",
+  "wrap_jump_dbfs": -35.51
+ },
+ "slug": "pp_03_quay_storm_v4",
+ "title": "Harbor Storm (take D)"
+}

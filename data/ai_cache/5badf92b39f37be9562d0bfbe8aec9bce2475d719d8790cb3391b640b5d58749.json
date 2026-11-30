@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5badf92b39f37be9562d0bfbe8aec9bce2475d719d8790cb3391b640b5d58749",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:53Z",
+  "request": {
+    "image_bytes": 447,
+    "image_sha256": "558303ae9b984df6f41d86ee148b8cc6bfab90947e6feafef16f843be21b2e1e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 7, \"read\": 3, \"charm\": 4, \"problems\": [\"All 8 figures in the horizontal row are near-identical copies - no per-sprite variation a hand-pixeled NES RPG would use for characters, enemies, or tile borders\", \"Top of heads / crowns at y~5-12px merge into a single continuous white band, no 1px separation between adjacent sprites, making individual silhouettes unreadable\", \"Eyes/faces in the centre figures (3rd-6th from left) are just 2-3px white blobs with black negative space - no mouth, nose, or expression pixels, looks AI / font-generated rather than hand-pixeled\", \"Bottom feet / bases at y~28-32px are flat white rectangles with no shading, outline, or ground shadow - no 25-colour NES palette usage, only 2 colours total, wasting the 4-colour-per-tile limit\", \"No background tiles, props, or 8x8 grid structure visible - pure white-on-black strip reads as a text/logo banner, not a 256x240 NES sprite or background scene\"], \"best_feature\": \"Stark high-contrast white silhouettes on black with pixel-perfect, gradient-free edges - authentically 1-bit and instantly legible as a shape even if the subject is unclear\"}",
+    "usage": {
+      "completion_tokens": 541,
+      "completion_tokens_details": {
+        "reasoning_tokens": 245
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 820
+    }
+  }
+}

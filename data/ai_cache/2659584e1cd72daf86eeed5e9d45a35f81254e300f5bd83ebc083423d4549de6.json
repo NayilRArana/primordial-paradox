@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2659584e1cd72daf86eeed5e9d45a35f81254e300f5bd83ebc083423d4549de6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T04:59:50Z",
+  "request": {
+    "image_bytes": 607,
+    "image_sha256": "c30b70cdbf7fbc33f94668622dba1c02831223f5afe4f6af2d3628260526744f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 6, \"read\": 3, \"charm\": 4, \"problems\": [\"White glyphs/sprites in center row have inconsistent 8x8 alignment and varying heights, breaking the 8x8 pixel grid\", \"White-on-blue letterforms in leftmost and rightmost tiles are muddy and unreadable at a glance, no clear silhouette separation\", \"Several sprites show grey/blue anti-aliased transition pixels around white edges, not flat NES palette edges\", \"Small dark dots/features inside white sprites create >4 colors per tile impression and look AI-merged rather than hand-pixeled\", \"Proportions of repeated figures vary tile-to-tile, suggesting copy artifacts not intentional sprite design\"], \"best_feature\": \"Flat solid blue background with limited white palette is palette-authentic and NES-like\"}",
+    "usage": {
+      "completion_tokens": 294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 119
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 573
+    }
+  }
+}

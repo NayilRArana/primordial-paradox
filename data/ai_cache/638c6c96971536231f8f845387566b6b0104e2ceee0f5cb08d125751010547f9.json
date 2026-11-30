@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "638c6c96971536231f8f845387566b6b0104e2ceee0f5cb08d125751010547f9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:05Z",
+  "request": {
+    "image_bytes": 252,
+    "image_sha256": "d10210e6919a5b73d063f2cdaf95f10774aa4f565b97f23f80adfaee2019cb3b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 4, \"read\": 6, \"charm\": 5, \"problems\": [\"Central face/skin region (approx. center 8x8 tiles) shows soft, gradient-like shading and anti-aliased edges between beige, pink, and tan tones - NES flat shading with no anti-aliasing cannot produce this\", \"Green cap/hood area at top contains 5-6 distinct greens/teals in a single 16x16 region, exceeding the 4-colors-per-tile (including transparent) NES limit and creating a muddy, non-dithered gradient effect\", \"Dark outline around torso and arms is inconsistent in thickness (1px in places, 2-3px and blurred in others), especially at the lower blue garment edges, giving an AI-generated, non-pixel-perfect look rather than hand-pixeled 8x8 grid alignment\", \"Eyes and facial features in the center are only 1-2 pixels with low contrast against the skin tone, making the face unreadable at normal NES resolution and lacking a clear silhouette separation\", \"Proportions are off for an NES RPG sprite: oversized head relative to a compressed, triangular body, with no clear legs/feet separation in the bottom blue region, making character type ambiguous at a glance\"], \"best_feature\": \"High-contrast green hat against dark background creates a recognizable silhouette and a charming, limited-palette focal point despite shading issues\"}",
+    "usage": {
+      "completion_tokens": 411,
+      "completion_tokens_details": {
+        "reasoning_tokens": 108
+      },
+      "prompt_tokens": 275,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 686
+    }
+  }
+}

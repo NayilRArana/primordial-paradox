@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "soften",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "THE WATCH IS LONG.",
+      "THE RAIN DOES NOT HELP."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:13Z",
+  "key": "2372e7672f6e0886344e861c961421c6099d9a826be39179ab47ddc718fe9a01",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 33,
+    "player_sha256": "329521c02562ef80ac31b0cb4971ea6421d47297bea500c29a2629f6aed503da",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

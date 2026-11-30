@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "30aea87990f1a7dc0259eb5c74bd4a3f9224ea893dffb0660402d1ddfc1de230",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:47:06Z",
+  "request": {
+    "image_bytes": 831489,
+    "image_sha256": "83437bba7b2d8e26377fad8c9e6c927c38f73a611f810ecf282b188545a94cba",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:77d85f649857b0fb:896 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"NO\", \"NO\"], \"note\": \"Woman instead of young man, no earbuds, bolt is large electric burst, and watermark text is present.\"}",
+    "usage": {
+      "completion_tokens": 205,
+      "completion_tokens_details": {
+        "reasoning_tokens": 150
+      },
+      "prompt_tokens": 1206,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1411
+    }
+  }
+}

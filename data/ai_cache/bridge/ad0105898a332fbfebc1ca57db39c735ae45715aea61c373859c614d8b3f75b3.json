@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "WHAT NAME?",
+      "SAY IT CLEAR."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:48Z",
+  "key": "ad0105898a332fbfebc1ca57db39c735ae45715aea61c373859c614d8b3f75b3",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 19,
+    "player_sha256": "1310d82eedf13f8469408cd9bea4bf183487583d39d090a2d2952cb1b6752ad9",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

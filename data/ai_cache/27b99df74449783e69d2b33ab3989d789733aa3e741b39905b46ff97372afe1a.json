@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "27b99df74449783e69d2b33ab3989d789733aa3e741b39905b46ff97372afe1a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:14Z",
+  "request": {
+    "image_bytes": 579,
+    "image_sha256": "7f21b0129a024facf2bab7aef70eebd2089c9419bd8e0b747818bd129662ad8d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 3, \"read\": 4, \"charm\": 5, \"problems\": [\"Anti-aliased soft edges on all blue diamond/crystal sprites, especially the highlights, instead of crisp 1-pixel NES edges\", \"Gradient shading from white highlights to cyan to dark blue within each sprite, which NES flat shading and 25-colour palette cannot produce\", \"Far more than 4 colours per 8x8 tile in the central and lower-right sprites, with intermediate blue/cyan values between palette colours\", \"Repeated identical AI-looking crystal blobs scattered across the frame with no ground, tile context, or readable spatial relationship\", \"Muddy dark-blue midtones on the lower-left sprite merging into the black background, losing silhouette contrast\"], \"best_feature\": \"The basic faceted diamond silhouette is recognizable and has a sparkly RPG item/sprite feel despite the inauthentic rendering\"}",
+    "usage": {
+      "completion_tokens": 318,
+      "completion_tokens_details": {
+        "reasoning_tokens": 124
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 595
+    }
+  }
+}

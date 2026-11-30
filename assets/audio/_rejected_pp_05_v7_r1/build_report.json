@@ -1,0 +1,121 @@
+{
+ "audio_key_top3": [
+  [
+   0.669,
+   "A minor"
+  ],
+  [
+   0.539,
+   "E minor"
+  ],
+  [
+   0.513,
+   "C major"
+  ]
+ ],
+ "audio_tempo": {
+  "full_band": {
+   "bar_seconds": 1.875,
+   "bpm": 128.0,
+   "peak_autocorr": 0.853
+  },
+  "kick_band": {
+   "bar_seconds": 1.875,
+   "bpm": 128.0,
+   "peak_autocorr": 0.522
+  }
+ },
+ "bars": 32,
+ "beats_per_bar": 4,
+ "bpm": 128,
+ "cue_gate": {
+  "exit": 0,
+  "stdout": "assets/audio/pp_05_small_ship_v7/pp_05_small_ship_v7.mid: PASS"
+ },
+ "cue_gate_summary": [
+  "G1 CP-01 raw clashes on a strong beat: 0   G2 CP-09 parallel perfect intervals: 0",
+  "state: PASS   0 raw clashes on a strong beat and 0 parallel perfect fifths or octaves between the outer voices"
+ ],
+ "declared_key": "A minor",
+ "delivered": {
+  "loudness": {
+   "integrated_lufs": -14.06,
+   "lra_lu": 2.0,
+   "offset": -0.24,
+   "threshold": -24.06,
+   "true_peak_dbtp": -1.01
+  },
+  "mean_volume_db": -12.0,
+  "samples": 2646000,
+  "seconds": 60.0
+ },
+ "loop_samples": 2646000,
+ "master_attempts": [
+  {
+   "dbtp": -1.8,
+   "gain_db": 0.0,
+   "limit_db": -1.9,
+   "lufs": -17.89
+  },
+  {
+   "dbtp": -0.87,
+   "gain_db": 3.89,
+   "limit_db": -1.9,
+   "lufs": -14.19
+  },
+  {
+   "dbtp": -0.91,
+   "gain_db": 4.08,
+   "limit_db": -2.18,
+   "lufs": -14.08
+  },
+  {
+   "dbtp": -1.01,
+   "gain_db": 4.16,
+   "limit_db": -2.42,
+   "lufs": -14.06
+  }
+ ],
+ "midi_key_top3": [
+  [
+   0.909,
+   "A minor"
+  ],
+  [
+   0.585,
+   "A major"
+  ],
+  [
+   0.531,
+   "C major"
+  ]
+ ],
+ "notes": {
+  "dpcm": 128,
+  "noise": 392,
+  "pulse 1": 176,
+  "pulse 2": 4,
+  "triangle": 64,
+  "vrc6 pulse a": 144,
+  "vrc6 pulse b": 76,
+  "vrc6 saw": 32
+ },
+ "periodicity_max_abs_diff_first_second": 0.0,
+ "periodicity_max_abs_diff_whole": 0.0,
+ "periodicity_rms_diff_db": -180.0,
+ "periodicity_share_samples_differing": 0.0,
+ "seam": {
+  "body_rms_dbfs": -11.98,
+  "head_rms_dbfs": -9.97,
+  "loop_end_sample": 2646000,
+  "loop_seconds": 60.0,
+  "loop_start_sample": 0,
+  "seam_level_delta_db": -1.1,
+  "step_reference_dbfs": -9.25,
+  "tail_rms_dbfs": -13.08,
+  "verdict": "clean",
+  "wrap_jump_dbfs": -37.28
+ },
+ "slug": "pp_05_small_ship_v7",
+ "title": "Small Ship (take E)"
+}

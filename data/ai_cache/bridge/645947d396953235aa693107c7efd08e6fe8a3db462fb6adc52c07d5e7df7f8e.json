@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "LIST? SHOW ME THE CLIPBOARD."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:08Z",
+  "key": "645947d396953235aa693107c7efd08e6fe8a3db462fb6adc52c07d5e7df7f8e",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 22,
+    "player_sha256": "48f086fae817680a3fcc71202d5e2ada3cc981eb09e2ce17c3bf81b68e86c44f",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9993ac1476187ef06298b0206503464de21051b67d0b0339ce491063f4f97433",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:32Z",
+  "request": {
+    "image_bytes": 2940,
+    "image_sha256": "0682b3d82d9858530431d210789729b51fc464008516919caaa4e20d5a43a1e3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 8, \"read\": 6, \"charm\": 7, \"problems\": [\"Top-right crane/antenna above the railing: diagonal supports are 1-pixel stair-stepped lines with light blue/white alternating pixels that read as anti-aliased and will shimmer/muddy at NES scroll speed\", \"Life preservers on left wall (three circles, bottom two red/white): each 8x8 tile uses black outline + white + red + grey shading = 4+ colors with the surrounding grey wall, exceeding the 4-color-per-tile limit and looking AI-blended rather than hand-pixeled\", \"Center deck railing: vertical posts and horizontal rail are 1-pixel lines against the busy striped blue sky/water background, creating low contrast and a muddy, unreadable band across the middle-right of the image\", \"Small grey 'T' shape hanging below the railing center-bottom: no identifiable object - reads as a corrupt tile or leftover sprite, not a hand-placed NES prop\", \"Top-left red block with white stripe: straight rectangular silhouette with no outline, shading, or tile variation vs. the detailed grey brickwork below, looks like a placeholder/non-NES sprite pasted in\"], \"best_feature\": \"Crescent moon and starfield in the top black sky band - clean, flat, high-contrast pixel work that is instantly NES-authentic\"}",
+    "usage": {
+      "completion_tokens": 492,
+      "completion_tokens_details": {
+        "reasoning_tokens": 193
+      },
+      "prompt_tokens": 328,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 820
+    }
+  }
+}

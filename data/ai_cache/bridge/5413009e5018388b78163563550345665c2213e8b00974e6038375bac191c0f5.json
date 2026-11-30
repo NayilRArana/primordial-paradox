@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "setback",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [
+      "mood_mapped"
+    ],
+    "source": "meta",
+    "text": [
+      "DO NOT PUT IT THERE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:15Z",
+  "key": "5413009e5018388b78163563550345665c2213e8b00974e6038375bac191c0f5",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 25,
+    "player_sha256": "5ebfc143cfaaf1f32a78c63a57a6de1b285846428c30b1ebfb7974fa7a9f3c6d",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

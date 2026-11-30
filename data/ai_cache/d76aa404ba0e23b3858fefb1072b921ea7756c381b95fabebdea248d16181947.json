@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d76aa404ba0e23b3858fefb1072b921ea7756c381b95fabebdea248d16181947",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f405d23ffc1d8516:524 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"speaker\": \"guard\", \"entries_reviewed\": 1, \"issues\": [{\"id\": \"fit_ok\", \"problem\": \"No NES fit issue: all 3 lines are uppercase-convertible and under 28 chars (19, 19, 22), 3 lines max.\", \"fix\": \"Keep as-is for fit; no truncation needed.\"}, {\"id\": \"bland_filler_1\", \"problem\": \"'May I see the form?' is generic bureaucratic filler with no personality, world, or tension.\", \"fix\": \"Make it specific and voice-driven, e.g. 'FORM 9-B. NOW.' (16 chars).\"}, {\"id\": \"bland_filler_2\", \"problem\": \"'Lovely handwriting.' breaks guard voice, is bland filler with no joke, menace, or plot function, and stalls engagement.\", \"fix\": \"Replace with suspicious character beat, e.g. 'YOUR FORM IS ILLEGIBLE.' (23 chars) or 'THIS SIGNATURE IS FORGED.' (24 chars).\"}, {\"id\": \"voice_inconsistency\", \"problem\": \"Voice swings from polite clerk to admiring to panicked, with no consistent rank, attitude, or catchphrase.\", \"fix\": \"Lock guard as strict, suspicious, by-the-book: use short commands and inspections in all 3 lines.\"}], \"voice_score\": 4, \"best\": \"The captain is coming!\", \"weakest\": \"Lovely handwriting.\"}",
+    "usage": {
+      "completion_tokens": 525,
+      "completion_tokens_details": {
+        "reasoning_tokens": 210
+      },
+      "prompt_tokens": 151,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 676
+    }
+  }
+}

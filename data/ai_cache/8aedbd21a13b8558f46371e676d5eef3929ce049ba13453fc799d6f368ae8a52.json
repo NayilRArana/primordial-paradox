@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8aedbd21a13b8558f46371e676d5eef3929ce049ba13453fc799d6f368ae8a52",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:58Z",
+  "request": {
+    "image_bytes": 1263550,
+    "image_sha256": "e04e89f27dfdb89d807e465ddcffd6528260ba0826d906bbf9309c6703e511e1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cdfba5ef5a158ff4:814 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"NO\", \"NO\", \"NO\", \"YES\"], \"note\": \"Facing left on a cosmic background, bearded older look, futuristic coat and overpowering aura fail most criteria despite painterly style.\"}",
+    "usage": {
+      "completion_tokens": 226,
+      "completion_tokens_details": {
+        "reasoning_tokens": 166
+      },
+      "prompt_tokens": 1182,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1408
+    }
+  }
+}

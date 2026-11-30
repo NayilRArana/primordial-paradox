@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1ee262f576d23a9133bb833de416a1ca8ac353f910c4f3bc9290404320fe2884",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:aabece4a802c4dc4:6680 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"items_reviewed\": 12, \"issues\": [{\"item\": \"pot_noodle\", \"problem\": \"Name Title Case not NES uppercase; heal 4 at price 2 = 0.50g/HP, most efficient heal in shop, makes all other heals obsolete. Description 'Beef and tomato. The safe choice.' 34 chars >28.\", \"fix\": \"POT NOODLE, raise to 3-4g or lower heal to 3, shorten description to 'Beef and tomato. Safe.' (22)\"}, {\"item\": \"builders_tea\", \"problem\": \"Name not uppercase; description 22 chars OK. Single-status cure hungover only, no general cure role; price 3 for niche status unclear value.\", \"fix\": \"BUILDERS TEA, keep price, clarify description 'Cures HUNGOVER. Two sugars.'\"}, {\"item\": \"chip_butty\", \"problem\": \"Name not uppercase; heal 6 at 4g = 0.67g/HP worse than Pot Noodle, no reason to buy. Description 'Carbs on carbs. The student way.' 31 chars >28.\", \"fix\": \"CHIP BUTTY, price 3g or heal 8, shorten to 'Carbs on carbs. Student way.' (28)\"}, {\"item\": \"cold_kebab\", \"problem\": \"No item definition in items data (no heal/cure/will, max_carry, use_lines) - unusable/unreviewable stats. Name not uppercase.\", \"fix\": \"Add full item entry or remove from shop; name COLD KEBAB\"}, {\"item\": \"irn_bru\", \"problem\": \"Name not uppercase, trademark; will_heal 2 at 5g = 2.5g/WILL very expensive vs HP heals, only Will source in shop. Description 'Made in Scotland from girders.' 30 chars >28, unclear effect in description.\", \"fix\": \"IRN-BRU / SCOTTISH BRU, price 2-3g or will_heal 4, description '+2 WILL. Made from girders.' (27)\"}, {\"item\": \"warm_lager\", \"problem\": \"No item definition in items data. Name not uppercase; no stated effect - presumably cure/will but unverified.\", \"fix\": \"Add item entry with explicit effect/max_carry; name WARM LAGER\"}, {\"item\": \"triple_espresso\", \"problem\": \"No item definition in items data. Name 16 chars long, not uppercase/punchy, redundant with Builders Tea/Irn-Bru stimulant role.\", \"fix\": \"ES PRESSO / TRIPLE ESPRESSO shortened to ESPRESSO, define distinct effect or cut\"}, {\"item\": \"cornish_pasty\", \"problem\": \"Name not uppercase; heal 10 at 8g = 0.80g/HP worst efficiency except Full English range. Description 'Still warm from Greggs. Probably.' 33 chars >28, trademark.\", \"fix\": \"CORNISH PASTY, price 6g or heal 12, description 'Warm pasty. Probably Greggs.' (28)\"}, {\"item\": \"dodgy_brownie\", \"problem\": \"No item definition in items data. Name not uppercase; 'dodgy' implies risk/random effect not stated.\", \"fix\": \"DODGY BROWNIE, define heal+side-effect explicitly or rename BROWNIE\"}, {\"item\": \"lynx_africa\", \"problem\": \"No item definition in items data. Name not uppercase, trademark, anachronistic deodorant as RPG item with no stated effect.\", \"fix\": \"LYNX AFRICA / AEROSOL, define cure/buff effect or remove as joke item\"}, {\"item\": \"bear_spray\", \"problem\": \"No item definition in items data. Name not uppercase; only combat consumable in food/drink shop, no damage/status stats, price 12 high vs 3-20g enemy drops.\", \"fix\": \"BEAR SPRAY, add damage/status stats or move to weapon shop, price 8-10g\"}, {\"item\": \"full_english\", \"problem\": \"Name not uppercase; heal 20 at 15g = 0.75g/HP, max_carry 3 low, but use_line 'HP fully restored' contradicts heal 20 if max HP >20. Description 54 chars >>28.\", \"fix\": \"FULL ENGLISH, price 12g or heal 30, description 'Beans, egg, bacon. No tomato.' (29-> 'Beans, egg, bacon. No tomato' 28), fix use_line to '+20 HP'\"}, {\"item\": \"all\", \"problem\": \"All names Title Case not NES uppercase, descriptions routinely >28 chars, and heal efficiency inverted: cheapest items best g/HP, expensive items never optimal. Starting gold 0 + first drops 3-5g force Pot Noodle/Tea only, boss 25-50g trivializes 2-15g price band.\", \"fix\": \"Uppercase all names, cap descriptions at 28 chars, make g/HP increase with tier (bulk discount reversed), scale prices or drops x2-3\"}], \"missing_items\": [\"salve / Salt Salve - defined in items (heal 6, max_carry 8) but not sold in shop, the intended basic potion is missing\", \"general cure/antidote for poison/venom/sleep - only Builders Tea for hungover exists\", \"second Will heal - Irn-Bru is sole Will source and overpriced\", \"non-perishable ration / long-life heal for out-of-combat use - all heals are fresh food\", \"weapon/armor upgrade - shop sells only consumables despite Bear Spray/Lynx as combat-adjacent jokes\"], \"economy_score\": 4}",
+    "usage": {
+      "completion_tokens": 1689,
+      "completion_tokens_details": {
+        "reasoning_tokens": 447
+      },
+      "prompt_tokens": 2209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3898
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "GOOD. THE ROOM LOOKS LIKE",
+      "WORK, DONE EARLY."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:11:54Z",
+  "key": "e94fe39ba9e0e6ad2f68174fada49062e88e2ee0ec27e6bc2006d2b422f3498d",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 29,
+    "player_sha256": "9d9dcedebf2c18f5745ce14e165b5defb4994e185e0aa4faed8cb47734b1ad79",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "LONG ENOUGH FOR THIS RAIN."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:05Z",
+  "key": "f0705cae7bf5d2a2276593f663611963112d9790d2c761672bf38e77c5cf4318",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 32,
+    "player_sha256": "94c566ea19be3e39dcd208b9c615ea2426ed7e10efdddfe0d271c03d4888c5e7",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

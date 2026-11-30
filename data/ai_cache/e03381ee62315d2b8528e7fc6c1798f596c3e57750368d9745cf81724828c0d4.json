@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e03381ee62315d2b8528e7fc6c1798f596c3e57750368d9745cf81724828c0d4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:42Z",
+  "request": {
+    "image_bytes": 986731,
+    "image_sha256": "48cdb1147c556485022c7f5a1e9fa04594787fc7d6581ebe7178dafdad52dc6c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:23f026fec29a1f00:870 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"Waist-up 3/4 on plain background in modern uniform, painterly with no weapon, but no hi-vis vest or shoulder radio and cap reads officer-style rather than rating working dress.\"}",
+    "usage": {
+      "completion_tokens": 205,
+      "completion_tokens_details": {
+        "reasoning_tokens": 134
+      },
+      "prompt_tokens": 1196,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1401
+    }
+  }
+}

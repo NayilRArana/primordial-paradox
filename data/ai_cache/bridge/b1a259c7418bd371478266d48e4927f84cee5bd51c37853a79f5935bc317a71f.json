@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "TWO IS A START.",
+      "THE ROOM NEEDS WORK."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:08Z",
+  "key": "b1a259c7418bd371478266d48e4927f84cee5bd51c37853a79f5935bc317a71f",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 33,
+    "player_sha256": "17e9c64344fee71a9710d4161159b4a101ce48dc7f31bd72751f2286f38413c5",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

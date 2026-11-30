@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a17f205839bc8d7bb86ebd924e2e6af982bb307dc8808932c913daca560199e4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:55Z",
+  "request": {
+    "image_bytes": 95,
+    "image_sha256": "121749b4739d9d661ac9da461ce0d49f881c18aac37644e723bb32620d8859ae",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 3, \"read\": 3, \"charm\": 4, \"problems\": [\"Center silhouette is almost solid black - the 4-5px wide body merges into one muddy blob with no internal shading separation, unreadable at 256x240\", \"Edges around the central figure are gray and semi-soft, like anti-aliased / gradient dithering rather than hard 1px NES pixel steps - especially the top curve and side pixels using 3-4 intermediate grays\", \"Too many gray tones for a single 8x8 tile: I count at least 6+ distinct grays from white to black in the central tiles, exceeding the NES 4-color-per-tile limit including transparency\", \"Side/background pixels are speckled light-gray on black with no clear tile structure - looks like noise/AI dithering rather than hand-placed 8x8 background tiles\", \"Proportions and features in the middle are ambiguous - the two light eye-like pixels float with no consistent head/body anatomy, reading as AI-generated smudge rather than a hand-pixeled character sprite\"], \"best_feature\": \"High-contrast black vs white core gives it a stark, memorable silhouette idea despite the muddy execution\"}",
+    "usage": {
+      "completion_tokens": 425,
+      "completion_tokens_details": {
+        "reasoning_tokens": 160
+      },
+      "prompt_tokens": 275,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 700
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "WHERE. WHERE IS THAT DOOR."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:41Z",
+  "key": "04c04e2d1b1369a216475bb7ead24232a15ffbc8efc3e6f1038f7cc571a7d632",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 19,
+    "player_sha256": "7b5637ca4aa6b18b503a5bc3ae5986d1769fb094de3b6d9f0da530067e42d962",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "cdc22a22da3383b9fdc5b949f4defebd7fe8b49c7133bd0e2630a9a54ba2384c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:38Z",
+  "request": {
+    "image_bytes": 920304,
+    "image_sha256": "78b67c1d0038f0b6b9db18b08694bef66f15f1543d18af1702ba1104619d2c65",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:eee64e4c02c9a06b:864 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"YES\", \"YES\"], \"note\": \"Full-body 3/4 painterly figure in modern dress holding paper with no weapon, but scenic background and officer-style uniform without hi-vis vest or radio.\"}",
+    "usage": {
+      "completion_tokens": 212,
+      "completion_tokens_details": {
+        "reasoning_tokens": 148
+      },
+      "prompt_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1407
+    }
+  }
+}

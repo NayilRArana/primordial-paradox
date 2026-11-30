@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f14c1c2daf6941030ba25da4b93f96943ebff680ff996dba0c97b2ce2ee25893",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9b2d078969ecd1eb:660 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"speaker\": \"urien\", \"entries_reviewed\": 3, \"issues\": [{\"id\": \"c_urien_call-filler\", \"problem\": \"Repetitive opening 'Wait. You two. Wait.' is bland filler; urgency comes from repetition, not character. Transcript lacks Urien's specific reason to stop them.\", \"fix\": \"\\\"HOLD IT! YOU TWO! STOP!\\\" / \\\"DON'T LEAVE ME HERE!\\\" / Fits 3x28, clearer panic, less stutter filler.\"}, {\"id\": \"c_urien_plea-tone\", \"problem\": \"Most consistent voice - helpless, guilty, practical - but 'The lift died on Tuesday.' and 'I can't manage the stairs.' are flat exposition. No embarrassment/shame makes plea generic.\", \"fix\": \"\\\"THIRD FLOOR. LIKE YOURS.\\\" / \\\"LIFT DIED TUESDAY.\\\" / \\\"I'M ASHAMED. I CAN'T CLIMB.\\\" / Adds Urien's pride/shame beat, keeps engagement.\"}, {\"id\": \"c_urien_one_bag-bland\", \"problem\": \"Bland filler and weakest voice. 'It's one bag. / It's her things.' repeats 'IT'S', states obvious, no plea, no motivation for whose things or why he can't carry them. Reads as system text, not Urien.\", \"fix\": \"\\\"JUST ONE BAG.\\\" / \\\"HERS. I CAN'T CARRY IT.\\\" / \\\"PLEASE. HELP ME WITH IT.\\\" / Specific, pleading, gives NPC a reason to help.\"}, {\"id\": \"fit-check\", \"problem\": \"All lines pass NES fit: max 26 chars (limit 28), uppercase, within 46-glyph alphabet (letters, space, period, apostrophe). No overflow issues in any entry.\", \"fix\": \"No fit fix needed; keep replacement lines <=28 chars.\"}], \"voice_score\": 4, \"best\": \"c_urien_plea - clearest character and situation, pleading and helpless, even if exposition is flat.\", \"weakest\": \"c_urien_one_bag - repetitive filler, no distinctive Urien voice, no stakes, least engaging.\"}",
+    "usage": {
+      "completion_tokens": 683,
+      "completion_tokens_details": {
+        "reasoning_tokens": 206
+      },
+      "prompt_tokens": 203,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 886
+    }
+  }
+}

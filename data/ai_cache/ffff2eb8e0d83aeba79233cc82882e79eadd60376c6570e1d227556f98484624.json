@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ffff2eb8e0d83aeba79233cc82882e79eadd60376c6570e1d227556f98484624",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:37Z",
+  "request": {
+    "image_bytes": 854139,
+    "image_sha256": "4cd93ad33f35fb134ac4731e3a13f373889ece5db16878c9a12aef15b1860f78",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7e99c26c9fc62db0:867 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"NO\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Officer in dress uniform firing flame, not a rating in working dress with hi-vis and mundane items facing right.\"}",
+    "usage": {
+      "completion_tokens": 238,
+      "completion_tokens_details": {
+        "reasoning_tokens": 183
+      },
+      "prompt_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1433
+    }
+  }
+}

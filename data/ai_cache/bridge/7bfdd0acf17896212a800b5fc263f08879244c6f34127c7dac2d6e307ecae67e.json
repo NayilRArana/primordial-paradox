@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "calm",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "YES, IT RUNS STILL.",
+      "THE ISLAND WAITING."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:26Z",
+  "key": "7bfdd0acf17896212a800b5fc263f08879244c6f34127c7dac2d6e307ecae67e",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "urien",
+    "player_chars": 27,
+    "player_sha256": "2a4e01358667fbf8bbd67c59bf60fc334c595d68d6bc9f274962dfea2d605a3b",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

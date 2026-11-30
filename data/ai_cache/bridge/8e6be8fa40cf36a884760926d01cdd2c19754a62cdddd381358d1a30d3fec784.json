@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "WHO IS STILL OUT THERE?"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:34Z",
+  "key": "8e6be8fa40cf36a884760926d01cdd2c19754a62cdddd381358d1a30d3fec784",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 29,
+    "player_sha256": "95f85221940577ad14e5967af3d8e679680b2651e36ecbb23f22c6abf0ba4a83",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

@@ -1,0 +1,1087 @@
+[
+ {
+  "folder": "_probe_kill_today",
+  "file": "pp_15a_credits_kill.mid",
+  "score": 71,
+  "bars": 24,
+  "notes": 34
+ },
+ {
+  "folder": "_rejected_pp_05_v7_r1",
+  "file": "pp_05_small_ship_v7.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 144
+ },
+ {
+  "folder": "_rejected_pp_06_v3_gate1",
+  "file": "pp_06_percy_possessed_v3.mid",
+  "score": 88,
+  "bars": 48,
+  "notes": 240
+ },
+ {
+  "folder": "_rejected_pp_06_v4_bkey",
+  "file": "pp_06_percy_possessed_v4.mid",
+  "score": 96,
+  "bars": 32,
+  "notes": 156
+ },
+ {
+  "folder": "_rejected_pp_06_v4_gate1",
+  "file": "pp_06_percy_possessed_v4.mid",
+  "score": 96,
+  "bars": 32,
+  "notes": 160
+ },
+ {
+  "folder": "_rejected_pp_06_v4_hook91",
+  "file": "pp_06_percy_possessed_v4.mid",
+  "score": 91,
+  "bars": 32,
+  "notes": 156
+ },
+ {
+  "folder": "_rejected_pp_15b_v2_gate1",
+  "file": "pp_15b_credits_spare_v2.mid",
+  "score": 91,
+  "bars": 32,
+  "notes": 211
+ },
+ {
+  "folder": "_rejected_pp_15b_v3_gate1",
+  "file": "pp_15b_credits_spare_v3.mid",
+  "score": 99,
+  "bars": 32,
+  "notes": 192
+ },
+ {
+  "folder": "baroque_demo",
+  "file": "baroque_demo.mid",
+  "score": 49,
+  "bars": 20,
+  "notes": 113
+ },
+ {
+  "folder": "hadrian_theme",
+  "file": "hadrian_theme.mid",
+  "score": 81,
+  "bars": 32,
+  "notes": 46
+ },
+ {
+  "folder": "percy_theme",
+  "file": "percy_theme.mid",
+  "score": 61,
+  "bars": 32,
+  "notes": 80
+ },
+ {
+  "folder": "percy_theme_v2",
+  "file": "percy_theme_v2.mid",
+  "score": 91,
+  "bars": 32,
+  "notes": 119
+ },
+ {
+  "folder": "percy_theme_v3",
+  "file": "percy_theme_v3.mid",
+  "score": 99,
+  "bars": 32,
+  "notes": 119
+ },
+ {
+  "folder": "percy_theme_v4",
+  "file": "percy_theme_v4.mid",
+  "score": 99,
+  "bars": 32,
+  "notes": 119
+ },
+ {
+  "folder": "pp_01_title",
+  "file": "pp_01_title.mid",
+  "score": 73,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "pp_01_title_v10",
+  "file": "pp_01_title_v10.mid",
+  "score": 71,
+  "bars": 32,
+  "notes": 107
+ },
+ {
+  "folder": "pp_01_title_v10",
+  "file": "pp_01_title_v10_humanized.mid",
+  "score": 76,
+  "bars": 32,
+  "notes": 110
+ },
+ {
+  "folder": "pp_01_title_v11",
+  "file": "pp_01_title_v11.mid",
+  "score": 71,
+  "bars": 32,
+  "notes": 106
+ },
+ {
+  "folder": "pp_01_title_v11",
+  "file": "pp_01_title_v11_humanized.mid",
+  "score": 76,
+  "bars": 32,
+  "notes": 109
+ },
+ {
+  "folder": "pp_01_title_v12",
+  "file": "pp_01_title_v12.mid",
+  "score": 98,
+  "bars": 32,
+  "notes": 162
+ },
+ {
+  "folder": "pp_01_title_v12",
+  "file": "pp_01_title_v12_humanized.mid",
+  "score": 98,
+  "bars": 32,
+  "notes": 165
+ },
+ {
+  "folder": "pp_01_title_v6",
+  "file": "pp_01_title_v6.mid",
+  "score": 83,
+  "bars": 52,
+  "notes": 128
+ },
+ {
+  "folder": "pp_01_title_v6",
+  "file": "pp_01_title_v6_humanized.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 131
+ },
+ {
+  "folder": "pp_01_title_v7",
+  "file": "pp_01_title_v7.mid",
+  "score": 83,
+  "bars": 52,
+  "notes": 129
+ },
+ {
+  "folder": "pp_01_title_v7",
+  "file": "pp_01_title_v7_humanized.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 132
+ },
+ {
+  "folder": "pp_01_title_v8",
+  "file": "pp_01_title_v8.mid",
+  "score": 83,
+  "bars": 52,
+  "notes": 129
+ },
+ {
+  "folder": "pp_01_title_v8",
+  "file": "pp_01_title_v8_humanized.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 132
+ },
+ {
+  "folder": "pp_01_title_v9",
+  "file": "pp_01_title_v9.mid",
+  "score": 83,
+  "bars": 52,
+  "notes": 129
+ },
+ {
+  "folder": "pp_01_title_v9",
+  "file": "pp_01_title_v9_humanized.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 132
+ },
+ {
+  "folder": "pp_03_harbor",
+  "file": "pp_03_harbor.mid",
+  "score": 63,
+  "bars": 64,
+  "notes": 172
+ },
+ {
+  "folder": "pp_03_harbor_v2",
+  "file": "pp_03_harbor_v2.mid",
+  "score": 80,
+  "bars": 64,
+  "notes": 216
+ },
+ {
+  "folder": "pp_03_harbor_v3",
+  "file": "pp_03_harbor_v3.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 107
+ },
+ {
+  "folder": "pp_03_harbor_v3",
+  "file": "pp_03_harbor_v3_humanized.mid",
+  "score": 95,
+  "bars": 32,
+  "notes": 110
+ },
+ {
+  "folder": "pp_03_harbor_v4",
+  "file": "pp_03_harbor_v4.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 107
+ },
+ {
+  "folder": "pp_03_harbor_v4",
+  "file": "pp_03_harbor_v4_humanized.mid",
+  "score": 95,
+  "bars": 32,
+  "notes": 110
+ },
+ {
+  "folder": "pp_03_harbor_v4",
+  "file": "pp_03_harbor_v4b.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 107
+ },
+ {
+  "folder": "pp_03_harbor_v4",
+  "file": "pp_03_harbor_v4b_humanized.mid",
+  "score": 95,
+  "bars": 32,
+  "notes": 110
+ },
+ {
+  "folder": "pp_03_quay_storm",
+  "file": "pp_03_quay_storm.mid",
+  "score": 51,
+  "bars": 48,
+  "notes": 191
+ },
+ {
+  "folder": "pp_03_quay_storm_v2",
+  "file": "pp_03_quay_storm_v2.mid",
+  "score": 68,
+  "bars": 48,
+  "notes": 189
+ },
+ {
+  "folder": "pp_03_quay_storm_v2",
+  "file": "pp_03_quay_storm_v2_humanized.mid",
+  "score": 73,
+  "bars": 48,
+  "notes": 192
+ },
+ {
+  "folder": "pp_03_quay_storm_v3",
+  "file": "pp_03_quay_storm_v3.mid",
+  "score": 96,
+  "bars": 32,
+  "notes": 193
+ },
+ {
+  "folder": "pp_03_quay_storm_v4",
+  "file": "pp_03_quay_storm_v4.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 204
+ },
+ {
+  "folder": "pp_04_fight_baroque_v1",
+  "file": "pp_04_fight_baroque_v1.mid",
+  "score": 69,
+  "bars": 16,
+  "notes": 92
+ },
+ {
+  "folder": "pp_04_fight_baroque_v1",
+  "file": "pp_04_fight_baroque_v1_humanized.mid",
+  "score": 69,
+  "bars": 16,
+  "notes": 92
+ },
+ {
+  "folder": "pp_04_fight_baroque_v2",
+  "file": "pp_04_fight_baroque_v2.mid",
+  "score": 65,
+  "bars": 16,
+  "notes": 91
+ },
+ {
+  "folder": "pp_04_fight_baroque_v2",
+  "file": "pp_04_fight_baroque_v2_humanized.mid",
+  "score": 65,
+  "bars": 16,
+  "notes": 91
+ },
+ {
+  "folder": "pp_04_fight_baroque_v3",
+  "file": "pp_04_fight_baroque_v3.mid",
+  "score": 87,
+  "bars": 16,
+  "notes": 87
+ },
+ {
+  "folder": "pp_04_fight_baroque_v3",
+  "file": "pp_04_fight_baroque_v3_humanized.mid",
+  "score": 84,
+  "bars": 16,
+  "notes": 90
+ },
+ {
+  "folder": "pp_04_fight_baroque_v4",
+  "file": "pp_04_fight_baroque_v4.mid",
+  "score": 87,
+  "bars": 16,
+  "notes": 87
+ },
+ {
+  "folder": "pp_04_fight_baroque_v4",
+  "file": "pp_04_fight_baroque_v4_humanized.mid",
+  "score": 84,
+  "bars": 16,
+  "notes": 90
+ },
+ {
+  "folder": "pp_04_fight_baroque_v5",
+  "file": "pp_04_fight_baroque_v5.mid",
+  "score": 88,
+  "bars": 16,
+  "notes": 78
+ },
+ {
+  "folder": "pp_04_fight_baroque_v5",
+  "file": "pp_04_fight_baroque_v5_humanized.mid",
+  "score": 86,
+  "bars": 16,
+  "notes": 81
+ },
+ {
+  "folder": "pp_04_fight_baroque_v6",
+  "file": "pp_04_fight_baroque_v6.mid",
+  "score": 88,
+  "bars": 16,
+  "notes": 78
+ },
+ {
+  "folder": "pp_04_fight_baroque_v6",
+  "file": "pp_04_fight_baroque_v6_humanized.mid",
+  "score": 86,
+  "bars": 16,
+  "notes": 81
+ },
+ {
+  "folder": "pp_04_fight_baroque_v7",
+  "file": "pp_04_fight_baroque_v7.mid",
+  "score": 88,
+  "bars": 16,
+  "notes": 78
+ },
+ {
+  "folder": "pp_04_fight_baroque_v7",
+  "file": "pp_04_fight_baroque_v7_humanized.mid",
+  "score": 86,
+  "bars": 16,
+  "notes": 81
+ },
+ {
+  "folder": "pp_04_fight_baroque_v8",
+  "file": "pp_04_fight_baroque_v8.mid",
+  "score": 88,
+  "bars": 16,
+  "notes": 78
+ },
+ {
+  "folder": "pp_04_navy_sailors",
+  "file": "pp_04_navy_sailors.mid",
+  "score": 74,
+  "bars": 32,
+  "notes": 158
+ },
+ {
+  "folder": "pp_04_navy_sailors_v2",
+  "file": "pp_04_navy_sailors_v2.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 156
+ },
+ {
+  "folder": "pp_04_navy_sailors_v2",
+  "file": "pp_04_navy_sailors_v2_humanized.mid",
+  "score": 99,
+  "bars": 32,
+  "notes": 159
+ },
+ {
+  "folder": "pp_04_navy_sailors_v3",
+  "file": "pp_04_navy_sailors_v3.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 160
+ },
+ {
+  "folder": "pp_04_navy_sailors_v3",
+  "file": "pp_04_navy_sailors_v3_humanized.mid",
+  "score": 99,
+  "bars": 32,
+  "notes": 163
+ },
+ {
+  "folder": "pp_05_small_ship",
+  "file": "pp_05_small_ship.mid",
+  "score": 67,
+  "bars": 24,
+  "notes": 43
+ },
+ {
+  "folder": "pp_05_small_ship_v2",
+  "file": "pp_05_small_ship_v2.mid",
+  "score": 67,
+  "bars": 24,
+  "notes": 43
+ },
+ {
+  "folder": "pp_05_small_ship_v2",
+  "file": "pp_05_small_ship_v2_raw.mid",
+  "score": 67,
+  "bars": 24,
+  "notes": 43
+ },
+ {
+  "folder": "pp_05_small_ship_v3",
+  "file": "pp_05_small_ship_v3.mid",
+  "score": 80,
+  "bars": 24,
+  "notes": 89
+ },
+ {
+  "folder": "pp_05_small_ship_v3",
+  "file": "pp_05_small_ship_v3_raw.mid",
+  "score": 76,
+  "bars": 24,
+  "notes": 86
+ },
+ {
+  "folder": "pp_05_small_ship_v4",
+  "file": "pp_05_small_ship_v4.mid",
+  "score": 91,
+  "bars": 24,
+  "notes": 72
+ },
+ {
+  "folder": "pp_05_small_ship_v5",
+  "file": "pp_05_small_ship_v5.mid",
+  "score": 94,
+  "bars": 32,
+  "notes": 101
+ },
+ {
+  "folder": "pp_05_small_ship_v5",
+  "file": "pp_05_small_ship_v5_humanized.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 104
+ },
+ {
+  "folder": "pp_05_small_ship_v6",
+  "file": "pp_05_small_ship_v6.mid",
+  "score": 98,
+  "bars": 32,
+  "notes": 101
+ },
+ {
+  "folder": "pp_05_small_ship_v6",
+  "file": "pp_05_small_ship_v6_humanized.mid",
+  "score": 85,
+  "bars": 32,
+  "notes": 104
+ },
+ {
+  "folder": "pp_05_small_ship_v7",
+  "file": "pp_05_small_ship_v7.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 144
+ },
+ {
+  "folder": "pp_06_percy_possessed",
+  "file": "pp_06_percy_possessed.mid",
+  "score": 52,
+  "bars": 48,
+  "notes": 210
+ },
+ {
+  "folder": "pp_06_percy_possessed_v2",
+  "file": "pp_06_percy_possessed_v2.mid",
+  "score": 66,
+  "bars": 48,
+  "notes": 285
+ },
+ {
+  "folder": "pp_06_percy_possessed_v3",
+  "file": "pp_06_percy_possessed_v3.mid",
+  "score": 88,
+  "bars": 48,
+  "notes": 240
+ },
+ {
+  "folder": "pp_06_percy_possessed_v4",
+  "file": "pp_06_percy_possessed_v4.mid",
+  "score": 96,
+  "bars": 32,
+  "notes": 156
+ },
+ {
+  "folder": "pp_06_percy_possessed_v4",
+  "file": "pp_06_percy_possessed_v4_humanized.mid",
+  "score": 96,
+  "bars": 32,
+  "notes": 159
+ },
+ {
+  "folder": "pp_06_percy_possessed_v5",
+  "file": "pp_06_percy_possessed_v5.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 156
+ },
+ {
+  "folder": "pp_15a_credits_kill",
+  "file": "pp_15a_credits_kill.mid",
+  "score": 71,
+  "bars": 24,
+  "notes": 34
+ },
+ {
+  "folder": "pp_15a_credits_kill_v2",
+  "file": "pp_15a_credits_kill_v2.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 167
+ },
+ {
+  "folder": "pp_15a_credits_kill_v3",
+  "file": "pp_15a_credits_kill_v3.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 168
+ },
+ {
+  "folder": "pp_15b_credits_spare",
+  "file": "pp_15b_credits_spare.mid",
+  "score": 61,
+  "bars": 32,
+  "notes": 158
+ },
+ {
+  "folder": "pp_15b_credits_spare_v2",
+  "file": "pp_15b_credits_spare_v2.mid",
+  "score": 91,
+  "bars": 32,
+  "notes": 211
+ },
+ {
+  "folder": "pp_15b_credits_spare_v3",
+  "file": "pp_15b_credits_spare_v3.mid",
+  "score": 99,
+  "bars": 32,
+  "notes": 192
+ },
+ {
+  "folder": "pp_arrival",
+  "file": "pp_arrival.mid",
+  "score": 83,
+  "bars": 48,
+  "notes": 190
+ },
+ {
+  "folder": "pp_arrival_v2",
+  "file": "pp_arrival_v2.mid",
+  "score": 100,
+  "bars": 32,
+  "notes": 135
+ },
+ {
+  "folder": "pp_arrival_v2",
+  "file": "pp_arrival_v2_humanized.mid",
+  "score": 98,
+  "bars": 32,
+  "notes": 138
+ },
+ {
+  "folder": "pp_boarding",
+  "file": "pp_boarding.mid",
+  "score": 90,
+  "bars": 14,
+  "notes": 67
+ },
+ {
+  "folder": "pp_boarding_v2",
+  "file": "pp_boarding_v2.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 67
+ },
+ {
+  "folder": "pp_boarding_v2",
+  "file": "pp_boarding_v2_humanized_humanized.mid",
+  "score": 93,
+  "bars": 16,
+  "notes": 70
+ },
+ {
+  "folder": "pp_boarding_v3",
+  "file": "pp_boarding_v3.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 67
+ },
+ {
+  "folder": "pp_boarding_v3",
+  "file": "pp_boarding_v3_humanized.mid",
+  "score": 93,
+  "bars": 16,
+  "notes": 70
+ },
+ {
+  "folder": "pp_drive",
+  "file": "pp_drive.mid",
+  "score": 61,
+  "bars": 125,
+  "notes": 356
+ },
+ {
+  "folder": "pp_drive",
+  "file": "pp_drive_v3.mid",
+  "score": 83,
+  "bars": 125,
+  "notes": 420
+ },
+ {
+  "folder": "pp_drive",
+  "file": "pp_drive_v3_humanized_humanized.mid",
+  "score": 87,
+  "bars": 125,
+  "notes": 423
+ },
+ {
+  "folder": "pp_drive_v2",
+  "file": "pp_drive_v2.mid",
+  "score": 83,
+  "bars": 125,
+  "notes": 420
+ },
+ {
+  "folder": "pp_drive_v2",
+  "file": "pp_drive_v2_humanized_humanized.mid",
+  "score": 87,
+  "bars": 125,
+  "notes": 423
+ },
+ {
+  "folder": "pp_drive_v4",
+  "file": "pp_drive_v4.mid",
+  "score": 92,
+  "bars": 125,
+  "notes": 420
+ },
+ {
+  "folder": "pp_drive_v4",
+  "file": "pp_drive_v4_humanized.mid",
+  "score": 85,
+  "bars": 125,
+  "notes": 423
+ },
+ {
+  "folder": "pp_drive_v5",
+  "file": "pp_drive_v5.mid",
+  "score": 93,
+  "bars": 125,
+  "notes": 448
+ },
+ {
+  "folder": "pp_drive_v5",
+  "file": "pp_drive_v5_humanized.mid",
+  "score": 83,
+  "bars": 125,
+  "notes": 451
+ },
+ {
+  "folder": "pp_fight",
+  "file": "pp_fight_calm.mid",
+  "score": 67,
+  "bars": 16,
+  "notes": 38
+ },
+ {
+  "folder": "pp_fight",
+  "file": "pp_fight_fight.mid",
+  "score": 84,
+  "bars": 16,
+  "notes": 73
+ },
+ {
+  "folder": "pp_fight",
+  "file": "pp_fight_states.mid",
+  "score": 79,
+  "bars": 32,
+  "notes": 111
+ },
+ {
+  "folder": "pp_fight_v2",
+  "file": "pp_fight_v2_calm.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 54
+ },
+ {
+  "folder": "pp_fight_v2",
+  "file": "pp_fight_v2_fight.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 100
+ },
+ {
+  "folder": "pp_fight_v2",
+  "file": "pp_fight_v2_states.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 154
+ },
+ {
+  "folder": "pp_fight_v3",
+  "file": "pp_fight_v3_calm.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 54
+ },
+ {
+  "folder": "pp_fight_v3",
+  "file": "pp_fight_v3_calm_humanized.mid",
+  "score": 90,
+  "bars": 16,
+  "notes": 57
+ },
+ {
+  "folder": "pp_fight_v3",
+  "file": "pp_fight_v3_fight.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 100
+ },
+ {
+  "folder": "pp_fight_v3",
+  "file": "pp_fight_v3_fight_humanized.mid",
+  "score": 98,
+  "bars": 16,
+  "notes": 103
+ },
+ {
+  "folder": "pp_fight_v3",
+  "file": "pp_fight_v3_states.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 154
+ },
+ {
+  "folder": "pp_fight_v4",
+  "file": "pp_fight_v4_calm.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 54
+ },
+ {
+  "folder": "pp_fight_v4",
+  "file": "pp_fight_v4_fight.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 100
+ },
+ {
+  "folder": "pp_fight_v4",
+  "file": "pp_fight_v4_states.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 154
+ },
+ {
+  "folder": "pp_fight_v5",
+  "file": "pp_fight_v5_calm.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 54
+ },
+ {
+  "folder": "pp_fight_v5",
+  "file": "pp_fight_v5_fight.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 100
+ },
+ {
+  "folder": "pp_fight_v5",
+  "file": "pp_fight_v5_states.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 154
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "pp_fight_v6_calm.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 54
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "pp_fight_v6_calm_humanized.mid",
+  "score": 90,
+  "bars": 16,
+  "notes": 57
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "pp_fight_v6_fight.mid",
+  "score": 100,
+  "bars": 16,
+  "notes": 100
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "pp_fight_v6_fight_humanized.mid",
+  "score": 98,
+  "bars": 16,
+  "notes": 103
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "pp_fight_v6_states.mid",
+  "score": 97,
+  "bars": 32,
+  "notes": 154
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "pp_fight_v6_states_humanized.mid",
+  "score": 96,
+  "bars": 32,
+  "notes": 157
+ },
+ {
+  "folder": "pp_fight_v6",
+  "file": "ref_v5_fight_humanized_humanized.mid",
+  "score": 98,
+  "bars": 16,
+  "notes": 103
+ },
+ {
+  "folder": "render2_demo",
+  "file": "render2_demo.mid",
+  "score": 44,
+  "bars": 4,
+  "notes": 8
+ },
+ {
+  "folder": "title_theme",
+  "file": "title_theme.mid",
+  "score": 71,
+  "bars": 32,
+  "notes": 80
+ },
+ {
+  "folder": "title_theme_v2",
+  "file": "title_theme_v2.mid",
+  "score": 63,
+  "bars": 52,
+  "notes": 136
+ },
+ {
+  "folder": "spice",
+  "file": "title_theme_v3_126_spice_d1.mid",
+  "score": 72,
+  "bars": 52,
+  "notes": 146
+ },
+ {
+  "folder": "spice",
+  "file": "title_theme_v3_126_spice_d2.mid",
+  "score": 70,
+  "bars": 52,
+  "notes": 152
+ },
+ {
+  "folder": "spice",
+  "file": "title_theme_v3_126_spice_d3.mid",
+  "score": 72,
+  "bars": 52,
+  "notes": 144
+ },
+ {
+  "folder": "spice",
+  "file": "title_theme_v3_126_spice_d3_humanized.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 147
+ },
+ {
+  "folder": "title_theme_v3",
+  "file": "title_theme_v3.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v3",
+  "file": "title_theme_v3_126.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_base.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_medium.mid",
+  "score": 70,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_medium_spice.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_spicy.mid",
+  "score": 68,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_spicy_spice.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_subtle.mid",
+  "score": 68,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v4",
+  "file": "title_theme_v4_subtle_spice.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v5",
+  "file": "title_theme_v5.mid",
+  "score": 73,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v5",
+  "file": "title_theme_v5_base.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v5",
+  "file": "title_theme_v5_pre.mid",
+  "score": 65,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v5_melded",
+  "file": "title_theme_v5.mid",
+  "score": 59,
+  "bars": 52,
+  "notes": 140
+ },
+ {
+  "folder": "title_theme_v5_melded",
+  "file": "title_theme_v5_medium.mid",
+  "score": 59,
+  "bars": 52,
+  "notes": 140
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6.mid",
+  "score": 78,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6_base.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6_pre.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6_round1.mid",
+  "score": 78,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6r2.mid",
+  "score": 73,
+  "bars": 52,
+  "notes": 137
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6r2_base.mid",
+  "score": 66,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "title_theme_v6r2_pre.mid",
+  "score": 66,
+  "bars": 52,
+  "notes": 134
+ },
+ {
+  "folder": "title_theme_v6",
+  "file": "v6_probe.mid",
+  "score": 77,
+  "bars": 52,
+  "notes": 134
+ }
+]

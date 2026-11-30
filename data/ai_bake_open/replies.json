@@ -1,0 +1,1728 @@
+{
+  "card": "t_354f4e8a (KAGGLE-BAKE-OPEN)",
+  "cards": {
+    "bilge_slime": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "calm",
+          "repaired": [],
+          "text": [
+            "THERE'S A STINK IN HERE.",
+            "I'M GLAD YOU'RE HERE."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "warm",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "WHERE ARE WE GOING?",
+            "ARE YOU LOOKING"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "CONTINUE THEN.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "H HUMM, LOST I SEE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "I'M NOT SO BAD.",
+            "TALK TO ME IF YOU LIKE."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "angry",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "I CANT HANDLE THAT RIGHT"
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "angry",
+          "repaired": [],
+          "text": [
+            "HOW DARE YOU? I'M NO FILTH!"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "WHY EVER DO THAT?"
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "YOU KNOW BETTER THAN",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "WHY DO YOU WANT TO DRY ME",
+            "I PREFER WATER."
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "ISN'T IT?",
+            "SO CALM UNDER ALL"
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "WHISPER OF WARMTH.",
+            "MIGHT BE COMFORTABLE."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "IS IT QUIET? THE PUMPS",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "OOH, WARM PIPE... SO RARE",
+            "A LITTLE COMFORT"
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "I DO HOPE SO.",
+            "NOT A SILENT FRIEND."
+          ]
+        }
+      ]
+    },
+    "deck_hound": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "NO SIGN OF STRIFE HERE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "SCANNING HORIZON",
+            "I KEEP WATCH."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "RESISTIVE WHISPER OF WIND.",
+            "I DO NOT SEEK THE ROPES'"
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "STILL, YOU SMELL",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "WHISPERS OF DOUBT.",
+            "I WAS THINKING."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "THREAT NOT MET",
+            "I WOULDNT TRY THAT."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "SAY YOUR PIECE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "dropped_empty_line"
+          ],
+          "text": [
+            "NEVER."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "WHISPERS OF AN INCOMING",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "angry",
+          "repaired": [],
+          "text": [
+            "WHY DO YOU CALL ME THAT?",
+            "IT'S AN INSULT!"
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "ROPE IS MINE.",
+            "NOT TO SHARE."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "HOLDING OUT, A GESTURE",
+            "NO ROPE FOR A YARD DOG HERE."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "I SEE NO THREAT HERE.",
+            "WILL STAY BACK."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "TIGHTENS AROUND KNEE.,",
+            "BUCKLES AT THE ANKLE."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "HOLDING OUT YOUR HAND, YOU",
+            "I AM WEARY OF STRUGGLE."
+          ]
+        }
+      ]
+    },
+    "deck_rat": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "ALL QUIET ON THE DECK.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "INSPECTING EVERY CORNER.",
+            "SEARCHING FOR AN OUTLET."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "PISH POSH, NO TIME FOR IDLE",
+            "AIGHT, LET'S SEE WHAT"
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "OUTSIDER'S WORDS FEEL",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "HMMM... I SEE YOU'RE",
+            "TELL ME MORE IF YOU DARE."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "KEEP AWAY FROM MY LARDER.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "PRETEND YOU DONT HEAR THAT.",
+            "I'VE GOT BETTER THINGS"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "HOLD IT!",
+            "NO CATS HERE!"
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "HIS LAUGH ECHOES.,",
+            "NOW YOU WANT TO PLAY?."
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "HERE, TAKE THIS.",
+            "MIGHT COME IN HANDY."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "OH?, LEAVE THAT ALONE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "HERE, TAKE THIS.",
+            "MIGHT COME IN HANDY."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "OH, AN OPEN WAY OUT?",
+            "SURE FEELS GOOD TO BREATHE"
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "HERE TAKES YOUR BISCUIT.",
+            "THANK YOU."
+          ]
+        }
+      ]
+    },
+    "gull": {
+      "neutral": [
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "LOOKING FOR COMBAT",
+            "I SEE YOU'RE WATCHFUL."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "GO THEN.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "HA! LIKE YOU COULD FLY AWAY",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "HAHA, SO IT IS! FEEL LUCKY"
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "GO AWAY THEN!"
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "angry",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "GET AWAY FROM ME, YOU"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "PRETEND YOU DON'T HEAR THAT.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "YOU'RE JOKING?!"
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "FEEL THE BREEZE!"
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "HERE TAKES YOUR CHIP.",
+            "GRAB IT AND FIGHT!"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "warm",
+          "repaired": [],
+          "text": [
+            "HERE TAKE THIS.",
+            "I WAS GOING TO EAT IT LATER."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "HERE TAKES YOUR CRUDE",
+            "I AM LISTENING."
+          ]
+        }
+      ]
+    },
+    "navy_sailor": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "NO SIGN OF STRANGE SHIPS.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "SEARCHING FOR SOMETHING.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "PROCEED WITH CAUTION.",
+            "I AM WATCHING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "dropped_empty_line"
+          ],
+          "text": [
+            "STAND ASIDE, STRANGER."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I SAW YOU.",
+            "NOT INTERESTED."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "I KEEP TO MY WATCHES.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "YOU MUST BE CONFUSED.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "MOVE, OR I'LL MAKE YOU.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "WHAT USE IS MY WATCH?"
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "I WILL HEAR OF IT, BROTHER.",
+            "I AM WATCHING YOU."
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "WHY DO YOU ASK?",
+            "I'VE BEEN HERE SINCE DAWN."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "SAY YOUR PIECE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "TALK TO ME OF THE BRIDGE.",
+            "I MUST KEEP WATCH."
+          ]
+        }
+      ]
+    },
+    "percy": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "SILENCE SPEAKS VOLUMES",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "dropped_empty_line",
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "SURVEYING THE FIELD, I"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I EXPECT YOU TO CONTINUE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "IS THAT SO.",
+            "I AM LISTENING."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "FORGET THE TITLE.",
+            "I AM PERCY."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "STEP ASIDE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "MY ROBE IS OF THE OCEAN'S",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "THAT IS ENOUGH.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "dropped_chars",
+            "uppercased"
+          ],
+          "text": [
+            "PERCY'S B .",
+            "I AM NOT YOUR LORD!"
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "STATE YOUR CASE.",
+            "I REQUIRE CLARITY."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "THE OCEAN ALWAYS FINDS ITS",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "I AM POSEIDON'S SON, NOT",
+            "I AM LISTENING."
+          ]
+        }
+      ]
+    },
+    "percy_phase2": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "NO VICTORIES YET."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "SURVEYING MY DOMAIN",
+            "I AM OBSERVING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I EXPECT YOU TO PROCEED.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "I AM KING OF THE SEA.",
+            "THEN PROVE IT, PRINCE."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "IS THAT SO?",
+            "THEN LET US CONTINUE."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "LORD, SPEAK.",
+            "NOT HERE."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "MOVE ASIDE, MORTAL.",
+            "YOUR THREATS ARE FUTILE."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "A FINE DISPLAY OF NAVAL",
+            "I EXPECT NOTHING LESS."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "YOU OVERLOOK THE OBVIOUS.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "MY NAME IS PERCY.",
+            "AND YOU'RERUSHING ME."
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "VEIL'S SECRETS",
+            "I'M PERCY."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [],
+          "text": [
+            "STATE YOUR QUERY.",
+            "I WILL ANSWER."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "THE SEA WILL RISE DESPITE",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "WHO SPEAKS MY NAME?",
+            "PREPARING FOR BATTLE."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I SERVE MY FATHER,",
+            "NOT HIM."
+          ]
+        }
+      ]
+    },
+    "petty_officer": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "calm",
+          "repaired": [],
+          "text": [
+            "ALL SYSTEMS GREEN.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "SCANNING THE ROOM FOR ANY",
+            "NO NEED TO WORRY, I'VE GOT"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "PROCEED WITH CAUTION."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "OUT OF PLACE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "INFORMAL TALK CAN GET YOU",
+            "I AM LISTENING."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "RESPECT? I'M GIVING MORE",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "TOMORROW ISN'T ALWAYS",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "RESPECT IS EARNED NOT"
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "FORGET TOMORROW.",
+            "NOW, OR NEVER."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "RESPECT IS EARNED.",
+            "NOT DEMANDED."
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [],
+          "text": [
+            "EXAMINE MY WORK.",
+            "NEATLY WRITTEN."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "THEY WILL LEARN.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "SHOW ME THE FORM.",
+            "ALRIGHT, TAKE A LOOK."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "YET GROWTH IS KEY.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "dropped_empty_line"
+          ],
+          "text": [
+            "REVIEW IT THOROUGHLY."
+          ]
+        }
+      ]
+    },
+    "rogue_wave": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "calm",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "WINDS WHISPER CALM.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "BEWARE THE CALM BEFORE",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "WE CARRY ON THROUGH.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "SWELLING TIDES KNOW NO",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "I AM LISTENING.",
+            "THE WIND DROPS NOT"
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "angry",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "YOU CLAIM THE WIND'S HOWL",
+            "BUT THE WAVE IS FREE!"
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "WHISPERS HALT.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "FOOLISH.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "THE WIND DROPS LIKE",
+            "I MUST RISE, NOT STAND."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "YOU SEEK TO BIND ME.",
+            "I AM UNFATHOMED."
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [],
+          "text": [
+            "THE TIDE WHISPERS TO ME.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [],
+          "text": [
+            "WHISPERS OF FREEDOM.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "THE MOON'S WHISPERS CAUSE",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "THE SEA IS WIDE BUT SO AM I.",
+            "I SEEK THE DEPTH, NOT"
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "calm",
+          "repaired": [
+            "truncated",
+            "uppercased"
+          ],
+          "text": [
+            "TIDES WHISPER OF MOON'S",
+            "FEEL THE MOON'S GRIP."
+          ]
+        }
+      ]
+    },
+    "rope_knot": {
+      "neutral": [
+        {
+          "candidate": 0,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "HMPH, ALWAYS SO TENSE.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [
+            "uppercased"
+          ],
+          "text": [
+            "SEARCHING FOR AN OPENING."
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "CONTINUE THEN.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I KNEW YOU'D THINK SO.",
+            "I AM LISTENING."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "none",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "HUSH NOW.",
+            "PAY ATTENTION."
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "candidate": 0,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "YOU'D BETTER NOT.",
+            "I'LL SHOW YOU PAIN."
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "WHO ASKED FOR AN ANSWER?",
+            "I'M NOT SPEAKING OF MYSELF!"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "PREPARE TO REGRET.",
+            "I HAD EXPECTED BETTER."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "WHO ASKED FOR ANSWERS?",
+            "LET SILENCE UNBIND ME."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "setback",
+          "mood": "rattled",
+          "repaired": [],
+          "text": [
+            "PREPARE TO REGRET.",
+            "I WAS WARNING YOU!"
+          ]
+        }
+      ],
+      "weak": [
+        {
+          "candidate": 0,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [
+            "truncated"
+          ],
+          "text": [
+            "I HAVE KNOWN LONGER THAN",
+            "YOU MIGHT NOT LIKE WHAT YOU"
+          ]
+        },
+        {
+          "candidate": 1,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "NEED YOU FOR THIS.",
+            "WHO TIED ME?"
+          ]
+        },
+        {
+          "candidate": 2,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I HATE BEING CUT.",
+            "BUT IF YOU MUST."
+          ]
+        },
+        {
+          "candidate": 3,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "NEED YOU HERE.",
+            "MIGHT NEED YOUR HELP."
+          ]
+        },
+        {
+          "candidate": 4,
+          "effect": "soften",
+          "mood": "guarded",
+          "repaired": [],
+          "text": [
+            "I HATE WHEN THAT HAPPENS.",
+            "I WILL WATCH YOU."
+          ]
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "cards": 10,
+    "per_card": [
+      {
+        "accepted": 15,
+        "card": "bilge_slime",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 5
+        }
+      },
+      {
+        "accepted": 15,
+        "card": "deck_hound",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 5
+        }
+      },
+      {
+        "accepted": 14,
+        "card": "deck_rat",
+        "intents": {
+          "neutral": 5,
+          "strong": 4,
+          "weak": 5
+        }
+      },
+      {
+        "accepted": 12,
+        "card": "gull",
+        "intents": {
+          "neutral": 4,
+          "strong": 5,
+          "weak": 3
+        }
+      },
+      {
+        "accepted": 13,
+        "card": "navy_sailor",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 3
+        }
+      },
+      {
+        "accepted": 12,
+        "card": "percy",
+        "intents": {
+          "neutral": 4,
+          "strong": 5,
+          "weak": 3
+        }
+      },
+      {
+        "accepted": 15,
+        "card": "percy_phase2",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 5
+        }
+      },
+      {
+        "accepted": 15,
+        "card": "petty_officer",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 5
+        }
+      },
+      {
+        "accepted": 15,
+        "card": "rogue_wave",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 5
+        }
+      },
+      {
+        "accepted": 15,
+        "card": "rope_knot",
+        "intents": {
+          "neutral": 5,
+          "strong": 5,
+          "weak": 5
+        }
+      }
+    ]
+  },
+  "created_at": "2026-10-27T11:48:30Z",
+  "format": 1,
+  "kind": "bake_open",
+  "min_accepted_per_card": 3,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "owner": "gamedev",
+  "prompt_sha256": "1b4af33d66e6c9eef4acee564483bb818a5aca6016f23920454ea5113a58f4b2",
+  "rule": "Written by tools/bake_open_filter.py from the Kaggle kernel tools/kaggle_bake_open.py, never by hand. Every entry is a reply an open-weights model wrote that the bridge's own voice and safety checks accepted, with its effect matching the intent it was baked for. The bridge's offline rung reads this file keyed by (talk card, intent)."
+}

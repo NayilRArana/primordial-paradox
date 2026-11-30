@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "kind": "room_palettes",
+  "name": "rooms",
+  "rule": "at most 16 roles per set, every role a name in data/palette.json roles, ids unique, append only",
+  "default": "ui",
+  "notes": [
+    "A set is a list of role names, not colour numbers, so a colour may be moved in data/palette.json and every room follows.",
+    "A room's cap is 16 because spec 13 caps the screen at 16 colours. The checker counts the roles and refuses a 17th.",
+    "ui is the default set for a screen that has not named one, so drawing before a map loads still asks for a real colour."
+  ],
+  "sets": [
+    {
+      "id": "ui",
+      "note": "panels, text and the cursor: the window frame, its shadow, ink on paper",
+      "roles": [
+        "ink", "paper", "dim", "text", "window", "window_edge", "window_shadow",
+        "accent", "marker", "marker_trail", "hazard", "warn"
+      ]
+    },
+    {
+      "id": "deck_day",
+      "note": "the small ship deck in daylight: bronze hull, sea and gold fittings",
+      "roles": [
+        "ink", "paper", "dim", "text", "grey_3",
+        "sea_2", "sea_4", "bronze_2", "bronze_4", "gold_4", "gold_5",
+        "moss_3", "stone_3", "warn"
+      ]
+    },
+    {
+      "id": "ship_cabin",
+      "note": "the cabin off the deck: a lamp, a bunk and the bronze hull, warmer and narrower than the deck",
+      "roles": [
+        "ink", "paper", "dim", "text", "grey_2",
+        "bronze_2", "bronze_3", "bronze_4", "gold_4", "gold_5",
+        "wine_2", "sea_1", "warn"
+      ]
+    },
+    {
+      "id": "lower_deck",
+      "note": "the Navy lower deck: darker bronze, sea light through the hatch, wine trim",
+      "roles": [
+        "ink", "paper", "dim", "text", "grey_2", "grey_3",
+        "sea_1", "sea_3", "bronze_1", "bronze_3", "wine_2",
+        "gold_4", "hazard"
+      ]
+    },
+    {
+      "id": "quay_night",
+      "note": "the Town Quay at night: wet stone, black water, two gold lamps and the brick of the sheds",
+      "roles": [
+        "ink",
+        "paper",
+        "dim",
+        "text",
+        "grey_2",
+        "grey_3",
+        "sea_1",
+        "sea_3",
+        "stone_2",
+        "stone_4",
+        "bronze_2",
+        "gold_4",
+        "gold_5",
+        "warn"
+      ]
+    },
+    {
+      "id": "office_night",
+      "note": "the dock office: one lamp, a ledger, a counter and the door, warmer than the quay outside",
+      "roles": [
+        "ink",
+        "paper",
+        "dim",
+        "text",
+        "grey_1",
+        "bronze_3",
+        "bronze_4",
+        "gold_4",
+        "gold_5",
+        "wine_2",
+        "sea_1",
+        "warn"
+      ]
+    },
+    {
+      "id": "drive_night",
+      "note": "the night drive: tarmac, lane paint, the chalk-lit verge, the sodium lamp and the barrier steel",
+      "roles": [
+        "ink",
+        "paper",
+        "dim",
+        "text",
+        "grey_1",
+        "grey_3",
+        "grey_5",
+        "moss_1",
+        "moss_2",
+        "moss_3",
+        "moss_5",
+        "stone_2",
+        "gold_5"
+      ]
+    }
+,
+    {
+      "id": "halls_day",
+      "note": "the Montefiore halls room in daylight: cold plaster, pale boards, the sky in two windows",
+      "roles": [
+        "ink",
+        "paper",
+        "dim",
+        "text",
+        "grey_4",
+        "grey_5",
+        "sea_3",
+        "sea_4",
+        "gold_2",
+        "gold_4",
+        "stone_2"
+      ]
+    },
+    {
+      "id": "street_rain",
+      "note": "the high street in the rain: wet stone, brick frontage, a wet road and two lit windows",
+      "roles": [
+        "ink",
+        "paper",
+        "dim",
+        "text",
+        "grey_3",
+        "grey_4",
+        "grey_5",
+        "sea_1",
+        "blood_3",
+        "blood_4",
+        "stone_2",
+        "sea_3",
+        "sea_4"
+      ]
+    },
+    {
+      "id": "quay_storm",
+      "note": "the same Town Quay in the hurricane: the storm sheet's eleven roles plus paper, dim and text, so the box, the cursor and a flash draw from the set instead of the missing colour",
+      "roles": [
+        "ink",
+        "paper",
+        "dim",
+        "text",
+        "grey_4",
+        "grey_5",
+        "sea_1",
+        "sea_2",
+        "sea_4",
+        "blood_3",
+        "stone_2",
+        "blood_4",
+        "gold_4",
+        "gold_5"
+      ]
+    },
+    {
+      "id": "halls_court_day",
+      "note": "the Montefiore courtyard in daylight: brown brick, grey concrete and tarmac, two greens of hedge and lawn, the lit glass of the entrance and the gold of its sign",
+      "roles": [
+        "ink",
+        "paper",
+        "grey_3",
+        "grey_4",
+        "grey_5",
+        "sea_1",
+        "sea_3",
+        "blood_3",
+        "blood_4",
+        "stone_2",
+        "moss_1",
+        "moss_2",
+        "moss_3",
+        "gold_4",
+        "text",
+        "dim"
+      ]
+    },
+    {
+      "id": "halls_carpark_day",
+      "note": "the reception forecourt in daylight: brick and the grey of tarmac, paving and roof, the two greens of the lawn and the hedge and the gold of the entrance, plus text for the box and dim for the door edges",
+      "roles": [
+        "ink",
+        "paper",
+        "grey_3",
+        "grey_4",
+        "grey_5",
+        "sea_1",
+        "sea_3",
+        "blood_3",
+        "blood_4",
+        "stone_2",
+        "moss_1",
+        "moss_2",
+        "moss_3",
+        "gold_4",
+        "text",
+        "dim"
+      ]
+    }
+  ]
+}

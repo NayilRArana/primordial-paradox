@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "PURPOSE. AT THE GATE."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:09:03Z",
+  "key": "31b8a941829dfcdff09ea03aa060f6870102b20da81f9ca469fc6ffa9a0d6588",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "morgan",
+    "player_chars": 25,
+    "player_sha256": "e84baef2be2e5532e5164158dde772e8e6614b36c6f2a408cde3203d769e0fa4",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

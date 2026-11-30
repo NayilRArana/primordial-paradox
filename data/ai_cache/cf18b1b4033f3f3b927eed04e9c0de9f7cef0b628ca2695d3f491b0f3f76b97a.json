@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cf18b1b4033f3f3b927eed04e9c0de9f7cef0b628ca2695d3f491b0f3f76b97a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:06:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:15853314c76e95a9:550 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"speaker\": \"hound\", \"entries_reviewed\": 1, \"issues\": [{\"id\": \"talk_deck_hound_L2_fit\", \"problem\": \"Line 2 '* It sniffs the salt on your hands.' is 37 chars, 9 over 28-char NES limit, and not uppercase. Will overflow/wrap.\", \"fix\": \"Split/compress to 28 uppercase: '* IT SNIFFS YOUR HANDS.' (22) or '* YOU SMELL OF SALT.' (19)\"}, {\"id\": \"talk_deck_hound_L3_fit\", \"problem\": \"Line 3 '* It waits. You have the knife.' is 31 chars, 3 over 28-char limit, and not uppercase.\", \"fix\": \"Compress to 28 uppercase: '* IT WAITS. YOU HAVE KNIFE.' (26) or '* IT WAITS. DROP THE KNIFE.' (26)\"}, {\"id\": \"talk_deck_hound_L1_case\", \"problem\": \"Line 1 fits exactly at 28 chars ('* A LOW GROWL. THEN A THUMP.') but is sentence case, violating uppercase 46-glyph alphabet.\", \"fix\": \"Convert to: '* A LOW GROWL. THEN A THUMP.'\"}, {\"id\": \"talk_deck_hound_voice\", \"problem\": \"Voice is inconsistent / too human-narrative: 'You have the knife' states player inventory like a narrator, breaking hound's nonverbal animal perspective. Hound should react, not inventory-check. Tone is neutral, not tense/opportunistic for a deck hound.\", \"fix\": \"Show interest in knife via behavior: '* IT STARES AT THE KNIFE.' (24) / '* IT BARKS AT THE KNIFE.' (23) - implies want/fear without speech.\"}, {\"id\": \"talk_deck_hound_filler\", \"problem\": \"Bland filler: '* It waits.' is passive, no new info, no engagement hook or choice pressure. Middle of entry stalls.\", \"fix\": \"Replace with active beat: '* IT PAWS. IT WANTS TRADE.' (25) or '* IT CIRCLES. TEETH BARE.' (24)\"}], \"voice_score\": 5, \"best\": \"* A low growl. Then a thump. / * It sniffs the salt on your hands. - Strongest opening, sensory and in-voice for an animal, sets deck/salt worldbuilding.\", \"weakest\": \"* It waits. You have the knife. - Bland, passive, over-length, and out-of-voice inventory narration; fails to engage player with hound desire/threat.\"}",
+    "usage": {
+      "completion_tokens": 934,
+      "completion_tokens_details": {
+        "reasoning_tokens": 368
+      },
+      "prompt_tokens": 161,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1095
+    }
+  }
+}

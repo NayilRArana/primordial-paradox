@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "76fdd8e68709f0fc022d94d8fc8c0faa144b181af66419cb4f802855113df008",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:46:26Z",
+  "request": {
+    "image_bytes": 695044,
+    "image_sha256": "cba70d7006f61c4a4106adf4bce75bc33ec81991ff129a5c38af3c2243e8ef60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:03b70fcca2a60cc7:950 chars>"
+  },
+  "response": {
+    "text": "{\"answers\": [\"YES\", \"YES\", \"NO\", \"NO\", \"YES\"], \"note\": \"Full-body right-facing battle pose in modern suit on plain background, but no lanyard badge and weapon is swords not a clear sickle.\"}",
+    "usage": {
+      "completion_tokens": 256,
+      "completion_tokens_details": {
+        "reasoning_tokens": 195
+      },
+      "prompt_tokens": 1221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1477
+    }
+  }
+}

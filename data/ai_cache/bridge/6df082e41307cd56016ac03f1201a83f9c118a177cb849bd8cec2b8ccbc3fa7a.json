@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "GOOD. THAT IS EXPECTED."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:03Z",
+  "key": "6df082e41307cd56016ac03f1201a83f9c118a177cb849bd8cec2b8ccbc3fa7a",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "konrad",
+    "player_chars": 19,
+    "player_sha256": "a05a7c2eccfd3683c9e8bd4526f2408f77779a067ca45d4e06610fb33a687463",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

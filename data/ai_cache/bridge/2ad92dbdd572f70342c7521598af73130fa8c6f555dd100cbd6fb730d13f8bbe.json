@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "effect": "none",
+    "model": "muse-ember-1.0",
+    "mood": "rattled",
+    "repaired": [],
+    "source": "meta",
+    "text": [
+      "WHAT IS THIS? WHAT IS THIS?"
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:12:42Z",
+  "key": "2ad92dbdd572f70342c7521598af73130fa8c6f555dd100cbd6fb730d13f8bbe",
+  "kind": "talk",
+  "mode": "live",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "quay_townsperson",
+    "player_chars": 27,
+    "player_sha256": "c8277272eff746b40760995cc5c9a1899ada0ef1262cc34d95f3de7ae31fafda",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

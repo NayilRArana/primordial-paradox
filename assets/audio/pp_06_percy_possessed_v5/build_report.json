@@ -1,0 +1,121 @@
+{
+ "audio_key_top3": [
+  [
+   0.575,
+   "E minor"
+  ],
+  [
+   0.565,
+   "B minor"
+  ],
+  [
+   0.462,
+   "D major"
+  ]
+ ],
+ "audio_tempo": {
+  "full_band": {
+   "bar_seconds": 1.2004,
+   "bpm": 149.95,
+   "peak_autocorr": 0.88
+  },
+  "kick_band": {
+   "bar_seconds": 1.2013,
+   "bpm": 149.83,
+   "peak_autocorr": 0.414
+  }
+ },
+ "bars": 32,
+ "beats_per_bar": 3,
+ "bpm": 150,
+ "cue_gate": {
+  "exit": 0,
+  "stdout": "assets/audio/pp_06_percy_possessed_v5/pp_06_percy_possessed_v5.mid: PASS"
+ },
+ "cue_gate_summary": [
+  "G1 CP-01 raw clashes on a strong beat: 0   G2 CP-09 parallel perfect intervals: 0",
+  "state: PASS   0 raw clashes on a strong beat and 0 parallel perfect fifths or octaves between the outer voices"
+ ],
+ "declared_key": "E minor",
+ "delivered": {
+  "loudness": {
+   "integrated_lufs": -14.05,
+   "lra_lu": 0.5,
+   "offset": -0.01,
+   "threshold": -24.05,
+   "true_peak_dbtp": -1.23
+  },
+  "mean_volume_db": -12.6,
+  "samples": 1693440,
+  "seconds": 38.4
+ },
+ "loop_samples": 1693440,
+ "master_attempts": [
+  {
+   "dbtp": -1.49,
+   "gain_db": 0.0,
+   "limit_db": -1.9,
+   "lufs": -16.63
+  },
+  {
+   "dbtp": -0.87,
+   "gain_db": 2.63,
+   "limit_db": -1.9,
+   "lufs": -14.17
+  },
+  {
+   "dbtp": -0.98,
+   "gain_db": 2.8,
+   "limit_db": -2.18,
+   "lufs": -14.08
+  },
+  {
+   "dbtp": -1.23,
+   "gain_db": 2.88,
+   "limit_db": -2.35,
+   "lufs": -14.05
+  }
+ ],
+ "midi_key_top3": [
+  [
+   0.911,
+   "E minor"
+  ],
+  [
+   0.725,
+   "G major"
+  ],
+  [
+   0.525,
+   "B minor"
+  ]
+ ],
+ "notes": {
+  "dpcm": 132,
+  "noise": 384,
+  "pulse 1": 187,
+  "pulse 2": 15,
+  "triangle": 94,
+  "vrc6 pulse a": 156,
+  "vrc6 pulse b": 80,
+  "vrc6 saw": 32
+ },
+ "periodicity_max_abs_diff_first_second": 0.0,
+ "periodicity_max_abs_diff_whole": 0.0,
+ "periodicity_rms_diff_db": -180.0,
+ "periodicity_share_samples_differing": 0.0,
+ "seam": {
+  "body_rms_dbfs": -12.61,
+  "head_rms_dbfs": -10.45,
+  "loop_end_sample": 1693440,
+  "loop_seconds": 38.4,
+  "loop_start_sample": 0,
+  "seam_level_delta_db": -1.8,
+  "step_reference_dbfs": -7.54,
+  "tail_rms_dbfs": -14.41,
+  "verdict": "clean",
+  "wrap_jump_dbfs": -63.7
+ },
+ "slug": "pp_06_percy_possessed_v5",
+ "title": "Percy, Possessed (take E)"
+}

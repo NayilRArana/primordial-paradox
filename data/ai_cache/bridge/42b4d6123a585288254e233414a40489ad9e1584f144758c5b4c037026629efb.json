@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "effect": "nudge",
+    "model": "muse-ember-1.0",
+    "mood": "guarded",
+    "repaired": [
+      "capped_sentences"
+    ],
+    "source": "meta",
+    "text": [
+      "NAYIL. LET ME READ IT BACK."
+    ]
+  },
+  "backend": "meta",
+  "created_at": "2026-11-26T08:08:47Z",
+  "key": "42b4d6123a585288254e233414a40489ad9e1584f144758c5b4c037026629efb",
+  "kind": "talk",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "request": {
+    "encounter_id": "tutorial_sailors",
+    "npc": "nye",
+    "player_chars": 17,
+    "player_sha256": "7eec14eb6c8b45ff2dd0bdbd55705030637e9448f37d0ae9d63cbc253922df68",
+    "scene": "npc"
+  },
+  "source": "meta"
+}

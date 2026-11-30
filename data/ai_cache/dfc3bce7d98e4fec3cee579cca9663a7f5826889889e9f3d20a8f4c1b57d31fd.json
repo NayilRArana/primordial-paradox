@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "dfc3bce7d98e4fec3cee579cca9663a7f5826889889e9f3d20a8f4c1b57d31fd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:00:46Z",
+  "request": {
+    "image_bytes": 154,
+    "image_sha256": "97c151655451975aab923c1ca9991585bfde16edcbd8e6315174d47e5a8b8419",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 6, \"read\": 2, \"charm\": 3, \"problems\": [\"Central black fill occupies ~90% of the image with zero internal detail, shading, or texture - reads as empty/blank rather than a sprite or background\", \"Green outline only appears as short segments at the top-left and bottom-right corners, leaving top-right and bottom-left edges undefined - silhouette is incomplete and asymmetrical\", \"No identifiable subject: the black rectangle could be a window, door, void, or loading screen, fails glance readability for any RPG character, item, or tile type\", \"Pixel clusters are only 2-4 pixels wide with no 8x8 tile structure, detail, or focal point - no hand-pixeled features to anchor the composition\", \"Excessive negative space with no contrast variation wastes the 25-colour NES palette - only black and green are used, giving flat, unfinished appearance\"], \"best_feature\": \"Flat, hard-edged neon-green corner pixels with no gradients or anti-aliasing, which are authentically NES-like in colour application\"}",
+    "usage": {
+      "completion_tokens": 439,
+      "completion_tokens_details": {
+        "reasoning_tokens": 206
+      },
+      "prompt_tokens": 278,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 717
+    }
+  }
+}

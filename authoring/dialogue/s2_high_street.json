@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "kind": "dialogues",
+  "dialogue": [
+    {
+      "id": "s2_meet_old_man",
+      "speaker": "old_man",
+      "pages": [
+        {
+          "speaker": "old_man",
+          "lines": [
+            "* \"Urien. Lovely rain.\"",
+            "* \"I used to own it.\"",
+            "* \"Terrible overheads.\""
+          ]
+        },
+        {
+          "speaker": "old_man",
+          "lines": [
+            "* \"One last improvement.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_knife",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* You open your bag.",
+            "* Dad's Good Knife.",
+            "* Urien flinches."
+          ]
+        },
+        {
+          "speaker": "old_man",
+          "lines": [
+            "* \"Put it away, lad.\"",
+            "* \"Bad memories.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_sandwich_choice",
+      "speaker": "zander",
+      "pages": [
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"Only for sandwiches.\""
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Offer one.",
+          "sets": [
+            "s2_reply_offer"
+          ],
+          "goto": "s2_reply_offer"
+        },
+        {
+          "label": "Keep snacks.",
+          "sets": [
+            "s2_reply_keep"
+          ],
+          "goto": "s2_reply_keep"
+        }
+      ]
+    },
+    {
+      "id": "s2_reply_offer",
+      "speaker": "old_man",
+      "pages": [
+        {
+          "speaker": "old_man",
+          "lines": [
+            "* \"So was mine.\"",
+            "* \"Take two.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_reply_keep",
+      "speaker": "old_man",
+      "pages": [
+        {
+          "speaker": "old_man",
+          "lines": [
+            "* \"So was mine.\"",
+            "* \"Fair enough.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_sky_darkens",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* The sky darkens.",
+            "* Thunder at Town Quay."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_rain_button",
+      "speaker": "zander",
+      "pages": [
+        {
+          "speaker": "zander",
+          "lines": [
+            "* \"Finally, proper rain.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_sincere",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* He folds your bag shut."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_check_bus_timetable",
+      "speaker": "narrator",
+      "lines": [
+        "* BUS TIMETABLE: Portswood buses are due, which is different from coming."
+      ]
+    },
+    {
+      "id": "s2_check_ferry_leaflet",
+      "speaker": "narrator",
+      "lines": [
+        "* RED FUNNEL LEAFLET: Island ferries, tide times and absolutely no laundry refuge."
+      ]
+    },
+    {
+      "id": "s2_check_shop_window",
+      "speaker": "narrator",
+      "lines": [
+        "* SHOP WINDOW: Student meal deal. Choose a main, a snack and a personality."
+      ]
+    },
+    {
+      "id": "s2_check_street_bin",
+      "speaker": "narrator",
+      "lines": [
+        "* BIN: Accepts rubbish, wet leaflets and most undergraduate forecasts."
+      ]
+    },
+    {
+      "id": "s2_check_street_sign",
+      "speaker": "narrator",
+      "lines": [
+        "* SIGN: Above Bar, High Street, Town Quay. Choose your own weather."
+      ]
+    },
+    {
+      "id": "s2_check_pastry_bag",
+      "speaker": "narrator",
+      "lines": [
+        "* PASTRY BAG: Rainproof until held by a student."
+      ]
+    }
+  ]
+}

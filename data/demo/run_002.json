@@ -1,0 +1,848 @@
+{
+  "version": 1,
+  "name": "run_002",
+  "written": "2026-10-27",
+  "why": "The six shots of knowledge/DEMO-SCRIPT.md section 3, played in one take on the quay only route (data/slice.json, 28d407a2): the title, the crawl, the intro and the hurricane arrival, the walk to Morgan and his fight at the gate, the spare's pages and the walk south, Percy at the pier and the credits. Card t_23737adc retired the tape's dock office, boarding pass, boarding and ship legs, which the route cannot reach: the office carries no way in from the quay and the ship is off the route, so three required beats could never be named by the game's own log and every take failed its own check. Everything after Morgan's spare is transcribed from the script's booth sheet (section 7) with the walk legs measured by tools/walker_bot.py against data/maps/all.json, and every press that can wait for the game names the log line it waits on.",
+  "beat_source": "knowledge/mechanics/PACING-AND-CUTSCENES.md section 9 (the 32 beat sheet) and knowledge/DEMO-SCRIPT.md section 3 (S1 to S6, second by second)",
+  "game": {
+    "exe": "PrimordialParadox.exe",
+    "window_title": "Primordial Paradox",
+    "launch_args": [
+      "-game",
+      "{win}"
+    ],
+    "env": {},
+    "env_note": "No PP_ROUTE_HOLD and no PP_SLICE: this run follows data/slice.json as a player does. The crawl runs the intro (s0_carpark, s0_quay), the arrival's own map trigger loads southampton_town_quay at (24,1), the walk crosses the quay to Morgan at (6,9), and after his spare the route parks on Percy, who is started by a confirm at the pier. There is no drive, no gate checkpoint, no dock office, no boarding and no ship in this route: the quay only scope removed them at commit 28d407a2."
+  },
+  "clock": {
+    "fps": 60,
+    "settle_steps": 180,
+    "max_steps": 13600,
+    "note": "221.0 s is 13,260 steps at 60 a second, the game's own step rate (spec 05, spec 07); the clock's own limit is 13,600, so a take that runs a marker late is stopped by the end step and not by the clock"
+  },
+  "seeds": {
+    "title_flash": 20261021,
+    "rng_mod": 2147483647,
+    "note": "title_flash is PP_TITLE_FLASH_SEED, so the attract's lightning flashes on the same steps. The encounter stream is the encounter row's own seed (data/encounters/all.json: tutorial_sailors 20261019, deck_hound 20261022, percy 771), which the build pins by data and not by this file."
+  },
+  "talk": {
+    "mode": "auto",
+    "timeout_s": 12,
+    "note": "The TALK fight's replies are baked rows in this build (data/meta_bake.json, the replay leg of spec 19) unless tools/ai_bridge.py is up on 127.0.0.1:8791 with a model key in the environment. The run records whichever leg it actually took and says which in the verify file."
+  },
+  "record": {
+    "fps": 60,
+    "scale": 3,
+    "width": 768,
+    "height": 720,
+    "min_seconds": 211.0,
+    "out": "output/demo/run_002.mp4",
+    "audio": "auto",
+    "note": "768x720 is 3x the 256x240 screen. min_seconds 211.0 is the bottom of the take band (221.0 s plus or minus 10 s, the same 20 s width the board always carried) and the end step is 13,260, which is 221.0 s. The board used to run 253.5 s: 19.85 s of it was the dock office, the pass and the boarding, and 133.58 s of it was the ship's deck, log and Percy's office, and none of those rooms is on the route, so the lengths here are the ones the quay's own content earns"
+  },
+  "checks": {
+    "end_step": 13260,
+    "required_footsteps": 40,
+    "footstep_note": "40 is a floor, not the target: the measured walk spends 26 cues getting to Morgan (r011 to r012: 69 down, 5 up and 136 left, 210 of 210 steps moved) and 42 more on the 336 step walk from his corner to the pier (w01 to w08, measured with tools/walker_bot.py), so a take that names fewer than 40 has lost a leg of its walk. Card t_ec7072b5's judged capture log carried 0 cues, which is what 'Right reached a dialogue box and never the walk' looks like in the game's own log",
+    "min_lit_frames": 4,
+    "palette_share_min": 0.55,
+    "palette_tolerance": 12,
+    "min_on_palette_frames": 4,
+    "min_distinct_colours": 6,
+    "frame_diff_min": 0.001,
+    "required_beats": [
+      "S1 title",
+      "S2 crawl",
+      "S3 quay",
+      "S4 morgan talk",
+      "S4 morgan fight",
+      "S5 spare",
+      "S6 percy talk",
+      "S6 percy fight",
+      "S6 credits"
+    ],
+    "must_reach": [
+      "PP: autosave, southampton_town_quay",
+      "PP: talk scene open, npc morgan",
+      "PP route: step percy",
+      "PP credits: enter, variant spare"
+    ],
+    "must_reach_note": "The states this take cannot fail to pass through, read from the game's own log. The first is the quay loading (its entry autosave, pp_save.gml:183, armed by every pp_map_load); the second is the confirm beside Morgan opening his scene, which is the 'the sprite crossed Town Quay' claim; the third is the route parking on Percy after Morgan's spare, which is the handoff the S5 beat is now named after; the fourth is the credits roll, so a take that stops after the fight is failed by name instead of passing as a shorter demo. The office needle this row named first, 'PP route: step gate handed to step office', is a line nothing prints now: the dock office left the route at commit 28d407a2 and survives only as map data. Add 'PP: autosave, quay_dock_office' here on the day the route reaches the office again. tools/play_demo.py fails the run non zero by the state it missed (run.blocking in the verify file, exit 1) and play_demo.py --check reads the same rows out of the take's _cues.json sidecar",
+    "note": "palette_share_min is 0.55 and not run_001's 0.90: the quay and the battle field are drawn with roles the room palette set does not carry, and the measured fight frames sit at 0.39 to 0.40. The checks that catch a wrong take are the beats, the footsteps, the states in must_reach and the run's own failures"
+  },
+  "events": [
+    {
+      "id": "r001",
+      "step": 0,
+      "kind": "note",
+      "beat": 1,
+      "note": "attract: the sky, the moon, the two star layers, the storm over the car, the logo; title_theme starts",
+      "marker": "PP title: room rm_pp_title live",
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "r002",
+      "step": 420,
+      "kind": "key",
+      "beat": 2,
+      "note": "Enter: PRESS START, the logo blinks and the menu opens",
+      "key": "enter"
+    },
+    {
+      "id": "r003",
+      "step": 540,
+      "kind": "key",
+      "beat": 2,
+      "note": "Enter: NEW GAME, the circle wipes and the crawl starts",
+      "key": "enter"
+    },
+    {
+      "id": "r004",
+      "step": 600,
+      "kind": "note",
+      "beat": 3,
+      "note": "the circle wipes to the star field of the crawl machine, 24 stars from data/intro_stars.json"
+    },
+    {
+      "id": "r005",
+      "step": 620,
+      "kind": "note",
+      "beat": 4,
+      "note": "the crawl types over the star field; the held confirm is not needed, one press finishes it",
+      "marker": "PP title: intro started",
+      "marker_delay_steps": 6
+    },
+    {
+      "id": "r006",
+      "step": 1380,
+      "kind": "key",
+      "beat": 5,
+      "note": "Enter: the crawl finishes and hands to the route's carpark step, which plays the intro: Konrad drives Zander south and lets him go",
+      "key": "enter"
+    },
+    {
+      "id": "r007",
+      "step": 1450,
+      "kind": "note",
+      "beat": 7,
+      "note": "the intro's first scene starts: the car park outside Montefiore Halls, the engine, the hatch, then Konrad and Zander at the boot. This row used to name the drive's own music, PP-02, and the drive is not on the quay only route, so the marker named a line the build cannot print",
+      "marker": "PP say: c_carpark_engine",
+      "marker_delay_steps": 0,
+      "marker_wait_s": 90
+    },
+    {
+      "id": "r008",
+      "step": 2300,
+      "kind": "hold",
+      "beat": 7,
+      "note": "cancel held 40 steps: the intro is left early the way a player leaves it, and the quay's own arrival scene follows. No drive is skipped here: the drive left the route at 28d407a2",
+      "key": "cancel",
+      "steps": 40
+    },
+    {
+      "id": "r009",
+      "step": 2360,
+      "kind": "note",
+      "beat": 18,
+      "note": "the intro's scenes run on toward the quay: the car park's second half, then s0_quay on southampton_town_quay. This row used to wait on 'PP scene: drive_to_southampton skipped', a line no build prints, with a 60 s wait behind it, so a take could stand still here",
+      "marker_delay_steps": 4
+    },
+    {
+      "id": "r010",
+      "step": 2400,
+      "kind": "note",
+      "beat": 20,
+      "note": "the quay loads at its start spawn (24,1) and the entry autosave writes pp_save_01.json after the fade in (pp_save.gml:183). This row used to name 'step drive handed to step arrival', a handoff the route cannot make",
+      "marker": "PP: autosave, southampton_town_quay",
+      "marker_delay_steps": 30,
+      "marker_wait_s": 60
+    },
+    {
+      "id": "r011",
+      "step": 2430,
+      "kind": "hold",
+      "beat": 20,
+      "note": "down held 69 steps: nine tile rows from the spawn column, landing the feet in row 10 at py 154 (75 steps lands him in row 11 and the walk to Morgan's row is cut short, which is what the 07:46 take did)",
+      "key": "down",
+      "steps": 69
+    },
+    {
+      "id": "r011b",
+      "step": 2510,
+      "kind": "hold",
+      "beat": 20,
+      "note": "up held 5 steps: 10 px back to py 144, which puts the whole 10x6 feet box in row 9. The map lane moved morgan from (10,9) to (9,10) on 2026-10-30, straight in front of the checkpoint, and the shipped walk blocks on an actor (pp_world_blocked asks pp_overworld_actor_at for every tile the feet box touches), so a straight hold west stops on (10,10) with nothing underfoot: measured with tools/walker_bot.py, end px 158, footprint tile 10,10, and the confirm fires nothing at all. Row 9 is clear from the spawn column to column 8, which is why the walk goes round him instead of into him",
+      "key": "up",
+      "steps": 5
+    },
+    {
+      "id": "r012",
+      "step": 2530,
+      "kind": "hold",
+      "beat": 20,
+      "note": "left held 136 steps: seventeen tiles west along row 9 from the spawn column 24 (px 384, py 144) to px 112, which is tile (7,9), the tile one east of Morgan. 136 steps of 2 px is the 272 px between those columns and the shipped walk spends all of them: measured with tools/walker_bot.py against data/maps/all.json, 210 of 210 held steps moved, 0 blocked, 26 footstep cues at PP_FOOTSTEP_PX 16 (8 down, 1 up, 17 left), end px (112.0, 144.0) tile (7,9). Morgan stands on (6,9) (data/maps/all.json, actor morgan) and the route's morgan step is his own scene quay_morgan_encounter, started by the player's confirm, so the leg ends beside him and not on a trigger. The leg used to be 128 steps onto (8,10), the retired quay_gate_checkpoint tile: the quay only story (commit 28d407a2) took that trigger out of the map, so the confirm there fired nothing and the take stood still, which is the freeze the judge panel reported",
+      "key": "left",
+      "steps": 136
+    },
+    {
+      "id": "r012b",
+      "step": 2670,
+      "kind": "note",
+      "beat": 20,
+      "note": "Card t_a92c1007: this row used to hold down for 8 steps, walking off row 9 onto the retired checkpoint tile and facing south, away from Morgan. It holds nothing now. The hold above leaves the hero facing LEFT, because pp_world_face_input sets the facing from the held axis, and pp_world_reach_box extends PP_REACH 14 px west of the feet box: at px 112 the feet box is 115..124, so the reach box is 101..114, and Morgan's feet box on (6,9) is 99..108, which it overlaps. That overlap is what pp_overworld_actor_ahead finds, and finding him is what starts quay_morgan_encounter"
+    },
+    {
+      "id": "r013",
+      "step": 2684,
+      "kind": "note",
+      "beat": 20,
+      "note": "Card t_a92c1007: the feet are on (7,9) and the hero faces west, so pp_overworld_actor_ahead reads Morgan on (6,9) before any trigger is asked and the press below starts his scene. No marker is named here: a map step never hands on (pp_route_take_next is called only by a scene or a fight ending), so 'step arrival handed to step gate' was a line this build can never print, and naming it made every later marker report a failure"
+    },
+    {
+      "id": "r013b",
+      "step": 2684,
+      "kind": "key",
+      "beat": 20,
+      "note": "Card t_a92c1007: confirm standing beside Morgan on (7,9) facing him. This is the press that starts quay_morgan_encounter, the route's morgan step, which is the only actor scene the quay carries (data/scenes/all.json:20; the route names it at data/slice.json route step id morgan, player true). The page presses below turn the say pages that scene opens. The press used to fire quay_gate_checkpoint on (8,10), a trigger the quay only story deleted, so nothing opened and the take froze",
+      "key": "confirm"
+    },
+    {
+      "id": "r014",
+      "step": 2729,
+      "kind": "key",
+      "beat": 20,
+      "note": "checkpoint page 1 to 3 (two presses a page): press 1 of 6, which completes the typing of the page the firing press opened",
+      "key": "confirm"
+    },
+    {
+      "id": "r015",
+      "step": 2774,
+      "kind": "key",
+      "beat": 20,
+      "note": "checkpoint page 1 to 3 (two presses a page): press 2 of 6, which turns to page 2",
+      "key": "confirm"
+    },
+    {
+      "id": "r016",
+      "step": 2819,
+      "kind": "key",
+      "beat": 20,
+      "note": "checkpoint page 1 to 3 (two presses a page): press 3 of 6",
+      "key": "confirm"
+    },
+    {
+      "id": "r017",
+      "step": 2864,
+      "kind": "key",
+      "beat": 20,
+      "note": "checkpoint page 1 to 3 (two presses a page): press 4 of 6, which turns to page 3",
+      "key": "confirm"
+    },
+    {
+      "id": "r018",
+      "step": 2909,
+      "kind": "key",
+      "beat": 20,
+      "note": "checkpoint page 1 to 3 (two presses a page): press 5 of 6",
+      "key": "confirm"
+    },
+    {
+      "id": "r019",
+      "step": 2954,
+      "kind": "key",
+      "beat": 20,
+      "note": "checkpoint page 1 to 3 (two presses a page): press 6 of 6, which closes the checkpoint box and lets the scene open the choice",
+      "key": "confirm"
+    },
+    {
+      "id": "r020",
+      "step": 2999,
+      "kind": "key",
+      "beat": 20,
+      "note": "Card t_785b61f0: the ONE press that closes Morgan's talk box answer, and the only press this leg needs after the three say pages. quay_morgan_encounter's command list is face, face, sfx, flash, say quay_morgan_pre, talk, wait 20, battle morgan_gate (data/scenes/all.json:20), so the build opens no choice page and no bluff reply page here. The seven rows this replaces pressed a No pass. / Crew list. choice and a four press bluff reply, both of which belonged to quay_gate_checkpoint, a scene the quay only story deleted, so those presses were aimed at boxes the build cannot open. pp_talk_persona.gml:633 says the answer is drawn until the player confirms, so this row waits on the answer's own log line rather than on a guessed second: `PP: talk scene answer, npc morgan` lands in about 0.05 s on the replay leg and inside the 12 s PP_TALK_TIMEOUT on a live bridge, and marker_wait_s 15 holds the tape for a slow one instead of firing into the battle.",
+      "key": "confirm",
+      "marker": "PP: talk scene answer, npc morgan",
+      "marker_delay_steps": 30,
+      "marker_wait_s": 15
+    },
+    {
+      "id": "m01",
+      "step": 3334,
+      "kind": "note",
+      "beat": 28,
+      "note": "the battle frame opens on Morgan at the Town Quay gate. Each talk takes the third option (the captain is coming), which costs Morgan his turn, so a talk is about 520 steps",
+      "marker": "PP: battle menu, turn 0, cursor 0",
+      "marker_delay_steps": 20,
+      "marker_wait_s": 120
+    },
+    {
+      "id": "m02",
+      "step": 3594,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the cursor leaves FIGHT",
+      "key": "down"
+    },
+    {
+      "id": "m03",
+      "step": 3624,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the cursor sits on TALK",
+      "key": "down"
+    },
+    {
+      "id": "m04",
+      "step": 3654,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: TALK opens the option panel (talk 1 of 3)",
+      "key": "confirm"
+    },
+    {
+      "id": "m05",
+      "step": 3714,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the panel cursor moves to the next option",
+      "key": "down"
+    },
+    {
+      "id": "m06",
+      "step": 3744,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the panel cursor moves to the next option",
+      "key": "down"
+    },
+    {
+      "id": "m07",
+      "step": 3774,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: the option is taken, the reply and the hint line show",
+      "key": "confirm"
+    },
+    {
+      "id": "m08",
+      "step": 4294,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: TALK opens the option panel (talk 2 of 3)",
+      "key": "confirm",
+      "marker": "PP: battle menu, turn 1, cursor 2",
+      "marker_delay_steps": 20,
+      "marker_wait_s": 120
+    },
+    {
+      "id": "m09",
+      "step": 4354,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the panel cursor moves to the next option",
+      "key": "down"
+    },
+    {
+      "id": "m10",
+      "step": 4384,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the panel cursor moves to the next option",
+      "key": "down"
+    },
+    {
+      "id": "m11",
+      "step": 4414,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: the option is taken, the reply and the hint line show",
+      "key": "confirm"
+    },
+    {
+      "id": "m12",
+      "step": 4934,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: TALK opens the option panel (talk 3 of 3)",
+      "key": "confirm",
+      "marker": "PP: battle menu, turn 2, cursor 2",
+      "marker_delay_steps": 20,
+      "marker_wait_s": 120
+    },
+    {
+      "id": "m13",
+      "step": 4994,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the panel cursor moves to the next option",
+      "key": "down"
+    },
+    {
+      "id": "m14",
+      "step": 5024,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the panel cursor moves to the next option",
+      "key": "down"
+    },
+    {
+      "id": "m15",
+      "step": 5054,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: the option is taken, the reply and the hint line show",
+      "key": "confirm"
+    },
+    {
+      "id": "m16",
+      "step": 5574,
+      "kind": "key",
+      "beat": 28,
+      "note": "Down: the cursor moves from TALK to SPARE",
+      "key": "down",
+      "marker": "PP: battle menu, turn 3, cursor 2",
+      "marker_delay_steps": 20,
+      "marker_wait_s": 120
+    },
+    {
+      "id": "m17",
+      "step": 5604,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: SPARE, the hint said it is ready",
+      "key": "confirm"
+    },
+    {
+      "id": "m18",
+      "step": 5844,
+      "kind": "note",
+      "beat": 28,
+      "note": "the result panel names the outcome the game chose",
+      "marker": "PP: fight result spare",
+      "marker_delay_steps": 6,
+      "marker_wait_s": 120
+    },
+    {
+      "id": "m19",
+      "step": 5884,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: the closing board",
+      "key": "confirm"
+    },
+    {
+      "id": "m20",
+      "step": 5944,
+      "kind": "key",
+      "beat": 28,
+      "note": "Confirm: leave the panel and stand on the map again",
+      "key": "confirm"
+    },
+    {
+      "id": "r027",
+      "step": 6004,
+      "kind": "note",
+      "beat": 26,
+      "note": "Morgan is spared and quay_morgan_spare is running: the branch took morgan_spared, so the scene says quay_morgan_after_spare over the quay at (7,9). This row used to be the dock office loading, a room the quay only slice cannot reach: southampton_town_quay carries no trigger into quay_dock_office and the office's only map trigger leads out. The marker is the line pp_app.gml prints when the route takes the next step and finds the player has to start it ('step percy (...) waits for the player on the map'), so this card's S5 beat is 'the route parked on Percy' and not a room that is gone.",
+      "marker": "PP route: step percy",
+      "marker_wait_s": 90,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "r028",
+      "step": 6060,
+      "kind": "key",
+      "beat": 26,
+      "key": "confirm",
+      "note": "quay_morgan_after_spare, two pages and two presses a page: press 1 of 4"
+    },
+    {
+      "id": "r029",
+      "step": 6105,
+      "kind": "key",
+      "beat": 26,
+      "key": "confirm",
+      "note": "quay_morgan_after_spare page 1: press 2 of 4, which turns to page 2"
+    },
+    {
+      "id": "r030",
+      "step": 6150,
+      "kind": "key",
+      "beat": 26,
+      "key": "confirm",
+      "note": "quay_morgan_after_spare page 2: press 3 of 4"
+    },
+    {
+      "id": "r031",
+      "step": 6195,
+      "kind": "key",
+      "beat": 26,
+      "key": "confirm",
+      "note": "quay_morgan_after_spare page 2: press 4 of 4, which closes the spare's say and lets the scene end, so the route parks on Percy and morgan_resolved opens the bridge"
+    },
+    {
+      "id": "w01",
+      "step": 6220,
+      "kind": "hold",
+      "beat": 27,
+      "key": "down",
+      "steps": 8,
+      "note": "down held 8 steps: leg 1 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w02",
+      "step": 6234,
+      "kind": "hold",
+      "beat": 27,
+      "key": "right",
+      "steps": 8,
+      "note": "right held 8 steps: leg 2 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w03",
+      "step": 6248,
+      "kind": "hold",
+      "beat": 27,
+      "key": "down",
+      "steps": 88,
+      "note": "down held 88 steps: leg 3 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w04",
+      "step": 6342,
+      "kind": "hold",
+      "beat": 27,
+      "key": "right",
+      "steps": 16,
+      "note": "right held 16 steps: leg 4 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w05",
+      "step": 6364,
+      "kind": "hold",
+      "beat": 27,
+      "key": "down",
+      "steps": 72,
+      "note": "down held 72 steps: leg 5 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w06",
+      "step": 6442,
+      "kind": "hold",
+      "beat": 27,
+      "key": "right",
+      "steps": 96,
+      "note": "right held 96 steps: leg 6 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w07",
+      "step": 6544,
+      "kind": "hold",
+      "beat": 27,
+      "key": "down",
+      "steps": 40,
+      "note": "down held 40 steps: leg 7 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "w08",
+      "step": 6590,
+      "kind": "hold",
+      "beat": 27,
+      "key": "right",
+      "steps": 8,
+      "note": "right held 8 steps: leg 8 of 8 in the walk south east from Morgan's corner to the pier. Eight steps is one tile: PP_WALK_SPEED 120 over PP_STEPS_PER_SECOND 60 is 2 px a step and PP_TILE is 16. The runs are the shortest tile path from (7,9) to the pier save at (23,35), read off the map's own collision rows by tools/walker_bot.py, which walks it with the shipped feet box and nudge: 336 of 336 held steps moved, 0 blocked, 42 footstep cues at PP_FOOTSTEP_PX 16, end tile (23,35)."
+    },
+    {
+      "id": "s01",
+      "step": 6640,
+      "kind": "key",
+      "beat": 27,
+      "key": "confirm",
+      "note": "confirm on quay_rest_pier at (23,35), the quay's own save trigger: the Saving panel opens. The walk above lands on the trigger tile and the press is what reads it, which is the same recipe the tower save used before the pier took over this beat"
+    },
+    {
+      "id": "s02",
+      "step": 6685,
+      "kind": "key",
+      "beat": 27,
+      "key": "confirm",
+      "note": "confirm on the Saving panel: pp_save writes pp_save_01.json and the chime plays once. This is the save the demo claims the quay carries, and pp_save.gml prints no success line for a manual save, so this beat is read on the screen and not from the log"
+    },
+    {
+      "id": "q01",
+      "step": 6740,
+      "kind": "hold",
+      "beat": 28,
+      "key": "down",
+      "steps": 8,
+      "note": "down 8 steps: off the pier tile (23,35) onto (23,36), facing Percy at (23,37). The eighth step is the last that moves: the actor's own tile blocks the feet box after it, so the hold stops with the reach box on him (pp_world_reach_box extends PP_REACH 14 px along the facing, and his feet box is the first tile below)"
+    },
+    {
+      "id": "q02",
+      "step": 6790,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "confirm beside Percy: pp_overworld finds him in the reach box and starts his own scene, quay_percy_encounter, which is the route's percy step (data/slice.json, player true). This is the S6 door: before this card the tape pressed into the retired ship corridor here and Percy was never reached"
+    },
+    {
+      "id": "q03",
+      "step": 6900,
+      "kind": "note",
+      "beat": 28,
+      "note": "the game's own line that Percy's scene opened, face, face, sfx, flash, then quay_percy_pre page 1",
+      "marker": "PP dialogue: scene quay_percy_encounter",
+      "marker_wait_s": 60,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "q04",
+      "step": 6960,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "quay_percy_pre, three pages and two presses a page: press 1 of 6"
+    },
+    {
+      "id": "q05",
+      "step": 7005,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "quay_percy_pre page 1: press 2 of 6"
+    },
+    {
+      "id": "q06",
+      "step": 7050,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "quay_percy_pre page 2: press 3 of 6"
+    },
+    {
+      "id": "q07",
+      "step": 7095,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "quay_percy_pre page 2: press 4 of 6"
+    },
+    {
+      "id": "q08",
+      "step": 7140,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "quay_percy_pre page 3: press 5 of 6"
+    },
+    {
+      "id": "q09",
+      "step": 7185,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "quay_percy_pre page 3: press 6 of 6, which closes the say; the scene waits 20 steps and opens the battle percy"
+    },
+    {
+      "id": "p01",
+      "step": 7240,
+      "kind": "note",
+      "beat": 28,
+      "note": "the battle frame opens on Percy in the hurricane, 40 hp, two phases, and the menu is up with the cursor on FIGHT",
+      "marker": "PP: battle menu, turn 0, cursor 0",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "p02",
+      "step": 7300,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: FIGHT opens the timing bar"
+    },
+    {
+      "id": "p03",
+      "step": 7350,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm at the bar about fifty steps in. The sweep runs 100 points out over PP_FIGHT_SWEEP_STEPS 60 and back over 60 more, so a press here is near the top of the first sweep and the blow is near full strength"
+    },
+    {
+      "id": "p04",
+      "step": 7900,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: FIGHT again, the second blow, once the menu is back on turn 1",
+      "marker": "PP: battle menu, turn 1, cursor 0",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "p05",
+      "step": 7950,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm at the bar. Percy has 40 hp and his first phase wall is at hp 70, where pattern percy_wall, the talk set talk_percy_phase2 and the telegraph line PERCY LEVELS THE TRIDENT switch on, so this second near full blow is the press that should cross it. The tape does not press on that line: S6's marker is the fight's own result and his scene's own line"
+    },
+    {
+      "id": "p06",
+      "step": 8500,
+      "kind": "key",
+      "beat": 28,
+      "key": "down",
+      "note": "Down: the cursor leaves FIGHT for TALK",
+      "marker": "PP: battle menu, turn 2, cursor 0",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "p07",
+      "step": 8530,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: the TALK panel opens on Percy's own talk set, talk_percy (data/enemies/all.json percy.talk_dialogue). The next press takes the first option, so the panel is on screen for one press and not left open"
+    },
+    {
+      "id": "p08",
+      "step": 8590,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: the first answer is taken and the reply types into the box. trust goes up by trust_per_talk 2 (data/encounters/all.json percy), so after this talk it stands at 2 of the 3 his trust_to_spare asks. His encounter carries no talk block, so there is no options_dialogue override: the answers come from the enemy's talk set and his talk card (data/talk_cards.json, id percy)"
+    },
+    {
+      "id": "p09",
+      "step": 9200,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: TALK opens the panel again. The command cursor stayed on TALK after the first talk, so there is no Down before this press",
+      "marker": "PP: battle menu, turn 3, cursor 2",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "p10",
+      "step": 9260,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: the second answer, trust reaches 4, past trust_to_spare 3, so SPARE turns to the first ink and the hint reads THE LOG IS CLOSED. SPARE."
+    },
+    {
+      "id": "p11",
+      "step": 9800,
+      "kind": "key",
+      "beat": 28,
+      "key": "down",
+      "note": "Down: the command cursor moves from TALK to SPARE",
+      "marker": "PP: battle menu, turn 4, cursor 2",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "p12",
+      "step": 9830,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: SPARE. Percy is talked down and no killing blow is thrown, which is the 'the other is won by talking' claim"
+    },
+    {
+      "id": "p13",
+      "step": 10150,
+      "kind": "note",
+      "beat": 28,
+      "note": "the result panel names the outcome the game chose",
+      "marker": "PP: fight result spare",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "p14",
+      "step": 10200,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: the closing board"
+    },
+    {
+      "id": "p15",
+      "step": 10260,
+      "kind": "key",
+      "beat": 28,
+      "key": "confirm",
+      "note": "Confirm: leave the panel. The branch takes percy_spared, so quay_percy_spare starts at (23,36): percy_recruited, save_jingle, then quay_percy_after_spare's three pages"
+    },
+    {
+      "id": "c01",
+      "step": 10320,
+      "kind": "key",
+      "beat": 29,
+      "key": "confirm",
+      "note": "quay_percy_after_spare, three pages and two presses a page: press 1 of 6"
+    },
+    {
+      "id": "c02",
+      "step": 10365,
+      "kind": "key",
+      "beat": 29,
+      "key": "confirm",
+      "note": "page 1: press 2 of 6"
+    },
+    {
+      "id": "c03",
+      "step": 10410,
+      "kind": "key",
+      "beat": 29,
+      "key": "confirm",
+      "note": "page 2: press 3 of 6"
+    },
+    {
+      "id": "c04",
+      "step": 10455,
+      "kind": "key",
+      "beat": 29,
+      "key": "confirm",
+      "note": "page 2: press 4 of 6"
+    },
+    {
+      "id": "c05",
+      "step": 10500,
+      "kind": "key",
+      "beat": 29,
+      "key": "confirm",
+      "note": "page 3: press 5 of 6"
+    },
+    {
+      "id": "c06",
+      "step": 10545,
+      "kind": "key",
+      "beat": 29,
+      "key": "confirm",
+      "note": "page 3: press 6 of 6, the page that says PERCY JOINS THE PARTY"
+    },
+    {
+      "id": "c07",
+      "step": 10700,
+      "kind": "note",
+      "beat": 29,
+      "note": "the credits roll, variant spare: ninety steps of lead in, then the scroll, PP-15b. No press lands on them: a held cancel would skip the roll and the demo ends on the ending the game has",
+      "marker": "PP credits: enter, variant spare",
+      "marker_wait_s": 120,
+      "marker_delay_steps": 0
+    },
+    {
+      "id": "c08",
+      "step": 13090,
+      "kind": "note",
+      "beat": 29,
+      "note": "the roll's closing card, THE STORM IS OVER with the spare's six lines and THANK YOU FOR PLAYING, inside its 300 step hold. Counted from the c07 line: 90 steps of lead in, the scroll, then the hold, so the card is on screen around 12,840 to 13,135 and the roll leaves for the title at about 13,180. The take's last frame is 170 steps later, on the title, which is where the game rests"
+    }
+  ]
+}

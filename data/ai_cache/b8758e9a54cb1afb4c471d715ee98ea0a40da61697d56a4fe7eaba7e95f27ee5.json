@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b8758e9a54cb1afb4c471d715ee98ea0a40da61697d56a4fe7eaba7e95f27ee5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-26T05:01:00Z",
+  "request": {
+    "image_bytes": 1694,
+    "image_sha256": "f18bcdacb3c00fc9ea1b25b62cf6eae44faf2d97660fe9379d0c8c00bd151614",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6593e9af37b691f3:1065 chars>"
+  },
+  "response": {
+    "text": "{\"nes\": 8, \"read\": 7, \"charm\": 7, \"problems\": [\"Bottom-center white striped circles under the middle and right sailors are muddy and unreadable - reads as drum/feet/shoes with 1px black stripes breaking the silhouette\", \"Top-middle sparkle plus-signs float disconnected from any object and use a soft cross shape that looks AI-added rather than hand-pixeled tile work\", \"Rightmost sailor's black mouth/mustache area is a large undifferentiated blob spanning multiple 8x8 tiles, losing pixel-perfect facial readability compared to the dot eyes of the other two\", \"Leftmost and middle sailors are near-identical clones with only a staff vs empty hand difference, giving a copy-paste, AI-generated variation feel rather than three distinct hand-pixeled sprites\", \"Thin vertical staff/oar poles on the left and right edges are only 1-2px wide and disconnected from hands at the grip point, creating a broken edge that reads as a stray line artifact\"], \"best_feature\": \"The flat white sailor caps with a single black band line and the blue sailor collar with white stripe - instant, charming NES-readable silhouette using only 3-4 flat colors per tile\"}",
+    "usage": {
+      "completion_tokens": 490,
+      "completion_tokens_details": {
+        "reasoning_tokens": 222
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 785
+    }
+  }
+}
