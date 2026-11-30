@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c83e93406662775a238f4a4f254b09683fe5d5943fea1470e5c853e4749199dd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4da940598eeac677:1565 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Red Funnel lanyard shakes / * They want the next boat / * They fear you know all\n2. * Commuter eyes the dock / * They want the 7.45 home / * They fear eye contact\n3. * Thermos clutched tight / * They want Cowes not chaos / * They fear loud silence\n4. * Ticket flaps in wind / * They want first sailing / * They fear no noise at all\n5. * Boots shuffle to pier / * They want Eastney Beach / * They fear a quiet town",
+    "usage": {
+      "completion_tokens": 617,
+      "completion_tokens_details": {
+        "reasoning_tokens": 490
+      },
+      "prompt_tokens": 424,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1041
+    }
+  }
+}

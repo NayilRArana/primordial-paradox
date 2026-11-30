@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ec6fc0b08e97868ab53a63b8b5941c7fecee86090a9e662fc5a2fc0e7c61eeaa",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:09Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5afbf31e9ae7a301:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: A face under the brown cap is a solid light grey block about 6 pixels wide with no nose or mouth separation, replace the grey fill with the peach skin tone used on B face and add two single black eye pixels two pixels apart plus one dark outline pixel below the chin\nFIX 2: B pale sack in the right hand on the viewer left hangs against the teal trouser leg and its bottom edge is pale tan on teal with no outline, change the leftmost and bottommost sack pixels to the dark brown outline colour to close the sack shape\nFIX 3: C small pink hand cluster on the front of the mustard coat at waist height left of the grey scarf reads as a pink hole, change those pink pixels to dark brown outline pixels and add two peach skin pixels one pixel left of the scarf edge to form a separated hand",
+    "usage": {
+      "completion_tokens": 2678,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2452
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3230
+    }
+  }
+}

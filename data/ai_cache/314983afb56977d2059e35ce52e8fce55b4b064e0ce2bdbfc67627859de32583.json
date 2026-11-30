@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "314983afb56977d2059e35ce52e8fce55b4b064e0ce2bdbfc67627859de32583",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d870621d8ed6e8d7:1024 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 dry and specific\n2. 5 shield-specific\n3. 4 clean and funny\nBEST: 3",
+    "usage": {
+      "completion_tokens": 496,
+      "completion_tokens_details": {
+        "reasoning_tokens": 459
+      },
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 782
+    }
+  }
+}

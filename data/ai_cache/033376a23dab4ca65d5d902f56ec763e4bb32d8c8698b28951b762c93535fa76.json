@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "033376a23dab4ca65d5d902f56ec763e4bb32d8c8698b28951b762c93535fa76",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:02Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e489bdf865b987a6:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: For B replace the solid brown torso and splayed brown legs under the small pink face with light grey trousers and separate brown boots with a 1 pixel dark outline between the legs\nFIX 2: For C change the white raised right hand blob to pale skin pixels and add a 1 pixel dark outline around the fingers so it separates from the white shirt sleeve behind it\nFIX 3: For A change the brown guitar body held across the centre to golden yellow pixels so it separates from the brown boots and brown outline at the feet",
+    "usage": {
+      "completion_tokens": 2251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2090
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2802
+    }
+  }
+}

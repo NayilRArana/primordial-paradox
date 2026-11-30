@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4d3204564975c0978c78b407fb8465a6d44857432a4d75938e71257b37ecb08f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Master Bolt (weapon). Current description: The lightning bolt that ends arguments.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Does as told, unlike the rest of the party.\n2. Southampton sky, now available for combat.\n3. Union made, lightning proof, mildly smug.\n4. Ends arguments. Starts puddles. Very effective.",
+    "usage": {
+      "completion_tokens": 249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 193
+      },
+      "prompt_tokens": 110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 359
+    }
+  }
+}

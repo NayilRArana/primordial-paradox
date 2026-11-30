@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f5f154110400066a020816ee843c356b3be196d5d9c5035b9dad5fa165cf07c4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:31Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:abbceb3930fa0533:1400 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: A remove the scattered white and light grey single pixels across the top of the brown hair and across the teal coat chest and replace them with solid brown hair colour and solid teal coat colour respectively so hair and coat read as flat shapes not noise\nFIX 2: B replace the brown pixels forming the coat torso, both sleeves and the single merged leg column with the exact teal pixels used for the A coat and legs, keeping brown only for the hair and boots so the body stops reading as one brown block\nFIX 3: C trace a 1 pixel near black line around the outer right edge of the brown hair bowl, the right shoulder bulge and the right hip where the mid brown edge pixels currently disappear into the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 2586,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2383
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3136
+    }
+  }
+}

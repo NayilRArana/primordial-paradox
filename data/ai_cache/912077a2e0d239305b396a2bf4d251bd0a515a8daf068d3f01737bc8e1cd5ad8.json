@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "912077a2e0d239305b396a2bf4d251bd0a515a8daf068d3f01737bc8e1cd5ad8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:79dce4077aceeb94:1054 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 eyes your fists after a fight, wants no bother\n2. 6 easy now sir, wary hand low\n3. 2 heard some chat, calmly does it\nBEST: 4",
+    "usage": {
+      "completion_tokens": 412,
+      "completion_tokens_details": {
+        "reasoning_tokens": 357
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 708
+    }
+  }
+}

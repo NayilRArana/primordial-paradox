@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3f1ac5a67ba05118b698ae4818d9e551eff976669e1145e27808630ed8d74c61",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:50c1ac270cc691e5:515 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Canvas. Smug. Holds one book you did not read.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 185,
+      "completion_tokens_details": {
+        "reasoning_tokens": 158
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 332
+    }
+  }
+}

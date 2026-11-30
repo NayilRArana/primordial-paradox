@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c3974fa1257914af7936f6ad50666eb1e28c06beaae9eb698397cae30c5a658c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:48Z",
+  "request": {
+    "image_bytes": 63705,
+    "image_sha256": "1b00ccdb275d7382718f6566eec4651181e7b3bddcc8aabbb60a5f8981dab202",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. This image is the whole harbour quay town map of a retro RPG at 2x zoom. Score it 1 to 10 on each of: PAVING (clean, no stray dark noise), WATER (calm, no stray tiles), SHIPS (hull and deck joined, readable), PROPS (crates, containers, drains, steps), OVERALL NES polish. Reply as a plain text numbered list of exactly 6 lines: lines 1 to 5 the five scores each with a short reason, line 6 the single biggest remaining flaw."
+  },
+  "response": {
+    "text": "1. PAVING: 8/10 - Large grey brick field is mostly clean and consistently tiled, with only faint speckle texture and no major stray dark noise.\n2. WATER: 7/10 - Blue harbour and dark sea are calm with regular wave tiles, but scattered isolated blue squares in the dark water look like stray tiles.\n3. SHIPS: 5/10 - Bottom centre and right ships have joined hull/deck and are readable, but the two left ships are clipped by the frame/pier and read as disconnected fragments.\n4. PROPS: 6/10 - Crates, containers, benches, drains and lamps are present and themed, but placement is sparse in the huge plaza and some items sit oddly isolated or misaligned.\n5. OVERALL NES polish: 6/10 - Strong palette, readable buildings and authentic tilework, undermined by empty paving, edge-clipped sprites and inconsistent small details.\n6. Biggest flaw: The two left-hand ships are cut off and disconnected at the quay edge, breaking hull/deck readability and harbour composition.",
+    "usage": {
+      "completion_tokens": 399,
+      "completion_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "prompt_tokens": 2887,
+      "prompt_tokens_details": {
+        "cached_tokens": 2790
+      },
+      "total_tokens": 3286
+    }
+  }
+}

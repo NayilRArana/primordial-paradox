@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e3ae4bd70c1d404aeb50ac893359509e5d58bc194260f5525dc53f671226b6d2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:35Z",
+  "request": {
+    "image_bytes": 20643,
+    "image_sha256": "7df0c3f5fd641142171f9e0a4c244fe5ac8c6fa3829936e0a618881f07f48e93",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:325b93a6decf1e77:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 5\nFIX 1: Move the WI Lady box 24 pixels right and 16 pixels down so its left border stops covering the AFRAID text and the lady right arm, and shift AFRAID fully onto the grey pavement row below it.\nFIX 2: Shrink the top black Z slider box by 32 pixels in width and move it up 8 pixels so its bottom border no longer cuts across the red brick roof edge and the blue roof tiles behind the WI Lady head.\nFIX 3: Replace the pink magenta and purple dithered sky in the top right quadrant around the lamp post with flat NES grey from the palette in 16x16 cells, matching the deadpan Southampton grey sky and removing the magenta pixels that clash with the beige house wall.",
+    "usage": {
+      "completion_tokens": 1286,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1085
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2397
+    }
+  }
+}

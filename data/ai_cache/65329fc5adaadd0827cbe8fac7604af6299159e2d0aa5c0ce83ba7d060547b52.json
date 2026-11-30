@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "65329fc5adaadd0827cbe8fac7604af6299159e2d0aa5c0ce83ba7d060547b52",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:09fffe1d0746d8fa:1030 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 whole sentences, detector specific, dry goodbye joke\n2. 3 detector and shore specific, terrified quiet matches\n3. 2 mud specific, backing away matches\nBEST: 5",
+    "usage": {
+      "completion_tokens": 670,
+      "completion_tokens_details": {
+        "reasoning_tokens": 618
+      },
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 956
+    }
+  }
+}

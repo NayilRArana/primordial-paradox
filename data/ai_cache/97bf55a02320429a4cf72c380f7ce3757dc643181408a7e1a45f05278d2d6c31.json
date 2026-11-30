@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "97bf55a02320429a4cf72c380f7ce3757dc643181408a7e1a45f05278d2d6c31",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:38Z",
+  "request": {
+    "image_bytes": 22091,
+    "image_sha256": "be8c8213acdbaf4460d048fd91164bb2d3433f9a5712b052655ccc6670baca5d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2f481b3bb9d0d74c:860 chars>"
+  },
+  "response": {
+    "text": "1. An overworld street in Southampton with cobblestones, colorful shop buildings, three blue-clad characters, and a HEAT meter at the top right.\n2. The left edge clips stray letters and the window border, so shift the playfield right or crop the HUD to remove the partial text.\n3. The HEAT text at the top right is clipped by the building roof, so lower it one tile or add a black backing bar for readability.\n4. The random dark gray cobble patches look like dirt or damage marks, so change them to a lighter pavement variation to avoid implying broken ground.\n5. The highlighted blue character blends into the bright palette, so add a white outline or a pulsing arrow above the active sprite.",
+    "usage": {
+      "completion_tokens": 262,
+      "completion_tokens_details": {
+        "reasoning_tokens": 105
+      },
+      "prompt_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1238
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dfe7dccf2e6887f3a24a7f295589a1b7f707e11279391b27b0d673e575ffa09a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9b974bf650217bbd:1135 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 most Southampton-specific\n2. 4 dry British kerfuffle\n3. 6 wary mate\nBEST: 5",
+    "usage": {
+      "completion_tokens": 477,
+      "completion_tokens_details": {
+        "reasoning_tokens": 438
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 787
+    }
+  }
+}

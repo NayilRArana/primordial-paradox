@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bba2a6c8bb49157f84271fbc811ae621cd8ff209e58a1e44400064993185ed31",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:43Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:973bb5b6a3c81e51:1451 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 9\nOUTLINE: 4\nANIMATION_POTENTIAL: 6\nFIX 1: Sprite C face on the pale blue grey skin pixels change the two eye pixels to NES black move them one pixel further apart and add one dark brown mouth pixel one pixel below and between the eyes\nFIX 2: Sprite C cream shoes at the bottom of the left and right feet shrink each shoe by one pixel on the outer edge and recolour the remaining shoe pixels from cream white to the grey used for the Sprite C shorts\nFIX 3: Sprite C dark brown camera on the upper torso enlarge it to 6 pixels wide and 5 pixels tall centred on the chest and add a 2 pixel wide light grey strap pixel row directly above it across the shirt collar",
+    "usage": {
+      "completion_tokens": 1485,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1298
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2044
+    }
+  }
+}

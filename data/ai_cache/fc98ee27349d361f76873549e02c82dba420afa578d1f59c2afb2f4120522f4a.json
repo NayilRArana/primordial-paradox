@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fc98ee27349d361f76873549e02c82dba420afa578d1f59c2afb2f4120522f4a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:eea522d7429b7b49:1531 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask. They flinch. / * Coffee sloshes hard. / * They heard about fights.\n2. * You speak. They step back. / * Mug shakes in hand. / * They eye the pier gate.\n3. * You ask. They back off. / * Thermos clutches tight. / * Word travels fast here.\n4. * You talk. They brace. / * Cold coffee spills out. / * They want the quiet boat.\n5. * You ask. They nod wary. / * Lanyard twists in hand. / * They heard you hit folk.",
+    "usage": {
+      "completion_tokens": 449,
+      "completion_tokens_details": {
+        "reasoning_tokens": 313
+      },
+      "prompt_tokens": 420,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 869
+    }
+  }
+}

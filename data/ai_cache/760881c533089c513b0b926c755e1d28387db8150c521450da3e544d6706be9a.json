@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "760881c533089c513b0b926c755e1d28387db8150c521450da3e544d6706be9a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e878954a845e08a4:1567 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A man up a ladder. / * He wants his shelf level. / * He fears your feet below.\n2. * Ladder bloke grips tight. / * He wants paint done today. / * He fears a push and fall.\n3. * He steadies the ladder. / * He wants quiet to focus. / * He fears drops on stairs.\n4. * A painter teeters above. / * He wants pay for the job. / * He fears rain and crowds.\n5. * He heard talk in town. / * He wants his shift to end. / * He fears you near his legs.",
+    "usage": {
+      "completion_tokens": 496,
+      "completion_tokens_details": {
+        "reasoning_tokens": 357
+      },
+      "prompt_tokens": 406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 902
+    }
+  }
+}

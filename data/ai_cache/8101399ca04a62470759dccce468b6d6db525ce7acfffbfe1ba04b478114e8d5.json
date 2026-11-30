@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8101399ca04a62470759dccce468b6d6db525ce7acfffbfe1ba04b478114e8d5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:38Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "a456b5bbc340281ac5b122c946b43a1d3f64ff8f9f15ce9307d4daf4efbe83df",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3c89c6e5da079502:854 chars>"
+  },
+  "response": {
+    "text": "1. A dialogue and battle screen in Southampton showing an elderly WI Lady NPC on a street with Zander's HP and WILL stats below.\n2. The top text box is clipped, cutting off \"She backs to\" mid-sentence; shorten the line or add a second text row with one pixel padding from the border.\n3. The \"9 ? 1 FROZEN\" status text overlaps the pavement and NPC feet and is hard to read; move it inside the WI Lady info box under MERCY or onto a solid black strip.\n4. The WI Lady name reads as \"WI Lady\" due to cramped letter spacing and the black box covering the background; add one pixel between letters and shift the box right so it does not hide the shop sign and door.\n5. The bottom command box is completely black and empty and Zander's name is clipped at the left edge; add the action menu text and move his name sprite two pixels right to align with his blue sprite.",
+    "usage": {
+      "completion_tokens": 331,
+      "completion_tokens_details": {
+        "reasoning_tokens": 123
+      },
+      "prompt_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1307
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2771bbe51ff5bc52ebf089d43558d88c5db4b31d7d0f44b9a2f4e769510e566a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_police_dog_unit] * You mutter about leads. / * The dog yanks, thrilled. / * He says, stay behind.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * He says, stay behind. 2. * He says, \"Stay behind.\" Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 246,
+      "completion_tokens_details": {
+        "reasoning_tokens": 232
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 379
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e237cc65c1356c9f4a49e39786e66d38e41cca1e543e32c1241c5df393508274",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:02e0db328f863ca5:1538 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He eyes your fists. / * Steps back one rung. / * Whispers one minute.\n2. * He knows the scuffle. / * He stays up high. / * You get no chat.\n3. * He looks past you. / * His level hand shakes. / * He just nods.\n4. * He heard the trouble. / * Shelf still not level. / * He says nothing.\n5. * He grips both rails. / * Paint tin rattles. / * He gives you pause.",
+    "usage": {
+      "completion_tokens": 316,
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 723
+    }
+  }
+}

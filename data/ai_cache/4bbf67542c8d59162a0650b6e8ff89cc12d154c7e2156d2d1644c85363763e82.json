@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4bbf67542c8d59162a0650b6e8ff89cc12d154c7e2156d2d1644c85363763e82",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:55Z",
+  "request": {
+    "image_bytes": 1200,
+    "image_sha256": "ab8d1822e32e47da714b9d2210ea639d8121acb9fbeb2b7543030798ab44598c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bcc9a2ebe0892d95:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In the first two down facing frames the beige face block has no separating pixel between the mouth and the chin so set the mouth to a 2 pixel wide black row and add one black pixel under the chin to close the face shape\nFIX 2: In the fifth and sixth side facing frames the single orange pixel on the yellow torso edge reads as noise so move that orange pixel one pixel inward and expand it to a solid 2 by 2 orange block on the sleeve only\nFIX 3: In the third and fourth back facing frames the solid black hair rectangle merges with the yellow hoodie shoulders so trim one pixel from each bottom hair corner and add one vertical dark grey strand pixel column left of centre",
+    "usage": {
+      "completion_tokens": 1379,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1184
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1844
+    }
+  }
+}

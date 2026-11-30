@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "90f36a046de3e9eecfcb8b4310909747d7e9693cb1e0e0f84cac11ef4d2ea1d1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:33:34Z",
+  "request": {
+    "image_bytes": 59694,
+    "image_sha256": "c5d23c40bf1835b1258e9546686f0d3df4795f5b2f390ce61d75824c91377f9c",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. Score this 8-bit overworld map 1 to 10 on: CLEAN (no stray noise or tiles), READABLE (props, ships, buildings), CONSISTENT (light direction, seams), NES polish. Reply as exactly 5 plain text lines: four scores with short reasons and a line TOTAL out of 40."
+  },
+  "response": {
+    "text": "CLEAN: 8/10 - paving and water tiles are uniform, only minor stray drains and seams at edges\nREADABLE: 9/10 - houses, market stalls, benches, lamps, pier and ships read instantly at a glance\nCONSISTENT: 7/10 - front-facing buildings hold light well, but roof/chimney and pier posts vary in shading\nNES polish: 8/10 - limited palette, strong silhouettes and dense prop placement feel authentic to the era\nTOTAL: 32/40",
+    "usage": {
+      "completion_tokens": 253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 135
+      },
+      "prompt_tokens": 2840,
+      "prompt_tokens_details": {
+        "cached_tokens": 2790
+      },
+      "total_tokens": 3093
+    }
+  }
+}

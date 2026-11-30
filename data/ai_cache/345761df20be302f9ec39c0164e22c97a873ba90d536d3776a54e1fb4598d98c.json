@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "345761df20be302f9ec39c0164e22c97a873ba90d536d3776a54e1fb4598d98c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:317b0bf17f23109c:1505 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He taps app for ale / * Southamptons prices smile / * He loves rain. Cosy pub\n2. * He seeks cheap Ten am pint / * App finds meal deal / * Rain makes pub cosy\n3. * He saves points, smiles / * Foam sits quite straight / * He toasts cheap ale\n4. * He checks app at bar / * Pint deal looks grand / * He loves cosy seats\n5. * He taps app, finds ale / * Points saved, smile broad / * Rain taps pub roof",
+    "usage": {
+      "completion_tokens": 609,
+      "completion_tokens_details": {
+        "reasoning_tokens": 485
+      },
+      "prompt_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1007
+    }
+  }
+}

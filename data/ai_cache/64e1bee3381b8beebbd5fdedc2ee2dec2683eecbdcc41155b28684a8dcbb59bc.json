@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "64e1bee3381b8beebbd5fdedc2ee2dec2683eecbdcc41155b28684a8dcbb59bc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8020c68ac0f7fd71:1105 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 most ferry-specific and scared\n2. 4 dry British and human habit\n3. 1 scared and hiding it\nBEST: 6",
+    "usage": {
+      "completion_tokens": 462,
+      "completion_tokens_details": {
+        "reasoning_tokens": 419
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 775
+    }
+  }
+}

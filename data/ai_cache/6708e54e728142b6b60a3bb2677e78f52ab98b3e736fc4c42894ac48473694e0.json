@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6708e54e728142b6b60a3bb2677e78f52ab98b3e736fc4c42894ac48473694e0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:08Z",
+  "request": {
+    "image_bytes": 1127,
+    "image_sha256": "baf25d06f39c4dceee1a3550ad628c7168370d079af4fb56c092486446a56d8f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a23a96fbbb86fd41:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: In frame 5 the side profile peach face touches the white hair with no separating pixel so add a 1 pixel black outline along the top edge of the cheek and 1 black eye pixel 2 pixels below it\nFIX 2: In frames 3 and 4 the solid white hair block uses the exact same white as the trousers so recolour the lower 2 rows of hair to the NES light grey to separate head tile from body tile\nFIX 3: In frames 1 and 2 the white trousers are two identical columns with only a centre black line so shift the left leg of frame 1 forward 2 pixels and remove the centre black pixel on frame 2 to create a readable step difference",
+    "usage": {
+      "completion_tokens": 1659,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1460
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 2124
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cbfbcf9a77b691fc3e9a4f96ed401e348e99574dd9bedd260cd26fc8bf6215bd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4a148cce371d6148:1060 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 cleanest match\n2. 5 dry British\n3. 4 specific crane\nBEST: 3",
+    "usage": {
+      "completion_tokens": 505,
+      "completion_tokens_details": {
+        "reasoning_tokens": 469
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 795
+    }
+  }
+}

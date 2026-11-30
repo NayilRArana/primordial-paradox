@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "820efdac9c08b41f021dd4f3eccdc6a5717b1bd32fd37b6193fa85b888a2f768",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:18Z",
+  "request": {
+    "image_bytes": 1748,
+    "image_sha256": "04479fc29a41a250f55df1b5097496355cd22562d5e740d30873bb960f4d237d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7c6ee83ffd0ba17b:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 3\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: In the far left down facing sprite, change the bottom pixel of each black hair column beside the face to the skin colour and add one dark outline pixel between the hair and the blue collar, so the chin and neck stop merging into one black block.\nFIX 2: In the middle up facing sprites, the solid black back of the head spans the full head width for seven rows with no neck pixel, so insert one centred skin pixel at the bottom row of the head and one blue pixel row for the collar below it to separate head from torso.\nFIX 3: In the right hand side facing sprites, the arm is a fused blue blob with no hand, so replace the lowest outer blue pixel of the arm with one skin pixel and shift the arm one pixel forward in the second stride frame to create visible arm swing.",
+    "usage": {
+      "completion_tokens": 1511,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1293
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2057
+    }
+  }
+}

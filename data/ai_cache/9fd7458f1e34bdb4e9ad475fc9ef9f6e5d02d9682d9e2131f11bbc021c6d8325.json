@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9fd7458f1e34bdb4e9ad475fc9ef9f6e5d02d9682d9e2131f11bbc021c6d8325",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:44Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3fff46eb7d49746b:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: B replace the pale skin pixels on the viewer right cheek that touch the white mug in the viewer left hand with 1 pixel wide dark brown outline pixels and shrink the inner edge of that mug by 1 pixel\nFIX 2: B delete the small orange marks on the front face of the brown platform below each grey shoe and replace those pixels with dark brown so the orange shirt remains the only orange shape\nFIX 3: B add 1 pixel black outline pixels along the top arc of the brown hair where it meets the dark blue backdrop and shorten the fringe over the forehead by 1 pixel to sharpen the hairline",
+    "usage": {
+      "completion_tokens": 2529,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2351
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2954
+    }
+  }
+}

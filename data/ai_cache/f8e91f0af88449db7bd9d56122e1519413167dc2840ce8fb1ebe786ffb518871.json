@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f8e91f0af88449db7bd9d56122e1519413167dc2840ce8fb1ebe786ffb518871",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:38Z",
+  "request": {
+    "image_bytes": 25037,
+    "image_sha256": "f4c80c4240be640bb1baa02e20a62b0855c84b63af9bd7437915362939e6283f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:948b612f5adbb0d8:1379 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the white HEAT lettering at the top right 16 pixels left and 8 pixels down so the full 8x8 letters sit complete on the blue roof tiles instead of being cropped by the top window edge\nFIX 2: Recolour the centre blue figure's outer outline and hand pixels from bright cyan to black and change its feet pixels to dark blue so its silhouette separates from the grey cobbles directly under it\nFIX 3: Replace the grey rubble cluster directly above the centre blue figure and the matching cluster to its upper right with the plain cobble pattern from the empty centre of the square, removing the repeated dark grey 8x8 blocks",
+    "usage": {
+      "completion_tokens": 1120,
+      "completion_tokens_details": {
+        "reasoning_tokens": 935
+      },
+      "prompt_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2232
+    }
+  }
+}

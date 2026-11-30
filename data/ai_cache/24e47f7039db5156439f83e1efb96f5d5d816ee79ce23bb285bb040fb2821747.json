@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "24e47f7039db5156439f83e1efb96f5d5d816ee79ce23bb285bb040fb2821747",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fe5946a34c3e12d1:1224 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Coffee drops. / * Commuter does not.\n2. * Thermos clatters. / * No one notices.\n3. * You hit. Coffee falls. / * They miss the boat.\n4. * Cold coffee spills. / * They stay cold.\n5. * The 7.45 leaves. / * Without them.",
+    "usage": {
+      "completion_tokens": 541,
+      "completion_tokens_details": {
+        "reasoning_tokens": 461
+      },
+      "prompt_tokens": 322,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 863
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3c4e176c646ce1723ac7925aec57bae84bc7de52268771205ba384ee41ba10c3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c1d4503036a2cfed:862 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 specific and coherent\n2. 1 dry pun, cyclist-specific\n3. 3 funny and complete\nBEST: 4",
+    "usage": {
+      "completion_tokens": 506,
+      "completion_tokens_details": {
+        "reasoning_tokens": 466
+      },
+      "prompt_tokens": 244,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 750
+    }
+  }
+}

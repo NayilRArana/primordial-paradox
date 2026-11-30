@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a9d2c4249267ffba440ede11db077c49bca1349a3dd519bc3d5ab0ef16191645",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:664fc2d41c3ace3d:1562 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * PC Davies bars way / * He wants ID shown / * He fears paperwork\n2. * A constable blocks path / * He wants order kept / * He fears scooters\n3. * A constable stops you / * He wants a quiet word / * He fears late tea\n4. * A constable steps out / * He wants the form filled / * He fears drunk lads\n5. * A constable blocks you / * He wants name and road / * He fears guidance notes",
+    "usage": {
+      "completion_tokens": 316,
+      "completion_tokens_details": {
+        "reasoning_tokens": 201
+      },
+      "prompt_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 721
+    }
+  }
+}

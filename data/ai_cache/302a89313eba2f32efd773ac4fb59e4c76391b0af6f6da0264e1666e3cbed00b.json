@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "302a89313eba2f32efd773ac4fb59e4c76391b0af6f6da0264e1666e3cbed00b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:51Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8f2976863de93f67:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 6\nFIX 1: Sprite A diagonal sash across torso has alternating orange red and grey pixels that blur together, replace the 3 centre pixels with solid NES palette light grey 1 pixel wide stripe\nFIX 2: Sprite B raised left hand red book is a solid 6 by 5 pixel block merging with orange sleeve, add 1 pixel NES palette cream page edge on the right side and 1 pixel dark outline between book and hand\nFIX 3: Sprite C white handbag at lower right is a 6 pixel white block with missing top outline, add 1 pixel dark brown outline across top edge and 2 pixel dark pink clasp in centre",
+    "usage": {
+      "completion_tokens": 2011,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1829
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2562
+    }
+  }
+}

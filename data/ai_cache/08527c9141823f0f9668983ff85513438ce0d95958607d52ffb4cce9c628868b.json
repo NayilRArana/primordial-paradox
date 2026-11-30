@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "08527c9141823f0f9668983ff85513438ce0d95958607d52ffb4cce9c628868b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:35Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a7078da9c6c82247:945 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the blue trousers and pale face separate from the brown coat.\n2. Darken the outline around the coat hem; it vanishes into the dark blue backdrop.\n3. Remove the stray light pixels on the hood; they read as noise at small size.\n4. Give the hand holding the pole a two pixel skin highlight so the grip reads.\n5. Make the boots wider and darker so the sprite stands on the ground line.\n6. Add a small grey bucket or bag at the feet to sell the mudlark prop.",
+    "usage": {
+      "completion_tokens": 274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 153
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 700
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b4d8c00d0a1163f081c2e748cc9e896a83aa902ea48a4e2a8f75a9834118c4d5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:50Z",
+  "request": {
+    "image_bytes": 1383,
+    "image_sha256": "63048ce6002383f59c2ebc9164a2d50c2a326a8e73eb7eefe7e9347639a6fa74",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b90f11b3809f6ca9:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 2\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In the first frame add a single darkest blue pixel in the centre of each white eye rectangle on the blue head so the eyes read as separate pupils at 1x instead of blank white bars\nFIX 2: In the fifth frame recolour the bottom pixel row of the blue torso directly above the white lower body to the darkest palette colour to create a hard separation line between head mass and body mass\nFIX 3: In the sixth frame move the two white vertical staff pixels on the right edge two pixels further right and clear the white pixels touching the white torso so the staff no longer merges into Percy and obscures the right leg",
+    "usage": {
+      "completion_tokens": 1025,
+      "completion_tokens_details": {
+        "reasoning_tokens": 845
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1490
+    }
+  }
+}

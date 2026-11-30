@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "253fc0c27d91a3a8c372efd3a56a942dc404e99e9643c2fdbc9040e68d657445",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:11Z",
+  "request": {
+    "image_bytes": 4244,
+    "image_sha256": "35445beaa2567348dd2cad00e615a7122a698dc242bdd83b6ab5affcaa24c7a4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8ff9098119a27b1c:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 4\nFIX 1: A split the solid brown trouser block above the boots with a 3 pixel wide dark blue vertical gap from the crotch to the ankles and make the bottom 2 boot rows near black brown so two legs read separately\nFIX 2: B replace the flat grey face skin with the light pink skin used on A and C and redraw 2 black eye pixels and a 2 pixel black mouth line because the grey face has no skin tone or expression and breaks the same crane op design\nFIX 3: C replace the solid blue trouser rectangle with the exact brown trouser colour used on A and B and keep the existing 2 pixel dark blue leg gap because the blue trousers make C read as a different character",
+    "usage": {
+      "completion_tokens": 2209,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2008
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2760
+    }
+  }
+}

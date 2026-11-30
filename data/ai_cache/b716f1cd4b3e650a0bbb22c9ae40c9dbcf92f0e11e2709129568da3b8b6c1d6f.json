@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b716f1cd4b3e650a0bbb22c9ae40c9dbcf92f0e11e2709129568da3b8b6c1d6f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:15Z",
+  "request": {
+    "image_bytes": 13323,
+    "image_sha256": "152fb3fbb3fd062cc642a9cbb1eeba89e1246c07f753fbe09c6c65fd211469a3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 6\nFIX 1: Shrink the top centre England flag tile from a full 16 by 16 block to an 8 by 8 hanging sign on a brown nail so the red cross stops reading as a glitch over the wall panels\nFIX 2: Replace the two blue and orange bookshelf stacks flanking the upper counter with solid dark brown 8 by 8 book spines and one light tan book per row so the multicolour pixels stop merging into noise at NES scale\nFIX 3: Break the solid white 2 pixel stripe across the blue counter in the lower centre into three 4 pixel white dashes separated by blue so the counter edge reads as a front face and not a glowing bar",
+    "usage": {
+      "completion_tokens": 916,
+      "completion_tokens_details": {
+        "reasoning_tokens": 718
+      },
+      "prompt_tokens": 1067,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1983
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "64b351f263551195b1cff4785c5656b783eb7c08a5ae5da940c61203d6d1d461",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:07Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "7b55bfd7baf5cfdfd3963d7a6e75f7751968b74d2fa9b0d8461865c8b4197e3f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:134d63ad8e736ab9:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: Move the right hand status panel showing /20 and 6/3 left by 40 pixels and shrink the VICTORY box width by 32 pixels so its right border no longer covers that panel text\nFIX 2: Cut the height of the empty black box at the bottom by half and move the VICTORY box down 16 pixels so the blue ZANDER sprite on the left edge is fully visible above the ZANDER label\nFIX 3: Replace the black fill inside the VICTORY box with NES dark blue and change the lowercase kill under the grey rule line to uppercase KILL in the same white 8x8 font",
+    "usage": {
+      "completion_tokens": 1114,
+      "completion_tokens_details": {
+        "reasoning_tokens": 932
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2222
+    }
+  }
+}

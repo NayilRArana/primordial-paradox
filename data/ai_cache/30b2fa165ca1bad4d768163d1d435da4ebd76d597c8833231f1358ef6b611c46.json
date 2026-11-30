@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "30b2fa165ca1bad4d768163d1d435da4ebd76d597c8833231f1358ef6b611c46",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:31Z",
+  "request": {
+    "image_bytes": 18024,
+    "image_sha256": "2653f6601c2dd55f718b952c9121bff51e8f5a5512cea825fb45acff934489bc",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:22dee8e3289cafcd:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the 9 AFRAID status text 12 pixels down and 16 pixels right so it lies fully on the grey pavement strip below the WI Lady HP box and stops straddling that black box border\nFIX 2: Move the ZANDER name and the blue sprite above it 10 pixels right and 6 pixels up inside the lower left black panel so the initial Z no longer touches the left panel border at pixel column zero\nFIX 3: Remove 56 pixels of height from the empty black rectangle at the very bottom of the screen and give that space to the grey pavement scene in the middle so the battle view is no longer compressed into a thin strip",
+    "usage": {
+      "completion_tokens": 1537,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1351
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2648
+    }
+  }
+}

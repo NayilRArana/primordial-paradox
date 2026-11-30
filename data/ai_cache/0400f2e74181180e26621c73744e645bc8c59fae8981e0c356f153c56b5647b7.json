@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0400f2e74181180e26621c73744e645bc8c59fae8981e0c356f153c56b5647b7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:30Z",
+  "request": {
+    "image_bytes": 17985,
+    "image_sha256": "ca6698464efb188825ae40479fd260064df35afd64add750091d64a296ca8942",
+    "model": "muse-ember-1.0",
+    "prompt": "Top half is BEFORE, bottom half is AFTER, of NES overworld character sprite sheets (16x16 frames at 6x, 3 colours each for heroes). The changes: side walk step frames now stride, front faces gained a mouth. Score BEFORE and AFTER 1 to 10 for overall quality at 256x240 and name any defect. Reply JSON {\"before\":n,\"after\":n,\"defects\":\"short\"}"
+  },
+  "response": {
+    "text": "{\"before\":4,\"after\":4,\"defects\":\"no visible stride or mouth; walk frames duplicate idle, blank/illegible faces at 256x240, sheet rows overflow width\"}",
+    "usage": {
+      "completion_tokens": 418,
+      "completion_tokens_details": {
+        "reasoning_tokens": 370
+      },
+      "prompt_tokens": 994,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1412
+    }
+  }
+}

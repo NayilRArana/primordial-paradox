@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8aac3acaaa02ed890382751a5709a63320ff183e33ca8f085638da4c066abe94",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d48120d9c1786762:1069 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 dry and specific\n2. 4 clean and funny\n3. 6 specific\nBEST: 1",
+    "usage": {
+      "completion_tokens": 960,
+      "completion_tokens_details": {
+        "reasoning_tokens": 924
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1264
+    }
+  }
+}

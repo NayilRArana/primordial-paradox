@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1f03a6ae7e2987635e2d55728883e2224ae54d3447f4871e67df5a54b613967c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:03Z",
+  "request": {
+    "image_bytes": 1206,
+    "image_sha256": "3b2d4efeacd5252afcff240ba0be0fbcfb47f91adcb13d987832789e2d893cda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ed3a15d4bce59237:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: Frames 1 and 2 front face has eyes and mouth rendered in the same medium blue as the shirt so the face reads as a blank light blue block at 6x, recolour the two eye pixels and the mouth pixel to the darkest outline colour and keep the face in a separate head palette from the torso\nFIX 2: Frame 3 back view merges hair and torso because both use the same dark blue and medium blue pixels with no outline between head bottom row and shoulders, change the head tile to its own three colour palette and add a one pixel dark outline row under the hair across the full head width\nFIX 3: Frames 6 and 8 side walk legs are identical medium blue columns whose feet touch the grey line with no alternating foot pixel, add two dark outline pixels under the forward foot in frame 6 and lift the rear foot one pixel in frame 8 so the scissor reads in the walk cycle",
+    "usage": {
+      "completion_tokens": 1229,
+      "completion_tokens_details": {
+        "reasoning_tokens": 988
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1694
+    }
+  }
+}

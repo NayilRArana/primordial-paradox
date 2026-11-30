@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7bdfc25162a9cdb3fd710ddba3f819efe663812188009f5ed3b0d0c523969fb7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e587ebd70b01b4c2:1154 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 nervous laugh hides fear, fears being next\n2. 4 scared reaction, Staffie specific\n3. 6 treat bag distraction, dry last walk\nBEST: 5",
+    "usage": {
+      "completion_tokens": 489,
+      "completion_tokens_details": {
+        "reasoning_tokens": 439
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 810
+    }
+  }
+}

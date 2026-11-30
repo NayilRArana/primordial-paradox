@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f43c24152c3aff93d1d2ab779e116b9b676eddbfe3b89e97b612949155097c6a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c2693c19780473fe:1589 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Walker backs to gate / * He fears your cold stare / * Town hushes all around\n2. * He slips to the gate / * He knows your grim name / * Street lights go dim\n3. * Walker eyes the lane / * He wants no fuss now / * Shutters close in fear\n4. * He mouths one word / * He begs to keep walking / * No shop bell rings now\n5. * Walker froze mid step / * He fears your bad name / * Town feels dead quiet",
+    "usage": {
+      "completion_tokens": 468,
+      "completion_tokens_details": {
+        "reasoning_tokens": 348
+      },
+      "prompt_tokens": 421,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 889
+    }
+  }
+}

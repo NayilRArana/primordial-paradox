@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "400e4b2cb578caeeb105819702399ce2a3671eb4ebd6db8e1d4ca4627e018e98",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ebbff9694a5a4704:1513 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He heard about the scrap. / * He keeps his roll close. / * He nods. Just once.\n2. * You reek of chips still. / * He moves behind the tray. / * He whispers no trouble.\n3. * Word travels round queue. / * He clutches his sausage roll. / * He offers it. Slowly.\n4. * He saw that scrap, mate. / * He watches your hands. / * He says very little.\n5. * He knows your face now. / * He steps back half a pace. / * He keeps chatting. Nervous.",
+    "usage": {
+      "completion_tokens": 577,
+      "completion_tokens_details": {
+        "reasoning_tokens": 438
+      },
+      "prompt_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 968
+    }
+  }
+}

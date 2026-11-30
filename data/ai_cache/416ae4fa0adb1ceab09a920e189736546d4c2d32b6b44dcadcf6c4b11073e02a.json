@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "416ae4fa0adb1ceab09a920e189736546d4c2d32b6b44dcadcf6c4b11073e02a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:09Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "7b55bfd7baf5cfdfd3963d7a6e75f7751968b74d2fa9b0d8461865c8b4197e3f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:751335d05f0baeac:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 2\nFIX 1: Shrink the teal VICTORY box on its right edge by 64 pixels and centre it so the bottom right player stats reading /20 and 6/3 and their green and blue bars are fully visible instead of being cut off.\nFIX 2: Move the teal VICTORY box right by 32 pixels at the bottom left so the ZANDER name and the blue sprite are no longer covered by its left border, and change the black tiles directly behind that blue sprite to the NES dark blue backdrop colour.\nFIX 3: Replace the purple and pink checkerboard dither and pink star pixels across the top 48 pixels of sky with flat grey NES palette tiles, and change the bright blue roof tiles on the right hand house to the same brick red as the left hand house to keep the 16x16 attribute cell within 4 colours.",
+    "usage": {
+      "completion_tokens": 1494,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1269
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2602
+    }
+  }
+}

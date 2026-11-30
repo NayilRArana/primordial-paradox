@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d26b313d731cb4136f111268afc7ebabdcae1ad7998e8f0546f54726bd96713b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:304fa6d8ea2c1153:1470 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Hen squad hits the pier / * They want cake snap pics / * Bride fears rain at 4\n2. * Bride leads hen squad here / * She wants arch photos / * She fears muddy heels\n3. * Sash squad crowds the rail / * They want beach snaps / * Bride fears hair hurt\n4. * Hens in pink hit the pier / * They want shots by ships / * Bride fears wet photos\n5. * Bride to be leads the mob / * She wants sunset photos / * She fears dull snaps",
+    "usage": {
+      "completion_tokens": 649,
+      "completion_tokens_details": {
+        "reasoning_tokens": 528
+      },
+      "prompt_tokens": 384,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1033
+    }
+  }
+}

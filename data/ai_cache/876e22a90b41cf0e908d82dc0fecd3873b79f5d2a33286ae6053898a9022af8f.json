@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "876e22a90b41cf0e908d82dc0fecd3873b79f5d2a33286ae6053898a9022af8f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:550fa181f9f48ada:1559 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask. He edges back / * He drops his tea. Gone / * His van door bangs shut\n2. * You ask. He will not speak / * The tea goes cold. Quietly / * His boots squeak on tiles\n3. * You ask. He looks to pier / * He backs past the van / * The whole town hushes.\n4. * You ask. He slips to van / * He leaves the tea to cool / * The door clicks. Silence.\n5. * You ask. He says no word / * He grips his thermos tight / * The street goes quiet",
+    "usage": {
+      "completion_tokens": 493,
+      "completion_tokens_details": {
+        "reasoning_tokens": 355
+      },
+      "prompt_tokens": 419,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 912
+    }
+  }
+}

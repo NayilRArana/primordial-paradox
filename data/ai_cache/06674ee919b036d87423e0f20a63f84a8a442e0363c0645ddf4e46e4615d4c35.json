@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "06674ee919b036d87423e0f20a63f84a8a442e0363c0645ddf4e46e4615d4c35",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:428be9ac985fc375:1192 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## Build and run\n\nWindows only. You need GameMaker LTS2026 installed and signed in once. The author uses runtime 2026.0.0.23.\n\nCommand line builds need the IDE's licence. See `knowledge/igor-cli.md` for details.\n\n```sh\npython -m venv .venv\n.venv\\Scripts\\python -m pip install -r tools\\requirements.txt\npython tools/check_data.py\npowershell -NoProfile -ExecutionPolicy Bypass -File tools/run.ps1\n```\n\n`tools/run.ps1` checks the data, regenerates the project files, and builds with Igor. It then launches the game.\n\nUse these flags to change that flow:\n\n- `-Compile` builds only\n- `-SkipChecks` skips the Python gates\n- `-NoBridge` does not start the TALK bridge\n\nExit codes are 0 built, 1 a check failed, 2 GameMaker or the licence is missing, and 3 Igor failed. A WebAssembly build is `tools/build_web.py`. See `knowledge/WEB-BUILD.md`.\n\nOffline play needs no key. Set `PP_AI_BACKEND=mock` for the tooling. Set `PP_AI_MODE=replay` so TALK serves recorded answers from `data/ai_cache`.\n\nLive calls read keys from environment variables. Use `MODEL_API_KEY` or `META_API_KEY` for Meta, and `GEMINI_API_KEY` for Gemini. Never put a key in a file.\n\nRegenerate generated data with the lane scripts.",
+    "usage": {
+      "completion_tokens": 406,
+      "completion_tokens_details": {
+        "reasoning_tokens": 87
+      },
+      "prompt_tokens": 499,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 905
+    }
+  }
+}

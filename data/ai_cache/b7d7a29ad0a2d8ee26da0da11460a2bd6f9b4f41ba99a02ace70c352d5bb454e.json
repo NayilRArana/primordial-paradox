@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b7d7a29ad0a2d8ee26da0da11460a2bd6f9b4f41ba99a02ace70c352d5bb454e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:37:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0e6a613ae43a434b:2049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Change \"NOBODY CAME BACK FOR THEM.\" to \"THEY SENT A REMINDER CARD.\" This lands the storage joke harder and sets a bureaucratic tone that pays off the veil gag, and at 26 characters it fits the 32 column limit.\n2. Change \"THE QUEUE IS NOT.\" to \"BUT THE QUEUE HAS NOT MOVED.\" The added pause sharpens the timing, makes the freeze funnier, and slows the laugh just enough before the location reveal, and at 28 characters it fits the 32 column limit.\n3. Change \"RAIN, OBVIOUSLY.\" to \"RAIN, OBVIOUSLY. AGAIN.\" A second beat makes the weather feel personal and very Southampton, which is funnier than a single obvious punchline, and at 23 characters it fits the 32 column limit.\n4. Change \"None of them slept.\" to \"None of them slept. Twice.\" The extra word turns a boast into a warning and rewards anyone who reads to the end of the crew rows, and at 26 characters it fits the 30 column limit.\n5. Change \"The rest did the typing.\" to \"The rest typed and retried.\" This is shorter, truer to crunch, and sets up the later retry joke instead of making it feel repeated, and at 27 characters it fits the 30 column limit.\n6. Change \"borrowed a very big card\" to \"borrowed one very big card\" The word one makes the borrowed scale absurd and improves the understatement of the whole nodes section, and at 26 characters it fits the 30 column limit.",
+    "usage": {
+      "completion_tokens": 2423,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2078
+      },
+      "prompt_tokens": 640,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3063
+    }
+  }
+}

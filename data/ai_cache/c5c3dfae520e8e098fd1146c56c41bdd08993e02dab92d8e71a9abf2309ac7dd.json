@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c5c3dfae520e8e098fd1146c56c41bdd08993e02dab92d8e71a9abf2309ac7dd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5175ff896edeeb7a:1486 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask of his finds? / * He grins, teeth in mud. / * He shows one bent spoon.\n2. * You say you are new here. / * He nods at the shore. / * He points with a wet glove.\n3. * You ask what he found. / * He shrugs, boots in silt. / * He shows a cold buckle.\n4. * You say hello, stranger. / * He stares at low water. / * He digs with bare hands.\n5. * You ask of old coins. / * He smiles, mud on lip. / * He shows one pale button.",
+    "usage": {
+      "completion_tokens": 501,
+      "completion_tokens_details": {
+        "reasoning_tokens": 356
+      },
+      "prompt_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 906
+    }
+  }
+}

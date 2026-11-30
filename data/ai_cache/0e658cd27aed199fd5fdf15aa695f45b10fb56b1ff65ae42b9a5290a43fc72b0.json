@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0e658cd27aed199fd5fdf15aa695f45b10fb56b1ff65ae42b9a5290a43fc72b0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:24Z",
+  "request": {
+    "image_bytes": 21159,
+    "image_sha256": "1d306869ddb0924f508e97caf572a6990945904208f4e59746604233d806ce5e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:893f283a172b7732:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the black WI Lady HP and MERCY box up by 16 pixels so its bottom edge no longer covers the white 9II1 FROZEN status text on the pavement, and redraw that status text on solid black tiles behind it.\nFIX 2: Shift the ZANDER name label at the bottom left 6 pixels to the right and 4 pixels up inside the black panel and move the small blue Zander sprite 6 pixels right so neither is cut by the panel border.\nFIX 3: Replace the purple and pink dithered sky band across the top behind ZANDERS TURN and the ship funnels on the right with flat NES grey and dark blue tiles matching the dark blue battle backdrop, keeping only the brick red roof on the left house as warm accent.",
+    "usage": {
+      "completion_tokens": 1219,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1010
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2329
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "22db7121073bf5ac24b714d4284f8d5ec61679b38c44b6def4b65375bdb06bb8",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:30Z",
+  "request": {
+    "image_bytes": 18509,
+    "image_sha256": "33b127626dc8da185282efe138dccbc083ba71bc6768174cad14918fa13a1aa3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a2a2e68c66beb58b:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the central WI Lady sprite down 10 pixels so the top of its grey hair clears the green bottom border of the top dialogue box and its brown boots sit fully on the grey quay pavement row instead of being cropped at the head.\nFIX 2: Place the white 9 1 FROZEN text in the middle right on a solid black rectangle instead of over the grey quay pavement tiles and redraw its corrupted middle glyph as a clean readable 8x8 character.\nFIX 3: Change the solid black backdrop behind the cyan blue ZANDER sprite at bottom left to the dark blue battle backdrop colour from the NES palette and shift the ZANDER name 2 pixels right so its leftmost pixels do not touch the green left border.\n",
+    "usage": {
+      "completion_tokens": 1406,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1206
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2517
+    }
+  }
+}

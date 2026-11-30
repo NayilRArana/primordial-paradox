@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0e782f2871ceb1918fd48f1ac297f1cd7fd9ddd3bff934813aaa39b3bff9e598",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fa23e76751d70638:1512 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Hen do hides behind bride / * They want hen night over / * She fears you staying\n2. * Bride squad frozen solid / * They want safe way home / * She fears loud footsteps\n3. * L plate bride grabs mate / * They want cake then taxi / * She fears you know names\n4. * Sash hides under coat / * They want pier lights gone / * She fears quiet streets\n5. * Hen do hugs tight circle / * They want bus back south / * She fears you at window",
+    "usage": {
+      "completion_tokens": 480,
+      "completion_tokens_details": {
+        "reasoning_tokens": 360
+      },
+      "prompt_tokens": 387,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 867
+    }
+  }
+}

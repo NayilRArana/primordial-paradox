@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4e2cddf175d1ff66d54149693caed8872457e2f868f44a739678916063092790",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:450cbddda58f0ab5:902 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 meal deal and chip spill, specific and clean\n2. 2 meal deal goes cold, dry and character-true\n3. 6 meal deal ends, no name repetition\nBEST: 3",
+    "usage": {
+      "completion_tokens": 379,
+      "completion_tokens_details": {
+        "reasoning_tokens": 324
+      },
+      "prompt_tokens": 235,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 614
+    }
+  }
+}

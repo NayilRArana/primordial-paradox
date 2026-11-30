@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d61019a79edbfea8a4499fac28ec067a6a2a6b60a85c723a117d46886802d3e6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fc2a2178ef2e7978:793 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 guidebook at the pier is specific, dry, and accidental\n2. 2 sun hat and camera are classic tourist, clean accident\n3. 1 lanyard and gull work, but less specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 416,
+      "completion_tokens_details": {
+        "reasoning_tokens": 354
+      },
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 637
+    }
+  }
+}

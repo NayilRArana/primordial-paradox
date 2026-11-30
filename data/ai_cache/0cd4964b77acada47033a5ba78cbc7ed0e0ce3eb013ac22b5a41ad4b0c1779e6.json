@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0cd4964b77acada47033a5ba78cbc7ed0e0ce3eb013ac22b5a41ad4b0c1779e6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:26Z",
+  "request": {
+    "image_bytes": 21070,
+    "image_sha256": "d101e613aef1fc26e2d4ec44b2974fb5666341dd33b79a124345b5fd8d47d13a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3849c9f13c96a097:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Shift the ZANDER nameplate in the bottom left player box 6 pixels to the right so the left stroke of the Z is fully inside the black box and not cut off by the window edge\nFIX 2: Move the white FROZEN status text that crosses the grey pavement in the centre and is hidden behind the WI Lady enemy box into that box under MERCY 0 in white 8x8 font so no characters are obscured\nFIX 3: Replace the pink purple orange dithered sunset sky and ship funnels across the top third behind the WI Lady sprite with a solid dark blue NES palette backdrop so the battle sprite sits on the required dark blue background",
+    "usage": {
+      "completion_tokens": 1574,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1386
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2684
+    }
+  }
+}

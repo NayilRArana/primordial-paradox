@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "68c06716e4b97a619e4d5ebc91bdc7122f61c359a53968e99bb574872f5545e4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0f5c3fd0c77e4a2c:3228 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "talk_ped_gull_thief__k3 | 3 | * The quay ignores you. | off tone\ntalk_ped_warden__k2 | 3 | * Please take it now. | repetitive\nbattle_intro_ped_spoons | 2 | * Loves a cheap deal here | clumsy\nped_gull_thief_win_kill | 2 | * He drops just one crumb | clumsy\nbattle_intro_ped_spoons__k2 | 2 | * Saved no chips today. | clumsy\ntalk_ped_spoons | 2 | * Points saved. He beams. | flat",
+    "usage": {
+      "completion_tokens": 936,
+      "completion_tokens_details": {
+        "reasoning_tokens": 794
+      },
+      "prompt_tokens": 987,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1923
+    }
+  }
+}

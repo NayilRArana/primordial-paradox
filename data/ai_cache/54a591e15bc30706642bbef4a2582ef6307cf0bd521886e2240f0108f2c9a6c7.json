@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "54a591e15bc30706642bbef4a2582ef6307cf0bd521886e2240f0108f2c9a6c7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:38ea76089ae1119d:1032 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 no fame yet, thermos specific\n2. 1 dry cold smile, 7.45 specific\n3. 6 thermos hug, 7.45 soon\nBEST: 3",
+    "usage": {
+      "completion_tokens": 531,
+      "completion_tokens_details": {
+        "reasoning_tokens": 477
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 830
+    }
+  }
+}

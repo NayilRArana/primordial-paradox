@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "59c38d42dd057633bdf79483a5d45e29c56b8d5047db71e92ea3aee83c214a92",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:38Z",
+  "request": {
+    "image_bytes": 4244,
+    "image_sha256": "35445beaa2567348dd2cad00e615a7122a698dc242bdd83b6ab5affcaa24c7a4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:234dfb8b0caff48b:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: B change the solid brown pixels of the trousers between the legs and directly above the boots to dark blue for the inner leg gap and the lowest trouser row so the two legs read as separate shapes\nFIX 2: B replace the flat grey pixels of the face under the orange hard hat brim with skin tone pixels and add two single black eye pixels one row below the brim so the eyes and mouth are visible at NES scale\nFIX 3: B change the outer brown pixels of the raised glove on the right side of the image to the dark outline colour and add a 1 pixel transparent gap between that glove and the orange sleeve so the hand does not merge into the arm",
+    "usage": {
+      "completion_tokens": 1368,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1176
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1927
+    }
+  }
+}

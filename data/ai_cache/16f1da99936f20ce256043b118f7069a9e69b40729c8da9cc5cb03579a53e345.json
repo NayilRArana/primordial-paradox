@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "16f1da99936f20ce256043b118f7069a9e69b40729c8da9cc5cb03579a53e345",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:10683087a952aa85:1624 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Gull thief stands tall. / * He wants your chips. / * He shuffles his feet.\n2. * A chip thief sees you. / * He wants a hot fry. / * He whistles off key.\n3. * Gull puffs up wide. / * He wants sea salt. / * He hides his claws.\n4. * He stole chips at quay. / * He wants one more fry. / * He taps his feet.\n5. * Gull thief steps back. / * He wants your chips. / * He checks his pockets.",
+    "usage": {
+      "completion_tokens": 498,
+      "completion_tokens_details": {
+        "reasoning_tokens": 371
+      },
+      "prompt_tokens": 434,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 932
+    }
+  }
+}

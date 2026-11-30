@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "86990cd5cb6137cbda0abbd4c90579bc90aadc0d141cd26c2ef8afd3a4e21915",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8cf82f1d9f59d4e6:1109 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 drops the stolen fry, and the whole quay falling silent sells the terrified, slipping-away moment perfectly.\n2. 4 calm, complete sentences with the shuffling to sea and the still quay matching the mood.\n3. 1 the crumb is character-specific and the gulls stopping mid-cry captures the town going quiet.\nBEST: 6",
+    "usage": {
+      "completion_tokens": 446,
+      "completion_tokens_details": {
+        "reasoning_tokens": 361
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 756
+    }
+  }
+}

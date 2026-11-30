@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9d720a668bbf1f01abf029ae3901eb01a1f7ae82d45992c84d479c25053c6edd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:44Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1897c37fcf958a7a:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: B left hand white mug blob replace the solid white pixels with one spoon in NES light grey using a 3 by 3 pixel oval bowl and a 1 pixel wide handle and a 1 pixel black outline on the left edge so it separates from the pale hand and orange sleeve\nFIX 2: B right hand brown oval recolour the oval from hair brown to NES mid grey matching the shorts and add a 1 pixel black outline around its rightmost pixels so it separates from the dark brown platform and the dark blue backdrop\nFIX 3: B centre face eyes change the two pale grey eye pixels to NES black pixels 1 pixel wide and 2 pixels tall and add a 1 pixel black mouth pixel 3 pixels below them",
+    "usage": {
+      "completion_tokens": 2527,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2326
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2952
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "30ef569456fecfafd1830a9d3f76018b64e9e94abf0c9cf315871de5431a9dc1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b2787377489664a0:1110 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 lanyard ferry detail and hit folk matches beating\n2. 1 heard about fights matches wary flinch\n3. 6 pier gate ferry detail and step back wary\nBEST: 5",
+    "usage": {
+      "completion_tokens": 550,
+      "completion_tokens_details": {
+        "reasoning_tokens": 496
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 863
+    }
+  }
+}

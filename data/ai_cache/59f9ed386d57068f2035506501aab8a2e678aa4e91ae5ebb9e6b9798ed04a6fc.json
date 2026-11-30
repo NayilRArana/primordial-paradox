@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "59f9ed386d57068f2035506501aab8a2e678aa4e91ae5ebb9e6b9798ed04a6fc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cdd14506158273ef:1088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 best overall fit\n2. 6 nervous and specific\n3. 1 funny habit but weaker opener\nBEST: 2",
+    "usage": {
+      "completion_tokens": 578,
+      "completion_tokens_details": {
+        "reasoning_tokens": 538
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 881
+    }
+  }
+}

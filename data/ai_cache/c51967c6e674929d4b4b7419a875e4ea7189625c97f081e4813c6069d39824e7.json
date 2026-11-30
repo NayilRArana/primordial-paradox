@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c51967c6e674929d4b4b7419a875e4ea7189625c97f081e4813c6069d39824e7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:23Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1e4723d084957825:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: Sprite B front bicycle wheel pink disc: change the inner pink pixels in the lower half of that wheel to NES palette dark blue matching the backdrop and keep only a 1 pixel brown rim, so the wheel reads as a rim instead of a solid pink plate and no longer merges with the yellow trouser leg behind it.\nFIX 2: Sprite A grey face and yellow helmet: add a 2 pixel horizontal row of the dark outline colour directly under the helmet rim and above the grey face pixels, and change the two uppermost shirt pixels under the chin from yellow to that same dark outline colour to separate head from torso which currently merge into one yellow mass.\nFIX 3: Sprite C white bicycle frame: change the middle horizontal white tube pixels that touch the grey trouser leg to a 1 pixel dark brown line, and delete the 2 white pixels of the rear wheel that overlap the rider calf so a backdrop coloured gap separates leg from wheel.",
+    "usage": {
+      "completion_tokens": 2995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2751
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3545
+    }
+  }
+}

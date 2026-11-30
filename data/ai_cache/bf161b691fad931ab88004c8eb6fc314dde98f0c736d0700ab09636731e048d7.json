@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bf161b691fad931ab88004c8eb6fc314dde98f0c736d0700ab09636731e048d7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7bc8545e46768f47:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific and wary\n2. 2 dry and direct\n3. 1 clean and fitting\nBEST: 5",
+    "usage": {
+      "completion_tokens": 330,
+      "completion_tokens_details": {
+        "reasoning_tokens": 292
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 634
+    }
+  }
+}

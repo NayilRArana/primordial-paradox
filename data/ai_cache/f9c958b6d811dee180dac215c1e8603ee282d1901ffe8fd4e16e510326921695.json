@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f9c958b6d811dee180dac215c1e8603ee282d1901ffe8fd4e16e510326921695",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a130b0956097d5d8:1545 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He laughs too short. / * He grips the rung tight. / * He reads shelf marks.\n2. * He hums paint thin tune. / * He taps level twice. / * He blinks at your shoes.\n3. * He smiles with lips shut. / * He wipes hands on jeans. / * He checks the level.\n4. * He nods at the wall. / * He counts screws aloud. / * He swallows very loud.\n5. * He chuckles at screws. / * He taps rung with toe. / * He stares at shelf edge.",
+    "usage": {
+      "completion_tokens": 546,
+      "completion_tokens_details": {
+        "reasoning_tokens": 412
+      },
+      "prompt_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 942
+    }
+  }
+}

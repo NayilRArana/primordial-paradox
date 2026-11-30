@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6f660d0febcacb36fb974d64de36ac0bfb4091c62941cab62ded4b625e9c9757",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bc0a57eb6f7ad852:1590 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Handler whistles too loud. / * Dog presses to his leg. / * Both pretend not to shake.\n2. * He checks his phone twice. / * Screen stays dark. / * Dog sniffs his empty hand.\n3. * He hums, then stops fast. / * Dog watches your hands. / * He says, nice evening.\n4. * He cracks his knuckles. / * Dog circles, uneasy. / * Handler laughs too short.\n5. * He tugs his collar loose. / * Dog whines, quite faint. / * Both avoid your eyes.",
+    "usage": {
+      "completion_tokens": 1060,
+      "completion_tokens_details": {
+        "reasoning_tokens": 925
+      },
+      "prompt_tokens": 411,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1471
+    }
+  }
+}

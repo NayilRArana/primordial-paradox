@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9527752a1b67eb4945e5384e9610b3692db07a841581754369b3d2d96114b944",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e6c5c1aa89f55031:907 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 driest and most ladder-specific\n2. 2 clean and whole\n3. 4 fine\nBEST: 3",
+    "usage": {
+      "completion_tokens": 529,
+      "completion_tokens_details": {
+        "reasoning_tokens": 490
+      },
+      "prompt_tokens": 260,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 789
+    }
+  }
+}

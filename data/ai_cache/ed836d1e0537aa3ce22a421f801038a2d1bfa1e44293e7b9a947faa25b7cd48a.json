@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ed836d1e0537aa3ce22a421f801038a2d1bfa1e44293e7b9a947faa25b7cd48a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:07937ee38b74340d:4736 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"The suite is under tests/ and is configured by pytest.ini\": UNSUPPORTED\n2. \"It defines four markers windows_only, host_png_bytes, needs_git_checkout, monorepo\": UNSUPPORTED\n3. \"A marker skips a test with a stated reason when the host cannot run it\": UNSUPPORTED\n4. \"Most game tests read the GML source and the JSON data\": UNSUPPORTED\n5. \"The engine cannot be run headless\": UNSUPPORTED\n6. \"Three tests were deselected on Pine test_mix_check_v3 slice run and two test_project freshness tests\": UNSUPPORTED\n7. \"Wall time per shard was about 3 to 4.5 minutes\": UNSUPPORTED\n8. \"The raw results are the files offload-full3-0.json to offload-full3-2.json in the author's Pine results folder not in this repo\": UNSUPPORTED\n9. \"estimated compute cost of about 0.035 USD for the three shards\": UNSUPPORTED\n10. \"a separate model cost field of about 0.41 USD\": UNSUPPORTED\n11. \"tools/check_data.py\": CONTRADICTED\n12. \"It runs schema, range and reference checks over every data file\": UNSUPPORTED\n13. \"It also simulates every bullet pattern with the engine's own rules the 900 step cap, the 24 pixel spawn exclusion, the declared hazard count\": UNSUPPORTED\n14. \"check_data: all files pass\": OK-CITED\n15. \"The real game window is driven with key presses and screenshots\": UNSUPPORTED\n16. \"tools/play_quay_demo.py title, Continue slot 1, FIGHT a rat to the kill\": UNSUPPORTED\n17. \"tools/play_quay_demo_calm.py loads a seeded save through PP_LOAD_SLOT and shows the calm quay with pedestrians and police\": UNSUPPORTED\n18. \"tools/play_quay_ped.py walk to a pedestrian and fight it\": UNSUPPORTED\n19. \"tools/play_quay_dealer.py talk to the dealer, open the shop\": UNSUPPORTED\n20. \"These need Windows, a built game and the idle gate\": UNSUPPORTED\n21. \"I did not re-run them for this README\": UNSUPPORTED\n22. \"the police spawn code read map.width when the real field is map.w\": OK-CITED\n23. \"This crashed on the first kill on the quay\": OK-CITED\n24. \"play_quay_demo.py found it\": OK-CITED\n25. \"The six once only side fights never started because they were battle triggers that fire only on CONFIRM\": OK-CITED\n26. \"play_encounter_walk.py found them\": OK-CITED\n27. \"They were fixed by making them walkable markers knowledge/ENCOUNTERS-PROGRESS-2026-11-28.md\": OK-CITED\n28. \"A user report that Percy was missing from the party after Continue was traced to a save never being written before the credits\": OK-CITED\n29. \"A headless roster simulation checked that fix, not scripted play\": UNSUPPORTED\n30. \"Muse Ember vision also flagged HUD clipping and an unaffordable shop in screenshots knowledge/polish_ember_log_playtest2.md\": OK-CITED\n31. \"Those findings were not triaged\": UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 3112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2405
+      },
+      "prompt_tokens": 1336,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4448
+    }
+  }
+}

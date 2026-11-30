@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8f7f94d22cb5c375a0bc36980201b4b03c0e4f1d4c687dba72f5c85bc931b1d8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:00db1a7fb054f038:1585 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Cyclist in wet lycra. / * She wants the canal path. / * She fears your step.\n2. * A cyclist eyes the lane. / * He wants the park exit. / * He fears the still town.\n3. * A lycra cyclist freezes. / * She seeks a quiet side road. / * She fears she is seen.\n4. * A road cyclist holds breath. / * He wants the shop lights. / * He fears no one calls.\n5. * A cyclist slips backwards. / * He wants home before dark. / * He fears the hush.",
+    "usage": {
+      "completion_tokens": 287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 154
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 696
+    }
+  }
+}

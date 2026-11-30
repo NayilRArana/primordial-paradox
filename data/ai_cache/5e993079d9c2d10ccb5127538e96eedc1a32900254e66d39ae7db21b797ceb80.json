@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5e993079d9c2d10ccb5127538e96eedc1a32900254e66d39ae7db21b797ceb80",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5ad1ac6039a2c476:1099 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 whole sentences and wary\n2. 6 specific to town scraps\n3. 4 heard about hitting lads\nBEST: 5",
+    "usage": {
+      "completion_tokens": 364,
+      "completion_tokens_details": {
+        "reasoning_tokens": 321
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 666
+    }
+  }
+}

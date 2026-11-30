@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ee99fffd1ca73dc9f3cf41c91ba6ef0f04951da94795f2189e6c6ee49a3f7c06",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:80dd533937bd0626:1546 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Tourist lost near docks / * Wants ship back by tea / * Fears missing gangway\n2. * Cruise guest in sun hat / * Wants proper brew soon / * Fears jokes on deck\n3. * Lanyard tourist, nice shoes / * Wants sea views for free / * Fears coach at dawn\n4. * Tourist with full camera / * Wants chips and quiet / * Fears loud gulls above\n5. * Yank abroad for the day / * Wants warm tea and scones / * Fears being left ashore",
+    "usage": {
+      "completion_tokens": 295,
+      "completion_tokens_details": {
+        "reasoning_tokens": 165
+      },
+      "prompt_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 702
+    }
+  }
+}

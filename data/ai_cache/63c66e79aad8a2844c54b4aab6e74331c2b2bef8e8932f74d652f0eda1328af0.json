@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "63c66e79aad8a2844c54b4aab6e74331c2b2bef8e8932f74d652f0eda1328af0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:99220620bcb6d917:605 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Version 1 keeps the quoted dialogue format and the bureaucratic imperative flow, while version 2 breaks speaker consistency.\n\nBEST: 1",
+    "usage": {
+      "completion_tokens": 479,
+      "completion_tokens_details": {
+        "reasoning_tokens": 441
+      },
+      "prompt_tokens": 187,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 666
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "707a08d317f0494004840fdbb9e7d397845984127006ba90ad9a93cfcc9abe36",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:140345f74df578d6:1552 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Shields lower slowly. / * Boots back away. / * Nowhere is crowded.\n2. * He will not meet eyes. / * The line thins out. / * Southampton holds breath.\n3. * He counts to ten, twice. / * Nobody moves at all. / * The rain sounds loud.\n4. * He edges sideways fast. / * The cordon parts for you. / * Shops shut their blinds.\n5. * He whispers to the lad. / * The shields step back. / * The town feels empty.",
+    "usage": {
+      "completion_tokens": 721,
+      "completion_tokens_details": {
+        "reasoning_tokens": 597
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1125
+    }
+  }
+}

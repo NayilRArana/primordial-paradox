@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "77010502edf2c3780bdc4d1a705c9965dd12e1aede0676d7ea079bebe4c94f60",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:01Z",
+  "request": {
+    "image_bytes": 14114,
+    "image_sha256": "54a12825c744cac2075dcad23a4c7688e92431e8ce658154e665e0bfd143d16d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: The horizontal tan plank walkway across the centre has dark brown speckles on almost every 8 pixel segment; delete all but one speckle per 16 pixel segment and reduce its grain to two horizontal brown lines per 8 pixel row\nFIX 2: The white flag tile at the top centre uses a blue canton plus a red cross plus a red border in a single 16 pixel tile; redraw it using only white and dark teal with one red 2 pixel accent in the canton\nFIX 3: The two vertical ladders in the upper right grey field have yellow rungs that match the gold crates and no side outline against the grey tiles; add a 1 pixel black outline on both sides of each ladder column and change the rungs to white",
+    "usage": {
+      "completion_tokens": 1347,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1136
+      },
+      "prompt_tokens": 1249,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2596
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8058fc06e6c0e5880880903f39eec44dc1e3dfa467904e4094fc5c7097a4b4de",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9298cc2d91feb575:1603 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pompey stray near docks. / * He wants last ferry fast. / * He fears your cold stare.\n2. * A blue scarf man froze. / * He wants the quay exit. / * He fears loud footsteps.\n3. * Lost fan hugs his scarf. / * He wants boats not blood. / * He fears the quiet pier.\n4. * Away fan hides by bins. / * He wants home to Pompey. / * He fears docks are empty.\n5. * His knees knock loudly. / * He wants to slip onboard. / * He fears your hard look.",
+    "usage": {
+      "completion_tokens": 439,
+      "completion_tokens_details": {
+        "reasoning_tokens": 300
+      },
+      "prompt_tokens": 432,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 871
+    }
+  }
+}

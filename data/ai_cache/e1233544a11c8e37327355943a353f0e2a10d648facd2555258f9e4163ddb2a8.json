@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e1233544a11c8e37327355943a353f0e2a10d648facd2555258f9e4163ddb2a8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5af5523e0320d2b8:1906 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Phase 1 HARVEST REAP: three sickle bullets sweep left to right at speed 2.0 stepping down 40 pixels every 45 frames, sprites are white sickle with black outline and red cutting edge plus yellow spark trail of 8 frames.\n2. Phase 2 HOURGLASS SPILL: two mirrored markers drop sand bullets at speed 3.1 from x 88 and x 168 that split into four grains at y 120, sprites are black grains with white highlight and yellow sand core on red glass.\n3. Phase 2 GENERATIONS EAT: golden apple bullets home at speed 1.6 for 90 frames then stop above the heart, sprites are yellow apples with black stem and red shine and white bite at pixel 3.\n4. Phase 3 SICKLE STORM: twelve sickles spiral outward at speed 2.8 with wobble 6 and accel 0.02 for 180 frames, sprites are red sickles with white flash on black disc and yellow tip that respawns at center every 60 frames.\n5. Phase 3 CUT THE TIDE: final wave fires 20 scythe bullets at speed 3.8 in a full circle then repeats mirrored at speed 4.2, sprites are white scythes with red blades and black handles and yellow sparks that leave a 30 frame black trail.",
+    "usage": {
+      "completion_tokens": 643,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 490,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1133
+    }
+  }
+}

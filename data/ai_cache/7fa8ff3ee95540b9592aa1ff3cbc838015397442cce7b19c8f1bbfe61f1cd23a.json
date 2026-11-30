@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7fa8ff3ee95540b9592aa1ff3cbc838015397442cce7b19c8f1bbfe61f1cd23a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:45:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a5a0b28078c3015e:3770 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "LIST A\nARROWS MOVE AND CHOOSE\nZ CONFIRM FIGHT ITEM\nX CANCEL GO BACK\nENTER ADVANCE TEXT\nTAB TALK SUGGESTIONS\nTYPE KIND WORDS TO TALK\nFILL MERCY THEN SPARE\nKILLS CHANGE THE WORLD\nLIST B\nMUSE EMBER WRITING\nMUSE EMBER CRITIQUE\nMUSE SPARK TALK JUDGE\nMUSE IMAGE CONCEPT ART\nSAM 3.1 CUTS\nOPENSTREETMAP MAP DATA",
+    "usage": {
+      "completion_tokens": 986,
+      "completion_tokens_details": {
+        "reasoning_tokens": 871
+      },
+      "prompt_tokens": 980,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1966
+    }
+  }
+}

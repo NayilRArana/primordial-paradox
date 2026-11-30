@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5628e2490499ba5c08f034c4ed729b8afc0cff0d243f359ac78e3e9b1222c37d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:34Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4491be0b59fcb3d8:944 chars>"
+  },
+  "response": {
+    "text": "1. BEST: C, the step ladder silhouette actually reads as a ladder.\n2. Darken the outline around the pink torso; it blends into the bright ladder below.\n3. Remove the stray grey pixels at the waist; they read as noise, not a belt.\n4. Add a two pixel dark outline to the feet so they stop merging with the ladder rungs.\n5. Straighten the left leg by one pixel; it bends outwards and breaks the standing pose.\n6. Give the face a single dark eye pixel row so the head separates from the shoulders at small size.",
+    "usage": {
+      "completion_tokens": 268,
+      "completion_tokens_details": {
+        "reasoning_tokens": 140
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 693
+    }
+  }
+}

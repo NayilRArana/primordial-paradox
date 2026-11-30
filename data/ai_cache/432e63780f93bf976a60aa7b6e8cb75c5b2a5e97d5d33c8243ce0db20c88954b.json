@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "432e63780f93bf976a60aa7b6e8cb75c5b2a5e97d5d33c8243ce0db20c88954b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:521c4419f64844f9:1612 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Student grips tote strap / * He wants Highfield glory / * He fears missing brunch\n2. * Posh student gulps hard / * He wants a posh quiet life / * He fears the oat milk queue\n3. * He laughs too loudly / * He wants this all to end / * He fears dead quiet halls\n4. * Student hides behind tote / * He wants Highfield glory / * He fears dead quiet halls\n5. * He taps his posh pen / * He wants a saved seat / * He fears rain and lateness",
+    "usage": {
+      "completion_tokens": 452,
+      "completion_tokens_details": {
+        "reasoning_tokens": 326
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 861
+    }
+  }
+}

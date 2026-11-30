@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ab4d95df7aab455d748e81947d84b3d593dc541323ae20ef66ce556f508ea139",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:edc83751385a12cc:1539 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You speak. He stills. / * Eyes scan the empty road. / * Ladder scoots back slow.\n2. * Talk? His throat clicks. / * Shops shut their blinds. / * He mouths sorry. Bye.\n3. * You step close. He sways. / * Paint pot rattles below. / * Town goes quiet too.\n4. * He hears your boots. / * Ladder legs try to walk. / * He is gone past chippy.\n5. * You say hey. He freezes. / * A shutter clanks shut. / * He points at his van.",
+    "usage": {
+      "completion_tokens": 279,
+      "completion_tokens_details": {
+        "reasoning_tokens": 139
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 688
+    }
+  }
+}

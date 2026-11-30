@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "623b032e5097f7d926862d7015f92d0fb6cd6f2e074663774594582d3be844f8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_intro_ped_sotonian] * A kind local waves hi. / * He wants chip shop news. / * He fears quiet buses.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Fears the last bus home. 2. * He fears quiet buses. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 328,
+      "completion_tokens_details": {
+        "reasoning_tokens": 314
+      },
+      "prompt_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 459
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "2e765bdaa4a60b201790a3a101eaffba8819eac2fd60f55dbb6378410bb521de",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:c626ecc7687b0e0d:844 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## Muse Ember usage and trace\n\nThe full account of Muse Ember usage is in [knowledge/EMBER-USAGE-TRACE.md](knowledge/EMBER-USAGE-TRACE.md). It lists calls, tokens, cost and trace.\n\nTwo older figures exist today. `knowledge/META-SPEND.md` (generated 2026-11-26) records 103 live Muse Ember calls costing 0.0304 USD at list price up to that date. `knowledge/ember_sweep_2026-11-25/ember_usage_ledger.jsonl` is the per call ledger of the 2026-11-25 sweep.\n\nCalls from 2026-11-28 onward are logged lane by lane in the `knowledge/polish_ember_log_*.md` files.\n\nWhat Muse Ember did in this repository: drafted dialogue and attack pattern ideas, wrote pedestrian, police and substance copy, critiqued the offline TALK scoring rules, and scored sprite candidates and gameplay screenshots by vision. A person or Claude chose and edited what it drafted.",
+    "usage": {
+      "completion_tokens": 328,
+      "completion_tokens_details": {
+        "reasoning_tokens": 106
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 731
+    }
+  }
+}

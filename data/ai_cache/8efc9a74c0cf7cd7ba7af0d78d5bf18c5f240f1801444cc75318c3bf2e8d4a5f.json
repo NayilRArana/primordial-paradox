@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8efc9a74c0cf7cd7ba7af0d78d5bf18c5f240f1801444cc75318c3bf2e8d4a5f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:249e2e87f1c464f9:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 full sentences, wary of boots after town scraps, dry tea and grout specificity\n2. 3 wary foreman, tea left alone, fears town scrap talk\n3. 4 tile man, shift done by six, boots near grout\nBEST: 5",
+    "usage": {
+      "completion_tokens": 550,
+      "completion_tokens_details": {
+        "reasoning_tokens": 480
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 858
+    }
+  }
+}

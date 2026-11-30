@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "179235ad7ab9c0d3c876778c1f3338cc728aad64549ef67c56df89718a0829e7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:20Z",
+  "request": {
+    "image_bytes": 18712,
+    "image_sha256": "ab0bc3023f818b903e2c79bbc9989113c89d6fa09f24699e6027ee91cdc8a27f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d31e6a2858ece9dd:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: In the top black text box replace the third line She p with She pauses so the final s ends at least 8 pixels before the green right border and no glyph is cut off.\nFIX 2: In the middle grey pavement strip delete the overlapping 9 icon 1 FROZEN glyphs from the tile pattern and redraw FROZEN in white 8x8 font on a solid black 8 pixel high strip below the WI Lady box.\nFIX 3: At the bottom move the empty black box green border left edge left by 24 pixels and its right edge right by 16 pixels to align with the borders above and reduce its height by 48 pixels to remove the blank lower area.",
+    "usage": {
+      "completion_tokens": 1662,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1470
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2772
+    }
+  }
+}

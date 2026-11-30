@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cca4a63806b992aaba57619d31cad5a927e47d80ad76a0def587fbafedae8449",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c6b1f580c596b974:1053 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most specific gull thief behaviour, dry seaside humour\n2. 6 clear chip theft, fine as a first meeting\n3. 1 funny pasty theft, slightly less Southampton-specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 510,
+      "completion_tokens_details": {
+        "reasoning_tokens": 452
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 815
+    }
+  }
+}

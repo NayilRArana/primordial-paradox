@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "785f5d03057c3df114535e8f1374b8a0df970f2074880f23d39b692e8d994eab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b145341579cd3470:1011 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 Staffie, rain, puddle walks\n2. 3 stranger, none yours\n3. 4 leads and squeaks\nBEST: 2",
+    "usage": {
+      "completion_tokens": 686,
+      "completion_tokens_details": {
+        "reasoning_tokens": 641
+      },
+      "prompt_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 970
+    }
+  }
+}

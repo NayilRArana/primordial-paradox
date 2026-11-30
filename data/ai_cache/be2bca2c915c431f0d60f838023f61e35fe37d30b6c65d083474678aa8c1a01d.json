@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "be2bca2c915c431f0d60f838023f61e35fe37d30b6c65d083474678aa8c1a01d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2f3e2d4fe6344130:986 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 shields and crowd control fit a riot cop on first meeting\n2. 3 loud lads is dry British and whole sentences\n3. 1 late order is funny but less specific to riot policing\nBEST: 2",
+    "usage": {
+      "completion_tokens": 432,
+      "completion_tokens_details": {
+        "reasoning_tokens": 372
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 709
+    }
+  }
+}

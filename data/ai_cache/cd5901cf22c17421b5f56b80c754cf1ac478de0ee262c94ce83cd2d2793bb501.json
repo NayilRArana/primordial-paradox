@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cd5901cf22c17421b5f56b80c754cf1ac478de0ee262c94ce83cd2d2793bb501",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9f9bad64aee10b43:546 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. No milk. No sugar. Wobble gone in one gulp.\n2. Black coffee. Cures the wobble. No small talk.\n3. One gulp and your hands stop auditioning.\n4. Tastes like Monday. Works like magic.\n5. Straight black. The trembling has been sacked.",
+    "usage": {
+      "completion_tokens": 369,
+      "completion_tokens_details": {
+        "reasoning_tokens": 293
+      },
+      "prompt_tokens": 142,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 511
+    }
+  }
+}

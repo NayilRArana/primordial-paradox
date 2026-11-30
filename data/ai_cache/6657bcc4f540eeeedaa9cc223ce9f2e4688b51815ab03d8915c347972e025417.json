@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6657bcc4f540eeeedaa9cc223ce9f2e4688b51815ab03d8915c347972e025417",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d274e43728bb5b5:1962 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Phase 1 STAMP RAIN: five columns at x 72, 100, 128, 156, 184, speed 2.4 plus 2.8 plus 3.2, each stamp lands as a blot lasting 60 frames, bullet sprite is a 8 by 8 red stamp with black handle and white paper and blue ink dot.\n2. Telegraph: a 1 pixel white line flashes for 20 frames above the target column while the pen ticks 4 times, bullet sprite is a 4 by 12 white pen nib with black shaft and red tip and blue cap.\n3. Twist: standing in a blot cuts soul speed from 2.0 to 1.0 per frame, so you must choose the 28 pixel gaps, bullet sprite is a 10 by 10 blue ink blot with black centre and white highlight and red edge.\n4. Phase 2 RUM LOB: three bottles arc at 45 degrees with speed 3.0 and wobble 2 pixels, shattering into 6 shards each, bullet sprite is a 8 by 12 green bottle but in NES colours use blue body with black neck and white label and red cork.\n5. Finale CUTLASS SWEEP: a horizontal wave crosses at y 120 and y 168 at speed 2.6 with a 30 frame gap, bullet sprite is a 16 by 4 silver cutlass but in NES colours use white blade with black hilt and red guard and blue glint.",
+    "usage": {
+      "completion_tokens": 518,
+      "completion_tokens_details": {
+        "reasoning_tokens": 193
+      },
+      "prompt_tokens": 525,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1043
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b62a5fef2ceae5eb2c78f147486a812ed45c6f807e62ab02586451e604711d21",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:07Z",
+  "request": {
+    "image_bytes": 1190,
+    "image_sha256": "79273963e2d4159b9c8a18ad514e24ca2e2d2b47494f4f6e32b84ee2b54f4cc5",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c451b3d3e786f3dc:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 7\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 5\nFIX 1: In frames 1 and 2 the black hair is one solid block from the crown to the shoulders with no outline or skin pixel at the ears so insert one peach pixel on each side of the face at ear height to break the hair mass\nFIX 2: In frames 3 and 4 the back view white trousers and blue shoes are almost identical so in frame 4 move the left shoe one pixel forward and make its top row white instead of blue to show a distinct step\nFIX 3: In frames 5 to 8 the side profile nose is a single peach pixel protruding from a black hair edge with no dark outline so add one dark outline pixel under the nose and one at the chin to separate the face from the hair",
+    "usage": {
+      "completion_tokens": 1089,
+      "completion_tokens_details": {
+        "reasoning_tokens": 885
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1554
+    }
+  }
+}

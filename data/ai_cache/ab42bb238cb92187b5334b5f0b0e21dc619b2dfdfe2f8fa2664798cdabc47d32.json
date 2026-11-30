@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ab42bb238cb92187b5334b5f0b0e21dc619b2dfdfe2f8fa2664798cdabc47d32",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:184f45c17535dd4b:1582 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Please do not hurt me / * I need Southampton bus / * Town has gone very quiet\n2. * I have no meal deal / * Just my cheap chips / * Please let me go\n3. * Do not eat my chips / * I will hide in Union / * Soton looks closed now\n4. * I am not your target / * I will walk the long way / * Streets feel very quiet\n5. * No fight, no witness / * Just one nervous student / * Please forget my face",
+    "usage": {
+      "completion_tokens": 448,
+      "completion_tokens_details": {
+        "reasoning_tokens": 330
+      },
+      "prompt_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 849
+    }
+  }
+}

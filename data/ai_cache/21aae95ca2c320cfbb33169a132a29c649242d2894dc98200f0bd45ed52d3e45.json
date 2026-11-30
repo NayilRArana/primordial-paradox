@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "21aae95ca2c320cfbb33169a132a29c649242d2894dc98200f0bd45ed52d3e45",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5d1594455fe10be9:1112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 whole sentences, scared landlord hiding behind pumps, dry and specific\n2. 5 nervous glass-wiping habit, fears the next shot after the killing\n3. 2 too-loud laugh as a cover, blood on the mop fits the aftermath\nBEST: 3",
+    "usage": {
+      "completion_tokens": 665,
+      "completion_tokens_details": {
+        "reasoning_tokens": 596
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 966
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e439f13b5c0912506effad15b5fb6a68d8ffc019a85d2f8933d009f527518fc9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:af0b4c26fb84cd08:1068 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 dryly funny, specific WI tea ritual, clear spare\n2. 3 clean spare, bun and dear fit first meeting\n3. 1 currant bun and tin are specific, but no explicit spare\nBEST: 6",
+    "usage": {
+      "completion_tokens": 577,
+      "completion_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 879
+    }
+  }
+}

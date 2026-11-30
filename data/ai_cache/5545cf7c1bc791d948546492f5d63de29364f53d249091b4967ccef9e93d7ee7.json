@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5545cf7c1bc791d948546492f5d63de29364f53d249091b4967ccef9e93d7ee7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:00Z",
+  "request": {
+    "image_bytes": 20908,
+    "image_sha256": "5de8651ccb7760c0dbfc2980861dde51731b8384d9529e14436eff7c20e9e57a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e26f9c78ea0c8e09:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 2\nFIX 1: Move the PRIMORDIAL title block down 16 pixels so the tops of the P at the top left and the L at the top right are fully inside the 256 by 240 play area instead of being cut by the top edge\nFIX 2: Delete the large white blob at the bottom right that covers the copyright line and fill the road area under the white car with black and dark blue pixels so the full (C) 2026 NAYILINIS text reads on one unobstructed line\nFIX 3: Move the small green status box at the middle left edge right by 16 pixels and redraw KE 20 and ON 55 in white 8 by 8 pixels with a 1 pixel white border so no letters are cut off at the left edge",
+    "usage": {
+      "completion_tokens": 1161,
+      "completion_tokens_details": {
+        "reasoning_tokens": 953
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2269
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d1aaa41a479a657c55183abdbe1eb37d10f58c5bff85e922a309956cd1cfb364",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:45:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:313b1ca6d64bff49:10357 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Move all Ember dialogue drafts pedestrian and police copy and scored selections into data files with Ember provenance and validator checks so shipped content is visibly co authored not just README | Use of Meta AI tooling | 3 hours | Judges read Ember as marketing copy bolted on after the fact\n2. Record remaining Ember balance from Meta dashboard and publish token trace reconciling 2594 calls and 1.11 USD against 10 USD cap in Ember repo README | Use of Meta AI tooling | 1 hour | Judges cannot verify required prompt and spend trace and cap compliance\n3. Expand offline ai_cache with Ember judged TALK answers for every enemy and fear tier and verify replay mode PP_AI_MODE=replay for Percy and Morgan all caps alien voice | Demo | 4 hours | Live judging fails offline and demo depends on cache gaps and owner review bottlenecks\n4. Add Ember vision scoring gate to qa_gate.py for sprite and screenshot legality using existing nes_check and palette_synergy so every concept art install is scored automatically | Technical depth | 5 hours | Art pipeline looks manual and Ember critique is anecdotal not enforced in build\n5. Use Ember to fix 77 failing tests and play_demo rat fight and play through newest save stars sky splitter ring gun police heat and calm quay in Windows build | Impact | 6 hours | Demo crashes or newest systems remain unverified and judges see broken submission\n6. Generate a ten minute seeded demo route using PP_LOAD_SLOT=2 and tools play_quay_demo_calm plus dealer Quay Side Oddities items and mercy versus kill endings | Demo | 4 hours | Judges cannot reach calm quay dealer or route consequences in short evaluation window\n7. Have Ember generate and simulate Percy three mercy band patterns and Morality kill tier variants with bullet fairness simulation output checked into data validator | Technical depth | 5 hours | Boss patterns appear hand tuned without evidence of Ember design work inside systems\n8. Commission Ember to write missing fear dialogue and corruption variants for all 22 status effects and six police types with human review checklist | Impact | 7 hours | Genocide route feels empty and Ember contribution stays limited to polish prose",
+    "usage": {
+      "completion_tokens": 1674,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1223
+      },
+      "prompt_tokens": 2627,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4301
+    }
+  }
+}

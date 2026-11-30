@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9f6096cbfa75fb4aaba7a9e3b679381fbf7869bf6527120e06e51cfc23313245",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:056bd1d29347230f:557 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Squeeze the sachet. Become gloriously saucy.\n2. Free with chips. Now legally everywhere.\n3. Add curry sauce. Accept the consequences.\n4. One squeeze. Zero dignity remains.\n5. Sticky, yellow and somehow proud of it.",
+    "usage": {
+      "completion_tokens": 356,
+      "completion_tokens_details": {
+        "reasoning_tokens": 292
+      },
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 499
+    }
+  }
+}

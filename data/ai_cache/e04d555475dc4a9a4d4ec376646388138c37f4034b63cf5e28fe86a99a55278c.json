@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e04d555475dc4a9a4d4ec376646388138c37f4034b63cf5e28fe86a99a55278c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6e038b06353ffc4c:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 spare shown, busker-specific\n2. 4 dry absurd humour\n3. 1 gulls and music, Southampton flavour\nBEST: 2",
+    "usage": {
+      "completion_tokens": 491,
+      "completion_tokens_details": {
+        "reasoning_tokens": 446
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 789
+    }
+  }
+}

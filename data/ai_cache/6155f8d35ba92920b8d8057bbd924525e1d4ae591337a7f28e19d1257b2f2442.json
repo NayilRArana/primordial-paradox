@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6155f8d35ba92920b8d8057bbd924525e1d4ae591337a7f28e19d1257b2f2442",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8c77dc378a95fa78:1047 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 clean sentences, dry spoons-specific humour\n2. 3 most spoons-specific cheap pint and meal deal\n3. 1 cosy, grand, dry and specific enough\nBEST: 4",
+    "usage": {
+      "completion_tokens": 637,
+      "completion_tokens_details": {
+        "reasoning_tokens": 582
+      },
+      "prompt_tokens": 293,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 930
+    }
+  }
+}

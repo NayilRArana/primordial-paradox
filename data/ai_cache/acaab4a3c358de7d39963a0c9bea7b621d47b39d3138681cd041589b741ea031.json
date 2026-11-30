@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "acaab4a3c358de7d39963a0c9bea7b621d47b39d3138681cd041589b741ea031",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:38Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8253bc173d089fa7:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 5\nSILHOUETTE: 6\nOUTLINE: 4\nANIMATION_POTENTIAL: 6\nFIX 1: A is the best candidate so keep A and recolour the guitar body at his right hand from outline brown to pale tan with a single black pixel sound hole so it stops merging with his brown boots\nFIX 2: B recolour the central torso from solid dark brown to the purple used on the hat so the peach face sits on a visible shirt and the two brown legs read as separate limbs\nFIX 3: C replace the grey three pixel highlight cluster on the top left of the head with one dark outline pixel and add one black pixel eye on the pale face so the head stops merging with the white scarf",
+    "usage": {
+      "completion_tokens": 1088,
+      "completion_tokens_details": {
+        "reasoning_tokens": 911
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1647
+    }
+  }
+}

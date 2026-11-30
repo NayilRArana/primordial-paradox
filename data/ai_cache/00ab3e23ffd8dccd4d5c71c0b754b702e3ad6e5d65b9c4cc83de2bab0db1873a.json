@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "00ab3e23ffd8dccd4d5c71c0b754b702e3ad6e5d65b9c4cc83de2bab0db1873a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:59Z",
+  "request": {
+    "image_bytes": 20908,
+    "image_sha256": "5de8651ccb7760c0dbfc2980861dde51731b8384d9529e14436eff7c20e9e57a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0f543ceca1d9f0ad:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: Shift the green stat box in the lower left corner right by 16 pixels so KE 20 and ON 55 are fully inside the screen instead of being cut off at the left edge\nFIX 2: Delete the large white angular blob covering the bottom right copyright text and road, and restore the black road tiles with white dashed centre line that appear left of the white car\nFIX 3: Remove the thin blue and black horizontal lines striking through the X CANCEL TAB START row and restore solid black pixels behind those letters",
+    "usage": {
+      "completion_tokens": 991,
+      "completion_tokens_details": {
+        "reasoning_tokens": 836
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2099
+    }
+  }
+}

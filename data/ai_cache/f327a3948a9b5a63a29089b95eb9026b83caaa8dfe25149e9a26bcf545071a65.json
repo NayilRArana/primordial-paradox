@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f327a3948a9b5a63a29089b95eb9026b83caaa8dfe25149e9a26bcf545071a65",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:25Z",
+  "request": {
+    "image_bytes": 4955,
+    "image_sha256": "df8f87f924d2575d241830dfde3a0233ba70929fb259854ef3a5bb2480846795",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ee774294ab526e25:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A change the teal pixels covering both trouser legs to the medium grey pixels used on B and C trousers and change the red pixels on the shoe uppers to the orange brown pixels used on the A hoodie.\nFIX 2: B replace the horizontal orange pixels crossing the face below the cap brim with skin tone pixels and place two dark outline pixels as a closed eyelid over the eye on the viewer right side.\nFIX 3: C replace the two black square pixels on the front of the shopping bag with medium grey pixels and add a dark outline pixel border along the bag top edge so the bag reads as cloth not a face.",
+    "usage": {
+      "completion_tokens": 2835,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2651
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3387
+    }
+  }
+}

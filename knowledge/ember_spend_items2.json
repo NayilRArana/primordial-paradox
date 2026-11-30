@@ -1,0 +1,706 @@
+[
+  {
+    "id": "dads_good_knife",
+    "old": "Steel, wood, and thirty years of being the good one.",
+    "new": "Firm grip. Firmer disapproval.",
+    "votes": 2,
+    "candidates": [
+      "Pointy. Passive aggressive. Very Dad.",
+      "Judges you silently. Cuts cleanly.",
+      "Firm grip. Firmer disapproval.",
+      "Shiny. Sharp. Slightly disappointed.",
+      "Thirty years of chores in one blade."
+    ]
+  },
+  {
+    "id": "master_bolt",
+    "old": "The lightning bolt that ends arguments.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Zander hurls it. Lightning settles the argument.",
+      "A hurled bolt. Disagreement resolved by thunder.",
+      "Ends arguments. Usually with a loud bang.",
+      "Hurl lightning. No debate required afterwards.",
+      "Thrown by Zander. A very final word indeed."
+    ]
+  },
+  {
+    "id": "percys_flintlock",
+    "old": "A naval officer's sidearm. Wait for the ring, three times.",
+    "new": "Percy lent it. Zander gains a level. Sorry Percy.",
+    "votes": 2,
+    "candidates": [
+      "Borrowed sidearm. Zander levels up quietly.",
+      "Percy lent it. Zander gains a level. Sorry Percy.",
+      "Naval pistol. Gives Zander a level. Not Percy's.",
+      "A stern sidearm. Zander levels. Percy did not notice.",
+      "Official issue. Zander levels up. Percy looks away."
+    ]
+  },
+  {
+    "id": "adamantine_scythe",
+    "old": "An unbreakable blade, grey as old weather.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Unbreakable grey blade. Konrad likes it.",
+      "Grey strong and unbreakable. No refunds needed.",
+      "Old weather grey. Still cuts very well.",
+      "Unbreakable scythe. Ideal for a proper swing.",
+      "Grey adamant blade. Polite but effective."
+    ]
+  },
+  {
+    "id": "bident",
+    "old": "Two prongs and a helm nobody can see.",
+    "new": "Two prongs. One thrust. Zero negotiation required.",
+    "votes": 3,
+    "candidates": [
+      "Two prongs. One thrust. Zero negotiation required.",
+      "Forked tip for foes who would not take no.",
+      "Pointy end goes in. That is the whole guide.",
+      "Locally legal. Emotionally distant. Very pointy.",
+      "Basically a posh fork with serious intent."
+    ]
+  },
+  {
+    "id": "trident",
+    "old": "The sea's own fork.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Salty fork poked off the pier",
+      "It stabs. It sparkles. It smells of sea.",
+      "Royal Navy issued. Percy found it.",
+      "For stabbing things in Southampton",
+      "Three prongs. Zero regrets. Mostly."
+    ]
+  },
+  {
+    "id": "cornish_pasty",
+    "old": "Still warm from Greggs. Probably.",
+    "new": "Crusty, warm and legally Cornish. Heals HP.",
+    "votes": 3,
+    "candidates": [
+      "Crusty, warm and legally Cornish. Heals HP.",
+      "Eaten immediately. HP restored. Customs noted.",
+      "Warm. Filling. Arguably correct.",
+      "A pasty. You eat pasty. HP restored.",
+      "Straight from Greggs. Still warm. Heals."
+    ]
+  },
+  {
+    "id": "chip_butty",
+    "old": "Carbs on carbs. The student way.",
+    "new": "Carbs on carbs. HP restored politely.",
+    "votes": 2,
+    "candidates": [
+      "Two loaves of carbs. HP restored.",
+      "Buttered carbs on carbs. Student fuel.",
+      "Greasy chips in a roll. Healing carbs.",
+      "Carbs on carbs. HP restored politely.",
+      "Basically bread around bread. HP up."
+    ]
+  },
+  {
+    "id": "full_english",
+    "old": "Beans, egg, toast, bacon, sausage, more beans. No tomato.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Beans egg toast bacon sausage. No tomato. HP full.",
+      "You eat everything. Plates empty. HP fully restored.",
+      "Tea optional. Beans compulsory. Pls quiet full.",
+      "Grease toast sausage bacon egg beans. All scoffed.",
+      "Proper breakfast. Properly gone. HP fully restored."
+    ]
+  },
+  {
+    "id": "builders_tea",
+    "old": "Two sugars. No discussion.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Two sugars. Hangover gone. No debate.",
+      "Proper builder fuel. Cures your head.",
+      "Milk, sugar, and mild judgement.",
+      "Strong brew. Sorts you right out.",
+      "Warm strong tea fixes everything"
+    ]
+  },
+  {
+    "id": "irn_bru",
+    "old": "Made in Scotland from girders.",
+    "new": "Tastes like a traffic cone. Works.",
+    "votes": 2,
+    "candidates": [
+      "Fizzy. Orange. Will restored. Do not shake.",
+      "Made from girders and pure denial.",
+      "Tastes like a traffic cone. Works.",
+      "One sip. Will back. Student approved.",
+      "Liquid sunshine. Carbonated and brave."
+    ]
+  },
+  {
+    "id": "pot_noodle",
+    "old": "Beef and tomato. The safe choice.",
+    "new": "Beef and tomato. HP restored. No questions asked.",
+    "votes": 2,
+    "candidates": [
+      "Beef and tomato. HP restored. No questions asked.",
+      "Beef and tomato. Maximum student. Minimum effort.",
+      "Beef and tomato. Hot water and hope, combined.",
+      "Beef and tomato. Southampton in a plastic pot.",
+      "Beef and tomato. Proper lunch if you squint."
+    ]
+  },
+  {
+    "id": "warm_lager",
+    "old": "Found behind a radiator in halls. Still warm. Still flat.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Lukewarm. Flat. Thrown straight at a face.",
+      "Found warm. Thrown warm. Enemy leaves wobbly.",
+      "A can left by a heater. Still lands its mark.",
+      "Bottom of a student fridge. Thrown with intent.",
+      "Warm lager. Poor aim. Enemy ends up tipsy."
+    ]
+  },
+  {
+    "id": "dodgy_brownie",
+    "old": "From the third floor kitchen. Best not to ask.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Offer it. Enemy goes High. No questions asked.",
+      "One bite and they are High. Best not to ask.",
+      "Third floor kitchen special. Enemy ends up High.",
+      "Looks like cake. Acts very suspicious indeed.",
+      "Student made. Enemy High. Do not ask more."
+    ]
+  },
+  {
+    "id": "cold_kebab",
+    "old": "The polystyrene has seen days. So has the lamb.",
+    "new": null,
+    "votes": 3,
+    "candidates": [
+      "Hurled cold lamb. Instant flashbacks to last night.",
+      "Stale garlic sauce. Sudden regret hits the enemy.",
+      "Thrown cold kebab. Now they feel yesterday morning.",
+      "Day old lamb impact. The hangover arrives early.",
+      "Cold pitta to the face. Wincing and regret follow."
+    ]
+  },
+  {
+    "id": "triple_espresso",
+    "old": "Library vending machine. Your hands are shaking already.",
+    "new": "Wired. You can hear the library thinking.",
+    "votes": 2,
+    "candidates": [
+      "Three shots down. Your hands are already vibrating.",
+      "Wired. You can hear the library thinking.",
+      "Triple shot. Southampton mornings were not ready.",
+      "You are humming at a higher frequency now.",
+      "Coffee. Too much coffee. Do not make plans."
+    ]
+  },
+  {
+    "id": "lynx_africa",
+    "old": "The whole can. All at once. It is devastating.",
+    "new": null
+  },
+  {
+    "id": "bear_spray",
+    "old": "For bears. There are no bears in Southampton.",
+    "new": "Spray it. Enemy cannot see. Bear optional.",
+    "votes": 2,
+    "candidates": [
+      "Spray it. Enemy cannot see. Bear optional.",
+      "Hits eyes. Enemy cannot see. Southampton approved.",
+      "Peppery spray. Blinds enemy. Bears are extra.",
+      "Aimed spray. Enemy loses sight. Not bear specific.",
+      "Basically mace. Enemy cannot see. Shout warning first."
+    ]
+  },
+  {
+    "id": "brick",
+    "old": "Red. Heavy. From the halls car park.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Red. Heavy. Guaranteed to settle an argument.",
+      "Thrown once. Works every time. Trust us.",
+      "From the halls car park. Do not lick it.",
+      "A classic. Council approved impact.",
+      "Chuck it. Duck back. Job done, mate."
+    ]
+  },
+  {
+    "id": "spiced_rum",
+    "old": "Warm, piratey, and legally a beverage.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "A brave sip that ends refreshingly wobbly.",
+      "Warm, spiced and good for morale and health.",
+      "Piratey courage in a legally drinkable form.",
+      "One sip of bravery. Then gentle wobbling.",
+      "Heals the HP and loosens the knees a bit."
+    ]
+  },
+  {
+    "id": "cheap_lager",
+    "old": "Tastes like a pub carpet. Works fast.",
+    "new": "Tastes like warm pub carpet. Fixes you fast.",
+    "votes": 3,
+    "candidates": [
+      "Tastes like warm pub carpet. Fixes you fast.",
+      "Fizzes on opening. So do you, briefly.",
+      "Cheap, cold and regrettably effective.",
+      "Tastes awful. Works in seconds flat.",
+      "A Southampton classic. Healing, somehow."
+    ]
+  },
+  {
+    "id": "navy_grog",
+    "old": "Rum, water, lime, and centuries of regret.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Rum and water. Floor optional after this.",
+      "Ships rum. For landlubbers pretending otherwise.",
+      "One gulp and the room tilts politely.",
+      "Limey rum water. Do not operate the stairs.",
+      "Tastes like the navy. Sways like the sea."
+    ]
+  },
+  {
+    "id": "energy_drink",
+    "old": "Glows faintly. Do not shake.",
+    "new": "You can hear colours. Sip responsibly.",
+    "votes": 2,
+    "candidates": [
+      "Instant buzz. Crash quietly approaches.",
+      "You can hear colours. Sip responsibly.",
+      "Tastes vaguely legal. Legs now humming.",
+      "Brain buffering. Just stare at the wall.",
+      "Do not shake. Do not slurp. Just sip."
+    ]
+  },
+  {
+    "id": "cough_syrup",
+    "old": "For coughs, colds, and questionable choices.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "For coughs and sudden room spins",
+      "Heal coughs. Side effect: spinning room",
+      "Glug glug. Coughs gone. Room slow spin",
+      "Tastes dodgy. Heals coughs anyway",
+      "One glug and the wallpaper wobbles"
+    ]
+  },
+  {
+    "id": "mystery_pill",
+    "old": "Found under a sofa. Says vitamin.",
+    "new": "One pill. All triangles feel sillier.",
+    "votes": 2,
+    "candidates": [
+      "Swallow. Shapes get funnier. Trust us.",
+      "Vitamin. Shapes now look funnier.",
+      "Found under sofa. Still counts somehow.",
+      "Take one. Corners look less serious.",
+      "One pill. All triangles feel sillier."
+    ]
+  },
+  {
+    "id": "kebab_wrap",
+    "old": "Garlic sauce. Regret sold separately.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Unwrapped. Garlic helps. Dread arrives free.",
+      "Stall lights on. Wrap open. Regret on hold.",
+      "Warm, filling, quietly ominous. Eaten anyway.",
+      "Heals HP. Judgement sits down beside you.",
+      "Local pride. Mint sauce. Lovely dread follows."
+    ]
+  },
+  {
+    "id": "farmhouse_scrumpy",
+    "old": "Orchard fresh. Thermometer optional.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "One sip and they will wobble politely.",
+      "Locally brewed. Instantly unsteady.",
+      "Pour generously. Apologies in advance.",
+      "Apple based. Balance based. Optional.",
+      "Tastes like orchard. Acts like trapdoor."
+    ]
+  },
+  {
+    "id": "sea_shanty_cd",
+    "old": "Volume 3. Instant earworm.",
+    "new": "Press play. Enemy joins the chorus.",
+    "votes": 2,
+    "candidates": [
+      "Press play. Enemy joins the chorus.",
+      "Loud shanties. Foes sing along.",
+      "Volume three. Now stuck in heads.",
+      "Play it. Enemy cannot resist singing.",
+      "Shanty CD. Earworm guaranteed."
+    ]
+  },
+  {
+    "id": "pickled_egg",
+    "old": "From the jar on the bar. Age unknown.",
+    "new": "Bar jar snack. Age unknown. Smell guaranteed.",
+    "votes": 2,
+    "candidates": [
+      "Salty, vinegary, and legally questionable.",
+      "Bar jar snack. Age unknown. Smell guaranteed.",
+      "Offer it and inflict crippling morning regret.",
+      "One bite and they wake up terribly hungover.",
+      "Southern England delicacy. Brace yourself."
+    ]
+  },
+  {
+    "id": "pint_glass",
+    "old": "Throw it. Duck. Or do not duck.",
+    "new": "Hurl pint glass. Enemy now squints at Southampton sky.",
+    "votes": 2,
+    "candidates": [
+      "Hurl pint glass. Enemy now squints at Southampton sky.",
+      "Throw pint glass. Foe cannot see. Quite polite about it.",
+      "Lob the pint glass. Enemy blinks. Blimey, what accuracy.",
+      "Pint glass hurled. Enemy vision taken. Sorry, mate.",
+      "Throw glass. Eyes shut by splashless splendour. No harm."
+    ]
+  },
+  {
+    "id": "flaming_shot",
+    "old": "Flammable. Technically a drink.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Flaming shot. Burns you, then burns them. Standard.",
+      "Down it. Feel it bite. Watch them feel it too.",
+      "Tastes of fire. Comes back up as damage.",
+      "One brave sip. Two lots of burning. Lovely.",
+      "Yeet it down. It yeets you back. Fair trade."
+    ]
+  },
+  {
+    "id": "black_coffee",
+    "old": "No milk. No sugar. No mercy.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "No milk. No sugar. Wobble gone in one gulp.",
+      "Black coffee. Cures the wobble. No small talk.",
+      "One gulp and your hands stop auditioning.",
+      "Tastes like Monday. Works like magic.",
+      "Straight black. The trembling has been sacked."
+    ]
+  },
+  {
+    "id": "cold_flannel",
+    "old": "Damp, grey, and weirdly effective.",
+    "new": "Grey, soggy, and quietly brilliant.",
+    "votes": 2,
+    "candidates": [
+      "Damp cloth. Embarrassingly effective.",
+      "Grey, soggy, and quietly brilliant.",
+      "Press to forehead. Brain rebooted.",
+      "Slightly grim. Works a treat.",
+      "Hold on head. Thoughts tidy up."
+    ]
+  },
+  {
+    "id": "greggs_sausage_roll",
+    "old": "Flaky, warm, gone in four bites.",
+    "new": "Eaten over bin. Mends you right up.",
+    "votes": 3,
+    "candidates": [
+      "Eaten over bin. Mends you right up.",
+      "Warm flaky joy. You feel full again.",
+      "Four bites. Zero shame. Fully healed.",
+      "Bakery special. Restores health politely.",
+      "Grease helps. Wounds close. Belly full."
+    ]
+  },
+  {
+    "id": "meal_deal",
+    "old": "Sandwich, crisps, drink. Three pounds something.",
+    "new": "Three items one price. A Southampton miracle.",
+    "votes": 3,
+    "candidates": [
+      "Chicken sandwich crisps and drink. Bargain lunch.",
+      "Three items one price. A Southampton miracle.",
+      "Eat it all. Feel slightly more alive.",
+      "Meal deal. Your wallet says thanks.",
+      "Sandwich crisps drink. Sorted until tea."
+    ]
+  },
+  {
+    "id": "brickies_flask",
+    "old": "Stewed to the colour of a pavement.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "One sip and they need a sit down",
+      "Strong enough to stall any foe",
+      "Builder grade. Guaranteed pause",
+      "They stop for a proper breather",
+      "Too much tea. Fighting feels optional"
+    ]
+  },
+  {
+    "id": "spoons_pint",
+    "old": "Cheapest in town, apparently. Ten in the morning.",
+    "new": "Raises pint. Restores HP and regional regret.",
+    "votes": 3,
+    "candidates": [
+      "You raise the pint. HP up, standards down.",
+      "Cheapest pint in town. Healing costs extra later.",
+      "Raises pint. Restores HP and regional regret.",
+      "Ten in the morning. Still counts as medicine.",
+      "One sip of courage. The headache is complimentary."
+    ]
+  },
+  {
+    "id": "curry_sauce_sachet",
+    "old": "Free with chips. Gets everywhere.",
+    "new": "One squeeze. Zero dignity remains.",
+    "votes": 2,
+    "candidates": [
+      "Squeeze the sachet. Become gloriously saucy.",
+      "Free with chips. Now legally everywhere.",
+      "Add curry sauce. Accept the consequences.",
+      "One squeeze. Zero dignity remains.",
+      "Sticky, yellow and somehow proud of it."
+    ]
+  },
+  {
+    "id": "ferry_ticket",
+    "old": "Return to Cowes. The sea has opinions.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Waving it makes the foe quite seasick.",
+      "A return ticket. The crossing does the rest.",
+      "Cowes bound. Stomach not included.",
+      "One wave and the lunch returns.",
+      "Ferry sickness guaranteed. No refunds."
+    ]
+  },
+  {
+    "id": "victoria_sponge",
+    "old": "Jam first. Do not discuss it.",
+    "new": null,
+    "votes": 3,
+    "candidates": [
+      "Thick slice. HP restored. No argument.",
+      "Jam and sponge, sorted. HP restored.",
+      "Cake helps. HP restored. Probably.",
+      "Four slices in one. HP restored.",
+      "Proper Victoria Sponge. HP restored."
+    ]
+  },
+  {
+    "id": "staffie_treat",
+    "old": "The dog is all talk. The treat is real.",
+    "new": "Shake the bag. Resolve melts. No fuss made",
+    "votes": 2,
+    "candidates": [
+      "Rattle the bag and watch them melt quietly",
+      "One shake and all bravado quietly melts away",
+      "The staffie barks but the treat does the melting",
+      "Shake the bag. Resolve melts. No fuss made",
+      "A rattle of the bag and their resolve just melts"
+    ]
+  },
+  {
+    "id": "saints_scarf",
+    "old": "Red and white and hopeful every August.",
+    "new": "Wear it. Feel pride. Ignore the league table.",
+    "votes": 3,
+    "candidates": [
+      "Red and white. Tie it on. Feel pride instantly.",
+      "Southampton scarf. Warm neck. Warmer heart.",
+      "Wear it. Feel pride. Ignore the league table.",
+      "Red stripes. White trim. Pride included free.",
+      "Tie it on. Stand taller. Sing up the Saints."
+    ]
+  },
+  {
+    "id": "tote_bag",
+    "old": "Canvas. Smug. Holds one book you did not read.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Sturdy canvas bag. Swing it. Enemy feels smug.",
+      "Canvas tote. One unread book inside. Smug follows.",
+      "Fairly roomy. Fairly smug inducing when swung.",
+      "Holds books and mild smugness. Very Southampton.",
+      "Canvas and smug. Perfect for lectures you skipped."
+    ]
+  },
+  {
+    "id": "bag_of_chips",
+    "old": "Salt, vinegar, and one eye on the sky.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Hot chips eaten fast. Stops the shouting too.",
+      "Vinegar stings. HP goes up anyway.",
+      "Grease on fingertips. Morale restored.",
+      "Eaten standing up. Very efficient.",
+      "Salt and vinegar. Pain briefly replaced."
+    ]
+  },
+  {
+    "id": "parking_ticket",
+    "old": "Two minutes late. Fine in the small print.",
+    "new": "Stuck on windscreen. Enemy cannot see past it.",
+    "votes": 2,
+    "candidates": [
+      "Two minutes late. Enemy looks away in confusion.",
+      "Fine print. Enemy cannot see you slipping away.",
+      "Issued this morning. Enemy blinks and misses you.",
+      "Pay or dispute. Enemy loses sight of you anyway.",
+      "Stuck on windscreen. Enemy cannot see past it."
+    ]
+  },
+  {
+    "id": "prosecco_bottle",
+    "old": "Left by a hen do. Fizzing already.",
+    "new": "Cork out. Enemy merry. Island weak.",
+    "votes": 2,
+    "candidates": [
+      "Pop the cork. Enemy turns tipsy.",
+      "Fizzing gift from a hen do gone wrong.",
+      "One pop and they wobble nicely.",
+      "Southampton bubbles. Enemy gets tipsy.",
+      "Cork out. Enemy merry. Island weak."
+    ]
+  },
+  {
+    "id": "commentary_radio",
+    "old": "Test match. Nobody scores. Everyone calm.",
+    "new": "Cricket on. Enemy mesmerised. Nobody scores. All calm.",
+    "votes": 3,
+    "candidates": [
+      "Cricket on. Enemy mesmerised. Nobody scores. All calm.",
+      "Test match commentary. Enemy joins the lull. No drama.",
+      "Radio on. Enemy listens politely. Battle paused slowly.",
+      "Gentle cricket chat. Enemy settles. Nothing happens.",
+      "Commentary crackles. Enemy nods along. Everyone calm."
+    ]
+  },
+  {
+    "id": "hot_cross_bun",
+    "old": "Toasted. Butter to the edges.",
+    "new": "Nibble it. Hangover lifts. Do not ask how.",
+    "votes": 2,
+    "candidates": [
+      "Nibble it. Hangover lifts. Do not ask how.",
+      "Spiced bun. Southampton finest medical miracle.",
+      "Eat one. The night before is politely forgotten.",
+      "Toasted cross. Butter. Immediate relief. Sort of.",
+      "Basically breakfast. But for hangover emergencies."
+    ]
+  },
+  {
+    "id": "fruity_disposable",
+    "old": "Neon fruit vape. Smells like a sweet shop.",
+    "new": null
+  },
+  {
+    "id": "roll_up",
+    "old": "From a pouch. Rolled thin. You wheeze, then investigate.",
+    "new": null
+  },
+  {
+    "id": "suspicious_roll",
+    "old": "Herbal joke cigarette. Smells faintly of soup.",
+    "new": "Tastes dodgy but works a treat",
+    "votes": 2,
+    "candidates": [
+      "Heals a bit and raises a smile",
+      "Tastes dodgy but works a treat",
+      "Snack ace on a slow roll",
+      "Mildly funny and lightly healing",
+      "Best served with tea and silence"
+    ]
+  },
+  {
+    "id": "snow_day_powder",
+    "old": "Fizzy white parody sachet. Fast, then flat.",
+    "new": "Bubbly lift off. Fast legs. Flat landing. Lovely.",
+    "votes": 3,
+    "candidates": [
+      "Fizzy sachet. Up you go. Then everything rushes.",
+      "White powder lifts you. World turns speedy then dumps you.",
+      "Bubbly lift off. Fast legs. Flat landing. Lovely.",
+      "One fizz and you float. All turns zip then flop.",
+      "Parody pop. You rise quick. Time rushes then stops."
+    ]
+  },
+  {
+    "id": "technicolour_blotter",
+    "old": "A tiny paper stamp. The quay now scrolls itself.",
+    "new": null,
+    "votes": 1,
+    "candidates": [
+      "Quay scrolls alone. Orders popped out for tea.",
+      "Tiny stamp. Quay scrolls. Orders take five.",
+      "Paper stamp magic. Quay moves. Tea break time.",
+      "Quay scrolls itself. Deliveries lost the plot.",
+      "Stamp the dock. It scrolls. Orders brew up."
+    ]
+  },
+  {
+    "id": "mystery_mushrooms",
+    "old": "Common mushrooms. Carpet breathes. Seagulls meet.",
+    "new": "Eat them anyway. The room wobbles politely.",
+    "votes": 2,
+    "candidates": [
+      "Eat them anyway. The room wobbles politely.",
+      "A common mushroom, eaten on principle.",
+      "Mildly wobbly. Heal first. Questions later.",
+      "Carpet breathes. You take a brave bite.",
+      "Seagulls meet. You feel slightly better."
+    ]
+  },
+  {
+    "id": "special_brew",
+    "old": "Huge cheap can. The bloke swears by it.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Huge cheap can. Enemy gets drunk fast.",
+      "One crack and the foe is nicely drunk.",
+      "Huge can. Bloke swears it works every time.",
+      "Cheap and massive. Enemy ends up drunk.",
+      "Crack it open. Foe is drunk on the spot."
+    ]
+  },
+  {
+    "id": "nicotine_pouch",
+    "old": "Tiny mint pouch, cheek stored. Buzzing. Wheezing softly.",
+    "new": null,
+    "votes": 2,
+    "candidates": [
+      "Mint pouch. Heals. Buzzing. Soft wheeze.",
+      "Cheek stored mint. Cures. Steady buzzing.",
+      "Tiny mint pouch. Restores. Wheezing softly.",
+      "Mint pouch. Heals a bit. Low buzz on.",
+      "Cheek mint. Small heal. Buzz and wheeze."
+    ]
+  }
+]

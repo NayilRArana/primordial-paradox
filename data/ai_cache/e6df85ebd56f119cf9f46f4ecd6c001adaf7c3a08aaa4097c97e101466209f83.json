@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e6df85ebd56f119cf9f46f4ecd6c001adaf7c3a08aaa4097c97e101466209f83",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2841c7b8677ade0c:1984 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Phase 1 at 28 HP, stamp rain uses columns at x 72, 100, 128, 156 and 184, speed 2.4, gaps are 28 pixels wide so a new player can stand between columns safely.\n2. Telegraph: pen tip flashes white for 30 frames, first stamp lands 45 frames after flash, sound cue plays at frame 15 for audio timing.\n3. Safe spots: ink blots last 40 frames only, middle gap at x 128 stays clear every third wave, heart moves 2 pixels per frame on keyboard and 3 pixels per frame on gamepad.\n4. Mercy path: talk box accepts two trust answers, each good answer adds 25 mercy, spare unlocks at 50 mercy, no timer pressure while typing, wrong answer pauses 60 frames only.\n5. Genocide scaling: at 1 kill rum bottle speed plus 0.3, at 3 kills clipboard wobble plus 1, at 5 kills stamps spawn 10 frames faster, damage stays at 2 to 3 always.\n6. Fairness caps: player starts each attempt at full HP, retry skips tutorial text in 1 press, boss box is 160 pixels wide with speed 2.0 maximum, slow mode halves speed to 1.0 when toggled.",
+    "usage": {
+      "completion_tokens": 718,
+      "completion_tokens_details": {
+        "reasoning_tokens": 432
+      },
+      "prompt_tokens": 532,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1250
+    }
+  }
+}

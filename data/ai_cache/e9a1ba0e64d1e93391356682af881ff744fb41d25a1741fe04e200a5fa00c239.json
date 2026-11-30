@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e9a1ba0e64d1e93391356682af881ff744fb41d25a1741fe04e200a5fa00c239",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:88596c359a2f49d3:996 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most Southampton-specific and dryly comic\n2. 3 specific to busking and British chips humor\n3. 1 clean tea-money joke\nBEST: 4",
+    "usage": {
+      "completion_tokens": 312,
+      "completion_tokens_details": {
+        "reasoning_tokens": 264
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 591
+    }
+  }
+}

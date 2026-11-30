@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0f8c7ff0d50f83822011b78a791f024ab7f179b9dcc79635abc51c2aa0ce7623",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5eed7a0e6b37e566:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 blue scarf specific and clean\n2. 4 quiet town and terrified slip away\n3. 3 whole sentences and fleeing to ferry\nBEST: 2",
+    "usage": {
+      "completion_tokens": 776,
+      "completion_tokens_details": {
+        "reasoning_tokens": 728
+      },
+      "prompt_tokens": 306,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1082
+    }
+  }
+}

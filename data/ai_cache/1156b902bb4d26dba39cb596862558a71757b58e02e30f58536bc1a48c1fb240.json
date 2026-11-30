@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1156b902bb4d26dba39cb596862558a71757b58e02e30f58536bc1a48c1fb240",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:49:04Z",
+  "request": {
+    "image_bytes": 1331,
+    "image_sha256": "d93133c04094a8d9ce98c30515d105d123ed85e876ecff9973cf6b9abb28845b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 1\nFIX 1: The central peach blocks holding the two black pixel figures need a dark outline row and a single dark blue backdrop tile behind them so their heads and legs separate from the orange fill instead of merging into one rectangle\nFIX 2: The solid black vertical pillar on the right edge needs a lighter grey quay edge column two pixels wide on its left side plus a horizontal walkable strip at its base to mark it as a post not a void\nFIX 3: The bottom grey brick rows need two alternate brick offset rows and four pale grey highlight pixels per brick to break the identical tile repetition and show a ground surface",
+    "usage": {
+      "completion_tokens": 995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 816
+      },
+      "prompt_tokens": 375,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1370
+    }
+  }
+}

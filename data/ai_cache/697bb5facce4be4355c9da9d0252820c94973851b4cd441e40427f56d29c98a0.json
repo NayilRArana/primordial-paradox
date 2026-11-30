@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "697bb5facce4be4355c9da9d0252820c94973851b4cd441e40427f56d29c98a0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:48Z",
+  "request": {
+    "image_bytes": 1222,
+    "image_sha256": "20cc8044efeeb7fc8ab4aa89b8e8a5a3dd36287fe744041a1b48da0b06d8ca06",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3c3105027b5c456f:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 2\nOUTLINE: 1\nANIMATION_POTENTIAL: 3\nFIX 1: Recolour the lower two rows of the yellow mouth and beard block on the second sprite from the left to the darkest NES palette colour in the sprite set so it separates from the identical yellow forehead and hands above it\nFIX 2: Surround the single yellow profile eye square on the fifth sprite from the left with dark outline pixels on its left and bottom edges so the eye reads as set into a face instead of floating in the solid red hair block\nFIX 3: Carve a one pixel transparent vertical gap between the orange and yellow leg columns on the third, sixth and eighth sprites and recolour the inner leg pixels with the dark outline colour so the walk stance separates from the solid orange torso",
+    "usage": {
+      "completion_tokens": 1124,
+      "completion_tokens_details": {
+        "reasoning_tokens": 930
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1589
+    }
+  }
+}

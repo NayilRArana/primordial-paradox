@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ba5de4c32ea16f81791181c1a0690fb4e0f6be79452eceb448716d4bab16bb85",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1dff6463066167bd:1026 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 new-team dry humour\n2. 5 fits first meeting\n3. 1 quiz-specific landlord\nBEST: 4",
+    "usage": {
+      "completion_tokens": 294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 255
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 589
+    }
+  }
+}

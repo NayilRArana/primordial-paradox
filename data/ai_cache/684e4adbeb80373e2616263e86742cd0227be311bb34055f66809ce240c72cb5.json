@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "684e4adbeb80373e2616263e86742cd0227be311bb34055f66809ce240c72cb5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e9b40abb9a96e119:1079 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 scared student with meal deal, laugh too loud as cover habit\n2. 6 tea as nervous habit, hands still shaking\n3. 4 rain joke as cover, hands shaking on can\nBEST: 5",
+    "usage": {
+      "completion_tokens": 397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 339
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 687
+    }
+  }
+}

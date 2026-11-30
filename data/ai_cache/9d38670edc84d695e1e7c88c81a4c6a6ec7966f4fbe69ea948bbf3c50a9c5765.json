@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9d38670edc84d695e1e7c88c81a4c6a6ec7966f4fbe69ea948bbf3c50a9c5765",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:30Z",
+  "request": {
+    "image_bytes": 20745,
+    "image_sha256": "41efe3f0e32529756be273e14997068e99b7d9455a61955d1d3c6c4eef93c1f0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:254b02faeb41ed39:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Move the 9 snowflake 1 FROZEN line below the WI Lady box down 10 pixels onto a solid black strip and shift it 4 pixels right, because the box covers its top pixels and the grey pavement dither behind it breaks the white letters.\nFIX 2: Redraw the ZANDER blue figure in the lower left black panel with a 1 pixel dark navy outline and two extra blue shades on the torso and legs, because the current uniform cyan silhouette has no leg separation and no outline against black.\nFIX 3: Recolour the blue roof tiles directly behind the WI Lady head to the same brick red as the left roof and add a 1 pixel black outline around her grey hair bun, because the blue tile block makes her hair merge into the background and adds a conflicting colour in that attribute cell.",
+    "usage": {
+      "completion_tokens": 1379,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1160
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2490
+    }
+  }
+}

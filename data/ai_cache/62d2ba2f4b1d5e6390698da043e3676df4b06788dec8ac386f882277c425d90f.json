@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "62d2ba2f4b1d5e6390698da043e3676df4b06788dec8ac386f882277c425d90f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7d9b7b1a23e7c537:1507 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You talk to warden / * He watches your hands / * Steps back near rail\n2. * You ask what happened / * He names three bruises / * And your red trainers\n3. * You talk. He stiffens. / * Heard about the Pier / * Mentions the police\n4. * He asks for tickets / * You show none, mate / * His radio stays quiet\n5. * You ask of the quay / * He points at the CCTV / * It caught your mate",
+    "usage": {
+      "completion_tokens": 518,
+      "completion_tokens_details": {
+        "reasoning_tokens": 402
+      },
+      "prompt_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 914
+    }
+  }
+}

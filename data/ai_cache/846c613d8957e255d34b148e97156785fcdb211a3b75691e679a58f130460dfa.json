@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "846c613d8957e255d34b148e97156785fcdb211a3b75691e679a58f130460dfa",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_intro_deck_rat__k3] * A rat holds up a biscuit. / * A gift. For your mercy. / * Its legs are ready.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * A rat offers a biscuit. 2. * A rat holds up a biscuit. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 177,
+      "completion_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 316
+    }
+  }
+}

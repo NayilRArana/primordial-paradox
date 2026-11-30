@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "66a0f3094acfe49d58b91a9b0df1c3fcba35fe3ac8dd3012e22999ef76ff1434",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:04Z",
+  "request": {
+    "image_bytes": 13756,
+    "image_sha256": "a7af9be2fbc602ffee25cbc2698fb8d5703d9b90e623ef9457fac0481fcaab3d",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist auditing the overworld tiles of a retro RPG (a harbour quay town, 2x zoom). Reply as a plain text numbered list of at most 10 lines, no markdown. Each line: location in the image, what is broken or low quality (stray tiles, split or misjoined ships, mismatched seams, flat or noisy tiles, ugly props), and severity 1 to 5 by visibility."
+  },
+  "response": {
+    "text": "1. Top centre-left under quay, orange and brown stacked block floating in water, stray split ship hull with no bow or join, severity 5\n2. Left water, first ship, brown hull and blue hull are split and offset with visible seam, severity 4\n3. Left-centre water, second ship, brown hull and blue hull misjoined with gap and mismatched width, severity 4\n4. Right water, ship, cabin and black stack sit off-centre on brown hull and blue hull is detached below, severity 4\n5. Centre bottom, large ship under pier, cabin row and orange gangplank are flat solid fills with no shading, severity 3\n6. Centre, vertical pier bridge, red and gold checker tiles have mismatched seams and repeating flat pattern, severity 4\n7. Centre pier sides, grey posts and rails are misaligned with pier tiles, severity 2\n8. Bottom half dark sea, scattered light blue squares, noisy stray ice tiles with white tops, no pattern or animation logic, severity 5\n9. Top bright blue water and bottom dark water, white speckle noise is uniform and flat with no wave detail, severity 3\n10. Top quay edge, grey blocks and black strip repeat flatly, lamps and posts are tiny unreadable props, severity 2",
+    "usage": {
+      "completion_tokens": 388,
+      "completion_tokens_details": {
+        "reasoning_tokens": 106
+      },
+      "prompt_tokens": 981,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1369
+    }
+  }
+}

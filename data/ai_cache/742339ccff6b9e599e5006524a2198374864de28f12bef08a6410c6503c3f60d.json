@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "742339ccff6b9e599e5006524a2198374864de28f12bef08a6410c6503c3f60d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:19Z",
+  "request": {
+    "image_bytes": 21194,
+    "image_sha256": "c6719fe87a8edb658ab678718ab41095aecb682928bdc9871b430585a366bc25",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6b715b6c7af1c062:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the ZANDER name text at the bottom left 8 pixels right and 4 pixels up inside the black panel so the cropped Z at the left screen edge is fully visible\nFIX 2: Move the white \"9 1 FROZEN\" text under the WI Lady box 32 pixels right and add a solid black 8x8 backing behind each glyph because the 9 is hidden behind the box border and white pixels vanish on the grey pavement\nFIX 3: Replace the purple blue and pink dithered sky behind the ZANDER'S TURN banner and behind the orange ship funnels at the top right with one solid dark blue NES palette colour for the battle backdrop",
+    "usage": {
+      "completion_tokens": 1144,
+      "completion_tokens_details": {
+        "reasoning_tokens": 955
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2254
+    }
+  }
+}

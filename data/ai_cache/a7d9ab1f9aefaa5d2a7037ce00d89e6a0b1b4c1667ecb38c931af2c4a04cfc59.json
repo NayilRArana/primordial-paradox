@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a7d9ab1f9aefaa5d2a7037ce00d89e6a0b1b4c1667ecb38c931af2c4a04cfc59",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:54Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cae5e88c4dfd838c:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 9\nFIX 1: A paper in raised left hand has a pale yellow bottom edge with no dark separation from the skin forearm, add a 1 pixel dark brown outline along the bottom 4 pixels of the paper where it meets the forearm.\nFIX 2: A sash across the torso ends in scattered white pixels at the waist above the orange trousers, replace the lowest 3 white sash pixels with the red sash colour so the sash edge is a clean 3 pixel diagonal.\nFIX 3: A red bow on top of the head uses the same red as the trousers and reads as hair noise against the dark blue backdrop, recolour the centre 2 red pixels to white so the bow separates from the dark brown fringe below it.",
+    "usage": {
+      "completion_tokens": 1794,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1596
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2353
+    }
+  }
+}

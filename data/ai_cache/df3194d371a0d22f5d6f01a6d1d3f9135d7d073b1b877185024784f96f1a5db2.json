@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "df3194d371a0d22f5d6f01a6d1d3f9135d7d073b1b877185024784f96f1a5db2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:03Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2e9e5db8ee150210:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 7\nFIX 1: A recolour the solid pink face and the two pink fists on the belly to the tan skin tone used on C and add a 1 pixel dark outline around the nose and the open mouth so the fists stop merging with the face\nFIX 2: B change the saturated green vest and its 4 black centre buttons to the grey vest and dark brown buttons used on C so the torso palette matches the other two landlords\nFIX 3: C add a 1 pixel dark brown outline around the pint glass in the raised hand on the left and reduce the white foam cap by 2 pixels on its right edge so the glass separates from the white sleeve behind it",
+    "usage": {
+      "completion_tokens": 2792,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2604
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3342
+    }
+  }
+}

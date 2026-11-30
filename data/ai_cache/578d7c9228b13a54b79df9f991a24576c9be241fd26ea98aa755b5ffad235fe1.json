@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "578d7c9228b13a54b79df9f991a24576c9be241fd26ea98aa755b5ffad235fe1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [ped_cyclist_win_spare] * You wave them through. / * They nod and pedal off. / * Bell says close thanks.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Bell says close thanks. 2. * Bell offers close thanks. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 309
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 451
+    }
+  }
+}

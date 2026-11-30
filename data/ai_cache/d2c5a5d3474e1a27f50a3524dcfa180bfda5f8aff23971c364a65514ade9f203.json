@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d2c5a5d3474e1a27f50a3524dcfa180bfda5f8aff23971c364a65514ade9f203",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8c6dae2e8b67f70e:1271 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 * You let them pass / * They nod at the pier / * They wave past gulls\n2 * You step aside / * They offer warm chips / * They grin at rain\n3 * You spare the hat / * They check the time / * They smile at queues\n4 * You lower the sword / * They offer you chips / * They cheer for tea\n5 * You walk off calm / * They wave at ships / * They pose by gulls",
+    "usage": {
+      "completion_tokens": 326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 221
+      },
+      "prompt_tokens": 325,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 651
+    }
+  }
+}

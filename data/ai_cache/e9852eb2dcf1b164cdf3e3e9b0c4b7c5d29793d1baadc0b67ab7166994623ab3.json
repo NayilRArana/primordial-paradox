@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e9852eb2dcf1b164cdf3e3e9b0c4b7c5d29793d1baadc0b67ab7166994623ab3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b9d99a500ab5ab1d:1096 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 veil, confetti, doors locking\n2. 4 bride, chip van, lights dimming\n3. 6 rings, silent gulls\nBEST: 3",
+    "usage": {
+      "completion_tokens": 602,
+      "completion_tokens_details": {
+        "reasoning_tokens": 553
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 899
+    }
+  }
+}

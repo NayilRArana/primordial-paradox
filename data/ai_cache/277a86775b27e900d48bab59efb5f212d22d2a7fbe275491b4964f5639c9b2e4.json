@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "277a86775b27e900d48bab59efb5f212d22d2a7fbe275491b4964f5639c9b2e4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:11Z",
+  "request": {
+    "image_bytes": 4998,
+    "image_sha256": "6014f8314a4f5998dcf2859c33b1d30e82d106f631d243de823e192061b8ea90",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f6f401031086bb0d:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: For A the newspaper in A left hand has beige fill with scattered grey pixels that merge into the hand so delete those grey pixels and cut 3 pixels from the bottom edge of that sheet to separate it from A blue shirt and left hand in flat light grey\nFIX 2: For B the white newspaper across B torso hides the shirt and connects both arms into one blob so erase its grey speckles and raise its bottom edge by 2 pixel rows to reveal B teal shorts below and leave a 1 pixel dark gap between the sheet and B torso\nFIX 3: For C the brown outline around C spiky hair and around C shoe soles is the same brown as the hair fill and blends into the dark blue backdrop so recolour only those outline pixels to the darkest NES blue black and keep brown solely inside the C hair and keep the C shoe soles blue",
+    "usage": {
+      "completion_tokens": 2055,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1828
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2607
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a942e2508cea1daa0226871ab23f0fc65b97b445d9c99a21229abc84356195b9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:46Z",
+  "request": {
+    "image_bytes": 21587,
+    "image_sha256": "198e245c7e5063e1d7990ad49efd020c7209998c66f4e64c97fa5459129d5eda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:11b7e0881c6d8ee1:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Remove the pale grey horizontal line running through the mid height of Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms, redraw those six names on solid black with no line pixels crossing the glyphs\nFIX 2: Move the top black menu box down 8 pixels and redraw the partially hidden HEAT text at the top right in a clear 8x8 white row above the box so the full letters are not cut by the window title bar and the blue bar behind it\nFIX 3: Move Z BUY X LEAVE up from the bottom of the lower black box to 8 pixels below Bought Special Brew Can, or replace it with a leave prompt only, to remove the roughly 40 pixels of empty black space and the contradictory buy prompt after a completed purchase",
+    "usage": {
+      "completion_tokens": 1380,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1160
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2491
+    }
+  }
+}

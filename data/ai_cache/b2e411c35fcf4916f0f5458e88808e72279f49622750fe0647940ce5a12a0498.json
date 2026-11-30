@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b2e411c35fcf4916f0f5458e88808e72279f49622750fe0647940ce5a12a0498",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3fb9c3a9218051a9:1573 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask his name. / * He eyes your fists. / * He heard about trouble.\n2. * He guards blue scarf. / * He steps back a pace. / * He wants ferry soon.\n3. * You speak of Pompey. / * He shrugs, still wary. / * Word spreads in town.\n4. * You offer fair chat. / * He shakes his head. / * He saw the brawl.\n5. * You ask about chips. / * He clutches his coat. / * He stays well away.",
+    "usage": {
+      "completion_tokens": 395,
+      "completion_tokens_details": {
+        "reasoning_tokens": 267
+      },
+      "prompt_tokens": 417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 812
+    }
+  }
+}

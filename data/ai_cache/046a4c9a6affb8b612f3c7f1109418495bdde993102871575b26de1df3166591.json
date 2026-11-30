@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "046a4c9a6affb8b612f3c7f1109418495bdde993102871575b26de1df3166591",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:01Z",
+  "request": {
+    "image_bytes": 1162,
+    "image_sha256": "96431996f94b69dce299b5d77c0be9608cb6c3ae8892cd654f79c7adb3d143f8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:89202e91d603522a:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 1\nFIX 1: On all eight white heads replace the single 6 pixel horizontal dark blue bar across the centre of the face with two separate 2 by 2 pixel dark outline eyes and a 3 pixel mouth line 2 rows below in the same outline colour so the face reads at 1x.\nFIX 2: On the head sprite palette stop using solid NES white for the whole head and body white for the arms and chest and rebuild the head with a skin tone colour plus hair colour plus the outline colour and rebuild the torso with exactly three blue values plus outline so each tile obeys the 3 colour plus outline limit.\nFIX 3: On frames 1 to 8 the legs and boots are identical 2 pixel wide solid blue columns with no stride change so redraw the left and right boot rows in alternating 1 pixel offsets across the row to create a visible down up and side walk cycle instead of eight copies of the same pose.\n",
+    "usage": {
+      "completion_tokens": 1308,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1068
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1773
+    }
+  }
+}

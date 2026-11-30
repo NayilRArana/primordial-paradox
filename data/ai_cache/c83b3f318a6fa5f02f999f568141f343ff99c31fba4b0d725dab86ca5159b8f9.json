@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c83b3f318a6fa5f02f999f568141f343ff99c31fba4b0d725dab86ca5159b8f9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Sea Shanty CD (inflict). Current description: Volume 3. Instant earworm.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Sea shanties sung loudly and badly often.\n2. Former pirates now available for a small fee.\n3. Sings of the sea that get stuck in heads.\n4. A rousing chorus for minor tavern disputes.",
+    "usage": {
+      "completion_tokens": 546,
+      "completion_tokens_details": {
+        "reasoning_tokens": 489
+      },
+      "prompt_tokens": 114,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 660
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fd852f02c433568509da91e007b2803d88c9d24096f6832a7926de0417a371de",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:50820a9e4fb81e6e:563 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Waving it makes the foe quite seasick.\n2. A return ticket. The crossing does the rest.\n3. Cowes bound. Stomach not included.\n4. One wave and the lunch returns.\n5. Ferry sickness guaranteed. No refunds.",
+    "usage": {
+      "completion_tokens": 293,
+      "completion_tokens_details": {
+        "reasoning_tokens": 230
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 440
+    }
+  }
+}

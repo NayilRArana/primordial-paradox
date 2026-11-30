@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "02226cc999b58482df47c284bdd257419caebdd70cef324118897d1df766c9d8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fc5acb453531ba15:1029 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 wary and chips-specific\n2. 4 defensive fryer grip\n3. 2 dry salt pun\nBEST: 6",
+    "usage": {
+      "completion_tokens": 409,
+      "completion_tokens_details": {
+        "reasoning_tokens": 370
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 699
+    }
+  }
+}

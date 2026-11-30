@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5c2f56580cb99b685320893127fd2a78bab3a79a2bb713e61a76bc9e26589173",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dd1f94b8c270e173:2004 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. TALK gives +25 MERCY per good answer and +0 per bad or blank answer, with 2 good trust answers reaching 50 MERCY before any ACT is used.\n2. Answer 1 softens officer_stamp by cutting stamp speed from 2.4 to 1.6 and removing 2 of 5 columns at x 72 and x 184.\n3. Answer 2 softens officer_clipboard by reducing clipboard count from 8 to 4 and cutting wobble from 3 pixels to 1 pixel.\n4. At 33 MERCY the boss drops rum_bottle_lob and cutlass_sweep, speed falls from 2.4 to 1.8, and his alien speech gains 1 plain English word per line.\n5. At 66 MERCY officer_stamp_grid stops raining, stamp_grid columns shrink from 5 to 3 at x 100, 128 and 156, and pen telegraphs shorten from 20 frames to 10 frames.\n6. SPARE unlocks only after 100 MERCY and a final TALK answer, then grants SIGN RELEASE which sets his HP to 28, heals him to full, and ends the fight with 0 kills.\n7. Killing him at 0 HP keeps officer_stamp_grid at 5 columns, speed 2.4, and adds 1 kill, 2 police witnesses, and locks the Kronos ending path.",
+    "usage": {
+      "completion_tokens": 563,
+      "completion_tokens_details": {
+        "reasoning_tokens": 258
+      },
+      "prompt_tokens": 538,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1101
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bd0bba7fa26aba3fe9aef1ece5985b721e45ec0f12eeb40a136c676fb29b9b75",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5c470a84e6e09107:1135 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 specific and matches all beats\n2. 5 clean and dry\n3. 1 thermos is fitting\nBEST: 4",
+    "usage": {
+      "completion_tokens": 612,
+      "completion_tokens_details": {
+        "reasoning_tokens": 571
+      },
+      "prompt_tokens": 319,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 931
+    }
+  }
+}

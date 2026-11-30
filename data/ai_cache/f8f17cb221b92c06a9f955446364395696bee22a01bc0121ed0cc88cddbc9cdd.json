@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f8f17cb221b92c06a9f955446364395696bee22a01bc0121ed0cc88cddbc9cdd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:df1516f9238ab413:1056 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 blood matches the killings, humming hides fear\n2. 5 wiping hands fits the blood, dry and specific\n3. 4 counting tiles is a nervous habit, home by six is dry\nBEST: 3",
+    "usage": {
+      "completion_tokens": 462,
+      "completion_tokens_details": {
+        "reasoning_tokens": 402
+      },
+      "prompt_tokens": 287,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 749
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "899d7883b7898ed372343b4799561216420b8234db0edd5ae612d2952157287d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:44Z",
+  "request": {
+    "image_bytes": 8692,
+    "image_sha256": "35ad10bc4347437cc44dfb69c0f1d9e96d06d29179b92c6bce8987518bbcf578",
+    "model": "muse-ember-1.0",
+    "prompt": "Top two rows are BEFORE (Konrad, Uriel NES overworld sheets, 8 frames of 16x16 at 6x). Bottom two rows are AFTER (same sheets). Frames 5 and 7 are the side walk step frames. Does the AFTER walk read better (legs parting in a stride), is anything broken or stray? Score before and after 1-10 each and answer in under 80 words."
+  },
+  "response": {
+    "text": "Yes \u2014 **AFTER reads better.**\n\nIn frames 5/7 both Konrad and Uriel now show opposite legs parted in a stride, instead of the BEFORE near-identical standing side pose. Silhouette and motion direction are clearer.\n\nNothing major broken. Only minor stray: a detached dark foot-pixel on Uriel frame 7, and slightly separated hair on Konrad frame 5.\n\n**BEFORE: 4/10**\n**AFTER: 7/10**",
+    "usage": {
+      "completion_tokens": 429,
+      "completion_tokens_details": {
+        "reasoning_tokens": 324
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 975
+    }
+  }
+}

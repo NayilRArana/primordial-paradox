@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "12547774ecfbb1b7929ae2ebb52a5a7c6b5ddf370882f3ca6430ba3a2599b743",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:86aae99e628c466b:1049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 first meeting, dry Greggs rating\n2. 2 Solent-specific, Soton rivalry\n3. 4 course and meal deal, generic\nBEST: 3",
+    "usage": {
+      "completion_tokens": 450,
+      "completion_tokens_details": {
+        "reasoning_tokens": 401
+      },
+      "prompt_tokens": 281,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 731
+    }
+  }
+}

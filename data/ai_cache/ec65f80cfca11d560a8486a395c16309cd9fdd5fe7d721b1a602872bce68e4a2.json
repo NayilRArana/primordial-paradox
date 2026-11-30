@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ec65f80cfca11d560a8486a395c16309cd9fdd5fe7d721b1a602872bce68e4a2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4ef6449a15f8a7ec:1526 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You talk. He laughs. / * He checks his watch. / * Hands shake a bit.\n2. * He wipes his tablet. / * He hums a dull tune. / * Please stay calm eh.\n3. * He fiddles with keys. / * He asks after gulls. / * His voice goes high.\n4. * He sips cold tea. / * He stares at waves. / * He offers a ticket.\n5. * He pockets his pen. / * He counts to ten. / * Please take this now.",
+    "usage": {
+      "completion_tokens": 439,
+      "completion_tokens_details": {
+        "reasoning_tokens": 312
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 836
+    }
+  }
+}

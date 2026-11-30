@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c8603cc837775e1bfeaf2c867dc56d16a78102d71165f01e3340beabf026cfa7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 22150,
+    "image_sha256": "a9cf0903a78886976ea33a6dbbdb0428e3de5f3d5b4b8486c2e64be64fab9714",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0e781e495ad5abae:1363 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Top right MERCY HEAT text: remove the black segmented bar overlapping the end of MERCY and move HEAT 16 pixels left so its H aligns exactly under the M in MERCY in the 8x8 font grid\nFIX 2: Centre right WIND label: move the black WIND box 8 pixels right so the W no longer overlaps the pink checkered pier tile and the box edge aligns with the black ledge below the turquoise blob sprite\nFIX 3: Far right edge boat and door sprite: move the boat and door 24 pixels left so the full hull and door are inside the 256 pixel width instead of being cropped by the window edge",
+    "usage": {
+      "completion_tokens": 1182,
+      "completion_tokens_details": {
+        "reasoning_tokens": 996
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2290
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "04eaf345d80463a2fad4b17a06fc56b53000fc2f915dc58207e28cd01db91784",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d6944b161b2b6657:3223 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "talk_police_armed | 3 | * Stay where you are. | completes truncated line.\nbattle_intro_police_riot | 2 | * \"Evening, sir. Step back. | fixes awkward split line.\ntalk_police_inspector | 3 | * \"I have a few questions.\" | adds missing speech marks.\npolice_inspector_win_kill | 2 | * Mac flaps. Tea spills. | completes truncated line.\ntalk_police_armed__k1 | 3 | * \"Keep calm, sir.\" | clearer quoted speech.\ntalk_police_riot__k1 | 3 | * Town rang already. | removes clumsy article.",
+    "usage": {
+      "completion_tokens": 841,
+      "completion_tokens_details": {
+        "reasoning_tokens": 691
+      },
+      "prompt_tokens": 968,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1809
+    }
+  }
+}

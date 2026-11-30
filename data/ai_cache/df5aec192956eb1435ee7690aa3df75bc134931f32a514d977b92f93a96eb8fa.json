@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "df5aec192956eb1435ee7690aa3df75bc134931f32a514d977b92f93a96eb8fa",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7fe9167dc38be6c9:1053 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 funniest\n2. 3 clean\n3. 2 fine\nBEST: 4",
+    "usage": {
+      "completion_tokens": 659,
+      "completion_tokens_details": {
+        "reasoning_tokens": 625
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 951
+    }
+  }
+}

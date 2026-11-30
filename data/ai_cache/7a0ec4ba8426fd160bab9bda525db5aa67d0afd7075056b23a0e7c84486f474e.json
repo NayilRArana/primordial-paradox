@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7a0ec4ba8426fd160bab9bda525db5aa67d0afd7075056b23a0e7c84486f474e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:07Z",
+  "request": {
+    "image_bytes": 22119,
+    "image_sha256": "8c657808821c424996327129bdb9ba62fc630312a6310d3e6d6a68c020b6ffed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1fc782641eefcc46:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Clear the clipped letter fragments at x 0 to 6 on the left edge and the matching fragments on the right edge by masking the play area to 256 by 240 pixels and filling the border columns with palette black.\nFIX 2: Rebuild the MERCY HEAT block at the top right on one baseline using 8 by 8 font tiles and delete the three black rectangles that cross the letters so MERCY and HEAT sit left aligned in white pixels on the grey brick.\nFIX 3: Recolour the two blue sprites on the central mustard pier tiles by adding a solid 1 pixel palette black outline around each sprite and changing the torso pixels from medium blue to palette white to separate them from the red brown tiles.",
+    "usage": {
+      "completion_tokens": 1129,
+      "completion_tokens_details": {
+        "reasoning_tokens": 932
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2237
+    }
+  }
+}

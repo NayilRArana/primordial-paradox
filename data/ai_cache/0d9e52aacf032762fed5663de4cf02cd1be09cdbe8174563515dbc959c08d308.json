@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0d9e52aacf032762fed5663de4cf02cd1be09cdbe8174563515dbc959c08d308",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_greggs__k2] * He talks, lips flaky. / * He offers crumbs only. / * He begs eat elsewhere.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * Flakes stick to his lips. 2. * He talks, lips flaky. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 254,
+      "completion_tokens_details": {
+        "reasoning_tokens": 240
+      },
+      "prompt_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 390
+    }
+  }
+}

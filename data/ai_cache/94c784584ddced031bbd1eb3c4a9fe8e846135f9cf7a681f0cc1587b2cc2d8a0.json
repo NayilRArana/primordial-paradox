@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "94c784584ddced031bbd1eb3c4a9fe8e846135f9cf7a681f0cc1587b2cc2d8a0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:eb10834956682b74:1138 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 tea no chat is dry British and wary\n2. 3 brawl and rattling bins matches the brawl\n3. 2 bruised chairs show the aftermath\nBEST: 5",
+    "usage": {
+      "completion_tokens": 380,
+      "completion_tokens_details": {
+        "reasoning_tokens": 327
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 695
+    }
+  }
+}

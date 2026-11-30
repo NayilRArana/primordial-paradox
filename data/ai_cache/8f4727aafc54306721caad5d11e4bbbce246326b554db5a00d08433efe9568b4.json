@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8f4727aafc54306721caad5d11e4bbbce246326b554db5a00d08433efe9568b4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:52Z",
+  "request": {
+    "image_bytes": 447228,
+    "image_sha256": "7be10f7a2800ffec18802b188d6814bf0d4242d985bc145fa3dd6a96a403d71a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:da656f9bc384a299:1364 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the HEAT label in the top middle panel down 8 pixels from the window title bar and shift the small blue icon beside it down 8 pixels so no 8x8 glyph or icon pixel touches the title bar.\nFIX 2: Recolour the blue player sprite standing in front of the striped awning in the top middle panel by changing its light blue pixels to NES white and its mid blue pixels to NES dark blue so the sprite separates from the pink and cream awning stripes.\nFIX 3: Delete the partial red roof fragment at the bottom right corner of the bottom right panel because its clipped slice at the panel edge reads as a rendering error and leave light grey pavement pixels in that 32x16 pixel area.",
+    "usage": {
+      "completion_tokens": 1404,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1206
+      },
+      "prompt_tokens": 1486,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2890
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "eafc70e5de32f56b77645b1ff78cf35c313d343502ba7f5b5ad1d5ea4e56e4d0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:47Z",
+  "request": {
+    "image_bytes": 20380,
+    "image_sha256": "e68dcc625a3897083cc5782bb9dc09c09ec838044c556186e9ccdcfee2acd72c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:38a1eeac787f38ec:849 chars>"
+  },
+  "response": {
+    "text": "1. A top-down overworld map of a cobblestone street in Southampton with a large red-roofed building, a blue player sprite at its door, and several NPCs scattered around.\n2. The HEAT text at the top right is clipped by the window border and overlaps the cobblestone pattern; move it down two rows and add a dark shadow for readability.\n3. Letters are cut off along the left edge of the screen; shift the text box or camera two tiles right so no dialogue or UI is clipped.\n4. The blue player sprite blends with the blue NPCs and the dark cobblestone dots; add a one-pixel white or black outline to the player to make them stand out.\n5. The large grey pavement is noisy and repetitive with no landmarks in the lower half; break it up with varied tile shading, a bench, or a bin sprite to reduce empty space.",
+    "usage": {
+      "completion_tokens": 276,
+      "completion_tokens_details": {
+        "reasoning_tokens": 85
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1251
+    }
+  }
+}

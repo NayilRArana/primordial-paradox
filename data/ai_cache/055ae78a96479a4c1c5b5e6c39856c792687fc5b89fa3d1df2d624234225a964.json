@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "055ae78a96479a4c1c5b5e6c39856c792687fc5b89fa3d1df2d624234225a964",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0af2baec400bad1c:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 best dry humour and specific to WI lady, all whole sentences\n2. 3 funny jam on scones, whole sentences, specific\n3. 1 clean whole sentences, specific jam stall\nBEST: 4",
+    "usage": {
+      "completion_tokens": 573,
+      "completion_tokens_details": {
+        "reasoning_tokens": 515
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 874
+    }
+  }
+}

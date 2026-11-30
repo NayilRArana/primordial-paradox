@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e404113e3032b3af38d2952f4b2135b718e32150bd132484745a7eca0e023047",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:35Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c4d6355bd0a93989:951 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the hair highlight and bag make the silhouette read at small size.\n2. Darken the outline on the right arm; it bleeds into the blue backdrop.\n3. Remove the stray grey pixels beside the bag; they read as noise.\n4. Add a two pixel skin tone highlight on the chin so the face separates from the collar.\n5. Make the feet wider by one pixel each so the sprite stands on the ground line.\n6. Replace the single grey trouser pixel with a darker shade to show leg separation.",
+    "usage": {
+      "completion_tokens": 246,
+      "completion_tokens_details": {
+        "reasoning_tokens": 126
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 672
+    }
+  }
+}

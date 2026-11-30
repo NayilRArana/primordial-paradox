@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8fe92f83594aad647cd295a3dd1f4aafe7da1f32b220b734b8e2ec8f2a558776",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:44Z",
+  "request": {
+    "image_bytes": 335633,
+    "image_sha256": "05c9b22c604897d43f9a9d4b8d412dabc80f10dd7ef28d8359af1919296429ae",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:45296d3a7e6d764b:859 chars>"
+  },
+  "response": {
+    "text": "1. A contact sheet of twelve panels showing an overworld street in Southampton and the Quay Side Oddities shop menu with items, prices, gold, and buy prompts.\n2. The shop text is hard to read in small panels because the struck-through item names and cramped line spacing blur together; increase line spacing by one pixel and remove strikethrough.\n3. HEAT is clipped by the window title bar in every panel; move the HEAT label down two tiles inside the play field.\n4. The lower text box has a large empty black strip and the item description sits tight to the top of the upper box; shrink the lower box height and center its text vertically.\n5. The blue and red translucent bars behind the shop boxes clash with the green border and obscure the street; make the panels solid black with a one-pixel white border.",
+    "usage": {
+      "completion_tokens": 253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 75
+      },
+      "prompt_tokens": 2516,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2769
+    }
+  }
+}

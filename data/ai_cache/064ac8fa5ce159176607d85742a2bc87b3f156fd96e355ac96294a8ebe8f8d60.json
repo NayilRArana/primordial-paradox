@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "064ac8fa5ce159176607d85742a2bc87b3f156fd96e355ac96294a8ebe8f8d60",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:54Z",
+  "request": {
+    "image_bytes": 1400,
+    "image_sha256": "6c744d8acc2b8fa732b053e545e4a24867bded19d69374850bbe29087a3595a3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:07c07361a1b78379:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: In the leftmost front frame remove the black pixels joining the beard to the hair at the jaw line and keep two skin tone pixels for the chin so the face reads at 1x\nFIX 2: In the second sprite the white wrench shaft on the right side is invisible against the grey backdrop so recolour the shaft dark blue and keep only the wrench head white\nFIX 3: In the third back frame the two blue trouser legs are solid identical blocks so shift the blue pixels on the left leg one pixel left and on the right leg one pixel right to suggest a stride",
+    "usage": {
+      "completion_tokens": 1055,
+      "completion_tokens_details": {
+        "reasoning_tokens": 884
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1520
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "de589d85b70e0d84e644b0a9f35a497e1190de417f88fdbd972d7d09a9fda910",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c4022396e4c75bf9:1125 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 whole sentences\n2. 3 habit shown\n3. 1 VAR humour\nBEST: 5",
+    "usage": {
+      "completion_tokens": 342,
+      "completion_tokens_details": {
+        "reasoning_tokens": 307
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 644
+    }
+  }
+}

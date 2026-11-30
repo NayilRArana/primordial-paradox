@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "09b526131e9be114b28371784d08fcc068929176fc3a6813c7b8c9eda9133d7f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:48Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c9e29ad413e56c88:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 6\nFIX 1: A clipboard in the viewer right hand is a solid light grey rectangle with no inner pixels, add a 1 pixel dark outline on its left edge and 2 dark pixels for clip lines near the top so it reads as a clipboard not a blank block\nFIX 2: B hard hat dome uses the same off white as the papers in the viewer right hand, recolour the top 3 rows of the B hat to pale yellow from the NES palette to separate head from props\nFIX 3: C papers in the viewer right hand blend into the dark blue backdrop on their right edge, add a 1 pixel dark outline down the rightmost column of the paper sheet and keep the skin tone pixels of the fingers inside that outline",
+    "usage": {
+      "completion_tokens": 1101,
+      "completion_tokens_details": {
+        "reasoning_tokens": 902
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1660
+    }
+  }
+}

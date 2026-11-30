@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "853acdc4f90097608464eee8c92f4415f68507563a539747044ec64c1680e2e9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a3e45c74db3bb433:1473 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You say hello hen do / * Squad backs to pier gate / * Shops shut their shutters\n2. * You lift a hand wave / * Bride hides by chip van / * Street lights go dim\n3. * You ask for the time / * Rings clatter on wet slabs / * Gulls go very silent\n4. * You shout for the bride / * Heels squeak on Ocean Way / * Buses pull from stops\n5. * You step towards confetti / * Veil catches on railings / * Pubs lock their doors",
+    "usage": {
+      "completion_tokens": 431,
+      "completion_tokens_details": {
+        "reasoning_tokens": 306
+      },
+      "prompt_tokens": 383,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 814
+    }
+  }
+}

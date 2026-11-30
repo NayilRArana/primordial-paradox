@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "72738aac67269d8a2692393c7909439c4dd0cde3ea19882e61f43d507c24e3e7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a1b0f3c14dc98cc6:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 matches wary and heard scuffles, mudlark specific\n2. 2 direct about hitting folk, dryly evasive\n3. 4 watches fists, wet shoes specific\nBEST: 6",
+    "usage": {
+      "completion_tokens": 483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 426
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 787
+    }
+  }
+}

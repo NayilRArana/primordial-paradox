@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c249f4b8460383231aff329aa2d928c55fdf1a0225b708dee200661ae955344b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:48Z",
+  "request": {
+    "image_bytes": 1383,
+    "image_sha256": "63048ce6002383f59c2ebc9164a2d50c2a326a8e73eb7eefe7e9347639a6fa74",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4ea2768d92728d7c:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 1\nANIMATION_POTENTIAL: 4\nFIX 1: In the first sprite on the left recolour the pupils inside the two white rectangles on the blue head to the single dark outline colour and add a 1 pixel dark outline around the white face area so the eyes stop merging with the light blue pixels below them\nFIX 2: On the staff held at the right side of the first sprite change the white shaft pixels that touch the white torso to blue and keep white only as a 1 pixel wide highlight on the outer edge of the staff\nFIX 3: In the side view sprites in the centre of the sheet change the bottom 2 pixel rows of the white legs to the dark outline colour and leave only 1 light blue pixel on each foot so the feet separate from the grey background",
+    "usage": {
+      "completion_tokens": 1247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1045
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1712
+    }
+  }
+}

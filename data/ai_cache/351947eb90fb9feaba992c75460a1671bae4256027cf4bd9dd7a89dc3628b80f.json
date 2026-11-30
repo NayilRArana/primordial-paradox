@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "351947eb90fb9feaba992c75460a1671bae4256027cf4bd9dd7a89dc3628b80f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:45:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c3337c00ed1d6f9d:3655 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"ARROWS MOVE AND CHOOSE\" \u2014 The verified facts do not state the arrow-key controls or that they move and choose.\n2. \"Z CONFIRM FIGHT ITEM\" \u2014 The verified facts list FIGHT and ITEM as commands but do not state that Z confirms them.\n3. \"X CANCEL GO BACK\" \u2014 The verified facts do not state the X key or its cancel/go-back function.\n4. \"ENTER ADVANCE TEXT\" \u2014 The verified facts do not state the ENTER key or its text-advance function.\n5. \"TAB TALK SUGGESTIONS\" \u2014 The verified facts do not state the TAB key or that it shows TALK suggestions.",
+    "usage": {
+      "completion_tokens": 1051,
+      "completion_tokens_details": {
+        "reasoning_tokens": 904
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 742
+      },
+      "total_tokens": 2026
+    }
+  }
+}

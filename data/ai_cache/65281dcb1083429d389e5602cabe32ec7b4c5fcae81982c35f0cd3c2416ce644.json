@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "65281dcb1083429d389e5602cabe32ec7b4c5fcae81982c35f0cd3c2416ce644",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:83988522a740d64c:1055 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 dry bureaucratic humour, whole sentences, specific police procedure\n2. 5 best fits first meeting, he records your name as a new person\n3. 6 plain constable talk, Southampton pier specific, coherent\nBEST: 2",
+    "usage": {
+      "completion_tokens": 433,
+      "completion_tokens_details": {
+        "reasoning_tokens": 369
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 731
+    }
+  }
+}

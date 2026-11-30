@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2e2b42d73d0d0f701a0f1b0bd10f2b80f6d93bf9826f389031a29133d94bf506",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:55Z",
+  "request": {
+    "image_bytes": 1200,
+    "image_sha256": "ab8d1822e32e47da714b9d2210ea639d8121acb9fbeb2b7543030798ab44598c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8e238f98328f6721:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: In the far left down facing frame, widen the mouth below the eyes from a 2 pixel black blob to a 4 pixel wide 1 pixel tall black line and move it down 1 pixel so it separates from the pale chin block at NES scale.\nFIX 2: In the third frame from the left up facing frame, add a 2 pixel wide pale neck pixel row at the bottom centre of the solid black hair block so the head separates from the orange back instead of merging into one black mass.\nFIX 3: In the fifth frame from the left side facing frame, add 1 pale pixel protruding right at the middle height of the white face rectangle for a nose and add a 1 pixel black vertical line between the orange arm and the yellow torso so the arm does not read as part of the jacket.",
+    "usage": {
+      "completion_tokens": 1448,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1228
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1913
+    }
+  }
+}

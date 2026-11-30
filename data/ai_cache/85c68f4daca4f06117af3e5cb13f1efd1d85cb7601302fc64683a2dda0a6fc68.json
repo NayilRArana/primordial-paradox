@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "85c68f4daca4f06117af3e5cb13f1efd1d85cb7601302fc64683a2dda0a6fc68",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:742c7ca316b0e72c:914 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 oat latte and funding, peak Soton\n2. 1 dry and campus-specific\n3. 5 posh pens sell it\nBEST: 6",
+    "usage": {
+      "completion_tokens": 481,
+      "completion_tokens_details": {
+        "reasoning_tokens": 435
+      },
+      "prompt_tokens": 255,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 736
+    }
+  }
+}

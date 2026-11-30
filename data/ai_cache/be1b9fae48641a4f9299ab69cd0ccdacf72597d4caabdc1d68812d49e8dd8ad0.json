@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "be1b9fae48641a4f9299ab69cd0ccdacf72597d4caabdc1d68812d49e8dd8ad0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:34Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a2662aaf184e87d1:944 chars>"
+  },
+  "response": {
+    "text": "1. BEST: C, the tiara and sash read instantly as a hen do bride.\n2. Darken the outline on the right arm; the skin tone vanishes into the blue backdrop.\n3. Add one white pixel highlight to each tiara point so it separates from the dark hair.\n4. Make the sash two pixels wider across the torso; it currently reads as a stray pink stripe.\n5. Give the white tote bag a black handle pixel at the top so it reads as a bag, not a sheet.\n6. Widen both feet by one pixel each so she stands firmly instead of tipping on skinny legs.",
+    "usage": {
+      "completion_tokens": 311,
+      "completion_tokens_details": {
+        "reasoning_tokens": 174
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 736
+    }
+  }
+}

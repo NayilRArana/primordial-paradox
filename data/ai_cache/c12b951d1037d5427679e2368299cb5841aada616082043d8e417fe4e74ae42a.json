@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c12b951d1037d5427679e2368299cb5841aada616082043d8e417fe4e74ae42a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ca8c93afdd0ae591:892 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 truncheon hostile bureaucratic dry\n2. 1 tea break British\n3. 6 radio silence police specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 526,
+      "completion_tokens_details": {
+        "reasoning_tokens": 482
+      },
+      "prompt_tokens": 249,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 775
+    }
+  }
+}

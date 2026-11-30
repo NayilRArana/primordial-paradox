@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "40dbcb75d36f0baa0823e2898b0b103da5bcb2f1eeea2b7067188eb8929b45ac",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:49Z",
+  "request": {
+    "image_bytes": 22126,
+    "image_sha256": "de962ac0dd31e09110950cd02647d329364591b4989d6962a36dd41ca749ac65",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c2493dba85cebbcb:850 chars>"
+  },
+  "response": {
+    "text": "1. A top-down overworld map of a grey brick plaza with benches, lamp posts, a central bridge over blue water, and a blue player sprite at the bottom center, with MERCY and WIND text overlays near the top right.\n2. The MERCY text at top right is clipped by the window edge and overlaps a bench and HP-style bars; move it left and down one tile row into clear space.\n3. The blue water tiles dominate the lower half with only sparse white speckles, leaving large empty blocks; add dock posts, ripples, or darker wave patterns to break it up.\n4. The WIND label in the black bar sits directly over the bridge and partially covers a teal dome sprite on the right; shift the bar or sprite so text is not obscured.\n5. The bright yellow and red checkerboard bridge clashes hard with the muted grey brick and blue water palette; desaturate the bridge tiles or add a thin dark border to separate it from the walkway.",
+    "usage": {
+      "completion_tokens": 229,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1203
+    }
+  }
+}

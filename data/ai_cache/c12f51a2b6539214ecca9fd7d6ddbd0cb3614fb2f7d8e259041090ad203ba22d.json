@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c12f51a2b6539214ecca9fd7d6ddbd0cb3614fb2f7d8e259041090ad203ba22d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a2caabaf2b3f56fe:1100 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 best matches scared plus nervous laugh\n2. 6 WI baking specific and hiding behind cake\n3. 1 jam specific and claims to be fine\nBEST: 2",
+    "usage": {
+      "completion_tokens": 502,
+      "completion_tokens_details": {
+        "reasoning_tokens": 453
+      },
+      "prompt_tokens": 309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 811
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e093e07ad93973cc0547dadfec1a43f14d40537096ddfda97ae1decd9d213dbb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b7daec5da2314c53:1597 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Spoons grips his pint / * He wants cheap ale night / * He fears mass deal end\n2. * He holds pint too tight / * He wants saved app points / * He fears pubs with no deal\n3. * Spoons hides fear in sip / * He wants last cheap round / * He fears tills go shut\n4. * Pint wobbles in his hand / * He wants free pie soon / * He fears cheap pints end\n5. * He sips. Hands still shake / * He wants calm quiz night / * He fears no cold last pint",
+    "usage": {
+      "completion_tokens": 584,
+      "completion_tokens_details": {
+        "reasoning_tokens": 454
+      },
+      "prompt_tokens": 419,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1003
+    }
+  }
+}

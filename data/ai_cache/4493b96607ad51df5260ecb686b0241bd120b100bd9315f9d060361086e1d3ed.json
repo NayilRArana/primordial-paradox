@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4493b96607ad51df5260ecb686b0241bd120b100bd9315f9d060361086e1d3ed",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [quay_bloke_idle] * Psst. Seagull approved. / * Tastes like chips. Almost. / * Buy one, get one shrugged.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Second one gets a shrug. 2. * Buy one, get one shrugged. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 469
+      },
+      "prompt_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 619
+    }
+  }
+}

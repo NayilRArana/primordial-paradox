@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "62370c6dc2c0e06bebd0ceed3a13aaf0136ce424e8a17f36b94dd93f84f8e598",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0cbfbd21ff75de12:1115 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 truncheon specific\n2. 4 nervous laugh\n3. 6 whistles off tune\nBEST: 3",
+    "usage": {
+      "completion_tokens": 423,
+      "completion_tokens_details": {
+        "reasoning_tokens": 384
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 731
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a485af5b55f4807f9a17a8d18676515b2ce8379cfe813bc00b41a36b0eb9abe4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3a04c89c29373197:1529 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You speak. They freeze / * Coffee slops over hand / * Eyes on the gangway\n2. * You ask. They step back / * Lanyard swings wildly / * Thermos clutches tight\n3. * You talk. No reply comes / * Ship horn sounds far / * Street has gone still\n4. * You say hello. They flinch / * Cold coffee shakes hard / * They edge to the boat\n5. * You ask. They whisper low / * Quick eyes to the pier / * Hands hide the lanyard",
+    "usage": {
+      "completion_tokens": 429,
+      "completion_tokens_details": {
+        "reasoning_tokens": 302
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 843
+    }
+  }
+}

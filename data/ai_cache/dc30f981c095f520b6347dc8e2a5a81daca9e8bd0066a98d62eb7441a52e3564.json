@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "dc30f981c095f520b6347dc8e2a5a81daca9e8bd0066a98d62eb7441a52e3564",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:15Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "a456b5bbc340281ac5b122c946b43a1d3f64ff8f9f15ce9307d4daf4efbe83df",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ed2161f3d6aad4c8:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: In the top dialogue box the line \"* She backs to\" ends mid sentence at the right edge so split it after \"to\" onto a second 8x8 line inside the black box and keep the text 16 pixels from the left border.\nFIX 2: The white \"9 FROZEN\" text sits directly across the grey pavement tiles to the right of the WI Lady sprite so move that status line down into the black enemy box under MERCY 0 and delete the pavement overlap tile row.\nFIX 3: The name ZANDER at the bottom left corner touches the green frame and is clipped at the left edge so shift the name 8 pixels right and 4 pixels up and change the black backdrop behind the blue ZANDER sprite to dark blue.",
+    "usage": {
+      "completion_tokens": 1178,
+      "completion_tokens_details": {
+        "reasoning_tokens": 972
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2288
+    }
+  }
+}

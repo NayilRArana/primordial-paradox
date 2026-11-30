@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0e680645a363ca0282332a2c08265d03851585d702869eafc2c497b176479e00",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:38a81c40c34ee509:1571 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Queue guard by the till / * He wants warm lunch past / * He fears cold empty trays\n2. * Greggs boy, roll in hand / * He wants sausage, still warm / * He fears bodies and no pay\n3. * Till lad in brown apron / * He wants one hot roll / * He fears tills and loud guns\n4. * Pastry guard on shift / * He wants his lunch break / * He fears dead queue and fines\n5. * Greggs queue veteran here / * He wants warm crusty roll / * He fears cold trays and cops",
+    "usage": {
+      "completion_tokens": 334,
+      "completion_tokens_details": {
+        "reasoning_tokens": 200
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 738
+    }
+  }
+}

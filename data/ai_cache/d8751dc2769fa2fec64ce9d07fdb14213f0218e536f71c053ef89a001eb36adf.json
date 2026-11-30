@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d8751dc2769fa2fec64ce9d07fdb14213f0218e536f71c053ef89a001eb36adf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:00ed413e3e42b329:1547 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You talk, he flinches. / * He taps a fast beat. / * Hat pulled down low.\n2. * You ask for a tune. / * He whistles off key. / * Sweat beads on his lip.\n3. * You speak, he jumps. / * He retunes one string. / * Hands shake a bit more.\n4. * You ask his name. / * He laughs too loudly. / * Cape slips off shoulder.\n5. * You talk, he gulps. / * He polishes his guitar. / * Eyes avoid your shoes.",
+    "usage": {
+      "completion_tokens": 500,
+      "completion_tokens_details": {
+        "reasoning_tokens": 368
+      },
+      "prompt_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 901
+    }
+  }
+}

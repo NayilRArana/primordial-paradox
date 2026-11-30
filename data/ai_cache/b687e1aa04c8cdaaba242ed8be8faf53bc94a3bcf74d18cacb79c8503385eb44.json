@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b687e1aa04c8cdaaba242ed8be8faf53bc94a3bcf74d18cacb79c8503385eb44",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_greggs__k3] * He squeaks of pastries. / * He points to the exit. / * He waves you off.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * Pastries! He squeaks. 2. * He squeaks of pastries. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 210,
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 346
+    }
+  }
+}

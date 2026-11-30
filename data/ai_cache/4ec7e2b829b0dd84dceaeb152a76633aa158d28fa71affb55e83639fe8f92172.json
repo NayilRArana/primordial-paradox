@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4ec7e2b829b0dd84dceaeb152a76633aa158d28fa71affb55e83639fe8f92172",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2d04770757a078ee:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 sausage roll truce, dry and specific\n2. 1 warm bread crumbs, clean sentences\n3. 2 trusts strangers, fits first meeting\nBEST: 3",
+    "usage": {
+      "completion_tokens": 630,
+      "completion_tokens_details": {
+        "reasoning_tokens": 581
+      },
+      "prompt_tokens": 293,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 923
+    }
+  }
+}

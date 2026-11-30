@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "501dfd84f12b676435bb4bb5dae42e2345b7eb072b320ae4293428be68ef0ba3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0300218a6e046e80:1112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 whole sentences\n2. 6 hums to hide fear\n3. 4 sips tea, hands shake\nBEST: 1",
+    "usage": {
+      "completion_tokens": 622,
+      "completion_tokens_details": {
+        "reasoning_tokens": 580
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 926
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c61688d69b296032802a09a13fc33116694ae0696d5fa069d72f635b5f00b89a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [gull_win_spare] * You toss chips in the air. / * It catches one cleanly. / * It leaves you a shiny bit.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * It drops a coin. 2. * It leaves you a shiny bit. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 295,
+      "completion_tokens_details": {
+        "reasoning_tokens": 281
+      },
+      "prompt_tokens": 132,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 427
+    }
+  }
+}

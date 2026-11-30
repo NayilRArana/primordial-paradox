@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "daa36883c3228a57936e71b87c779652d7d10e877cd6ce9446b95d46ab73cd56",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:730e2124c786996b:1049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific first-meeting\n2. 3 Solent rivalry\n3. 6 first-meeting\nBEST: 5",
+    "usage": {
+      "completion_tokens": 523,
+      "completion_tokens_details": {
+        "reasoning_tokens": 484
+      },
+      "prompt_tokens": 281,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 804
+    }
+  }
+}

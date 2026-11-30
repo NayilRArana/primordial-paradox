@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bde64140be561b22e460417b3ac33227968878a1d9a7d27cb9fffbaadc88a46f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ea22619176d9a97e:1110 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 heard about scrap, wary, tea gone cold\n2. 5 thick file updated, dry tea\n3. 3 thick file, punch up\nBEST: 1",
+    "usage": {
+      "completion_tokens": 441,
+      "completion_tokens_details": {
+        "reasoning_tokens": 392
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 749
+    }
+  }
+}

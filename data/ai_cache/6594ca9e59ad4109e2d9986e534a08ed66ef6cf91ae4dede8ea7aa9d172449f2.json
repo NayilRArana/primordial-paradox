@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6594ca9e59ad4109e2d9986e534a08ed66ef6cf91ae4dede8ea7aa9d172449f2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:53Z",
+  "request": {
+    "image_bytes": 18780,
+    "image_sha256": "c73155a0dd2e6aa77f5e56b89fa6430b3dabe34456addc2393eec1d7e9fa2741",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:62cab9c28d460819:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 7\nCOMPOSITION: 4\nFIX 1: Move the cream house with the red roof on the right edge 32 pixels left so the orange door and the right window are not sliced by the screen edge and the roof completes a full tile row instead of ending mid tile\nFIX 2: Raise the green border of the black dialogue box at the bottom by 16 pixels and reduce its height by 16 pixels so the two small white squares at its bottom right sit on a clear black margin and the blue water strip below is not squeezed into an 8 pixel peeking row\nFIX 3: Replace the isolated solid black 8 by 8 paving squares including the one left of the central blue sprite and the one right of the right hand bench with the normal light grey brick and one dark blue mortar dot so they stop reading as black holes in the quay",
+    "usage": {
+      "completion_tokens": 1138,
+      "completion_tokens_details": {
+        "reasoning_tokens": 925
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2247
+    }
+  }
+}

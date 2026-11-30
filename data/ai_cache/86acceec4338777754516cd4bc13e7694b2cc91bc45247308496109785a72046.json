@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "86acceec4338777754516cd4bc13e7694b2cc91bc45247308496109785a72046",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:00Z",
+  "request": {
+    "image_bytes": 14114,
+    "image_sha256": "54a12825c744cac2075dcad23a4c7688e92431e8ce658154e665e0bfd143d16d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a6e082b94af6bef:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 5\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: The diagonal hatched grey paving tiles scattered through the upper and lower grey fields, for example the hatched tile in the top row fourth from the left and the matching hatched tiles beside the gold crates, should have their white diagonal pixels replaced with the plain mid grey of adjacent tiles so the repeating 16 pixel hatch pattern stops reading as water or damage.\nFIX 2: The horizontal tan boardwalk across the middle of the screen should have its random brown and black speckles removed from each plank row, leaving only one continuous dark tan line per plank every 8 pixels, because the current speckle density makes the only clear walkable band look noisy at NES scale.\nFIX 3: The grey door tiles sitting directly above the boardwalk at the third and ninth positions from the left should be recoloured from light grey to dark brown with a complete black 1 pixel outline, because their current grey fill matches the surrounding paving and makes blocked entrances look like open walkable tiles.",
+    "usage": {
+      "completion_tokens": 1031,
+      "completion_tokens_details": {
+        "reasoning_tokens": 777
+      },
+      "prompt_tokens": 1249,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2280
+    }
+  }
+}

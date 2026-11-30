@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e872b3c9088c29420d28134baf252bf906625806cf6d18840572cd11b0c8ad2b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:33Z",
+  "request": {
+    "image_bytes": 21031,
+    "image_sha256": "3e02b91493952e79f48aa2406b79db4b4eae5300db1a076e139bd67fdb1bf26b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f37d0251db1dcf5b:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Move the WI Lady status box in the upper right up by 16 pixels or move the white 9 AFRAID text below its bottom border by 8 pixels so the full line is not covered by the black box\nFIX 2: Recolour the purple and pink sky band above the red brick roof on the left and the pink sky behind the orange ship funnels on the right to the grey NES palette colour used for the quay pavement and reduce each 16x16 tile there to 4 colours\nFIX 3: Shift the ZANDER name text at the bottom left 8 pixels right and 8 pixels up inside the black panel so the Z is not touching the left edge and the blue Zander sprite feet do not sit on top of the text",
+    "usage": {
+      "completion_tokens": 1051,
+      "completion_tokens_details": {
+        "reasoning_tokens": 845
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2162
+    }
+  }
+}

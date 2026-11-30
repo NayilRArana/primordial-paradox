@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "dadb5505cf134e3a7922b91d8d9fb225d705ac45e15338f90542ac538afd9f1c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:03Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:651e01367ed8ba0f:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A face and both hands at waist change hot pink fill to the pale flesh tone used on C cheeks and add a continuous 1 pixel black outline around each hand separating them from the white sleeves and grey vest with a 1 pixel gap of shirt colour between the hands\nFIX 2: B bright green vest and raised beige block at upper right change the green to the flat grey vest tone used on C and redraw the raised block as a glass with 1 pixel black outline around a 3 pixel wide tan body and a 1 pixel white foam row on top so it reads apart from the white sleeve behind it\nFIX 3: C brown trousers from waist to shoes cut a 2 pixel wide black centre notch from the bottom hem up 6 pixels between the legs and change the bottom 2 rows of each leg to black shoes so stepping animation can alternate and the pants stop reading as one solid column",
+    "usage": {
+      "completion_tokens": 2839,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2603
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3389
+    }
+  }
+}

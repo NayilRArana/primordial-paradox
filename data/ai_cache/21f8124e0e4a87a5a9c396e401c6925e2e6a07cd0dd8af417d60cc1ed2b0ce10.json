@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "21f8124e0e4a87a5a9c396e401c6925e2e6a07cd0dd8af417d60cc1ed2b0ce10",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Energy Drink (will_heal). Current description: Glows faintly. Do not shake.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Fizzing tonic that feels like mild regret.\n2. Cold comfort that fizzes with false courage.\n3. Small can. Big headache for future you.\n4. Batteries sold as juice for the weary.",
+    "usage": {
+      "completion_tokens": 262,
+      "completion_tokens_details": {
+        "reasoning_tokens": 208
+      },
+      "prompt_tokens": 114,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 376
+    }
+  }
+}

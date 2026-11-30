@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c229f98bfa83ce9cddff1f59fad3ad7f4a57476fcae0b6318a178c43514fad91",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f9a833a3c149a21f:1049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 fists and rung fit wary ladder\n2. 3 rails suit ladder, paint tin rattles\n3. 4 knows scuffle, stays high, no chat\nBEST: 5",
+    "usage": {
+      "completion_tokens": 489,
+      "completion_tokens_details": {
+        "reasoning_tokens": 436
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 784
+    }
+  }
+}

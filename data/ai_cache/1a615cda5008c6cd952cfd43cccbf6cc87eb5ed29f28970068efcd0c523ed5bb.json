@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1a615cda5008c6cd952cfd43cccbf6cc87eb5ed29f28970068efcd0c523ed5bb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:56Z",
+  "request": {
+    "image_bytes": 20468,
+    "image_sha256": "e1eb24f7d2aebeaef028d10c89d93fbb9a4575f8ece1898e5ffc9df4d92ad515",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:94931dea879da443:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Replace the solid blue 8x16 character centred on the orange shop doors with a 1 pixel black outline, a 4x4 skin tone face block and a white shirt pixel row so the head and body separate from the blue fill\nFIX 2: Delete the half visible beige shopfront at the left edge about 200 pixels down and the half visible red roof at the bottom right corner or shift those tiles fully inside the 256x240 frame so no cropped building edges remain\nFIX 3: Move HEAT and its row of white pips at the top right down by 8 pixels and left by 16 pixels and place them over a solid black 8 pixel high strip so the final T and last pips are not flush with the screen edge",
+    "usage": {
+      "completion_tokens": 1349,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1145
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2458
+    }
+  }
+}

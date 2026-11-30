@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2a0092a12960812b868a48bf99fba34b7975626e7dc9b872248e32d1b8911b48",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bf55140d5f470a1b:1099 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 heard and wary\n2. 3 gossip and shield\n3. 5 clear dock\nBEST: 6",
+    "usage": {
+      "completion_tokens": 499,
+      "completion_tokens_details": {
+        "reasoning_tokens": 462
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 801
+    }
+  }
+}

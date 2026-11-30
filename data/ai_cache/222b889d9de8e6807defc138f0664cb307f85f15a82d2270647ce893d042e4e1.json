@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "222b889d9de8e6807defc138f0664cb307f85f15a82d2270647ce893d042e4e1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:442d0a6e5cde3733:1557 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pompey fan, wrong dock. / * He wants ferry to Fratton / * He fears lost hours\n2. * Blue scarf in red town. / * He wants home sailing / * He fears local taunts\n3. * Away fan seeks signs. / * He wants Pompey return / * He fears missed last sail\n4. * Stray fan guards scarf. / * He wants chips and ferry / * He fears long queues\n5. * He came for away day. / * He wants no Saints jeers / * He fears cold sea fog",
+    "usage": {
+      "completion_tokens": 670,
+      "completion_tokens_details": {
+        "reasoning_tokens": 540
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1083
+    }
+  }
+}

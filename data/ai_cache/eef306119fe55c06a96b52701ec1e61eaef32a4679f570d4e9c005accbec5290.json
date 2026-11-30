@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "eef306119fe55c06a96b52701ec1e61eaef32a4679f570d4e9c005accbec5290",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_gull__k2] * You mention the weather. / * It shrieks and hops back. / * It drops a chip. Politely.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * You mention the weather. 2. * You mention the rain. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 210,
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_tokens": 132,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 342
+    }
+  }
+}

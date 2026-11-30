@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bbdf1fd29942b9e3790e83c9b6ec59380a315da3cb213f06180d89437b8e77a7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:331fc142de867ed4:1527 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * His hands shake on mug / * He says tea is fine / * He splashes his boot\n2. * You ask him down now / * He laughs too loudly / * He sips tea too fast\n3. * His flasks lid rattles / * He wipes his palms / * He asks about weather\n4. * He nods and sips slow / * Tea slops on his chin / * He acts like normal\n5. * You say stay calm mate / * He bites his lip hard / * He hides by his mug",
+    "usage": {
+      "completion_tokens": 570,
+      "completion_tokens_details": {
+        "reasoning_tokens": 445
+      },
+      "prompt_tokens": 395,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 965
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f6e7cea9ee6fe110a30cff6e15490a5fd9e0e23d515e64f34ed01e80381830fa",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Cheap Lager' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Fizzes on opening. So do you, briefly.\n2. Cheap, cold and regrettably effective.\n3. Tastes awful. Works in seconds flat.\n4. Tastes like a pub carpet. Works fast.\n5. A Southampton classic. Healing, somehow.\n6. Tastes like warm pub carpet. Fixes you fast.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Warm, cheap, and somehow medicinal \u2014 the pub carpet joke lands best with the temperature insult.\n\nBEST: 6",
+    "usage": {
+      "completion_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 258
+      },
+      "prompt_tokens": 130,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 421
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2d21ea974bce52a0d4a22ae075cdd1b0d37fe2accc4f16b94d4c064a8ad0df26",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8863a2838476d6e0:576 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Lukewarm. Flat. Thrown straight at a face.\n2. Found warm. Thrown warm. Enemy leaves wobbly.\n3. A can left by a heater. Still lands its mark.\n4. Bottom of a student fridge. Thrown with intent.\n5. Warm lager. Poor aim. Enemy ends up tipsy.",
+    "usage": {
+      "completion_tokens": 379,
+      "completion_tokens_details": {
+        "reasoning_tokens": 299
+      },
+      "prompt_tokens": 149,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 528
+    }
+  }
+}

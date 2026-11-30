@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7422e96eaeddee6602e927670e227e7c88a02c667217f947aa17ffffa035beef",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:26Z",
+  "request": {
+    "image_bytes": 21127,
+    "image_sha256": "91899d4da6b5a7ee9c073b6600b86163cd8036384a65cbda2b43c6b332fe42b3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:fe4780522674ba1a:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 5\nTEXT_CLIPPING: 4\nCOMPOSITION: 3\nFIX 1: Put the white 9 II 1 FROZEN text in the centre over the pavement onto a solid black backing box with 2 pixels of black padding on every side so the letters are no longer broken by the grey brick pavement behind them\nFIX 2: Replace the purple and pink dithered sky tiles above the red brick roof at top left with a flat NES grey sky in 2 colours so the WI Lady sprite and the ZANDERS TURN banner stop competing with a saturated sunset background\nFIX 3: Move the HELD Dad's Good Knife line at the bottom of the menu box up by 8 pixels and left align it with FIGHT so its descenders stop sitting 2 pixels from the green menu border",
+    "usage": {
+      "completion_tokens": 1757,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1560
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2867
+    }
+  }
+}

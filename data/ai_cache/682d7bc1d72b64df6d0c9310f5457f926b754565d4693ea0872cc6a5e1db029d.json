@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "682d7bc1d72b64df6d0c9310f5457f926b754565d4693ea0872cc6a5e1db029d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9303a0d85eb53962:1514 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask where town centre / * They point at red bus / * Lanyard says Day Trip\n2. * You ask for dockside caff / * They nod toward pier kiosk / * They keep one eye sailing\n3. * You ask if ship still here / * They check watch. Twice. / * Hat flops over eyes.\n4. * You ask about the seagulls / * They guard chips fiercely / * Camera strap is tangled\n5. * You ask how long ashore / * They say till very soon / * Sun hat hides panic",
+    "usage": {
+      "completion_tokens": 507,
+      "completion_tokens_details": {
+        "reasoning_tokens": 376
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 910
+    }
+  }
+}

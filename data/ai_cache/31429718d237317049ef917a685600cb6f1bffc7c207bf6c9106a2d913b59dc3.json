@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "31429718d237317049ef917a685600cb6f1bffc7c207bf6c9106a2d913b59dc3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:08488b8f77813e98:1058 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 specific newcomer setup\n2. 5 dry vinegar humour\n3. 6 gulls at door\nBEST: 2",
+    "usage": {
+      "completion_tokens": 611,
+      "completion_tokens_details": {
+        "reasoning_tokens": 571
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 906
+    }
+  }
+}

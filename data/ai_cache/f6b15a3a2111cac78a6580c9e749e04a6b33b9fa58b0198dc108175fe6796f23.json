@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f6b15a3a2111cac78a6580c9e749e04a6b33b9fa58b0198dc108175fe6796f23",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:13053c845c91946e:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 clean and busker-specific\n2. 4 nervous habit fits\n3. 2 funny but less specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 566,
+      "completion_tokens_details": {
+        "reasoning_tokens": 525
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 874
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "dd40f8aa422fede8b276670d62d1f919d2c553b8947db33ba8e6af931af54728",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "## Game systems\n\nEach item below names the file that holds it and the test that pins it. \"Built\" means it is in the source; the author's notes record which of these have been compiled into a build and which have only been tested headlessly (see \"Known failing tests and unverified areas\").",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## Game systems\n\nEach item below names the file that holds it and the test that pins it. \"Built\" means it is in the source. The author's notes record which of these have been compiled into a build and which have only been tested headlessly (see \"Known failing tests and unverified areas\").",
+    "usage": {
+      "completion_tokens": 128,
+      "completion_tokens_details": {
+        "reasoning_tokens": 57
+      },
+      "prompt_tokens": 251,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 379
+    }
+  }
+}

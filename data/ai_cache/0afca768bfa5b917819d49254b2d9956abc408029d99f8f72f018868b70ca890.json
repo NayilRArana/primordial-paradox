@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "0afca768bfa5b917819d49254b2d9956abc408029d99f8f72f018868b70ca890",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "## Generated gate results (main repo only)\n\nThe block below is written by `python tools/readme_badges.py --write`. It is verified by `--verify`.\n\nIt was generated on an earlier tree. It can lag behind the text above. Re-run the tool to refresh it.\n\n<!-- generated: a measured section written and hashed by tools/readme_badges.py -->",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## Generated gate results (main repo only)\n\nThe block below is written by `python tools/readme_badges.py --write`. It is verified by `--verify`.\n\nIt was generated on an earlier tree. It can lag behind the text above. Re-run the tool to refresh it.\n\n<!-- generated: a measured section written and hashed by tools/readme_badges.py -->",
+    "usage": {
+      "completion_tokens": 317,
+      "completion_tokens_details": {
+        "reasoning_tokens": 234
+      },
+      "prompt_tokens": 263,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 580
+    }
+  }
+}

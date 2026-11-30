@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0ade784c613fbbb6cfcc8850277fb6cc254357dd08e05cb01e7c95d09db0bbcc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 19063,
+    "image_sha256": "736159f8e260c096aa02d9cf945feb29f52999be0a202964b0e8e5f85f72488d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:01193631a379c63d:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the ZANDER label at the bottom left edge right 16 pixels so all six characters sit inside the dotted battle panel border instead of being clipped off the left side of the screen\nFIX 2: Redraw the bottom right HP 20 20 and WILL 3/3 text in solid white 8x8 font on black, removing the checker dither over the numbers that makes them illegible at NES scale\nFIX 3: Change the solid black battle backdrop behind the cyan figure and the blue heart to dark blue from the NES palette and shift the cyan figure up 8 pixels so its feet no longer touch the dotted border",
+    "usage": {
+      "completion_tokens": 1045,
+      "completion_tokens_details": {
+        "reasoning_tokens": 865
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2153
+    }
+  }
+}

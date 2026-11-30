@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "183146cea9ec7f5a26f1fbcd3ae7751c2eb8a5f93882d0473f90017b2a3ebc49",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:87368357e217701b:923 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most specific and wary\n2. 4 matches fists and tiles\n3. 2 clean but generic\nBEST: 3",
+    "usage": {
+      "completion_tokens": 407,
+      "completion_tokens_details": {
+        "reasoning_tokens": 366
+      },
+      "prompt_tokens": 257,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 664
+    }
+  }
+}

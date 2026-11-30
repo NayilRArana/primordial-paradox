@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1e959a4027fe80e91c5506fe4c487d89989749bfeadda7c6a6cd3b952de1329c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:374ea51a6b6cee73:1459 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You say hello, mate. / * He nods, quite solemn. / * His radio crackles.\n2. * You ask his name. / * He says he is on duty. / * He checks his phone.\n3. * You try small talk. / * He asks about the match. / * He smiles, politely cold.\n4. * You say nice weather. / * He agrees, eyes scanning. / * He shifts his boots.\n5. * You ask for help. / * He points at the sign. / * He says it is round there.",
+    "usage": {
+      "completion_tokens": 649,
+      "completion_tokens_details": {
+        "reasoning_tokens": 518
+      },
+      "prompt_tokens": 389,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1038
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ddf28c7f478854e3e86f0b9b936677a045d6923dcfbe5bddecec084723fc1ddb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:15Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "a456b5bbc340281ac5b122c946b43a1d3f64ff8f9f15ce9307d4daf4efbe83df",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:31b534011fd1bbcf:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 2\nFIX 1: In the top black dialogue box the line starting \"* She backs to\" is cut off at the right edge, so wrap the remaining words onto a second 8x8 text row inside that box and move the text start 8 pixels down from the top border.\nFIX 2: On the grey pavement strip the \"FROZEN\" status text is half hidden behind the bottom edge of the WI Lady HP box, so shift that whole status line 16 pixels down and 24 pixels right until every 8x8 character sits clear of the box on the pavement tiles.\nFIX 3: In the lower black box the \"ZANDER\" label is clipped by the left border and the blue Zander sprite sits on pure black, so move the label and sprite 8 pixels right and 8 pixels up and fill the sprite area behind the blue pixels with the NES dark blue backdrop colour instead of black.",
+    "usage": {
+      "completion_tokens": 1068,
+      "completion_tokens_details": {
+        "reasoning_tokens": 834
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2178
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b5e12dccbe64ea8865a81a9840af5eded536a18d56fb0e830cc474602f694dd9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:48Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d094058c1858efb7:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 6\nSILHOUETTE: 9\nOUTLINE: 7\nANIMATION_POTENTIAL: 8\nFIX 1: A the grey clipboard in the right hand is a solid light block with no inner detail so add four dark outline pixels down its left edge and a two by three darker grey sheet mark near its top centre\nFIX 2: B the white mug in the left hand touches the pale vest at its right edge so change that right column of mug pixels to the dark outline colour and leave one transparent pixel gap between mug and vest\nFIX 3: C the cream papers in the right hand match the cream shirt front so recolour the lower four paper pixels to mid grey while keeping the top three paper pixels cream",
+    "usage": {
+      "completion_tokens": 1193,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1019
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1752
+    }
+  }
+}

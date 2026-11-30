@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5a5b49d504c0a3f5476fade2972893dfa8f82aac65d009748fc0c5c9126fde36",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5a9e8c6f88fe2633:1566 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You mention the kills / * He checks his chain / * His hand shakes hard\n2. * You ask where Strava / * He laughs too loudly / * Bell jingles off beat\n3. * You say that was loud / * He coughs, sips water / * Smile will not hold\n4. * You talk of the lane / * He wipes his shades / * Voice comes out thin\n5. * You ask of the loop / * He tugs his gloves / * Pedals click nervous",
+    "usage": {
+      "completion_tokens": 483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 365
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 893
+    }
+  }
+}

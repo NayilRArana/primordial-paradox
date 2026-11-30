@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b80d3a11fddf525ebe07de41351fa4f5f9ef642e66e6bbe2672e5d32565428d4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1bd5b675e523fb88:1588 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A Portsmouth fan freezes. / * He wants the ferry home. / * He fears your rumours.\n2. * A blue scarf lad retreats. / * He craves the 9pm sailing. / * He fears more town scraps.\n3. * A Pompey lad eyes the gate. / * He seeks a safe ride home. / * He dreads your last fight.\n4. * A stray Pompey fan waits. / * He wants free ferry tickets. / * He fears locked dock gates.\n5. * A lost fan clutches scarf. / * He longs for the ferry home. / * He fears your town tales.",
+    "usage": {
+      "completion_tokens": 805,
+      "completion_tokens_details": {
+        "reasoning_tokens": 657
+      },
+      "prompt_tokens": 423,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1228
+    }
+  }
+}

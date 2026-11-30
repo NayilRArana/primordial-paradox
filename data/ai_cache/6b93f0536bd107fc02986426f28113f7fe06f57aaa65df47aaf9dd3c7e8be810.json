@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6b93f0536bd107fc02986426f28113f7fe06f57aaa65df47aaf9dd3c7e8be810",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Navy Grog' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Tastes like the navy. Sways like the sea.\n2. One gulp and the room tilts politely.\n3. Rum and water. Floor optional after this.\n4. Rum, water, lime, and centuries of regret.\n5. Limey rum water. Do not operate the stairs.\n6. Ships rum. For landlubbers pretending otherwise.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 4",
+    "usage": {
+      "completion_tokens": 80,
+      "completion_tokens_details": {
+        "reasoning_tokens": 66
+      },
+      "prompt_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 218
+    }
+  }
+}

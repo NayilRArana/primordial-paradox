@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e4f90669aa191ee4a6102a0c721dfc6182c2fad4745c908bc0b7667005efb284",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ef320da99c794fb2:1570 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He steps back slowly. / * Eyes on the door. / * The street holds breath.\n2. * You speak. He flinches. / * His hand finds a wall. / * Southampton goes quiet.\n3. * He gives a thin smile. / * He inches toward a lane. / * No one comes to help.\n4. * He grips his notebook. / * He will not run yet. / * The crowd drifts away.\n5. * He points at the exit. / * You are not meant to stay. / * The air feels thin.",
+    "usage": {
+      "completion_tokens": 533,
+      "completion_tokens_details": {
+        "reasoning_tokens": 405
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 947
+    }
+  }
+}

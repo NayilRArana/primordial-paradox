@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8636f665f1826e5311d639cc80275cc2a82762d6fa028e9024783bea5913a0cf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ffabf48b4af86de0:1570 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Man on a ladder. / * He wants level shelves. / * He hums, eyes down.\n2. * A bloke up high. / * He wants the job done. / * He whistles too loud.\n3. * Shelf fitter, stuck. / * He wants his lunch. / * He taps wood twice.\n4. * Drywall man above. / * He wants a clean edge. / * He counts nails aloud.\n5. * Ladder bloke, pale. / * He wants one more day. / * He grips rung tight.",
+    "usage": {
+      "completion_tokens": 591,
+      "completion_tokens_details": {
+        "reasoning_tokens": 462
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1001
+    }
+  }
+}

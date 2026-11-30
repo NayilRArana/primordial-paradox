@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fb8c9ce83db65c79b76a97ce54004890ca457c929d948fcb2b5b2e1138dcf3d1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a2e7798754310139:1060 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best specific first meeting\n2. 3 hiding scarf in Southampton\n3. 2 hush and guard scarf\nBEST: 5",
+    "usage": {
+      "completion_tokens": 328,
+      "completion_tokens_details": {
+        "reasoning_tokens": 285
+      },
+      "prompt_tokens": 306,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 634
+    }
+  }
+}

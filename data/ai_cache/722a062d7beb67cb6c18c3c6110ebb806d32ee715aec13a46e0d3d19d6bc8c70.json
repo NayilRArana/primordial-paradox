@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "722a062d7beb67cb6c18c3c6110ebb806d32ee715aec13a46e0d3d19d6bc8c70",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a277844bcfe04013:1053 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 snatches midair\n2. 5 clean sentences\n3. 1 beak pointing\nBEST: 6",
+    "usage": {
+      "completion_tokens": 548,
+      "completion_tokens_details": {
+        "reasoning_tokens": 510
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 853
+    }
+  }
+}

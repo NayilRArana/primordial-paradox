@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e857fe59bc4214063d765e2510b475e7b765891686ff387d88061ac4b34a5287",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c85c6468901e142e:787 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 town hushes best matches quiet town\n2. 1 tiles line is broken\nBEST: 2",
+    "usage": {
+      "completion_tokens": 273,
+      "completion_tokens_details": {
+        "reasoning_tokens": 238
+      },
+      "prompt_tokens": 214,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 487
+    }
+  }
+}

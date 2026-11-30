@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a54f6743ef72ac60e95cefef30e3a975cfef7c1f56d65696cf5f303a980dae19",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b3f18d70cf989c6c:1155 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 quiet exit\n2. 2 public killings\n3. 4 night over\nBEST: 5",
+    "usage": {
+      "completion_tokens": 336,
+      "completion_tokens_details": {
+        "reasoning_tokens": 300
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 651
+    }
+  }
+}

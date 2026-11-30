@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b2650d1c2e73698dfff7490a0c4bf8a4bb272083141180a8835b78ae0a219147",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Red Funnel Ticket' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. One wave and the lunch returns.\n2. Waving it makes the foe quite seasick.\n3. Cowes bound. Stomach not included.\n4. A return ticket. The crossing does the rest.\n5. Return to Cowes. The sea has opinions.\n6. Ferry sickness guaranteed. No refunds.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 5",
+    "usage": {
+      "completion_tokens": 241,
+      "completion_tokens_details": {
+        "reasoning_tokens": 227
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 370
+    }
+  }
+}

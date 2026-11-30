@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8cc0fec2c9b771d386744808be48e2cc9d6272fe1ac6919930c089223aec36ef",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5e5acbd2bbbb4f2b:1067 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best sentences, Greggs-specific\n2. 3 clean but repetitive\n3. 5 specific but unpunctuated\nBEST: 6",
+    "usage": {
+      "completion_tokens": 767,
+      "completion_tokens_details": {
+        "reasoning_tokens": 723
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1055
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ba19c9ba7e228b4bb56e614a746756ff8a6ab00bd1bfe07ed2405272a6223c78",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:22Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9f007321d34599c0:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 7\nFIX 1: B front wheel pale pink disc is a fifth colour that washes out against the dark blue backdrop; replace every pale pink disc pixel with NES light grey and keep the dark brown tyre ring as the only outline colour for that wheel\nFIX 2: A rear tyre brown pixels sit directly on the brown boots at the bottom left with no gap; delete the bottom 2 pixels of that rear tyre and insert 2 transparent pixels between tyre and boots so the legs separate from the wheel\nFIX 3: C yellow helmet bottom edge touches the yellow torso with no neck gap; delete the top row of yellow torso pixels under the helmet and insert 1 row of dark brown neck pixels between helmet and shirt",
+    "usage": {
+      "completion_tokens": 2283,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2090
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2833
+    }
+  }
+}

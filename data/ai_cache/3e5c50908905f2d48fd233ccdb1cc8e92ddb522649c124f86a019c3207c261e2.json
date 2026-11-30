@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3e5c50908905f2d48fd233ccdb1cc8e92ddb522649c124f86a019c3207c261e2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:52Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:de81cead7a5a04dc:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 5\nFIX 1: B the raised right handbag on the viewer left is the same coral orange as the dress sleeve so its lower edge vanishes; recolour the bag to one NES deep red and add a 1 pixel dark outline along its bottom and right edges\nFIX 2: C the pale grey tiara across the top centre of the head blends into the brown hair outline and reads as noise; delete the pale grey highlight pixels and rebuild the tiara as dark outline with 3 white NES pixels only in the centre spike\nFIX 3: A the open mouth in the centre of the face is a black blob touching the chin outline; shrink it to a 2 pixel wide dark red NES mouth and insert 1 skin pixel between the mouth and the chin outline",
+    "usage": {
+      "completion_tokens": 2508,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2304
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3059
+    }
+  }
+}

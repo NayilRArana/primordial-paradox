@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fe384c569bf2296cbee4b648136a35b3484bea9a9b13d39aebc2ac49092a4035",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:55Z",
+  "request": {
+    "image_bytes": 20380,
+    "image_sha256": "e68dcc625a3897083cc5782bb9dc09c09ec838044c556186e9ccdcfee2acd72c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ba2a6304b0f40eb8:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: Lower the HEAT text at the top right by 10 pixels so its white 8x8 glyphs sit fully below the title bar instead of being sliced across the top edge\nFIX 2: Add a 1 pixel black outline around the solid blue sprite standing in the central orange doorway and replace its flat blue fill with two NES palette blues to separate it from the orange door and peach awning\nFIX 3: Delete the cropped red roof and beige wall slice on the right edge and the cropped red roof at the bottom right corner or pan the view left by 32 pixels so no building is cut by the screen edge",
+    "usage": {
+      "completion_tokens": 1208,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1032
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2317
+    }
+  }
+}

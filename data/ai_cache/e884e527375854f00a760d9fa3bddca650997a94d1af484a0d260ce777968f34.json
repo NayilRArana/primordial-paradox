@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e884e527375854f00a760d9fa3bddca650997a94d1af484a0d260ce777968f34",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:40f2a4371a944cec:1112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best matches the killer, flinching and Southampton going quiet\n2. 4 thin smile and inching toward a lane shows terrified escape\n3. 5 notebook is police-inspector specific and the crowd drifting away fits\nBEST: 6",
+    "usage": {
+      "completion_tokens": 339,
+      "completion_tokens_details": {
+        "reasoning_tokens": 274
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 642
+    }
+  }
+}

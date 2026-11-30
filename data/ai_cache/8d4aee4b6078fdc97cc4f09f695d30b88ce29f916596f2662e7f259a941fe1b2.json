@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8d4aee4b6078fdc97cc4f09f695d30b88ce29f916596f2662e7f259a941fe1b2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7ea186cbfd5bfd54:1109 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific to a dog walker, Staffie and treat bag shut in wariness\n2. 2 dry British lead, heard of town scraps fits situation\n3. 1 eyes your fists and heard you hit folk, wary and direct\nBEST: 4",
+    "usage": {
+      "completion_tokens": 392,
+      "completion_tokens_details": {
+        "reasoning_tokens": 323
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 700
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7d57d8af28a281643e63a6e73eca66fb7a97a652608ccf3fd40ca71962482749",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:24Z",
+  "request": {
+    "image_bytes": 4955,
+    "image_sha256": "df8f87f924d2575d241830dfde3a0233ba70929fb259854ef3a5bb2480846795",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9bedf6d11340bd88:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A the teal trousers on both legs change every teal pixel to the flat grey used for the trousers on C because teal is the only cool colour in the row and it blends into the dark blue backdrop\nFIX 2: B the red pixel patch over the winking eye and the red marks on the grey bag in the right hand remove the red pixels and redraw the eye as a single black pixel and the bag marks in dark grey because the red reads as a wound at battle size\nFIX 3: C the white design on the front of the light grey tote bag in the right hand replace its white pixels with dark grey pixels because white on light grey is illegible when the sprite is scaled to NES size",
+    "usage": {
+      "completion_tokens": 2442,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2242
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2994
+    }
+  }
+}

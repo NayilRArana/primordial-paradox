@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bd5b687a4feb65b666fcd7fa0da43d22208759a7a22d328fdaab9420661ba96e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:30Z",
+  "request": {
+    "image_bytes": 18024,
+    "image_sha256": "2653f6601c2dd55f718b952c9121bff51e8f5a5512cea825fb45acff934489bc",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:01de21560d9f3844:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 3\nFIX 1: Shrink the empty black box below the ZANDER panel by 48 pixels in height and move the grey pavement strip and the 9 AFRAID text down into that space so both battle sprites sit on a dark blue backdrop\nFIX 2: Move the white 9 AFRAID text 8 pixels down off the light grey pavement row and place a solid black 72 by 8 pixel backing behind it at centre right\nFIX 3: Move the ZANDER name label 8 pixels right and 4 pixels up inside the lower left panel so its leftmost white pixels are not clipped by the green border and align its baseline with the bottom of the blue sprite",
+    "usage": {
+      "completion_tokens": 1266,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1079
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2377
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "868d3d7d088b8f56c8bb4d1ddcdd4ef18860451815f32dd6c0100eaae57127e2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Cold Flannel' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Damp, grey, and weirdly effective.\n2. Damp cloth. Embarrassingly effective.\n3. Slightly grim. Works a treat.\n4. Hold on head. Thoughts tidy up.\n5. Grey, soggy, and quietly brilliant.\n6. Press to forehead. Brain rebooted.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Grey, soggy, and quietly brilliant \u2014 dry, Southampton-grim, and exactly what a cold flannel promises, with comments.\n\nBEST: 5",
+    "usage": {
+      "completion_tokens": 195,
+      "completion_tokens_details": {
+        "reasoning_tokens": 154
+      },
+      "prompt_tokens": 125,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 320
+    }
+  }
+}

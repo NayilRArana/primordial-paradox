@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a740c777f941e347ea794d7031d5dd225cd3edc98cf9072a1527d355aa920b86",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Dad's Good Knife (weapon). Current description: Steel, wood, and thirty years of being the good one.. Write 4 alternative one sentence descriptions, each under 62 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. A knife Dad sharpened like a national duty.\n2. Cuts cake and drama with quiet British pride.\n3. Thirty years sharp and still doing the washing up.\n4. Not flashy just properly reliable like good shoes.",
+    "usage": {
+      "completion_tokens": 362,
+      "completion_tokens_details": {
+        "reasoning_tokens": 305
+      },
+      "prompt_tokens": 118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 480
+    }
+  }
+}

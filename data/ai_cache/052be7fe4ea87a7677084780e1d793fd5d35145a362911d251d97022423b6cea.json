@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "052be7fe4ea87a7677084780e1d793fd5d35145a362911d251d97022423b6cea",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:29Z",
+  "request": {
+    "image_bytes": 6336,
+    "image_sha256": "f9936976a4791fdfcda50d8d1f82e09942a95caf951f6225ce07b50a193f6e34",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a6e082b94af6bef:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 2\nTILE_REPETITION: 1\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 2\nFIX 1: The middle figure on the green strip below the central grey platform is a solid black blob about 6 pixels wide with no separation between head and coat so replace its top 4 rows with 2 pale skin pixels for the face and 2 orange pixels for hair framed by the black outline and add 2 white pixels for the shirt below\nFIX 2: The top green field above the upper brown fence repeats an identical horizontal brick line every 8 pixels across the full 256 pixel width so break the top 60 pixels by replacing the uppermost 16 pixels with pale grey pavement tiles dotted with dark grey pixels to read as Southampton quay under a grey sky\nFIX 3: The black railway band in the centre is covered in random single white pixels across its full width and height so clear every white speckle and replace the ballast with only two NES greys in a clean 8 by 8 tile using one dark grey pixel per row for rails and ties",
+    "usage": {
+      "completion_tokens": 1315,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1064
+      },
+      "prompt_tokens": 661,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1976
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "aca24d4467ff7e0f59fc2c0a8a607b2b9487d5b820eb7ad31a17aa060dbe2c0c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:01Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e0e6752f100db452:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: C grey bag in his left hand at the lower left merges with the grey trousers so change the bag bottom two rows to dark grey and add one dark outline pixel on its left edge\nFIX 2: B thin pipe to the right of his mouth is one white pixel thick against the dark blue backdrop so make the pipe bowl and stem two pixels thick in brown and add a white pixel tip\nFIX 3: A white object in his right hand at the lower left has no dark outline and reads as background so add a one pixel dark outline around its left and bottom edges",
+    "usage": {
+      "completion_tokens": 1059,
+      "completion_tokens_details": {
+        "reasoning_tokens": 890
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1618
+    }
+  }
+}

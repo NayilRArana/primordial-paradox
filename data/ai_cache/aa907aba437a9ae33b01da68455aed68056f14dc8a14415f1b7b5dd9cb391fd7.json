@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "aa907aba437a9ae33b01da68455aed68056f14dc8a14415f1b7b5dd9cb391fd7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:48Z",
+  "request": {
+    "image_bytes": 20388,
+    "image_sha256": "f0bbb6cce8f2818046a257cd9748d2866b3b594c00818500c4f0c27f751cbbd2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a255e34d3144f004:849 chars>"
+  },
+  "response": {
+    "text": "1. A top-down town screen in Southampton showing a central red-roofed shop, a blue player sprite at its door, and several NPCs on grey cobblestones beneath a HEAT indicator.\n2. The white HEAT text at the top right has low contrast against the light grey tiles and is clipped by the window edge; add a black outline and move it left one tile.\n3. The grey cobblestone ground repeats identically with scattered dark stones, creating visual noise; reduce the speckle density by half and vary two or three tiles per screen.\n4. The blue player sprite blends with the blue shopwindows and awning stripes above the door; add a one pixel white or yellow outline to the sprite for readability.\n5. The large building in the centre dominates while side edges show empty cropped buildings and a stray orange sign bottom left; align all building edges to the tile grid and remove or fully draw the bottom-left sign.",
+    "usage": {
+      "completion_tokens": 278,
+      "completion_tokens_details": {
+        "reasoning_tokens": 82
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1253
+    }
+  }
+}

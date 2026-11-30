@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9c8371986d0cd3588271c556201839aba93bda8a6556560a9067d3d5fd3d2eb5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ea63b60322dc270a:1042 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific to a WI lady\n2. 5 dry and cake-specific\n3. 1 tidy shortbread humour\nBEST: 4",
+    "usage": {
+      "completion_tokens": 611,
+      "completion_tokens_details": {
+        "reasoning_tokens": 568
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 908
+    }
+  }
+}

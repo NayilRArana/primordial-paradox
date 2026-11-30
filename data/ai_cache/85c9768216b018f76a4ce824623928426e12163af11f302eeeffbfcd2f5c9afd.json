@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "85c9768216b018f76a4ce824623928426e12163af11f302eeeffbfcd2f5c9afd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:24Z",
+  "request": {
+    "image_bytes": 21070,
+    "image_sha256": "d101e613aef1fc26e2d4ec44b2974fb5666341dd33b79a124345b5fd8d47d13a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:16819a4506d11d17:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the white FROZEN status text on the grey pavement directly below the WI Lady box down by 8 pixels and clear its top row so it is not struck through by the black box border\nFIX 2: Shift the ZANDER name label in the lower left black panel right by 4 pixels because its leftmost stroke is cut off at the screen edge\nFIX 3: Recolour the dithered magenta and purple sky band above the red and blue rooftops to flat grey and pale blue NES palette entries matching overcast Southampton and remove the pink horizontal cloud bars",
+    "usage": {
+      "completion_tokens": 972,
+      "completion_tokens_details": {
+        "reasoning_tokens": 804
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2082
+    }
+  }
+}

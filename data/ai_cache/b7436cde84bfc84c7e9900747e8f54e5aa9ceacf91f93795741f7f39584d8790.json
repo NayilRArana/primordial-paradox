@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b7436cde84bfc84c7e9900747e8f54e5aa9ceacf91f93795741f7f39584d8790",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f84c472ec4b0c0af:554 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Damp cloth. Embarrassingly effective.\n2. Grey, soggy, and quietly brilliant.\n3. Press to forehead. Brain rebooted.\n4. Slightly grim. Works a treat.\n5. Hold on head. Thoughts tidy up.",
+    "usage": {
+      "completion_tokens": 275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 214
+      },
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 418
+    }
+  }
+}

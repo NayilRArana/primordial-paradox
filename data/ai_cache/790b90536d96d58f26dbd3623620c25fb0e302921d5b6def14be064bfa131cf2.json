@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "790b90536d96d58f26dbd3623620c25fb0e302921d5b6def14be064bfa131cf2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1136f3780dde4f62:1564 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Quay warden, pale still / * He laughs too short now / * He wants you to just go\n2. * Warden hides by bollard / * He adjusts cap twice / * Fears your four kills\n3. * Quay warden notes late / * He taps pen on tablet / * He wants calm paid fines\n4. * Warden with damp tablet / * He sniffs rain too loud / * He fears man who kills\n5. * Warden checks blank tags / * He clears throat twice / * He wants queue calm again",
+    "usage": {
+      "completion_tokens": 765,
+      "completion_tokens_details": {
+        "reasoning_tokens": 638
+      },
+      "prompt_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1172
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "032b8c2b894e68bf164c206f2426beb17ce83a5401f3b66e5dbc7dc296b3b066",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "## Concept art to NES sprite pipeline\n\nEvery pedestrian and other newly drawn character goes through the same stages. Each stage is a script that exists in `tools/`:",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## Concept art to NES sprite pipeline\n\nEvery pedestrian and other newly drawn character goes through the same stages.\n\nEach stage is a script in `tools/`:",
+    "usage": {
+      "completion_tokens": 179,
+      "completion_tokens_details": {
+        "reasoning_tokens": 139
+      },
+      "prompt_tokens": 222,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 401
+    }
+  }
+}

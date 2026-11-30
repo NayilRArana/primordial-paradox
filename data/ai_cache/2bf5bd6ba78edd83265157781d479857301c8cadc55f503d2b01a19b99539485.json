@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2bf5bd6ba78edd83265157781d479857301c8cadc55f503d2b01a19b99539485",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b76870997eeb890e:1033 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 first-person intro, meal deal in hand, never met Soton fits first meeting\n2. 3 new lad intro and crisp wrap, but third-person laugh breaks talk voice\n3. 5 bargain meal deal and dry price dig, though described in third person\nBEST: 2",
+    "usage": {
+      "completion_tokens": 819,
+      "completion_tokens_details": {
+        "reasoning_tokens": 747
+      },
+      "prompt_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1108
+    }
+  }
+}

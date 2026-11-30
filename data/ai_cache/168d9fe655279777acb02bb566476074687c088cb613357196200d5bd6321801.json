@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "168d9fe655279777acb02bb566476074687c088cb613357196200d5bd6321801",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:48Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:403edae18d22b556:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: A beak and eye patch: recolor the 3 grey pixels forming the open beak to the dark outline colour and leave 1 white pixel gap above the beak to separate it from the eye patch\nFIX 2: B lower centre feet: insert 1 transparent pixel column between the two brown feet and recolor the two ankle pixels directly above the feet from brown to grey wing colour so the legs separate from the outline\nFIX 3: C centre beak: recolor the 2 orange beak pixels to the same mid grey used for the A beak and place 1 dark outline pixel directly beneath them to separate the beak from the grey beard patch",
+    "usage": {
+      "completion_tokens": 2721,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2531
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3273
+    }
+  }
+}

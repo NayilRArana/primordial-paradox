@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a0a7caece30ab097bd86fab9889b8c00dc2f7ab248b1e6dd12beea9c5da232fe",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:406ea520465ad9be:1574 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Cape busker steps back. / * He wants coins, no more / * He fears fists and rain\n2. * He heard the trouble here. / * He wants bus fare only / * He fears your new scars\n3. * Guitar low, hat pulled down / * He wants encore cash today / * He fears punches and rain\n4. * He eyes your fresh bruises / * He wants a quiet set done / * He fears gulls and fists\n5. * Cape flaps, steps back slow / * He wants coins, not hassle / * He fears rain and gulls",
+    "usage": {
+      "completion_tokens": 568,
+      "completion_tokens_details": {
+        "reasoning_tokens": 431
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 976
+    }
+  }
+}

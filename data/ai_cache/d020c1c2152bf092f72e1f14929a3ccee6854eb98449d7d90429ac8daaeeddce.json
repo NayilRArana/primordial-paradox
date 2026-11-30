@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d020c1c2152bf092f72e1f14929a3ccee6854eb98449d7d90429ac8daaeeddce",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:23fe4f4553773971:1579 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Armed officer blocks you. / * Wants you to drop it. / * Fears more trouble.\n2. * He aims at your chest. / * He wants a calm end. / * He fears the night calls.\n3. * A visor hides his eyes. / * He heard the town row. / * He fears tonight fails.\n4. * He keeps his distance. / * He wants the road clear. / * He fears fresh reports.\n5. * Laser rests on you. / * He wants you still. / * He fears one wrong move.",
+    "usage": {
+      "completion_tokens": 405,
+      "completion_tokens_details": {
+        "reasoning_tokens": 276
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 820
+    }
+  }
+}

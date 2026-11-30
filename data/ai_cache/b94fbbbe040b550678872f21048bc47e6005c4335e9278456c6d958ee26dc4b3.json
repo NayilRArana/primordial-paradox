@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b94fbbbe040b550678872f21048bc47e6005c4335e9278456c6d958ee26dc4b3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3b7e194a89081e8d:1006 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 funniest\n2. 1 most Southampton\n3. 5 clean\nBEST: 6",
+    "usage": {
+      "completion_tokens": 686,
+      "completion_tokens_details": {
+        "reasoning_tokens": 651
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 985
+    }
+  }
+}

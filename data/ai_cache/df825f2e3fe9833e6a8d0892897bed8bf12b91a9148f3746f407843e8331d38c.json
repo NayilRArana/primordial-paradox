@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "df825f2e3fe9833e6a8d0892897bed8bf12b91a9148f3746f407843e8331d38c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5c986c747097d961:1073 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 best match\n2. 2 cyclist specific\n3. 1 quiet and bell\nBEST: 4",
+    "usage": {
+      "completion_tokens": 421,
+      "completion_tokens_details": {
+        "reasoning_tokens": 385
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 718
+    }
+  }
+}

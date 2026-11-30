@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "05fd658df8eb9d6de38150c6c723e5b9beb2e6e21a532320df82dd09dab79781",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:21d9c3da24520750:1487 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He steps back fast. / * \"Evening. Heard noise\" / * \"Keep it civil, sir.\"\n2. * He eyes your fists. / * \"You been at folk?\" / * \"Walk on, then, sir.\"\n3. * His radio crackles low. / * \"Reports from High St.\" / * \"Not you? Good, sir.\"\n4. * He keeps his distance. / * \"I heard shouting, sir.\" / * \"Mind your step, please.\"\n5. * He grips his vest strap. / * \"Slow now, sir. Slow.\" / * \"We are all calm here.\"",
+    "usage": {
+      "completion_tokens": 602,
+      "completion_tokens_details": {
+        "reasoning_tokens": 459
+      },
+      "prompt_tokens": 388,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 990
+    }
+  }
+}

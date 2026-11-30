@@ -11,3 +11,179 @@ time_utc,backend,model,role,status,prompt_tokens,output_tokens,images,minute_cou
   ""error"": {
     ""code"": 503,
     ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"
+2026-11-30T20:49:15Z,gemini,gemini-3.8-flash,chat,error,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"
+2026-11-30T20:52:55Z,gemini,gemini-3.8-flash,chat,error,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"
+2026-11-30T21:13:23Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:13:38Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:14:02Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:14:19Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:14:37Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,3,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:15:22Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:15:36Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:16:00Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:16:35Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:17:20Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:17:31Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:17:47Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,3,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:18:09Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:18:20Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:18:37Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,3,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:18:58Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,4,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:19:13Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:19:37Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:20:12Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:23:37Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:23:48Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:24:00Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:24:11Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:24:23Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,3,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:24:34Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,4,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:34:04Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:34:15Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:34:26Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,3,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:34:36Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,4,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:34:47Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,5,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:34:58Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,6,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:35:08Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:35:19Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:35:29Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,3,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:35:40Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,4,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:35:51Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,5,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:36:01Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:37:27Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:37:53Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:38:20Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:38:46Z,gemini,gemini-3.8-flash,chat,rate_limited,0,0,0,2,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-11-30T21:49:16Z,gemini,gemini-3.8-flash,vision,rate_limited,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 429 after 3 attempt(s): {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing deta"

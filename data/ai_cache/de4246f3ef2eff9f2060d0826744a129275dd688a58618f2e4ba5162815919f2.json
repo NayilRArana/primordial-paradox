@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "de4246f3ef2eff9f2060d0826744a129275dd688a58618f2e4ba5162815919f2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:97057144e866e055:1073 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 Pompey named, wary, word spreads\n2. 4 eyes fists, heard about trouble\n3. 6 shakes head, saw the brawl\nBEST: 2",
+    "usage": {
+      "completion_tokens": 528,
+      "completion_tokens_details": {
+        "reasoning_tokens": 477
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 831
+    }
+  }
+}

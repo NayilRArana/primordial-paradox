@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "20e5432c12a9aa96416be80f1d0d013e02a3c59ec3f4f12febfcd9d2c6e801ab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cd16f2017c381d44:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 most terrified and specific to a student\n2. 6 clear slip away to the bus stop\n3. 3 dry and student-specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 350
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 705
+    }
+  }
+}

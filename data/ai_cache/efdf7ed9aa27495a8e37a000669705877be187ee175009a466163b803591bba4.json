@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "efdf7ed9aa27495a8e37a000669705877be187ee175009a466163b803591bba4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Prosecco Bottle' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. One pop and they wobble nicely.\n2. Pop the cork. Enemy turns tipsy.\n3. Fizzing gift from a hen do gone wrong.\n4. Cork out. Enemy merry. Island weak.\n5. Left by a hen do. Fizzing already.\n6. Southampton bubbles. Enemy gets tipsy.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Cork out, enemy merry, Southampton's Isle of Wight gag lands dry and short.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 162,
+      "completion_tokens_details": {
+        "reasoning_tokens": 129
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 295
+    }
+  }
+}

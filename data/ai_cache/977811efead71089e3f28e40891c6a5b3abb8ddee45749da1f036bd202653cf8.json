@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "977811efead71089e3f28e40891c6a5b3abb8ddee45749da1f036bd202653cf8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:227b3815e1d6792b:548 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Crusty, warm and legally Cornish. Heals HP.\n2. Eaten immediately. HP restored. Customs noted.\n3. Warm. Filling. Arguably correct.\n4. A pasty. You eat pasty. HP restored.\n5. Straight from Greggs. Still warm. Heals.",
+    "usage": {
+      "completion_tokens": 369,
+      "completion_tokens_details": {
+        "reasoning_tokens": 294
+      },
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 512
+    }
+  }
+}

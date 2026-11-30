@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1f966c9f8edd718096bd23150004483c96cdb726f6781c48b15d75a9fa104f9f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:52Z",
+  "request": {
+    "image_bytes": 5081,
+    "image_sha256": "e0308c1d14cd9dea1bd8fe610c9cb554b0e53f1e76d06fecdc15a752db5f1364",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a8a6f040994f3247:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A: change the solid pink nose and cheek pixels on the upper face to the peach skin tone used on B and place 1 dark pixel for each eye and 1 dark pixel for the mouth so the face stops reading as one pink blob\nFIX 2: B: replace the bright orange horizontal band across the waist with a single row of dark grey pixels and remove the 3 pale dots on it so the belt matches the grey coat instead of dominating the torso\nFIX 3: C: change the light grey glasses pixels on C's face to 1 pixel near black frames around each eye and replace the central beige striped hand lump on the coat with two separate 2x2 peach skin tone hand blocks at the sides",
+    "usage": {
+      "completion_tokens": 2179,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1980
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2730
+    }
+  }
+}

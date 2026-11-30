@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ef2d6bfb2b3093a0614417a928dfb736acb9649647f00f05d509ed754a03ea8e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5b7df10f34e84ef8:1064 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 ferry and scarf are Southampton-specific, complete, and fit a first meeting with a stranger\n2. 5 dry British weather line, complete, and plausible for a first meeting\n3. 2 bus seat and cafe fit Southampton, complete, but generic\nBEST: 6",
+    "usage": {
+      "completion_tokens": 509,
+      "completion_tokens_details": {
+        "reasoning_tokens": 438
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 811
+    }
+  }
+}

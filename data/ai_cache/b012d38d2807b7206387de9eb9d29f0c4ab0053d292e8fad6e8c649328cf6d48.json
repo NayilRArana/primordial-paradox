@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b012d38d2807b7206387de9eb9d29f0c4ab0053d292e8fad6e8c649328cf6d48",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1ee6bc2f20c203c3:1490 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You shout up to cab / * He tips his hi vis / * He hears not one word\n2. * You wave from ground / * He shields his eyes / * He asks what ferry\n3. * You call up for chat / * He leans from window / * He points at gulls\n4. * You ask about the lift / * He shrugs by the flask / * He sips tea slowly\n5. * You shout past the wind / * He cups his hard hat / * He mimes back at you",
+    "usage": {
+      "completion_tokens": 421,
+      "completion_tokens_details": {
+        "reasoning_tokens": 299
+      },
+      "prompt_tokens": 394,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 815
+    }
+  }
+}

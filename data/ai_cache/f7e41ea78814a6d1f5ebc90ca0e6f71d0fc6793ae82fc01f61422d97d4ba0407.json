@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f7e41ea78814a6d1f5ebc90ca0e6f71d0fc6793ae82fc01f61422d97d4ba0407",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Suspicious Roll (heal). Current description: Herbal joke cigarette. Smells faintly of soup.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Smells of soup and regret in Southampton rain.\n2. A roll up that mends more than its dignity.\n3. Herbal, hopeful, faintly of leek and steam.\n4. Cures wounds and mild social embarrassment.",
+    "usage": {
+      "completion_tokens": 231,
+      "completion_tokens_details": {
+        "reasoning_tokens": 172
+      },
+      "prompt_tokens": 117,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 348
+    }
+  }
+}

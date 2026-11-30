@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "01491ea65b3020cd778e4c730292a69fab32b8b616619e813610cbc13b60da63",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:583ad0d57cbfca35:644 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "These are the surface car park way, the entrance swing gate node, three bollard nodes and a tactile paving node. All are listed with ids in `knowledge/ART-OSM-CARPARK-2026-11-29.md`.\n\n`tools/make_car_park.py` paints it with the existing Wessex court tile sheet. The downloaded elements are in `data/maps/osm/montefiore_parking_2026-11-29.json`.\n\n* Raw OSM extracts used by the levels are kept in `data/maps/osm/`.\n\nThe map ids in `data/maps/all.json` today are: ship_small, ship_cabin, southampton_town_quay, quay_dock_office, drive_m4_corridor, wessex_lane_montefiore, southampton_high_street, wessex_lane_montefiore_court, halls_car_park.",
+    "usage": {
+      "completion_tokens": 263,
+      "completion_tokens_details": {
+        "reasoning_tokens": 70
+      },
+      "prompt_tokens": 373,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 636
+    }
+  }
+}

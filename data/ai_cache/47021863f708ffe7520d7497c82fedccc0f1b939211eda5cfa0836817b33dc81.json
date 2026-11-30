@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "47021863f708ffe7520d7497c82fedccc0f1b939211eda5cfa0836817b33dc81",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:12dae3f5e44aa6ee:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 whistling fryer and gull\n2. 6 vinegar and wet eyes\n3. 2 battered and too-loud laugh\nBEST: 3",
+    "usage": {
+      "completion_tokens": 667,
+      "completion_tokens_details": {
+        "reasoning_tokens": 620
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 977
+    }
+  }
+}

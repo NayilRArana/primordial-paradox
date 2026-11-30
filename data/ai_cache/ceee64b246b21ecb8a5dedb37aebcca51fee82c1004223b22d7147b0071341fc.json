@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ceee64b246b21ecb8a5dedb37aebcca51fee82c1004223b22d7147b0071341fc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:46Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:286bc00e76413816:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A leg block with no centre split should have a 1 pixel wide dark outline column carved down the middle for 6 pixels and a 2 pixel gap between the feet\nFIX 2: B device in the hand on the viewer left at waist level should have its top grey pixels changed to white NES palette pixels and a 1 pixel dark outline added along its top edge\nFIX 3: C chin and lower face should have the bottom 3 brown and grey pixels replaced with the skin tone used on B face and a single 1 pixel dark mouth line added",
+    "usage": {
+      "completion_tokens": 2229,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2062
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2780
+    }
+  }
+}

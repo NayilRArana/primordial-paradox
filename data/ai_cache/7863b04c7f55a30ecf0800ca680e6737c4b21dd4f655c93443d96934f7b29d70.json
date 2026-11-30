@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7863b04c7f55a30ecf0800ca680e6737c4b21dd4f655c93443d96934f7b29d70",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2adb742535547199:976 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 dry and dog-specific\n2. 4 he keeps his job\n3. 1 polite dog\nBEST: 5",
+    "usage": {
+      "completion_tokens": 393,
+      "completion_tokens_details": {
+        "reasoning_tokens": 354
+      },
+      "prompt_tokens": 278,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 671
+    }
+  }
+}

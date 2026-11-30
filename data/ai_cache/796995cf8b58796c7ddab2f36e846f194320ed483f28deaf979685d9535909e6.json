@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "796995cf8b58796c7ddab2f36e846f194320ed483f28deaf979685d9535909e6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:43Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:779a218708d68f8f:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 7\nSILHOUETTE: 4\nOUTLINE: 8\nANIMATION_POTENTIAL: 2\nFIX 1: B front wheel inner pale pink pixels convert to light grey pixels from C bike frame and keep only one white pixel for specular highlight so wheel reads as tyre not pink disc\nFIX 2: A left hand on handlebar is hidden inside grey bike frame pixels so shift hand one pixel left and add a single dark brown outline pixel between hand and frame\nFIX 3: C yellow jacket hem and grey trousers merge at waist with no outline pixel so insert one horizontal dark brown pixel row at waist and move bike front fork one pixel right to clear legs",
+    "usage": {
+      "completion_tokens": 1147,
+      "completion_tokens_details": {
+        "reasoning_tokens": 984
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1705
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "43a7748a98836313c4b520c557a65deaf6f9c6e91f1e05c0107b22c6c6803f1a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:12b072f6126b1d3b:1050 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 cleanest\n2. 5 ferry-specific\n3. 4 tea tells\nBEST: 2",
+    "usage": {
+      "completion_tokens": 372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 337
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 666
+    }
+  }
+}

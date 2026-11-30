@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f2daf9b3e446357ae402532a2f413327ed94c105c881b4dde5efb6dcc613e0b2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:75e5b22162d1b1ec:1093 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 dry British, scarf-specific, and cleanly phrased\n2. 4 St Mary's makes him Southampton-specific, and the silence fits the quiet town\n3. 1 terrified and slipping away matches the situation, though less specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 407,
+      "completion_tokens_details": {
+        "reasoning_tokens": 340
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 708
+    }
+  }
+}

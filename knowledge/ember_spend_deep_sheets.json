@@ -1,0 +1,794 @@
+[
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_busker_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 1,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "B pink rectangular face in the centre of B is framed by brown hood pixels that hide both eyes, so add two black eye pixels on the pink face and change the brown pixels directly beside the face to black",
+      "C yellow guitar in the lower centre of C touches the brown torso with no separation, so add a one pixel black outline along the top edge of the yellow guitar and change its brown neck pixels to grey",
+      "A brown guitar on the right side of A merges with the brown jacket in the centre of A, so change the guitar body pixels touching the jacket to light tan and add black pixels along its left edge"
+    ],
+    "all_fixes": [
+      "B pink rectangular face in the centre of B is framed by brown hood pixels that hide both eyes, so add two black eye pixels on the pink face and change the brown pixels directly beside the face to black",
+      "C yellow guitar in the lower centre of C touches the brown torso with no separation, so add a one pixel black outline along the top edge of the yellow guitar and change its brown neck pixels to grey",
+      "A brown guitar on the right side of A merges with the brown jacket in the centre of A, so change the guitar body pixels touching the jacket to light tan and add black pixels along its left edge",
+      "A the purple cape on the left and right sides has no dark edge against the dark blue backdrop so recolour the outermost cape pixels to NES black for a continuous 1 pixel outline from hat level to boot level",
+      "B the brown torso and both legs are one solid mass with pink hands lost on the cape so cut a 1 pixel transparent vertical slice between the legs from below the pink face downward and enlarge each pink hand to a 3 by 3 pixel skin block with a black pixel border",
+      "C the white hand at the tip of the extended right arm uses the same light grey as the chest shirt so recolour those hand pixels to NES skin tone and add a 1 pixel NES black border between hand and brown sleeve",
+      "B central sprite pink face block under purple crown is only 3 pixels wide and has no dark outline separating it from brown torso below so add one row of black outline pixels above and below the pink and widen it to 5 pixels",
+      "C right sprite yellow guitar body beneath grey chest has stray white pixels inside it and brown outline is broken on its lower edge so repaint every guitar pixel yellow except a continuous one pixel brown outline row along the bottom",
+      "A left sprite purple cape tail on viewers left has a 2 pixel grey trouser segment poking through its middle which reads as a hole so replace those grey pixels with purple and keep the cape edge as one continuous shape"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_chip_shop_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 7,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 4.2,
+    "fixes": [
+      "A replace the all grey face pixels and white cap pixels that merge into one blob with B skin tone on the lower half of the head and a 1 pixel dark brown line across the forehead between cap and face and add two 1 pixel black eyes and a 2 pixel mouth",
+      "B redraw the small fish in the raised hand on the left side of the sprite from tan brown pixels to pale grey with a single black eye pixel and a dark outline so it separates from the brown hand behind it",
+      "C replace the teal pixels filling both trouser legs below the white apron with the dark brown trouser colour used in A and B and replace the blank light grey face with skin tone plus a 2 pixel dark mouth so the legs and face match the other candidates"
+    ],
+    "all_fixes": [
+      "A replace the all grey face pixels and white cap pixels that merge into one blob with B skin tone on the lower half of the head and a 1 pixel dark brown line across the forehead between cap and face and add two 1 pixel black eyes and a 2 pixel mouth",
+      "B redraw the small fish in the raised hand on the left side of the sprite from tan brown pixels to pale grey with a single black eye pixel and a dark outline so it separates from the brown hand behind it",
+      "C replace the teal pixels filling both trouser legs below the white apron with the dark brown trouser colour used in A and B and replace the blank light grey face with skin tone plus a 2 pixel dark mouth so the legs and face match the other candidates",
+      "A change the pale grey face pixels under the white paper hat to NES medium skin tone and keep the two dark eye pixels 2 pixels apart so the eyes stop merging into the hat shadow",
+      "B split the brown trouser block with a 1 pixel horizontal row of NES darkest brown between trousers and shoes and recolour the bottom 3 rows of the shoes to NES black so the legs separate from the feet",
+      "C recolour the grey fish belly pixels where the raised right hand overlaps the white apron to NES dark grey and add a 1 pixel NES darkest brown outline round the fish so it stops vanishing into the apron",
+      "A viewer left raised hand and fish merge into one grey blob so add a 1 pixel dark outline column between hand pixels and fish pixels and change the fish body to white with 2 grey pixels only for shading",
+      "B trousers and shoes use the same brown as the outline so the legs disappear so change the trouser pixels to teal as used on C legs and keep only the shoes brown with a 1 pixel gap between the legs",
+      "C face is flat light grey with only 2 eye dots so add 2 dark pixels for a moustache under the nose and 2 dark pixels for eyebrows above the eyes"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_crane_op_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 5,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 5,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 3.8,
+    "fixes": [
+      "A split the solid brown trouser block above the boots with a 3 pixel wide dark blue vertical gap from the crotch to the ankles and make the bottom 2 boot rows near black brown so two legs read separately",
+      "B replace the flat grey face skin with the light pink skin used on A and C and redraw 2 black eye pixels and a 2 pixel black mouth line because the grey face has no skin tone or expression and breaks the same crane op design",
+      "C replace the solid blue trouser rectangle with the exact brown trouser colour used on A and B and keep the existing 2 pixel dark blue leg gap because the blue trousers make C read as a different character"
+    ],
+    "all_fixes": [
+      "A split the solid brown trouser block above the boots with a 3 pixel wide dark blue vertical gap from the crotch to the ankles and make the bottom 2 boot rows near black brown so two legs read separately",
+      "B replace the flat grey face skin with the light pink skin used on A and C and redraw 2 black eye pixels and a 2 pixel black mouth line because the grey face has no skin tone or expression and breaks the same crane op design",
+      "C replace the solid blue trouser rectangle with the exact brown trouser colour used on A and B and keep the existing 2 pixel dark blue leg gap because the blue trousers make C read as a different character",
+      "B flat light grey face pixels between the two black eye pixels should be replaced with the peach skin colour used on the C face so the eyes stop disappearing against the dark blue backdrop",
+      "A viewer left white hand shape is a solid 3 pixel wide white rectangle against the peach jacket so cut a 1 pixel brown notch from its lower inner edge and shift the white pixels 1 pixel outward to separate thumb and flask",
+      "C blue trouser pixels add a fourth fill colour beyond the orange helmet and peach jacket and brown boots so recolour the blue trousers to the dark brown used for the A trousers",
+      "C replace the solid blue trouser pixels between the brown boots with the dark brown used for A and B trousers to restore a three colour workwear palette and stop the lower body reading as a different character",
+      "A replace the salmon pink jacket fill with the solid orange used on the B jacket and paint two horizontal white stripe rows across the chest so the torso reads as a high visibility crane operator coat at small size",
+      "B add a two pixel dark outline vertical split down the centre of the brown trouser block and a one pixel dark outline notch between the raised brown left glove and the orange sleeve so the legs and hand separate when animated"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_cruise_tourist_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 8,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 4.8,
+    "fixes": [
+      "A shorts on both legs contain scattered single dark pixels that read as dirt at NES scale, replace those dark speckle pixels with the solid medium grey used for the shorts hem and keep only a clean 1 pixel hem line above the knees",
+      "B thighs below the shirt hem are all one skin colour down to the shoes so the shorts hem is invisible, insert a 1 pixel row in the medium grey of the A shorts across both thighs directly below the shirt hem to define the shorts",
+      "C shoes are pale cream blobs extending wider than the socks and merge with the gold outline, narrow each shoe by 1 pixel on the outer side and recolour the remaining shoe pixels to the dark brown used for the A camera"
+    ],
+    "all_fixes": [
+      "A shorts on both legs contain scattered single dark pixels that read as dirt at NES scale, replace those dark speckle pixels with the solid medium grey used for the shorts hem and keep only a clean 1 pixel hem line above the knees",
+      "B thighs below the shirt hem are all one skin colour down to the shoes so the shorts hem is invisible, insert a 1 pixel row in the medium grey of the A shorts across both thighs directly below the shirt hem to define the shorts",
+      "C shoes are pale cream blobs extending wider than the socks and merge with the gold outline, narrow each shoe by 1 pixel on the outer side and recolour the remaining shoe pixels to the dark brown used for the A camera",
+      "On B recolour the near white face pixels directly under the hat band and the two shin columns under the pale shorts to the peach tone used for the hands in A leaving only the two black eye pixels unchanged so the head and legs separate from the shirt.",
+      "On C recolour the beige shoe blocks below the grey trouser cuffs to the dark grey used for the shoes in A and add one pixel of dark outline as the sole row under each shoe so the feet stop matching the shirt and hat brim.",
+      "On A carve a one pixel vertical line in the dark outline colour between the beige left sleeve and the peach left hand at the side of the torso so the arm separates from the shirt instead of reading as one beige column.",
+      "On B recolour the top 3 rows of the peach thigh pixels directly below the dark brown camera square to the dark grey used in the hat band and add 1 dark brown pixel between each thigh and lower leg so the shorts boundary and two legs read as separate shapes",
+      "On A replace the scattered white pixels in the shirt front and in the grey patterned shorts with the flat light grey of the hat crown leaving only the central dark brown camera and the brown outline as dark accents so the torso stops reading as noise at 1x scale",
+      "On C add 2 dark brown pixels across the top of each cream shoe directly under the grey trouser hem and delete the cream pixels joining shoe to trouser so both feet separate from the legs against the dark blue backdrop"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_cyclist_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 3,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 5
+    },
+    "overall": 3.4,
+    "fixes": [
+      "B large pink front wheel disc replace all pink pixels with NES white and carve a 3 pixel dark brown spoke cross so the wheel separates from the yellow trouser leg behind it",
+      "A grey face pixels and grey trouser pixels match the grey bike frame pixels replace the face with NES pale peach and the trousers with NES dark blue and keep only the frame in NES medium grey",
+      "C white tank block and white front wheel share the same NES white with no brown divider add a 1 pixel dark brown vertical line between the tank and the front fork and change the lower half of the tank to NES medium grey"
+    ],
+    "all_fixes": [
+      "B large pink front wheel disc replace all pink pixels with NES white and carve a 3 pixel dark brown spoke cross so the wheel separates from the yellow trouser leg behind it",
+      "A grey face pixels and grey trouser pixels match the grey bike frame pixels replace the face with NES pale peach and the trousers with NES dark blue and keep only the frame in NES medium grey",
+      "C white tank block and white front wheel share the same NES white with no brown divider add a 1 pixel dark brown vertical line between the tank and the front fork and change the lower half of the tank to NES medium grey",
+      "B front wheel pale pink disc is a fifth colour that washes out against the dark blue backdrop; replace every pale pink disc pixel with NES light grey and keep the dark brown tyre ring as the only outline colour for that wheel",
+      "A rear tyre brown pixels sit directly on the brown boots at the bottom left with no gap; delete the bottom 2 pixels of that rear tyre and insert 2 transparent pixels between tyre and boots so the legs separate from the wheel",
+      "C yellow helmet bottom edge touches the yellow torso with no neck gap; delete the top row of yellow torso pixels under the helmet and insert 1 row of dark brown neck pixels between helmet and shirt",
+      "Sprite B front bicycle wheel pink disc: change the inner pink pixels in the lower half of that wheel to NES palette dark blue matching the backdrop and keep only a 1 pixel brown rim, so the wheel reads as a rim instead of a solid pink plate and no longer merges with the yellow trouser leg behind it.",
+      "Sprite A grey face and yellow helmet: add a 2 pixel horizontal row of the dark outline colour directly under the helmet rim and above the grey face pixels, and change the two uppermost shirt pixels under the chin from yellow to that same dark outline colour to separate head from torso which currently merge into one yellow mass.",
+      "Sprite C white bicycle frame: change the middle horizontal white tube pixels that touch the grey trouser leg to a 1 pixel dark brown line, and delete the 2 white pixels of the rear wheel that overlap the rider calf so a backdrop coloured gap separates leg from wheel."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_dog_walker_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 6,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 5,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 2,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 5
+    },
+    "overall": 4.8,
+    "fixes": [
+      "A the orange dog beside the right boot change every orange body and head pixel to the cream yellow used on the B and C dogs and keep only the dark brown ear pixels so the dog matches the shared grey brown palette",
+      "B the person face change the solid bright yellow pixels to the pale peach used on the A face and replace the diagonal nose line with two single black eye pixels and a single black mouth pixel",
+      "C the two yellow hand squares at the sides of the grey jacket recolor each square to pale peach and add a single dark brown pixel outline on the outer edge so the hands separate from the jacket"
+    ],
+    "all_fixes": [
+      "A the orange dog beside the right boot change every orange body and head pixel to the cream yellow used on the B and C dogs and keep only the dark brown ear pixels so the dog matches the shared grey brown palette",
+      "B the person face change the solid bright yellow pixels to the pale peach used on the A face and replace the diagonal nose line with two single black eye pixels and a single black mouth pixel",
+      "C the two yellow hand squares at the sides of the grey jacket recolor each square to pale peach and add a single dark brown pixel outline on the outer edge so the hands separate from the jacket",
+      "A right hand at the far left side of the sprite where two pale pixels dangle below the grey sleeve with a dark gap add a dark brown pixel directly under the cuff and shift the lowest pale pixel one pixel outward to the left so the hand attaches to the sleeve",
+      "B central face where the nose and mouth form a diagonal tan line replace that diagonal with a single black nose pixel in the centre of the face and a three pixel horizontal black mouth two pixels lower so the expression reads front on at NES size",
+      "C dog grey face oval where two black eye pixels sit close together near the top centre spread the eyes to two pixels apart and add one black nose pixel centred two pixels below the eyes",
+      "A dog main coat pixels recolour from burnt orange to the mustard yellow used on the B and C dog coats, leaving the dark nose and eye pixels unchanged",
+      "B dog neck row directly below the grey face recolour 3 yellow pixels to dark brown to separate the round head from the square body",
+      "C dog tail remove the 2 leftmost tail pixels closest to the human right shin so a clear dark blue gap separates the tail from the leg"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_ferry_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 3,
+      "OUTLINE": 0,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 3.4,
+    "fixes": [
+      "For B recolour the long coat and trousers from the mid brown to the teal blue used in A and keep the boots in the darkest brown so the hem edge and two legs read as separate shapes at the bottom centre",
+      "For C replace the single horizontal black glasses line across the peach face with two separated 2 pixel black eyes by recolouring the centre 2 pixels of that line to peach and adding one black pixel below each eye",
+      "For A replace the 4 isolated pale pixels scattered across the top and right side of the brown hair with the darkest brown outline colour to close the head silhouette against the dark blue backdrop"
+    ],
+    "all_fixes": [
+      "For B recolour the long coat and trousers from the mid brown to the teal blue used in A and keep the boots in the darkest brown so the hem edge and two legs read as separate shapes at the bottom centre",
+      "For C replace the single horizontal black glasses line across the peach face with two separated 2 pixel black eyes by recolouring the centre 2 pixels of that line to peach and adding one black pixel below each eye",
+      "For A replace the 4 isolated pale pixels scattered across the top and right side of the brown hair with the darkest brown outline colour to close the head silhouette against the dark blue backdrop",
+      "B middle sprite coat uses same dark brown pixels as hair and boots so neck and chin disappear change torso pixels below chin to teal colour from A coat and keep boots brown",
+      "C right sprite has 2 light grey pixels mid chest and 3 light grey pixels on right hip that read as holes change all 5 pixels to dark brown coat shading pixels",
+      "A left sprite cup in left hand is a white block with no hand pixels and brown left edge matching bag add 2 pale face colour pixels as fingers under cup and 1 black pixel outline on its outer left edge",
+      "B set the two eye pixels on the face to the darkest brown in the palette and place one darkest brown pixel for the mouth two pixels below them so the face reads at 256 by 240",
+      "C add a full row of darkest brown pixels under the hair where it meets the collar to create a neck gap and lighten the top two rows of hair pixels one palette shade toward mid brown",
+      "A redraw the mug in the left hand as a white rectangle with darkest brown outline pixels on the left and top edges and two grey pixels for shadow on the right edge so it separates from the pale hand"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_foreman_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 6,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 1,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 4.8,
+    "fixes": [
+      "B: Recolour the off white papers on the clipboard in the left hand from near white to medium grey and add a 1 pixel dark outline along its outer right edge so it stops merging with the off white vest.",
+      "A: Replace the 4 pixel grey blue beard cluster directly below the mouth with the dark brown outline colour to separate the chin from the yellow vest collar.",
+      "C: Replace the three turquoise horizontal bars across the yellow vest torso with white pixels on the middle bar only and dark outline pixels on the top and bottom bars so the torso no longer reads as ribbed text."
+    ],
+    "all_fixes": [
+      "B: Recolour the off white papers on the clipboard in the left hand from near white to medium grey and add a 1 pixel dark outline along its outer right edge so it stops merging with the off white vest.",
+      "A: Replace the 4 pixel grey blue beard cluster directly below the mouth with the dark brown outline colour to separate the chin from the yellow vest collar.",
+      "C: Replace the three turquoise horizontal bars across the yellow vest torso with white pixels on the middle bar only and dark outline pixels on the top and bottom bars so the torso no longer reads as ribbed text.",
+      "A beard and mouth area directly below the yellow hard hat brim uses scattered mid grey pixels that blend into the brown hair outline and hide the mouth, replace the central 4 pixel wide beard row with solid darkest brown and leave a 2 by 2 pixel skin block for the chin between the beard sides",
+      "B white hard hat brim and the cream vest chest use almost identical off white pixels so the hat merges into the shoulders on the dark blue backdrop, recolor the B hard hat to the pale yellow used on A and C and keep the vest cream with a 1 pixel darkest brown row separating the hat brim from the forehead skin",
+      "C mug in the hand on the viewer left is solid white with a white handle and no dark outline so its right edge vanishes against the yellow vest, add a 1 pixel darkest brown outline around the mug bottom and right edge and fill the handle hole with the dark blue backdrop colour",
+      "A change the solid grey beard block below the nose to skin tone in the centre 4 pixels and add a 2 pixel dark mouth line so the mouth reads at 8 by 8 face size",
+      "B change the cream fill of the clipboard in his left hand to medium grey and add a 2 pixel dark clip at its top centre to separate it from the cream vest and cream mug",
+      "C add a 1 pixel wide dark outline column down the centre of the blue trousers for 6 pixels to split the legs and stop the brown boots reading as one solid bar"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_greggs_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 6,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 2,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 3.8,
+    "fixes": [
+      "A the 2 pixel bright orange fringe around the left edge of his hair and around the Greggs bag in his right hand glows against the dark blue backdrop, replace it with 1 pixel dark brown outline and make the top edge of the bag pale cream with a 1 pixel dark brown border",
+      "B the grey bag at his right hip is one flat mass merging into his blue jacket sleeve with no separation, add a 1 pixel dark outline down the centre of the bag and a 2 pixel white strip on its upper half and shrink the bottom of the bag by 2 pixels so his white fingers show below it",
+      "C the scattered white pixels across the top 2 rows of his hair and across his teal jacket chest read as noise at this scale, replace them with the solid brown hair colour and solid teal jacket colour and add 1 pixel dark outline around the grey item in his right arm to separate it from the jacket"
+    ],
+    "all_fixes": [
+      "A the 2 pixel bright orange fringe around the left edge of his hair and around the Greggs bag in his right hand glows against the dark blue backdrop, replace it with 1 pixel dark brown outline and make the top edge of the bag pale cream with a 1 pixel dark brown border",
+      "B the grey bag at his right hip is one flat mass merging into his blue jacket sleeve with no separation, add a 1 pixel dark outline down the centre of the bag and a 2 pixel white strip on its upper half and shrink the bottom of the bag by 2 pixels so his white fingers show below it",
+      "C the scattered white pixels across the top 2 rows of his hair and across his teal jacket chest read as noise at this scale, replace them with the solid brown hair colour and solid teal jacket colour and add 1 pixel dark outline around the grey item in his right arm to separate it from the jacket",
+      "A: change the peach hand pixels directly below the orange bag on the viewers left side to the single dark outline colour and insert one outline pixel between the hand and the bag so the fingers stop merging with the bag at NES scale",
+      "B: change the brown trouser pixels on both legs of B to the dark teal used for the trousers of A and keep only the one pixel dark outline around the legs so the legs separate from the brown hair and from the dark blue backdrop",
+      "C: change the light grey eye pixels on the white face of C to solid black pixels two pixels wide each and keep the small smile in dark outline colour so the eyes read at eight by eight font battle scale",
+      "A right trouser leg on the viewer right edge is outlined with a two pixel brown column that turns the leg into a brown stripe against the dark blue backdrop so replace every brown pixel on that outer edge with one pixel of the single dark outline colour and keep the blue trouser fill inside it",
+      "B top centre hair has three isolated light grey pixels on brown hair that read as bald spots or noise so replace those three pixels with the main brown hair colour and reserve light grey for the bag only",
+      "C grey Greggs bag on the viewer left arm touches the blue grey jacket sleeve with no dark separation so insert a one pixel dark outline column between bag and sleeve pixels and remove the light grey highlight pixels on the bag edge"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_gull_thief_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 8,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 5,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 2,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 4.8,
+    "fixes": [
+      "A left sprite the solid grey band across the upper face hides the eyes and mouth at NES size so replace the centre grey pixels between the eyes with white face pixels and keep only 1 dark brown pixel for each eye",
+      "B centre sprite the small light grey shape protruding from the lower left side of the white body under the left wing reads as a stray foot so delete those grey pixels and fill that body edge with white pixels bordered by 1 brown outline pixel",
+      "C right sprite the pale beak in the centre of the grey facial ring has no separation from the white chin so recolour the lowest 3 beak pixels to the brown outline colour to give the mouth a readable edge"
+    ],
+    "all_fixes": [
+      "A left sprite the solid grey band across the upper face hides the eyes and mouth at NES size so replace the centre grey pixels between the eyes with white face pixels and keep only 1 dark brown pixel for each eye",
+      "B centre sprite the small light grey shape protruding from the lower left side of the white body under the left wing reads as a stray foot so delete those grey pixels and fill that body edge with white pixels bordered by 1 brown outline pixel",
+      "C right sprite the pale beak in the centre of the grey facial ring has no separation from the white chin so recolour the lowest 3 beak pixels to the brown outline colour to give the mouth a readable edge",
+      "A replace the brown 3 pixel cluster on the top of its head with white pixels and keep only one brown pixel at the highest centre pixel for the outline",
+      "B change the grey pixels forming its centre beak to the orange brown colour used on its feet and make the beak tip 2 pixels wider",
+      "C insert 2 transparent pixels between its two feet at the bottom centre so the feet read as separate legs instead of one brown blob",
+      "B beak and eyes in centre of head are light grey and brown pixels on white head and vanish at 256 by 240 scale, replace both eyes with solid darkest palette pixels 2 pixels wide by 1 pixel tall and replace the centre 4 pixels of the beak with the same darkest colour.",
+      "A left wing on viewer left has a 3 pixel thick brown outer edge and stray light grey pixels inside, replace that whole edge with a single pixel dark outline and fill the wing interior with one mid grey colour only.",
+      "C grey ring pixels around the beak on the lower head make the face look dirty and merge with the grey wings, replace every grey pixel in that ring with white body colour and leave a single dark pixel for the beak tip in the centre."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_hen_do_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 6,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 4.4,
+    "fixes": [
+      "B the raised right handbag on the viewer left is the same coral orange as the dress sleeve so its lower edge vanishes; recolour the bag to one NES deep red and add a 1 pixel dark outline along its bottom and right edges",
+      "C the pale grey tiara across the top centre of the head blends into the brown hair outline and reads as noise; delete the pale grey highlight pixels and rebuild the tiara as dark outline with 3 white NES pixels only in the centre spike",
+      "A the open mouth in the centre of the face is a black blob touching the chin outline; shrink it to a 2 pixel wide dark red NES mouth and insert 1 skin pixel between the mouth and the chin outline"
+    ],
+    "all_fixes": [
+      "B the raised right handbag on the viewer left is the same coral orange as the dress sleeve so its lower edge vanishes; recolour the bag to one NES deep red and add a 1 pixel dark outline along its bottom and right edges",
+      "C the pale grey tiara across the top centre of the head blends into the brown hair outline and reads as noise; delete the pale grey highlight pixels and rebuild the tiara as dark outline with 3 white NES pixels only in the centre spike",
+      "A the open mouth in the centre of the face is a black blob touching the chin outline; shrink it to a 2 pixel wide dark red NES mouth and insert 1 skin pixel between the mouth and the chin outline",
+      "A the white placard in her raised hand on the left side of the image has a pale grey centre blob that reads as a smudge at battle size, replace the central 2 by 2 pale grey pixels with dark brown outline pixels to make a solid dark mark on the placard",
+      "B the grey diagonal sash across her salmon dress has no dark edge on its lower side where it crosses the torso, add a 1 pixel wide dark brown line along the lower edge of the sash from her right shoulder to her left hip to separate the sash from the dress",
+      "C the pale pink sash across her bright pink dress from her right shoulder to her left hip is the same tone as her face skin and disappears over the chest, recolour the sash pixels on the torso to the salmon red used for A trousers so the diagonal is visible against the dress and polka dots",
+      "A white card in her raised right hand at image left has a 2 pixel grey L that disappears against the cream card face so recolour that L in the dark outline colour using a 3 pixel vertical stroke and a 3 pixel horizontal stroke and add a 1 pixel dark outline along the top edge of the card",
+      "B pale pigtail on image right uses peach pixels that match her orange dress shoulder so change the inner 6 pigtail pixels to the palest face colour and keep a continuous 1 pixel dark outline separating the pigtail from the shoulder",
+      "C light pink sash across her hot pink dress is only one shade lighter than the dress so recolour the sash centre pixels to the white used on the paper in her left hand and add a 1 pixel dark outline row along the lower edge of the sash"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_ladder_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 4,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 3,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 3,
+    "fixes": [
+      "A grey helmet and grey face occupy the top 10 rows as one flat mass with no eyes visible; replace the lower 4 rows of that grey block with light skin pixels and place 2 white pixels for eyes so the head reads separately from the grey arms below",
+      "B brown boots and brown ladder legs form one solid brown block in the lower 14 rows; recolour the ladder frame to middle grey and keep only the 3 white rung rows and the boots brown so leg separation and footing read on the dark blue backdrop",
+      "C pink head torso and arms form one continuous pink column with the grey cross arm bar cutting through the chest; add an orange shirt block of 8 by 8 pixels over the torso between the arms and the brown shorts, leaving pink only on the head and hands"
+    ],
+    "all_fixes": [
+      "A grey helmet and grey face occupy the top 10 rows as one flat mass with no eyes visible; replace the lower 4 rows of that grey block with light skin pixels and place 2 white pixels for eyes so the head reads separately from the grey arms below",
+      "B brown boots and brown ladder legs form one solid brown block in the lower 14 rows; recolour the ladder frame to middle grey and keep only the 3 white rung rows and the boots brown so leg separation and footing read on the dark blue backdrop",
+      "C pink head torso and arms form one continuous pink column with the grey cross arm bar cutting through the chest; add an orange shirt block of 8 by 8 pixels over the torso between the arms and the brown shorts, leaving pink only on the head and hands",
+      "A: repaint the pink pixels on the lower ladder step and the white pixels on the upper ladder step in light grey, matching the ladder rails, to remove two extra colours from the ladder",
+      "B: add a one pixel wide dark brown diagonal line across each crossed forearm where it overlaps the gold torso, separating the two forearms from the torso pixels behind them",
+      "C: repaint the peach pixels between the grey arm bar and the brown waistband in orange, leaving peach only on the head hands and calves, so the torso reads as a shirt instead of bare skin",
+      "A grey helmet and white face pixels plus the 1 pixel white stripe down the orange coat centre should become peach skin in a 4 pixel face block with black eyes, and the white stripe should become dark outline colour so it stops reading as a ladder.",
+      "B brown ladder trapezoid base has white rungs touching brown boots with no gap, so delete the lowest white rung row, add 1 pixel of transparency between boots and ladder top, and recolour the olive jacket pixels to flat grey for a Southampton coat within the 3 colour sprite limit.",
+      "C bare pink torso and horizontal grey bar across the chest should become an orange high visibility vest covering the centre 6 pixels, with the grey arm pixels moved down 2 pixels to the waist and brown shorts kept as the only brown pixels to separate torso from ladder."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_landlord_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 2,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "overall": 4.6,
+    "fixes": [
+      "A face and both hands at waist change hot pink fill to the pale flesh tone used on C cheeks and add a continuous 1 pixel black outline around each hand separating them from the white sleeves and grey vest with a 1 pixel gap of shirt colour between the hands",
+      "B bright green vest and raised beige block at upper right change the green to the flat grey vest tone used on C and redraw the raised block as a glass with 1 pixel black outline around a 3 pixel wide tan body and a 1 pixel white foam row on top so it reads apart from the white sleeve behind it",
+      "C brown trousers from waist to shoes cut a 2 pixel wide black centre notch from the bottom hem up 6 pixels between the legs and change the bottom 2 rows of each leg to black shoes so stepping animation can alternate and the pants stop reading as one solid column"
+    ],
+    "all_fixes": [
+      "A face and both hands at waist change hot pink fill to the pale flesh tone used on C cheeks and add a continuous 1 pixel black outline around each hand separating them from the white sleeves and grey vest with a 1 pixel gap of shirt colour between the hands",
+      "B bright green vest and raised beige block at upper right change the green to the flat grey vest tone used on C and redraw the raised block as a glass with 1 pixel black outline around a 3 pixel wide tan body and a 1 pixel white foam row on top so it reads apart from the white sleeve behind it",
+      "C brown trousers from waist to shoes cut a 2 pixel wide black centre notch from the bottom hem up 6 pixels between the legs and change the bottom 2 rows of each leg to black shoes so stepping animation can alternate and the pants stop reading as one solid column",
+      "A face and both hands are solid bright pink so recolour those pixels to the tan skin tone used on C face and insert 2 pixel dark eyes and a 4 pixel dark moustache row",
+      "B raised hand at upper right is a pale beige rectangle with no mug top so add a 2 pixel white foam row and a 1 pixel dark outline around its outer edge to read as a raised pint",
+      "C beige towel hanging over the left shoulder has no inner separation from the grey vest so add a 1 pixel dark outline down its inner edge from shoulder to waist",
+      "A: repaint the hot pink skin on the face, both hands at the waist and the centre chest stripe with the pale cream skin and white shirt colours used on C so the face stops merging with the chest panel",
+      "B: repaint the bright green waistcoat with the grey waistcoat colours used on C and shrink the large beige rectangular raised fist on the viewer right to half its current width with two 1 pixel vertical outline notches for fingers",
+      "C: repaint the lower six rows of the beer mug in the raised hand on the viewer left with golden brown glass pixels and keep white foam only in the top two rows adding a 1 pixel dark outline around the mug handle"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_mudlark_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 6,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 3,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "overall": 3.8,
+    "fixes": [
+      "A stick at viewer left running from the mid coat down to the boot is the same mid brown as the coat and disappears, so recolour its 2 pixel wide column to the one dark outline colour and keep 1 pixel of light brown on its viewer right edge to separate the stick from the coat and left leg",
+      "B pale bag hanging at viewer left below the grey hand down toward the left turquoise shoe has no outline against the brown poncho, so trace its 4 pixel wide vertical body with 1 pixel of dark brown and fill it with the grey already used in the beard to reduce its colour count and make the bag read as a separate pulled object",
+      "C bag at the lower viewer right corner is mustard brown identical to the coat and merges into the grey trousers, so add a 1 pixel dark outline around the bag perimeter and change its light spots to the grey trouser colour so the bag forms a separate hip silhouette"
+    ],
+    "all_fixes": [
+      "A stick at viewer left running from the mid coat down to the boot is the same mid brown as the coat and disappears, so recolour its 2 pixel wide column to the one dark outline colour and keep 1 pixel of light brown on its viewer right edge to separate the stick from the coat and left leg",
+      "B pale bag hanging at viewer left below the grey hand down toward the left turquoise shoe has no outline against the brown poncho, so trace its 4 pixel wide vertical body with 1 pixel of dark brown and fill it with the grey already used in the beard to reduce its colour count and make the bag read as a separate pulled object",
+      "C bag at the lower viewer right corner is mustard brown identical to the coat and merges into the grey trousers, so add a 1 pixel dark outline around the bag perimeter and change its light spots to the grey trouser colour so the bag forms a separate hip silhouette",
+      "A coat speckles: delete the pale grey single pixels scattered over the chest and coat skirt and fill those pixels with the main coat brown so the coat forms one solid readable mass instead of noise",
+      "B pale beige shape hanging from the viewer left hand to the left boot: recolour those pixels to dark brown and insert a one pixel transparent gap between them and the teal trouser leg so the hand prop and leg separate",
+      "C coat skirt and boots: trace the outer edge of the mustard coat skirt and the brown boots with one pixel of the darkest NES brown so the mustard shape separates from the dark blue backdrop",
+      "A face under the brown cap is a solid light grey block about 6 pixels wide with no nose or mouth separation, replace the grey fill with the peach skin tone used on B face and add two single black eye pixels two pixels apart plus one dark outline pixel below the chin",
+      "B pale sack in the right hand on the viewer left hangs against the teal trouser leg and its bottom edge is pale tan on teal with no outline, change the leftmost and bottommost sack pixels to the dark brown outline colour to close the sack shape",
+      "C small pink hand cluster on the front of the mustard coat at waist height left of the grey scarf reads as a pink hole, change those pink pixels to dark brown outline pixels and add two peach skin pixels one pixel left of the scarf edge to form a separated hand"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_pompey_fan_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 1,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 4.2,
+    "fixes": [
+      "A cap brim covering A forehead eyes shorten the left brim by 3 pixels and move both A eyes down by 2 pixels into the cream face area clear of the dark blue cap shadow",
+      "B newspaper across B waist trim 4 pixels from the right edge of the B newspaper and insert a 1 pixel brown outline column under the newspaper bottom edge to separate the paper from the dark teal shorts and reveal the hand at the lower left corner of the paper",
+      "C brown spiky hair add 4 mid brown highlight pixels in a zigzag across the top spikes of C hair and keep a 1 pixel brown outline row between those hair pixels and the pale forehead so the hair spikes read separately from the outline"
+    ],
+    "all_fixes": [
+      "A cap brim covering A forehead eyes shorten the left brim by 3 pixels and move both A eyes down by 2 pixels into the cream face area clear of the dark blue cap shadow",
+      "B newspaper across B waist trim 4 pixels from the right edge of the B newspaper and insert a 1 pixel brown outline column under the newspaper bottom edge to separate the paper from the dark teal shorts and reveal the hand at the lower left corner of the paper",
+      "C brown spiky hair add 4 mid brown highlight pixels in a zigzag across the top spikes of C hair and keep a 1 pixel brown outline row between those hair pixels and the pale forehead so the hair spikes read separately from the outline",
+      "A cap front panel light blue marks touch the mid blue cap fill with no dark separator and the emblem reads as a smudge so delete the 2 light blue pixels on the upper right and set 1 black NES dark pixel between the emblem and the cap edge",
+      "B cap is one flat teal fill across the whole top and matches the teal shirt below with zero highlight pixels so replace the 4 pixels on the upper left curve of the B cap with the bright blue used on the A shirt sleeve",
+      "C left side brown spiky hair uses the same brown as the outline and the cheek and ear edge vanish into the hair so recolour the 3 outline pixels immediately beside the left cheek in black NES dark to restore the face separation",
+      "A the large cream newspaper on the viewer left covering the torso touches the pale cheek with no dark separation so shift its top right corner 2 pixels left and add a 1 pixel dark outline column down its right edge",
+      "B the small tan rolled paper at the viewer left hand below the grey newspaper is only 2 pixels wide and merges with the dark shorts so widen it to 4 pixels and add a 1 pixel dark outline pixel between it and the shorts",
+      "C the brown messy hair at the top and on the viewer right side uses the same brown as its outline so the hair edge disappears against the dark blue backdrop so recolour the outline pixels around the hair to the darkest brown in the palette and keep the hair fill one shade lighter"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_saints_fan_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 4,
+    "fixes": [
+      "B recolour the top 2 rows of B face from light grey to NES skin tan and add 2 dark outline pixels for B eyes set 2 pixels apart above the grey beard mass",
+      "A recolour the yellow horizontal stripes on A chest and A sleeves to NES red while keeping the white stripes and change A hair from mid brown to the dark outline colour",
+      "C add a 1 pixel dark outline column between the grey hip bag on the viewer left of C and the grey left trouser leg of C and recolour that bag to NES white"
+    ],
+    "all_fixes": [
+      "B recolour the top 2 rows of B face from light grey to NES skin tan and add 2 dark outline pixels for B eyes set 2 pixels apart above the grey beard mass",
+      "A recolour the yellow horizontal stripes on A chest and A sleeves to NES red while keeping the white stripes and change A hair from mid brown to the dark outline colour",
+      "C add a 1 pixel dark outline column between the grey hip bag on the viewer left of C and the grey left trouser leg of C and recolour that bag to NES white",
+      "B pipe stem to the right of the mouth is pale grey and merges with the beard so recolour its 4 pixels to black outline and keep only the final pixel white",
+      "A face has no visible eyes above the brown moustache so add 2 black pixels for eyes on the pale face row 1 pixel above the moustache",
+      "C grey bag in the left hand at the viewer left hip matches the trousers so recolour its bottom 3 pixels to black outline to separate bag from leg",
+      "A the two dark brown boots form one solid block with no gap between the legs so change the centre bottom pixel between them to transparent and split the block into two separate boots",
+      "B the pipe stem extending right from the mouth is drawn in light grey with no dark outline and disappears against the dark blue backdrop so recolour its 4 stem pixels to dark brown and keep 1 light grey pixel along the top as a highlight",
+      "C the grey bag hanging from the hand on the viewer left is the same grey as the trousers and touches the trouser leg with no gap so recolour the 2 bag pixels touching the leg to dark brown outline colour and shrink the bag by 1 pixel on that side"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_solent_student_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 2,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 5,
+    "fixes": [
+      "A the teal trousers on both legs change every teal pixel to the flat grey used for the trousers on C because teal is the only cool colour in the row and it blends into the dark blue backdrop",
+      "B the red pixel patch over the winking eye and the red marks on the grey bag in the right hand remove the red pixels and redraw the eye as a single black pixel and the bag marks in dark grey because the red reads as a wound at battle size",
+      "C the white design on the front of the light grey tote bag in the right hand replace its white pixels with dark grey pixels because white on light grey is illegible when the sprite is scaled to NES size"
+    ],
+    "all_fixes": [
+      "A the teal trousers on both legs change every teal pixel to the flat grey used for the trousers on C because teal is the only cool colour in the row and it blends into the dark blue backdrop",
+      "B the red pixel patch over the winking eye and the red marks on the grey bag in the right hand remove the red pixels and redraw the eye as a single black pixel and the bag marks in dark grey because the red reads as a wound at battle size",
+      "C the white design on the front of the light grey tote bag in the right hand replace its white pixels with dark grey pixels because white on light grey is illegible when the sprite is scaled to NES size",
+      "A the teal pixels forming the full trouser block below the orange hoodie hem and above the red shoes should be recoloured to the charcoal grey trousers in B and C so A matches the set palette and no longer introduces a unique teal",
+      "B the orange cap crown directly above the winking eye and forehead should be recoloured to the red used in the A cap with a single dark brown pixel row preserved between cap and skin so the head separates from the orange hoodie",
+      "C the pale grey tote held low at viewer left with white pixels forming a face like mark should have those white pixels changed to dark grey and the white hand cluster above the tote rim reduced to two skin pixels so the bag reads as a bag not a second head",
+      "A change the teal pixels covering both trouser legs to the medium grey pixels used on B and C trousers and change the red pixels on the shoe uppers to the orange brown pixels used on the A hoodie.",
+      "B replace the horizontal orange pixels crossing the face below the cap brim with skin tone pixels and place two dark outline pixels as a closed eyelid over the eye on the viewer right side.",
+      "C replace the two black square pixels on the front of the shopping bag with medium grey pixels and add a dark outline pixel border along the bag top edge so the bag reads as cloth not a face."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_soton_student_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 6,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 5,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 0
+    },
+    "overall": 4.6,
+    "fixes": [
+      "B add two 1 pixel dark brown eyes and a 2 pixel mouth line on the blank pale face below the fringe because currently no facial pixels are visible",
+      "A recolour the beige trouser pixels below the teal blazer hem to the mid grey used for B and C trousers and keep the left tote bag beige so the legs stop matching the bag",
+      "C add a 2 pixel pale skin hand overlapping the top edge of the beige bag at the right hip and a 1 pixel dark outline between that bag and the grey trouser leg below it"
+    ],
+    "all_fixes": [
+      "B add two 1 pixel dark brown eyes and a 2 pixel mouth line on the blank pale face below the fringe because currently no facial pixels are visible",
+      "A recolour the beige trouser pixels below the teal blazer hem to the mid grey used for B and C trousers and keep the left tote bag beige so the legs stop matching the bag",
+      "C add a 2 pixel pale skin hand overlapping the top edge of the beige bag at the right hip and a 1 pixel dark outline between that bag and the grey trouser leg below it",
+      "Sprite A: repaint the two full length beige leg columns below the blazer hem in the mid grey used for Sprite B trousers, leaving only the top 2 skin pixels visible, to remove the unmatched shorts colour and unify the leg silhouette across A B and C.",
+      "Sprite C: delete the pale grey 1 pixel diagonal strap across the chest and the pale grey eye pixels, filling the strap pixels with the teal blazer base colour and setting both eyes to the dark brown 1 pixel eyes used in Sprite B.",
+      "Sprite B: replace the bottom row of brown pixels on both shoes with the darkest brown palette colour and keep only the upper toe pixel in light brown, so the shoes separate from the dark blue backdrop and from the grey trouser hem.",
+      "B blank pale face has zero eye or mouth pixels between hair and blazer collar, add two single dark brown eye pixels on the second row of the face and a single dark brown mouth pixel two rows below to restore readability at NES size",
+      "A beige shoulder bag on the viewer left and the beige trousers directly below the teal blazer use almost identical light tan pixels and merge into one vertical block, recolour the trouser pixels to the flat NES grey used for B trousers while leaving the bag light tan",
+      "C light grey diagonal messenger strap across the teal blazer breaks into isolated pixels at the chest centre and the bag on viewer right, redraw it as a continuous single pixel diagonal from the shoulder opposite the bag to the top corner of the bag on viewer right"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_sotonian_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 6,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 7,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 4.4,
+    "fixes": [
+      "Sprite A replace the mustard brown outline block that runs 2 pixels wide down the left edge of the lavender jacket and the left trouser leg with a single pixel column in the dark outline colour and remove the separate tan shoe tone at the feet",
+      "Sprite B recolour the hot pink face pixels under the cap brim to the pale beige skin tone used on Sprite A and recolour the lavender shoe pixels at the bottom of both feet to dark grey",
+      "Sprite C insert a 1 pixel vertical line of dark outline colour between the legs through the solid cyan trousers from hip to ankle and add a dark outline pixel separating each hand from the jacket sides"
+    ],
+    "all_fixes": [
+      "Sprite A replace the mustard brown outline block that runs 2 pixels wide down the left edge of the lavender jacket and the left trouser leg with a single pixel column in the dark outline colour and remove the separate tan shoe tone at the feet",
+      "Sprite B recolour the hot pink face pixels under the cap brim to the pale beige skin tone used on Sprite A and recolour the lavender shoe pixels at the bottom of both feet to dark grey",
+      "Sprite C insert a 1 pixel vertical line of dark outline colour between the legs through the solid cyan trousers from hip to ankle and add a dark outline pixel separating each hand from the jacket sides",
+      "B pink face pixels on both cheeks and chin replace with one flat NES skin colour keeping only two single black eye pixels and a two pixel mouth line and delete the pink shading",
+      "C teal outline pixels along the outer edge of the right leg and right shoe replace with the same single dark NES outline colour used around the cap so the cyan leg separates from the dark blue backdrop at NES scale",
+      "A tan shoe ovals under both legs replace with the dark outline colour and one tracksuit shade only to remove the extra fourth colour and add one transparent pixel gap between the two shoe fronts",
+      "C face and ears use pale grey skin pixels that read as undead against the cyan cap and jacket, recolour the face block to the warm peach skin tone used on A and make both eyes solid 2 pixel black squares",
+      "A cap brim merges into the hair and forehead because the brim row uses the same periwinkle as the jacket, insert a continuous 1 pixel dark navy row across the full 8 pixel brim width under the cap crown",
+      "B shoes are blue purple and merge with the cyan trouser hems and brown outline at the toe, recolour the top 4 pixels of each shoe to cream beige and add a 1 pixel black sole row under each shoe"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_spoons_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 3,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 0,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 3,
+    "fixes": [
+      "B left hand white mug blob replace the solid white pixels with one spoon in NES light grey using a 3 by 3 pixel oval bowl and a 1 pixel wide handle and a 1 pixel black outline on the left edge so it separates from the pale hand and orange sleeve",
+      "B right hand brown oval recolour the oval from hair brown to NES mid grey matching the shorts and add a 1 pixel black outline around its rightmost pixels so it separates from the dark brown platform and the dark blue backdrop",
+      "B centre face eyes change the two pale grey eye pixels to NES black pixels 1 pixel wide and 2 pixels tall and add a 1 pixel black mouth pixel 3 pixels below them"
+    ],
+    "all_fixes": [
+      "B left hand white mug blob replace the solid white pixels with one spoon in NES light grey using a 3 by 3 pixel oval bowl and a 1 pixel wide handle and a 1 pixel black outline on the left edge so it separates from the pale hand and orange sleeve",
+      "B right hand brown oval recolour the oval from hair brown to NES mid grey matching the shorts and add a 1 pixel black outline around its rightmost pixels so it separates from the dark brown platform and the dark blue backdrop",
+      "B centre face eyes change the two pale grey eye pixels to NES black pixels 1 pixel wide and 2 pixels tall and add a 1 pixel black mouth pixel 3 pixels below them",
+      "B right hand brown held shape on viewer right merges with brown hair colour so recolor its 3 pixels touching the orange sleeve to the dark outline colour and move the shape 1 pixel right to create a 1 pixel transparent gap",
+      "B bench brown block has 4 pixel orange ticks on its top left and top right edges that read as stray pixels so recolor both ticks to the bench brown and add a 1 pixel dark outline along the bench top edge under the shorts",
+      "B eyes are 1 pixel pale blue dots on pale skin with no contrast so recolor both eye pixels to dark outline colour",
+      "Recolour the brown object in B left hand at viewer right from bench brown to light grey and add a 1 pixel dark outline around its outer edge so it separates from the bench top row directly below it.",
+      "Change the two 1 pixel pale grey eye dots in B face to 2 pixel wide very dark pixels with 1 pixel of skin between them and add a 1 pixel dark line under the brown fringe to separate hair from forehead skin.",
+      "Replace the three orange pixels on the top left edge of B bench and the one orange pixel on its top right edge with the bench brown fill and replace the single orange pixel on the grey shorts with grey so orange is limited to the shirt."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_warden_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 7,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 4,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 4,
+    "fixes": [
+      "C face interior uses the same brown as the C outline hair and boots so the C nose chin and open mouth vanish, replace the C face pixels with the peach skin colour used on B and keep a 1 pixel brown border only around the face edge",
+      "A legs and boots form one solid teal block with brown only under the feet and no dark outline against the dark blue backdrop, add a 1 pixel dark outline down the centre gap between the A legs and around the outer edge of the A boots",
+      "B device in the low right hand is a solid grey lump with no screen pixels and merges into the B torso, add a 2 by 2 pixel dark screen and a 1 pixel pale highlight inside the B device so the held object reads separately from the uniform"
+    ],
+    "all_fixes": [
+      "C face interior uses the same brown as the C outline hair and boots so the C nose chin and open mouth vanish, replace the C face pixels with the peach skin colour used on B and keep a 1 pixel brown border only around the face edge",
+      "A legs and boots form one solid teal block with brown only under the feet and no dark outline against the dark blue backdrop, add a 1 pixel dark outline down the centre gap between the A legs and around the outer edge of the A boots",
+      "B device in the low right hand is a solid grey lump with no screen pixels and merges into the B torso, add a 2 by 2 pixel dark screen and a 1 pixel pale highlight inside the B device so the held object reads separately from the uniform",
+      "A leg block with no centre split should have a 1 pixel wide dark outline column carved down the middle for 6 pixels and a 2 pixel gap between the feet",
+      "B device in the hand on the viewer left at waist level should have its top grey pixels changed to white NES palette pixels and a 1 pixel dark outline added along its top edge",
+      "C chin and lower face should have the bottom 3 brown and grey pixels replaced with the skin tone used on B face and a single 1 pixel dark mouth line added",
+      "A recolor the outermost pixel column of both trouser legs and the shoe row to the darkest NES palette colour so the teal legs separate from the dark blue backdrop at the bottom edge.",
+      "B replace the two pixel wide brown outline around the left arm, right hip and boots with a single pixel darkest colour outline and recolor boot pixels to dark teal leaving only the hair brown.",
+      "C recolor the brown chin and cheek pixels to the pale skin colour used on B face and add one dark mouth pixel in the centre of the face so the face reads as skin not as part of the brown outline."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_wi_lady_sheet.png",
+    "rubric": "sprite",
+    "votes": 5,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 3,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 3,
+    "fixes": [
+      "A replace the pink blobs in the centre of the face with the dark outline colour as two vertical 2 pixel eye strips and a 3 pixel mouth line, keeping pink only for skin",
+      "B change the light grey glove pixels on both sides below the orange belt to the dark outline colour with one light grey highlight pixel on each glove so the hands stop merging into the trousers",
+      "C remove the beige and black 1 pixel checker from the trousers and fill them with solid mid grey plus a 1 pixel dark centre line between the legs, leaving the beige pixels only on the small handbag at the centre of the torso"
+    ],
+    "all_fixes": [
+      "A replace the pink blobs in the centre of the face with the dark outline colour as two vertical 2 pixel eye strips and a 3 pixel mouth line, keeping pink only for skin",
+      "B change the light grey glove pixels on both sides below the orange belt to the dark outline colour with one light grey highlight pixel on each glove so the hands stop merging into the trousers",
+      "C remove the beige and black 1 pixel checker from the trousers and fill them with solid mid grey plus a 1 pixel dark centre line between the legs, leaving the beige pixels only on the small handbag at the centre of the torso",
+      "A solid teal skirt block below the grey jacket replace every teal pixel with the dark grey used in B trousers and add one vertical outline colour pixel column in the centre of the skirt to separate the legs",
+      "B orange waist band with dark dotted pixels replace the full orange row with three outline colour pixels centred under the jacket hem and fill the remaining waist pixels with the pale grey used on B shoulders so the band reads as shadow not a tray",
+      "C check pattern on both trousers remove all dark check pixels below the clasped hands and fill the lower trousers with the same mid grey as the hooded top leaving one outline colour pixel column between the legs",
+      "A pink nose blob covering the centre of the face shrink it to 2 pixels wide centred under the eyes and recolour the removed pink pixels to the pale skin colour used on the left cheek so the glasses line and eyes show",
+      "B orange waist band with dark dots add a 1 pixel dark outline row along its top edge and bottom edge and change the 4 dark dots to the brown outline colour used on the boots so the band separates from the grey top and grey trousers",
+      "C checkered trousers below the grey top hem replace every second light grey check pixel with solid mid grey so the legs read as two shapes against the brown boots instead of a noisy grid"
+    ]
+  }
+]

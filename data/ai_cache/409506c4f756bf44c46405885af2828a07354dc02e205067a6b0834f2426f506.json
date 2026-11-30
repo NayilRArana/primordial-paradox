@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "409506c4f756bf44c46405885af2828a07354dc02e205067a6b0834f2426f506",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:55Z",
+  "request": {
+    "image_bytes": 1400,
+    "image_sha256": "6c744d8acc2b8fa732b053e545e4a24867bded19d69374850bbe29087a3595a3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b90f11b3809f6ca9:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In the third sprite from the left the solid black back hair block merges head and shoulders into one rectangle, remove the bottom two rows of black at the centre and replace them with two beige neck pixels and one white collar pixel row to separate head from body\nFIX 2: In the first sprite the white wrench held at its right side is invisible against the grey backdrop because its white pixels have no dark edge, recolour the outer column of the wrench to black outline pixels and add a one pixel black tip at its top end\nFIX 3: In the fifth sprite from the left the two blue leg pixels form one block with no stride gap, move the left blue leg one pixel left and the right blue leg one pixel right and insert a transparent pixel column between them",
+    "usage": {
+      "completion_tokens": 1159,
+      "completion_tokens_details": {
+        "reasoning_tokens": 952
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1624
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0452b3ce6156f13ba2eaf7959ebfd162de9c5dcde24f6af93e62f5503966c218",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:38Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:82043b86ecd24972:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 6\nFIX 1: B the solid brown torso and splayed legs read as one blob so carve a 2 pixel wide transparent notch between the legs and recolour the inner thigh pixels to the purple cape colour to split the silhouette\nFIX 2: C the pale grey gull shape on the top left of the head blends into the grey face pixels so recolour the gull beak and eye pixels to the dark outline colour and shift the gull 2 pixels left to separate it from the hair pixels\nFIX 3: A the brown guitar body held at the right hip is a featureless brown block so add a 1 pixel wide pale wood stripe along its lower edge and a 2 pixel dark sound hole in its centre to make the busker instrument readable",
+    "usage": {
+      "completion_tokens": 1350,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1145
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1909
+    }
+  }
+}

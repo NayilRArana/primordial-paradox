@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2bcb9db234ebd686b681406ed990d40395d2b7d46fb023373a75b23cfdd84e1b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:40Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e170439e13abca20:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A change the solid grey beard block below the nose to skin tone in the centre 4 pixels and add a 2 pixel dark mouth line so the mouth reads at 8 by 8 face size\nFIX 2: B change the cream fill of the clipboard in his left hand to medium grey and add a 2 pixel dark clip at its top centre to separate it from the cream vest and cream mug\nFIX 3: C add a 1 pixel wide dark outline column down the centre of the blue trousers for 6 pixels to split the legs and stop the brown boots reading as one solid bar",
+    "usage": {
+      "completion_tokens": 3356,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3180
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3907
+    }
+  }
+}

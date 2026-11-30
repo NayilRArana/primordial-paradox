@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1d98167a65853fb8b551966e6cc9aedc103ab8cfd9910c42787cc6c436ce2a7e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2b9ae4ca253a25b1:3749 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Muse Ember (`muse-ember-1.0`)\" : UNSUPPORTED\n2. \"Dialogue and pattern drafts, enemy and pedestrian copy, vision critique of sprites and screenshots\" : UNSUPPORTED\n3. \"tools/meta_client.py\" : OK-CITED\n4. \"plain text numbered lists (JSON requests failed; its English is stiff, so a person or Claude chooses and edits)\" : UNSUPPORTED\n5. \"Muse Image (`muse-image-1.0`)\" : UNSUPPORTED\n6. \"Concept art for sprites\" : UNSUPPORTED\n7. \"tools/meta_client.py image calls, then our quantiser\" : OK-CITED\n8. \"Gemini\" : UNSUPPORTED\n9. \"An independent second opinion on text and design\" : UNSUPPORTED\n10. \"tools/ai_client.py with PP_AI_BACKEND=gemini\" : OK-CITED\n11. \"it timed out, returned 503 or (on 2026-12-01) a quota error 429 on many attempts, so several lane reviews were never obtained\" : UNSUPPORTED\n12. \"Kaggle\" : UNSUPPORTED\n13. \"GPU notebooks for batch image candidates and segmentation\" : UNSUPPORTED\n14. \"tools/kaggle_r7.py, tools/kaggle/\" : OK-CITED\n15. \"no log I read records a Kaggle run inside the Ember window, so treat its role there as available but unproven\" : UNSUPPORTED\n16. \"Pine (cloud Linux sandbox)\" : UNSUPPORTED\n17. \"The Python test suite, sharded\" : OK-CITED\n18. \"tools/run_tests.py drives it through a pine_offload.py that lives in the author's workspace, not in this repo\" : UNSUPPORTED\n19. \"Claude\" : UNSUPPORTED\n20. \"Coordinator: plans, reviews, integrates and writes what Ember cannot\" : UNSUPPORTED\n21. \"Hermes\" : UNSUPPORTED\n22. \"A set of cheap worker agents the project used earlier; unavailable now (out of credits), so the Claude subagents did that work\" : UNSUPPORTED\n23. \"Draft with Ember first\" : UNSUPPORTED\n24. \"Run tests on Pine, rather than locally\" : OK-CITED\n25. \"Batch art through Muse Image or Kaggle\" : UNSUPPORTED\n26. \"Ask Gemini for a second opinion, with short prompts\" : UNSUPPORTED\n27. \"Log every node call in knowledge/polish_*_log_*.md\" : OK-CITED",
+    "usage": {
+      "completion_tokens": 1902,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1360
+      },
+      "prompt_tokens": 1088,
+      "prompt_tokens_details": {
+        "cached_tokens": 486
+      },
+      "total_tokens": 2990
+    }
+  }
+}

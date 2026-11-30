@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "33e72350734de66a14419f0cc234a4a9d75a7df085d7c1f8e5ac37862335fd6c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9361049289fa9b23:566 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Offer it. Enemy goes High. No questions asked.\n2. One bite and they are High. Best not to ask.\n3. Third floor kitchen special. Enemy ends up High.\n4. Looks like cake. Acts very suspicious indeed.\n5. Student made. Enemy High. Do not ask more.",
+    "usage": {
+      "completion_tokens": 309,
+      "completion_tokens_details": {
+        "reasoning_tokens": 237
+      },
+      "prompt_tokens": 148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 457
+    }
+  }
+}

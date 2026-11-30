@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a8977346b0d036186f67370416dabe026514636271744eec88e584274da6a1df",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:04af477be5a175bd:1495 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask of her cakes. / * She lists plum and jam. / * One tart is from July.\n2. * You ask of the village. / * She says it is tidy. / * She offers shortbread.\n3. * You ask of the fair. / * She nods at your coat. / * She marks your name.\n4. * You ask of the hall. / * She says mind the step. / * She pours you weak tea.\n5. * You ask of her tin. / * She taps it twice. / * Shortbread smells of salt.",
+    "usage": {
+      "completion_tokens": 460,
+      "completion_tokens_details": {
+        "reasoning_tokens": 327
+      },
+      "prompt_tokens": 400,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 860
+    }
+  }
+}

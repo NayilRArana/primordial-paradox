@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "71587424de0e9dff5a2523c15504d3d5d9bab4611230518746e17adcec18ab64",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8b39de7d93f380d2:1128 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 heard you started some, dry and direct\n2. 6 specific Southampton quay, wary tone\n3. 2 smells the quay, matches prior scraps\nBEST: 1",
+    "usage": {
+      "completion_tokens": 397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 346
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 710
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "949bffefb0ee93637fb8f23ed1a21cb79e0f98fd9f58b3a94f75aeb15523ac31",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:513396919a4c5405:1547 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Handler steps back. / * \"Hands visible, mate.\" / * Dog growls, low.\n2. * He heard the noise. / * \"Not one step closer.\" / * Lead held very tight.\n3. * Dog watches your fists. / * Handler: \"Calm it, sir.\" / * Nobody moves at all.\n4. * He flags your bruises. / * \"Evening, trouble.\" / * Dog sits. Alert. Ready.\n5. * The dog smells blood. / * Handler keeps distance. / * \"Stay there, please.\"",
+    "usage": {
+      "completion_tokens": 547,
+      "completion_tokens_details": {
+        "reasoning_tokens": 417
+      },
+      "prompt_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 954
+    }
+  }
+}

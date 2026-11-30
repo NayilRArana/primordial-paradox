@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4b722ead00e3917b3212adbec846cbb7c0af0f978c199b297b049ecc6590f6bc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:36Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:fc3cb22319d95193:948 chars>"
+  },
+  "response": {
+    "text": "1. BEST: C, red jacket separates cleanly from the dark blue backdrop.\n2. Darken the cap outline on top; the grey blends into the background at small size.\n3. Shrink the eyes by one pixel each; they blur together into a single smudge.\n4. Give the tote bag a white strap pixel so it reads as a bag, not a grey box.\n5. Widen the feet by one pixel each side so the legs do not look like sticks.\n6. Add a two pixel highlight to the left shoulder to break up the flat red torso.",
+    "usage": {
+      "completion_tokens": 227,
+      "completion_tokens_details": {
+        "reasoning_tokens": 100
+      },
+      "prompt_tokens": 427,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 654
+    }
+  }
+}

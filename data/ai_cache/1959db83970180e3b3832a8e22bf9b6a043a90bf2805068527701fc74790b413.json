@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1959db83970180e3b3832a8e22bf9b6a043a90bf2805068527701fc74790b413",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:47:51Z",
+  "request": {
+    "image_bytes": 2443,
+    "image_sha256": "3cd31ef7c414a41114ad2fd6dfa791cea581051b5af9a26cc594d77fc2731083",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 3\nFIX 1: The five upper black rectangles in the left window read as solid blobs at 256 wide, add a one pixel light grey highlight at the top left corner of each rectangle and a one pixel white dot in its centre\nFIX 2: The ladder on the lower right edge uses the same mid yellow as the deck planks behind it and disappears into the background, recolour its two vertical rails and its rungs to the dark brown outline colour and leave transparent gaps between rungs\nFIX 3: The bright yellow outlined planter in the bottom centre has a flat dark brown interior that reads as a hole in the deck, fill that interior with the deck base yellow and add a one pixel dark brown outline around its top and side edges",
+    "usage": {
+      "completion_tokens": 1133,
+      "completion_tokens_details": {
+        "reasoning_tokens": 929
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1562
+    }
+  }
+}

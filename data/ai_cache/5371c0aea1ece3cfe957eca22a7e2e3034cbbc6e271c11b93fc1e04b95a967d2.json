@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5371c0aea1ece3cfe957eca22a7e2e3034cbbc6e271c11b93fc1e04b95a967d2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0f7b88ecaf82b596:1519 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about the match. / * He hushes you fast. / * He guards his scarf.\n2. * You ask for his ticket. / * He pats the wet ferry. / * He mumbles go home now.\n3. * You ask about Portsmouth. / * He winces at the name. / * He clutches his scarf.\n4. * You ask if he is ok. / * He checks his phone. / * He awaits the late boat.\n5. * You offer him warm chips. / * He takes one by one. / * He whispers play up soon.",
+    "usage": {
+      "completion_tokens": 520,
+      "completion_tokens_details": {
+        "reasoning_tokens": 382
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 928
+    }
+  }
+}

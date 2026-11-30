@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1c0cde1db2e33e8fb2b5dc888db9b216d222b570177e9030995e9b3f9cef0612",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:962648ac8df755da:1526 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Busker by Bargate arch / * Wants lunchtime coin toss / * Fears gulls and drizzle\n2. * Guitar man in wet cape / * Wants encores, loose change / * Fears wet strings, gulls\n3. * Old busker, cheerful lad / * Wants tea money, not pity / * Fears seagulls and rain\n4. * Cape busker, sings softly / * Wants quiet early crowds / * Fears loud gulls, drizzle\n5. * Busker with battered hat / * Wants coins for chips / * Fears rain on strings",
+    "usage": {
+      "completion_tokens": 1143,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1002
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1540
+    }
+  }
+}

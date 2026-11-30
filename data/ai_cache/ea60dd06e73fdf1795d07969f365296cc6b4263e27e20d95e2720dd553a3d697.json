@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ea60dd06e73fdf1795d07969f365296cc6b4263e27e20d95e2720dd553a3d697",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:49Z",
+  "request": {
+    "image_bytes": 1383,
+    "image_sha256": "63048ce6002383f59c2ebc9164a2d50c2a326a8e73eb7eefe7e9347639a6fa74",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:216285bb95f0341e:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: On the leftmost sprite change the solid blue head block and its two white square eyes to a pale skin face with two 1 pixel black eyes and a 1 pixel dark outline around the head so the face reads at 1x size\nFIX 2: On the third and fourth sprites in the centre change the merged white torso and blue leg blob by adding a separate skin tone head palette and a dark brown belt row across the white torso then two separated blue trouser legs\nFIX 3: On the rightmost sprite change the thin white vertical staff on its right edge to pale yellow with a 1 pixel dark outline and add a 2 pixel white hand grip at mid height so the held item separates from the blue body",
+    "usage": {
+      "completion_tokens": 1406,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1207
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1871
+    }
+  }
+}

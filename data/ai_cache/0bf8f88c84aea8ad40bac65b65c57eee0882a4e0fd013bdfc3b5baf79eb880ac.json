@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0bf8f88c84aea8ad40bac65b65c57eee0882a4e0fd013bdfc3b5baf79eb880ac",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:35dfb3924c750f9f:1100 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 laughs too loud, grips her tin\n2. 5 eyes the cake, jam first\n3. 4 pats her skirt, says she is fine\nBEST: 3",
+    "usage": {
+      "completion_tokens": 595,
+      "completion_tokens_details": {
+        "reasoning_tokens": 545
+      },
+      "prompt_tokens": 309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 904
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "90335201dc8a188418fde5b4bbb9e813e75e0a11d9badd9a1b655ded2bac4eb3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5a29c390b52e3349:1571 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * She saw the last scrap / * She guards her cake tin / * She fears sponge on floor\n2. * She heard about your fists / * She wants a quiet tea meet / * She fears a dropped sponge\n3. * WI lady eyes you warily / * She wants cake talk only / * She fears crumbs on ground\n4. * She holds her tin up tight / * She wants no more scraps / * She fears your hard kicks\n5. * She backed off by a wall / * She wants fair tea chat / * She fears sponge dropping",
+    "usage": {
+      "completion_tokens": 556,
+      "completion_tokens_details": {
+        "reasoning_tokens": 428
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 969
+    }
+  }
+}

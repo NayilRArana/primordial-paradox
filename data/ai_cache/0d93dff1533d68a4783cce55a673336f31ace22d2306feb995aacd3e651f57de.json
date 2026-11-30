@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0d93dff1533d68a4783cce55a673336f31ace22d2306feb995aacd3e651f57de",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e1fdcde0195524fb:1098 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 kills the fryer, specific and quiet street\n2. 3 gull and hot oil, very Southampton\n3. 2 clean and whole sentences\nBEST: 5",
+    "usage": {
+      "completion_tokens": 328,
+      "completion_tokens_details": {
+        "reasoning_tokens": 279
+      },
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 635
+    }
+  }
+}

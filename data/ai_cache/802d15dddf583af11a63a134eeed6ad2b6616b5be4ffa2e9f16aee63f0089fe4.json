@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "802d15dddf583af11a63a134eeed6ad2b6616b5be4ffa2e9f16aee63f0089fe4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c762eaeb3550e03b:1135 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best match for bodies, shake, and Saints scarf\n2. 1 clean football reference and scared flask habit\n3. 3 clean dry British habits, less Saints-specific\nBEST: 6",
+    "usage": {
+      "completion_tokens": 591,
+      "completion_tokens_details": {
+        "reasoning_tokens": 536
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 912
+    }
+  }
+}

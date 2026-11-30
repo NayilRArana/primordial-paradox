@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "272d7322bb71e8009f86c92bee0f3ab3a9ed3fca0a7799b97b5b34429645649c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:09Z",
+  "request": {
+    "image_bytes": 22119,
+    "image_sha256": "8c657808821c424996327129bdb9ba62fc630312a6310d3e6d6a68c020b6ffed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a93f8c9e5d96578a:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the MERCY and HEAT text block at the top right down 8 pixels onto the grey brick and delete the black censor bars slicing through MERCY and HEAT so both words render in full 8x8 white font with a one pixel black shadow and stay inside the 256 pixel width\nFIX 2: Replace the solid bright blue left and right panels flanking the central column with the dark blue backdrop colour and reduce the white speckles to one 2 pixel speck per 16x16 tile so the turquoise blob sprite on the right black ledge stops merging with the ground below it\nFIX 3: Recolour the two stacked blue sprites in the central red and mustard tile column by changing their bright blue outline to the single dark outline colour and their fill to off white with a 4 pixel dark blue eye cluster so they separate from the red tiles directly behind them",
+    "usage": {
+      "completion_tokens": 1494,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1266
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2602
+    }
+  }
+}

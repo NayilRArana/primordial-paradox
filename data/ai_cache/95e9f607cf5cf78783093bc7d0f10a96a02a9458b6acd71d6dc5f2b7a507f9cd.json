@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "95e9f607cf5cf78783093bc7d0f10a96a02a9458b6acd71d6dc5f2b7a507f9cd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:06Z",
+  "request": {
+    "image_bytes": 1127,
+    "image_sha256": "baf25d06f39c4dceee1a3550ad628c7168370d079af4fb56c092486446a56d8f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e6d21b1314f01f6f:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: Recolour the mid grey torso and sleeves of the first sprite to the darkest NES grey and replace the single white pixel at the centre of the second sprite chest with black so the upper body separates from the grey backdrop\nFIX 2: Add a one pixel black outline along the left and right edges of the white hair oval and grey shoulders of the fourth back facing sprite where it currently merges into the background\nFIX 3: In the seventh sprite move the front black leg pixels one pixel up and one pixel forward and add a second black eye pixel on its peach face to show a step and facing direction",
+    "usage": {
+      "completion_tokens": 1208,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1034
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1673
+    }
+  }
+}

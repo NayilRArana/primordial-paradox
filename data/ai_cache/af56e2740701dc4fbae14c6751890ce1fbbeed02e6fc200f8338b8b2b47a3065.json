@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "af56e2740701dc4fbae14c6751890ce1fbbeed02e6fc200f8338b8b2b47a3065",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:39Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:52d27f93e6065008:1446 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 7\nANIMATION_POTENTIAL: 8\nFIX 1: B the small fish held up on the viewer's left is a brown grey blob matching the sleeve so change its top two pixels to NES white and keep one dark pixel for the eye so it reads as a fish rather than a fist\nFIX 2: C the flat grey face has no visible eyes or mouth so add two single dark pixels for eyes spaced three pixels apart and a two pixel dark mouth below the centre pixel to match B expression level readability\nFIX 3: A the white cap blends into the white apron against the dark blue backdrop so add a one pixel light grey shading row under the cap brim and remove the white pixel at the centre top of the cap to separate hat from face",
+    "usage": {
+      "completion_tokens": 1389,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1195
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1948
+    }
+  }
+}

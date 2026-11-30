@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b4d50345af811ff06dcc95eb010292d08aa91709f482b9815664b235dd0f4ae7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a92bed6d5f16468f:1029 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 wary and chip-specific\n2. 1 fryer grip shows wariness\n3. 3 steam and lid fit the shop\nBEST: 6",
+    "usage": {
+      "completion_tokens": 304,
+      "completion_tokens_details": {
+        "reasoning_tokens": 260
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 594
+    }
+  }
+}

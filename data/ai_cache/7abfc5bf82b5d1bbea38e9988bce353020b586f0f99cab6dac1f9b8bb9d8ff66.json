@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7abfc5bf82b5d1bbea38e9988bce353020b586f0f99cab6dac1f9b8bb9d8ff66",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:30Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:919562d3bd024f8f:944 chars>"
+  },
+  "response": {
+    "text": "1. BEST: C, the yellow guitar reads instantly as a busker.\n2. Darken the outline around the right arm; it vanishes into the blue backdrop.\n3. Remove the stray grey pixels above the hat; they read as noise.\n4. Give the hat a two pixel highlight so the head separates from the torso coat.\n5. Make the feet wider and flatter so the sprite stands on the ground line.\n6. Shorten the cape sides by two pixels each so the legs read at small size.",
+    "usage": {
+      "completion_tokens": 347,
+      "completion_tokens_details": {
+        "reasoning_tokens": 233
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 772
+    }
+  }
+}

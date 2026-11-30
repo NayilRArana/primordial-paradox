@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e573348f9476e6e3f81a1113eb088021f49f615bd23c4bf20e4c4a1afb918704",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d8d86bf4c21a463:1051 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 tweaks sash, L plate dry humour\n2. 3 laughs loud nervous hide\n3. 1 bites lip scared habit\nBEST: 2",
+    "usage": {
+      "completion_tokens": 406,
+      "completion_tokens_details": {
+        "reasoning_tokens": 361
+      },
+      "prompt_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 689
+    }
+  }
+}

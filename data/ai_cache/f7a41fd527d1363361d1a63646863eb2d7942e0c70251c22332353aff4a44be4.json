@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f7a41fd527d1363361d1a63646863eb2d7942e0c70251c22332353aff4a44be4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3c228cd5f152ec1e:539 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Zander hurls it. Lightning settles the argument.\n2. A hurled bolt. Disagreement resolved by thunder.\n3. Ends arguments. Usually with a loud bang.\n4. Hurl lightning. No debate required afterwards.\n5. Thrown by Zander. A very final word indeed.",
+    "usage": {
+      "completion_tokens": 335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 263
+      },
+      "prompt_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 473
+    }
+  }
+}

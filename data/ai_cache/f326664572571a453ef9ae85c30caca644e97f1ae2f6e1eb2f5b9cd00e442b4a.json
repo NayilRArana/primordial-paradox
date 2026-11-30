@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f326664572571a453ef9ae85c30caca644e97f1ae2f6e1eb2f5b9cd00e442b4a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fc77b94e49003ce2:1079 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best match\n2. 4 busker-specific\n3. 2 clean and fitting\nBEST: 6",
+    "usage": {
+      "completion_tokens": 462,
+      "completion_tokens_details": {
+        "reasoning_tokens": 425
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 759
+    }
+  }
+}

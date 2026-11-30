@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9738f7bc985699e177c4e9cf1e1e4025a6185c1a881070b83584b9b4ed64da5f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c6d31c37436bdcfa:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 detector and wary step back\n2. 2 heard you hit folk\n3. 5 watches fists\nBEST: 3",
+    "usage": {
+      "completion_tokens": 621,
+      "completion_tokens_details": {
+        "reasoning_tokens": 580
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 925
+    }
+  }
+}

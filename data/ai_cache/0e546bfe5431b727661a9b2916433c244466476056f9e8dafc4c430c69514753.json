@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0e546bfe5431b727661a9b2916433c244466476056f9e8dafc4c430c69514753",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:06Z",
+  "request": {
+    "image_bytes": 13929,
+    "image_sha256": "7d206f57bd198a9d9003027a6e654c46db502b4ee4e5c8d2bec5fb5ba565e944",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 2\nFIX 1: Replace the bottom row of tan pixels on the central horizontal plank band with a continuous 1 pixel dark outline and add a 2 pixel dark shadow strip directly below it so the band stops reading as a flat floating rectangle.\nFIX 2: Recolour the grey floor tiles immediately south of the three small grey doors in the teal band above the plank band to the lightest grey in the palette for a 2 tile wide path two tiles south from each door and leave the grey tiles elsewhere unchanged.\nFIX 3: Change the identical solid gold crate tiles scattered in the upper left grey area and the lower centre grey area by removing the centre pale pixel from every second crate and replacing it with the dark outline colour so each crate stops being an exact copy.",
+    "usage": {
+      "completion_tokens": 1101,
+      "completion_tokens_details": {
+        "reasoning_tokens": 892
+      },
+      "prompt_tokens": 1249,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2350
+    }
+  }
+}

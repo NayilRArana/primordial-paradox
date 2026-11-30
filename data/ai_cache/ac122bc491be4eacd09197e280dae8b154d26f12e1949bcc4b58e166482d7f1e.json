@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ac122bc491be4eacd09197e280dae8b154d26f12e1949bcc4b58e166482d7f1e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:46Z",
+  "request": {
+    "image_bytes": 490417,
+    "image_sha256": "1cc8ca01d416d392aaa39466ae37bcae115b91cb73c2183d324dd0b99c9f9353",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4b5e60609abe2acc:853 chars>"
+  },
+  "response": {
+    "text": "1. A contact sheet of six Primordial Paradox screens showing the title save menu, a Zander versus Deck Rat battle, and a top-down dungeon room with water and wind.\n2. The top middle text \"* A rat ey\" is clipped at the right edge of the black box; shorten the line or add a second text row.\n3. In the top right and bottom right panels the MERCY and HEAT labels at the top are washed out against the grey brick; add a black outline or drop shadow behind them.\n4. The Deck Rat sprite is a large flat yellow blob that clashes with the detailed house palette and reads as a chicken; shrink it by two pixels and add a dark outline.\n5. In the bottom middle and bottom right dungeon panels there is a large empty blue water area with sparse dots; add wave tiles or rocks to reduce the flatness and guide the eye to the bridge.",
+    "usage": {
+      "completion_tokens": 251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 58
+      },
+      "prompt_tokens": 1351,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1602
+    }
+  }
+}

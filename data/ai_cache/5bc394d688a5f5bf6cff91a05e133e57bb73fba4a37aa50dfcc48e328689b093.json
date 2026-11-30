@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5bc394d688a5f5bf6cff91a05e133e57bb73fba4a37aa50dfcc48e328689b093",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:07Z",
+  "request": {
+    "image_bytes": 1216,
+    "image_sha256": "77f30fc97ec6338108a4c2f9ae1baf4d5ff0f5e042cad1771db7f694e8df8818",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:89202e91d603522a:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: Rework the white flat cap on all eight sailors by replacing its solid white top edge with light grey pixels and adding one dark outline pixel row beneath the brim so it separates from the black eye line on the peach face\nFIX 2: Remove the white horizontal chest band with the central black dot on each blue torso and replace those white pixels with the jacket blue so the crossed arms read as a single blue mass at 6x size\nFIX 3: Split the solid black leg block under each torso into two separate legs by clearing the centre column to the grey backdrop colour and moving the black foot pixels one pixel left on frames 2 4 6 and 8 and one pixel right on frames 3 5 and 7",
+    "usage": {
+      "completion_tokens": 1248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1046
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1713
+    }
+  }
+}

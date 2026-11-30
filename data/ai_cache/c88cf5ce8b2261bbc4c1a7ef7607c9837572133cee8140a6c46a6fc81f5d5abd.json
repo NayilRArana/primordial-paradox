@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c88cf5ce8b2261bbc4c1a7ef7607c9837572133cee8140a6c46a6fc81f5d5abd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Bident (weapon). Current description: Two prongs and a helm nobody can see.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Pointy end for stubborn sea monsters.\n2. Two sharp bits for poking trouble.\n3. Farming tool with heroic ambitions.\n4. A fork fit for a very serious fight.",
+    "usage": {
+      "completion_tokens": 200,
+      "completion_tokens_details": {
+        "reasoning_tokens": 152
+      },
+      "prompt_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 313
+    }
+  }
+}

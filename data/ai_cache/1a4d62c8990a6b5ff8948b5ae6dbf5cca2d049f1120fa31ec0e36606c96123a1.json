@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1a4d62c8990a6b5ff8948b5ae6dbf5cca2d049f1120fa31ec0e36606c96123a1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:53Z",
+  "request": {
+    "image_bytes": 18780,
+    "image_sha256": "c73155a0dd2e6aa77f5e56b89fa6430b3dabe34456addc2393eec1d7e9fa2741",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:879e4ca18502c791:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the top right HEAT text and the small blue figure beside it down by 8 pixels and left by 24 pixels so the figure head is fully inside the play area and the text sits on the 8 pixel grid away from the window frame.\nFIX 2: Delete the stray partial white letters visible along the extreme left edge and crop the white Primordial Paradox title bar and the clipped blue and gold strip at the very bottom so the view is exactly the 256 by 240 game screen.\nFIX 3: Move the red roofed house on the upper right left by 16 pixels so its rightmost window and orange door are fully visible instead of being cut by the right edge, and replace the saturated bright blue water pixels at bottom with the darker NES blue used for the central blue character outline.",
+    "usage": {
+      "completion_tokens": 1355,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1143
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2464
+    }
+  }
+}

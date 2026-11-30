@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fb24e68c86b0b57e27d93bcf4da28896e2d043026e9029dfac01ec3b4eda317b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:37d631ad407cecb2:1053 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 clean offer\n2. 2 vinegar gag\n3. 3 sea salt\nBEST: 4",
+    "usage": {
+      "completion_tokens": 547,
+      "completion_tokens_details": {
+        "reasoning_tokens": 512
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 852
+    }
+  }
+}

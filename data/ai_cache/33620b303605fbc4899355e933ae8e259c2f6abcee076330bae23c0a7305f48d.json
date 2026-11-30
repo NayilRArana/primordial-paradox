@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "33620b303605fbc4899355e933ae8e259c2f6abcee076330bae23c0a7305f48d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:00Z",
+  "request": {
+    "image_bytes": 20388,
+    "image_sha256": "f0bbb6cce8f2818046a257cd9748d2866b3b594c00818500c4f0c27f751cbbd2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:02dc9f544046601c:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the clipped letter fragments at x 0 down the left edge fully inside the playfield at x 8 or delete them, because only the right halves of the glyphs are visible\nFIX 2: Redraw the solid blue figure standing on the central orange door step with skin tone pixels for the head, black outline pixels and separate leg pixels, because the current blue block merges with the awning and reads as a rectangle\nFIX 3: Delete the stranded cream rectangle with two orange vent panels in the lower left corner or attach it flush to the south wall of the main building, because it sits alone on the cobbles and breaks the ground plane",
+    "usage": {
+      "completion_tokens": 1426,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1244
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2535
+    }
+  }
+}

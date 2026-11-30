@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dd294991fbbfe2b66487110261807fa35708c953791e2cc69e87a4cbad325cbb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3562a950c26aa543:1594 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He counts tiles aloud. / * He wants home by six. / * He fears the tea spill.\n2. * He sips cold tea slow. / * He wants a tidy site. / * He fears wonky grout lines.\n3. * He wipes his hands hard. / * He wants shift done soon. / * He fears loud silence.\n4. * He hums off key low. / * He wants a calm morning. / * He fears blood on tiles.\n5. * He checks his phone twice. / * He wants tea made fresh. / * He fears the foreman call.",
+    "usage": {
+      "completion_tokens": 347,
+      "completion_tokens_details": {
+        "reasoning_tokens": 209
+      },
+      "prompt_tokens": 421,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 768
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fa53b6ae3960e4a9f0abd160f6eda89faf52fa2cb96e8c1346d668f104fcf8ed",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:713e1d8f529e725d:1073 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 mentions Pompey, stays wary, word spreads\n2. 3 blue scarf, steps back, wants ferry\n3. 2 polite rivalry, wary\nBEST: 4",
+    "usage": {
+      "completion_tokens": 417,
+      "completion_tokens_details": {
+        "reasoning_tokens": 366
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 720
+    }
+  }
+}

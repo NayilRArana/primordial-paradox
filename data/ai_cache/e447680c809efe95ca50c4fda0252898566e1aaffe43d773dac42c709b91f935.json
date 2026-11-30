@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e447680c809efe95ca50c4fda0252898566e1aaffe43d773dac42c709b91f935",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3ca3c1b87819b52d:944 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 warily, counts rolls, saves one\n2. 4 saw scrap, watches hands, mate\n3. 2 heard scrap, keeps roll, but fragment\nBEST: 1",
+    "usage": {
+      "completion_tokens": 686,
+      "completion_tokens_details": {
+        "reasoning_tokens": 634
+      },
+      "prompt_tokens": 259,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 945
+    }
+  }
+}

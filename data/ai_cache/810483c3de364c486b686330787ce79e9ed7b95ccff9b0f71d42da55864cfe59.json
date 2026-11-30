@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "810483c3de364c486b686330787ce79e9ed7b95ccff9b0f71d42da55864cfe59",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ae097f1295839551:1074 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific first meeting\n2. 6 dryly British PCSO\n3. 4 funny and specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 235
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 576
+    }
+  }
+}

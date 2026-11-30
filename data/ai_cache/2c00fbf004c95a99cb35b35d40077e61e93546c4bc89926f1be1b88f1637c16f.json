@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2c00fbf004c95a99cb35b35d40077e61e93546c4bc89926f1be1b88f1637c16f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:07Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:88422e8fd926212c:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: B viewer left hand white spoon cluster merges into the orange sleeve with no dark separation so add a one pixel wide dark outline colour border around the white cluster and shape three separate spoon bowls in the top row\nFIX 2: B viewer right hand brown blob beside the head merges with the brown hair mass so recolour the lower four pixels of that hand to the face skin tone and add one dark outline pixel between the hand and the orange shirt\nFIX 3: B grey trainers on both dangling feet blend into the grey shorts and brown block so change the sole row on each trainer to white and add one dark outline pixel between each grey shoe and the skin of the leg",
+    "usage": {
+      "completion_tokens": 1162,
+      "completion_tokens_details": {
+        "reasoning_tokens": 974
+      },
+      "prompt_tokens": 433,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1595
+    }
+  }
+}

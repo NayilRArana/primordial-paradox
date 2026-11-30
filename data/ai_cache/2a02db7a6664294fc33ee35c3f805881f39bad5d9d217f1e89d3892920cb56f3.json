@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2a02db7a6664294fc33ee35c3f805881f39bad5d9d217f1e89d3892920cb56f3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a0459dadced27164:1231 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He falls in the mud. / * He stays for good.\n2. * His boots fill with water. / * The tide takes him now.\n3. * He lies by the drain. / * His light blinks out.\n4. * He stops at last. / * The river rolls on.\n5. * No coin left to find. / * The mud keeps him.",
+    "usage": {
+      "completion_tokens": 463,
+      "completion_tokens_details": {
+        "reasoning_tokens": 373
+      },
+      "prompt_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 786
+    }
+  }
+}

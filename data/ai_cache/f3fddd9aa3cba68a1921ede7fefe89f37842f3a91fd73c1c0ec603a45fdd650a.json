@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f3fddd9aa3cba68a1921ede7fefe89f37842f3a91fd73c1c0ec603a45fdd650a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b94a241523bf3a34:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best match for heard about scuffle and last orders\n2. 4 dry pub detail and wary landlord\n3. 1 specific to bruised fists\nBEST: 5",
+    "usage": {
+      "completion_tokens": 322,
+      "completion_tokens_details": {
+        "reasoning_tokens": 271
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 599
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4913ac30f928b49bec461b8c6500dc31035237a4e7d54764fb18f0bcf01fa1ec",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:01Z",
+  "request": {
+    "image_bytes": 1162,
+    "image_sha256": "96431996f94b69dce299b5d77c0be9608cb6c3ae8892cd654f79c7adb3d143f8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:27cfad40d20b6455:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: Re colour the one pixel head border on the second figure from the left to the darkest NES blue so the white face separates from the grey background and from the white crossed arms at the chin row\nFIX 2: Shift the left foot pixel pair in the sixth figure from the left two pixels outward and one pixel up to break the identical stance shared by all eight figures\nFIX 3: Change the continuous dark blue visor bar on the fourth figure from the left by removing the centre pixel to white so the bar reads as two eyes instead of one visor",
+    "usage": {
+      "completion_tokens": 1374,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1209
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1839
+    }
+  }
+}

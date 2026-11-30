@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d80decf63c18ba8cb92ea0fd72549a5b0abccf220c58e7e5ef907e6e96b4e24e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:37:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:71b57781d1d11525:2103 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Quote \"the writing\" Replace with \"THE WRITING\" 11 of 30 columns to restore the alien voice in the meta credits.\n2. Quote \"and the art critic\" Replace with \"AND THE ART CRITIC\" 18 of 30 columns to restore the alien voice in the meta credits.\n3. Quote \"the talk judge\" Replace with \"THE TALK JUDGE\" 14 of 30 columns to restore the alien voice in the meta credits.\n4. Quote \"concept art\" Replace with \"CONCEPT ART\" 11 of 30 columns to restore the alien voice in the meta credits.\n5. Quote \"cut the pictures out\" Replace with \"CUT THE PICTURES OUT\" 20 of 30 columns to restore the alien voice in the meta credits.\n6. Quote \"One human directed all of it.\" Replace with \"ONE HUMAN DIRECTED ALL OF IT.\" 29 of 30 columns to restore the alien voice in the crew credits.",
+    "usage": {
+      "completion_tokens": 1430,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1219
+      },
+      "prompt_tokens": 649,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2079
+    }
+  }
+}

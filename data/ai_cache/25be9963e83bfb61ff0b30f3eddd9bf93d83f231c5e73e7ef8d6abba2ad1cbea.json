@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "25be9963e83bfb61ff0b30f3eddd9bf93d83f231c5e73e7ef8d6abba2ad1cbea",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:12Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:092f777fcb110e0c:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: B central camera is a dark brown square with scattered grey strap pixels above it that vanish at NES scale, so fill the B camera as one solid 5 by 4 pixel block in the darkest brown and delete the grey strap pixels directly above it\nFIX 2: C face has light grey eye pixels and a light grey mouth pixel on pale skin that disappear against the dark blue backdrop, so recolour both C eye pixels and the C mouth pixel to the darkest brown and keep one skin pixel between the eyes\nFIX 3: A hat brim underside has a double row of mid brown outline pixels forming a thick halo over the face, so replace the outer mid brown row on the underside of the A brim with the single dark outline colour used on the A shoes and keep only one outline pixel around the brim edge",
+    "usage": {
+      "completion_tokens": 2264,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2043
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2815
+    }
+  }
+}

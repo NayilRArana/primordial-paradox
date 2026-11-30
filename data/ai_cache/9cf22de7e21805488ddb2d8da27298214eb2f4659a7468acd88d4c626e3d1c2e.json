@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9cf22de7e21805488ddb2d8da27298214eb2f4659a7468acd88d4c626e3d1c2e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:42Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6e5f32da3e3074fd:1451 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 5\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 6\nFIX 1: C face: add two black 1 by 1 pixel eyes and a 2 pixel dark mouth using the black already used for the C camera because the current face is almost blank pale pixels with no readable expression\nFIX 2: A chest and shirt front: remove the scattered grey 1 pixel speckles left and right of the camera strap and fill that area with the plain cream shirt colour because the speckles read as dirt and break the torso at small size\nFIX 3: B camera: recolour the brown camera body to the near black used for the C camera and keep a 1 pixel brown gap between camera and shirt because the present brown on brown edge makes the right side of the B camera disappear",
+    "usage": {
+      "completion_tokens": 1301,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1104
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1860
+    }
+  }
+}

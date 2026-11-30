@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e680dfd2dc54f5d8f1c8ec986492d4e46e515810da05895881e653ea3b0d79b5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9854f0ee32a49251:1948 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. TALK prompt asks Konrad for a harvest year, a correct memory of grandmother or seed sowing lowers SICKLE SWEEP speed from 3.0 to 2.0 for 3 turns.\n2. TALK prompt asks about Southampton rain and Town Quay, a kind answer cuts TIME MARKER fall speed from 2.4 to 1.6 and shrinks marker hitbox from 12 to 8 pixels.\n3. TALK prompt asks who taught him to hold the sickle, naming his dad adds 25 MERCY and turns PHASE 2 mirror markers from 2.8 speed to 2.0 speed.\n4. At 33 percent MERCY Kronos pauses 90 frames, red eyes dim, and STAMP RAIN drops from 5 columns to 3 columns every 120 frames.\n5. At 66 percent MERCY Kronos lowers sickle, marks time only above Konrad, and bullet patterns stop accelerating and wobble falls from 3 to 0.\n6. Spare only action: GENEALOGY HUG, Konrad steps forward for 120 frames, heart cannot move, Kronos embraces him, MERCY fills to 100 and Kronos walks away alive.",
+    "usage": {
+      "completion_tokens": 699,
+      "completion_tokens_details": {
+        "reasoning_tokens": 437
+      },
+      "prompt_tokens": 503,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1202
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6fffe6a3192f0266c20632b73aa4d0ae8a0b84cd4305cbed4ae11959088611dc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:43Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f418068de1ec8a2a:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: B face eyes are pale grey pixels that vanish on the dark blue backdrop, replace the eye pixels with 2 by 2 black pixels with a single white highlight pixel in each eye and add a dark mouth pixel row below them.\nFIX 2: B right hand brown spoon shape merges with the brown hair and the brown platform, recolour the spoon bowl pixels to light grey and surround it with 1 pixel dark outline to separate it from the platform top edge.\nFIX 3: B orange shirt torso has no separation from the left arm white hand blob, insert a vertical column of dark outline pixels between the hand and the shirt sleeve and remove the three single orange pixels on the front face of the brown platform replacing them with dark brown pixels.",
+    "usage": {
+      "completion_tokens": 2324,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2122
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2749
+    }
+  }
+}

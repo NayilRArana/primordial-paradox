@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "38f618cf5a3f5f9d84816d676c211cf4fc84c53f6e1a57d08808f51cfabf90c7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_police_armed] * You ask about the laser. / * He logs it. No comment. / * He says stay where you\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Stay where you are. 2. * He says stay where you Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 250,
+      "completion_tokens_details": {
+        "reasoning_tokens": 236
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 379
+    }
+  }
+}

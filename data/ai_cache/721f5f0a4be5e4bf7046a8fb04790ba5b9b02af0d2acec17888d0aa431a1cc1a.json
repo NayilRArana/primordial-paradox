@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "721f5f0a4be5e4bf7046a8fb04790ba5b9b02af0d2acec17888d0aa431a1cc1a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:2a6175dc3b0f7d45:992 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## The game\n\nPrimordial Paradox is a retro role playing game in the style of the 8-bit NES. It was built in GameMaker (LTS2026 runtime) at 256 by 240 pixels.\n\nGreek gods are reincarnated in modern England. A hurricane batters Southampton's Town Quay. Percy (Poseidon reborn) and Captain Morgan are possessed and are causing it. Zander (Zeus), Konrad (Kronos) and Hadrian (Hades) have to stop them.\n\nThe opening is set in \"SOUTHAMPTON, ENGLAND. OCTOBER 2027.\" (`data/intro_text.json`) and the project starts on the map `ship_small` (`data/project.json`).\n\nA fight is a bullet-hell dodge plus a conversation. Bullet-hell means avoiding many projectiles. The battle menu has five commands (`game/scripts/pp_battle_commands/pp_battle_commands.gml`): FIGHT, POWER, TALK, SPARE and ITEM. You end a fight in one of two ways:\n\n* TALK to the enemy and answer well to fill its MERCY meter (a measure of forgiveness), then SPARE it.\n* Take its HP to zero. It is then recorded as a kill, and kills change the rest of the game (see \"Game systems\").",
+    "usage": {
+      "completion_tokens": 434,
+      "completion_tokens_details": {
+        "reasoning_tokens": 150
+      },
+      "prompt_tokens": 456,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 890
+    }
+  }
+}

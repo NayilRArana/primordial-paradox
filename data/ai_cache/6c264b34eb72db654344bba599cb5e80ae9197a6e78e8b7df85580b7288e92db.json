@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6c264b34eb72db654344bba599cb5e80ae9197a6e78e8b7df85580b7288e92db",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ded3cd35528b26ca:1612 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Stranger eyes the ship / * They want the gangway / * They fear your shadow\n2. * Tourist in sun hat / * They sidle toward pier / * They fear the quiet\n3. * Lanyard tourist freezes / * They crave the ship bell / * They fear harsh news\n4. * Cruise guest holds map / * They want the last boat / * They fear your stare\n5. * Quiet spreads round pier / * They want eyes elsewhere / * They fear the killer",
+    "usage": {
+      "completion_tokens": 668,
+      "completion_tokens_details": {
+        "reasoning_tokens": 553
+      },
+      "prompt_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1086
+    }
+  }
+}

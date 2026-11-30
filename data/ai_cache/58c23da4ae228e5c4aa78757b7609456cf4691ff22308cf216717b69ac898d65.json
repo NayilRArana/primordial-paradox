@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "58c23da4ae228e5c4aa78757b7609456cf4691ff22308cf216717b69ac898d65",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:21Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e563f4e05cd58947:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: A change the pale bag hanging from the hand on the viewer left at hip height to NES dark grey with a 1 pixel dark brown edge so it separates from the cream and mustard shirt stripes above it\nFIX 2: B change the light tan 1 pixel outline around the cap top and both jacket shoulders to dark brown and delete the light grey highlight row across the cap so the head and shoulders separate from the dark blue backdrop\nFIX 3: C change the mid grey bag hanging from the hand on the viewer left at hip height to NES white with dark brown edge pixels so it separates from the mid grey trousers directly behind it",
+    "usage": {
+      "completion_tokens": 3005,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2824
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3556
+    }
+  }
+}

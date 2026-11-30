@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9b7d047a37a5877a07f471b9d94176b9c3b1b2abc837997772e57b16baca63a9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:18Z",
+  "request": {
+    "image_bytes": 1748,
+    "image_sha256": "04479fc29a41a250f55df1b5097496355cd22562d5e740d30873bb960f4d237d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4fc053236495f102:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 7\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 5\nFIX 1: In the back view sprites in the middle of the row the solid black hair block spans the full head width and merges with the blue shoulders and black outline, remove the centre 2 pixels from the bottom row of that hair block and replace them with skin beige or black outline pixels to separate head from torso\nFIX 2: In the down facing sprites at the far left and far right ends the white outer sleeve pixels merge with the white chest pixels so the arms have no edge, recolour the outermost 2 pixel column of each sleeve to bright blue or black outline pixels in both down facing poses\nFIX 3: In the side profile sprites fifth and sixth from the left and again near the right end the black hair fringe joins the black face outline in one solid L shape hiding the forehead, move the front hair edge back by 1 pixel and fill that column with skin beige pixels to restore the profile line",
+    "usage": {
+      "completion_tokens": 1714,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1479
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 2260
+    }
+  }
+}

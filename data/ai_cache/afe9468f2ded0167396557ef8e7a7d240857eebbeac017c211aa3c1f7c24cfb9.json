@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "afe9468f2ded0167396557ef8e7a7d240857eebbeac017c211aa3c1f7c24cfb9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fd97001ffb5d0fbc:1107 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 sees your face, backs away, quiet boots\n2. 4 hands up, silent, backs away\n3. 1 swallowing hard, Southampton quiet\nBEST: 6",
+    "usage": {
+      "completion_tokens": 380,
+      "completion_tokens_details": {
+        "reasoning_tokens": 329
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 684
+    }
+  }
+}

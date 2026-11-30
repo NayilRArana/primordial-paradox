@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "66f385727e234774e192ad4bb415a7d904930e912b4545406ad3f4bc197677eb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3380df437dfbefef:1492 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask for a song. / * He grips his guitar. / * Cape flaps in wind.\n2. * You ask for advice. / * He shrugs, tunes up. / * Hat shades his eyes.\n3. * You ask for requests. / * He lacks three chords. / * Sea gulls steal chips.\n4. * You ask his name. / * He bows, says nothing. / * Cape blows sideways.\n5. * You ask for change. / * He points at hat. / * Guitar pleads loudly.",
+    "usage": {
+      "completion_tokens": 399,
+      "completion_tokens_details": {
+        "reasoning_tokens": 274
+      },
+      "prompt_tokens": 388,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 787
+    }
+  }
+}

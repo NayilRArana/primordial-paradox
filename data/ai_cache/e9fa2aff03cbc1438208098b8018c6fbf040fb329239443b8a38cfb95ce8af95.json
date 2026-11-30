@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e9fa2aff03cbc1438208098b8018c6fbf040fb329239443b8a38cfb95ce8af95",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:07bd8491fd779ba2:1578 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask for a chat. / * He heard about the scrap. / * He keeps his bag shut.\n2. * You ask about the fight. / * He saw it near town hall. / * He steps back a bit.\n3. * You ask if he is ok. / * He heard the noise too. / * He holds his meal deal.\n4. * You ask about town. / * He says things got rough. / * He guards his crisps.\n5. * You ask how he is. / * He says he likes quiet. / * He will not share food.",
+    "usage": {
+      "completion_tokens": 781,
+      "completion_tokens_details": {
+        "reasoning_tokens": 646
+      },
+      "prompt_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1177
+    }
+  }
+}

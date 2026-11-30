@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "38d99612df887f2386b1f4c4b9779187446bd67fed9fb913bce4d7e4e21f62db",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:19Z",
+  "request": {
+    "image_bytes": 21194,
+    "image_sha256": "c6719fe87a8edb658ab678718ab41095aecb682928bdc9871b430585a366bc25",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:fb87267a0d9d884d:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 5\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the white FROZEN status line reading 9 then a black glyph then 1 FROZEN at centre to 10 pixels below the WI Lady box and place it on solid black inside the ZANDER panel because its right half is hidden behind that box and its left half is white on pale grey paving.\nFIX 2: Shift the ZANDER name label at the lower left of the player panel 6 pixels right and 2 pixels up because the left edge of the Z is cropped by the screen edge and the blue sprite feet sit only 1 pixel above the text.\nFIX 3: Replace the pink and purple dithered sky and the pink checkered band behind the orange and blue brick roofs with flat grey and dark blue NES palette rows because that band spends at least 6 colours across one 16 by 16 cell and clashes with the grey sky and dark blue backdrop required for this Southampton quay scene.",
+    "usage": {
+      "completion_tokens": 1099,
+      "completion_tokens_details": {
+        "reasoning_tokens": 860
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2209
+    }
+  }
+}

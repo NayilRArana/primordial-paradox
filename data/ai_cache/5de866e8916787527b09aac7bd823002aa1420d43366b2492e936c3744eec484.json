@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5de866e8916787527b09aac7bd823002aa1420d43366b2492e936c3744eec484",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b048f86cc9c33c7a:1034 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 cheap lunch and Uni of Soton rivalry are specific and dry\n2. 1 pound meal deal is very British and union talk fits\n3. 4 meal deal and Southampton uni rivalry are clear\nBEST: 3",
+    "usage": {
+      "completion_tokens": 542,
+      "completion_tokens_details": {
+        "reasoning_tokens": 483
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 836
+    }
+  }
+}

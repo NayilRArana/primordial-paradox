@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8ceccdaa8b38de111099950935371f12cc513ab1c63f04bc7e39c76f8bd5d296",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:02909cc928708b8b:571 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Hurled cold lamb. Instant flashbacks to last night.\n2. Stale garlic sauce. Sudden regret hits the enemy.\n3. Thrown cold kebab. Now they feel yesterday morning.\n4. Day old lamb impact. The hangover arrives early.\n5. Cold pitta to the face. Wincing and regret follow.",
+    "usage": {
+      "completion_tokens": 238,
+      "completion_tokens_details": {
+        "reasoning_tokens": 158
+      },
+      "prompt_tokens": 150,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 388
+    }
+  }
+}

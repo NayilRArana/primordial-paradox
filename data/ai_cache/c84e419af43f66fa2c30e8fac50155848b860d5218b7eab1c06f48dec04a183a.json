@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c84e419af43f66fa2c30e8fac50155848b860d5218b7eab1c06f48dec04a183a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:03Z",
+  "request": {
+    "image_bytes": 1162,
+    "image_sha256": "96431996f94b69dce299b5d77c0be9608cb6c3ae8892cd654f79c7adb3d143f8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4203a3226e89cc47:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: The black horizontal eye bar on each white head is 8 pixels wide and touches the head outline at both ends, so shorten it to a centred 4 pixel bar in the darkest blue and leave one white pixel gap at each side before the outline.\nFIX 2: The white crossed arm block in the middle of the blue torso is a solid 5 by 4 white mass with no arm separation, so replace the central 2 by 2 white pixels with medium blue and keep only the two 1 pixel white hand tips at the outer edges of the chest.\nFIX 3: The bottom foot row of each figure uses the same dark blue as the trousers above it with no sole contrast, so recolour the lowest 2 pixels of each foot to white and keep a 1 pixel dark outline pixel under each foot against the grey backdrop.",
+    "usage": {
+      "completion_tokens": 1873,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1649
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2338
+    }
+  }
+}

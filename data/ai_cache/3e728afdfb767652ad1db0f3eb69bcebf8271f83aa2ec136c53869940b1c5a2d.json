@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3e728afdfb767652ad1db0f3eb69bcebf8271f83aa2ec136c53869940b1c5a2d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:52Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1aeccbc1a7c356fd:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 5\nSILHOUETTE: 9\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: For C, change the light orange pixel at the centre of its beak to dark grey so the beak colour matches its grey cheek feathers and removes an extra colour from the sprite\nFIX 2: For B, erode the topmost brown outline pixel on its raised left wing tip and add one grey pixel to the bottom edge of its right wing so the wing span reads symmetrical in the battle stance\nFIX 3: For A, repaint the brown pixels on its two feet to dark grey and delete the isolated brown pixel below its left foot so each foot is a solid 2 pixel wide block that separates from the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 1491,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1310
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2051
+    }
+  }
+}

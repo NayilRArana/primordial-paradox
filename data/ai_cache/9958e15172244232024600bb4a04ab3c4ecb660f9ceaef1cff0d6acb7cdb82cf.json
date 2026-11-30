@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9958e15172244232024600bb4a04ab3c4ecb660f9ceaef1cff0d6acb7cdb82cf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:515dfcb00be91042:1052 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 dryly funny\n2. 5 specific\n3. 2 fits situation\nBEST: 6",
+    "usage": {
+      "completion_tokens": 380,
+      "completion_tokens_details": {
+        "reasoning_tokens": 345
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 670
+    }
+  }
+}

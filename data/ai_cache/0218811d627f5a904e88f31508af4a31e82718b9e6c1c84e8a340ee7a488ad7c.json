@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0218811d627f5a904e88f31508af4a31e82718b9e6c1c84e8a340ee7a488ad7c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:928d24bf232b729b:1248 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He waves once, then drops. / * His chips remain warm.\n2. * He sinks near the ferry. / * His hat lands nearby.\n3. * He falls by the bus stop. / * His tea cools at last.\n4. * He folds like a napkin. / * His chips roll nearby.\n5. * He sighs at the late bus. / * His scarf lands nearby.",
+    "usage": {
+      "completion_tokens": 861,
+      "completion_tokens_details": {
+        "reasoning_tokens": 765
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1175
+    }
+  }
+}

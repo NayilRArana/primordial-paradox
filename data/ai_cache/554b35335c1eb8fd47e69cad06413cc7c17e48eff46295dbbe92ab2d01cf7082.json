@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "554b35335c1eb8fd47e69cad06413cc7c17e48eff46295dbbe92ab2d01cf7082",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:634a5454a707b057:1110 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 word travels fast\n2. 6 delays are ferry-specific\n3. 4 heard you hit folk\nBEST: 3",
+    "usage": {
+      "completion_tokens": 392,
+      "completion_tokens_details": {
+        "reasoning_tokens": 352
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 705
+    }
+  }
+}

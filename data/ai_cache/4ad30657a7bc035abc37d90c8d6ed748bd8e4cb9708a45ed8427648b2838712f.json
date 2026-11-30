@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4ad30657a7bc035abc37d90c8d6ed748bd8e4cb9708a45ed8427648b2838712f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ca072661c0ff6815:1603 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He whistles by the wall. / * He wants the bus home. / * He fears the loud bang.\n2. * He checks his pockets twice. / * He wants warm chips. / * He fears your hands.\n3. * He laughs at his own hat. / * He wants a quiet word. / * He fears the still air.\n4. * He hums near the kerb. / * He wants the ferry home. / * He fears loud silence.\n5. * He counts buses passing. / * He wants a hot tea. / * He fears what you did.",
+    "usage": {
+      "completion_tokens": 761,
+      "completion_tokens_details": {
+        "reasoning_tokens": 627
+      },
+      "prompt_tokens": 420,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1181
+    }
+  }
+}

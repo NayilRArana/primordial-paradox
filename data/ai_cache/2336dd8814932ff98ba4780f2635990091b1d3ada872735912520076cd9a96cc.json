@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2336dd8814932ff98ba4780f2635990091b1d3ada872735912520076cd9a96cc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:05Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:36c44ab191ebdf58:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 6\nFIX 1: A: repaint the hot pink skin on the face, both hands at the waist and the centre chest stripe with the pale cream skin and white shirt colours used on C so the face stops merging with the chest panel\nFIX 2: B: repaint the bright green waistcoat with the grey waistcoat colours used on C and shrink the large beige rectangular raised fist on the viewer right to half its current width with two 1 pixel vertical outline notches for fingers\nFIX 3: C: repaint the lower six rows of the beer mug in the raised hand on the viewer left with golden brown glass pixels and keep white foam only in the top two rows adding a 1 pixel dark outline around the mug handle",
+    "usage": {
+      "completion_tokens": 3092,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2897
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3642
+    }
+  }
+}

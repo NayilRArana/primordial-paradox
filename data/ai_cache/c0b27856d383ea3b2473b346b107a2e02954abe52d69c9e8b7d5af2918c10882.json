@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c0b27856d383ea3b2473b346b107a2e02954abe52d69c9e8b7d5af2918c10882",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:09dfab92fce3573a:3760 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"tools/osm_to_map.py gets OpenStreetMap data once for each place through the Overpass API\" OK-CITED\n2. \"The results are cached under data/osm_cache/\" OK-CITED\n3. \"The script classifies roads, buildings, water, parks, railways and quays\" OK-CITED\n4. \"It draws them onto a 16x16 tile grid at about 8 m per tile\" OK-CITED\n5. \"It simplifies the result to a Final Fantasy style layout\" UNSUPPORTED\n6. \"It writes a Tiled JSON map and a 3x preview PNG in flat placeholder colours\" UNSUPPORTED\n7. \"Three places are configured: Westminster (Big Ben), Winchester High Street and Southampton Town Quay\" UNSUPPORTED\n8. \"The ODbL attribution is written into every output\" UNSUPPORTED\n9. \"Google Maps data is not used\" UNSUPPORTED\n10. \"The shipped levels are then authored, informed by that draft\" UNSUPPORTED\n11. \"tools/make_quay_town.py reads a hand edited layout file (tools/quay_town_layout.txt)\" OK-CITED\n12. \"That file carries osm link lines pointing at OSM door tiles\" OK-CITED\n13. \"The script writes provenance to data/maps/LEVEL-PROVENANCE.json\" OK-CITED\n14. \"The intro car park was rebuilt on 2026-11-29 from specific OSM elements\" OK-CITED\n15. \"These are the surface car park way, the entrance swing gate node, three bollard nodes and a tactile paving node\" OK-CITED\n16. \"All are listed with ids in knowledge/ART-OSM-CARPARK-2026-11-29.md\" OK-CITED\n17. \"tools/make_car_park.py paints it with the existing Wessex court tile sheet\" OK-CITED\n18. \"The downloaded elements are in data/maps/osm/montefiore_parking_2026-11-29.json\" OK-CITED\n19. \"Raw OSM extracts used by the levels are kept in data/maps/osm/\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 3163,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2693
+      },
+      "prompt_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4275
+    }
+  }
+}

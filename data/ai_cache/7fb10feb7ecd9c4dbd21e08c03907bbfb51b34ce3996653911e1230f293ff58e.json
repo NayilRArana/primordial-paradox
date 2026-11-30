@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7fb10feb7ecd9c4dbd21e08c03907bbfb51b34ce3996653911e1230f293ff58e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:56Z",
+  "request": {
+    "image_bytes": 20468,
+    "image_sha256": "e1eb24f7d2aebeaef028d10c89d93fbb9a4575f8ece1898e5ffc9df4d92ad515",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:036df11a547a3afb:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the HEAT label at the top right corner down 8 pixels from the top edge and give its white 8x8 letters a 1 pixel black outline so it separates from the pale grey pavement tiles behind it.\nFIX 2: Delete the chopped white letter fragments running down the leftmost 8 pixel column from the top to the bottom of the screen and fill those tiles with plain grey pavement tiles.\nFIX 3: Remove the dark grey T shaped tile clusters scattered across the pavement including the cluster right of the blue figure at the bottom left and the cluster above the blue figure at the bottom right and replace them with the surrounding light grey brick pattern.",
+    "usage": {
+      "completion_tokens": 1385,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1203
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2494
+    }
+  }
+}

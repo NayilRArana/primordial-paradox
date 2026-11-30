@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c938ea0445ce34e620b9fd0a84531c00f0e977fbc3ae918a4e61e4c8b55e07ef",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Spoons Pint' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Cheapest in town, apparently. Ten in the morning.\n2. You raise the pint. HP up, standards down.\n3. One sip of courage. The headache is complimentary.\n4. Ten in the morning. Still counts as medicine.\n5. Cheapest pint in town. Healing costs extra later.\n6. Raises pint. Restores HP and regional regret.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 6",
+    "usage": {
+      "completion_tokens": 199,
+      "completion_tokens_details": {
+        "reasoning_tokens": 185
+      },
+      "prompt_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 337
+    }
+  }
+}

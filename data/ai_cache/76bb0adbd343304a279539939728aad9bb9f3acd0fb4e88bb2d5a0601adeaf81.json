@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "76bb0adbd343304a279539939728aad9bb9f3acd0fb4e88bb2d5a0601adeaf81",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:33Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a718ca2244be3882:944 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the grey Greggs bag and smiling face read clearly at small size.\n2. Thicken the black outline around the right hand holding the bag; it blends into the dark blue backdrop.\n3. Add one white highlight pixel to the bag logo so it does not read as a plain grey blob.\n4. Make the feet one pixel wider and add a dark ground shadow under each shoe for grounding.\n5. Darken the hair outline on the top of the head to separate it from the dark background.\n6. Shorten the left leg by one pixel so the brown trousers do not merge into the outline at the ankles.",
+    "usage": {
+      "completion_tokens": 243,
+      "completion_tokens_details": {
+        "reasoning_tokens": 102
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 668
+    }
+  }
+}

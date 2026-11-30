@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "63e1409f1709a35fa25e1543e5b1b401978ac0b04f4c77af811bd5da83797b6b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:325691899a0493d1:1062 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 names bruises and trainers\n2. 5 quay and CCTV\n3. 4 timed frown\nBEST: 3",
+    "usage": {
+      "completion_tokens": 677,
+      "completion_tokens_details": {
+        "reasoning_tokens": 637
+      },
+      "prompt_tokens": 291,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 968
+    }
+  }
+}

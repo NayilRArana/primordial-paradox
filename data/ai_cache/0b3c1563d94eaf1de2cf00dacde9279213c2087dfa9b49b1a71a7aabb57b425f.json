@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0b3c1563d94eaf1de2cf00dacde9279213c2087dfa9b49b1a71a7aabb57b425f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:35Z",
+  "request": {
+    "image_bytes": 9677,
+    "image_sha256": "0cd4111eae52d01450b595b1bbd3acee9fa5066e1d4997344d7489fe54a87b45",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 6\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 4\nFIX 1: Erase the white H shapes in the centre of the grey road and replace them with single white dashes 8 pixels long spaced 16 pixels apart so the centre does not read as obstacles\nFIX 2: Alter the third window down on the left brick building by changing its top left pane to dark blue grey and its bottom right pane to white to break the ten identical window copies\nFIX 3: Add a 2 pixel dark brown shadow row beneath the orange awning strip under the topmost window on the right brick building and matching rows under the other awnings to separate windows from brick",
+    "usage": {
+      "completion_tokens": 1180,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1003
+      },
+      "prompt_tokens": 492,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1672
+    }
+  }
+}

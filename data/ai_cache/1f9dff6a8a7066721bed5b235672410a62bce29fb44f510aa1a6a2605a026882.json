@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1f9dff6a8a7066721bed5b235672410a62bce29fb44f510aa1a6a2605a026882",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:44Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:73680b4424213602:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: A man's grey beanie on the upper right edge touches the dark blue backdrop with no dark separation pixel so add a 1 pixel wide dark brown outline along that right edge\nFIX 2: B dog's grey round face merges into its yellow coat on the left side so insert a 1 pixel wide dark brown vertical line between the grey face and the yellow coat\nFIX 3: C man's left boot at the bottom left is a solid dark brown block with no toe highlight so add 2 light grey pixels on the front toe of that boot",
+    "usage": {
+      "completion_tokens": 1300,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1137
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1859
+    }
+  }
+}

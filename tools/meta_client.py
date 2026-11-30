@@ -760,6 +760,36 @@ def _gemini_vision_via_file(ai_client, data_url, prompt):
             os.unlink(path)
 
 
+USAGE_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "knowledge", "ember_usage.jsonl")
+
+
+def _log_usage(kind, model, response, key):
+    """Append one line per live call: the API usage fields and the list-price cost, never a key.
+
+    Hackathon rule: every submission needs a trace of Muse Ember usage and amount spent. The cache
+    is overwritten when a request repeats, so this append-only file is the exact trace.
+    Set PP_TRACE_PURPOSE to label a batch. Logging never breaks a call.
+    """
+    try:
+        usage = (response or {}).get("usage") or {}
+        prompt = int(usage.get("prompt_tokens") or 0)
+        cached = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
+        out_tokens = int(usage.get("completion_tokens") or 0)
+        if str(model) == "muse-ember-1.0":
+            fr, cr, orr = (0.30, 0.012, 1.50) if prompt > 200000 else (0.10, 0.004, 0.50)
+            usd = ((prompt - cached) * fr + cached * cr + out_tokens * orr) / 1000000.0
+        else:
+            usd = None
+        line = {"ts": _utc_stamp(), "purpose": _env("PP_TRACE_PURPOSE"), "kind": kind,
+                "model": str(model), "prompt_tokens": prompt, "cached_tokens": cached,
+                "completion_tokens": out_tokens, "usd": usd, "request": str(key)[:12]}
+        with open(USAGE_LOG, "a", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(line, sort_keys=True) + "\n")
+    except Exception:  # noqa: BLE001 - tracing must never break a call
+        pass
+
+
 def _dispatch(kind, model, payload, schema=None, sleep=None, request_echo=None):
     """Run one call through the cache. Returns (response dict, cached flag, backend, mode)."""
     backend = backend_name()
@@ -792,6 +822,7 @@ def _dispatch(kind, model, payload, schema=None, sleep=None, request_echo=None):
         api_key()  # raises MetaKeyMissing with the offline advice
     data = _live_call(kind, model, payload, sleep)
     response = _normalise(kind, data)
+    _log_usage(kind, model, response, key)
     if chosen_mode == "record":
         cache_write(key, kind, backend, model, echo, response, network=True)
     return response, False, backend, chosen_mode

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1694307d7989047c221e5ef3f0ee266706e7c89cfaf395abc67ca285bdba8960",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:41ec42bf4c184729:573 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 Whole can. One spray. Enemy quits.\n2 All of it. At once. Overwhelming.\n3 Entire can deployed. Enemy overwhelmed.\n4 Sprayed fully. Resistance impossible.\n5 One can. No mercy. Total overwhelm.",
+    "usage": {
+      "completion_tokens": 260,
+      "completion_tokens_details": {
+        "reasoning_tokens": 201
+      },
+      "prompt_tokens": 148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 408
+    }
+  }
+}

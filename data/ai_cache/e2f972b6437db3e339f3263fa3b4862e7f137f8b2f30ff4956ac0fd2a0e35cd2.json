@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e2f972b6437db3e339f3263fa3b4862e7f137f8b2f30ff4956ac0fd2a0e35cd2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3c64e17de71f83cb:11360 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. SCORE 7: unforgettable spare or kill hook, weakened by unproven polish and risky content.\n2. Greek gods reborn in storm battered Southampton gives clear originality, local humour and emotional stakes beyond generic fantasy.\n3. The TALK then SPARE path versus lethal disintegration makes morality playable, memorable and replayable across Percy and Captain Morgan.\n4. Pedestrians and police reacting to kill count promise a living world where the player feels consequences after each fight.\n5. Disable or rename the switchable comic substances and dealer before judging, because drug adjacent jokes can sink audience trust and press coverage in under an hour.\n6. Play the newest systems end to end and fix the failing play demo check, because an impact judge who cannot see the ending cannot feel the payoff, about two hours.\n7. Show a live ninety second TALK exchange plus a recorded token trace on screen, proving mercy is real conversation not a cached trick, about one hour.\n8. Disclose the 77 failing tests and offline replayed answers in a known limits slide, then show the last passing run, because candour protects credibility and stops a judge finding them first, about thirty minutes.",
+    "usage": {
+      "completion_tokens": 410,
+      "completion_tokens_details": {
+        "reasoning_tokens": 162
+      },
+      "prompt_tokens": 2883,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3293
+    }
+  }
+}

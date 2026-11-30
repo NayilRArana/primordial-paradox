@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f7935207c91d5a68958439c3189e36b0a985ce43ef40f394b738b3e2525bb414",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:837e23a0075c5ec3:1058 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 wary step back matches scuffle\n2. 4 list of names is dry and police-specific\n3. 1 long report fits constable paperwork\nBEST: 2",
+    "usage": {
+      "completion_tokens": 440,
+      "completion_tokens_details": {
+        "reasoning_tokens": 391
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 735
+    }
+  }
+}

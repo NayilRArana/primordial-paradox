@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "87734cd3f399b4d18f65bdf948bec7055bb451249efdef3aa1fb42578c56a149",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:65cac758cc4c0536:1573 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask for a chat. / * He backs to the curb. / * He drops his bus pass.\n2. * You ask about brunch. / * He mouths sorry mate. / * He edges past the bin.\n3. * You ask for his notes. / * He fumbles his phone. / * He backs to the bus stop.\n4. * You ask about lectures. / * He shakes his head. / * He bolts to the cafe.\n5. * You ask for a tweet. / * He freezes mid step. / * He drops his knit hat.",
+    "usage": {
+      "completion_tokens": 528,
+      "completion_tokens_details": {
+        "reasoning_tokens": 397
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 936
+    }
+  }
+}

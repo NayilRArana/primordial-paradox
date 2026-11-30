@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cfb31391b12a04bd1459c7642237fcd8d01babe0b3c0166cbc60f164b6338635",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [ped_cyclist_win_spare] * You wave them through. / * They nod and pedal off. / * Bell says close thanks.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Bell offers close thanks. 2. * Bell says close thanks. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Both fit within 28 characters, but \"offers\" gives Bell a more formal, deadpan British politeness that suits the tone better than the plainer \"says\".\n\nBEST: 1",
+    "usage": {
+      "completion_tokens": 370,
+      "completion_tokens_details": {
+        "reasoning_tokens": 321
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 498
+    }
+  }
+}

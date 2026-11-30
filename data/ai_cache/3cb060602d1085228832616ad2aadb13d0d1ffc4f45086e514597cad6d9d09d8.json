@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3cb060602d1085228832616ad2aadb13d0d1ffc4f45086e514597cad6d9d09d8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c8cad614da2dda67:1056 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 cleanest and most specific\n2. 1 heard about the fights\n3. 5 wary and whole sentences\nBEST: 4",
+    "usage": {
+      "completion_tokens": 603,
+      "completion_tokens_details": {
+        "reasoning_tokens": 561
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 880
+    }
+  }
+}

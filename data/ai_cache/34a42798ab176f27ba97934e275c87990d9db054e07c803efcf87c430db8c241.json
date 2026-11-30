@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "34a42798ab176f27ba97934e275c87990d9db054e07c803efcf87c430db8c241",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:c59ba08f000fd219:569 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**Unverified.**\n\nThe author's notes say most of the newest systems are in a build. They have not been played through by the project owner.\n\nThose systems are picker and save stars, result box paging, sound effects, Sky Splitter unlock, ring gun, police heat and calm quay.\n\nGemini reviews were not obtained for the calm world, police and several other lanes. Full local suite re-runs after the last lanes are not recorded.\n\nOpen design items include:\n\n- The Konrad post-boss unlock flag\n- Percy still dropping Tide Step as a reward\n- A fourth party slot\n- Wiring the remaining Percy sound effects",
+    "usage": {
+      "completion_tokens": 287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 594
+    }
+  }
+}

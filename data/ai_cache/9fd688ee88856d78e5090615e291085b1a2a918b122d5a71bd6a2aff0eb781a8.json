@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9fd688ee88856d78e5090615e291085b1a2a918b122d5a71bd6a2aff0eb781a8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4ce71e6f2b9cc940:1270 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * No fight. Just chips. / * He nods. Pint safe. / * Grins at your wet shoes\n2. * Pats your coat. Dry? / * Offers last chip / * Deal done. App logs it\n3. * He laughs. Cheap laugh / * Hands you warm pie / * Southampton stays calm\n4. * Chips shared. No fuss / * Boots toasted. Fair / * Pints still cold. Good\n5. * He sits. Rain feels nice / * App says well done / * Free chips. No catch",
+    "usage": {
+      "completion_tokens": 516,
+      "completion_tokens_details": {
+        "reasoning_tokens": 392
+      },
+      "prompt_tokens": 325,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 841
+    }
+  }
+}

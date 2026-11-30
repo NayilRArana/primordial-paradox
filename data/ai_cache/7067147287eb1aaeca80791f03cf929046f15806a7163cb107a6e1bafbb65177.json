@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7067147287eb1aaeca80791f03cf929046f15806a7163cb107a6e1bafbb65177",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4a967235f8d6a552:1087 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 Strava and bell are cyclist-specific, loud laugh masks fear\n2. 3 chain-check is specific and mentions the kills\n3. 6 clean whole sentences, cough and sip hide nerves but generic\nBEST: 4",
+    "usage": {
+      "completion_tokens": 582,
+      "completion_tokens_details": {
+        "reasoning_tokens": 522
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 880
+    }
+  }
+}

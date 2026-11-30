@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f2b9a9bd79712082d74780e3c8dd1a7c2560b92080e9f63248b93919f91f6971",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:57Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:223aa844791d6efe:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 9\nOUTLINE: 6\nANIMATION_POTENTIAL: 8\nFIX 1: In sprite C, separate the pale raised right hand on the image left into hand and pint by adding a 1 pixel dark brown column behind the thumb and 3 tan beer pixels below the white foam pixels\nFIX 2: In sprite C, add 2 dark red pixels for the mouth directly below the centre of the brown moustache so the smile reads against the pale skin\nFIX 3: In sprite C, extend the grey waistcoat down 2 pixels over the centre of the white shirt band above the brown trousers to stop the belly silhouette splitting into grey, white and brown stripes",
+    "usage": {
+      "completion_tokens": 1667,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1493
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2225
+    }
+  }
+}

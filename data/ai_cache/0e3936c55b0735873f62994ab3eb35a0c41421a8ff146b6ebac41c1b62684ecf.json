@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0e3936c55b0735873f62994ab3eb35a0c41421a8ff146b6ebac41c1b62684ecf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4408471acd134542:1116 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 dry British understatement, specific to armed police, matches having heard reports, complete sentences\n2. 3 visor specific, heard the town row, wary tone\n3. 4 keeps distance and fears fresh reports, fits situation\nBEST: 5",
+    "usage": {
+      "completion_tokens": 348,
+      "completion_tokens_details": {
+        "reasoning_tokens": 282
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 658
+    }
+  }
+}

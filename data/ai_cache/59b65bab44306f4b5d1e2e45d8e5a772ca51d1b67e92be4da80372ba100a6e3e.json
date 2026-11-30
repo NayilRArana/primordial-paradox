@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "59b65bab44306f4b5d1e2e45d8e5a772ca51d1b67e92be4da80372ba100a6e3e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c9a4a7cc02920e2d:1540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Spoons regular, young / * wants cheap pint deal / * fears last slot booked\n2. * Ten am. App lit / * He wants 2 for 1 deal / * He fears price rise\n3. * Cheapest pint hunter / * He wants free refill / * He fears app crash\n4. * Chips and pint combo / * He wants booth seat / * He fears closing time\n5. * Points man, quiet / * He wants app lunch / * He fears grey weather",
+    "usage": {
+      "completion_tokens": 795,
+      "completion_tokens_details": {
+        "reasoning_tokens": 681
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1204
+    }
+  }
+}

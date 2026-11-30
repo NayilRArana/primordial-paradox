@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c78b83676fb776bef7703b2e5cc9fbc15380722a76846c340c692c23da141e22",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c922b5afd4ea47b5:1635 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Constable on his own. / * Wants you to drop it. / * Fears more bloodshed.\n2. * PC, clearing his throat. / * Wants backup to arrive. / * Fears he is too late.\n3. * Constable, hand shaking. / * Wants a quiet arrest. / * Fears the next shot.\n4. * Police constable, alone. / * Wants names, not bodies. / * Fears a bad report.\n5. * Constable, forcing a smile. / * Wants this to end well. / * Fears dying on shift.",
+    "usage": {
+      "completion_tokens": 655,
+      "completion_tokens_details": {
+        "reasoning_tokens": 515
+      },
+      "prompt_tokens": 423,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1078
+    }
+  }
+}

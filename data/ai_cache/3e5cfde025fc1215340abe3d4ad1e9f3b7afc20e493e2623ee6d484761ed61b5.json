@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3e5cfde025fc1215340abe3d4ad1e9f3b7afc20e493e2623ee6d484761ed61b5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d629cf35da6d7465:1556 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A PC dog unit stops. / * He wants the park clear. / * He fears escaped foxes.\n2. * K9 team by High Road. / * He wants proof of trouble. / * He fears a false alarm.\n3. * A handler and big dog. / * He wants kids kept safe. / * He fears sharp glass.\n4. * Police dog in the park. / * He wants a calm shift. / * He fears a midnight chase.\n5. * A unit blocks the path. / * He wants the area closed. / * He fears a drunk crowd.",
+    "usage": {
+      "completion_tokens": 583,
+      "completion_tokens_details": {
+        "reasoning_tokens": 449
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 992
+    }
+  }
+}

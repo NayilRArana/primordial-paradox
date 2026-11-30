@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1d570cee21519c22c07138abc3d359e0cb6625d00dcc60b444d7343b091e69ba",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:30Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:50719ebb92b9f0de:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: A the orange dog beside the right boot change every orange body and head pixel to the cream yellow used on the B and C dogs and keep only the dark brown ear pixels so the dog matches the shared grey brown palette\nFIX 2: B the person face change the solid bright yellow pixels to the pale peach used on the A face and replace the diagonal nose line with two single black eye pixels and a single black mouth pixel\nFIX 3: C the two yellow hand squares at the sides of the grey jacket recolor each square to pale peach and add a single dark brown pixel outline on the outer edge so the hands separate from the jacket",
+    "usage": {
+      "completion_tokens": 4130,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3948
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 4681
+    }
+  }
+}

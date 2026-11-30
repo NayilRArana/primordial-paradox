@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7b176868e35370782df77fb45ca83de00d1aa2cc1b9dca490a28fdaf6fb09364",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:11Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9b4420f04abe5915:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: A stick at viewer left running from the mid coat down to the boot is the same mid brown as the coat and disappears, so recolour its 2 pixel wide column to the one dark outline colour and keep 1 pixel of light brown on its viewer right edge to separate the stick from the coat and left leg\nFIX 2: B pale bag hanging at viewer left below the grey hand down toward the left turquoise shoe has no outline against the brown poncho, so trace its 4 pixel wide vertical body with 1 pixel of dark brown and fill it with the grey already used in the beard to reduce its colour count and make the bag read as a separate pulled object\nFIX 3: C bag at the lower viewer right corner is mustard brown identical to the coat and merges into the grey trousers, so add a 1 pixel dark outline around the bag perimeter and change its light spots to the grey trouser colour so the bag forms a separate hip silhouette",
+    "usage": {
+      "completion_tokens": 2966,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2717
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3518
+    }
+  }
+}

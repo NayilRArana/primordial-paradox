@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b4521642ea2a2a095e611903061ffe5acfbcfa90eddca7fbc1dfe880ae845097",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:40Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:997ac0a6f4f52b19:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: B's grey bag at the left side of B's torso is a solid grey blob with no hand or edge separation so replace its leftmost 2 columns with the dark outline colour and insert a 2 by 2 skin pixel hand gripping its top edge\nFIX 2: C's blue jacket sleeves and chest are covered in scattered 1 pixel light grey speckles that read as dirt at NES scale so fill those speckles with the solid NES blue used for A's jacket and reserve the grey for the bag only\nFIX 3: A's brown shoes at the very bottom merge completely into the brown outline so recolour the shoe pixels to the darkest NES grey and add a 1 pixel white grey highlight on each toe",
+    "usage": {
+      "completion_tokens": 2020,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1823
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2571
+    }
+  }
+}

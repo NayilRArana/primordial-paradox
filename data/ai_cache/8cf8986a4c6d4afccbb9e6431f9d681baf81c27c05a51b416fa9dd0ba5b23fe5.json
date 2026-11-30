@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8cf8986a4c6d4afccbb9e6431f9d681baf81c27c05a51b416fa9dd0ba5b23fe5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b8dc9382f9870280:998 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 funniest and most specific\n2. 1 clean Southampton detail\n3. 4 gull theft is funny\nBEST: 5",
+    "usage": {
+      "completion_tokens": 709,
+      "completion_tokens_details": {
+        "reasoning_tokens": 666
+      },
+      "prompt_tokens": 273,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 982
+    }
+  }
+}

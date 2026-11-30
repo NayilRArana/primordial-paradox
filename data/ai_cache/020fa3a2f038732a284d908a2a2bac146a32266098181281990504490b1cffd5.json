@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "020fa3a2f038732a284d908a2a2bac146a32266098181281990504490b1cffd5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:06a8e1c76ccf555a:1070 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 complete sentences, no repetition\n2. 2 specific to Pompey and Fratton\n3. 6 blue scarf in red town\nBEST: 5",
+    "usage": {
+      "completion_tokens": 471,
+      "completion_tokens_details": {
+        "reasoning_tokens": 423
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 769
+    }
+  }
+}

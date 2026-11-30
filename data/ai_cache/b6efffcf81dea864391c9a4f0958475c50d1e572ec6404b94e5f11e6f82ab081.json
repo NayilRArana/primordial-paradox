@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b6efffcf81dea864391c9a4f0958475c50d1e572ec6404b94e5f11e6f82ab081",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e0426c011e0f20d5:1540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask for finds. / * He hides his pockets. / * He heard the scuffles.\n2. * You ask soft. / * He steps back in mud. / * Detector points at you.\n3. * You ask of the tide. / * He watches your fists. / * Wet shoes leave prints.\n4. * You ask for old coins. / * He clutches his coil. / * Harbour air smells damp.\n5. * You ask about low tide. / * He says nothing much. / * He heard you hit folk.",
+    "usage": {
+      "completion_tokens": 495,
+      "completion_tokens_details": {
+        "reasoning_tokens": 367
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 904
+    }
+  }
+}

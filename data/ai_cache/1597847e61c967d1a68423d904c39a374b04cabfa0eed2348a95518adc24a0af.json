@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1597847e61c967d1a68423d904c39a374b04cabfa0eed2348a95518adc24a0af",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [police_dog_unit_win_kill] * You trip the lead loop. / * The dog loves the chaos.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * The dog loves the chaos. 2. * The dog loves the scrum. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 237
+      },
+      "prompt_tokens": 126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 377
+    }
+  }
+}

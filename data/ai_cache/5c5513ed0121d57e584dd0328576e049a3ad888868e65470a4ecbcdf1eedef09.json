@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5c5513ed0121d57e584dd0328576e049a3ad888868e65470a4ecbcdf1eedef09",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [ped_foreman_win_spare] * You leave his tiles be. / * He nods. Is no problem. / * He pours you hot tea.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * He nods. Problem solved. 2. * He nods. Is no problem. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 329,
+      "completion_tokens_details": {
+        "reasoning_tokens": 315
+      },
+      "prompt_tokens": 137,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 466
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "05175daaee28a16c6fdc47545498352d60dd5d17fdd1306c98fbde31ca60ae97",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:408b1684b5b84997:1048 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 driest PCSO understatement\n2. 2 A&E specific and wary\n3. 5 blocks path, bloody fists match\nBEST: 3",
+    "usage": {
+      "completion_tokens": 468,
+      "completion_tokens_details": {
+        "reasoning_tokens": 421
+      },
+      "prompt_tokens": 287,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 755
+    }
+  }
+}

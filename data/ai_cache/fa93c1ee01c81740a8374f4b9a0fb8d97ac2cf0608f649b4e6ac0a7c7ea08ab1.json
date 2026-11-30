@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fa93c1ee01c81740a8374f4b9a0fb8d97ac2cf0608f649b4e6ac0a7c7ea08ab1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:03Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1bb27d7f1e825ef9:1404 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: A change the pale grey face pixels under the white paper hat to NES medium skin tone and keep the two dark eye pixels 2 pixels apart so the eyes stop merging into the hat shadow\nFIX 2: B split the brown trouser block with a 1 pixel horizontal row of NES darkest brown between trousers and shoes and recolour the bottom 3 rows of the shoes to NES black so the legs separate from the feet\nFIX 3: C recolour the grey fish belly pixels where the raised right hand overlaps the white apron to NES dark grey and add a 1 pixel NES darkest brown outline round the fish so it stops vanishing into the apron",
+    "usage": {
+      "completion_tokens": 2657,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2470
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3208
+    }
+  }
+}

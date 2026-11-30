@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "16353dad745e39b09e0dfd6fa245549257f362fceaa92eb5b8224530cf0c1ba5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:aff1f7216a372763:1006 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 full sentences\n2. 4 forgets your name\n3. 1 student specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 431,
+      "completion_tokens_details": {
+        "reasoning_tokens": 394
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 710
+    }
+  }
+}

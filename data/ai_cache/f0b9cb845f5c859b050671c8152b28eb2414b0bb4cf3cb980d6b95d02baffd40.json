@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f0b9cb845f5c859b050671c8152b28eb2414b0bb4cf3cb980d6b95d02baffd40",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:39Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6e4fa919d83e21b5:1446 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: B forehead: add an 8 pixel wide white paper hat in two rows above the bald peach dome so B reads as chip shop staff rather than a customer, leaving a 1 pixel skin brow line below it\nFIX 2: A raised right hand: carve a 1 pixel transparent gap through the grey pixels where the large fish touches the grey sleeve and recolour the fish belly pixels to pale blue grey so the tail and head separate at NES scale\nFIX 3: C apron bottom edge: cut a 2 pixel wide notch in the centre of the white apron hem and recolour the 4 exposed trouser pixels below it to dark navy so the two teal legs read as separate instead of one block",
+    "usage": {
+      "completion_tokens": 1456,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1256
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2015
+    }
+  }
+}

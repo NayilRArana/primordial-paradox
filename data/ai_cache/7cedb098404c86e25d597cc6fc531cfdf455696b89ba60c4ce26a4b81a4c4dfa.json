@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7cedb098404c86e25d597cc6fc531cfdf455696b89ba60c4ce26a4b81a4c4dfa",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Fruity Disposable (heal). Current description: Neon fruit vape. Smells like a sweet shop.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Tastes of strawberries, heals like a GP.\n2. One puff and your HP feels posh again.\n3. Southampton looms, this soothes the doom.\n4. Sweet shop fumes patch up your wounds.",
+    "usage": {
+      "completion_tokens": 234,
+      "completion_tokens_details": {
+        "reasoning_tokens": 177
+      },
+      "prompt_tokens": 117,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 351
+    }
+  }
+}

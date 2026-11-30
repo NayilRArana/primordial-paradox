@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5de9489bfdbadc14f174317d30ae68dceee554f272041d847084442f34a91952",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:33Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7c634a229a2bd127:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: Sprite C has a teal outline around the cap, head and torso sides that merges with the dark blue backdrop and the cyan tracksuit so replace every teal edge pixel on C with the same dark brown outline pixel used on B\nFIX 2: Sprite B uses pink pixels on the cheeks and lower face that add another fill colour against the grey blue cap and turquoise tracksuit so recolor those pink face pixels on B to the pale beige face pixel used on A\nFIX 3: Sprite A has legs drawn as one solid lavender column with no separation so carve a 1 pixel wide transparent vertical line between the thigh and shin pixels of A to create two legs for walking frames",
+    "usage": {
+      "completion_tokens": 1823,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1631
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2375
+    }
+  }
+}

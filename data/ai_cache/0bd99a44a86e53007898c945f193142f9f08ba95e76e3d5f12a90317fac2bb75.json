@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0bd99a44a86e53007898c945f193142f9f08ba95e76e3d5f12a90317fac2bb75",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Chip Butty' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Basically bread around bread. HP up.\n2. Carbs on carbs. HP restored politely.\n3. Carbs on carbs. The student way.\n4. Buttered carbs on carbs. Student fuel.\n5. Greasy chips in a roll. Healing carbs.\n6. Two loaves of carbs. HP restored.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 234
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 377
+    }
+  }
+}

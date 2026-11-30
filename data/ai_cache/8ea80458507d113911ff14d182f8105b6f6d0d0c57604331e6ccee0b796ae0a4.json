@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8ea80458507d113911ff14d182f8105b6f6d0d0c57604331e6ccee0b796ae0a4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fedba29f090b7b3f:1505 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about the bell. / * They ring it once. / * Then nod at you.\n2. * You ask about the route. / * They tap a small screen. / * It beeps. Turn left.\n3. * You ask about the Lycra. / * They shrug. Windproof. / * They drink from a bottle.\n4. * You ask if they are lost. / * They check their phone. / * They say not yet.\n5. * You ask about Common. / * They point past trees. / * A horn beeps far off.",
+    "usage": {
+      "completion_tokens": 494,
+      "completion_tokens_details": {
+        "reasoning_tokens": 361
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 897
+    }
+  }
+}

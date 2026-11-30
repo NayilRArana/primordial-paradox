@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "70c33495277bd92057b789d628c4becf232ac2088347e5c4a0765fd3c2ff9a42",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:c3bd9540ca7774cd:1528 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "* `tools/osm_to_map.py` fetches OpenStreetMap data once per place through the Overpass API. The data is cached under `data/osm_cache/`. It classifies roads, buildings, water, parks, railways and quays, rasterises them onto a 16x16 tile grid at about 8 m per tile, simplifies to a Final Fantasy style layout and writes a Tiled JSON map and a 3x preview PNG in flat placeholder colours. Three places are configured: Westminster (Big Ben), Winchester High Street and Southampton Town Quay. The ODbL attribution is written into every output. Google Maps data is not used.\n* The shipped levels are then **authored**, informed by that draft. `tools/make_quay_town.py` reads a hand edited layout file (`tools/quay_town_layout.txt`) that carries `osm` link lines pointing at OSM door tiles, and writes provenance to `data/maps/LEVEL-PROVENANCE.json`.\n* The intro car park was rebuilt on 2026-11-29 from specific OSM elements. Those elements are the surface car park way, the entrance swing gate node, three bollard nodes and a tactile paving node, all listed with ids in `knowledge/ART-OSM-CARPARK-2026-11-29.md`. `tools/make_car_park.py` paints it with the existing Wessex court tile sheet. The downloaded elements are in `data/maps/osm/montefiore_parking_2026-11-29.json`.\n* Raw OSM extracts used by the levels are kept in `data/maps/osm/`. The map ids in `data/maps/all.json` today are: ship_small, ship_cabin, southampton_town_quay, quay_dock_office, drive_m4_corridor, wessex_lane_montefiore, southampton_high_street, wessex_lane_montefiore_court, halls_car_park.",
+    "usage": {
+      "completion_tokens": 539,
+      "completion_tokens_details": {
+        "reasoning_tokens": 122
+      },
+      "prompt_tokens": 590,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1129
+    }
+  }
+}

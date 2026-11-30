@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5f69013e79cc7de117eb305f915b42771eaeff6c3db9e1879d6b945ca4301e8c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9a87b31539ad63bd:892 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 driest\n2. 5 bureaucratic\n3. 2 specific\nBEST: 6",
+    "usage": {
+      "completion_tokens": 574,
+      "completion_tokens_details": {
+        "reasoning_tokens": 539
+      },
+      "prompt_tokens": 249,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 823
+    }
+  }
+}

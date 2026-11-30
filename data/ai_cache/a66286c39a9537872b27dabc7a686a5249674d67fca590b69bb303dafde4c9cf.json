@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a66286c39a9537872b27dabc7a686a5249674d67fca590b69bb303dafde4c9cf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cb6fdc6a0836da2d:1115 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 most specific\n2. 5 nervous habit\n3. 3 thin smile\nBEST: 6",
+    "usage": {
+      "completion_tokens": 527,
+      "completion_tokens_details": {
+        "reasoning_tokens": 492
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 842
+    }
+  }
+}

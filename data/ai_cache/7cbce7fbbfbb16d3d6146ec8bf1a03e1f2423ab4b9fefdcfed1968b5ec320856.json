@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7cbce7fbbfbb16d3d6146ec8bf1a03e1f2423ab4b9fefdcfed1968b5ec320856",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:08cfe912c8b1c8f4:872 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 specific and complete\n2. 3 complete and wary\n3. 2 cut off and vague\nBEST: 1",
+    "usage": {
+      "completion_tokens": 335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 296
+      },
+      "prompt_tokens": 230,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 565
+    }
+  }
+}

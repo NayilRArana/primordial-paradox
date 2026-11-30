@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "781c8b7bd7f952d198cf91aa311d120dda514a999dfaafc0341ca42ebe6f7ab6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bac3f72788e147fb:561 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Spray it. Enemy cannot see. Bear optional.\n2. Hits eyes. Enemy cannot see. Southampton approved.\n3. Peppery spray. Blinds enemy. Bears are extra.\n4. Aimed spray. Enemy loses sight. Not bear specific.\n5. Basically mace. Enemy cannot see. Shout warning first.",
+    "usage": {
+      "completion_tokens": 504,
+      "completion_tokens_details": {
+        "reasoning_tokens": 428
+      },
+      "prompt_tokens": 144,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 648
+    }
+  }
+}

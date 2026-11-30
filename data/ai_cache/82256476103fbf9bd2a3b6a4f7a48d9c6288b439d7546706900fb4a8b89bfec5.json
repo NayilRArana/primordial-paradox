@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "82256476103fbf9bd2a3b6a4f7a48d9c6288b439d7546706900fb4a8b89bfec5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ceaa08aeab6e6fb4:1140 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 closest to the killer and escape\n2. 3 explicit slip-away in terror\n3. 6 town hush but no killer\nBEST: 2",
+    "usage": {
+      "completion_tokens": 672,
+      "completion_tokens_details": {
+        "reasoning_tokens": 626
+      },
+      "prompt_tokens": 318,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 990
+    }
+  }
+}

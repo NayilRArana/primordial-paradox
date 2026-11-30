@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e3a5e19e80a7a535a3b0af88897b66f2d9ed4e07a218904245c6c6a348a579df",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_foreman] * You ask about the tiles. / * He says is no problem. / * He offers tea. Still hot.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * He says no problem. 2. * He says is no problem. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 304,
+      "completion_tokens_details": {
+        "reasoning_tokens": 290
+      },
+      "prompt_tokens": 130,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 434
+    }
+  }
+}

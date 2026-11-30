@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1c174b7dfcc41c89a7a2f88c48fed4227c130421d7fd5d669a9ed1b9888b030d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:54c05859f8de10f1:1071 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 whole sentences\n2. 4 matches slip away\n3. 3 quiet town\nBEST: 6",
+    "usage": {
+      "completion_tokens": 265,
+      "completion_tokens_details": {
+        "reasoning_tokens": 229
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 557
+    }
+  }
+}

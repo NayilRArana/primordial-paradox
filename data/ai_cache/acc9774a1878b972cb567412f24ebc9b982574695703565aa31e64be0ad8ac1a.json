@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "acc9774a1878b972cb567412f24ebc9b982574695703565aa31e64be0ad8ac1a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [s1_courtyard_lines_1] * A square of lawn between / two wings. Bins, and a door / marked LAUNDRY. // Eight hours a day, minimum. / I will be checking. // I've got a timetable, mate.\nWhich version of line 6 is better (funnier, in tone, not cut off)? 1. I've got a timetable, mate. 2. * I've a timetable. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 278,
+      "completion_tokens_details": {
+        "reasoning_tokens": 264
+      },
+      "prompt_tokens": 153,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 431
+    }
+  }
+}

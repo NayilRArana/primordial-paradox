@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "961499343e9eea40f8a9470fa53a2410e8655983a4287bbe1754b5d4a6526fcb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:02Z",
+  "request": {
+    "image_bytes": 1101,
+    "image_sha256": "96907884abd3f2e66b905b74e4b98b36fa1a4460fd72d48a43db07b399edd05b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:59a7192cfa61c4ef:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 1\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: Recolour the flat mid grey heads in frames 3 to 8, currently a single grey blob with no hair or skin split, by adding dark hair pixels across the top 4 rows and NES palette skin tone pixels for the lower head rows and the 2 pixel neck below each head\nFIX 2: Change the pure white torso fill in frames 1 and 2, which merges completely with the white heads and hides the chin line, to a pale blue shirt colour from the NES palette with a dark collar row under the chin, and apply the same shirt colour to the white torsos in frames 3 to 8\nFIX 3: Fix the legs in frames 5 to 8, which are solid black vertical sticks with no feet and merge with the outline, by shortening them by 2 pixels, separating the two legs with a 2 pixel background gap, and adding 3 pixel wide horizontal feet on the bottom row in dark trouser colour",
+    "usage": {
+      "completion_tokens": 1578,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1329
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2043
+    }
+  }
+}

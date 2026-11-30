@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "04ac6b40e160c5de3d29090d8a2fb01b7ed8c3e3d275e8f3d69fc612dd5cccac",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:45Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ed403bae93b3f7a5:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: A left hand at the end of the black leash by the orange dog should lose its pale skin pixels against the grey sleeve and gain one dark outline pixel on its outer edge so the hand reads as a separate grip\nFIX 2: A grey beanie brim above the eyes should gain a one pixel high dark grey arc across the forehead because the current mid grey brim pixels merge into the black side hair and shorten the face\nFIX 3: A orange dog face should gain one pale tan pixel between the black nose and the viewer right eye because the black nose and eye pixels currently touch and blur the dog expression at NES scale",
+    "usage": {
+      "completion_tokens": 1395,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1214
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1954
+    }
+  }
+}

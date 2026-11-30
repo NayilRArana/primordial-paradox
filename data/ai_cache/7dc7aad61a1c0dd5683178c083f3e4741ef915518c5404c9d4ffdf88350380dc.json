@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7dc7aad61a1c0dd5683178c083f3e4741ef915518c5404c9d4ffdf88350380dc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f1b88dfd91964363:1119 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 funniest\n2. 5 specific\n3. 4 habit\nBEST: 3",
+    "usage": {
+      "completion_tokens": 391,
+      "completion_tokens_details": {
+        "reasoning_tokens": 357
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 695
+    }
+  }
+}

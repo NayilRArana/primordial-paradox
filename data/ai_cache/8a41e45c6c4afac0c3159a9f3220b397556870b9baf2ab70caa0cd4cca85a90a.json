@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8a41e45c6c4afac0c3159a9f3220b397556870b9baf2ab70caa0cd4cca85a90a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:11Z",
+  "request": {
+    "image_bytes": 14392,
+    "image_sha256": "44d377b5369dbcaefdb33d02fee5921502c1625874584da712a8c9b9ce9bc735",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 4\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 4\nFIX 1: The isolated blue sprite between the upper left and upper right bookshelves has only yellow pixels for feet and no dark outline, so change its blue body to NES dark blue and add a 1 pixel black outline around its left and right edges to separate it from the red carpet diamonds.\nFIX 2: The long blue counter in the lower centre has a solid white top band that reads as a UI bar, so replace the white pixels on its second row with light grey and add a 1 pixel dark blue drop shadow under its right end.\nFIX 3: The grey filing cabinet stacked under the left end of the lower blue counter has black vent marks only 1 pixel wide that vanish at NES scale, so widen each vent to 3 pixels using dark grey and add a 2 pixel yellow handle in the centre of its top drawer.",
+    "usage": {
+      "completion_tokens": 1245,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1018
+      },
+      "prompt_tokens": 1067,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2312
+    }
+  }
+}

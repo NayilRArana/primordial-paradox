@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e7580eb47d663ab80d87cc6a9a2d59c44698adb4dd1f5149911eac263328ae10",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b3283fe83a0f2bd1:840 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most specific to the ferry\n2. 2 best matches unknown player\n3. 6 clean ferry idiom\nBEST: 3",
+    "usage": {
+      "completion_tokens": 703,
+      "completion_tokens_details": {
+        "reasoning_tokens": 661
+      },
+      "prompt_tokens": 239,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 942
+    }
+  }
+}

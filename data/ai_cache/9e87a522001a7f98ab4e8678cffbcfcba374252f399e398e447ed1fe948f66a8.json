@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9e87a522001a7f98ab4e8678cffbcfcba374252f399e398e447ed1fe948f66a8",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:21Z",
+  "request": {
+    "image_bytes": 7811,
+    "image_sha256": "030364a9695de3c509e68cfc2130357a036e9de14332da30b867e28c7ccf745c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4c38fa568f807ac1:630 chars>"
+  },
+  "response": {
+    "text": "1. Top ghost sheet - white/grey, frames 1-6: 3/10\nFix: 1. Side frames 5-6 identical, no walk. 2. Blobby silhouette, no legs/feet separation at 256x240. 3. Face invisible in down view.\n\n2. Bottom ghost sheet - white/grey, frames 1-6 of second block: 3/10\nFix: 1. Side frames near-identical, walk illegible. 2. Eye dots only; head merges into body. 3. Stray black pixels under body frame 5.\n\n3. Top red/black striped sheet, frames 19-24: 4/10\nFix: 1. Only 2 palette colours, no skin/face contrast. 2. Cap merges with hair silhouette. 3. Down frames differ only by leg pixels.\n\n4. Bottom pink/orange sheet, frames 25-30: 5/10\nFix: 1. Face blank, eyes lost in peach skin. 2. Side arm merges with body. 3. Hat pixel stray top frame 25.\n\n5. Top bee sheet - yellow/black, frames 13-18: 5/10\nFix: 1. Stripes break outline consistency, noisy at small size. 2. Black cape/wing blob merges with outline. 3. Face eyes missing in down frames.\n\n6. Bottom yellow/blue sheet, frames 25-30 bottom right: 5/10\nFix: 1. Same bee stripes noisy, low contrast legs. 2. Down face blank. 3. Side frames differ by 1 pixel.\n\n7. Top brown/blue/red sheet, frames 7-12: 6/10\nFix: 1. Hair covers face in down view. 2. Side walk frames differ minimally. 3. Blue/red outfits flat, no shading separation.\n\n8. Bottom pink/green/mint sheet, frames 13-18: 6/10\nFix: 1. Pink side arm detached/stray pixel. 2. Faces minimal dots. 3. Mint/green palette cohesion weak.\n\n9. Bottom blue/yellow/cyan sheet, frames 1-6: 7/10\nFix: 1. Down frame 1-2 leg difference small. 2. Side arm stick-out reads as prop. 3. Face eyes low contrast.\n\nRanked worst first: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+    "usage": {
+      "completion_tokens": 1091,
+      "completion_tokens_details": {
+        "reasoning_tokens": 547
+      },
+      "prompt_tokens": 601,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1692
+    }
+  }
+}

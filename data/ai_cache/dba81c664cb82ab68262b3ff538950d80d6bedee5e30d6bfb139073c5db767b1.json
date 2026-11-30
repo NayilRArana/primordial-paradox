@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "dba81c664cb82ab68262b3ff538950d80d6bedee5e30d6bfb139073c5db767b1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:01Z",
+  "request": {
+    "image_bytes": 19326,
+    "image_sha256": "a1918485fe66b9b080d68c4f8483dbdcb8e26fe70abeb87c6bff91c7c3a77793",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:de1338366ae80388:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 2\nFIX 1: Move the slot 1 line starting with 1 SOUTHAMPTON left by 16 pixels and replace P1 KO with P1 so the final character stops 10 pixels before the right white border of the black dialog box\nFIX 2: Delete the large white blob at bottom right that covers the copyright line and replace those pixels with the dark blue grey road pattern so the copyright text on the bottom green strip is fully visible\nFIX 3: Move slots 2 and 3 EMPTY left to align the E under the S of SOUTHAMPTON on slot 1 and remove the green horizontal strike through both EMPTY words",
+    "usage": {
+      "completion_tokens": 1321,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1145
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2429
+    }
+  }
+}

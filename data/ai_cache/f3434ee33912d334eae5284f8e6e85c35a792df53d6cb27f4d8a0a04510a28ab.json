@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f3434ee33912d334eae5284f8e6e85c35a792df53d6cb27f4d8a0a04510a28ab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9b21aa4e861fce9d:1513 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Red Funnel commuter. / * She wants the 7.45. / * She fears fog delays.\n2. * Daily ferry rider. / * He wants a calm sail. / * He fears the last boat.\n3. * Quiet ferry commuter. / * She wants Cowes soon. / * She fears rough seas.\n4. * Solo ferry commuter. / * He wants hot coffee. / * He fears choppy waves.\n5. * Tired ferry commuter. / * She wants a seat inside. / * She fears missed sailing.",
+    "usage": {
+      "completion_tokens": 447,
+      "completion_tokens_details": {
+        "reasoning_tokens": 319
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 860
+    }
+  }
+}

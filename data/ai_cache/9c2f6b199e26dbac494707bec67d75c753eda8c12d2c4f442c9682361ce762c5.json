@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9c2f6b199e26dbac494707bec67d75c753eda8c12d2c4f442c9682361ce762c5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8a2e3bfa9e3a8bdc:563 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Salty, vinegary, and legally questionable.\n2. Bar jar snack. Age unknown. Smell guaranteed.\n3. Offer it and inflict crippling morning regret.\n4. One bite and they wake up terribly hungover.\n5. Southern England delicacy. Brace yourself.",
+    "usage": {
+      "completion_tokens": 248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 179
+      },
+      "prompt_tokens": 148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 396
+    }
+  }
+}

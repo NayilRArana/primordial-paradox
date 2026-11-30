@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "adf9a28ec53708636f5397f918c272da5a78ccdf6185d92aebd6947dababd691",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2a0e61e502d95413:1606 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Student eyes the dead / * He wants his meal deal / * He fears your cold stare\n2. * Student grips bag tight / * He wants pound meal deal / * He fears union talk now\n3. * Student laughs too loud / * He wants chips for lunch / * He fears you will hit him\n4. * Student counts chips again / * He wants cheap food daily / * He fears Soton union rules\n5. * Student hides near the bin / * He wants one meal deal / * He fears your angry fist",
+    "usage": {
+      "completion_tokens": 755,
+      "completion_tokens_details": {
+        "reasoning_tokens": 634
+      },
+      "prompt_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1156
+    }
+  }
+}

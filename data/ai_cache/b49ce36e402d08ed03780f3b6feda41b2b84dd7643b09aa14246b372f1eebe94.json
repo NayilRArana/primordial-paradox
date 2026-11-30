@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b49ce36e402d08ed03780f3b6feda41b2b84dd7643b09aa14246b372f1eebe94",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:39Z",
+  "request": {
+    "image_bytes": 18712,
+    "image_sha256": "ab0bc3023f818b903e2c79bbc9989113c89d6fa09f24699e6027ee91cdc8a27f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5141aac501eebd0f:854 chars>"
+  },
+  "response": {
+    "text": "1. A battle screen in a Southampton street with the WI Lady enemy, ZANDER the player, and a flavor text box at the top.\n2. The third text line is clipped to \"She p\"; shorten the string or add a fourth text row so it does not run off the box.\n3. \"9 1 FROZEN\" overlaps the enemy stat box and street tiles and is unreadable; move the status text below the MERCY bar or into the enemy box.\n4. The WI Lady sprite is about twice the height of ZANDER and covers the building windows behind her; shrink her to player scale or shift her right.\n5. The large empty black box at the bottom wastes a third of the screen; raise ZANDER's box or add the command menu and bullet box there.",
+    "usage": {
+      "completion_tokens": 373,
+      "completion_tokens_details": {
+        "reasoning_tokens": 199
+      },
+      "prompt_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1349
+    }
+  }
+}

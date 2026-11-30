@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a72e832d779c3eeb904b0ae0dc982668119faecce3036a8d693574629fb1d977",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:26Z",
+  "request": {
+    "image_bytes": 4955,
+    "image_sha256": "df8f87f924d2575d241830dfde3a0233ba70929fb259854ef3a5bb2480846795",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:de71395bf138f3f4:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: A the teal trousers on both legs from the hoodie hem to the red shoes should be repainted pixel for pixel in the flat mid grey used for B trousers because the teal is the only cool blue on the sprite and pulls the eye from the face\nFIX 2: B the shopping bag held at the viewer left side has a red pixel cluster at its top edge and orange pixels at its bottom edge that copy the hoodie colours, so replace the red cluster with white pixels and the orange bottom pixels with light grey pixels to separate the bag from the torso\nFIX 3: C the grey cap crown and brim above the brown hair should be repainted in the orange red used on A cap while keeping the two brown hair pixels under the brim, because the grey cap merges with the grey trousers and grey bag and the head loses its focal colour",
+    "usage": {
+      "completion_tokens": 2650,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2420
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3202
+    }
+  }
+}

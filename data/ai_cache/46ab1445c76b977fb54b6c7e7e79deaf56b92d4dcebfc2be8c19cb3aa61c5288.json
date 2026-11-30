@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "46ab1445c76b977fb54b6c7e7e79deaf56b92d4dcebfc2be8c19cb3aa61c5288",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bfea5b2159e0dece:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific and dry\n2. 1 clean and British\n3. 4 fine\nBEST: 5",
+    "usage": {
+      "completion_tokens": 445,
+      "completion_tokens_details": {
+        "reasoning_tokens": 409
+      },
+      "prompt_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 728
+    }
+  }
+}

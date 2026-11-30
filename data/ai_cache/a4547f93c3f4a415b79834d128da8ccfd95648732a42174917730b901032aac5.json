@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a4547f93c3f4a415b79834d128da8ccfd95648732a42174917730b901032aac5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:14Z",
+  "request": {
+    "image_bytes": 4244,
+    "image_sha256": "35445beaa2567348dd2cad00e615a7122a698dc242bdd83b6ab5affcaa24c7a4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:05781a03c9f152d3:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: B flat light grey face pixels between the two black eye pixels should be replaced with the peach skin colour used on the C face so the eyes stop disappearing against the dark blue backdrop\nFIX 2: A viewer left white hand shape is a solid 3 pixel wide white rectangle against the peach jacket so cut a 1 pixel brown notch from its lower inner edge and shift the white pixels 1 pixel outward to separate thumb and flask\nFIX 3: C blue trouser pixels add a fourth fill colour beyond the orange helmet and peach jacket and brown boots so recolour the blue trousers to the dark brown used for the A trousers",
+    "usage": {
+      "completion_tokens": 2726,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2545
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3277
+    }
+  }
+}

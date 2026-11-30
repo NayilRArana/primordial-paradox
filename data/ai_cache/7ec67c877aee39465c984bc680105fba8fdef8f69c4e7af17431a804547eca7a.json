@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7ec67c877aee39465c984bc680105fba8fdef8f69c4e7af17431a804547eca7a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:997f582af1df5261:1518 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * WI lady guards cakes. / * She wants fair tea chat. / * She fears jam on scones.\n2. * Jam stall keeper smiles. / * She wants calm tea chat. / * She fears a tea spill.\n3. * WI lady eyes your shoes. / * She wants scones praised. / * She fears crumbs on rug.\n4. * A WI lady seeks a date. / * She wants tea chat talks. / * She fears stale buns.\n5. * WI lady guards her tin. / * She wants fair tea chat. / * She dreads jam spills.",
+    "usage": {
+      "completion_tokens": 572,
+      "completion_tokens_details": {
+        "reasoning_tokens": 438
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 975
+    }
+  }
+}

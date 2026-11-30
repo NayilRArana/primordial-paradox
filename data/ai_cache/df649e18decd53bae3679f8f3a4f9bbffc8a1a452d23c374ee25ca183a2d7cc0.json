@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "df649e18decd53bae3679f8f3a4f9bbffc8a1a452d23c374ee25ca183a2d7cc0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:38Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:42be08a6c4ca044e:1446 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 4\nFIX 1: B raised right hand fish is a muddy grey brown blob that merges with the fingers so redraw it as a separate 6 pixel pale grey fish with one dark pixel for the eye and one dark pixel tail\nFIX 2: B white apron bottom is a solid block with no leg separation so add a 2 pixel dark brown vertical gap in the centre of the apron hem and split the brown trousers below into two 4 pixel wide legs\nFIX 3: C face is flat light grey with two dot eyes and no mouth so replace the grey face pixels with the skin tone and dark moustache pixels from B and remove the teal trouser pixels to match B brown legs",
+    "usage": {
+      "completion_tokens": 1335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1142
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1894
+    }
+  }
+}

@@ -51,3 +51,20 @@ Prompt: Comic retro NES RPG, affectionate, safe for a competition judged by a ge
 
 ERROR TimeoutError: The read operation timed out
 
+## Gemini ped
+Prompt: Comic retro NES RPG, affectionate, safe for a competition judged by a general audience. Reply as 5 short numbered points, no dashes. Review pedestrian battle copy for a WI Lady (cake tin guarding) : reactions 'DEAR, HAVE SOME SPONGE', 'YOU MIND YOUR MANNERS', 'JAM FIRST, DEAR, PLEASE', 'HANDS OFF MY TIN', 'THAT SPONGE WAS PERFECT'; waiting line 'THE WI LADY GUARDS CAKE'; item message 'Dad's Good Knife hums. It is pleased with you.' shown when hitting her. Funny? Any tone problem hitting an old lady with a knife? Suggest fixes.
+
+ERROR AIError: gemini answered 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "
+
+## Gemini dealer retry
+Prompt: Retro NES comic RPG set on a Southampton quay, general audience competition. A street dealer NPC says 'Rain again, innit?' and 'One novelty, no receipt, no questions.' and sells Special Brew, roll ups, vapes, mushrooms, blotter, snow day powder. Funny and in voice? Is the drug stock a competition risk? 4 short numbered points, no dashes.
+
+ERROR AIError: gemini answered 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. S
+

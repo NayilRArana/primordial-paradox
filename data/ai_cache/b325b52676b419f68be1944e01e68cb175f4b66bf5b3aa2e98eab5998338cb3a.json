@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b325b52676b419f68be1944e01e68cb175f4b66bf5b3aa2e98eab5998338cb3a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bc61d4d7bff53107:556 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. A brave sip that ends refreshingly wobbly.\n2. Warm, spiced and good for morale and health.\n3. Piratey courage in a legally drinkable form.\n4. One sip of bravery. Then gentle wobbling.\n5. Heals the HP and loosens the knees a bit.",
+    "usage": {
+      "completion_tokens": 495,
+      "completion_tokens_details": {
+        "reasoning_tokens": 420
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 642
+    }
+  }
+}

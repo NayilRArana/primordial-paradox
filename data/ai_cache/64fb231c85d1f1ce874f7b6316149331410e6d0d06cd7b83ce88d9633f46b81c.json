@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "64fb231c85d1f1ce874f7b6316149331410e6d0d06cd7b83ce88d9633f46b81c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dfbe47e5848a4333:546 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Cricket on. Enemy mesmerised. Nobody scores. All calm.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 127,
+      "completion_tokens_details": {
+        "reasoning_tokens": 99
+      },
+      "prompt_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 272
+    }
+  }
+}

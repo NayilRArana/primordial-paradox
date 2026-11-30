@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "64d691685378fbf37eb9af505d1035c3f18a452d77c78f0c53555b2c11b7e981",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:14Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:236fd3f901ebe53b:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 5\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: B, repaint the cream forearm and shin pixels with the tan face skin colour and add 1 dark brown pixel column between the thighs below the pale shorts\nFIX 2: C, replace the pale blue grey face fill under the hat brim with brown fringe pixels at both temples and 2 dark eye pixels using the eye colour from A\nFIX 3: A, delete the light blue grey dither pixels across the chest and collar above the brown camera and fill that area with solid cream shirt pixels",
+    "usage": {
+      "completion_tokens": 2985,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2831
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3536
+    }
+  }
+}

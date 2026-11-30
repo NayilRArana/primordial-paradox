@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7482ac292b3f63b01f8a44c29a1988791edbeb49acd267baefbf42932dcb2f26",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c8eb54714a7b90a3:914 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 funding and oat latte, most specific and dry\n2. 3 mum call and lecture seat, clean whole sentences\n3. 1 freshers fair and tote bag, fits first meeting\nBEST: 5",
+    "usage": {
+      "completion_tokens": 536,
+      "completion_tokens_details": {
+        "reasoning_tokens": 479
+      },
+      "prompt_tokens": 255,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 791
+    }
+  }
+}

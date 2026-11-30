@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a59ded02ae217b4d2468512eff516c4a518ef4a6d2e2a77d284be8e4ccafaf66",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:34Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e2e86676f81c0382:1400 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: B middle sprite coat uses same dark brown pixels as hair and boots so neck and chin disappear change torso pixels below chin to teal colour from A coat and keep boots brown\nFIX 2: C right sprite has 2 light grey pixels mid chest and 3 light grey pixels on right hip that read as holes change all 5 pixels to dark brown coat shading pixels\nFIX 3: A left sprite cup in left hand is a white block with no hand pixels and brown left edge matching bag add 2 pale face colour pixels as fingers under cup and 1 black pixel outline on its outer left edge",
+    "usage": {
+      "completion_tokens": 3108,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2933
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3658
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a8ab85ddcf4b90304c70980d03056a04228fb90aa1185dd1948ff510703ae7ff",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:adda5af1ec8df773:1502 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about quiz night. / * He points to the board. / * New team, hard luck.\n2. * You ask for a hint. / * He shrugs at crisps. / * He knows no answers.\n3. * You say you are new. / * He nods at the bar. / * He asks your name.\n4. * You ask about last call. / * He taps the clock. / * He says quiz first.\n5. * You ask for water. / * He slides a glass. / * He asks your team.",
+    "usage": {
+      "completion_tokens": 463,
+      "completion_tokens_details": {
+        "reasoning_tokens": 334
+      },
+      "prompt_tokens": 385,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 848
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b048adb72daf2b631373beabf5ce835ac354db65ca3707211ee976224ad2d9d6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_intro_police_constable__k2] * The Constable frowns. / * \"Hands where I see them.\" / * Several of him arrive.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Backup turns up late. 2. * Several of him arrive. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 134,
+      "completion_tokens_details": {
+        "reasoning_tokens": 120
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 267
+    }
+  }
+}

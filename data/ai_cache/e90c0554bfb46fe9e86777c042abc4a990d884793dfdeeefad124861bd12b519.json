@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e90c0554bfb46fe9e86777c042abc4a990d884793dfdeeefad124861bd12b519",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:37Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:301e52943826f16f:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: B: Recolour the off white papers on the clipboard in the left hand from near white to medium grey and add a 1 pixel dark outline along its outer right edge so it stops merging with the off white vest.\nFIX 2: A: Replace the 4 pixel grey blue beard cluster directly below the mouth with the dark brown outline colour to separate the chin from the yellow vest collar.\nFIX 3: C: Replace the three turquoise horizontal bars across the yellow vest torso with white pixels on the middle bar only and dark outline pixels on the top and bottom bars so the torso no longer reads as ribbed text.",
+    "usage": {
+      "completion_tokens": 2363,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2183
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2914
+    }
+  }
+}

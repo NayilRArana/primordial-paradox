@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3885d3b33036de6ca06abd01970655eabef1bce2288889809563e07ab8c72b13",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3a68c00ab41d9056:1585 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You raise one brow. / * He grips his tote tight. / * He whistles at air.\n2. * Your name sounds odd. / * He counts his pens low. / * His hand shakes a bit.\n3. * You step through gore. / * He hides behind a bin. / * He laughs too loud.\n4. * You ask how he is. / * He tweaks his posh scarf. / * It hides his chin.\n5. * You whisper his name. / * He sips cold oat latte. / * Lips tremble in cup.",
+    "usage": {
+      "completion_tokens": 484,
+      "completion_tokens_details": {
+        "reasoning_tokens": 352
+      },
+      "prompt_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 885
+    }
+  }
+}

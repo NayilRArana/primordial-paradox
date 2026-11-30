@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a837e724f9056c3a13e32e0b46033f87fbea472df6c854135ea0778e7d6470d7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d16d285b77097180:1139 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 scared habit, dry British mate\n2. 5 nervous laugh, student tote detail\n3. 3 timetable and mum joke, clearly scared\nBEST: 4",
+    "usage": {
+      "completion_tokens": 397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 349
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 707
+    }
+  }
+}

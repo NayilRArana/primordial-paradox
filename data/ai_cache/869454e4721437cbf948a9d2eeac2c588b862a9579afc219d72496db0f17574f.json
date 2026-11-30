@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "869454e4721437cbf948a9d2eeac2c588b862a9579afc219d72496db0f17574f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:467ef055d22480d7:804 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 warm and welcoming for a first meeting\n2. 2 dry, faithful and pub-specific\n3. 1 loyal, but blander\nBEST: 3",
+    "usage": {
+      "completion_tokens": 502,
+      "completion_tokens_details": {
+        "reasoning_tokens": 455
+      },
+      "prompt_tokens": 224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 726
+    }
+  }
+}

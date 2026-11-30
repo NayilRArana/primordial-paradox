@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3a232fac74a54b6e1b42b7d844e3643550e81d5b87daa4db513c2d08d0f497bb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Farmhouse Scrumpy' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Locally brewed. Instantly unsteady.\n2. Apple based. Balance based. Optional.\n3. Pour generously. Apologies in advance.\n4. One sip and they will wobble politely.\n5. Orchard fresh. Thermometer optional.\n6. Tastes like orchard. Acts like trapdoor.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 176,
+      "completion_tokens_details": {
+        "reasoning_tokens": 162
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 305
+    }
+  }
+}

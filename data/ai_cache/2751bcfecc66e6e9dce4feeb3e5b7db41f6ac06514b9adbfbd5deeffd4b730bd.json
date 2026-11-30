@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2751bcfecc66e6e9dce4feeb3e5b7db41f6ac06514b9adbfbd5deeffd4b730bd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7a77016b70d1ff7a:1144 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 laughs too loudly - clear habit hiding fear, alone and outmatched\n2. 1 bike marking - dry, character-specific PCSO limitation, gone pale\n3. 6 coughs to look calm - clear nervous habit, wants to phone it in\nBEST: 5",
+    "usage": {
+      "completion_tokens": 500,
+      "completion_tokens_details": {
+        "reasoning_tokens": 430
+      },
+      "prompt_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 823
+    }
+  }
+}

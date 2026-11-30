@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "423c4d7d0c50d526312d8eba0e442605baf273d03c4434f3710ab07d77306f99",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4e31c161e5b3abbe:998 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific Southampton ferries and queues\n2. 2 passes check fits first meeting\n3. 3 dry-shoes joke is dry\nBEST: 5",
+    "usage": {
+      "completion_tokens": 479,
+      "completion_tokens_details": {
+        "reasoning_tokens": 433
+      },
+      "prompt_tokens": 273,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 752
+    }
+  }
+}

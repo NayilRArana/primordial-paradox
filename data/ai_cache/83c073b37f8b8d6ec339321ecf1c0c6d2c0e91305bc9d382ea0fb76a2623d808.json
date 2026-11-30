@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "83c073b37f8b8d6ec339321ecf1c0c6d2c0e91305bc9d382ea0fb76a2623d808",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:305ebdd2d6d3e9c8:1006 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 forgets your name fits a first meeting\n2. 3 pen and mum is specific student humour\n3. 6 notes and saved seat is cleanly student\nBEST: 5",
+    "usage": {
+      "completion_tokens": 729,
+      "completion_tokens_details": {
+        "reasoning_tokens": 677
+      },
+      "prompt_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1008
+    }
+  }
+}

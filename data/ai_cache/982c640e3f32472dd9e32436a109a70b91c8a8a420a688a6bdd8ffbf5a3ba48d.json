@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "982c640e3f32472dd9e32436a109a70b91c8a8a420a688a6bdd8ffbf5a3ba48d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:08Z",
+  "request": {
+    "image_bytes": 22119,
+    "image_sha256": "8c657808821c424996327129bdb9ba62fc630312a6310d3e6d6a68c020b6ffed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:94eae4914cee1c85:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 5\nFIX 1: Move the MERCY HEAT text at the top right down 8 pixels below the top edge and place it on a solid black strip 8 pixels high so the white 8x8 letters stop being truncated by the window frame\nFIX 2: Narrow the black WIND label box over the centre pier to just enclose the five white letters and move its left edge 16 pixels to the right so it no longer covers the tan pier tiles or the red tile row beneath them\nFIX 3: Delete the white speckle pixels scattered across the left and right bright blue water panels, keeping only the short horizontal white wave caps and replacing the deleted speckles with the surrounding bright blue so the blue sprite near the centre pier stays readable",
+    "usage": {
+      "completion_tokens": 1156,
+      "completion_tokens_details": {
+        "reasoning_tokens": 961
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2264
+    }
+  }
+}

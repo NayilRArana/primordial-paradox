@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "11dc679cafb9bf33f7e755e1b62aea432f76b0fdcd371351af6fd8abffc348cc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fd673cb9813ca513:1088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 only complete sentences, specific fleeing behaviour\n2. 4 directly matches slipping away from a killer\n3. 2 till stopping matches the quiet town and shop\nBEST: 6",
+    "usage": {
+      "completion_tokens": 423,
+      "completion_tokens_details": {
+        "reasoning_tokens": 371
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 718
+    }
+  }
+}

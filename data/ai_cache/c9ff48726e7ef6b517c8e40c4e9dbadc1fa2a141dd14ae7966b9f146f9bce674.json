@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c9ff48726e7ef6b517c8e40c4e9dbadc1fa2a141dd14ae7966b9f146f9bce674",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:50Z",
+  "request": {
+    "image_bytes": 19063,
+    "image_sha256": "736159f8e260c096aa02d9cf945feb29f52999be0a202964b0e8e5f85f72488d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:55f552cc42760a7c:850 chars>"
+  },
+  "response": {
+    "text": "1. A split screen shows a dithered Southampton street at top with a yellow bird-like sprite and a bottom status panel for ZANDER with HP and WILL bars above an empty text box.\n2. The name ZANDER clips off the left edge of its panel; move it right by four pixels and align it with the sprite baseline.\n3. The top HP 20/20 and WILL 3/3 text duplicates the bottom right stats and the two thick white bars have no labels; remove the duplicate header or label the bars as enemy gauges.\n4. The orange, blue, and pink dithering clashes and makes windows unreadable; reduce palette to four colors per scanline and solid-fill walls before adding dither.\n5. The bottom text box is completely empty and wastes a third of the screen; add a dialogue line or shrink it and enlarge the map and status panel.",
+    "usage": {
+      "completion_tokens": 306,
+      "completion_tokens_details": {
+        "reasoning_tokens": 115
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1280
+    }
+  }
+}

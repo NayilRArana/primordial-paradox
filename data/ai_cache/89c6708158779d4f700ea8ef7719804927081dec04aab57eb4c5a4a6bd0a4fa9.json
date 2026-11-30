@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "89c6708158779d4f700ea8ef7719804927081dec04aab57eb4c5a4a6bd0a4fa9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6c601fd5181bc6d4:1231 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 * Her tin falls silent. / * Tea break ends early.\n2 * She drops her sponge. / * Nobody saw you land.\n3 * Her apron settles soft. / * First meet. No fuss.\n4 * Tin lid tumbles shut. / * Chat ends quite flat.\n5 * She folds her shawl. / * No one knows your name.",
+    "usage": {
+      "completion_tokens": 439,
+      "completion_tokens_details": {
+        "reasoning_tokens": 353
+      },
+      "prompt_tokens": 317,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 756
+    }
+  }
+}

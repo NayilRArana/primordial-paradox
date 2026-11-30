@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b7ef40b2d5529f2528f98495a731b6f2b32d9814f7def707fd54d52bf2f9d5ca",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ecd8069146d9e063:1580 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You whisper about blood. / * He wipes a clean glass. / * His smile does not hold.\n2. * You ask for quiz answers. / * He laughs too loudly. / * His broom hand shakes.\n3. * You ask about the bodies. / * He hums darts music. / * His mop moves too fast.\n4. * You mention the dead men. / * He offers crisps again. / * His hands stay busy.\n5. * You ask who saw it. / * He coughs, checks till. / * His throat clicks dry.",
+    "usage": {
+      "completion_tokens": 428,
+      "completion_tokens_details": {
+        "reasoning_tokens": 295
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 836
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "114f78fb5a2b87763d0e02a520507cc7f2a2ac11a758e730ff441c931c949f42",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:47:54Z",
+  "request": {
+    "image_bytes": 2359,
+    "image_sha256": "39b777893eb7755aeba28b0c69f07f0b0b593d4e4617e7baca6f84dac15417aa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nTILE_REPETITION: 3\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 4\nFIX 1: Add 2 pixel black hands and a 1 pixel dark grey outline around the white clock face at the top center so it separates from the light grey wall tiles\nFIX 2: Change the white dots in the black band of the left window to 2 pixel dark grey squares offset downward 2 pixels to break the identical mirrored pattern with the right window\nFIX 3: Add a 1 pixel dark brown outline along the top edge of the large crate at bottom center and darken its front face by one palette shade so its silhouette stops merging with the yellow plank floor",
+    "usage": {
+      "completion_tokens": 937,
+      "completion_tokens_details": {
+        "reasoning_tokens": 765
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1366
+    }
+  }
+}

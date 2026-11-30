@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2d48ce4d4618e21b195f524db77a4b2c1c5355191b3e97119299e9adfcf38602",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:00Z",
+  "request": {
+    "image_bytes": 1162,
+    "image_sha256": "96431996f94b69dce299b5d77c0be9608cb6c3ae8892cd654f79c7adb3d143f8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ac9474d23530535a:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 1\nFIX 1: On every head replace the single full width horizontal blue eye bar with two separate 2 by 2 pixel dark blue eyes separated by 3 white pixels so down and side views read as a face at 6x scale\nFIX 2: On the lower body of every figure fill the centre column between the legs with transparency for a 1 pixel wide gap and move the left foot 1 pixel up in frames 2 and 4 and the right foot 1 pixel up in frames 3 and 6 to create a visible walk cycle instead of eight identical blue blocks\nFIX 3: Around the white head of every figure replace the outermost white border pixels with 1 pixel of the darkest NES blue already used in the trousers to give the head a dark outline that separates it from the grey background and from the white waist stripe",
+    "usage": {
+      "completion_tokens": 1258,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1037
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1723
+    }
+  }
+}

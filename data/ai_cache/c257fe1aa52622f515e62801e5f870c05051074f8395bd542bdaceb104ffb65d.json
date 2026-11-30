@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c257fe1aa52622f515e62801e5f870c05051074f8395bd542bdaceb104ffb65d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:47Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3d7bc2213d118110:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: B beak and eyes in centre of head are light grey and brown pixels on white head and vanish at 256 by 240 scale, replace both eyes with solid darkest palette pixels 2 pixels wide by 1 pixel tall and replace the centre 4 pixels of the beak with the same darkest colour.\nFIX 2: A left wing on viewer left has a 3 pixel thick brown outer edge and stray light grey pixels inside, replace that whole edge with a single pixel dark outline and fill the wing interior with one mid grey colour only.\nFIX 3: C grey ring pixels around the beak on the lower head make the face look dirty and merge with the grey wings, replace every grey pixel in that ring with white body colour and leave a single dark pixel for the beak tip in the centre.",
+    "usage": {
+      "completion_tokens": 2361,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2144
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2913
+    }
+  }
+}

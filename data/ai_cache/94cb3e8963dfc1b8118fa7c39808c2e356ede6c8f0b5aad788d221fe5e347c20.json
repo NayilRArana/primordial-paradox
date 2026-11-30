@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "94cb3e8963dfc1b8118fa7c39808c2e356ede6c8f0b5aad788d221fe5e347c20",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Black Coffee' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. No milk. No sugar. No mercy.\n2. Straight black. The trembling has been sacked.\n3. No milk. No sugar. Wobble gone in one gulp.\n4. One gulp and your hands stop auditioning.\n5. Black coffee. Cures the wobble. No small talk.\n6. Tastes like Monday. Works like magic.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Dry, short, and full of character \u2014 that triple beat lands best.\n\nBEST: 1",
+    "usage": {
+      "completion_tokens": 209,
+      "completion_tokens_details": {
+        "reasoning_tokens": 180
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 348
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c5b872c7515f0b6734459610f1d8a0e747adac825d87d546dcc62aab5e80579e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:59dddeb036fe1309:1616 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A student freezes still. / * He wants the bus home. / * He fears the quiet town.\n2. * He shakes near the shelter. / * He wants Highfield back. / * He fears your known name.\n3. * He grips his railcard tight. / * He wants late night tea. / * He dreads your calm face.\n4. * A posh lad backs away slow. / * He wants his mum to call. / * He fears the town hush.\n5. * He stares at the wet road. / * He wants to slip to NCP. / * He fears your halted step.",
+    "usage": {
+      "completion_tokens": 790,
+      "completion_tokens_details": {
+        "reasoning_tokens": 647
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 1205
+    }
+  }
+}

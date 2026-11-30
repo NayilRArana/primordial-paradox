@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ee5d910b11df4754dc746c88a78acc76e3abd33ae114ebd0d2f4f9d5f2228268",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:30Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7670dae578d983c4:952 chars>"
+  },
+  "response": {
+    "text": "1. BEST: A, the camera and outfit read clearly at small size.\n2. Darken the outline on the right arm; it vanishes into the blue backdrop.\n3. Add a two pixel highlight to the hat brim so the head separates from the background.\n4. Make the feet one pixel wider so the sprite stands firmly on the ground line.\n5. Give the left hand a folded map prop in light grey to sell the cruise tourist role.\n6. Remove the stray light pixels on the shorts; they read as noise at 256x240.",
+    "usage": {
+      "completion_tokens": 285,
+      "completion_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 711
+    }
+  }
+}

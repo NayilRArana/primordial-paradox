@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cbc11ee5f62fe2a5f9adc537076ecf1b7d1bb1db25e25c5af4dde276092217af",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:31d9a99a490339c7:1089 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific scared habit\n2. 6 clear Greggs roll\n3. 5 explicit bodies\nBEST: 4",
+    "usage": {
+      "completion_tokens": 574,
+      "completion_tokens_details": {
+        "reasoning_tokens": 535
+      },
+      "prompt_tokens": 312,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 886
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "31f0d33971f2714e714a673bf95db43a1d6878bbbe159caf65d4ee55d9262738",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ae72bf099a494a92:1594 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Armed officer. Hands shake / * Wants you to drop it. / * Coughs to hide fear\n2. * He aims. Voice goes thin. / * Wants backup to come. / * Fears you will rush\n3. * Laser on you. He swallows. / * Wants a quiet arrest. / * Fears the body count\n4. * Cop in vest. Hands shake / * Wants you down now / * Shuffles feet for nerve\n5. * He points. Throat clicks. / * Wants the gun dropped. / * Fears more shots fired",
+    "usage": {
+      "completion_tokens": 1135,
+      "completion_tokens_details": {
+        "reasoning_tokens": 997
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1550
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "72076e7dd8ac782412315c7d0304fbfdbe66d2f856c59bab196cc7bf5a1c4f38",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ec3b9b1907abe82e:897 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 chips and fryer guarding, most specific to the chip shop\n2. 2 dry fryer and ketchup detail, quiet British humour\n3. 4 chips by the door and radio six, very Southampton\nBEST: 3",
+    "usage": {
+      "completion_tokens": 387,
+      "completion_tokens_details": {
+        "reasoning_tokens": 326
+      },
+      "prompt_tokens": 247,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 634
+    }
+  }
+}

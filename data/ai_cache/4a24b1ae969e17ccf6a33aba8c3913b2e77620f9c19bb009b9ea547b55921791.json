@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4a24b1ae969e17ccf6a33aba8c3913b2e77620f9c19bb009b9ea547b55921791",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:40Z",
+  "request": {
+    "image_bytes": 335633,
+    "image_sha256": "05c9b22c604897d43f9a9d4b8d412dabc80f10dd7ef28d8359af1919296429ae",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:62f7ca4eef1b1d39:1371 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 5\nTEXT_CLIPPING: 4\nCOMPOSITION: 3\nFIX 1: Delete the horizontal strike line crossing the 8x8 text in the QUAY SIDE ODDITIES item list in the shop frames, the line passes through Special Brew Can and Wonky Roll Up at mid character height and makes both names unreadable at 256x240 scale\nFIX 2: Move the HEAT label in the title bar of the top left overworld frame down 4 pixels and right 16 pixels so the top row of its white pixels is no longer clipped by the window border in all twelve frames\nFIX 3: Separate the scroll v from the price 10 on the Mystery Mushrooms row in every QUAY SIDE ODDITIES frame by moving the v to the extreme right border column and right aligning the 4 5 6 8 9 10 prices in a fixed 16 pixel column",
+    "usage": {
+      "completion_tokens": 1079,
+      "completion_tokens_details": {
+        "reasoning_tokens": 862
+      },
+      "prompt_tokens": 2650,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3729
+    }
+  }
+}

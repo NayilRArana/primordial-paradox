@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6ccfd36cebb67279a9653b58bfea092fd8fc8ded6bae5503b3c7cb13f9529d28",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7881ab5e64ecaab4:1275 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He slumps by the pier. / * Notebook wins again.\n2. * The truncheon rolls off. / * He files a report.\n3. * He goes down quietly. / * No tea break today.\n4. * He rests on the steps. / * The pier stays closed.\n5. * He exits the scene. / * Radio silence follows.",
+    "usage": {
+      "completion_tokens": 326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 239
+      },
+      "prompt_tokens": 318,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 644
+    }
+  }
+}

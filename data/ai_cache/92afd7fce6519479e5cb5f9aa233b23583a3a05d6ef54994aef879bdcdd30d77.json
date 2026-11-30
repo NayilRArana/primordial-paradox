@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "92afd7fce6519479e5cb5f9aa233b23583a3a05d6ef54994aef879bdcdd30d77",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:24Z",
+  "request": {
+    "image_bytes": 6973,
+    "image_sha256": "c1c5b212407ca20d881e354a89f12d1568d047d93305940cda2e1a6aef8186cd",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nTILE_REPETITION: 1\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: Enlarge the centre figure on the lower green strip and the matching left and right figures from their present solid black silhouettes about 12 pixels tall to 16 pixel tall sprites with one dark outline colour plus three colours for face, hair and coat so each figure reads separately from the green pixels behind it.\nFIX 2: Replace the central black band filled with white speckles between the upper and lower brown rows with flat dark grey quay paving and only two thin horizontal rail lines in light grey so the noise stops competing with the track at the bottom edge of that band.\nFIX 3: Replace the identical green brick rows occupying the top 64 rows and the bottom 64 rows with grey sky tiles at the top and brown brick tiles at the bottom, changing the tile pattern every 16 pixels horizontally so the Southampton quay setting is visible and the green field no longer fills the whole screen.",
+    "usage": {
+      "completion_tokens": 1214,
+      "completion_tokens_details": {
+        "reasoning_tokens": 977
+      },
+      "prompt_tokens": 661,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1875
+    }
+  }
+}

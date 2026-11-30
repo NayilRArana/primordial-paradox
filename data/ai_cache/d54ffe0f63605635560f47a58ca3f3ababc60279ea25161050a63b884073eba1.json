@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d54ffe0f63605635560f47a58ca3f3ababc60279ea25161050a63b884073eba1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:08Z",
+  "request": {
+    "image_bytes": 9677,
+    "image_sha256": "0cd4111eae52d01450b595b1bbd3acee9fa5066e1d4997344d7489fe54a87b45",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist auditing one overworld room of a retro RPG. Reply as a plain text numbered list of at most 6 lines, no markdown: each line names a location, the flaw (stray tiles, mismatched seams, flat or noisy tiles, ugly or unreadable props), and severity 1 to 5 by visibility. Final line: OVERALL score 1 to 10."
+  },
+  "response": {
+    "text": "1. Central road, flat grey fill with sparse white dashes and no edge wear, flat or noisy tiles, severity 3\n2. Left and right building facades, identical repeated windows and orange brick pattern, flat or noisy tiles, severity 4\n3. Sidewalk seams between grey slabs, misaligned horizontal joints and inconsistent stone tone, mismatched seams, severity 3\n4. Road-to-sidewalk borders, thin white lines with dashed ticks that break at intersections, mismatched seams, severity 2\n5. Street props along sidewalks, small dark blocks and blue posts that read as stray tiles, stray tiles, severity 2\n6. OVERALL score 5",
+    "usage": {
+      "completion_tokens": 342,
+      "completion_tokens_details": {
+        "reasoning_tokens": 194
+      },
+      "prompt_tokens": 247,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 589
+    }
+  }
+}

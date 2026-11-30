@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2d2e77e761edb847fd60f309d284c525a0d5a4d8fc35db717f135794d1e73ee4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Cough Syrup' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Tastes dodgy. Heals coughs anyway\n2. For coughs, colds, and questionable choices.\n3. One glug and the wallpaper wobbles\n4. Heal coughs. Side effect: spinning room\n5. Glug glug. Coughs gone. Room slow spin\n6. For coughs and sudden room spins",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 3",
+    "usage": {
+      "completion_tokens": 177,
+      "completion_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "prompt_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 315
+    }
+  }
+}

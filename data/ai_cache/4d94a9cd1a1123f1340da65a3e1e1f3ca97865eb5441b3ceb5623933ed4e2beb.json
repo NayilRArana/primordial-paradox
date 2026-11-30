@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4d94a9cd1a1123f1340da65a3e1e1f3ca97865eb5441b3ceb5623933ed4e2beb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:47Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d4a2e1345b426be9:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A recolour the lowest 4 pixel rows of both trouser legs from teal to the dark outline colour and make the lowest 2 of those rows a separate boot shape against the dark blue backdrop\nFIX 2: B replace the 2 pixel wide brown column down the right edge of the torso and right trouser leg with a 1 pixel column of dark outline colour\nFIX 3: C replace the uniform light grey face block with the peach skin tone used in B and place 2 single black eye pixels 4 pixels apart",
+    "usage": {
+      "completion_tokens": 2476,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2314
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3027
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f6932486087029d335daabb5056c8c3e882474157b8381511835a9a26d88ba4d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:57Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8d22ec73699feac8:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 7\nFIX 1: A grey helmet and face area. Replace the central light grey pixels touching the dark blue backdrop with one pixel wide NES palette dark outline colour pixels so the head separates from the background at 8x8 scale.\nFIX 2: A crossed forearms over the orange jacket. Change the grey hand pixels at the centre of the chest to 2x2 blocks of peach skin NES palette colour so the hands read apart from the orange sleeves and grey helmet.\nFIX 3: B brown A frame ladder. Change the dark brown side and rung outline pixels to light grey NES palette colour pixels because the brown ladder currently merges with the brown figure outline and the white rung pixels have no contrast.",
+    "usage": {
+      "completion_tokens": 1589,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1399
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2147
+    }
+  }
+}

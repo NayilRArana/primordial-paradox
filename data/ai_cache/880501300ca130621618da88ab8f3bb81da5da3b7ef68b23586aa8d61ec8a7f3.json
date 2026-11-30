@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "880501300ca130621618da88ab8f3bb81da5da3b7ef68b23586aa8d61ec8a7f3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:833238453d2d1263:1154 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 laughs too loudly\n2. 3 waves treat bag\n3. 4 hides by Staffie\nBEST: 2",
+    "usage": {
+      "completion_tokens": 1198,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1159
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1519
+    }
+  }
+}

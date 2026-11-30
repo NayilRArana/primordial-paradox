@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d1c6ca9754a52212ab67220232bcdb6d937f03a2d1148f64ffcd48a2dd9c33e9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:32Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ba913268d68c36ab:945 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the yellow helmet and upright bike silhouette read instantly at small size.\n2. Darken the outline around the right leg; the yellow merges with the dark blue backdrop.\n3. Reduce the pink wheel to two tones; the large pale disc dominates the sprite.\n4. Add a two pixel white highlight on the helmet to separate the head from the torso.\n5. Make the feet one pixel wider and add a dark ground shadow so the cyclist stands firmly.\n6. Simplify the handlebar pixels near the hand; they blur into the bike frame at 256x240.",
+    "usage": {
+      "completion_tokens": 251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 123
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 676
+    }
+  }
+}

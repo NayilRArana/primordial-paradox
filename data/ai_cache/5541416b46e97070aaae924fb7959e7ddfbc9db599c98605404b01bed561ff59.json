@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5541416b46e97070aaae924fb7959e7ddfbc9db599c98605404b01bed561ff59",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cc1803413bd3c7e2:1564 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Greggs lad minds till / * He wants safe queue / * He fears killer eyes\n2. * Roll man guards tray / * He wants home soon / * He fears quiet town\n3. * He serves warm rolls / * He wants closed shop / * He fears loud silence\n4. * Queue lad holds roll / * He wants back exit / * He fears still street\n5. * He mops by tray / * He wants door open / * He fears no footfall",
+    "usage": {
+      "completion_tokens": 413,
+      "completion_tokens_details": {
+        "reasoning_tokens": 302
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 821
+    }
+  }
+}

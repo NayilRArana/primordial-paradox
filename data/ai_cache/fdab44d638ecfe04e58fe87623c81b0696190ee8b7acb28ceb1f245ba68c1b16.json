@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fdab44d638ecfe04e58fe87623c81b0696190ee8b7acb28ceb1f245ba68c1b16",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b704e17a359a019c:1528 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You say hello. / * He sighs. Rain drips off. / * \"Where are you from?\"\n2. * You say your name. / * He writes it down slow. / * \"Spell that, please.\"\n3. * You say hello. / * He checks his notebook. / * \"I have questions.\"\n4. * You say hello. / * He looks you up and down. / * \"New in town, eh?\"\n5. * You say hello. / * He sighs at the rain. / * \"We need to talk.\"",
+    "usage": {
+      "completion_tokens": 296,
+      "completion_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 706
+    }
+  }
+}

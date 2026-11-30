@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "35fd3ae3fc396e686fbf73fbcc9dda030ce1e6466bd6097df9003a49ec00a76e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:43Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e94130e7decf5247:1451 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: A camera strap diagonal pixels on the chest are light grey and vanish against the pale shirt. Replace the broken strap with solid 2 pixel wide dark brown diagonals so the camera reads at NES size.\nFIX 2: B thighs and shorts share identical peach pixels making the legs look bare to the waist. Recolour B shorts to the flat grey used for A trousers and separate the thighs with 1 pixel dark brown outline columns.\nFIX 3: C eyes are single pale pixels almost invisible on the cream face. Replace each eye with 2 vertical dark brown pixels and add a 2 pixel dark brown mouth line below them.",
+    "usage": {
+      "completion_tokens": 1537,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1357
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2096
+    }
+  }
+}

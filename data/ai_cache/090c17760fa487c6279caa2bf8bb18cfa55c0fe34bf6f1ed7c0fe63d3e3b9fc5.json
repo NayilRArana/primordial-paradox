@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "090c17760fa487c6279caa2bf8bb18cfa55c0fe34bf6f1ed7c0fe63d3e3b9fc5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:78e9eba008facb03:1236 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Line goes still. / * No tea break today.\n2. * Shield rests on floor. / * Duty ends quietly.\n3. * Formation breaks apart. / * Evening ends early.\n4. * He drops at once. / * Radio stays silent.\n5. * Shields lower together. / * You step over carefully.",
+    "usage": {
+      "completion_tokens": 388,
+      "completion_tokens_details": {
+        "reasoning_tokens": 310
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 701
+    }
+  }
+}

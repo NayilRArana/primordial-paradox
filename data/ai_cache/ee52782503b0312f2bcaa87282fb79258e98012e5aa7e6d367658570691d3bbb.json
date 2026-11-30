@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ee52782503b0312f2bcaa87282fb79258e98012e5aa7e6d367658570691d3bbb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:00Z",
+  "request": {
+    "image_bytes": 20388,
+    "image_sha256": "f0bbb6cce8f2818046a257cd9748d2866b3b594c00818500c4f0c27f751cbbd2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0c52f785fc515727:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the HEAT text at the top right corner left by 16 pixels and replace the five white block glyphs after the T with spaced 8 by 8 letter tiles so the word ends before the right edge tile column\nFIX 2: Shift the central blue sprite standing on the right orange door of the middle building down by 8 pixels onto the grey pavement and add a one pixel black ground shadow under its feet because its blue trousers merge with the door frame and awning stripes above\nFIX 3: Remove or inset the orange double panel floating in the lower left corner by 8 pixels from the left edge because it is cropped by the screen edge and duplicates the orange vent shapes on the building second floor",
+    "usage": {
+      "completion_tokens": 1255,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1061
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2364
+    }
+  }
+}

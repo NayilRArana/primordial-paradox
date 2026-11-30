@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a1275ad0d264baee9b3289e150f78e45e996ab00011cb618757ee47a25cb8673",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:49:01Z",
+  "request": {
+    "image_bytes": 2715,
+    "image_sha256": "9e7038de06a7b5d7e08ecbb64facbca92ed19252166366345966f149b557984a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a6e082b94af6bef:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 6\nWALKABLE_CLARITY: 4\nFIX 1: Replace the solid orange pixels in the top sky band with light grey and mid grey horizontal bands in 8 pixel rows and add 1 pixel dark grey cloud pixels to remove the sunset colour and match the grey Southampton sky\nFIX 2: Add a 1 pixel black outline around the left boat hull below the waterline and replace its merged black interior pixels with dark grey pixels so the hull separates from the dark grey ground\nFIX 3: Add a 1 pixel dark grey border along both diagonal edges of the central path from the bottom centre to the horizon point and place 2 pixel speckles of light grey on the path surface to define its walkable edges",
+    "usage": {
+      "completion_tokens": 1337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1146
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1766
+    }
+  }
+}

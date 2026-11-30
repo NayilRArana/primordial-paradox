@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bb51447f17343cc09c585e4a9977b57af086c2d7228dfcae0ea0820d28daa112",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:12Z",
+  "request": {
+    "image_bytes": 1759,
+    "image_sha256": "0387b07d8e897983880051169cf3ec9af8a51333e5cacb9fa615fc3c5a14f649",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7c6ee83ffd0ba17b:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 1\nANIMATION_POTENTIAL: 2\nFIX 1: Recolour the face tiles on the leftmost four front facing sprites from light cyan to a NES skin tone and set the two eye pixels and the mouth pixel to NES black so the eyes persist at 6x\nFIX 2: Add a one pixel NES black or darkest blue outline around the dark blue hair mass on every sprite, especially the hair pixels that meet the mid blue shoulders on sprites 1 to 4, because hair and body currently merge with no separation\nFIX 3: Change the bottom two rows of leg pixels on sprites 7 to 10 from identical mid blue blocks to alternating forward and back leg positions with one light cyan shoe pixel offset by one pixel, because those frames are unreadable duplicates with no walk step",
+    "usage": {
+      "completion_tokens": 1321,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1119
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1867
+    }
+  }
+}

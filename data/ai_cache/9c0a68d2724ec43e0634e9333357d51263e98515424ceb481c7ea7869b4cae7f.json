@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9c0a68d2724ec43e0634e9333357d51263e98515424ceb481c7ea7869b4cae7f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ffa8bdf022559954:1049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 matches beaten-up people, wary of fists, town saw it\n2. 1 heard about the lad, two steps back, keep calm sir\n3. 6 hands up, dry British refusal\nBEST: 4",
+    "usage": {
+      "completion_tokens": 352,
+      "completion_tokens_details": {
+        "reasoning_tokens": 292
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 642
+    }
+  }
+}

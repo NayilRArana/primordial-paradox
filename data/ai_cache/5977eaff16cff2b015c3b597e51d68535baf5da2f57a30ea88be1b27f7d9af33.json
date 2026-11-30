@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5977eaff16cff2b015c3b597e51d68535baf5da2f57a30ea88be1b27f7d9af33",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6412d1e8224bd2ed:540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "A stern sidearm, and Percy hasn't noticed it's gone.\n\nBEST: 3",
+    "usage": {
+      "completion_tokens": 164,
+      "completion_tokens_details": {
+        "reasoning_tokens": 138
+      },
+      "prompt_tokens": 153,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 317
+    }
+  }
+}

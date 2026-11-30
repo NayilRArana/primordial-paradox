@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "54c4e05ae6cc818d32c6faa3c3d721361453868826167a8925d02869ff0110b7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Brickie's Flask (inflict). Current description: Stewed to the colour of a pavement.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Stewed tea with more history than Southampton.\n2. Tastes like a pavement after rain again.\n3. Warm. Bitter. Emotionally unavailable.\n4. Mum's remedy and a minor inconvenience.",
+    "usage": {
+      "completion_tokens": 251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 198
+      },
+      "prompt_tokens": 114,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 365
+    }
+  }
+}

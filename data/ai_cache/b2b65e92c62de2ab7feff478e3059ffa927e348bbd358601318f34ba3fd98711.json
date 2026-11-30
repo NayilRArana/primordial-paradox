@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b2b65e92c62de2ab7feff478e3059ffa927e348bbd358601318f34ba3fd98711",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Navy Grog (heal). Current description: Rum, water, lime, and centuries of regret.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Rum and lime, regret brewed since 1700.\n2. Tastes like the navy and feels like apology.\n3. Warm bitter and emotionally unavailable.\n4. Cheers to bad decisions and good livers.",
+    "usage": {
+      "completion_tokens": 387,
+      "completion_tokens_details": {
+        "reasoning_tokens": 333
+      },
+      "prompt_tokens": 116,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 503
+    }
+  }
+}

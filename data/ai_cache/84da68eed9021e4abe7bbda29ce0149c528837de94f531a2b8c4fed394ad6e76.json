@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "84da68eed9021e4abe7bbda29ce0149c528837de94f531a2b8c4fed394ad6e76",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:30Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5dbcd39894088046:947 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the face and white apron read clearly at small size.\n2. Darken the outline around the right hand holding the fish; it merges with the dark blue backdrop.\n3. Add one pixel of white highlight to the bald head so it separates from the background.\n4. Make the apron strings two pixels wider on the left side for a stronger silhouette.\n5. Give the fish a darker grey pixel for an eye so it reads as a fish, not a blob.\n6. Add a row of dark brown pixels under the feet to ground the sprite on the battle line.",
+    "usage": {
+      "completion_tokens": 330,
+      "completion_tokens_details": {
+        "reasoning_tokens": 199
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 755
+    }
+  }
+}

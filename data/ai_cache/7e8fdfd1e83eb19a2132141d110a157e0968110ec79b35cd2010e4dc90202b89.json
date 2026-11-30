@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7e8fdfd1e83eb19a2132141d110a157e0968110ec79b35cd2010e4dc90202b89",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d2cb2ef106d4ca9:1135 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 kerfuffle and chips fit the wary British tone\n2. 3 ruck and tea are strong, dry and specific\n3. 1 clear and coherent but blander\nBEST: 4",
+    "usage": {
+      "completion_tokens": 338,
+      "completion_tokens_details": {
+        "reasoning_tokens": 283
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 648
+    }
+  }
+}

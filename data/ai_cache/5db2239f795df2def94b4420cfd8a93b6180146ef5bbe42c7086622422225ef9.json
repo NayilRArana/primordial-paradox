@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5db2239f795df2def94b4420cfd8a93b6180146ef5bbe42c7086622422225ef9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:721d96c68e2f4b54:1287 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 * You walk away calmly / * Student saves you a chip / * Bargain sealed over lunch\n2 * You let them keep lunch / * They nod like pros / * Peace tastes of salt\n3 * No fight, just cold chips / * Student looks relieved / * You share the bench\n4 * You spare the meal deal / * Student cheers quietly / * Chips taste much better\n5 * You wave and move on / * Student keeps the snacks / * Southampton stays calm",
+    "usage": {
+      "completion_tokens": 551,
+      "completion_tokens_details": {
+        "reasoning_tokens": 442
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 866
+    }
+  }
+}

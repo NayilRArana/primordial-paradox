@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d7cdb3b33fc6d839be7fa670426f2025c3c36422dbb7afd71518c8bc55f9b3a7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:798ce56ff94df7b1:1021 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 wobbly shelf is specific and dry\n2. 3 wobbly rain is absurdly British\n3. 2 spirit level fits the ladder\nBEST: 6",
+    "usage": {
+      "completion_tokens": 532,
+      "completion_tokens_details": {
+        "reasoning_tokens": 482
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 829
+    }
+  }
+}

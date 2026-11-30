@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "63a3a61d1b41fe4775675fd9c9a7d601e4b2e2ca8fe2c0ee4b9f4d80b9224741",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:51Z",
+  "request": {
+    "image_bytes": 447228,
+    "image_sha256": "7be10f7a2800ffec18802b188d6814bf0d4242d985bc145fa3dd6a96a403d71a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9b27375c4a515bde:1364 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 4\nCOMPOSITION: 3\nFIX 1: In the top middle frame move the blue player sprite at the top centre down at least 24 pixels so it no longer sits on the white HEAT text and its 8x8 pips at the top right.\nFIX 2: In the bottom right frame remove or move the clipped blue vertical rectangle at the left edge beside the building, it reads as a broken sprite column at x0 to x16 and mid height.\nFIX 3: In the five repeated building frames fill the empty lower half of light grey brick paving with a quay bin, bollard and gull in the dark slate outline colour, breaking the scattered dark grey 8x8 clusters that currently leave the foreground blank.",
+    "usage": {
+      "completion_tokens": 1055,
+      "completion_tokens_details": {
+        "reasoning_tokens": 866
+      },
+      "prompt_tokens": 1486,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2541
+    }
+  }
+}

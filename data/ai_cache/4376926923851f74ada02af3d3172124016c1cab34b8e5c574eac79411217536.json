@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4376926923851f74ada02af3d3172124016c1cab34b8e5c574eac79411217536",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:06Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:385c184ddff5b9e6:1450 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 7\nANIMATION_POTENTIAL: 8\nFIX 1: B left bag outer grey pixels merge with B grey trouser pixels at the lower left edge, replace the 3 edge grey pixels with the tan hair highlight colour to separate bag from legs at NES scale\nFIX 2: B centre blazer lower button pixel vanishes against the teal torso, change that single button pixel to the pale shirt colour used at B collar so the torso midpoint reads in one frame\nFIX 3: B right shoe toe pixels merge with the brown outline along the bottom right edge, set the 2 outermost toe pixels to the darkest NES brown used for B hair shadow to harden the foot silhouette",
+    "usage": {
+      "completion_tokens": 1316,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1138
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1876
+    }
+  }
+}

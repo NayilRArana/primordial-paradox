@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "39d3755c549dee640796bc6b64127922940bdb73177af2182d89a99b2b3a1192",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:07Z",
+  "request": {
+    "image_bytes": 1127,
+    "image_sha256": "baf25d06f39c4dceee1a3550ad628c7168370d079af4fb56c092486446a56d8f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:190d9589293e946b:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nSILHOUETTE: 5\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: Frames 3 and 4 back view solid white head oval: add a 1px black outline along the top and side edges of the hair and add a 2px NES light grey shade column on the right side so it does not read as a blank bald mask.\nFIX 2: Frames 1 and 2 front view white trousers: the single central black stripe reads as one black leg, so replace that centre column with transparent pixels between the legs and add black outer edge pixels on both legs.\nFIX 3: Frame 5 side view left shoulder and grey cloak top edge blend into the grey backdrop: recolour the top 2px row of the cloak to NES black to create a separated shoulder line and roof like silhouette against the backdrop.",
+    "usage": {
+      "completion_tokens": 1513,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1307
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1978
+    }
+  }
+}

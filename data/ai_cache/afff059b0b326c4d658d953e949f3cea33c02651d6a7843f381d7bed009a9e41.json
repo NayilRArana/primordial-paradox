@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "afff059b0b326c4d658d953e949f3cea33c02651d6a7843f381d7bed009a9e41",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d951a8c1020bb2a0:1006 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 clean whole sentences, Saints-specific VAR joke\n2. 1 whole lines, scarf and sea, but less specific\n3. 6 St Mary's and Solent specific, but \"Windy.\" fragment\nBEST: 3",
+    "usage": {
+      "completion_tokens": 572,
+      "completion_tokens_details": {
+        "reasoning_tokens": 511
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 871
+    }
+  }
+}

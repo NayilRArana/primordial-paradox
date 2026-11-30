@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a7375d72c6e10d61e8d4b5ecc5350305c4fef311741dae8cceaf9fdc91141542",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:eaef332170c7a15a:1038 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 driest British understatement, correctly uses spare, whole sentences\n2. 6 biscuit sharing is specific and warm, whole sentences\n3. 1 simple and specific, whole sentences\nBEST: 3",
+    "usage": {
+      "completion_tokens": 377,
+      "completion_tokens_details": {
+        "reasoning_tokens": 320
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 675
+    }
+  }
+}

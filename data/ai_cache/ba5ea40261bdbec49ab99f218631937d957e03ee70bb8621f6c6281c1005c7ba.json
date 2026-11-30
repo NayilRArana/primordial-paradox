@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ba5ea40261bdbec49ab99f218631937d957e03ee70bb8621f6c6281c1005c7ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8a206c0a6991dda3:998 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 blocks the quay, orderly queues\n2. 5 checks passes, tickets paid\n3. 4 stern and bars entry\nBEST: 1",
+    "usage": {
+      "completion_tokens": 450,
+      "completion_tokens_details": {
+        "reasoning_tokens": 405
+      },
+      "prompt_tokens": 273,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 723
+    }
+  }
+}

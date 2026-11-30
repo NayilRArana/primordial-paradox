@@ -17,7 +17,7 @@
     "reasoning_effort": "low"
   },
   "response": {
-    "text": "1. Tea? My whole soul perks up!\n2. Photos! I take ten of gulls.\n3. Sun hat! My best travel pal.\n4. Two hours? I cannot run fast\n5. Battery low? My camera fades\n6. Sunburn? My hat blew to sea!\n7. I have two hours ashore now.\n8. My lanyard swings as I walk.\n9. Queen Mary looms past my hat\n10. Rude? I will sip tea anyway.\n11. Ouch! I heard that. My hat!\n12. Be kind! I want my ship tea.\n13. Clever! I will snap a photo.\n14. Nice trick! I tip my sun hat\n15. Wow! I will film that trick.\n16. tea, photos, gulls, sunshine\n17. hurry, battery, sunburn, queues\n18. Proper cup of tea\n19. Missing ship departure time\n20. Cheerful tourist speaks in short excited bursts always\n21. Tea and photos\n22. Short shore time",
+    "text": "1. Tea? My whole soul perks up!\n2. Photos! I take ten of gulls.\n3. Sun hat! My best travel pal.\n4. Two hours? I cannot run fast\n5. Battery low? My camera fades\n6. Sunburn? My hat blew to sea!\n7. I have two hours ashore now.\n8. My lanyard swings as I walk.\n9. A liner looms past my hat\n10. Rude? I will sip tea anyway.\n11. Ouch! I heard that. My hat!\n12. Be kind! I want my ship tea.\n13. Clever! I will snap a photo.\n14. Nice trick! I tip my sun hat\n15. Wow! I will film that trick.\n16. tea, photos, gulls, sunshine\n17. hurry, battery, sunburn, queues\n18. Proper cup of tea\n19. Missing ship departure time\n20. Cheerful tourist speaks in short excited bursts always\n21. Tea and photos\n22. Short shore time",
     "usage": {
       "completion_tokens": 3220,
       "completion_tokens_details": {

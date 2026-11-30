@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "795a79ba9bf744fac7c61a4d931a573be95c7029b540766fa9de4e7586b41b5d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:60abffffc15d8b46:3620 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "c_quay_look | 2 | * Are you with me? | cuts repeated name\nintro_wessex_courtyard_3 | 1 | * A window shuts upstairs. | tighter and clearer\nintro_wessex_room_4 | 5 | * Fine. | drier deadpan\ntalk_deck_rat | 3 | * It squeaks, bored. | less clumsy\ndeck_rat_win_spare | 3 | * It trots off smug. | avoids repeated exit\ngull_win_spare | 3 | * It drops a coin. | clearer gift",
+    "usage": {
+      "completion_tokens": 864,
+      "completion_tokens_details": {
+        "reasoning_tokens": 728
+      },
+      "prompt_tokens": 1051,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1915
+    }
+  }
+}

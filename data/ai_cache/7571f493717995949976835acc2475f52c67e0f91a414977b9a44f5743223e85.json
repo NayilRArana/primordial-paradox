@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7571f493717995949976835acc2475f52c67e0f91a414977b9a44f5743223e85",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c79ead3c0fd6dfcb:2399 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Generated gate results (main repo only)\" UNSUPPORTED\n2. \"The block below is written by `python tools/readme_badges.py --write`\" CONTRADICTED\n3. \"It is verified by `--verify`\" CONTRADICTED\n4. \"It was generated on an earlier tree\" UNSUPPORTED\n5. \"It can lag behind the text above\" UNSUPPORTED\n6. \"Re-run the tool to refresh it\" UNSUPPORTED\n7. \"readme-author: muse-ember-1.0\" UNSUPPORTED\n8. \"body-sha256: 9a80da061d3c303de4bad7b6d17c2d7d0eade5f5e22859ac0700dcefe0f6209e\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 1853,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1678
+      },
+      "prompt_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2638
+    }
+  }
+}

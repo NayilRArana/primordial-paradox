@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c0b028a3b6b6c95fdaaf21bce205ec92bb5bbf01ffe8cbc8191d307805076ce6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:26Z",
+  "request": {
+    "image_bytes": 10543,
+    "image_sha256": "123a70eee245ad34ad0637db2735998cffa1a0e4c55369c851fdbc844ca97da9",
+    "model": "muse-ember-1.0",
+    "prompt": "9 rows of NES overworld character sprites at 10x, each row has 4 versions of the same character front frame, A B C D left to right (A is the original, B adds a mouth, C adds brows and a mouth, D adds a nose and a mouth). Rows top to bottom: zander, sailor, percy, konrad, hadrian, uriel, zeus, pedestrian, police. For each row score A B C D from 1 to 10 for how well the face reads at tiny size (clear, not noisy, cute not creepy). Reply ONLY a JSON object like {\"zander\":[5,7,6,4],...} then one short sentence."
+  },
+  "response": {
+    "text": "{\"zander\":[7,8,7,5],\"sailor\":[5,6,6,3],\"percy\":[6,5,4,3],\"konrad\":[7,6,5,4],\"hadrian\":[3,5,5,3],\"uriel\":[6,7,6,4],\"zeus\":[7,8,7,5],\"pedestrian\":[4,6,6,3],\"police\":[6,7,6,3]}\nB generally helps most, while D's nose tends to read as noise or creepiness at tiny size.",
+    "usage": {
+      "completion_tokens": 370,
+      "completion_tokens_details": {
+        "reasoning_tokens": 239
+      },
+      "prompt_tokens": 1535,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1905
+    }
+  }
+}

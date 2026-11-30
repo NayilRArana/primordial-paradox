@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a0757847688bd09dc4d95c51d1946374bb362de5f5be6838062180ad4257bf1b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d5df75932ec2d025:944 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 best match for wary after scrap, Greggs roll pun\n2. 1 warily and Greggs-specific rolls, clean full sentences\n3. 4 tray and chips specific, but less clean phrasing\nBEST: 2",
+    "usage": {
+      "completion_tokens": 555,
+      "completion_tokens_details": {
+        "reasoning_tokens": 493
+      },
+      "prompt_tokens": 259,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 814
+    }
+  }
+}

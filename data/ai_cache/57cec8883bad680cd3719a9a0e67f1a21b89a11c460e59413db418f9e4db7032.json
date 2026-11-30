@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "57cec8883bad680cd3719a9a0e67f1a21b89a11c460e59413db418f9e4db7032",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:461fee6ecd97daed:3331 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "talk_police_dog_unit__k3 | 1 | * Handler walks back slowly. | grammar\ntalk_police_dog_unit__k3 | 2 | * His hand shakes on lead. | punctuation\nbattle_intro_police_constable__k2 | 3 | * Backup turns up late. | clearer\nbattle_intro_police_constable__k1 | 1 | * A Constable opens a book. | clearer\ntalk_police_dog_unit | 3 | * He says, \"Stay behind.\" | punctuation\npolice_dog_unit_win_kill | 2 | * The dog loves the scrum. | clearer",
+    "usage": {
+      "completion_tokens": 724,
+      "completion_tokens_details": {
+        "reasoning_tokens": 581
+      },
+      "prompt_tokens": 989,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1713
+    }
+  }
+}

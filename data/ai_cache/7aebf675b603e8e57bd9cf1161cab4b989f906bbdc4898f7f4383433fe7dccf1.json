@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7aebf675b603e8e57bd9cf1161cab4b989f906bbdc4898f7f4383433fe7dccf1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:41Z",
+  "request": {
+    "image_bytes": 21373,
+    "image_sha256": "140cd2fb344376084f893872fa1723d805c4f12f833bf32ac6ab36963b529862",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5afd30368a2e0f88:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 5\nFIX 1: Move the blue HEAT text at the top centre down by 8 pixels so the full 8 pixel high letters are inside the play area and not cut by the window edge\nFIX 2: Shift the 10 v on the Mystery Mushrooms price row left by 8 pixels and place the scroll v fully inside the green border so it is not clipped on the right edge\nFIX 3: Remove the grey strikethrough line through Fruity Disposable, Suspicious Roll and Mystery Mushrooms and recolour those three names in a dim NES grey while keeping Special Brew Can and Wonky Roll Up in white",
+    "usage": {
+      "completion_tokens": 988,
+      "completion_tokens_details": {
+        "reasoning_tokens": 816
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2099
+    }
+  }
+}

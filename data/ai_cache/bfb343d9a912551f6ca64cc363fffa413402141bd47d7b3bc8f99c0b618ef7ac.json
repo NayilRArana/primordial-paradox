@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bfb343d9a912551f6ca64cc363fffa413402141bd47d7b3bc8f99c0b618ef7ac",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:48Z",
+  "request": {
+    "image_bytes": 20213,
+    "image_sha256": "1ee273ac709e4618f343296aa6d5f4cce5f76d645f6cbd174980d15088bdbc9f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e803fb6a5486fc99:849 chars>"
+  },
+  "response": {
+    "text": "1. An overhead town screen showing a red-roofed building, grey cobblestone pavement, three blue-clad sprites, and a HEAT meter at the top right.\n2. The HEAT text and its five pips are clipped by the right window edge; move the HUD left by about 24 pixels or reduce the font scale to fit it fully on screen.\n3. The central player sprite is a solid blue blob with no face or detail while the two NPCs have faces; add a skin tone head and a darker outline so the player reads instantly at 8-bit scale.\n4. The grey cobblestone floor is mostly empty and the scattered darker pavement blocks look like obstacles; clear a 3-tile wide path in front of the doors and remove or align the random blocks to reduce visual noise.\n5. The small object cropped in the bottom left corner and the cut-off building at the right edge look like screen-edge bugs; pull them fully into view or delete them so nothing appears half-drawn.",
+    "usage": {
+      "completion_tokens": 316,
+      "completion_tokens_details": {
+        "reasoning_tokens": 103
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1291
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "63a4221d784816f75e4b6c6656f31ed0298d984618d577bfac7bd799cfac97b4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:33:09Z",
+  "request": {
+    "image_bytes": 7853,
+    "image_sha256": "e97fa18bbb5594c85d99f3f830eecf5164588a7a934b0667d9b05bc9337781c0",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. Score this 8-bit overworld view 1 to 10 on: CLEAN tiles, READABLE ships and buildings, NES AUTHENTICITY. Reply as a plain text numbered list of exactly 4 lines: 1 CLEAN score and reason, 2 READABLE score and reason, 3 AUTHENTICITY score and reason, 4 TOTAL out of 30."
+  },
+  "response": {
+    "text": "1. 8 - Tiles are clean on a strict grid with consistent 16px alignment, limited dithering, and no stray pixels, though the large grey brick area is repetitive.\n2. 7 - The docked ship and peach building at top right are readable by shape and color contrast, but the ship is small and the building is cropped, and no other ships are clear.\n3. 8 - Strong NES authenticity with a restricted palette, tile-based dithering on water and stone, and simple sprite shapes fitting 8-bit hardware limits.\n4. TOTAL: 23 out of 30",
+    "usage": {
+      "completion_tokens": 286,
+      "completion_tokens_details": {
+        "reasoning_tokens": 154
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 688
+    }
+  }
+}

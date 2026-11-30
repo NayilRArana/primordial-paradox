@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d643d228d0088bb3867a499b75dea8d74d9447d31fbe991d9beb7afb5545dc99",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:33Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:02c32b04994dd9ca:948 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the raised wings and angry beak read instantly as a gull thief at small size.\n2. Darken the outline on the right wing tip; it vanishes into the blue backdrop.\n3. Remove the stray grey pixels above the head; they read as noise.\n4. Give the hood a two pixel highlight so the head separates from the torso.\n5. Make the feet wider so the sprite stands on the ground line.\n6. Add a stolen chip packet in the left claw to sell the thief prop.",
+    "usage": {
+      "completion_tokens": 249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 132
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 675
+    }
+  }
+}

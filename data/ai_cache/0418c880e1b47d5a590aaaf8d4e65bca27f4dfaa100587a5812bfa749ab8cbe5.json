@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0418c880e1b47d5a590aaaf8d4e65bca27f4dfaa100587a5812bfa749ab8cbe5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:41Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6859f9abbdd8b8fd:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 2\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A: change the peach hand pixels directly below the orange bag on the viewers left side to the single dark outline colour and insert one outline pixel between the hand and the bag so the fingers stop merging with the bag at NES scale\nFIX 2: B: change the brown trouser pixels on both legs of B to the dark teal used for the trousers of A and keep only the one pixel dark outline around the legs so the legs separate from the brown hair and from the dark blue backdrop\nFIX 3: C: change the light grey eye pixels on the white face of C to solid black pixels two pixels wide each and keep the small smile in dark outline colour so the eyes read at eight by eight font battle scale",
+    "usage": {
+      "completion_tokens": 2392,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2192
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2943
+    }
+  }
+}

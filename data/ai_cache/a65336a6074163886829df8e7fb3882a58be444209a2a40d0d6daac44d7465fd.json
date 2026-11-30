@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a65336a6074163886829df8e7fb3882a58be444209a2a40d0d6daac44d7465fd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baeb831001ebb84a:1590 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He packs his tea fast. / * He wants his van and gone. / * Town hushes. Doors shut.\n2. * He leaves his mug here. / * He wants the yard gate now. / * The street feels far too quiet.\n3. * He drops his gloves fast. / * He wants that side gate open. / * Tea cools. No one speaks.\n4. * He steps back from the van. / * He wants to slip past you now. / * The whole town hides inside.\n5. * He holds his keys tight. / * He wants to go to Shirley. / * You are known. All stay in.",
+    "usage": {
+      "completion_tokens": 565,
+      "completion_tokens_details": {
+        "reasoning_tokens": 419
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 990
+    }
+  }
+}

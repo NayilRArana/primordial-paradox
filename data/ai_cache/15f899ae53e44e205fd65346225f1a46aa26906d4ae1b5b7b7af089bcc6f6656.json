@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "15f899ae53e44e205fd65346225f1a46aa26906d4ae1b5b7b7af089bcc6f6656",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fc04f12308ac8482:549 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Unbreakable grey blade. Konrad likes it.\n2. Grey strong and unbreakable. No refunds needed.\n3. Old weather grey. Still cuts very well.\n4. Unbreakable scythe. Ideal for a proper swing.\n5. Grey adamant blade. Polite but effective.",
+    "usage": {
+      "completion_tokens": 349,
+      "completion_tokens_details": {
+        "reasoning_tokens": 278
+      },
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 492
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3da777eb0af31fd39f247a45717cde47a1cc528c84ef98ab141f4a161b63ac18",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:114c89bdacfdba58:1120 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best match for wary and heard about the ruck, chips specific\n2. 2 heard you brawled, dry firm swat\n3. 1 heard the town gossip, chips specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 389,
+      "completion_tokens_details": {
+        "reasoning_tokens": 330
+      },
+      "prompt_tokens": 320,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 709
+    }
+  }
+}

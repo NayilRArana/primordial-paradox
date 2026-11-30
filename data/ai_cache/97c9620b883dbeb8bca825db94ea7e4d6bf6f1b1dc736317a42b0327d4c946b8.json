@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "97c9620b883dbeb8bca825db94ea7e4d6bf6f1b1dc736317a42b0327d4c946b8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Staffie Treat' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. The staffie barks but the treat does the melting\n2. Rattle the bag and watch them melt quietly\n3. A rattle of the bag and their resolve just melts\n4. One shake and all bravado quietly melts away\n5. The dog is all talk. The treat is real.\n6. Shake the bag. Resolve melts. No fuss made",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 6",
+    "usage": {
+      "completion_tokens": 194,
+      "completion_tokens_details": {
+        "reasoning_tokens": 180
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 333
+    }
+  }
+}

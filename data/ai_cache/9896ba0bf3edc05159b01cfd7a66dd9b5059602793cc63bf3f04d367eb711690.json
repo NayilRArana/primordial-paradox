@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9896ba0bf3edc05159b01cfd7a66dd9b5059602793cc63bf3f04d367eb711690",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ecea5364b8712a0c:1106 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 dry and quiet\n2. 4 terrified and tourist-specific\n3. 3 clean and specific\nBEST: 1",
+    "usage": {
+      "completion_tokens": 587,
+      "completion_tokens_details": {
+        "reasoning_tokens": 548
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 882
+    }
+  }
+}

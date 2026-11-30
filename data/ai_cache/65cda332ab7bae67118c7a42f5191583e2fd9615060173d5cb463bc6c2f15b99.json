@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "65cda332ab7bae67118c7a42f5191583e2fd9615060173d5cb463bc6c2f15b99",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:efa8e9b1cdd116e7:3171 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "quay_percy_intro__k3 | 3 | * Talk, or fight. Hard. | removes clumsy repeated Fight.\ntalk_navy_sailor__k2 | 3 | * Please. I am barely awake. | varies repetitive watch ends line.\nbattle_intro_sailors__k2 | 3 | * He is fully a crate now. | clearer than flat He means it.\nbilge_slime_win_spare | 1 | * You offer it a warm hello. | stay for a chat was clumsy.\ntalk_rope_knot | 3 | * You let it win this round. | drier than flat for now ending.\ntalk_rogue_wave | 3 | * It just wants a hug. | swells with hope was off tone.",
+    "usage": {
+      "completion_tokens": 879,
+      "completion_tokens_details": {
+        "reasoning_tokens": 706
+      },
+      "prompt_tokens": 978,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1857
+    }
+  }
+}

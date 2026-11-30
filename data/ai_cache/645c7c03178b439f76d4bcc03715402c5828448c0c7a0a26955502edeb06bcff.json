@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "645c7c03178b439f76d4bcc03715402c5828448c0c7a0a26955502edeb06bcff",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:55Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f887d8ca40fd7f12:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: B the peach legs over the brown ladder have no separation from the white rung pixels so the lower legs vanish, redraw the two white rung rows as dark brown pixels and keep a 1 pixel dark outline between the peach legs and the rungs\nFIX 2: A the grey head has two white vertical eye pixels that vanish against the dark blue backdrop, change the face pixels to peach skin pixels and remake the eyes as 2 by 2 black pixels\nFIX 3: C the grey horizontal bar across the peach chest merges with the grey step ladder and the peach forearms, change that bar to 2 pixel tall dark brown pixels and move it 2 pixels up so it clears the arms",
+    "usage": {
+      "completion_tokens": 1818,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1625
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2368
+    }
+  }
+}

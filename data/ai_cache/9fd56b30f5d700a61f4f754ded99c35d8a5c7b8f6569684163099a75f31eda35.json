@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9fd56b30f5d700a61f4f754ded99c35d8a5c7b8f6569684163099a75f31eda35",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:718f70ebcb318c06:559 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Flaming shot. Burns you, then burns them. Standard.\n2. Down it. Feel it bite. Watch them feel it too.\n3. Tastes of fire. Comes back up as damage.\n4. One brave sip. Two lots of burning. Lovely.\n5. Yeet it down. It yeets you back. Fair trade.",
+    "usage": {
+      "completion_tokens": 237,
+      "completion_tokens_details": {
+        "reasoning_tokens": 155
+      },
+      "prompt_tokens": 144,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 381
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e27785c1a02fdca274afb2ef2595a6f5959a1a536397637482b0dd7d34e2d5be",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:671b01845fe4d420:1579 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He counts his breaths. / * He wipes his palms. / * He will not meet eyes.\n2. * He checks his phone. / * No new texts. Still none. / * He locks it too fast.\n3. * He hums through his nose. / * One flat note. Repeated. / * He stops. Too loud.\n4. * He taps his boot softly. / * Keeps time. Too fast. / * He hides the shakes.\n5. * He clears his throat. / * Twice. Then once more. / * He grips the strap.",
+    "usage": {
+      "completion_tokens": 710,
+      "completion_tokens_details": {
+        "reasoning_tokens": 577
+      },
+      "prompt_tokens": 406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1116
+    }
+  }
+}

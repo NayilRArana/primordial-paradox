@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "35230a15b7abdb57b2b705637b2dbcac3064b462fc273928e30d9918b8ca0545",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [ped_chip_shop_win_kill] * Chips fly everywhere. / * He guards his fryer.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * He guards his fryer. 2. * He clutches his fryer. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 204,
+      "completion_tokens_details": {
+        "reasoning_tokens": 190
+      },
+      "prompt_tokens": 120,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 324
+    }
+  }
+}

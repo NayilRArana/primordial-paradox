@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7702c5ac32184943619d476b35a5e7efb90f1f51eed9c1d94d6d358d47381781",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0af46f4faac0c5e9:1104 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 funniest and most police-specific, with the dry understatement of nowhere being crowded for a town falling quiet\n2. 5 edges sideways fast perfectly shows terrified slipping away, and shops shutting blinds sells the quiet\n3. 1 will not meet eyes is clearly terrified, and Southampton holding breath is a nice local, quiet beat\nBEST: 6",
+    "usage": {
+      "completion_tokens": 663,
+      "completion_tokens_details": {
+        "reasoning_tokens": 577
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 963
+    }
+  }
+}

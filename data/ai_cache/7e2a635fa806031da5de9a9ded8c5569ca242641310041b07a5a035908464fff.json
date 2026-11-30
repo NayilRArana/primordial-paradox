@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7e2a635fa806031da5de9a9ded8c5569ca242641310041b07a5a035908464fff",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:52Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b1052c3a38f53349:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 5\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: B left eye slanted brown pixels merge into the white head with no dark pixel above them so change the 2 white pixels directly above that eye to the dark outline colour\nFIX 2: B right wing inner edge has a 2 pixel white notch halfway down the grey wing so replace those white pixels with wing grey to restore a clean diagonal wing edge\nFIX 3: B beak grey block blends into the grey cheek pixels below the eyes so change the centre beak row to 2 NES orange brown pixels to separate beak from face",
+    "usage": {
+      "completion_tokens": 1286,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1123
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1846
+    }
+  }
+}

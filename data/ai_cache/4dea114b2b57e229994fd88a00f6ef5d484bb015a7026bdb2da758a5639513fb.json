@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4dea114b2b57e229994fd88a00f6ef5d484bb015a7026bdb2da758a5639513fb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:48Z",
+  "request": {
+    "image_bytes": 1183,
+    "image_sha256": "7da8333e9ea07507be32550447a54c3958c231d7d10f8f00deb838adb29e5fb0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b297aaf1e4e803d4:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: In the first down frame on the far left replace the solid black hair block above the eyes with a dark brown NES colour and add a 1 pixel pale highlight column on its left edge so the hair separates from the grey backdrop\nFIX 2: In the second frame from the left repaint the white torso rectangle below the chin with a muted red jumper colour from the body palette so the face and body no longer merge into one white blob\nFIX 3: In the two side frames on the far right redraw the thin black leg sticks below the torso with 2 pixel wide legs separated by a 1 pixel transparent gap and alternate their forward and back offsets between frames so the walk cycle reads at 1x scale",
+    "usage": {
+      "completion_tokens": 1128,
+      "completion_tokens_details": {
+        "reasoning_tokens": 932
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1593
+    }
+  }
+}

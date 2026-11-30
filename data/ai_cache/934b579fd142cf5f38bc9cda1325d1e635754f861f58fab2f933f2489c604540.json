@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "934b579fd142cf5f38bc9cda1325d1e635754f861f58fab2f933f2489c604540",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ba47a854b2e55149:908 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most Southampton specific\n2. 6 funniest\n3. 3 dry British\nBEST: 4",
+    "usage": {
+      "completion_tokens": 542,
+      "completion_tokens_details": {
+        "reasoning_tokens": 505
+      },
+      "prompt_tokens": 255,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 797
+    }
+  }
+}

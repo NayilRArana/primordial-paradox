@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cdd47a0b4f5bd5e61fce8b94136bfd188623491e00ffab56a4e9bb09d63452d9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b97608fa60471b2d:1608 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pub landlord, pale now / * Wants a quiet last call / * Fears cold headlines\n2. * He wipes a clean glass / * Wants this fight to end / * Fears the next pop\n3. * Landlord guards the till / * Wants quiz nights back / * Fears angry regulars\n4. * He laughs far too loudly / * Wants calm after close / * Fears blood on mop\n5. * He polishes the pumps / * Wants toast at dawn / * Fears police questions",
+    "usage": {
+      "completion_tokens": 486,
+      "completion_tokens_details": {
+        "reasoning_tokens": 362
+      },
+      "prompt_tokens": 411,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 897
+    }
+  }
+}

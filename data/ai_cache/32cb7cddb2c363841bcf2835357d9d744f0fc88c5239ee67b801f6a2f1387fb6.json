@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "32cb7cddb2c363841bcf2835357d9d744f0fc88c5239ee67b801f6a2f1387fb6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:46Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e65370ee8b4c5059:1442 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 5\nSILHOUETTE: 6\nOUTLINE: 4\nANIMATION_POTENTIAL: 5\nFIX 1: For B change the coat pixels from the same mid brown as the hair and boots to the teal used for the A coat, keeping brown only for hair, boots and bag so the torso separates from the head and feet at 8 by 8 tile scale\nFIX 2: For C lift the dark fringe of hair up by 2 pixels above the eyebrows and restore the pale skin and dark eye pixels used in A, because the current fringe covers the eyes and makes the face read as a solid brown block against the dark blue backdrop\nFIX 3: For A remove the scattered white single pixels in the top of the hair and keep only one 2 pixel highlight cluster, and add dark outline pixels around the white cup in the raised right hand so the cup does not blend into the hair highlights",
+    "usage": {
+      "completion_tokens": 899,
+      "completion_tokens_details": {
+        "reasoning_tokens": 685
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1457
+    }
+  }
+}

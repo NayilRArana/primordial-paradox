@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "063b4470f6c286bdd75974d4ea30c7ade0d6e33674b85093e892262bc52b1716",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:43Z",
+  "request": {
+    "image_bytes": 20643,
+    "image_sha256": "7df0c3f5fd641142171f9e0a4c244fe5ac8c6fa3829936e0a618881f07f48e93",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:755b21073697a9bf:856 chars>"
+  },
+  "response": {
+    "text": "1. A battle screen in Primordial Paradox shows the player Zander facing a WI Lady enemy in front of Southampton houses at dusk, with a Z timer bar at the top and FIGHT, TALK, ITEM, POWER and SPARE commands below.\n2. The flavor text 9 AFRAID is clipped and hidden behind the enemy stat box; move the text line down or shrink the enemy box so the full word is readable on the pavement background.\n3. The ZANDER name at the bottom left is cut off at the screen edge and overlaps the player sprite feet; inset the name by two pixels and raise it one row above the box border.\n4. The top Z timer bar is far too wide and empty compared to the small enemy sprite below; shorten the bar to the enemy box width and centre it over the sprite.\n5. The enemy sprite is washed out against the red and blue roofs and its orange tray blends with the orange door; add a dark outline or pale halo to the sprite and shift it right onto the grey pavement for contrast.",
+    "usage": {
+      "completion_tokens": 372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 147
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1349
+    }
+  }
+}

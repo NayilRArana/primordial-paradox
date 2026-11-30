@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "875b1376c42c381ddff6e3195d2d67046c3eca8c7fb58237185ef4bc83f5786a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:75eab543cb21b3c4:1540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Walker with a Staffie. / * Wants your biscuits now. / * Fears baths and puddles.\n2. * Raincoat drips on path. / * Wants treats for both. / * Fears the hosepipe.\n3. * He walks five big dogs. / * He wants treats shared. / * He fears wet paws.\n4. * Walker, keys and poo bags. / * Wants a biscuit handout. / * Fears bath time.\n5. * He leads a muddy pack. / * He wants treats to share. / * He fears the bath.",
+    "usage": {
+      "completion_tokens": 573,
+      "completion_tokens_details": {
+        "reasoning_tokens": 434
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 987
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "689c1e6535aeb36703b1cc1d900fe85daea0aaffe25cc06c06d1538d3ef7cf88",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:212d0b6aa082275e:1001 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 first meeting, cash only, gull\n2. 3 fresh today, fryer, rain\n3. 5 vinegar, slides them over\nBEST: 6",
+    "usage": {
+      "completion_tokens": 479,
+      "completion_tokens_details": {
+        "reasoning_tokens": 431
+      },
+      "prompt_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 763
+    }
+  }
+}

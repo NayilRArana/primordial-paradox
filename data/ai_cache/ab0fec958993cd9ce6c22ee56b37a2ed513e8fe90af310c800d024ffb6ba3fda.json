@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ab0fec958993cd9ce6c22ee56b37a2ed513e8fe90af310c800d024ffb6ba3fda",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2ed9ab20e2127265:1563 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A gull eyes your chips. / * He wants salt and vinegar. / * He fears an empty plate.\n2. * A gull waits by the pier. / * He wants one hot chip. / * He fears the rain returns.\n3. * A gull guards the tray. / * He wants chips, no sharing. / * He fears loud buskers.\n4. * A gull hovers by the bag. / * He wants a cheeky snack. / * He fears seagull rivals.\n5. * A gull clocks your lunch. / * He wants sea salt fries. / * He fears the ferry bell.",
+    "usage": {
+      "completion_tokens": 734,
+      "completion_tokens_details": {
+        "reasoning_tokens": 589
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1148
+    }
+  }
+}

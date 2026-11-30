@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "89ac2fa013ddbb573719746d4aed83e99cbdfc4538957f7557b999c414f151ee",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:995adb9016bd8d25:1083 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## OpenStreetMap to map pipeline\n\nOnly the tools below exist. Nothing here claims a one click \"OSM to finished level\".\n\n* `tools/osm_to_map.py` gets OpenStreetMap data once for each place through the Overpass API. The results are cached under `data/osm_cache/`.\n\nThe script classifies roads, buildings, water, parks, railways and quays. It draws them onto a 16x16 tile grid at about 8 m per tile.\n\nIt simplifies the result to a Final Fantasy style layout. It writes a Tiled JSON map and a 3x preview PNG in flat placeholder colours.\n\nThree places are configured: Westminster (Big Ben), Winchester High Street and Southampton Town Quay. The ODbL attribution is written into every output. Google Maps data is not used.\n\n* The shipped levels are then **authored**, informed by that draft.\n\n`tools/make_quay_town.py` reads a hand edited layout file (`tools/quay_town_layout.txt`). That file carries `osm` link lines pointing at OSM door tiles.\n\nThe script writes provenance to `data/maps/LEVEL-PROVENANCE.json`.\n\n* The intro car park was rebuilt on 2026-11-29 from specific OSM elements.",
+    "usage": {
+      "completion_tokens": 384,
+      "completion_tokens_details": {
+        "reasoning_tokens": 117
+      },
+      "prompt_tokens": 447,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 831
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "787c4cfe34ab517dac7b5e27f1891189bc2457c406b98f1155b8caf8910034b0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:37:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8a0f5b96b4cff9d3:2075 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Quote \"THEY WERE PUT IN STORAGE.\" Replace with \"GREEK GODS LIVE AS HUMANS.\" This is 26 characters within the 32 limit and states the central premise plainly instead of asking a new player to decode the storage image.\n\n2. Quote \"CAPTAIN MORGAN\" Replace with \"CAPTAIN OF THE FERRY\" This is 20 characters within the 30 limit and prevents a judge from reading a drinks brand in the cast list when the player needs a clear role and a Southampton setting cue.\n\n3. Quote \"the talk judge\" Replace with \"The dialogue judge\" This is 18 characters within the 30 limit and explains that the model evaluated lines of dialogue instead of sounding like a courtroom official.\n\n4. Quote \"The rest did the typing.\" Replace with \"The models did the typing.\" This is 25 characters within the 30 limit and names the non human contributors directly so accountability for the writing is clear for a first time judge.\n\n5. Quote \"borrowed a very big card\" Replace with \"Free GPU notebooks on Kaggle\" This is 28 characters within the 30 limit and replaces a hardware pun with the actual free computing resource used for the hackathon project.\n\n6. Quote \"MUSIC, ART AND CODE\" Replace with \"All made for this project\" This is 26 characters within the 30 limit and avoids an originality claim that appears to conflict with the earlier credits for AI made art.",
+    "usage": {
+      "completion_tokens": 3692,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3383
+      },
+      "prompt_tokens": 646,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4338
+    }
+  }
+}

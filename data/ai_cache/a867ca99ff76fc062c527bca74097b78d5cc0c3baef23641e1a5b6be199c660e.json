@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a867ca99ff76fc062c527bca74097b78d5cc0c3baef23641e1a5b6be199c660e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:eee155a2bd3e6208:1073 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 postcode\n2. 2 Bitter Road\n3. 5 tea\nBEST: 4",
+    "usage": {
+      "completion_tokens": 447,
+      "completion_tokens_details": {
+        "reasoning_tokens": 413
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 744
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f0f20a52ef8c9202f2cf441e74794e931e570fadf9d6f3ea1bc9117dcb8fe14c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:34Z",
+  "request": {
+    "image_bytes": 20643,
+    "image_sha256": "7df0c3f5fd641142171f9e0a4c244fe5ac8c6fa3829936e0a618881f07f48e93",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3806de38095df82f:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Move the AFRAID text below the WI Lady black box by 16 pixels so its top row of 8x8 glyphs is no longer hidden behind the box bottom edge and the full word is visible over the grey quay tiles\nFIX 2: Move the ZANDER name label at the bottom left of the lower black panel 8 pixels right and 4 pixels up inside the green border so the Z and R are not clipped by the panel edge and the blue sprite feet no longer overlap the text\nFIX 3: Replace the purple pink and orange dithered sky tiles across the top behind the WI Lady sprite with a flat dark blue NES palette colour for the battle backdrop so the grey haired sprite in the centre is separated from the background and the sky matches the required battle backdrop",
+    "usage": {
+      "completion_tokens": 1102,
+      "completion_tokens_details": {
+        "reasoning_tokens": 891
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2213
+    }
+  }
+}

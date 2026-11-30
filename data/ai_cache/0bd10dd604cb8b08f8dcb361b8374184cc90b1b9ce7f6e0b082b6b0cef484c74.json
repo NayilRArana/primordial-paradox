@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0bd10dd604cb8b08f8dcb361b8374184cc90b1b9ce7f6e0b082b6b0cef484c74",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:23Z",
+  "request": {
+    "image_bytes": 21127,
+    "image_sha256": "91899d4da6b5a7ee9c073b6600b86163cd8036384a65cbda2b43c6b332fe42b3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:114f9ddcb1de6f79:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the white FROZEN text on the grey pavement down 8 pixels and right 16 pixels so the WI Lady HP box no longer covers its left half\nFIX 2: Replace the pink and purple dither sky above the orange ship funnels on the right with flat NES grey and dark grey tiles to match the Southampton grey sky and the 4 colour attribute limit\nFIX 3: Shift the ZANDER name label in the lower black panel 4 pixels right and 2 pixels up so the Z clears the green border, and align the HP 20/20 text block to the same 4 pixel margin as the WILL 3/3 bar",
+    "usage": {
+      "completion_tokens": 1061,
+      "completion_tokens_details": {
+        "reasoning_tokens": 877
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2171
+    }
+  }
+}

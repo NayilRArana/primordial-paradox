@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "32d137944942d20fce567ff10540d531cfb88546ca3fa05cf201d135cc61e127",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:57Z",
+  "request": {
+    "image_bytes": 1217,
+    "image_sha256": "9324844bef9f698aa4faf78969e2a92369ec1bae750c458a2db726b94936954b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:26bcc0bc40127330:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: In the first down frame, both legs are identical solid black blocks with no step offset, so move the left leg down one pixel row and shorten the right leg by one row with a beige skin pixel at its hem to create a walk step.\nFIX 2: In the third frame from the left, the up view hair is a solid black rectangle covering the full head width and neck, so carve a one pixel beige neck column in the centre bottom of the hair and add a one pixel grey gap row between hair and white shirt.\nFIX 3: In the fifth frame from the left, the first side view sword is a one pixel wide white vertical line touching the white shirt and disappearing into it, so shift the sword two pixels to the right of the torso and add a black outline pixel column on its left edge for its full height.",
+    "usage": {
+      "completion_tokens": 1140,
+      "completion_tokens_details": {
+        "reasoning_tokens": 917
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1605
+    }
+  }
+}

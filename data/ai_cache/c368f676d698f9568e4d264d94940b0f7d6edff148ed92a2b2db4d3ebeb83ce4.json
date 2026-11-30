@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c368f676d698f9568e4d264d94940b0f7d6edff148ed92a2b2db4d3ebeb83ce4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bacdb117f0943f91:1249 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You leave till shut. / * He nods at the rain. / * A gull steals a chip.\n2. * You shut his till gently. / * He sighs like traffic. / * Chips steam in the air.\n3. * You step back from fryer. / * He grunts a warm thanks. / * Salt lands on your shoe.\n4. * You let him keep the till. / * He offers the dry bit. / * Rain taps the window.\n5. * You spare his quiet queue. / * He beams then hides it. / * A chip rolls to you.",
+    "usage": {
+      "completion_tokens": 516,
+      "completion_tokens_details": {
+        "reasoning_tokens": 380
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 831
+    }
+  }
+}

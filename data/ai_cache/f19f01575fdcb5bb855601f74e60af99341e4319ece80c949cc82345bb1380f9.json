@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f19f01575fdcb5bb855601f74e60af99341e4319ece80c949cc82345bb1380f9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:07Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e0437bfc5119a6c7:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 5\nFIX 1: B left hand spoons held at viewer left merge into pale skin and the grey mug, so redraw 2 separate spoon bowls in NES white with 1 pixel dark outline between each handle and remove the grey mug interior fill\nFIX 2: B brown bench block under the legs uses the same brown as the hair and the orange speckles on its front edge break the sprite colour limit, so recolour the bench to dark blue grey quay concrete and delete the orange speckles on the left and right ends\nFIX 3: B face eyes are pale blue pixels lost against pale skin, so change both eye pixels to the dark outline colour and add 1 pixel dark mouth below the nose to separate the fringe of brown hair from the forehead",
+    "usage": {
+      "completion_tokens": 1180,
+      "completion_tokens_details": {
+        "reasoning_tokens": 979
+      },
+      "prompt_tokens": 433,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1613
+    }
+  }
+}

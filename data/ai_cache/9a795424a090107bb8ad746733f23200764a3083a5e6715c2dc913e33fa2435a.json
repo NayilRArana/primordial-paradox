@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9a795424a090107bb8ad746733f23200764a3083a5e6715c2dc913e33fa2435a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:93b41b783d72e126:952 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 fists match beating people, Strava is cyclist-specific\n2. 2 Solent is local, backing away shows wariness\n3. 1 lycra is specific but exit is generic\nBEST: 3",
+    "usage": {
+      "completion_tokens": 386,
+      "completion_tokens_details": {
+        "reasoning_tokens": 328
+      },
+      "prompt_tokens": 262,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 648
+    }
+  }
+}

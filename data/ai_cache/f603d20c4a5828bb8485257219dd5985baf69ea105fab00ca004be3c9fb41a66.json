@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f603d20c4a5828bb8485257219dd5985baf69ea105fab00ca004be3c9fb41a66",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:47Z",
+  "request": {
+    "image_bytes": 20468,
+    "image_sha256": "e1eb24f7d2aebeaef028d10c89d93fbb9a4575f8ece1898e5ffc9df4d92ad515",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ef28ffe57ee4b620:849 chars>"
+  },
+  "response": {
+    "text": "1. A top-down overworld screen in Southampton with a blue player sprite standing in the doorway of a large beige building with a red roof, surrounded by grey cobblestones and a few NPCs.\n2. The HEAT gauge and pips at the top right are clipped by the window title bar; move the UI down one or two tiles so the full text and pips are visible.\n3. Text on the far left edge is cut off mid-letter; shift the active dialog or HUD text inward by at least one tile width.\n4. The blue player sprite blends into the bright orange doors and striped awning; add a dark outline or shadow under the sprite for readability.\n5. The cobblestone floor is repetitive and mostly empty in the lower half; add darker cracks, pavement variation, or street furniture to break up the grey grid.",
+    "usage": {
+      "completion_tokens": 248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 68
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1223
+    }
+  }
+}

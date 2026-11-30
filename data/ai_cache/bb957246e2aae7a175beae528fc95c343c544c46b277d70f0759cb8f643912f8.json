@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bb957246e2aae7a175beae528fc95c343c544c46b277d70f0759cb8f643912f8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8e2ef1326ac81618:1553 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He eyes your knuckles. / * \"Evening, sir.\" / * Notebook stays shut.\n2. * He heard about the scuffle. / * \"Walk with me.\" / * He keeps his distance.\n3. * His radio crackles low. / * \"Names, please.\" / * He waits. Bored.\n4. * He saw the CCTV still. / * \"You again, was it?\" / * He taps his pen.\n5. * He notes your muddy shoes. / * \"Busy night, sir?\" / * Mac stays buttoned.",
+    "usage": {
+      "completion_tokens": 468,
+      "completion_tokens_details": {
+        "reasoning_tokens": 337
+      },
+      "prompt_tokens": 411,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 879
+    }
+  }
+}

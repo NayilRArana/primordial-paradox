@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c55a9d5fa7590f00362a84aa5c9506c00cfd44f120134cc03fc85915214498dc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Energy Drink' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Instant buzz. Crash quietly approaches.\n2. Do not shake. Do not slurp. Just sip.\n3. Brain buffering. Just stare at the wall.\n4. Tastes vaguely legal. Legs now humming.\n5. Glows faintly. Do not shake.\n6. You can hear colours. Sip responsibly.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Tastes vaguely legal. Legs now humming.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 226,
+      "completion_tokens_details": {
+        "reasoning_tokens": 201
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 355
+    }
+  }
+}

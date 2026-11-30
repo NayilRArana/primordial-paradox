@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "daba99867ca1244f7545d104ec862bf9459fa5c2196f78197bb457977f2b0f86",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fde0ceaeb94f994d:1145 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most directly afraid of the killer\n2. 5 most specific to a cyclist\n3. 6 driest and clearest\nBEST: 4",
+    "usage": {
+      "completion_tokens": 598,
+      "completion_tokens_details": {
+        "reasoning_tokens": 553
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 912
+    }
+  }
+}

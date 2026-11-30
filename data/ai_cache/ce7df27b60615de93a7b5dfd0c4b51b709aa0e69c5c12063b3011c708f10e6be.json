@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ce7df27b60615de93a7b5dfd0c4b51b709aa0e69c5c12063b3011c708f10e6be",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bac7b4e0a2ee0674:818 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Psst. Want some lager? / * Cheap. Legal-ish. / * Probably fine, mate.\n2. * Got brownies. Dodgy ones. / * Fresh from a bin nearby. / * Espresso too. Bargain.\n3. * Morning. Cold one? / * Lager. Warm. Discounted. / * Don't ask questions, eh?\n4. * You look thirsty, chief. / * I have lager. And cake. / * Town Quay special prices.\n5. * Quiet, before the rain. / * Even quieter if you buy. / * Bins are full, mate.\n6. * New stock just arrived. / * Fell off a lorry again. / * Cash only. No fuss.\n7. * Nice shoes. Shame about socks. / * Want a brownie? Espresso? / * Both for a fiver, mate.\n8. * Psst. Seagull approved. / * Tastes like chips. Almost. / * Buy one, get one shrugged.",
+    "usage": {
+      "completion_tokens": 475,
+      "completion_tokens_details": {
+        "reasoning_tokens": 250
+      },
+      "prompt_tokens": 224,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 699
+    }
+  }
+}

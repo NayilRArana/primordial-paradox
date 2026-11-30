@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "57373940afe6fdf9ebd8d5969155fccebab3ac0a761bc10dd53506e89adb713a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:705e4b2733b28384:1431 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You greet the hen crew. / * Bride eyes your shoes. / * Sashes hide the panic.\n2. * You ask who planned this. / * Bride blushes bright red. / * Bridesmaid checks phone.\n3. * You say you know nowhere. / * Bride nods too quick. / * Group laughs too loud.\n4. * You ask about the night. / * Bride claims one drink. / * Sashes all shout cheers.\n5. * You introduce yourself. / * Bride frowns, then smiles. / * Pal asks your name.",
+    "usage": {
+      "completion_tokens": 849,
+      "completion_tokens_details": {
+        "reasoning_tokens": 717
+      },
+      "prompt_tokens": 372,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1221
+    }
+  }
+}

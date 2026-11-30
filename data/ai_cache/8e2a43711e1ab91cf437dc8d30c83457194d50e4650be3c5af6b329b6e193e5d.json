@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8e2a43711e1ab91cf437dc8d30c83457194d50e4650be3c5af6b329b6e193e5d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:56Z",
+  "request": {
+    "image_bytes": 20468,
+    "image_sha256": "e1eb24f7d2aebeaef028d10c89d93fbb9a4575f8ece1898e5ffc9df4d92ad515",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0891de4c40ed8a02:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: The centre blue sprite standing on the orange door threshold is a solid blue blob with no dark outline or face so add a 1 pixel darkest palette outline around it and a small skin tone face block at the top of its head\nFIX 2: The vertical white letter fragments clipped at the left screen edge are cut mid glyph so move that text block 16 pixels to the right inside the frame or delete it completely\nFIX 3: The HEAT text and dotted meter at the top right are clipped by the top and right edges and the partial red roof building at the right edge and bottom right are cut mid tile so pan the camera 16 pixels left and 8 pixels down to show complete tiles and the full HEAT text",
+    "usage": {
+      "completion_tokens": 1218,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1023
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2327
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b4cb6fb9cc635b187c3ed23480175610e5f430c49c304874f761ce49ac9adabc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:21Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d9e268f6d0f4e2e9:1352 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 6\nFIX 1: Sprite C guitar front face change its 4 yellow pixels to NES palette white and add 1 black pixel noise hole so guitar separates from brown trousers\nFIX 2: Sprite B left and right pink hand pixels recolour to NES palette skin tone and shift each 1 pixel outward from brown torso so hands read against cape purple\nFIX 3: Sprite A hat central purple feather add 2 NES palette white pixels on its left edge and remove 1 brown pixel at tip so feather reads against dark blue backdrop",
+    "usage": {
+      "completion_tokens": 1020,
+      "completion_tokens_details": {
+        "reasoning_tokens": 864
+      },
+      "prompt_tokens": 542,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1562
+    }
+  }
+}

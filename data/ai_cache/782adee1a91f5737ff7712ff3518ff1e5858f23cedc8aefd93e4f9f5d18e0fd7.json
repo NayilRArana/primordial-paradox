@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "782adee1a91f5737ff7712ff3518ff1e5858f23cedc8aefd93e4f9f5d18e0fd7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:33:11Z",
+  "request": {
+    "image_bytes": 19818,
+    "image_sha256": "e0e546eb65bd83adea7ded9473389e54303382b8238a0c6f1f7e92f90ab80061",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. Score this 8-bit overworld view 1 to 10 on: CLEAN tiles, READABLE ships and buildings, NES AUTHENTICITY. Reply as a plain text numbered list of exactly 4 lines: 1 CLEAN score and reason, 2 READABLE score and reason, 3 AUTHENTICITY score and reason, 4 TOTAL out of 30."
+  },
+  "response": {
+    "text": "1 CLEAN 5/10 - Cobblestone and water dithering is noisy and speckled, pier and houses are tidier tiles\n2 READABLE 8/10 - Red and blue roof houses, wood pier, and docked ship silhouette are instantly clear at a glance\n3 AUTHENTICITY 6/10 - Bright NES-style palette and top-down tiles fit, but gradients and heavy dithering feel more SNES than NES\n4 TOTAL 19 out of 30",
+    "usage": {
+      "completion_tokens": 322,
+      "completion_tokens_details": {
+        "reasoning_tokens": 212
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 724
+    }
+  }
+}

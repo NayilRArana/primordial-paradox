@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "41f3d43945f9d335f027237c410dd8ec7104904fa1583ce4a4876ef9175f9982",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6518c251efd0dc14:1546 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Soton student bars door. / * Wants a first this term. / * Fears late Common digs.\n2. * Posh boy guards Highfield. / * Wants parents proud. / * Fears missing brunch.\n3. * Student in uni hoodie. / * Wants a quiet library. / * Fears groups that shout.\n4. * He guards the Old Chem. / * Wants a steady grade. / * Fears cold soup bars.\n5. * Soton lad seeks glory. / * Wants a pub crawl lead. / * Fears a bad flatshare.",
+    "usage": {
+      "completion_tokens": 509,
+      "completion_tokens_details": {
+        "reasoning_tokens": 372
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 912
+    }
+  }
+}

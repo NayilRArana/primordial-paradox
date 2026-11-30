@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a33a65ede4388e57c4d89e08367d4cde72fcb977d542670b093d6ac296c1a0ea",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:36aedaf5ed09ef60:1519 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Sash bride hears fists / * Squad wants loud photos / * She fears mud on dress\n2. * Glitter bride heard fists / * Her lot want cake snaps / * She fears rain on sash\n3. * Sash squad saw bruises / * Bride wants photo peace / * She fears a wet tiara\n4. * Bride quiets on pier / * Squad wants sweet snaps / * She fears scuffed heels\n5. * Bride knows your fists / * Her girls want calm cake / * She fears torn white dress",
+    "usage": {
+      "completion_tokens": 578,
+      "completion_tokens_details": {
+        "reasoning_tokens": 453
+      },
+      "prompt_tokens": 392,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 970
+    }
+  }
+}

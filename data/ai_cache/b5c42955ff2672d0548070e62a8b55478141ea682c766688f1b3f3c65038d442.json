@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b5c42955ff2672d0548070e62a8b55478141ea682c766688f1b3f3c65038d442",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:03Z",
+  "request": {
+    "image_bytes": 4955,
+    "image_sha256": "df8f87f924d2575d241830dfde3a0233ba70929fb259854ef3a5bb2480846795",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8ac88b5e59fc66d2:1451 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 7\nANIMATION_POTENTIAL: 6\nFIX 1: For C change the light grey backwards cap to the same Solent red used for the hoodie and add a 2 pixel white patch on the front so the head reads as a cap at 256x240 scale\nFIX 2: For B change the 1 pixel orange dot pattern on the grey bag in the left hand to white pixels with a dark outline pixel between each dot so the bag does not merge with the orange hoodie\nFIX 3: For A change the teal trouser block to the dark grey trouser colour used by B and C and recolour the 2 pixel red shoe toes to dark grey with a 1 pixel white highlight so the lower body stays within the 3 colour sprite limit",
+    "usage": {
+      "completion_tokens": 1025,
+      "completion_tokens_details": {
+        "reasoning_tokens": 826
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1585
+    }
+  }
+}

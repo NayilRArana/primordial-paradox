@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dcbe3c46a22579118be0e35328e07f58a6f741dac9f16f2a2ea6f6369fdccff6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3ac7e247f38980e9:1057 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 nervous habit, quay specific, being next dry\n2. 4 clear scared habit, back off natural\n3. 5 plain but fits, panic spreading apt\nBEST: 3",
+    "usage": {
+      "completion_tokens": 323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 271
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 611
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "413014644fa1a0f66af7a67fc5714ab455b3e0506741d08fd819c1df34e058f6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:261b276a3964ecce:1526 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * The PCSO backs away. / * His boots squeak on wet / * The street says nothing.\n2. * He raises both hands. / * He points you to the pier. / * No one walks behind you.\n3. * He mouths help, quietly. / * His radio stays silent. / * The gulls stop calling.\n4. * He steps into the cordon. / * He does not look back. / * The town goes still.\n5. * He fumbles his keys. / * The lock will not turn. / * Silence does the rest.",
+    "usage": {
+      "completion_tokens": 535,
+      "completion_tokens_details": {
+        "reasoning_tokens": 403
+      },
+      "prompt_tokens": 400,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 935
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8a2229528005776c6d50cba8b4a3c3e6a6e175b2f33cfdc8d6ce56875670a038",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:36bda2a981957e18:1528 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about the pier. / * He closes the notebook. / * He says next of kin.\n2. * You ask where, mate. / * He points at the pier. / * He asks for ID.\n3. * You ask who reported it. / * He checks the notebook. / * He says dawn, boss.\n4. * You ask for the log. / * He sighs, flicks pages. / * He shows one wet note.\n5. * You ask about last night. / * He checks the pier log. / * He writes your name.",
+    "usage": {
+      "completion_tokens": 779,
+      "completion_tokens_details": {
+        "reasoning_tokens": 647
+      },
+      "prompt_tokens": 393,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1172
+    }
+  }
+}

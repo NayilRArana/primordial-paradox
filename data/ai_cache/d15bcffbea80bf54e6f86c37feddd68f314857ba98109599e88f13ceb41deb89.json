@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d15bcffbea80bf54e6f86c37feddd68f314857ba98109599e88f13ceb41deb89",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:19842ca649a76402:1567 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You greet the sneaky gull. / * He saw the quay scrap. / * He guards his salt pile.\n2. * You nod at the gull thief. / * He heard about the scrap. / * He keeps one eye on you.\n3. * You meet the wary gull. / * He tracks your pockets. / * He backs off by the rail.\n4. * You talk to the gull thief. / * He recalls your last fight. / * He clutches his salt pot.\n5. * You face the gull thief. / * He saw you rough folk up. / * He will not give chips.",
+    "usage": {
+      "completion_tokens": 294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 148
+      },
+      "prompt_tokens": 419,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 713
+    }
+  }
+}

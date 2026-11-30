@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a2ca0266b3df33a69ac842ff79576929d8e008c21e68ce94cd955a557f53c19e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:80fa85ecee185ecb:1104 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 meal deal, wary and heard the noise\n2. 3 scrap and shut bag, clear and cautious\n3. 1 town hall and stepping back\nBEST: 4",
+    "usage": {
+      "completion_tokens": 459,
+      "completion_tokens_details": {
+        "reasoning_tokens": 409
+      },
+      "prompt_tokens": 309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 768
+    }
+  }
+}

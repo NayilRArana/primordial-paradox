@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "58051ce2d252fcbfa10963f051bfdc3b2eb8a698d41bf1393cdbfce012623eab",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:34Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6af612df49d2f2de:1408 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: B add two 1 pixel dark brown eyes and a 2 pixel mouth line on the blank pale face below the fringe because currently no facial pixels are visible\nFIX 2: A recolour the beige trouser pixels below the teal blazer hem to the mid grey used for B and C trousers and keep the left tote bag beige so the legs stop matching the bag\nFIX 3: C add a 2 pixel pale skin hand overlapping the top edge of the beige bag at the right hip and a 1 pixel dark outline between that bag and the grey trouser leg below it",
+    "usage": {
+      "completion_tokens": 2843,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2670
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3395
+    }
+  }
+}

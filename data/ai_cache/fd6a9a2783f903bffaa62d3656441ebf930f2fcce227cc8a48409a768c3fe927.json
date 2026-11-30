@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fd6a9a2783f903bffaa62d3656441ebf930f2fcce227cc8a48409a768c3fe927",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:11639fb45db7fea4:1057 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 Highfield tower is specifically Southampton and dry\n2. 6 lectures and oat lattes is dry British student humour\n3. 1 union and lanyard fits a first meeting\nBEST: 3",
+    "usage": {
+      "completion_tokens": 390,
+      "completion_tokens_details": {
+        "reasoning_tokens": 334
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 689
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1af2b5ca48d03127042814e5936b76c03c02a9251ee60f059c67fe447a202831",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:872b27531aa2c618:1049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 grips both rails, paint tin rattles\n2. 1 stays up high, knows the scuffle\n3. 6 level hand shakes, just nods\nBEST: 5",
+    "usage": {
+      "completion_tokens": 400,
+      "completion_tokens_details": {
+        "reasoning_tokens": 348
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 695
+    }
+  }
+}

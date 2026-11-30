@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3cff52778a76af4722b76d7747a4b97735cf564c7fe4fae291863a1c5529b975",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0fb6326e0d5d3475:879 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most specific and matches wary/heard rumours\n2. 1 matches town scraps and ferry detail\n3. 2 generic and no fear or rumour\nBEST: 3",
+    "usage": {
+      "completion_tokens": 302,
+      "completion_tokens_details": {
+        "reasoning_tokens": 250
+      },
+      "prompt_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 544
+    }
+  }
+}

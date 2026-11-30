@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1f991eb2993528da5b45ac69517bfb8b97cebdf5ab13f96035140abd2e3ff856",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:05Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:88d001182b0fbb65:1450 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 4\nFIX 1: C the cream satchel at viewer right hip is a flat 10 by 12 pixel block with no flap, add a 1 pixel brown horizontal line across its top third and a 2 pixel dark buckle square to separate it from the grey trousers below\nFIX 2: A the pale peach lower legs between the beige shorts hem and the brown shoes read as one block with the tote, recolour those 8 pixels of leg to the grey trouser colour used on B and add a 1 pixel dark outline between leg and shoe\nFIX 3: B the blank beige face under the grey streaked fringe has no eyes, add two 1 by 2 pixel dark navy eyes spaced 4 pixels apart and a 2 pixel dark mouth centred below the nose gap to fix the featureless head",
+    "usage": {
+      "completion_tokens": 1263,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1046
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1823
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "50f5f125f3b6af0eff0bba99fb41dd2d65beac54a73ebda3072f94c6c457b457",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:03532046269c5a8d:3247 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "talk_ped_foreman | 2 | * He says no problem. | fixes grammar.\nped_foreman_win_spare | 2 | * He nods. Problem solved. | avoids repetitive broken phrase.\nbattle_intro_ped_foreman__k2 | 2 | * His tea shakes hard. | completes unfinished line.\ntalk_ped_ladder | 1 | * You ask for one minute. | clearer than awkward question.\nbattle_intro_ped_foreman__k3 | 3 | * Tiles beg you to leave. | fixes clumsy verb grammar.",
+    "usage": {
+      "completion_tokens": 568,
+      "completion_tokens_details": {
+        "reasoning_tokens": 442
+      },
+      "prompt_tokens": 973,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1541
+    }
+  }
+}

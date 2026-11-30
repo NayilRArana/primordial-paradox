@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "12fdf5e2920dc21805bcbd61dc4041b8357d64e0c045ae4a2743b5ec6d1a8cc5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:19Z",
+  "request": {
+    "image_bytes": 18712,
+    "image_sha256": "ab0bc3023f818b903e2c79bbc9989113c89d6fa09f24699e6027ee91cdc8a27f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3a4d75cf52fba37f:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: In the top black text box replace the truncated third line \"* She p\" with a complete line that fits inside the 232 pixel wide box at 8x8 font size, for example \"* She pauses.\" on the third line only.\nFIX 2: Remove the garbled \"9 1 FROZEN\" status text that straddles the grey pavement row beneath the WI Lady HP box and move it fully inside a black status box below that pavement row so no glyph overlaps the paving tiles.\nFIX 3: Shift the \"ZANDER\" name in the lower left panel 8 pixels to the right so the initial Z is no longer clipped by the left border, and shift the blue ZANDER sprite with it.",
+    "usage": {
+      "completion_tokens": 1437,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1239
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2547
+    }
+  }
+}

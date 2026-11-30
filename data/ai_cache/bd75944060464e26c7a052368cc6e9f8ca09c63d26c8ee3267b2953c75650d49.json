@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bd75944060464e26c7a052368cc6e9f8ca09c63d26c8ee3267b2953c75650d49",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:11Z",
+  "request": {
+    "image_bytes": 1759,
+    "image_sha256": "0387b07d8e897983880051169cf3ec9af8a51333e5cacb9fa615fc3c5a14f649",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e266bfade9572b80:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: Add a one pixel dark outline row around the top and side edges of the solid blue hair block on the leftmost frame and on every other frame so the head separates from the grey backdrop\nFIX 2: Change the eye pixels on the pale face of the second frame from pale cyan to the dark outline colour and move the mouth pixel down one row to make the down facing expression readable at 6x\nFIX 3: In the centre side walking frames change the bottom four rows of the legs so the front leg is shifted one pixel forward and the rear leg one pixel backward on alternate frames instead of repeating the same planted leg pixels",
+    "usage": {
+      "completion_tokens": 948,
+      "completion_tokens_details": {
+        "reasoning_tokens": 768
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1494
+    }
+  }
+}

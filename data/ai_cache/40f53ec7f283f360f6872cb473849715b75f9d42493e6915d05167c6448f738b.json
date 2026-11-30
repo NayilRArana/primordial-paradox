@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "40f53ec7f283f360f6872cb473849715b75f9d42493e6915d05167c6448f738b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3689d609b88c36e0:1024 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific and dry\n2. 2 shield-specific\n3. 6 road closure\nBEST: 5",
+    "usage": {
+      "completion_tokens": 592,
+      "completion_tokens_details": {
+        "reasoning_tokens": 556
+      },
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 878
+    }
+  }
+}

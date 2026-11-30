@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "205e146c32f567949fde9b9c80ed65830832511491dce33641f76d53d445d9fe",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:37Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:83b0fffeb5b3e28f:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: Sprite A replace the mustard brown outline block that runs 2 pixels wide down the left edge of the lavender jacket and the left trouser leg with a single pixel column in the dark outline colour and remove the separate tan shoe tone at the feet\nFIX 2: Sprite B recolour the hot pink face pixels under the cap brim to the pale beige skin tone used on Sprite A and recolour the lavender shoe pixels at the bottom of both feet to dark grey\nFIX 3: Sprite C insert a 1 pixel vertical line of dark outline colour between the legs through the solid cyan trousers from hip to ankle and add a dark outline pixel separating each hand from the jacket sides",
+    "usage": {
+      "completion_tokens": 3024,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2834
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3576
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b15718b58f7832d64956daafbeb498be1d289d641ee68247b0055ec478d6aeaa",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Technicolour Blotter (inflict). Current description: A tiny paper stamp. The quay now scrolls itself.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. A tiny stamp for heavily delayed maritime admin.\n2. Legally binding in the docks, spiritually dubious.\n3. Southampton's finest multi coloured bureaucracy.\n4. Ideal for blotting verdicts on wet weather forms.",
+    "usage": {
+      "completion_tokens": 326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 268
+      },
+      "prompt_tokens": 119,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 445
+    }
+  }
+}

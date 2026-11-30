@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ed30e7915539de5b40e246c9adb3965736b6ec33a8317a630d907366a7f1fef2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:07Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7ef9143a0af9e1e3:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 6\nOUTLINE: 5\nANIMATION_POTENTIAL: 4\nFIX 1: B the cap on the head has its upper blue edge touching the dark blue backdrop, recolour the top 2 rows of the cap to the brown outline colour used around the left arm\nFIX 2: B both shoes at the bottom of the trousers are dark blue and disappear into the backdrop, recolour the bottom row of each shoe to white pixels\nFIX 3: B the hand on the viewer right side at the hoodie pocket is a solid cyan lump with no skin, insert a 2 by 2 pixel pink patch at the pocket opening",
+    "usage": {
+      "completion_tokens": 1714,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1548
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2274
+    }
+  }
+}

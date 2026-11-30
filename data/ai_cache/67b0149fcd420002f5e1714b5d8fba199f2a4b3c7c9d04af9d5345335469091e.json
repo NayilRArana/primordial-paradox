@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "67b0149fcd420002f5e1714b5d8fba199f2a4b3c7c9d04af9d5345335469091e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:eae9c35be353ddb4:1148 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 boats not blood, quiet pier matches killer and silent town\n2. 2 blue scarf, quay exit, froze with fear\n3. 1 Pompey stray, last ferry, cold stare\nBEST: 5",
+    "usage": {
+      "completion_tokens": 496,
+      "completion_tokens_details": {
+        "reasoning_tokens": 436
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 817
+    }
+  }
+}

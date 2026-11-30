@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "773522b33369688322e64e8c2de02e369c6806345171da4f56fe5108a4e46239",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:11Z",
+  "request": {
+    "image_bytes": 4998,
+    "image_sha256": "6014f8314a4f5998dcf2859c33b1d30e82d106f631d243de823e192061b8ea90",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e9d02fe2c7667d53:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A cap front panel light blue marks touch the mid blue cap fill with no dark separator and the emblem reads as a smudge so delete the 2 light blue pixels on the upper right and set 1 black NES dark pixel between the emblem and the cap edge\nFIX 2: B cap is one flat teal fill across the whole top and matches the teal shirt below with zero highlight pixels so replace the 4 pixels on the upper left curve of the B cap with the bright blue used on the A shirt sleeve\nFIX 3: C left side brown spiky hair uses the same brown as the outline and the cheek and ear edge vanish into the hair so recolour the 3 outline pixels immediately beside the left cheek in black NES dark to restore the face separation",
+    "usage": {
+      "completion_tokens": 2274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2065
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2826
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "dd795317f295b049512f60226b68d4babe4359011bdc469415e82d478cb007d7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:45Z",
+  "request": {
+    "image_bytes": 21446,
+    "image_sha256": "b5bdc8322bec38328c23ecb528fdf620de536975f36af700e9d6fb3e83bfa8e6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:61c9123542c6b784:858 chars>"
+  },
+  "response": {
+    "text": "1. A shop menu for Quay Side Oddities with 3 gold, six crossed-out items priced 4 to 10, a description for Special Brew Can, and a Not enough gold message below.\n2. The strikethrough on every item name makes them hard to read; make the line thinner or use a grey colour so the white text stays legible.\n3. The HEAT bar at the top is clipped by the shop window title and overlaps the coloured bars behind it; move the shop box down two pixels or hide HEAT while shopping.\n4. The bottom message box has a huge empty middle gap between Not enough gold and the Z BUY X LEAVE prompt; shrink its height or move the prompt up one row.\n5. The gold count and prices are flush to the right edge with only the cursor arrow and v scroll marker cramped at the borders; add two pixels of right padding inside the frame.",
+    "usage": {
+      "completion_tokens": 248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 54
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1225
+    }
+  }
+}

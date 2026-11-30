@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "32c5687415dbe5ae5adf3df659af0825f342cad584da69937ea410b938b69d11",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:20400144c2deaed1:1071 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 hymns and tiptoeing fit a terrified Saints fan slipping away\n2. 2 scarf is Saints-specific and backing to the bus stop shows fear\n3. 5 sea air is Southampton-specific and praying for the bus shows desperation\nBEST: 3",
+    "usage": {
+      "completion_tokens": 636,
+      "completion_tokens_details": {
+        "reasoning_tokens": 567
+      },
+      "prompt_tokens": 312,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 948
+    }
+  }
+}

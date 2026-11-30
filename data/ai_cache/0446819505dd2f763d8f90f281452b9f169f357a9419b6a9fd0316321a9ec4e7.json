@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0446819505dd2f763d8f90f281452b9f169f357a9419b6a9fd0316321a9ec4e7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:11Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:77334ee090ea977d:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 7\nANIMATION_POTENTIAL: 7\nFIX 1: B left hand device at waist level recolour its 2 by 2 pixel screen to the second lightest NES grey and keep its outer body to mid grey so it stops merging with its hand skin tone\nFIX 2: B brown hair fringe under the cap brim reduce the fringe from 3 pixels tall above the eyes to 1 pixel tall so both black eye pixels stay fully visible\nFIX 3: B left boot on image left side remove 1 outer column of brown outline where it is 2 pixels wide against 1 pixel wide on the trousers so the boot width matches the leg width",
+    "usage": {
+      "completion_tokens": 1804,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1629
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2363
+    }
+  }
+}

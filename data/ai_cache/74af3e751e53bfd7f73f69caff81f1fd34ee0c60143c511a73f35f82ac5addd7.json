@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "74af3e751e53bfd7f73f69caff81f1fd34ee0c60143c511a73f35f82ac5addd7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_gull_thief__k3] * You raise one hand. / * He drops his stolen fry. / * No one on the quay speaks.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * The quay ignores you. 2. * No one on the quay speaks. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 338,
+      "completion_tokens_details": {
+        "reasoning_tokens": 324
+      },
+      "prompt_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 473
+    }
+  }
+}

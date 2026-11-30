@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "aaebbf6e724ef5b91480c8c9e77f09d709b9832efa0dfb1377b29c786c239231",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:31Z",
+  "request": {
+    "image_bytes": 6336,
+    "image_sha256": "f9936976a4791fdfcda50d8d1f82e09942a95caf951f6225ce07b50a193f6e34",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 2\nTILE_REPETITION: 1\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: The black horizontal road band in the centre, replace the dense white speckle pixels with flat dark grey tiles and leave only a single 1 pixel white centre line 8 pixels long repeating, so it reads as road not static\nFIX 2: The three tiny sprites standing on the brown fence line in the lower middle, enlarge the centre sprite from about 8 by 12 pixels to 16 by 24 pixels and add a 4 by 4 pixel light skin face block with a 1 pixel dark outline around the head and shoulders\nFIX 3: The bright green grass filling the top 70 rows and bottom 70 rows, replace every second identical grass tile with desaturated grey green and insert a 16 by 16 pixel grey brick quay strip directly above the lower brown fence to show Southampton instead of a plain field",
+    "usage": {
+      "completion_tokens": 1112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 887
+      },
+      "prompt_tokens": 661,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1773
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d57d25f2e7fe7d5c096835fe0fb4376402b37e2fc4d12d211f1819617f593901",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a3733a985981adc7:1048 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 clearing his throat hides fear\n2. 4 hand shaking shows fear\n3. 5 names not bodies fits the killing\nBEST: 1",
+    "usage": {
+      "completion_tokens": 240,
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 534
+    }
+  }
+}

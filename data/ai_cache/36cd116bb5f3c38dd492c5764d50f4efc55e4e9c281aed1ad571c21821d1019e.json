@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "36cd116bb5f3c38dd492c5764d50f4efc55e4e9c281aed1ad571c21821d1019e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a0449b92fefefb76:1583 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Busker by Bargate stands. / * He wants coins for rent. / * He fears loud bangs.\n2. * Cape busker with guitar. / * He wants shoppers to stay. / * He fears more bloodshed.\n3. * He waves at tourists daily. / * He wants a quiet encore. / * He bites nails, down.\n4. * He plays near old pier. / * He wants lunch money. / * He grips pick too hard.\n5. * He sings for loose change. / * He wants to go home calm. / * He whistles off key now.",
+    "usage": {
+      "completion_tokens": 859,
+      "completion_tokens_details": {
+        "reasoning_tokens": 722
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1263
+    }
+  }
+}

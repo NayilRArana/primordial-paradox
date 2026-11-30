@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9a38a1ec3d42e828dfe118fa612cd2f7ea50483fcf1fc32f8c1f8a59d58435dd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:245a0e6d4f167865:541 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Hot chips eaten fast. Stops the shouting too.\n2. Vinegar stings. HP goes up anyway.\n3. Grease on fingertips. Morale restored.\n4. Eaten standing up. Very efficient.\n5. Salt and vinegar. Pain briefly replaced.",
+    "usage": {
+      "completion_tokens": 290,
+      "completion_tokens_details": {
+        "reasoning_tokens": 225
+      },
+      "prompt_tokens": 141,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 431
+    }
+  }
+}

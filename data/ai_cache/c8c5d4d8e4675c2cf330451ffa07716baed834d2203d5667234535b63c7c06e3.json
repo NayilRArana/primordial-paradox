@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c8c5d4d8e4675c2cf330451ffa07716baed834d2203d5667234535b63c7c06e3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7345014051564edc:1070 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 warden keys, gulls, nervous voice\n2. 3 cold tea, waves, Southampton ticket\n3. 5 pen habit, counting to ten\nBEST: 4",
+    "usage": {
+      "completion_tokens": 492,
+      "completion_tokens_details": {
+        "reasoning_tokens": 441
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 795
+    }
+  }
+}

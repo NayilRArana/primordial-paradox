@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f4c13bb6705c0f1f2528fd32a4f98a9d137090c2a163514ce06093ddf5dc80de",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:63735c5959abad8e:2012 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Phase 1 SICKLE RAIN: shape rain, five drops at x 12, 40, 68, 96, 124 y 4, speed 2.4 plus 0.2 every 30 HP lost from 180, twist each drop leaves a harvest mark for 45 frames that blocks movement.\n2. Telegraph: a white sickle outline flashes at each column for 20 frames before each drop falls and the box edge ticks.\n3. Phase 2 GENERATION WALL: shape wall, two mirrored markers at x 28 and x 112 y 10 with twin walls at y 30 and y 60, speed 3.0 rising to 3.8, twist on the blooded route both markers must survive and if one hits a wall it takes 1 damage and speeds up.\n4. Telegraph: both markers glow gold 20 frames early and a mirrored line shows the exact gap of width 28 centered at x 70.\n5. Phase 3 ANCESTRY SPIRAL: shape spiral, one sickle bullet starts at x 70 y 45, speed 3.2, angle increases 4 degrees per frame with wobble 6, twist the spiral reverses direction every 120 frames and acceleration adds 0.02 per reversal.\n6. Telegraph: a Kronos ancestor silhouette flashes behind the box for 20 frames and a rotating arrow marks the next reversal direction.",
+    "usage": {
+      "completion_tokens": 1068,
+      "completion_tokens_details": {
+        "reasoning_tokens": 761
+      },
+      "prompt_tokens": 521,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1589
+    }
+  }
+}

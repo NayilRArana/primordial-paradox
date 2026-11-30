@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "186ec158282474d8ecc3969a111e9a3ee08095e6428efe91b83074c0c627e127",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b26c3b568cb388a1:3023 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Primordial Paradox is a retro role playing game in the style of the 8-bit NES\" UNSUPPORTED\n2. \"It was built in GameMaker (LTS2026 runtime)\" UNSUPPORTED\n3. \"Greek gods are reincarnated in modern England\" UNSUPPORTED\n4. \"A hurricane batters Southampton's Town Quay\" UNSUPPORTED\n5. \"Percy (Poseidon reborn)\" UNSUPPORTED\n6. \"Captain Morgan are possessed and are causing it\" UNSUPPORTED\n7. \"Zander (Zeus), Konrad (Kronos) and Hadrian (Hades) have to stop them\" UNSUPPORTED\n8. \"The opening is set in \"SOUTHAMPTON, ENGLAND. OCTOBER 2027.\" (`data/intro_text.json`)\" OK-CITED\n9. \"A fight is a bullet-hell dodge plus a conversation\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 2083,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1882
+      },
+      "prompt_tokens": 936,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3019
+    }
+  }
+}

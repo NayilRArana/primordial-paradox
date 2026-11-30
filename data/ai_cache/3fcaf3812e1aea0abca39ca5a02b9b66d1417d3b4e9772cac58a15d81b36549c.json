@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3fcaf3812e1aea0abca39ca5a02b9b66d1417d3b4e9772cac58a15d81b36549c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:45:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:46c637b85bee0bf5:10297 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Lead the 60 second opening with the October 2027 Southampton hurricane title and Percy and Morgan in all caps alien voice breaking the quay before any menu | Demo and Impact | 1 | Judges judge a slow crawl and miss the god possession hook\n2. Add a scripted 3 minute demo route that loads slot 2 calm quay then a Percy mercy band fight and ends on the spare versus kill choice | Demo | 2 | Live demo wanders the rat fight and never shows the mercy system\n3. Fix the failing play_demo check and rerun it on Windows so the demo route above is proven before judging | Demo and Technical depth | 2 | A known failing check undermines every claim made on stage\n4. Seed the offline TALK cache with kind and hostile exchanges for Percy and one regular enemy so kindness versus hostility and MERCY fill play without network | Use of Meta AI tooling and Demo | 2 | Live Meta judging fails offline and the core talking mechanic looks broken\n5. Add a visible mercy band HUD showing 0 34 67 percent thresholds speed cap 1.3 and the 30 step telegraph on Percy patterns | Technical depth and Impact | 2 | Judges cannot see that mercy changes boss behaviour\n6. Complete the Ember evidence pack with prompts plus token trace for ember_score and dialogue judging and insert the dashboard remaining balance without exceeding the 10 USD cap | Use of Meta AI tooling | 1 | Panel cannot verify real Muse Ember use or spend\n7. Record an end to end playthrough of kill tiers 1 3 6 Sky Splitter unlock police stars and calm quay with 22 pedestrian types and patch any blocker found | Technical depth and Impact | 4 | Newest systems stay unplayed and a late crash kills the finale\n8. Keep dealer Quay Side Oddities and comic substance items but label them as fictional comedy in the demo script and save them for after the Percy hook | Impact | 1 | Comic items either derail the opening or look like toned down content if cut late",
+    "usage": {
+      "completion_tokens": 1550,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1117
+      },
+      "prompt_tokens": 2615,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4165
+    }
+  }
+}

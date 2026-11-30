@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5c535374cf88008095e2feeab4c9e91ac240ff5a2872e9c2d249e33b79a13094",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8e83ff685bcd18c9:1606 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pompey fan shakes hard. / * He wants home on ferry. / * He fears your boots.\n2. * Lost Pompey fan blinks. / * He hides blue scarf low. / * He wants last sailing home.\n3. * A stray fan grips chips. / * He chews to hide fear. / * He wants ferry home.\n4. * Away fan hugs his scarf. / * He laughs too loud here. / * He fears dead quiet docks.\n5. * Pompey scarf shakes too. / * He taps foot for nerve. / * He wants a quiet ferry.",
+    "usage": {
+      "completion_tokens": 872,
+      "completion_tokens_details": {
+        "reasoning_tokens": 733
+      },
+      "prompt_tokens": 427,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1299
+    }
+  }
+}

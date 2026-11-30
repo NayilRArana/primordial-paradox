@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "18113682eba657eed05fac20dc9fef0d7c31327705f3d4c58c2770c758fc4b18",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bb25fb2b7684434c:570 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Pointy. Passive aggressive. Very Dad.\n2. Judges you silently. Cuts cleanly.\n3. Firm grip. Firmer disapproval.\n4. Shiny. Sharp. Slightly disappointed.\n5. Thirty years of chores in one blade.",
+    "usage": {
+      "completion_tokens": 273,
+      "completion_tokens_details": {
+        "reasoning_tokens": 210
+      },
+      "prompt_tokens": 146,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 419
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "40510e5f1840e687772be0adcf5e43b1263b868025d8ad478166e28f830720df",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:42Z",
+  "request": {
+    "image_bytes": 21373,
+    "image_sha256": "140cd2fb344376084f893872fa1723d805c4f12f833bf32ac6ab36963b529862",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:32a33ef99e2be265:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 2\nFIX 1: Redraw the grey 1 pixel horizontal line crossing Fruity Disposable, Suspicious Roll and Mystery Mushrooms at their mid row with solid black pixels so the item names are unobstructed\nFIX 2: Move the top shop box down by 16 pixels so the white HEAT letters at the top right are no longer hidden behind its green bordered top edge\nFIX 3: Shrink the top shop box by the empty black rows below FOE GETS DRUNK and narrow it from the left so the dealer sprite and quay background are visible instead of being covered across the full width",
+    "usage": {
+      "completion_tokens": 1361,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1192
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2472
+    }
+  }
+}

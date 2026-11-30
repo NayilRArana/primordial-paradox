@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "82f2031df5d9a8952edb3a3d8e55732d46d4561298c9c7317aca9acc06d0305d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d022740d56f1a5ac:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 complete sentences, dry British, tradesman-specific\n2. 4 best pun, specific to foreman, though fragments\n3. 3 characterful and specific, though fragments\nBEST: 1",
+    "usage": {
+      "completion_tokens": 531,
+      "completion_tokens_details": {
+        "reasoning_tokens": 476
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 831
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "34b66d75c78cf91fcae30bf79ced322613459ca6ba01e23cf3f17bae29a547ed",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:69862b19ca4cb562:1236 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 * Song stops mid tune / * Hat lands in gutter\n2 * Cape folds over strings / * Coins roll to road\n3 * Encore ends too soon / * Guitar hums to gulls\n4 * Busker busks no more / * Rain takes his pitch\n5 * Chords choke on cape / * Hat tips to passing bus",
+    "usage": {
+      "completion_tokens": 376,
+      "completion_tokens_details": {
+        "reasoning_tokens": 298
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 686
+    }
+  }
+}

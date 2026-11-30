@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8e04408b27bc2909c6a44a1f4acd4b5f706276d9ba4ac76fa2b249403238f37d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:08Z",
+  "request": {
+    "image_bytes": 1216,
+    "image_sha256": "77f30fc97ec6338108a4c2f9ae1baf4d5ff0f5e042cad1771db7f694e8df8818",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4203a3226e89cc47:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 7\nSILHOUETTE: 5\nOUTLINE: 6\nANIMATION_POTENTIAL: 3\nFIX 1: Lock the white diagonal stripe across the blue chest in frames 2 and 6 to the same pixel row as frame 1, because it currently jumps down one pixel and reads as jitter rather than movement\nFIX 2: Replace the two black eye pixels and black mouth pixel on the face in frames 3 and 7 with solid skin pixels for the up view, and with a single eye pixel and a protruding nose pixel for the side view, because they are currently identical front faces\nFIX 3: Carve a 1 pixel vertical skin column between the legs in frame 1 and move the right black shoe one pixel forward, because the two black shoes now merge into one solid black bar at the bottom",
+    "usage": {
+      "completion_tokens": 1327,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1130
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1792
+    }
+  }
+}

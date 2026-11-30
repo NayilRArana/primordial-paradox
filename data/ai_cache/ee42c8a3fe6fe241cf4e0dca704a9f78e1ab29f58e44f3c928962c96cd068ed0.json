@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ee42c8a3fe6fe241cf4e0dca704a9f78e1ab29f58e44f3c928962c96cd068ed0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:57195230eaa11e0d:1070 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 scared habit, Southampton gulls, dry humour\n2. 3 cold tea, waves, warden ticket\n3. 6 counts to ten to hide fear\nBEST: 5",
+    "usage": {
+      "completion_tokens": 475,
+      "completion_tokens_details": {
+        "reasoning_tokens": 423
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 778
+    }
+  }
+}

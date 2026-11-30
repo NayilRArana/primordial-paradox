@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e4a8b27f1759bf883d0f34277ae2c2285058a3367f29fda15c515d4d1a2562c2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:01Z",
+  "request": {
+    "image_bytes": 20388,
+    "image_sha256": "f0bbb6cce8f2818046a257cd9748d2866b3b594c00818500c4f0c27f751cbbd2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:11bf492db756e0f0:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Move the HEAT text and its white pips at the top right 12 pixels left and place a solid 8 pixel black border box behind the letters so the final pip ends 8 pixels from the right edge instead of touching it\nFIX 2: Recolour the outer 1 pixel border of the grey clothed figure at the top centre to the darkest NES blue grey and change its light grey torso pixels to the same NES medium blue used by the figure at the bottom right so its silhouette separates from the pavement tiles behind it\nFIX 3: Delete the partial red roof and cream wall slice at the extreme right edge and the isolated red roof block in the bottom right corner so no cropped building fragments remain",
+    "usage": {
+      "completion_tokens": 1480,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1287
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2589
+    }
+  }
+}

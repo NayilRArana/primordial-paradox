@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c88df85bb97018ba3aa2fde429a8c2cbe1b90615370dbc27b727e0dddac95f1e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bdc5b384d28b68a0:2284 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1 \"Python is tooling only\" UNSUPPORTED\n2 \"It covers data gates\" UNSUPPORTED\n3 \"The game itself is GML plus JSON data in `data/`\" UNSUPPORTED\n4 \"The file `tools/sync_data.py` mirrors that data into the game's datafiles folder\" CONTRADICTED",
+    "usage": {
+      "completion_tokens": 1956,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1882
+      },
+      "prompt_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2685
+    }
+  }
+}

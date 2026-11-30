@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e9c0cba871b01f85a1de74c08ffb046d177a30c7c03d254d6495f5866c81dd74",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2519b755d7466992:1303 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You spare the constable. / * He nods like a kettle. / * He still takes a statement.\n2. * He pockets the notebook. / * He offers you a biscuit. / * It is slightly damp.\n3. * He says thank you kindly. / * He offers you his card. / * It just says PC.\n4. * He sighs with relief. / * He writes PC Very Calm. / * He files it under T.\n5. * He tips his helmet. / * A Greggs bag falls out. / * He shares the roll.",
+    "usage": {
+      "completion_tokens": 591,
+      "completion_tokens_details": {
+        "reasoning_tokens": 458
+      },
+      "prompt_tokens": 326,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 917
+    }
+  }
+}

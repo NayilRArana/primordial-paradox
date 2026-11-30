@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "04b5e7bb41071ac67f8d25b314a3cc78fbf4656da2227c63174ce7a8139d2e13",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:05Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4a8a607fd5a3095c:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 5\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 7\nFIX 1: B replace the brown beard pixels and brown side hair pixels with the dark outline colour already used on the trouser hem so the chin and ears stop showing an orange halo\nFIX 2: A replace the lavender torso and leg pixels with the bright cyan colour used on the B tracksuit so the pale blue cap and cream face no longer merge into one low contrast mass\nFIX 3: C replace the grey face pixels with the pink skin tone used on the B face and the grey cap top with the darker blue cap pixels from B so the head reads as skin and hat instead of one grey block",
+    "usage": {
+      "completion_tokens": 1067,
+      "completion_tokens_details": {
+        "reasoning_tokens": 894
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1627
+    }
+  }
+}

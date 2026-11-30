@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0ad8eaafcf226c9ea384ca5aa678c75c0296ad85703128a51f64c3f9d66836ca",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:48Z",
+  "request": {
+    "image_bytes": 1222,
+    "image_sha256": "20cc8044efeeb7fc8ab4aa89b8e8a5a3dd36287fe744041a1b48da0b06d8ca06",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bcc9a2ebe0892d95:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 1\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: Frames 1 and 2 front view eyes are two yellow 2 pixel blocks set directly on the red hair fill with no face area between them, shift eyes down 5 pixels onto a new 6 pixel wide yellow face block and add a 2 pixel dark mouth row below them\nFIX 2: Frames 3 and 4 rear view are solid red rectangles from top row to mid torso with zero neck or shoulder break, cut a 2 pixel high skin tone row plus a 1 pixel dark outline row across the bottom of the hair in frame 3 and frame 4 to separate head tile from torso tile\nFIX 3: Frames 5 and 6 side view show one yellow eye floating mid hair and identical orange leg blocks with no step offset between the two frames, move the eye forward 3 pixels to the face edge and shift the front leg 2 pixels forward and the back leg 2 pixels back in frame 6 only to create a step",
+    "usage": {
+      "completion_tokens": 1403,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1154
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1868
+    }
+  }
+}

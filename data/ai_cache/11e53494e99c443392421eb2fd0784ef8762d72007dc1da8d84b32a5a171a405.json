@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "11e53494e99c443392421eb2fd0784ef8762d72007dc1da8d84b32a5a171a405",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:19Z",
+  "request": {
+    "image_bytes": 18712,
+    "image_sha256": "ab0bc3023f818b903e2c79bbc9989113c89d6fa09f24699e6027ee91cdc8a27f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4cce100eb4249646:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 2\nFIX 1: In the top black text box the third line reading She p is truncated mid word so rewrite it as She pushes back and move the middle scene down 8 pixels to give that line full 8x8 font height inside the box\nFIX 2: Move the WI Lady sprite 16 pixels left and move its black HP box 8 pixels right so the sprite head no longer covers the first letters of WI Lady and HP 16/16 and MERCY 0 sit clear of the building roof edge\nFIX 3: Move the 9 1 FROZEN status line 16 pixels down onto the solid black panel above ZANDER and shift the ZANDER name 8 pixels inward from the left window edge so both lines are no longer clipped by the pavement railings",
+    "usage": {
+      "completion_tokens": 1192,
+      "completion_tokens_details": {
+        "reasoning_tokens": 984
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2302
+    }
+  }
+}

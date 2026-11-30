@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "868cb4f5c63065173c795633af9cd2f14af548226210a7acb443acae344ec51e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:905a9a6973cda3eb:1010 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 thief-specific and dry\n2. 3 spare fits win_spare and snatching is gull-like\n3. 1 clean first-meeting bribe\nBEST: 4",
+    "usage": {
+      "completion_tokens": 422,
+      "completion_tokens_details": {
+        "reasoning_tokens": 371
+      },
+      "prompt_tokens": 293,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 715
+    }
+  }
+}

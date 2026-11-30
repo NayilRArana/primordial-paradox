@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "afd71939a83eca63be789457578f061462ffcb50ab397e34b7d722256402dfd9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:40153992fda31022:1141 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best matches heard scrap, chat safely, black eye\n2. 3 dry British town calm, hard kicking\n3. 2 ferry pass specific to Southampton\nBEST: 5",
+    "usage": {
+      "completion_tokens": 435,
+      "completion_tokens_details": {
+        "reasoning_tokens": 384
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 749
+    }
+  }
+}

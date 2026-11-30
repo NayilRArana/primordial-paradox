@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d40010506c545d6b80d68eaddd28fed38665e6e14e626fd95f9721df3466cdce",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9c6ec49e33e80290:1928 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Phase 1 STAMP RAIN: five columns at x 72, 100, 128, 156, 184, speed 2.4, stamps leave an ink blot that stays 60 frames.\n2. Telegraph: the pen cap flashes white for 20 frames above each column, then presses for 6 frames before the stamp drops.\n3. Safe spots: the gaps at x 58, 114, 142, 170 and 198 are 14 pixels wide, so a new player can park between columns without moving.\n4. Twist: a blot you stand in slows you by half, so fill the gaps early and let one column land on empty ground.\n5. Phase 2 HOURGLASS: two mirrored markers start at speed 2.0 and rise by 0.3 every 10 seconds, with a 30 frame amber flash before each speed rise.\n6. Phase 3 SICKLE: on the blooded route both markers must survive, so their patterns stay mirrored and never overlap, and the centre x 128 stays clear for 45 frames each cycle.\n7. Scale with kill count: at 0 kills speed stays at 2.4 and HP stays at 180, at 1 to 4 kills speed rises to 3.0 and telegraph drops to 14 frames, at 5 or more kills speed rises to 3.8 and telegraph drops to 10 frames.\n8. Fairness: the fight box locks to 28 columns by 3 lines for all prompts, the heart moves at 2.0 pixels per frame on a controller held at D pad, and the first 90 frames of each phase have no attack so a new player can read the room.",
+    "usage": {
+      "completion_tokens": 559,
+      "completion_tokens_details": {
+        "reasoning_tokens": 190
+      },
+      "prompt_tokens": 497,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1056
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "245d170abdcf7af8867423a067232f0941620a64e833a275b830b999f18c682f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:08Z",
+  "request": {
+    "image_bytes": 1190,
+    "image_sha256": "79273963e2d4159b9c8a18ad514e24ca2e2d2b47494f4f6e32b84ee2b54f4cc5",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5e7304fc1ac7a340:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 7\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 8\nFIX 1: In the third frame from the left the back view hair is a solid black block merging into the black jacket outline, so change the bottom centre 2 pixels of that hair block to the peach skin colour used in frame one to separate the head from the torso\nFIX 2: In the fifth frame from the left the side profile nose sticks out 2 peach pixels with a black pixel floating beside it, so delete the lower protruding peach pixel and move the eye black pixel 1 pixel right into the face edge\nFIX 3: In the first frame on the left the open mouth is a 3 pixel wide black rectangle under the eyes, so replace the left and right mouth pixels with peach and leave a single black pixel in the centre",
+    "usage": {
+      "completion_tokens": 1329,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1127
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1794
+    }
+  }
+}

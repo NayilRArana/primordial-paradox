@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "430c81e27165603f6afd878422980ac0ab8838dd27c3efac6fdf7b64ce1c59aa",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:668e5195d496dfe8:1091 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most specific to a first-meeting inspector and dry humour\n2. 1 clean, plausible, and Southampton-appropriate\n3. 6 funny and local, though less inspector-specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 305,
+      "completion_tokens_details": {
+        "reasoning_tokens": 249
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 607
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fdc06266342f185807f44158e31f2336180036f147cc75dc0f8a6980f44264cc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1304872eba67e17f:1261 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * His funding ends here. / * Oat latte goes cold.\n2. * Freshers fair ends early. / * He drops his tote bag.\n3. * Campus will not miss him. / * Brunch goes uneaten now.\n4. * Mum gets a short call. / * His lecture seat is free.\n5. * He won't make first term. / * His dad still pays bills.",
+    "usage": {
+      "completion_tokens": 414,
+      "completion_tokens_details": {
+        "reasoning_tokens": 320
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 728
+    }
+  }
+}

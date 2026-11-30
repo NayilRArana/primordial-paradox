@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "80aa2b9664291be031c06111da2cfd115cab043e0c12948669be030d5de24ba1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_intro_ped_cruise_tourist__k2] * Tourist shakes in fright / * They clutch their camera / * Their tea cools untouched\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Their tea goes cold. 2. * Their tea cools untouched Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Line 2 keeps the original's drier, more literary deadpan \u2014 tea cooling untouched implies distraction without stating it, which is funnier and more British than the plainer variant.\n\nBEST: 2",
+    "usage": {
+      "completion_tokens": 338,
+      "completion_tokens_details": {
+        "reasoning_tokens": 287
+      },
+      "prompt_tokens": 130,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 468
+    }
+  }
+}

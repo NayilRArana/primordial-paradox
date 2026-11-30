@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1df5d28050ee6bda685f6374e93dc316cb592b98e21401b1197f41fc8d203dbe",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:46Z",
+  "request": {
+    "image_bytes": 447228,
+    "image_sha256": "7be10f7a2800ffec18802b188d6814bf0d4242d985bc145fa3dd6a96a403d71a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1754285154d1ee9a:852 chars>"
+  },
+  "response": {
+    "text": "1. A 3 by 2 grid of town screenshots showing a blue character in front of a red-roofed building on grey cobblestones with a HEAT meter at the top.\n2. The HEAT text at the top is white on pale grey cobblestones and clips into the window title bar; give it a black outline or dark box behind it.\n3. The blue player sprite matches the blue water and NPC sprites almost exactly; add a white or black outline to the player so it reads instantly.\n4. The cobblestone ground repeats with no variation in the centre panels, leaving large empty grey areas; scatter darker tiles, cracks, or market stalls to break it up.\n5. The building windows and awning use the same cream and orange as the doors and benches, causing palette clash; darken the window frames by one shade for contrast.",
+    "usage": {
+      "completion_tokens": 265,
+      "completion_tokens_details": {
+        "reasoning_tokens": 82
+      },
+      "prompt_tokens": 1352,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1617
+    }
+  }
+}

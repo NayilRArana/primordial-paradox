@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b737205a9b527d47e54f60e1db83e602ecc759bb4d3f68a5bcd69c0b373e9961",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:46Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:501e258c9be70b89:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 7\nFIX 1: A replace the brown 3 pixel cluster on the top of its head with white pixels and keep only one brown pixel at the highest centre pixel for the outline\nFIX 2: B change the grey pixels forming its centre beak to the orange brown colour used on its feet and make the beak tip 2 pixels wider\nFIX 3: C insert 2 transparent pixels between its two feet at the bottom centre so the feet read as separate legs instead of one brown blob",
+    "usage": {
+      "completion_tokens": 2111,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1962
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2663
+    }
+  }
+}

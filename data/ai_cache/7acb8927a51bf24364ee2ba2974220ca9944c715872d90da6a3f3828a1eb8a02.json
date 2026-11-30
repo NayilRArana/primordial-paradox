@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7acb8927a51bf24364ee2ba2974220ca9944c715872d90da6a3f3828a1eb8a02",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:37Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:64a4712167f8e657:944 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the orange top and brown hair read clearly against the dark blue.\n2. Darken the outline on the right arm; it vanishes into the blue backdrop.\n3. Remove the stray grey pixels above the head; they read as noise.\n4. Give the hood a two pixel highlight so the head separates from the torso.\n5. Make the feet wider so the sprite stands on the bench line.\n6. Add a two pixel spoon in the raised hand so the spoons identity reads at small size.",
+    "usage": {
+      "completion_tokens": 295,
+      "completion_tokens_details": {
+        "reasoning_tokens": 180
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 594
+    }
+  }
+}

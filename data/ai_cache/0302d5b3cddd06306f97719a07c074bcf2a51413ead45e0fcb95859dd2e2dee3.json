@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0302d5b3cddd06306f97719a07c074bcf2a51413ead45e0fcb95859dd2e2dee3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [quay_bridge_wind] * The wind shoves you back. / * You can't cross yet. / * Deal with Morgan first.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * You can't cross yet. 2. * The bridge won't budge. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 317,
+      "completion_tokens_details": {
+        "reasoning_tokens": 303
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 445
+    }
+  }
+}

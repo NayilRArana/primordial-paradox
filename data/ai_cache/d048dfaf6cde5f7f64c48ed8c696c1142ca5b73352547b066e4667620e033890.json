@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d048dfaf6cde5f7f64c48ed8c696c1142ca5b73352547b066e4667620e033890",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:32Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:62093641c1315208:948 chars>"
+  },
+  "response": {
+    "text": "1. BEST: A, the orange dog pops against the grey coat and dark backdrop.\n2. Add a one pixel dark outline between the right leg and the dog so the two sprites do not merge.\n3. Give the hood a two pixel highlight on top so the head separates from the shoulders.\n4. Darken the outline on the left arm where the grey sleeve vanishes into the blue backdrop.\n5. Make the feet two pixels wider so the walker stands firmly on the ground line.\n6. Add a white highlight pixel to each dog eye to improve readability at small size.",
+    "usage": {
+      "completion_tokens": 365,
+      "completion_tokens_details": {
+        "reasoning_tokens": 240
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 790
+    }
+  }
+}

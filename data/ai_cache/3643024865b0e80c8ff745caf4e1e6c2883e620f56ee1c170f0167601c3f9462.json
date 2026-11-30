@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3643024865b0e80c8ff745caf4e1e6c2883e620f56ee1c170f0167601c3f9462",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cd6752e50fc6d311:1136 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 heard rumours, clean record, filmed\n2. 6 eyes your fists, no more trouble\n3. 2 oat latte, quiet morning\nBEST: 5",
+    "usage": {
+      "completion_tokens": 461,
+      "completion_tokens_details": {
+        "reasoning_tokens": 411
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 762
+    }
+  }
+}

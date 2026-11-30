@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2cde1ce72be2169cd58867a4229515e9767a20d0751868d819d2cc0b7ef06b09",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:52f13af56177fb6e:1580 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about chips. / * He wipes beak on sleeve. / * He swallows his fear.\n2. * You ask for local news. / * He fiddles with his ring. / * He coughs to sound calm.\n3. * You mention the bodies. / * He adjusts his hood. / * He shrugs like a man.\n4. * You ask for chip news. / * He kicks a stray crumb. / * He tries a tough grin.\n5. * You ask about the gulls. / * He straightens coat. / * He whistles off key.",
+    "usage": {
+      "completion_tokens": 541,
+      "completion_tokens_details": {
+        "reasoning_tokens": 404
+      },
+      "prompt_tokens": 417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 958
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f0be8b4ebd754b1fe78a9143a036b98092fdf988fadf4b2a94dd7798a25cf11a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a9932cf0165d6be2:1526 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You step close / * He backs to the mud / * No one speaks here\n2. * You try to talk / * He shakes his head / * His feet sink slow\n3. * You call out / * His detector wails / * The shore goes hush\n4. * You reach out / * He holds up his hands / * The gulls stop crying\n5. * You speak soft / * He turns to flee / * Town holds its breath",
+    "usage": {
+      "completion_tokens": 399,
+      "completion_tokens_details": {
+        "reasoning_tokens": 292
+      },
+      "prompt_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 804
+    }
+  }
+}

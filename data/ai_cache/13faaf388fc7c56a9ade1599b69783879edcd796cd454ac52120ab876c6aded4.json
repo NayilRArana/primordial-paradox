@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "13faaf388fc7c56a9ade1599b69783879edcd796cd454ac52120ab876c6aded4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5bbb57114b70db11:1074 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 most specifically PCSO and dryly funny\n2. 5 classic move-on and paperwork\n3. 2 fits first meeting with a name check\nBEST: 1",
+    "usage": {
+      "completion_tokens": 396,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 697
+    }
+  }
+}

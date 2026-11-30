@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1148489943963922306c725d39c7d9219c7690df65a32697643b6a3477d72b8e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0f0af42f1c503480:1491 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about laser / * He notes it. Silent. / * He says stay put now\n2. * You point at beam / * He logs it. No chat. / * He says eyes forward\n3. * You ask what beam does / * He shrugs. No comment. / * He keeps visor down\n4. * You ask if laser hurts / * He logs it. Cold face. / * He says step back now\n5. * You ask about red dot / * He logs it. No answer. / * He says hands still",
+    "usage": {
+      "completion_tokens": 451,
+      "completion_tokens_details": {
+        "reasoning_tokens": 323
+      },
+      "prompt_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 842
+    }
+  }
+}

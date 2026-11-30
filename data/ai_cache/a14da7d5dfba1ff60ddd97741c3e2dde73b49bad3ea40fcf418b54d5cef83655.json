@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a14da7d5dfba1ff60ddd97741c3e2dde73b49bad3ea40fcf418b54d5cef83655",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:06Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b4c5f88053b25a81:1450 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 5\nSILHOUETTE: 6\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: B face has no visible eye pixels in the beige face rectangle, add two 1 pixel dark brown eyes 4 pixels apart above the small mouth pixel and keep 1 pixel skin gap between them\nFIX 2: C messenger bag strap crossing the teal chest is 1 pixel brown and merges with the brown jacket outline, change the strap to 2 pixel wide beige with 1 pixel dark brown edge on the lower side\nFIX 3: A beige trousers are the same pale beige as the face and bag with no outline between the two legs, add a 1 pixel dark brown vertical line between the legs and along the outer edge of each leg down to the brown shoes",
+    "usage": {
+      "completion_tokens": 1490,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1299
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2050
+    }
+  }
+}

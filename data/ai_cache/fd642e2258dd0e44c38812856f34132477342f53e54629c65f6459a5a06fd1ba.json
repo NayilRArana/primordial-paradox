@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fd642e2258dd0e44c38812856f34132477342f53e54629c65f6459a5a06fd1ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:37:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bfc17e7b056568fa:947 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "B. Main risk: only three distinct body palettes for four heroes \u2014 two share identical clothes colours, and all share one skin/hair palette \u2014 hurting individuality, but it stays within the 8-sprites-per-scanline limit with no extra sprites.",
+    "usage": {
+      "completion_tokens": 516,
+      "completion_tokens_details": {
+        "reasoning_tokens": 455
+      },
+      "prompt_tokens": 258,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 774
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6145dfbec2cab1de9ec0e142d30caa258546bdd078dafe652d283fcdaaef6385",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:53Z",
+  "request": {
+    "image_bytes": 5081,
+    "image_sha256": "e0308c1d14cd9dea1bd8fe610c9cb554b0e53f1e76d06fecdc15a752db5f1364",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ff6634809b24191c:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A replace the pink blobs in the centre of the face with the dark outline colour as two vertical 2 pixel eye strips and a 3 pixel mouth line, keeping pink only for skin\nFIX 2: B change the light grey glove pixels on both sides below the orange belt to the dark outline colour with one light grey highlight pixel on each glove so the hands stop merging into the trousers\nFIX 3: C remove the beige and black 1 pixel checker from the trousers and fill them with solid mid grey plus a 1 pixel dark centre line between the legs, leaving the beige pixels only on the small handbag at the centre of the torso",
+    "usage": {
+      "completion_tokens": 2490,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2304
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3041
+    }
+  }
+}

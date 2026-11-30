@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e673261b7df381aa2cc521411b828c61f6c0de84b7ff73fb204ecf25a2fb7299",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:19Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c7739c6ca83f3c16:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: B recolour the top 2 rows of B face from light grey to NES skin tan and add 2 dark outline pixels for B eyes set 2 pixels apart above the grey beard mass\nFIX 2: A recolour the yellow horizontal stripes on A chest and A sleeves to NES red while keeping the white stripes and change A hair from mid brown to the dark outline colour\nFIX 3: C add a 1 pixel dark outline column between the grey hip bag on the viewer left of C and the grey left trouser leg of C and recolour that bag to NES white",
+    "usage": {
+      "completion_tokens": 2410,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2239
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2961
+    }
+  }
+}

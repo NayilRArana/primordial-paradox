@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "79d9cabf05380f408092d920e98c3c51967767f56edd8affe3406d9e12a1efa3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:53Z",
+  "request": {
+    "image_bytes": 1200,
+    "image_sha256": "ab8d1822e32e47da714b9d2210ea639d8121acb9fbeb2b7543030798ab44598c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a5e453b0bc0996be:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: In frames 1 and 2 replace the single beige mouth bar on the face with two separate black eye pixels at the left and right edges of the beige face and a 2 pixel black mouth below them so the down facing head reads at 1x\nFIX 2: In frames 1 to 6 add a 1 pixel high beige neck row between the bottom of the black hair mass and the orange torso because the black hair and black torso outline currently merge into one blob\nFIX 3: In frames 7 and 8 move the single black eye pixel 1 pixel toward the hair side of the beige face and add a 1 pixel beige nose protrusion on the front edge of the face so the side profile stops reading as a front facing head",
+    "usage": {
+      "completion_tokens": 1024,
+      "completion_tokens_details": {
+        "reasoning_tokens": 817
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1489
+    }
+  }
+}

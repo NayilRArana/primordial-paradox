@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1c672b6b128ca1d10422cfa1072821b007ba8b2a7e09ad8a1c75a175ff001ffe",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:30Z",
+  "request": {
+    "image_bytes": 18509,
+    "image_sha256": "33b127626dc8da185282efe138dccbc083ba71bc6768174cad14918fa13a1aa3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:15588b8c128252bb:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: The white FROZEN text crossing the grey pavement bricks below the WI Lady panel contains a garbled glyph between 9 and 1 and is struck through by the panel border. Delete that floating line and redraw FROZEN in 8x8 white font inside a black status box at the right edge of the middle strip.\nFIX 2: The ZANDER name at the lower left corner of the lower black panel is cut by the left green border and the blue sprite feet sit on the name pixels. Move the name 12 pixels right and 4 pixels up and place the blue sprite on a solid dark blue rectangle behind its feet.\nFIX 3: The WI Lady panel in the middle strip extends past the right edge where its border overlaps the orange and white barrier at the far right, and its MERCY bar is empty black. Resize that panel to end at pixel 248 and align its HP 13 slash 16 text and green bar to the same left margin as HP 20 slash 20 in the lower panel.",
+    "usage": {
+      "completion_tokens": 1642,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1383
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2753
+    }
+  }
+}

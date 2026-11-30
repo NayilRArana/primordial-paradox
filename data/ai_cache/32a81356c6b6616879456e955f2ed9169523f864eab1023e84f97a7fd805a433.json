@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "32a81356c6b6616879456e955f2ed9169523f864eab1023e84f97a7fd805a433",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:57Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cc4faccc4a62210d:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 9\nPALETTE_COHESION: 8\nSILHOUETTE: 9\nOUTLINE: 7\nANIMATION_POTENTIAL: 9\nFIX 1: C, best choice, the raised beer mug in his right hand shows a beige fist with no separation from the white shirt cuff, insert a 1 pixel dark brown outline column between fist and cuff and change the top 3 foam pixels to NES palette white\nFIX 2: B, the saturated green vest front in the centre sprite has 4 brown button pixels that vanish at NES scale, change the buttons to 1 pixel NES palette black squares and add a 1 pixel dark outline along the vest edge beside his raised left arm where the white sleeve merges into the beige hand shape\nFIX 3: A, the pink splotches on the white shirt chest below the grey vest in the left sprite read as exposed skin, replace the 6 pink chest pixels with NES palette white, keep pink only on the face and both hands, and change the grey side hair pixels to dark brown to match the trousers outline",
+    "usage": {
+      "completion_tokens": 1757,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1519
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2315
+    }
+  }
+}

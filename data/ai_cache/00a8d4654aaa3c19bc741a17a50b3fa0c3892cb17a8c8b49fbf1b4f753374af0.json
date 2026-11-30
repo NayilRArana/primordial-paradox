@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "00a8d4654aaa3c19bc741a17a50b3fa0c3892cb17a8c8b49fbf1b4f753374af0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7bc5b1d73fe57eba:1068 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best spare, British tea specificity, clean sentences\n2. 2 clean spare and bun, less specific\n3. 1 good love is apt, but tin line weakens spare\nBEST: 6",
+    "usage": {
+      "completion_tokens": 491,
+      "completion_tokens_details": {
+        "reasoning_tokens": 435
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 793
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3b7521e912f44e37fe50cd4689cd356e1aab5fea162490ebb99355f402e1ec40",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:46:16Z",
+  "request": {
+    "image_bytes": 31401,
+    "image_sha256": "75523c3855322f2268a4a2cdb8d379418ea2681200d6227b214c3ab7f07888c7",
+    "model": "muse-ember-1.0",
+    "prompt": "Top half is BEFORE, bottom half is AFTER, of NES overworld character sprite sheets (16x16 frames at 6x). The AFTER splits the palette: heads use a shared black, skin tone and white row, bodies keep their own colours. Score BEFORE and AFTER 1 to 10 for professional NES quality (readable faces, skin versus hair separation, silhouettes, consistent outline) and name the worst defect. Reply JSON {\"before\":n,\"after\":n,\"worst\":\"short\"}"
+  },
+  "response": {
+    "text": "{\"before\":2,\"after\":7,\"worst\":\"skin and hair same colour, faces unreadable\"}",
+    "usage": {
+      "completion_tokens": 225,
+      "completion_tokens_details": {
+        "reasoning_tokens": 194
+      },
+      "prompt_tokens": 1681,
+      "prompt_tokens_details": {
+        "cached_tokens": 1638
+      },
+      "total_tokens": 1906
+    }
+  }
+}

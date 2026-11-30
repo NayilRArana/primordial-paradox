@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1be6bcf6667789972674d7efd3daff26da4366752995b23371ed3ff0f89686e8",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:12Z",
+  "request": {
+    "image_bytes": 4998,
+    "image_sha256": "6014f8314a4f5998dcf2859c33b1d30e82d106f631d243de823e192061b8ea90",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0605a6e2957e0046:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: A the large cream newspaper on the viewer left covering the torso touches the pale cheek with no dark separation so shift its top right corner 2 pixels left and add a 1 pixel dark outline column down its right edge\nFIX 2: B the small tan rolled paper at the viewer left hand below the grey newspaper is only 2 pixels wide and merges with the dark shorts so widen it to 4 pixels and add a 1 pixel dark outline pixel between it and the shorts\nFIX 3: C the brown messy hair at the top and on the viewer right side uses the same brown as its outline so the hair edge disappears against the dark blue backdrop so recolour the outline pixels around the hair to the darkest brown in the palette and keep the hair fill one shade lighter",
+    "usage": {
+      "completion_tokens": 2260,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2051
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2812
+    }
+  }
+}

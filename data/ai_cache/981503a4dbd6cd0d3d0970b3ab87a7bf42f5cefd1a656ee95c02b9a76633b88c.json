@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "981503a4dbd6cd0d3d0970b3ab87a7bf42f5cefd1a656ee95c02b9a76633b88c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:49Z",
+  "request": {
+    "image_bytes": 19326,
+    "image_sha256": "a1918485fe66b9b080d68c4f8483dbdcb8e26fe70abeb87c6bff91c7c3a77793",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:dba3e17b7d992a37:850 chars>"
+  },
+  "response": {
+    "text": "1. A title screen with a black continue menu over the Primordial Paradox logo, showing one Southampton save slot and two empty slots.\n2. The save slot text is clipped at the right edge, with KO cut off at the border; shorten the format or widen the text box by two tiles.\n3. Slot 1 sits much higher than slots 2 and 3, leaving a large empty gap in the middle; align all three slot rows to a consistent 3-row spacing.\n4. The copyright text at the bottom is overlapped and obscured by the white road shape and car sprite; move the text up or remove the white shape behind it.\n5. The title logo is hidden behind the menu box, with the middle of PARADOX blacked out; raise the logo or shrink the menu box so the full title stays readable.",
+    "usage": {
+      "completion_tokens": 285,
+      "completion_tokens_details": {
+        "reasoning_tokens": 104
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1259
+    }
+  }
+}

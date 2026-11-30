@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "23b22425fa96dd339b8768f6829d2c045292914a77591235539a0ce716de7f59",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d03412c981cd619:1144 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best for the nervous human habit and dry British small talk\n2. 6 clear scared dog and handler with a whistling cover\n3. 2 good collar tug, though blunter\nBEST: 5",
+    "usage": {
+      "completion_tokens": 405,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 311,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 716
+    }
+  }
+}

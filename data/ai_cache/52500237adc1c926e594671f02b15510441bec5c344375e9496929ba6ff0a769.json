@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "52500237adc1c926e594671f02b15510441bec5c344375e9496929ba6ff0a769",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:21Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:873792cd7bd099d7:1352 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 7\nFIX 1: In sprite B, replace the solid dark brown pixels covering the torso and both legs with light grey pixels so the fill separates from the brown outline against the dark blue backdrop\nFIX 2: In sprite C, replace the yellow pixels forming the lower guitar body with the same bright blue pixels used for sprite A cape trim, and keep only the dark brown pixels for the guitar strings and sound hole\nFIX 3: In sprite B, replace the pink pixel cluster centred below the blue hat crown with skin tone pixels and add two black eye pixels one pixel apart so the head reads as a face instead of a blank brown blob",
+    "usage": {
+      "completion_tokens": 1045,
+      "completion_tokens_details": {
+        "reasoning_tokens": 868
+      },
+      "prompt_tokens": 542,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1587
+    }
+  }
+}

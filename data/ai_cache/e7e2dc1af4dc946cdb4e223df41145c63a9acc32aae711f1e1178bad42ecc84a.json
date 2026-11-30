@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e7e2dc1af4dc946cdb4e223df41145c63a9acc32aae711f1e1178bad42ecc84a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:078a1e62c425df5b:862 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 kerb, dry, complete\n2. 1 maps reroute, tarmac gag\n3. 4 bell and wet tarmac clean\nBEST: 3",
+    "usage": {
+      "completion_tokens": 325,
+      "completion_tokens_details": {
+        "reasoning_tokens": 277
+      },
+      "prompt_tokens": 244,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 569
+    }
+  }
+}

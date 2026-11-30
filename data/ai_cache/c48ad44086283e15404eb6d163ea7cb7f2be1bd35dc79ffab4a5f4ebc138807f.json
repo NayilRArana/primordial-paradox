@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c48ad44086283e15404eb6d163ea7cb7f2be1bd35dc79ffab4a5f4ebc138807f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:24887d50e3a2a974:1006 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most local and specific\n2. 4 clean and characterful\n3. 1 dry season humour\nBEST: 3",
+    "usage": {
+      "completion_tokens": 573,
+      "completion_tokens_details": {
+        "reasoning_tokens": 533
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 872
+    }
+  }
+}

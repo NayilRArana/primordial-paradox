@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5b62c5d340ea31b91a832b6ca3e176c5eeed4ef1abf96d9ca8bfd4624840f76d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c24207ae84a26e23:1030 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific to a mudlark whilst still terrified and quiet\n2. 6 driest humour, with the backing-away made clear\n3. 3 hands up and gulls stopping convey terror and a town going quiet\nBEST: 4",
+    "usage": {
+      "completion_tokens": 335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 270
+      },
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 621
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "28e2c756a0b6ac0281cb649388ded6679ce3b429496e66fd02ed8fe405427004",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:11Z",
+  "request": {
+    "image_bytes": 20408,
+    "image_sha256": "24fb2245a1f3af62cc27b90de71c412da9b389170f478603d2b96c5bb2359df9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cdb09d3747555b05:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the HEAT text at the top right corner down 16 pixels so its white 8x8 letters sit fully on the cream wall below the red roof instead of overlapping red roof tiles and the black block above the T\nFIX 2: Delete the sliced white letter fragments visible down the extreme left edge at x0 to x8 from top to bottom, as they are clipped text outside the 256 pixel playfield and read as rendering errors\nFIX 3: Shift the bright blue bench on the right edge immediately above the dialogue box left by 32 pixels so it is fully inside the frame, and change the scattered dark grey 16 pixel square patches across the centre pavement, including the one directly behind the central blue figure, to the pavement grey with one darker dot so they stop reading as holes",
+    "usage": {
+      "completion_tokens": 1224,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1013
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2333
+    }
+  }
+}

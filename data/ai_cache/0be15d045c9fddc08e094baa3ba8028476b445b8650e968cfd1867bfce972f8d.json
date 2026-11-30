@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0be15d045c9fddc08e094baa3ba8028476b445b8650e968cfd1867bfce972f8d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:59Z",
+  "request": {
+    "image_bytes": 2715,
+    "image_sha256": "9e7038de06a7b5d7e08ecbb64facbca92ed19252166366345966f149b557984a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nTILE_REPETITION: 4\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 2\nFIX 1: Replace the solid orange band across the top centre above the grey wall with light grey and pale grey Southampton sky colours from the NES palette so the sky matches the grey wall below and the deadpan tone\nFIX 2: Thicken the left ship mast from single white pixel vertical lines to a 2 pixel wide dark outline mast with a solid dark sail block so the mast reads against the orange and grey background\nFIX 3: Replace the single pixel dark plank marks running diagonally down the centre quay walkway with 2 pixel wide dark grey planks spaced 4 pixels apart so the walkable pier surface separates from the boat sprites",
+    "usage": {
+      "completion_tokens": 778,
+      "completion_tokens_details": {
+        "reasoning_tokens": 593
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1207
+    }
+  }
+}

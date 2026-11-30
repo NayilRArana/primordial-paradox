@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "109be2f23256871ef36a0b7547a80a93674311c868e9a0ba4d8846d89e483895",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5cfdaeae7875015b:1042 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 jokes about weather\n2. 1 laughs too loudly\n3. 4 says he is fine\nBEST: 3",
+    "usage": {
+      "completion_tokens": 549,
+      "completion_tokens_details": {
+        "reasoning_tokens": 510
+      },
+      "prompt_tokens": 285,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 834
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9f106d59a48fc2b6700a936676afdb022858c509e0d33ad76acb3703852b16fe",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:07Z",
+  "request": {
+    "image_bytes": 1216,
+    "image_sha256": "77f30fc97ec6338108a4c2f9ae1baf4d5ff0f5e042cad1771db7f694e8df8818",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:27cfad40d20b6455:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: Remove the two black eye pixels and the black mouth pixel from the beige face on sprites five through eight and replace that face area with the blue back of the head and white hat continuing down so up and side frames stop reading as front facing down frames\nFIX 2: Change the white chest and belly pixel cluster on sprite one and sprite three into solid blue jacket with one white belt pixel row because the current white blob merges with the white sailor hat and breaks the body silhouette at 1x size\nFIX 3: Add a one pixel black outline along the top and left edge of the white hat on sprite six and sprite eight where the white pixels sit directly on the medium grey background with no dark separation pixel row",
+    "usage": {
+      "completion_tokens": 1330,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1133
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1795
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8f5dd122ec13025a1becc67ee369c41f4ec27988bd7424e53efe3b211c59c1f3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Builders Tea' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Milk, sugar, and mild judgement.\n2. Strong brew. Sorts you right out.\n3. Warm strong tea fixes everything\n4. Two sugars. Hangover gone. No debate.\n5. Proper builder fuel. Cures your head.\n6. Two sugars. No discussion.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Two sugars. Hangover gone. No debate.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 221,
+      "completion_tokens_details": {
+        "reasoning_tokens": 197
+      },
+      "prompt_tokens": 121,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 342
+    }
+  }
+}

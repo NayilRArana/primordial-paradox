@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "35680355d6012ded91bab1003d7337d7e31813bb04d319523dfc293cc20e0738",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Dad's Good Knife' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Shiny. Sharp. Slightly disappointed.\n2. Steel, wood, and thirty years of being the good one.\n3. Firm grip. Firmer disapproval.\n4. Thirty years of chores in one blade.\n5. Pointy. Passive aggressive. Very Dad.\n6. Judges you silently. Cuts cleanly.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Dad's silent judgement is the core trait, and it cuts cleanly without extra fluff.\n\nBEST: 6",
+    "usage": {
+      "completion_tokens": 186,
+      "completion_tokens_details": {
+        "reasoning_tokens": 152
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 319
+    }
+  }
+}

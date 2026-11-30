@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6fda30deb6051d1e647e7b5c397e8cec41edba148b8cadf04e334d777eac82de",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b9c7da3051eea677:1575 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He notes your dirty boots. / * Salt stays in fist. / * He heard of town fights.\n2. * He guards his hot fryer. / * He wants no more trouble. / * He fears cooked fingers.\n3. * He keeps till well shut. / * Heard you hit the busker. / * He fears a messy scene.\n4. * He stares at your hard eyes. / * He wants a calm shift. / * He fears burnt chips too.\n5. * He grips a warm chip scoop. / * He heard about mad crowds. / * He fears plain dry chips.",
+    "usage": {
+      "completion_tokens": 652,
+      "completion_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "prompt_tokens": 406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1058
+    }
+  }
+}

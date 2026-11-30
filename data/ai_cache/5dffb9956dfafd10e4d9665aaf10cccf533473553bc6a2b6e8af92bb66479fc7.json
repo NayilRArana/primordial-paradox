@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "5dffb9956dfafd10e4d9665aaf10cccf533473553bc6a2b6e8af92bb66479fc7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bc9b9c951c6899c5:888 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:007765b4d1ee04dd:1250 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "* **Event and credit.** Meta Global AI Developer Hackathon 2026, Muse Ember scope. The Muse Ember credit is 10 USD (stated by the project owner; not recorded in the repo).\n\n* **Window.** Work in this history starts on 2026-11-28. Earlier Muse Ember edits tagged 2026-11-25 and 2026-11-26 (balance, TALK and dialogue changes with `.bak-20261125-ember` and `.bak-20261126-ember2` backups, described in `knowledge/ember_sweep_2026-11-25/CHANGES.md`) are inside the first commit, which is the baseline tree.\n\n* **How to review.** The first commit (`7ad37c6`) is the baseline. The next commits are one per lane: ai-cache, credits, tests-tools, police, saves, calm-world-pedestrians, morality-equipment-gun, patterns, dialogue, other, and gitignore and housekeeping. Review with `git diff 7ad37c6..HEAD` or one commit at a time. Commit author dates are all 2026-11-30, so they record when the history was assembled, not when each edit was made.\n\n* **Plan and logs.** The plan is `knowledge/POLISH-PLAN-2026-11-28.md`. Each lane's Muse Ember calls, with what was adopted and rejected, are in `knowledge/polish_ember_log_*.md`. Node routing is `knowledge/NODE-ROUTING-2026-11-30.md`; credits and models are in `data/credits.json` and `knowledge/MODELS-USED.md`.",
+    "usage": {
+      "completion_tokens": 708,
+      "completion_tokens_details": {
+        "reasoning_tokens": 348
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 1266
+    }
+  }
+}

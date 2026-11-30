@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7f8954051c7e6d5e29e6e56616a869d80d314b56c9647502ff040067570b94ee",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f4f8ead5ebb3e31c:1243 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 * You lower your hands. / * He exhales with relief. / * He stands well back.\n2 * You step back a bit. / * He nods like a colleague. / * His radio still crackles.\n3 * You keep hands visible. / * He smiles, professionally. / * He does not come closer.\n4 * You offer no threat. / * He relaxes for one second. / * You both stay calm.\n5 * You sigh and step away. / * He nods, quite grateful. / * His whistle stays put.",
+    "usage": {
+      "completion_tokens": 734,
+      "completion_tokens_details": {
+        "reasoning_tokens": 609
+      },
+      "prompt_tokens": 319,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1053
+    }
+  }
+}

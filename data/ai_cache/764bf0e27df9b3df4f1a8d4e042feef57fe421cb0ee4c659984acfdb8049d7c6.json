@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "764bf0e27df9b3df4f1a8d4e042feef57fe421cb0ee4c659984acfdb8049d7c6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:16Z",
+  "request": {
+    "image_bytes": 1748,
+    "image_sha256": "04479fc29a41a250f55df1b5097496355cd22562d5e740d30873bb960f4d237d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ecb0527eec1da280:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 5\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In frames 1 to 4 the white chest pixels use a fourth sprite colour beyond black hair, skin tone, and blue, so remap the white chest and sleeve pixels in the front view to the pale blue already used for the shirt trim\nFIX 2: In the rear view frames 6 to 9 the bottom row of black hair pixels touches the black pant pixels directly, so insert a 1 pixel horizontal gap of the grey backdrop between hair and blue shirt and shorten the hair by 1 pixel at the centre\nFIX 3: In the side view frames 13 to 16 the leading shoe is a single black pixel at the same height as the trailing shoe, so move the leading shoe 2 pixels forward and 1 pixel down and recolour it with the blue used on the sleeve",
+    "usage": {
+      "completion_tokens": 1199,
+      "completion_tokens_details": {
+        "reasoning_tokens": 983
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1745
+    }
+  }
+}

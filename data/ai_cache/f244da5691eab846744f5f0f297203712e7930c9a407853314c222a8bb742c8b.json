@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f244da5691eab846744f5f0f297203712e7930c9a407853314c222a8bb742c8b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5dec264690813564:1141 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best matches hiding fear with nervous laugh\n2. 3 pale, squeaky, tote shield is specific and funny\n3. 2 Highfield reference is Southampton-specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 486,
+      "completion_tokens_details": {
+        "reasoning_tokens": 433
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 787
+    }
+  }
+}

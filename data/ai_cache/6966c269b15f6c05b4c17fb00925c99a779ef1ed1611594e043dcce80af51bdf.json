@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6966c269b15f6c05b4c17fb00925c99a779ef1ed1611594e043dcce80af51bdf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:db85f9509f72afd6:3415 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Windows only.\" UNSUPPORTED\n2. \"You need GameMaker LTS2026 installed and signed in once.\" UNSUPPORTED\n3. \"The author uses runtime 2026.0.0.23.\" OK-CITED\n4. \"Command line builds need the IDE's licence.\" OK-CITED\n5. \"python -m venv .venv\" UNSUPPORTED\n6. \".venv\\Scripts\\python -m pip install -r tools\\requirements.txt\" CONTRADICTED\n7. \"python tools/check_data.py\" CONTRADICTED\n8. \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/run.ps1\" CONTRADICTED\n9. \"tools/run.ps1 checks the data, regenerates the project files, and builds with Igor. It then launches the game.\" CONTRADICTED\n10. \"-Compile builds only\" CONTRADICTED\n11. \"-SkipChecks skips the Python gates\" CONTRADICTED\n12. \"-NoBridge does not start the TALK bridge\" CONTRADICTED\n13. \"Exit codes are 0 built, 1 a check failed, 2 GameMaker or the licence is missing, and 3 Igor failed.\" UNSUPPORTED\n14. \"A WebAssembly build is tools/build_web.py.\" UNSUPPORTED\n15. \"Offline play needs no key.\" UNSUPPORTED\n16. \"Set PP_AI_BACKEND=mock for the tooling.\" UNSUPPORTED\n17. \"Set PP_AI_MODE=replay so TALK serves recorded answers from data/ai_cache.\" UNSUPPORTED\n18. \"Live calls read keys from environment variables. Use MODEL_API_KEY or META_API_KEY for Meta, and GEMINI_API_KEY for Gemini.\" UNSUPPORTED\n19. \"Never put a key in a file.\" UNSUPPORTED\n20. \"Regenerate generated data with the lane scripts.\" UNSUPPORTED\n21. \"run python tools/gen_percy_patterns.py\" CONTRADICTED\n22. \"run python tools/sync_data.py\" CONTRADICTED\n23. \"Run python -m pytest tests -q for the suite.\" UNSUPPORTED\n24. \"run python tools/run_tests.py to use Pine\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 2500,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2038
+      },
+      "prompt_tokens": 1029,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3529
+    }
+  }
+}

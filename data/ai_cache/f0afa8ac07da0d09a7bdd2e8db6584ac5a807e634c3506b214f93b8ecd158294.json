@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f0afa8ac07da0d09a7bdd2e8db6584ac5a807e634c3506b214f93b8ecd158294",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:50Z",
+  "request": {
+    "image_bytes": 447228,
+    "image_sha256": "7be10f7a2800ffec18802b188d6814bf0d4242d985bc145fa3dd6a96a403d71a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d38d8db20a0d5046:1364 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Shift the blue HEAT walker sprite in the top middle frame 24 pixels right and 8 pixels down so it stops covering the last two white pixels of the HEAT word, then redraw HEAT in NES black with a 1 pixel white outline\nFIX 2: In the bottom middle frame change the 2 pixel dark slate speckles scattered across the empty grey cobble foreground to the lighter cobble grey for at least half of them, leaving only the NPC shadow tile south of the shop door as a marker\nFIX 3: In the top left frame replace the saturated blue water pixels under the brown and yellow crates with NES palette dark blue and reduce white sparkle pixels to one per 16 pixel row so the crate edges read against the quay wall",
+    "usage": {
+      "completion_tokens": 1073,
+      "completion_tokens_details": {
+        "reasoning_tokens": 873
+      },
+      "prompt_tokens": 1486,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2559
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "17699e65812fc6cd5d868667fada7ac100dbe05c31421b7c627fb3413262be77",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:385ac0943f8aca66:901 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 thumps treat bag, specific and dry\n2. 3 polite biscuit refusal, very British\n3. 2 puddle and Staffie shake dry\nBEST: 1",
+    "usage": {
+      "completion_tokens": 451,
+      "completion_tokens_details": {
+        "reasoning_tokens": 400
+      },
+      "prompt_tokens": 256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 707
+    }
+  }
+}

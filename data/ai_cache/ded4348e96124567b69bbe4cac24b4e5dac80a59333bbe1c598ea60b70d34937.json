@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ded4348e96124567b69bbe4cac24b4e5dac80a59333bbe1c598ea60b70d34937",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3b8174ff63e6ace6:877 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most hen-specific\n2. 4 sashes and bride cake fit\n3. 1 chippy is nicely British\nBEST: 3",
+    "usage": {
+      "completion_tokens": 687,
+      "completion_tokens_details": {
+        "reasoning_tokens": 644
+      },
+      "prompt_tokens": 247,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 934
+    }
+  }
+}

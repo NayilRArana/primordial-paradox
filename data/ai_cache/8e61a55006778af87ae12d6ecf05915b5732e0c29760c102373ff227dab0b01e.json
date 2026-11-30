@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8e61a55006778af87ae12d6ecf05915b5732e0c29760c102373ff227dab0b01e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:34Z",
+  "request": {
+    "image_bytes": 21031,
+    "image_sha256": "3e02b91493952e79f48aa2406b79db4b4eae5300db1a076e139bd67fdb1bf26b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6ba83549b33a3640:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Move the white text reading 9 AFRAID underneath the WI Lady HP box down 8 pixels and left 16 pixels so the full line sits on the grey pavement tiles instead of being covered by the bottom edge of that box\nFIX 2: Move the ZANDER name label at the lower left of the black battle panel up 8 pixels and right 4 pixels so its bottom row of 8x8 font pixels clears the green panel border and is fully inside the panel\nFIX 3: Replace the pink and purple dithered sky rows above the red and blue roofs with a solid dark blue NES palette backdrop in the top 32 pixel rows so the WI Lady sprite and the ZANDERS TURN box sit on the required battle backdrop",
+    "usage": {
+      "completion_tokens": 1179,
+      "completion_tokens_details": {
+        "reasoning_tokens": 977
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2290
+    }
+  }
+}

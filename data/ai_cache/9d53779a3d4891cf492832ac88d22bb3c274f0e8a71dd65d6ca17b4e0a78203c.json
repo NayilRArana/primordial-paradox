@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9d53779a3d4891cf492832ac88d22bb3c274f0e8a71dd65d6ca17b4e0a78203c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:57Z",
+  "request": {
+    "image_bytes": 1217,
+    "image_sha256": "9324844bef9f698aa4faf78969e2a92369ec1bae750c458a2db726b94936954b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:480ee8fa6bcceb84:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: In frames 3 and 4 the black hair mass drops to chin level and erases the face, so cut the bottom 4 pixel rows of hair in those frames and restore an 8 pixel wide skin rectangle with 2 black eye pixels\nFIX 2: In every frame the white trouser legs and black feet sit in identical columns, so in frames 2, 4, 6 and 8 shift the left foot 2 pixels left and the right foot 2 pixels right and add 1 black pixel notch between the legs\nFIX 3: The white staff pole beside the first sprite is a 2 pixel wide white line on the grey backdrop with no dark separation, so add 1 black outline pixel on each side of the pole and widen its top head to 6 pixels",
+    "usage": {
+      "completion_tokens": 1120,
+      "completion_tokens_details": {
+        "reasoning_tokens": 905
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1585
+    }
+  }
+}

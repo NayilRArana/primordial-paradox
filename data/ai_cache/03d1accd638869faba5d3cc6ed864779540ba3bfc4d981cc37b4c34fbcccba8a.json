@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "03d1accd638869faba5d3cc6ed864779540ba3bfc4d981cc37b4c34fbcccba8a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4e8a593d866da7c0:1045 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 clean whole sentences, truncheon is specific\n2. 4 quiet word and late tea are dry and fitting\n3. 3 name and road and guidance notes are specific\nBEST: 2",
+    "usage": {
+      "completion_tokens": 525,
+      "completion_tokens_details": {
+        "reasoning_tokens": 470
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 813
+    }
+  }
+}

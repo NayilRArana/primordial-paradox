@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2d594f6f548e57197d7362ef55fdb2f11a70ea782f6fb53fd4d652c22be4d271",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:10Z",
+  "request": {
+    "image_bytes": 2443,
+    "image_sha256": "3cd31ef7c414a41114ad2fd6dfa791cea581051b5af9a26cc594d77fc2731083",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist auditing one overworld room of a retro RPG. Reply as a plain text numbered list of at most 6 lines, no markdown: each line names a location, the flaw (stray tiles, mismatched seams, flat or noisy tiles, ugly or unreadable props), and severity 1 to 5 by visibility. Final line: OVERALL score 1 to 10."
+  },
+  "response": {
+    "text": "1. Top wall siding, flat repetitive horizontal tiles with no variation, severity 4\n2. Clock above door, ugly unreadable prop at NES resolution, severity 3\n3. Left and right windows, noisy black stray tiles breaking the blue panes, severity 5\n4. Center door frame, mismatched seams where white trim meets grey wall and floor, severity 3\n5. Wooden floor, noisy dense plank tiling overwhelming the room and flattening crates, bench, and ladder props, severity 4\n6. OVERALL score 4",
+    "usage": {
+      "completion_tokens": 370,
+      "completion_tokens_details": {
+        "reasoning_tokens": 248
+      },
+      "prompt_tokens": 184,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 554
+    }
+  }
+}

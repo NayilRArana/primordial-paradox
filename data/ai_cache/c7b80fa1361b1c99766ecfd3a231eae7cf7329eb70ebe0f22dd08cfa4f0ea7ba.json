@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c7b80fa1361b1c99766ecfd3a231eae7cf7329eb70ebe0f22dd08cfa4f0ea7ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c7f81cf89ec1dbf6:1899 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Music runs at 140 BPM with a 60 frames per second clock, so one beat is 26 frames, one bar is 103 frames, and the bass kicks on frames 1 and 53 of every bar.\n2. Bullet spawns land on beat 1 and beat 3, marker speed rises from 2.0 in phase 1 to 2.8 in phase 2 to 3.6 in phase 3, and each spawn plays square click 28, noise hat 12, and a marker squeak pitched up 2 semitones per phase.\n3. \"You reap what I sowed.\"\n4. \"Your father eats you.\"\n5. \"Harvest time, Konrad.\"\n6. \"I am your yesterday.\"\n7. \"Time cuts every throat.\"\n8. \"End me. Become me.\"",
+    "usage": {
+      "completion_tokens": 679,
+      "completion_tokens_details": {
+        "reasoning_tokens": 496
+      },
+      "prompt_tokens": 494,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1173
+    }
+  }
+}

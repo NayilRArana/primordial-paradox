@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "38a6a591fb40af8fcc7230afad01b953058f715e7f7524d5b204989cfad9419f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:45Z",
+  "request": {
+    "image_bytes": 21587,
+    "image_sha256": "198e245c7e5063e1d7990ad49efd020c7209998c66f4e64c97fa5459129d5eda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:476be45dfff09323:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Remove the 1 pixel high grey line crossing the centre of Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms and repaint the white glyph pixels it erased in that middle row of each 8x8 character\nFIX 2: Move the HEAT label at the top centre down one full 8 pixel tile row so the whole height of its white letters sits on the blue bar instead of being sliced by the top edge of the QUAY SIDE ODDITIES box\nFIX 3: Move the small v scroll arrow beside the 10 price for Mystery Mushrooms 16 pixels left and drop it to the same 8 pixel baseline as the other item names so it no longer touches the 0 or the right border",
+    "usage": {
+      "completion_tokens": 1053,
+      "completion_tokens_details": {
+        "reasoning_tokens": 845
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2164
+    }
+  }
+}

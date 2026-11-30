@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "20969b759867c9f02ce09e7178c04d71d4bdfdcb2502f20a9dd3a61c8d5c15a2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:47:50Z",
+  "request": {
+    "image_bytes": 2443,
+    "image_sha256": "3cd31ef7c414a41114ad2fd6dfa791cea581051b5af9a26cc594d77fc2731083",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nTILE_REPETITION: 3\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 4\nFIX 1: In the left window change the five black 8x8 blocks in the upper row to dark blue grey and delete the white single pixels inside them so the glass reads as one surface\nFIX 2: In the wooden floor below the bottom centre platform remove the dark horizontal line on every second plank and fill those rows with the mid brown wood colour to cut the moire across the walkable area\nFIX 3: On the right hand crate frame at the bottom right recolour the two vertical light brown bars to the mid brown of the bottom centre platform and add a 1 pixel dark outline on their outer edges so they separate from the floor planks",
+    "usage": {
+      "completion_tokens": 1278,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1089
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1707
+    }
+  }
+}

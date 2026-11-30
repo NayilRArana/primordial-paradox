@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b284c1ce00e84a3cf2a046ddb943f69541668928f34fdd8ef3f689074cd8f52a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:29Z",
+  "request": {
+    "image_bytes": 20745,
+    "image_sha256": "41efe3f0e32529756be273e14997068e99b7d9455a61955d1d3c6c4eef93c1f0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e4053167e2d49a09:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Delete or move the white 9 1 FROZEN string running across the grey pavement beneath the WI Lady HP box, as its left glyphs are covered by that box and its right end runs off the playfield edge, and re render it in white on black inside the lower panel\nFIX 2: Replace the magenta and purple dithered sky tiles in the upper right corner above the orange quay buildings with flat NES grey and dark blue tiles for an overcast Southampton sky and cut that area to 4 colours per 16x16 attribute cell\nFIX 3: Add a 1 pixel dark outline around the cyan ZANDER sprite in the lower left party panel and shift the ZANDER name 4 pixels right so the initial Z no longer touches the panel border",
+    "usage": {
+      "completion_tokens": 1213,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1005
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2324
+    }
+  }
+}

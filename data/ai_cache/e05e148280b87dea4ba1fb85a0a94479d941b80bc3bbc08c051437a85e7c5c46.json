@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e05e148280b87dea4ba1fb85a0a94479d941b80bc3bbc08c051437a85e7c5c46",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:afeaa069bda03055:848 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 mop sword, landlord-specific combat\n2. 5 last orders, dry British pub\n3. 1 bars door, kicked out on first meeting\nBEST: 3",
+    "usage": {
+      "completion_tokens": 315,
+      "completion_tokens_details": {
+        "reasoning_tokens": 266
+      },
+      "prompt_tokens": 240,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 555
+    }
+  }
+}

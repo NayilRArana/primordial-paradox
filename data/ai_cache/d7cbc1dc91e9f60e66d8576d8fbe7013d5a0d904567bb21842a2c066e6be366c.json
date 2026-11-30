@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d7cbc1dc91e9f60e66d8576d8fbe7013d5a0d904567bb21842a2c066e6be366c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0e141db6f02c23be:1541 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Local in Southampton coat. / * Wants gossip and chips. / * Fears cold chips and rain.\n2. * Kind local by old quay. / * Wants bus time and news. / * Fears empty buses daily.\n3. * Friendly man knows ferry. / * Wants local news and chat. / * Fears quiet streets late.\n4. * Born in Southampton proper. / * Wants warm tea and tales. / * Fears rain before ferry.\n5. * Quiet local sips his tea. / * Wants ferry news and tea. / * Fears still buses at nine.",
+    "usage": {
+      "completion_tokens": 1249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1111
+      },
+      "prompt_tokens": 400,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1649
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d71b6a5dc43e5fb422b23a5a8b29a7090ec4d885753f6a736fb5d65bb9d2909b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:35Z",
+  "request": {
+    "image_bytes": 9677,
+    "image_sha256": "0cd4111eae52d01450b595b1bbd3acee9fa5066e1d4997344d7489fe54a87b45",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a6e082b94af6bef:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 7\nFIX 1: Recolour the bottom 2 pixel rows of the third window from the top on the left brick building from light blue to dark blue grey and add a 1 pixel white highlight to its top left pane so the glass separates from the orange brick\nFIX 2: Replace the small teal pixel detail on the right grey pavement slab third from the top with a 4 by 4 pixel dark grey drain matching the pavement shading to remove the stray teal colour\nFIX 3: Paint a 2 pixel wide dark grey border along both long edges of the central grey road where it meets the pavements replacing the current 1 pixel white line to clarify the walkable road edge",
+    "usage": {
+      "completion_tokens": 1290,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1095
+      },
+      "prompt_tokens": 492,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1782
+    }
+  }
+}

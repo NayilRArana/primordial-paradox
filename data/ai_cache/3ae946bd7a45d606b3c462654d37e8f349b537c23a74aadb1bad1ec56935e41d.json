@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3ae946bd7a45d606b3c462654d37e8f349b537c23a74aadb1bad1ec56935e41d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:19Z",
+  "request": {
+    "image_bytes": 21194,
+    "image_sha256": "c6719fe87a8edb658ab678718ab41095aecb682928bdc9871b430585a366bc25",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a66b68cc0e52f994:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 3\nCOMPOSITION: 4\nFIX 1: Move the WI Lady black status box 24 pixels right and 16 pixels down so its lower edge clears the white 9 1 FROZEN pavement text and no longer covers the right side of the WI Lady sprite near her grey coat\nFIX 2: Shift the blue ZANDER sprite and the ZANDER name label 6 pixels right inside the lower black panel so the first letter Z is fully inside the green border instead of being clipped at the left edge\nFIX 3: Replace the magenta pink and purple sky bands above the red roof house on the left and the orange black ship funnels on the right with the flat dark blue battle backdrop and restrict the WI Lady sprite to grey hair, skin tone and grey coat plus one black outline, removing the orange stripe across her torso",
+    "usage": {
+      "completion_tokens": 1382,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1172
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2492
+    }
+  }
+}

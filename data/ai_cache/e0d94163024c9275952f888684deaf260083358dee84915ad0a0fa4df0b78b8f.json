@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e0d94163024c9275952f888684deaf260083358dee84915ad0a0fa4df0b78b8f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:81fd3d6df801d981:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 Staffie and walkies specific, full sentences\n2. 2 begs to keep walking, shop bell gone quiet\n3. 5 slips away, knows grim name, lights dim\nBEST: 3",
+    "usage": {
+      "completion_tokens": 599,
+      "completion_tokens_details": {
+        "reasoning_tokens": 542
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 899
+    }
+  }
+}

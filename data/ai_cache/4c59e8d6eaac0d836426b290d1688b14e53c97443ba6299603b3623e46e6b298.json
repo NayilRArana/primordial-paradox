@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4c59e8d6eaac0d836426b290d1688b14e53c97443ba6299603b3623e46e6b298",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:54Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:038d9b2043974a06:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: A the white placard in her raised hand on the left side of the image has a pale grey centre blob that reads as a smudge at battle size, replace the central 2 by 2 pale grey pixels with dark brown outline pixels to make a solid dark mark on the placard\nFIX 2: B the grey diagonal sash across her salmon dress has no dark edge on its lower side where it crosses the torso, add a 1 pixel wide dark brown line along the lower edge of the sash from her right shoulder to her left hip to separate the sash from the dress\nFIX 3: C the pale pink sash across her bright pink dress from her right shoulder to her left hip is the same tone as her face skin and disappears over the chest, recolour the sash pixels on the torso to the salmon red used for A trousers so the diagonal is visible against the dress and polka dots",
+    "usage": {
+      "completion_tokens": 2924,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2688
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3475
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3a439f778622a3b198f7bc22c4c8158b25a49fa5c55034892ca6c0b643cbdcfc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 19063,
+    "image_sha256": "736159f8e260c096aa02d9cf945feb29f52999be0a202964b0e8e5f85f72488d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2ebaab8985ca8062:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 2\nFIX 1: Replace the ghosted dotted HP 20 20 lettering on the right side of the lower battle panel with solid white 8x8 font pixels on solid black, deleting the white checker dither between every letter.\nFIX 2: Shift the ZANDER name label at the lower left corner right by 16 pixels so the clipped Z on the panel edge sits fully on black inside the green and white border.\nFIX 3: In the upper right pink building, replace the black pink orange and blue checker dither with solid pink brick pixels and one dark outline colour, reducing each 16x16 attribute cell to three colours total.",
+    "usage": {
+      "completion_tokens": 1068,
+      "completion_tokens_details": {
+        "reasoning_tokens": 889
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2176
+    }
+  }
+}

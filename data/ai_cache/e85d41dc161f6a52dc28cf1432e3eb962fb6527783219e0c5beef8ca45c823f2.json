@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e85d41dc161f6a52dc28cf1432e3eb962fb6527783219e0c5beef8ca45c823f2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a4296c84ccbf04a2:1477 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask for chips. / * He slides them over. / * Vinegar bites back.\n2. * You ask what's fresh. / * He points at fryer. / * Grease pops like rain.\n3. * You ask for salt. / * He adds more salt. / * Radio plays the hits.\n4. * You ask the price. / * He says cash only. / * Gull eyes your chips.\n5. * You say no curry. / * He looks quite hurt. / * It rains on queue.",
+    "usage": {
+      "completion_tokens": 475,
+      "completion_tokens_details": {
+        "reasoning_tokens": 355
+      },
+      "prompt_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 866
+    }
+  }
+}

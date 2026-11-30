@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5eb055a373f6f9d5b23d49e79eebdf1a6cfd5e1044f3c59b2627a0e2af9c90f2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:40Z",
+  "request": {
+    "image_bytes": 21127,
+    "image_sha256": "91899d4da6b5a7ee9c073b6600b86163cd8036384a65cbda2b43c6b332fe42b3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8659e98f80012fef:854 chars>"
+  },
+  "response": {
+    "text": "1. A JRPG battle screen in Southampton where Zander faces a WI Lady enemy during Zander's turn with fight, talk, item, power and spare commands visible.\n2. The white FROZEN status text is clipped and obscured behind the enemy HP box and has low contrast against the pale pavement; move it below the box or add a black shadow.\n3. The enemy, Zander and menu boxes use inconsistent bright green borders that clash with the pink and purple sunset palette; use one neutral white or grey border colour throughout.\n4. The Lady sprite is too small and centred against the large house and ship background, with her feet floating on the pavement line; scale her up one NES row and align her feet to the ground tiles.\n5. The bottom party box has wasted black space and the Zander name is clipped at the left edge; inset the name by four pixels and centre the HP and WILL bars in that panel.",
+    "usage": {
+      "completion_tokens": 436,
+      "completion_tokens_details": {
+        "reasoning_tokens": 237
+      },
+      "prompt_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1412
+    }
+  }
+}

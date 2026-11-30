@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1238fed50fdc195ce3e5df48a2b0ee2f57c9a96c3472e571bb4cb07695a3769a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:56Z",
+  "request": {
+    "image_bytes": 1217,
+    "image_sha256": "9324844bef9f698aa4faf78969e2a92369ec1bae750c458a2db726b94936954b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b297aaf1e4e803d4:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 5\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: In frame 1 the pale hand pixels at the right edge of the white shirt vanish against the white staff so recolour those 2 hand pixels to the black outline colour\nFIX 2: In frames 3 and 4 the solid black hair block has zero separation from the white collar so change the bottom centre 2 hair pixels to the dark grey palette colour\nFIX 3: In frame 5 the white staff has no dark outline on its left column so add a 1 pixel wide black column along its left edge in all 6 frames",
+    "usage": {
+      "completion_tokens": 1121,
+      "completion_tokens_details": {
+        "reasoning_tokens": 957
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1586
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "14d8679acc56ff72bb5366ee76dcb9b19fb006b9dae004a5fbfb24a3f7b9929e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:33:52Z",
+  "request": {
+    "image_bytes": 24398,
+    "image_sha256": "cb2c128624de39f44eb14350aad4d491ffe196d48c575a00e164f2cd03e7b1e4",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. Score this 8-bit overworld map 1 to 10 on: CLEAN (no stray noise or tiles), READABLE (props, ships, buildings), CONSISTENT (light direction, seams), NES polish. Reply as exactly 5 plain text lines: four scores with short reasons and a line TOTAL out of 40."
+  },
+  "response": {
+    "text": "CLEAN 6/10 - Grass detail is tidy but bottom road patch and stray pavement tiles break it.\nREADABLE 6/10 - Brick buildings, windows, and trees read well; T-signs and door props are unclear, no ships.\nCONSISTENT 5/10 - Flat even lighting holds, but sidewalk seams, roof, and road alignment are inconsistent.\nNES POLISH 6/10 - Limited palette and looping tiles suit NES, yet repetition and empty lawns feel unfinished.\nTOTAL 23/40",
+    "usage": {
+      "completion_tokens": 265,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "prompt_tokens": 1058,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1323
+    }
+  }
+}

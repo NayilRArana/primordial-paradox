@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "09902a0fdee6b37b0c9fa4b41440ac2bbc73715e28b5d3d2aa12a697e569eb59",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:00Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:31a2ebdf480bd250:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: B central sprite pink face block under purple crown is only 3 pixels wide and has no dark outline separating it from brown torso below so add one row of black outline pixels above and below the pink and widen it to 5 pixels\nFIX 2: C right sprite yellow guitar body beneath grey chest has stray white pixels inside it and brown outline is broken on its lower edge so repaint every guitar pixel yellow except a continuous one pixel brown outline row along the bottom\nFIX 3: A left sprite purple cape tail on viewers left has a 2 pixel grey trouser segment poking through its middle which reads as a hole so replace those grey pixels with purple and keep the cape edge as one continuous shape",
+    "usage": {
+      "completion_tokens": 1788,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1594
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2339
+    }
+  }
+}

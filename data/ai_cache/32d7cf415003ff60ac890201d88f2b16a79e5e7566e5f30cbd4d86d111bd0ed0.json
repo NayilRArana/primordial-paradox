@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "32d7cf415003ff60ac890201d88f2b16a79e5e7566e5f30cbd4d86d111bd0ed0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:195d8b840b47fb82:1079 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 wary dog encounter\n2. 1 dry and specific\n3. 6 polite British restraint\nBEST: 3",
+    "usage": {
+      "completion_tokens": 336,
+      "completion_tokens_details": {
+        "reasoning_tokens": 298
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 639
+    }
+  }
+}

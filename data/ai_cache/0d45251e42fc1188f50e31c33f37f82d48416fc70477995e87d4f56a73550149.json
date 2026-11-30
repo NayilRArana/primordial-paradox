@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0d45251e42fc1188f50e31c33f37f82d48416fc70477995e87d4f56a73550149",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:34Z",
+  "request": {
+    "image_bytes": 24794,
+    "image_sha256": "c33bf3ce5e6ee74355424b18057e13c72e2ef521c860300a78acbcc47ca43dbf",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. This image is a retro RPG harbour quay at 2x zoom: plaza paving on top, sea and ships below. Score it 1 to 10 on each of: PAVING (clean, no stray dark noise), WATER (calm, no stray tiles), SHIPS (hull and deck joined, readable), OVERALL NES polish. Reply as a plain text numbered list of exactly 5 lines: lines 1 to 4 are the four scores each with a short reason, line 5 the single biggest remaining flaw."
+  },
+  "response": {
+    "text": "1. PAVING: 3/10 - brick pattern is readable but stray black squares and lamp/bench clutter break the clean plaza.\n2. WATER: 5/10 - calm colour fields work, but the hard bright/dark split and scattered white sparkle tiles look unfinished.\n3. SHIPS: 4/10 - bottom and right hulls read as boats, left vessels are truncated decks and an orange block floats unexplained.\n4. OVERALL NES polish: 4/10 - strong palette and tile consistency, undermined by blank black void top-right and misaligned quay/pier edges.\n5. Biggest flaw: inconsistent harbour geometry - floating/truncated ships and the central pier don't properly join water, quay, or the bottom ship.",
+    "usage": {
+      "completion_tokens": 283,
+      "completion_tokens_details": {
+        "reasoning_tokens": 120
+      },
+      "prompt_tokens": 1777,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2060
+    }
+  }
+}

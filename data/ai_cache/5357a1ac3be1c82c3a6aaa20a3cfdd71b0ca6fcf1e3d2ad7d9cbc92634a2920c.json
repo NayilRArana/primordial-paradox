@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5357a1ac3be1c82c3a6aaa20a3cfdd71b0ca6fcf1e3d2ad7d9cbc92634a2920c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:36Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ccb7abe7488519f1:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: C replace the solid light grey pixels that fill the face under the cap brim and between the black eye pixels with pale skin tone pixels from the NES palette while keeping the ears grey so the eyes read at native size\nFIX 2: A strip the two pixel wide mustard brown fringe running down the outer edge of the right jacket arm and right trouser leg and around the right tan shoe and substitute one pixel of the dark outline colour used on the left edge so the right side stops glowing against the dark blue backdrop\nFIX 3: B recolour the shoe pixels on both feet which currently match the bright cyan trouser cuffs to off white grey pixels with a one pixel dark line between shoe and cuff so the feet separate from the trousers at 256 by 240 scale",
+    "usage": {
+      "completion_tokens": 2598,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2388
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3150
+    }
+  }
+}

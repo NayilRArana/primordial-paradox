@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0bcede07e6fcc27a83b97f83a191903e25e48499ab1f1d667e1195423bbee9fb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Dad's Good Knife' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Thirty years of chores in one blade.\n2. Judges you silently. Cuts cleanly.\n3. Firm grip. Firmer disapproval.\n4. Steel, wood, and thirty years of being the good one.\n5. Shiny. Sharp. Slightly disappointed.\n6. Pointy. Passive aggressive. Very Dad.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 3",
+    "usage": {
+      "completion_tokens": 164,
+      "completion_tokens_details": {
+        "reasoning_tokens": 150
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 297
+    }
+  }
+}

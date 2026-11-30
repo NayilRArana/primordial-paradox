@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c7de0861f687cb5b565dab70a5e59887a16ecd45de698feacf7be356afbec2a1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d97de3762a701c6:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 fits nobody having heard of the player\n2. 5 dry, absurd, and busker-specific\n3. 2 explicit spare, with strumming and hat\nBEST: 4",
+    "usage": {
+      "completion_tokens": 563,
+      "completion_tokens_details": {
+        "reasoning_tokens": 511
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 861
+    }
+  }
+}

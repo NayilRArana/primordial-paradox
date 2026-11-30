@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "aafd32309414f300662e0e50edbbfdfb50428228861aef8c0216ce8b22f51716",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2f2bec62d1347a22:916 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 coastal and tourist-specific\n2. 1 wet roundabouts is dryly British\n3. 2 fine but vaguer\nBEST: 3",
+    "usage": {
+      "completion_tokens": 337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 293
+      },
+      "prompt_tokens": 257,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 594
+    }
+  }
+}

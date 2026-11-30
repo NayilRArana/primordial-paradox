@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f412a0b56f6c2e4c0b02f97d112b6cc4d24e27974711ca0dc706554b8e1cbfe1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:31Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f0c58338e843e06c:1400 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 6\nFIX 1: B set the two eye pixels on the face to the darkest brown in the palette and place one darkest brown pixel for the mouth two pixels below them so the face reads at 256 by 240\nFIX 2: C add a full row of darkest brown pixels under the hair where it meets the collar to create a neck gap and lighten the top two rows of hair pixels one palette shade toward mid brown\nFIX 3: A redraw the mug in the left hand as a white rectangle with darkest brown outline pixels on the left and top edges and two grey pixels for shadow on the right edge so it separates from the pale hand",
+    "usage": {
+      "completion_tokens": 2578,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2399
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3128
+    }
+  }
+}

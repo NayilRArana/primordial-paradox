@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b223f5fa70d76721c5cd0ab663595dee6c9832331e44d2e14085cfbb34b5c6d4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:089a78efa3f125bb:1064 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 coat on, backing off, noise stops\n2. 3 eyes exit, rain safer, still streets\n3. 4 sees you, wants door, fears your past\nBEST: 5",
+    "usage": {
+      "completion_tokens": 738,
+      "completion_tokens_details": {
+        "reasoning_tokens": 684
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1033
+    }
+  }
+}

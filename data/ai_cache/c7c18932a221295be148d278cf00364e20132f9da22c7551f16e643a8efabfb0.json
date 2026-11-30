@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c7c18932a221295be148d278cf00364e20132f9da22c7551f16e643a8efabfb0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:27b966f6bcaa1ae9:1484 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about the ferry / * She checks her phone / * It still says delayed\n2. * You ask about Deck 3 / * She sighs at the gate / * Rain hits her lanyard\n3. * You ask about the queue / * He guards his spot / * His coffee looks cold\n4. * You ask about the 7.45 / * She nods at the water / * The boat is not here\n5. * You ask about sailing / * He hears traffic behind / * His thermos lid leaks",
+    "usage": {
+      "completion_tokens": 340,
+      "completion_tokens_details": {
+        "reasoning_tokens": 216
+      },
+      "prompt_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 745
+    }
+  }
+}

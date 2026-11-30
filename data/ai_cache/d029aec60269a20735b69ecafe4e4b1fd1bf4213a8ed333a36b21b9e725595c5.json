@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d029aec60269a20735b69ecafe4e4b1fd1bf4213a8ed333a36b21b9e725595c5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:51Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e8192533baf3bef4:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 8\nFIX 1: B change the tan pixels along the top edge of the viewer right wing to the dark outline colour used on the body so the wing stops glowing against the dark blue backdrop\nFIX 2: A carve a 2 pixel dark eye and a 3 pixel white beak opening out of the grey smudge on the upper head and tail patch so the thief expression reads at battle size\nFIX 3: C split the merged brown foot blobs at the bottom with a 2 pixel transparent gap and add 3 toe pixels to each foot using the mid brown colour",
+    "usage": {
+      "completion_tokens": 1088,
+      "completion_tokens_details": {
+        "reasoning_tokens": 922
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1648
+    }
+  }
+}

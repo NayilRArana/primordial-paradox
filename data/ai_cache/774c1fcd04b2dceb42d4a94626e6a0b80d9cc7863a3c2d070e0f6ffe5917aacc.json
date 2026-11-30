@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "774c1fcd04b2dceb42d4a94626e6a0b80d9cc7863a3c2d070e0f6ffe5917aacc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:47Z",
+  "request": {
+    "image_bytes": 18780,
+    "image_sha256": "c73155a0dd2e6aa77f5e56b89fa6430b3dabe34456addc2393eec1d7e9fa2741",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:64fa98379d00a7be:849 chars>"
+  },
+  "response": {
+    "text": "1. A top-down overworld map of a grey paved area in Southampton with a blue player sprite, a non-player character, benches, lamps and a house on the right, and a text box reading The storm is over.\n2. The text box covers the full width and is mostly empty black space, which hides the bottom tiles; shrink it to two lines of text and add a second message line.\n3. HEAT in the top right is clipped by the window edge and its small blue icon overlaps the lettering, so move the label left and align the icon at the same baseline.\n4. The pale grey brick floor repeats with little variation and the dark blue speckles read as noise, so add a second tile tint or cracks near the walls to break up the empty central area.\n5. The small black squares scattered on the pavement read as glitches rather than detail and the bright blue player sprite pops too sharply against the grey, so replace them with paving stones and give the sprite a darker outline.",
+    "usage": {
+      "completion_tokens": 366,
+      "completion_tokens_details": {
+        "reasoning_tokens": 153
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1341
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9f4b0a32353a35483913cd62912d2064f1d212c52d4b0779603b10c98b5145bf",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:47Z",
+  "request": {
+    "image_bytes": 1183,
+    "image_sha256": "7da8333e9ea07507be32550447a54c3958c231d7d10f8f00deb838adb29e5fb0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:480ee8fa6bcceb84:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: On the leftmost down facing frame, replace the solid black hair and face block with a skin colour forehead row and two single dark eye pixels so the head reads separately from the hair at 6x scale\nFIX 2: On the third frame from the left, split the merged white leg blob with a 1 pixel vertical dark trouser line and add a dark shoe pixel under each foot to show stride separation\nFIX 3: On the rightmost side facing frame, add a 1 pixel dark outline along the white arm and shirt edge where the arm currently disappears into the white torso",
+    "usage": {
+      "completion_tokens": 622,
+      "completion_tokens_details": {
+        "reasoning_tokens": 451
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1087
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "80b18a013084922eede42578c0689daa3df8efe42beee4e39cbcf9d51f0a6800",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2d48a7b177a637a8:1567 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You face spoons. / * He backs to the bar. / * The room goes quiet.\n2. * He nods at your boots. / * He inches for the door. / * No one orders now.\n3. * He laughs too loudly. / * His pint shakes badly. / * The till stops beeping.\n4. * You ask for a chat. / * He eyes the back door. / * His app screen goes dark.\n5. * He sweats through his cap. / * He shuffles past the seats. / * Southampton stays silent.",
+    "usage": {
+      "completion_tokens": 503,
+      "completion_tokens_details": {
+        "reasoning_tokens": 373
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 916
+    }
+  }
+}

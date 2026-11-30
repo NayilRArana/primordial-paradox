@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2f1bc0d540fc102f345a3ab8f0a70b4862a2ff30b9f8fa3b1248a86227d2c7c6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c8a3ac39b989d4c7:1130 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 wary and has heard town scrap news, specific chips and peace\n2. 2 dry British chips and calm, specific pensioner scarf\n3. 3 matchday peace and dropped chips, specific scarf\nBEST: 4",
+    "usage": {
+      "completion_tokens": 360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 298
+      },
+      "prompt_tokens": 311,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 671
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a34441fb22ea4938daa94eb97b324c0c6842e4015657726c0f6363a81109fd43",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:53Z",
+  "request": {
+    "image_bytes": 5081,
+    "image_sha256": "e0308c1d14cd9dea1bd8fe610c9cb554b0e53f1e76d06fecdc15a752db5f1364",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2328f93db5108451:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A pink nose blob covering the centre of the face shrink it to 2 pixels wide centred under the eyes and recolour the removed pink pixels to the pale skin colour used on the left cheek so the glasses line and eyes show\nFIX 2: B orange waist band with dark dots add a 1 pixel dark outline row along its top edge and bottom edge and change the 4 dark dots to the brown outline colour used on the boots so the band separates from the grey top and grey trousers\nFIX 3: C checkered trousers below the grey top hem replace every second light grey check pixel with solid mid grey so the legs read as two shapes against the brown boots instead of a noisy grid",
+    "usage": {
+      "completion_tokens": 2246,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2051
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2797
+    }
+  }
+}

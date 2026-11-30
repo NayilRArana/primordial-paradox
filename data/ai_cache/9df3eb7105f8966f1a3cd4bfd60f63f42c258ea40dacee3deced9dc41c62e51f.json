@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9df3eb7105f8966f1a3cd4bfd60f63f42c258ea40dacee3deced9dc41c62e51f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1dbfe7ba9c6375ef:1059 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best habit\n2. 4 good habit\n3. 1 matches bloodshed\nBEST: 5",
+    "usage": {
+      "completion_tokens": 470,
+      "completion_tokens_details": {
+        "reasoning_tokens": 433
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 758
+    }
+  }
+}

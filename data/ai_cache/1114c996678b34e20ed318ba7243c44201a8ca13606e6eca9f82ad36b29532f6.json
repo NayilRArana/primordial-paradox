@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1114c996678b34e20ed318ba7243c44201a8ca13606e6eca9f82ad36b29532f6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:21Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1504c2b7ac843bb0:1352 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: Sprite B central pink face is only about 6 pixels wide and is swallowed by brown hair on both sides so widen it by 2 pixels on each side and add 1 pixel white highlight in the upper left eye area\nFIX 2: Sprite C yellow guitar body sits directly on brown trousers with no separating outline so add a 1 pixel dark outline around the entire yellow shape and shift it up 2 pixels so the white shirt strip above it reads as a torso\nFIX 3: Sprite A purple cape tip on the lower left merges into the dark blue backdrop because it uses only mid purple so change the outermost 1 pixel border of that cape tip to the lightest purple in the NES palette and add 1 pixel dark outline between cape and backdrop",
+    "usage": {
+      "completion_tokens": 1115,
+      "completion_tokens_details": {
+        "reasoning_tokens": 910
+      },
+      "prompt_tokens": 542,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1657
+    }
+  }
+}

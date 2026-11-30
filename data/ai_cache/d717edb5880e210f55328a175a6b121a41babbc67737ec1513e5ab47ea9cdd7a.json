@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d717edb5880e210f55328a175a6b121a41babbc67737ec1513e5ab47ea9cdd7a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:40Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e33cab153c04a62a:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 5\nFIX 1: A add a 1 pixel darkest palette outline down the inner edge of the light grey clipboard in A left hand and a 2 wide by 1 tall dark clip centred on its top edge so it separates from the yellow vest\nFIX 2: B recolour the off white centre pixels of the vest in B torso to the pale yellow used in the A hard hat and keep off white only on the B mug and clipboard so the torso no longer merges with those props\nFIX 3: C replace the three short black horizontal marks stacked on the C vest centre with two 6 pixel wide horizontal stripes in the lightest palette grey separated by 2 pixels of yellow so they read as reflective strips not lettering",
+    "usage": {
+      "completion_tokens": 2994,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2799
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3545
+    }
+  }
+}

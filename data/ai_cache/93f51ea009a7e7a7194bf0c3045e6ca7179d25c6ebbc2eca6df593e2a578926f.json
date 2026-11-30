@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "93f51ea009a7e7a7194bf0c3045e6ca7179d25c6ebbc2eca6df593e2a578926f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:407e1f300b24a826:1047 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 clean and spare-specific\n2. 1 dry and whole\n3. 4 grout-specific and dry\nBEST: 6",
+    "usage": {
+      "completion_tokens": 653,
+      "completion_tokens_details": {
+        "reasoning_tokens": 612
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 967
+    }
+  }
+}

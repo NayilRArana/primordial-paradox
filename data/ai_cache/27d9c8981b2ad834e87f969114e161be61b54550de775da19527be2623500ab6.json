@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "27d9c8981b2ad834e87f969114e161be61b54550de775da19527be2623500ab6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9c21c010ef4e3293:1619 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He pads the quay edge. / * He wants your hot chips. / * He fears your killer name.\n2. * A gull eyes the chips. / * He wants a full belly. / * He fears your stare.\n3. * He sidesteps to the ferry. / * He wants chips for home. / * He fears your past kills.\n4. * He hunches near the bins. / * He wants one loose fry. / * He fears the town hush.\n5. * A gull crouches very low. / * He wants to slip away. / * He fears you know him.",
+    "usage": {
+      "completion_tokens": 381,
+      "completion_tokens_details": {
+        "reasoning_tokens": 242
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 806
+    }
+  }
+}

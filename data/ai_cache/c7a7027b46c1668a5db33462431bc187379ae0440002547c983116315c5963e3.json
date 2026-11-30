@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c7a7027b46c1668a5db33462431bc187379ae0440002547c983116315c5963e3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Pot Noodle (heal). Current description: Beef and tomato. The safe choice.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Salty, heroic, vaguely suspicious.\n2. Southampton's finest five minute miracle.\n3. Tea's hotter cousin, somehow curative.\n4. Beef, tomato, pure British optimism.",
+    "usage": {
+      "completion_tokens": 253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 203
+      },
+      "prompt_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 366
+    }
+  }
+}

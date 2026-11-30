@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "178cca58818a1213f03ee6dd19e3955b0556380a0413d46dba00ff7e52fe9280",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:27509d08d6fa4d53:1052 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 introduces himself\n2. 5 greets the group\n3. 2 asks who planned it\nBEST: 3",
+    "usage": {
+      "completion_tokens": 353,
+      "completion_tokens_details": {
+        "reasoning_tokens": 314
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 643
+    }
+  }
+}

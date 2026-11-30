@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4b5d781dd39c788a63b3b347ba9bb57b7ff175eee4c54d5df013e82d2ae6db1b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:10Z",
+  "request": {
+    "image_bytes": 20408,
+    "image_sha256": "24fb2245a1f3af62cc27b90de71c412da9b389170f478603d2b96c5bb2359df9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:89b1a6dc30d90310:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the word HEAT at the top right down 8 pixels into the cream wall area below the red roof and remove the black blocks sitting on the E and T so all four letters sit fully inside the screen\nFIX 2: Replace the glowing blue sprite in the centre of the plaza with a normal 3 colour plus dark outline sprite using the same dark blue jacket colours as the two human figures at centre right and lower centre so it reads as a character not a light effect\nFIX 3: Shift the bottom black dialogue box up 8 pixels and crop or fill the half visible tile row beneath it so no cut off orange and grey tiles show along the very bottom edge of the screen",
+    "usage": {
+      "completion_tokens": 1058,
+      "completion_tokens_details": {
+        "reasoning_tokens": 870
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2167
+    }
+  }
+}

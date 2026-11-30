@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "677cec64ab057adf767de62de45c952015bcb4a20766dccb430624de957d7f9f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:354bba3e86a6ab45:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 complete, specific to Southampton ships and pier, dry wet photos joke\n2. 1 complete, arch photos and muddy heels are very hen do\n3. 2 complete enough, rain at 4 is specific but cake snap pics is clunky\nBEST: 4",
+    "usage": {
+      "completion_tokens": 533,
+      "completion_tokens_details": {
+        "reasoning_tokens": 462
+      },
+      "prompt_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 816
+    }
+  }
+}

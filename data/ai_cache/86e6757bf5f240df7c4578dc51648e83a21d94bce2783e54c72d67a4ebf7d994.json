@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "86e6757bf5f240df7c4578dc51648e83a21d94bce2783e54c72d67a4ebf7d994",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d4d94aa4a101b608:6498 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "PRIMORDIAL PARADOX CAPTAIN MORGAN FIGHT DESIGN\n\n1. Phase 1 STAMP RAIN shape rain pattern officer_stamp_grid with 5 columns at x 72 100 128 156 184 speed 2.4 damage 2 to 3 and ink blots lasting 40 frames that halve heart speed from 2.0 to 1.0 and gaps of 28 pixels with x 128 clear every third wave\n2. Phase 1 telegraph HE UNCAPS HIS PEN with pen tip flashing white for 30 frames a 1 pixel white line above each column pen ticking 4 times first stamp landing 45 frames after flash and a sound cue at frame 15\n3. Phase 1 TALK trust answer 1 gives plus 25 MERCY and softens officer_stamp speed from 2.4 to 1.6 removing columns at x 72 and x 184\n4. Phase 1 speech SIGN HERE. AND HERE. 18 characters\n5. Phase 2 CUTLASS LANES shape lanes pattern cutlass_sweep with 3 cutlasses starting at x 0 46 92 and y 20 50 80 moving right at speed 3.0 plus rum_bottle_lob arcs at 45 degrees speed 3.0 wobble 2 pixels shattering into 6 shards with middle lane reversing every 90 frames\n6. Phase 2 telegraph cutlass flashes silver for 20 frames red arrow points along each lane rum bottle glows amber for 20 frames cutlass whoosh on beat 3 at 128 BPM\n7. Phase 2 TALK trust answer 2 gives plus 25 MERCY total 50 MERCY and softens officer_clipboard count from 8 to 4 and wobble from 3 pixels to 1 pixel at 33 MERCY he drops rum_bottle_lob and his alien speech gains 1 plain English word per line\n8. Phase 2 speech YOUR RUM IS EVIDENCE. 21 characters\n9. Phase 3 RUM RING shape ring pattern rum_bottle_lob ring with 12 bottles in a circle at center x 70 y 45 radius 35 speed 1.8 every second bottle fake vanishing after 45 frames without damage plus final officer_stamp_grid at speed 2.8 and 3.2 in later waves\n10. Phase 3 telegraph rum bottle glows amber for 20 frames ring of white dots marks circle pen telegraphs shorten to 10 frames at 66 MERCY and stamp_grid columns shrink from 5 to 3 at x 100 128 156\n11. Phase 3 TALK at 100 MERCY plus final TALK answer unlocks SPARE with SIGN RELEASE healing him to full 28 HP with 0 kills at 0 HP he disintegrates officer_stamp_grid stays at 5 columns speed 2.4 and adds 1 kill and 2 police witnesses and locks Kronos ending path\n12. Phase 3 speech STAMPED. FILED. DROWNED. 23 characters\n\n1. Ranked most impressive ideas ink blots that halve heart speed forcing choice of 28 pixel gaps\n2. Ranked most impressive ideas pen telegraph with ticks and white lines making bureaucracy horror readable to judges in 3 minutes\n3. Ranked most impressive ideas MERCY softening that visibly removes stamp columns and shortens telegraphs so talking changes the bullet fight not just a meter\n4. Risk 1 mercy thresholds 33 50 66 and 100 MERCY plus 2 trust answers may confuse players if TALK box answers feel random and need clear hints in 3 line menu text\n5. Risk 2 phase 2 lane reversals plus rum arcs plus wobble may exceed NES clarity at 256 by 240 and fairness caps speed 2.0 maximum and slow mode to 1.0 must be enforced\n6. Risk 3 fake bottles vanishing after 45 frames and blots lasting 40 frames may read as unfair damage if sound cues at 128 BPM and safe spot at x 128 are not taught before the boss",
+    "usage": {
+      "completion_tokens": 1132,
+      "completion_tokens_details": {
+        "reasoning_tokens": 256
+      },
+      "prompt_tokens": 1816,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2948
+    }
+  }
+}

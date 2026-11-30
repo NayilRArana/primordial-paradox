@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "cc448b052214b139cdeeed857b727046da9f23ee1a8aa1eacc3a1536003494d7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:08Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "7b55bfd7baf5cfdfd3963d7a6e75f7751968b74d2fa9b0d8461865c8b4197e3f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9d97d3a8ce2a259c:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Shrink the teal VICTORY box from about 184 NES pixels wide to 128 pixels wide and centre it at x 128 so the ZANDER sprite on the left and the green and blue bars on the right are no longer covered\nFIX 2: Replace the dithered purple and pink sky behind the red and blue roofs with a solid dark blue backdrop in one NES palette colour so the battle sprites read against the expected backdrop\nFIX 3: Move the black Deck Rat box down and left so its top edge clears the yellow dock lamp and crane, and replace the lowercase kill line under VICTORY with a centred uppercase word in the 8x8 font",
+    "usage": {
+      "completion_tokens": 1051,
+      "completion_tokens_details": {
+        "reasoning_tokens": 863
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2159
+    }
+  }
+}

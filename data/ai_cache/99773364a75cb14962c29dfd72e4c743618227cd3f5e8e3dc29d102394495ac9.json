@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "99773364a75cb14962c29dfd72e4c743618227cd3f5e8e3dc29d102394495ac9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:59Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:296cea80f369ac98:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: A the two white vertical eye slits on the grey head: change them to single black pixels and recolour the lower face grey pixels to the light skin colour used on the C face, keeping grey only for the helmet above the brow pixel row\nFIX 2: B the brown boots sitting on the top rung of the dark ladder: recolour those boot pixels to black and add a 1 pixel white gap pixel row between the boots and the brown ladder frame so the feet stop merging into the frame\nFIX 3: C the grey horizontal crossed forearms across the pink torso: recolour the forearm pixels to skin colour, keep grey only for the two hands at the ends, and set the pixel row directly below the forearms to dark brown to separate the arms from the pink belly and brown shorts",
+    "usage": {
+      "completion_tokens": 2995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2781
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3545
+    }
+  }
+}

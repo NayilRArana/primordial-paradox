@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cc8922869d577edd8214e06c9d1c631f579bfcee783c6e61c631e161c5ed55e3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cb925c7dfab488b8:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific to being unknown\n2. 1 driest and bureaucratic\n3. 6 best warden harbour fit\nBEST: 4",
+    "usage": {
+      "completion_tokens": 448,
+      "completion_tokens_details": {
+        "reasoning_tokens": 403
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 743
+    }
+  }
+}

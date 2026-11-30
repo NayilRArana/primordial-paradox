@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "698f48701c35081f90ad218413ccd9389254a7efe79eb45de8ae0b38e4eaf40e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Bident' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Two prongs. One thrust. Zero negotiation required.\n2. Locally legal. Emotionally distant. Very pointy.\n3. Two prongs and a helm nobody can see.\n4. Basically a posh fork with serious intent.\n5. Forked tip for foes who would not take no.\n6. Pointy end goes in. That is the whole guide.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Two prongs. One thrust. Zero negotiation required.\nBEST: 1",
+    "usage": {
+      "completion_tokens": 286,
+      "completion_tokens_details": {
+        "reasoning_tokens": 261
+      },
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 426
+    }
+  }
+}

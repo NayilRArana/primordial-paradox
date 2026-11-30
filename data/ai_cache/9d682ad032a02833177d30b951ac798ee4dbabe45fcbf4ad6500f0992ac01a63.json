@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9d682ad032a02833177d30b951ac798ee4dbabe45fcbf4ad6500f0992ac01a63",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:06Z",
+  "request": {
+    "image_bytes": 1127,
+    "image_sha256": "baf25d06f39c4dceee1a3550ad628c7168370d079af4fb56c092486446a56d8f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:03a4eb6b524cb059:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 5\nOUTLINE: 8\nANIMATION_POTENTIAL: 3\nFIX 1: In the first two front frames change the single black eye pixel on the peach face to two black pixels one on each side of the center face column so the face reads at 1x size\nFIX 2: In frames three and four change the solid white back of the hair to add a 3 pixel light grey shadow row across the bottom two rows of the hair directly above the grey coat collar\nFIX 3: In frames five to eight replace the single white pixel for the side view hand on the grey coat with a 2 by 2 peach skin block and add one black pixel below it as the hand outline",
+    "usage": {
+      "completion_tokens": 1312,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1134
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1777
+    }
+  }
+}

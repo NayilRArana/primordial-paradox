@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3bc1bb1e59a814a732164c6dcff70b07a3eadae0ca580fe5d3f9a733d73d9369",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:56Z",
+  "request": {
+    "image_bytes": 1200,
+    "image_sha256": "ab8d1822e32e47da714b9d2210ea639d8121acb9fbeb2b7543030798ab44598c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3c3105027b5c456f:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: In side frames 5 to 8, move the single black eye pixel one pixel left into the centre of the beige face block and make it two pixels wide so the profile eye does not merge with the black hood edge at 1x size.\nFIX 2: In back frames 3 and 4, recolour the small beige two by two block at the bottom centre of the black head to solid black hood colour because it reads as a face on the back view and breaks the down and back separation.\nFIX 3: In all eight frames, insert one row of black pixels between the orange shirt hem and the orange legs, and change the inner leg pixels in frames 1, 2, 5 and 6 to the existing yellow so the alternating stride reads as two legs instead of one orange block.",
+    "usage": {
+      "completion_tokens": 1601,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1383
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 2066
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e2f0f91d37e2c7b59051949011e22eed480df89db578301115cf53880ac57740",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bfb69cf6d978c3e2:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 clearest terror and hush\n2. 6 whole sentences on ferry escape\n3. 2 seagulls quiet dry gag\nBEST: 5",
+    "usage": {
+      "completion_tokens": 375,
+      "completion_tokens_details": {
+        "reasoning_tokens": 330
+      },
+      "prompt_tokens": 306,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 681
+    }
+  }
+}

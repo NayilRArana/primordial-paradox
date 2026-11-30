@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "cba53d4960f966122d8eb7486df9d2961383df8ceb6fcb7d12f153c3f3b294ea",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:59Z",
+  "request": {
+    "image_bytes": 1217,
+    "image_sha256": "9324844bef9f698aa4faf78969e2a92369ec1bae750c458a2db726b94936954b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9a554e5bf403ecd8:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 7\nFIX 1: On sprites 1 and 2 in the down facing frames shorten the black chest mark by deleting its bottom row pixels so it stops touching the black waistband and reading as trousers\nFIX 2: On sprites 6 and 7 in the side facing frames move the white staff shaft one pixel to the right and give its left edge a solid black pixel column so it stops reading as a second white leg beside the front leg\nFIX 3: On sprite 3 in the up facing frame add a two pixel peach neck strip between the solid black back of the head and the white shirt and extend the one pixel black notch between the white thighs through their full height",
+    "usage": {
+      "completion_tokens": 1580,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1393
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2045
+    }
+  }
+}

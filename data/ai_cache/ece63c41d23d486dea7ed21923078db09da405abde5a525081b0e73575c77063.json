@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ece63c41d23d486dea7ed21923078db09da405abde5a525081b0e73575c77063",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Spiced Rum' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Warm, piratey, and legally a beverage.\n2. One sip of bravery. Then gentle wobbling.\n3. Piratey courage in a legally drinkable form.\n4. A brave sip that ends refreshingly wobbly.\n5. Warm, spiced and good for morale and health.\n6. Heals the HP and loosens the knees a bit.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Heals the HP and loosens the knees a bit \u2014 perfect JRPG utility with dry humour.\n\nBEST: 6",
+    "usage": {
+      "completion_tokens": 290,
+      "completion_tokens_details": {
+        "reasoning_tokens": 256
+      },
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 430
+    }
+  }
+}

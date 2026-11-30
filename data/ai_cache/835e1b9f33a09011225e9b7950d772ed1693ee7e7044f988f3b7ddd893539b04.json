@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "835e1b9f33a09011225e9b7950d772ed1693ee7e7044f988f3b7ddd893539b04",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f4aea40c681d15e1:1263 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You let them pass. / * They ring the bell twice. / * Southampton stays calm.\n2. * You wave them on. / * They nod at the lights. / * Bell sounds quite pleased.\n3. * You step off the path. / * They wobble past safely. / * Lycra sighs with relief.\n4. * You spare the cyclist. / * They head for Portswood. / * No one notices you stand.\n5. * You give way at last. / * They sprint for the ferry. / * Bell gives a small cheer.",
+    "usage": {
+      "completion_tokens": 670,
+      "completion_tokens_details": {
+        "reasoning_tokens": 540
+      },
+      "prompt_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 993
+    }
+  }
+}

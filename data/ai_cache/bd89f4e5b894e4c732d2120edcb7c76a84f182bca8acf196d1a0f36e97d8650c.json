@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bd89f4e5b894e4c732d2120edcb7c76a84f182bca8acf196d1a0f36e97d8650c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0cfc8ec5d93f2236:1088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 clean and wary\n2. 1 specific to High St\n3. 6 eyes your fists\nBEST: 3",
+    "usage": {
+      "completion_tokens": 529,
+      "completion_tokens_details": {
+        "reasoning_tokens": 489
+      },
+      "prompt_tokens": 317,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 846
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f8997b0744e334e8baef6bab83767f6becf9289717860df24511d7a09b941c78",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9f119e4aaef3a756:11366 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. SCORE 6: Ember does real shipped work but trace honesty and cost proof are incomplete.\n2. Ember is embedded in gameplay with TALK mercy scoring, Percy pattern bands, pedestrian dialogue and sprite vision critique, not just code autocomplete.\n3. Volume and audit trail are credible with about 4400 calls, dated logs from 2026 11 25 onward, backup files, node routing notes and a separate review repository.\n4. The offline replay cache and Muse critique logs show practical engineering judgment about exploits, safety and repeatable builds.\n5. Publish a one page prompt and token trace export with model, date, tokens, cost and shipped file links, reconciling under 1 USD spend against the stated 10 USD credit.\n6. Add a visible live versus cached badge in the TALK box and record which judges hear live calls in the demo.\n7. Disable the substance items by default and show the Ember safety critique beside the switch until renaming is shipped.\n8. Archive one before and after Ember vision critique per sprite class so reviewers can verify critique changed shipped art.",
+    "usage": {
+      "completion_tokens": 517,
+      "completion_tokens_details": {
+        "reasoning_tokens": 288
+      },
+      "prompt_tokens": 2887,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3404
+    }
+  }
+}

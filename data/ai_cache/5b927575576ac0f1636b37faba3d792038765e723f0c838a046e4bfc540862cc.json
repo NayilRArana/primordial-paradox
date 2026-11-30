@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5b927575576ac0f1636b37faba3d792038765e723f0c838a046e4bfc540862cc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:35Z",
+  "request": {
+    "image_bytes": 4998,
+    "image_sha256": "6014f8314a4f5998dcf2859c33b1d30e82d106f631d243de823e192061b8ea90",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bbc1dbd4e403dbdd:948 chars>"
+  },
+  "response": {
+    "text": "1. BEST: A, the cap, badge and held map read clearly at a glance.\n2. Darken the outline on the left arm and map edge; the pale paper vanishes into the dark blue backdrop.\n3. Add a two pixel darker blue shadow under the cap brim so the eyes separate from the hair.\n4. Make the shorts a tone darker than the shirt; at small size the torso and legs merge into one blue block.\n5. Widen the feet by one pixel each side and add a dark ground shadow so the sprite stands planted.\n6. Clean the stray tan pixels on the right side of the map; they read as noise not folds.",
+    "usage": {
+      "completion_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 147
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 717
+    }
+  }
+}

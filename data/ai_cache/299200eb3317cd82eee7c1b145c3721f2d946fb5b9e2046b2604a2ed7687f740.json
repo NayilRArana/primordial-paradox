@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "299200eb3317cd82eee7c1b145c3721f2d946fb5b9e2046b2604a2ed7687f740",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:55Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6af902d2306a20e1:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A grey helmet and white face pixels plus the 1 pixel white stripe down the orange coat centre should become peach skin in a 4 pixel face block with black eyes, and the white stripe should become dark outline colour so it stops reading as a ladder.\nFIX 2: B brown ladder trapezoid base has white rungs touching brown boots with no gap, so delete the lowest white rung row, add 1 pixel of transparency between boots and ladder top, and recolour the olive jacket pixels to flat grey for a Southampton coat within the 3 colour sprite limit.\nFIX 3: C bare pink torso and horizontal grey bar across the chest should become an orange high visibility vest covering the centre 6 pixels, with the grey arm pixels moved down 2 pixels to the waist and brown shorts kept as the only brown pixels to separate torso from ladder.",
+    "usage": {
+      "completion_tokens": 2072,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1849
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2622
+    }
+  }
+}

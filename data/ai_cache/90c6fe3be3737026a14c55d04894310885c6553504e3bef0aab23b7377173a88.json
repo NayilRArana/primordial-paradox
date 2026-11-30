@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "90c6fe3be3737026a14c55d04894310885c6553504e3bef0aab23b7377173a88",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:47Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c0ed5b2c3c573604:1442 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 9\nOUTLINE: 4\nANIMATION_POTENTIAL: 7\nFIX 1: B lower coat and trousers in centre sprite recolour centre pixels below coat hem from mid brown to NES dark blue grey to create two leg shapes against brown boots\nFIX 2: C hairline and chin in right sprite insert one pixel row of black outline between dark brown hair mass and peach face and coat collar to stop face merging into hair\nFIX 3: A eyes on left sprite change two light grey eye pixels to black pixels and add one white highlight pixel on left eye to make gaze readable at 8 pixel face size",
+    "usage": {
+      "completion_tokens": 1378,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1218
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1936
+    }
+  }
+}

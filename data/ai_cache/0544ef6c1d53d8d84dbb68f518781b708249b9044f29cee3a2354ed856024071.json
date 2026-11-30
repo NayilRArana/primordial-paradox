@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0544ef6c1d53d8d84dbb68f518781b708249b9044f29cee3a2354ed856024071",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Trident' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Three prongs. Zero regrets. Mostly.\n2. The sea's own fork.\n3. Salty fork poked off the pier\n4. It stabs. It sparkles. It smells of sea.\n5. For stabbing things in Southampton\n6. Royal Navy issued. Percy found it.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Three prongs is the essential truth of a trident, delivered dry, with a quick comic beat that gives it character without straying from the item.\n\nBEST: 1",
+    "usage": {
+      "completion_tokens": 262,
+      "completion_tokens_details": {
+        "reasoning_tokens": 217
+      },
+      "prompt_tokens": 126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 388
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d8cd4c6c4ec1dcd870f6c071c60c4ece048c6f8dbc29d133b1c5730947f536d0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:47Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:66e53ee6d2bcda0a:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A dark teal cap and torso blend into the dark blue backdrop with no outline so recolour the outer 1 pixel edge of the cap shoulders and torso to NES black\nFIX 2: B brown hair fringe directly under the navy cap uses the same brown as the outline and belt so recolour the centre 3 pixels of that fringe to NES black and keep brown only for the outline\nFIX 3: C oversized brown shoes at the bottom are wider than the teal trousers so shrink each shoe to 6 pixels wide and recolour them to NES black with 1 pixel white highlight on top",
+    "usage": {
+      "completion_tokens": 2720,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2544
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3271
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "78a4d9f68e32beb9a7e33f2b0fe1a92a1cccf66f32791069ca625e359121facc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Red Funnel Ticket (inflict). Current description: Return to Cowes. The sea has opinions.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Summons a ferry to end this nonsense.\n2. The Solent is not a suggestion.\n3. Cowes, whether you like it or not.\n4. Guaranteed seasickness on demand.",
+    "usage": {
+      "completion_tokens": 324,
+      "completion_tokens_details": {
+        "reasoning_tokens": 273
+      },
+      "prompt_tokens": 116,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 440
+    }
+  }
+}

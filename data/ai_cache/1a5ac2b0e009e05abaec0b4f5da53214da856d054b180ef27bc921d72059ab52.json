@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1a5ac2b0e009e05abaec0b4f5da53214da856d054b180ef27bc921d72059ab52",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:53c15ff65e868714:562 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Chicken sandwich crisps and drink. Bargain lunch.\n2. Three items one price. A Southampton miracle.\n3. Eat it all. Feel slightly more alive.\n4. Meal deal. Your wallet says thanks.\n5. Sandwich crisps drink. Sorted until tea.",
+    "usage": {
+      "completion_tokens": 293,
+      "completion_tokens_details": {
+        "reasoning_tokens": 228
+      },
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 436
+    }
+  }
+}

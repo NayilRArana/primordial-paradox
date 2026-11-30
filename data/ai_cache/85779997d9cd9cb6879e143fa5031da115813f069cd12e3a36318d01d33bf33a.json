@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "85779997d9cd9cb6879e143fa5031da115813f069cd12e3a36318d01d33bf33a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:53Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:163ddbb2827c5cf6:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 6\nFIX 1: C tiara on top of head has grey spikes that merge into the brown outline at 8 pixel width, replace the centre 3 spikes with white palette pixels and keep a single dark outline pixel on the outer spikes only.\nFIX 2: C face and neck use the same pale pink as the highlights in the magenta dress, so the chin vanishes into the sash, change the chin row to the lightest skin tone in the palette and add one dark outline pixel row between chin and dress collar.\nFIX 3: C white handbag at the lower right hand shows a grey L mark that reads as a hole, fill the bag interior with white, move the grey mark to a 2 by 2 pixel corner clasp and thin the brown outline to 1 pixel on the outer edge.",
+    "usage": {
+      "completion_tokens": 1653,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1441
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2212
+    }
+  }
+}

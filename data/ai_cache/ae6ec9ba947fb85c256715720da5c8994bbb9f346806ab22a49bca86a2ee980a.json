@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ae6ec9ba947fb85c256715720da5c8994bbb9f346806ab22a49bca86a2ee980a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:33Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ed81f0e90bb81143:1408 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: B blank pale face has zero eye or mouth pixels between hair and blazer collar, add two single dark brown eye pixels on the second row of the face and a single dark brown mouth pixel two rows below to restore readability at NES size\nFIX 2: A beige shoulder bag on the viewer left and the beige trousers directly below the teal blazer use almost identical light tan pixels and merge into one vertical block, recolour the trouser pixels to the flat NES grey used for B trousers while leaving the bag light tan\nFIX 3: C light grey diagonal messenger strap across the teal blazer breaks into isolated pixels at the chest centre and the bag on viewer right, redraw it as a continuous single pixel diagonal from the shoulder opposite the bag to the top corner of the bag on viewer right",
+    "usage": {
+      "completion_tokens": 2688,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2472
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3240
+    }
+  }
+}

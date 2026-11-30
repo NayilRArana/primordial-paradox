@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "106444ce484ff6cc9cd3fc433c05df4212aaab0a6f8c9d6440b4df2cd0b7c524",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:505d95af8b1a4553:1112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best tea habit\n2. 4 clear fear habit\n3. 1 dry forced giggle\nBEST: 6",
+    "usage": {
+      "completion_tokens": 456,
+      "completion_tokens_details": {
+        "reasoning_tokens": 417
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 760
+    }
+  }
+}

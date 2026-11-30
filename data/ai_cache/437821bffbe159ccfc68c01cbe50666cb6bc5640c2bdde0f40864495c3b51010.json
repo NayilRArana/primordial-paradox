@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "437821bffbe159ccfc68c01cbe50666cb6bc5640c2bdde0f40864495c3b51010",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a0324003ef97b027:1560 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He nods at the bodies. / * He picks at his nails. / * He asks about lunch.\n2. * He smiles too wide. / * He wipes dry hands. / * He offers you a roll.\n3. * He laughs very soft. / * He licks flaky lips. / * He says all is fine.\n4. * He stares at the floor. / * He taps his own shoe. / * He hums for courage.\n5. * He holds his tray up. / * He nods at the queue. / * He says take a seat.",
+    "usage": {
+      "completion_tokens": 443,
+      "completion_tokens_details": {
+        "reasoning_tokens": 308
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 845
+    }
+  }
+}

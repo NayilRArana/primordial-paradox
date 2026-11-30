@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fd1f4a39da0493d58847126422173e33dcce758e5435c82ab7f68ffe1425da50",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c264239d5de142fe:985 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 ship and gangway specific\n2. 1 proper tea and missing ship\n3. 2 warm tea and left ashore\nBEST: 4",
+    "usage": {
+      "completion_tokens": 288,
+      "completion_tokens_details": {
+        "reasoning_tokens": 243
+      },
+      "prompt_tokens": 269,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 557
+    }
+  }
+}

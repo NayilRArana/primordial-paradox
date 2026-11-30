@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3ca2b39a0c0311510c9f53dba858f3d5e8ded3943bdf3ed057b008fd18dbf508",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7c097c9483c98844:1118 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 eye contact reads cleanly and fits a terrified killer-spotting commuter slipping for the 7.45\n2. 4 quiet town matches the situation and the shuffle to the pier shows slipping away\n3. 1 Cowes pun is dry and ferry-specific, though loud silence is weaker\nBEST: 5",
+    "usage": {
+      "completion_tokens": 618,
+      "completion_tokens_details": {
+        "reasoning_tokens": 540
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 928
+    }
+  }
+}

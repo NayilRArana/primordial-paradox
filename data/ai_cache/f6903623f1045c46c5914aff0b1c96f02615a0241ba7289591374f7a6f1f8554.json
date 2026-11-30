@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f6903623f1045c46c5914aff0b1c96f02615a0241ba7289591374f7a6f1f8554",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8b3b89a9d5ae2bb6:2733 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"PrimordialParadox.yyp\": OK-CITED\n2. \"GameMaker project\": OK-CITED\n3. \"3 rooms\": CONTRADICTED\n4. \"a datafiles folder that is generated from data/\": UNSUPPORTED\n5. \"encounters\": UNSUPPORTED\n6. \"dialogue\": UNSUPPORTED\n7. \"patterns\": UNSUPPORTED\n8. \"flags\": UNSUPPORTED\n9. \"credits\": UNSUPPORTED\n10. \"recorded AI answers\": UNSUPPORTED\n11. \"validators\": UNSUPPORTED\n12. \"named above\": OK-CITED\n13. \"knowledge/\": UNSUPPORTED\n14. \"design notes\": UNSUPPORTED\n15. \"audits\": UNSUPPORTED\n16. \"per lane Muse Ember logs polish_ember_log_*.md\": OK-CITED\n17. \"specs/\": UNSUPPORTED\n18. \"specifications\": UNSUPPORTED\n19. \"the longer write ups\": UNSUPPORTED\n20. \"output/ and build/ are generated\": UNSUPPORTED\n21. \"not in git\": UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 2801,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2563
+      },
+      "prompt_tokens": 850,
+      "prompt_tokens_details": {
+        "cached_tokens": 486
+      },
+      "total_tokens": 3651
+    }
+  }
+}

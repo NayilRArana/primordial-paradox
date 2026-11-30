@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cae3a7e52b6af852d3397623c9c8ee301f24e421998b661def8edced6552f000",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dea6de485adafa6e:1244 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You spare them. / * They nod. Thermos hugged. / * First time. No fame yet.\n2. * You let them pass. / * They clutch warm tea. / * Nobody saw. All good.\n3. * You spare the commuter. / * They smile. Slightly cold. / * The 7.45 can wait.\n4. * You spare them. / * They breathe out slow. / * Unknown face. Soft day.\n5. * You spare them. / * They keep their seat. / * Tea warm. Start fresh.",
+    "usage": {
+      "completion_tokens": 308,
+      "completion_tokens_details": {
+        "reasoning_tokens": 178
+      },
+      "prompt_tokens": 334,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 642
+    }
+  }
+}

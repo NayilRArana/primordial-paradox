@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5e11e80b59af0e486a7e47b101b7b7a76fe9accf7f48e69ad188313b6fd25fae",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2c8c9378a20bae4b:575 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Three shots down. Your hands are already vibrating.\n2. Wired. You can hear the library thinking.\n3. Triple shot. Southampton mornings were not ready.\n4. You are humming at a higher frequency now.\n5. Coffee. Too much coffee. Do not make plans.",
+    "usage": {
+      "completion_tokens": 352,
+      "completion_tokens_details": {
+        "reasoning_tokens": 284
+      },
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 495
+    }
+  }
+}

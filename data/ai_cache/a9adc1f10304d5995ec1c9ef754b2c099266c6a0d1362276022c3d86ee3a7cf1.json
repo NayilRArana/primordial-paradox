@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a9adc1f10304d5995ec1c9ef754b2c099266c6a0d1362276022c3d86ee3a7cf1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cb9f41ee3390d150:1247 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pint down. App still warm / * He smiles. Still at table\n2. * Foam gone. Pint still his / * App stays on. Faithful lad\n3. * Chair empty. Pint remains / * App rings. He stays keen\n4. * Last sip. App still glowing / * Keeps seat. Keeps the pint\n5. * Spoons rests. App still lit / * He nods. Pint still his",
+    "usage": {
+      "completion_tokens": 422,
+      "completion_tokens_details": {
+        "reasoning_tokens": 320
+      },
+      "prompt_tokens": 318,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 740
+    }
+  }
+}

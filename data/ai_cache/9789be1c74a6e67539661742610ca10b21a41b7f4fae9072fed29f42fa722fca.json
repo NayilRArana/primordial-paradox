@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9789be1c74a6e67539661742610ca10b21a41b7f4fae9072fed29f42fa722fca",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:34Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:dd4eef766d08096c:946 chars>"
+  },
+  "response": {
+    "text": "1. BEST: C, the raised pint reads instantly as a landlord.\n2. Darken the outline around the pint mug; the white foam blends into the sleeve.\n3. Add one pixel of black shading under the chin so the head separates from the collar.\n4. Make the towel over the left arm two pixels wider; it reads as a bare arm at small size.\n5. Give the grey waistcoat a darker bottom edge so it separates from the brown trousers.\n6. Widen the feet by one pixel each so he stands firmly on the ground line.",
+    "usage": {
+      "completion_tokens": 327,
+      "completion_tokens_details": {
+        "reasoning_tokens": 203
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 752
+    }
+  }
+}

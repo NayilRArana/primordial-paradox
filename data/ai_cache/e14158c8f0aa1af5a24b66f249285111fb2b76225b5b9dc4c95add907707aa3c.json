@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e14158c8f0aa1af5a24b66f249285111fb2b76225b5b9dc4c95add907707aa3c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:15Z",
+  "request": {
+    "image_bytes": 4998,
+    "image_sha256": "6014f8314a4f5998dcf2859c33b1d30e82d106f631d243de823e192061b8ea90",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:deb652b7fda3d733:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 6\nANIMATION_POTENTIAL: 3\nFIX 1: A chest logo on the viewer right side of the bright blue shirt is a two by two dark pixel blob that reads as dirt, delete those four pixels and fill them with the shirt blue\nFIX 2: B waist newspaper has grey text dots across its full width making it read as static, keep only three grey dots in one row on the right third and fill all other dot pixels with the pale newspaper grey\nFIX 3: C hand over the beige newspaper on the viewer right merges with the paper colour, recolour the hand edge pixels to the brown outline colour and keep only two centred skin pixels",
+    "usage": {
+      "completion_tokens": 3128,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2954
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3680
+    }
+  }
+}

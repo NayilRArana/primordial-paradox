@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4e5dfd9e28115400830d2c3e74e04a514586d83f14605860c6a47cf6db65b733",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2e979da241f628fc:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 best match for killings\n2. 5 dry British\n3. 4 cold tea habit\nBEST: 3",
+    "usage": {
+      "completion_tokens": 669,
+      "completion_tokens_details": {
+        "reasoning_tokens": 630
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 969
+    }
+  }
+}

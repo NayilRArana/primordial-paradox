@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3123125490da3e5f2ec4e75da1d5d00deaa96d4248c421109ed0f5be11faf00e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:74442b1b08552328:1526 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You step close. / * He grips his pint tight. / * He heard about town.\n2. * You ask for chat. / * He eyes the door first. / * He knows your fists.\n3. * You raise a hand. / * He steps back, wary. / * He saved points once.\n4. * You want a word? / * He keeps pint low now. / * He heard you hit lads.\n5. * You try to talk. / * He sips, eyes on you. / * He backs that stool up.",
+    "usage": {
+      "completion_tokens": 463,
+      "completion_tokens_details": {
+        "reasoning_tokens": 334
+      },
+      "prompt_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 859
+    }
+  }
+}

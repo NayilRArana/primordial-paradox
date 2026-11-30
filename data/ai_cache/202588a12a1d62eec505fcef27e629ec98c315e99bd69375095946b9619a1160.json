@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "202588a12a1d62eec505fcef27e629ec98c315e99bd69375095946b9619a1160",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:04af09bc456e5ef5:1057 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best quiet docks match\n2. 4 clear slip away dread\n3. 2 specific crane cold stare\nBEST: 5",
+    "usage": {
+      "completion_tokens": 427,
+      "completion_tokens_details": {
+        "reasoning_tokens": 385
+      },
+      "prompt_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 716
+    }
+  }
+}

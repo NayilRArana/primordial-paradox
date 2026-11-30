@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "904af63b421c28c102e233c8347e1bb1b097005ac13352849bf414b0361be48b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:85a5be705c2d5973:3276 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "ped_solent_student_win_kill | 2 | * He counts fallen chips. | repetitive, flat\ntalk_ped_solent_student | 3 | * Rates Greggs ten out. | clumsy, incomplete\nbattle_intro_ped_solent_student | 2 | * Wants the pound deal. | clumsy, unclear\nbattle_intro_ped_chip_shop__k1 | 3 | * Radio hums, unbothered. | flat\ntalk_ped_chip_shop__k1 | 3 | * A cricket game crackles on. | unclear, odd\nped_chip_shop_win_kill | 2 | * He clutches his fryer. | repetitive guarding",
+    "usage": {
+      "completion_tokens": 686,
+      "completion_tokens_details": {
+        "reasoning_tokens": 534
+      },
+      "prompt_tokens": 931,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1617
+    }
+  }
+}

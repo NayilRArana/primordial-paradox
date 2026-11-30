@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d9ed5b85190d4fbf283f4c02067d0bfced64176d1c586d24ecb146c6e44280f8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:403f46e4ccc57f5d:1588 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Foreman, wary now / * Wants tea left alone / * Fears town scrap talk\n2. * Tile man, heard a lot / * Wants shift done by six / * Fears boots near grout\n3. * Foreman with hot tea / * Wants a quiet morning / * Fears your last fight\n4. * He heard about scraps / * Wants these tiles safe / * Fears a loud row\n5. * Foreman, eyes your fists / * Wants no bother today / * Fears wonky tea time",
+    "usage": {
+      "completion_tokens": 484,
+      "completion_tokens_details": {
+        "reasoning_tokens": 355
+      },
+      "prompt_tokens": 421,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 905
+    }
+  }
+}

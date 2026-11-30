@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0095c361746cedf2748ba992ff33a7ee1918eff0a3e937b448e92f95aa5ff169",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:01dcf7cbf627c980:1125 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 whole sentences, scared and hiding behind a bin\n2. 3 grips flask, calm cuppa fits hiding fear\n3. 2 hugs scarf, quiet match fits scared habit\nBEST: 5",
+    "usage": {
+      "completion_tokens": 347,
+      "completion_tokens_details": {
+        "reasoning_tokens": 290
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 649
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a3d1935256a5ba42fd5a6774e1e2d90fa5deda9521852d7490a15fe131100086",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Chip Butty (heal). Current description: Carbs on carbs. The student way.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Bread holding chips like a warm hug.\n2. Grease proof comfort for soldiers of hunger.\n3. A carb sandwich built for cold nights.\n4. Shame free grease to keep you going.",
+    "usage": {
+      "completion_tokens": 247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_tokens": 114,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 361
+    }
+  }
+}

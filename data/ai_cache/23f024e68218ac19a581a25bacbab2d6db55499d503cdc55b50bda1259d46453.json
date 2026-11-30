@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "23f024e68218ac19a581a25bacbab2d6db55499d503cdc55b50bda1259d46453",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:52Z",
+  "request": {
+    "image_bytes": 18780,
+    "image_sha256": "c73155a0dd2e6aa77f5e56b89fa6430b3dabe34456addc2393eec1d7e9fa2741",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7bff59b5bb6bbff6:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 4\nCOMPOSITION: 4\nFIX 1: Move the HEAT text at the top right down 8 pixels and place a solid black rectangle 56 by 12 pixels behind it so the white letters stop blending into the grey brick tiles\nFIX 2: Reduce the dialogue box at the bottom from its current tall black block to 48 pixels high and move the line The storm is over up to sit directly under the green top border leaving no empty black space below it\nFIX 3: Shift the house on the right edge left by 32 pixels so its red roof, beige wall, orange door and rightmost window are fully inside the frame instead of being cropped by the window border",
+    "usage": {
+      "completion_tokens": 930,
+      "completion_tokens_details": {
+        "reasoning_tokens": 753
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2039
+    }
+  }
+}

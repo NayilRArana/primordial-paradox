@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "b235d7b6ddc28b28f6c0a649976322da40f9d6939fe6cebc2009bcccbd97be3b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "# Primordial Paradox\n\nA retro NES style role playing game about reincarnated Greek gods on Southampton's Town Quay.\n\nYou win fights by talking as well as by hitting.\n\nGameMaker project, Python tooling, and a pipeline that uses Meta's Muse models for writing, vision critique and concept art.\n\nThis is the main repository.\n\nA second repository holds only the Meta Global AI Developer Hackathon work:\n\n- github.com/NayilRArana/primordial-paradox-ember\n\n",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "# Primordial Paradox\n\nA retro NES style role playing game. It is about reincarnated Greek gods on Southampton's Town Quay.\n\nYou win fights by talking as well as by hitting.\n\nIt is a GameMaker project. It uses Python tooling. It uses a pipeline with Meta's Muse models for writing, vision critique and concept art.\n\nThis is the main repository.\n\nA second repository holds only the Meta Global AI Developer Hackathon work:\n\n- github.com/NayilRArana/primordial-paradox-ember",
+    "usage": {
+      "completion_tokens": 178,
+      "completion_tokens_details": {
+        "reasoning_tokens": 61
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 468
+    }
+  }
+}

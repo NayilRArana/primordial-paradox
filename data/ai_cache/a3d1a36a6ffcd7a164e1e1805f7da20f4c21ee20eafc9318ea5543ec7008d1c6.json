@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a3d1a36a6ffcd7a164e1e1805f7da20f4c21ee20eafc9318ea5543ec7008d1c6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:832d96a87fcc22bc:3320 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "ped_sotonian_win_kill | 2 | * Chips spill onto wet slabs | clearer image\ntalk_ped_busker__k3 | 3 | * His songs blur into one. | clearer than merge\nbattle_intro_ped_dog_walker | 2 | * Begs one treat for himself | livelier\ntalk_ped_cyclist | 3 | * Maps beep a tiny detour. | funnier route gag\nbattle_intro_ped_sotonian | 3 | * Fears the last bus home. | local dread lands\ntalk_ped_dog_walker | 3 | * Says he's all talk, sadly. | warmer deadpan",
+    "usage": {
+      "completion_tokens": 842,
+      "completion_tokens_details": {
+        "reasoning_tokens": 692
+      },
+      "prompt_tokens": 1018,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1860
+    }
+  }
+}

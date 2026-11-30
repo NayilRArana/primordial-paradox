@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2d3e5e1af62654cc9031234b56ecc364bf8c55bb04d245b1f293883cf9739a11",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:08Z",
+  "request": {
+    "image_bytes": 1216,
+    "image_sha256": "77f30fc97ec6338108a4c2f9ae1baf4d5ff0f5e042cad1771db7f694e8df8818",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:beb5b9a5bc062264:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: Frames 5 to 8 repeat the front face from frames 1 to 4 so move the two black eye pixels and the black mouth pixel one pixel to the right edge of the skin area to make a true side profile\nFIX 2: The white marking across the blue chest in all eight frames is one solid blob so carve a one pixel black vertical divider through its centre and delete its lowest white pixel to suggest crossed arms or a belt buckle instead of a chest emblem\nFIX 3: The white cap brim in frame 1 and frame 2 is a solid white bar with no black separation from the skin forehead so change the bottom row of the cap from white to black across the full cap width to separate hat from face",
+    "usage": {
+      "completion_tokens": 1522,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1319
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 1987
+    }
+  }
+}

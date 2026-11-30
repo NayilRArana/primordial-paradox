@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bd5003bcc5304c0841bd43edeecb33805e28584f9e008cf2363b20fa580cadb1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6fa5dd68493cc867:1105 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 most specific to a ferry worker and the habit distracts from fear\n2. 5 clearly hiding fear behind a small habit\n3. 2 nervous laugh and lanyard straightening reads as hiding fear\nBEST: 1",
+    "usage": {
+      "completion_tokens": 475,
+      "completion_tokens_details": {
+        "reasoning_tokens": 414
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 788
+    }
+  }
+}

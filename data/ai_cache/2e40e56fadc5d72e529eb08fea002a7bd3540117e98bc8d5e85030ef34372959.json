@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2e40e56fadc5d72e529eb08fea002a7bd3540117e98bc8d5e85030ef34372959",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:37Z",
+  "request": {
+    "image_bytes": 5081,
+    "image_sha256": "e0308c1d14cd9dea1bd8fe610c9cb554b0e53f1e76d06fecdc15a752db5f1364",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:fb32059d7a3b31e5:945 chars>"
+  },
+  "response": {
+    "text": "1. BEST: B, the glasses and face read clearly at small size.\n2. Thicken the dark outline around the right arm; it blends into the blue backdrop.\n3. Add one pixel of white highlight to the grey hair bun to separate it from the background.\n4. Make the orange belt two pixels taller so it reads as a bag not a stripe.\n5. Darken the grey trousers by one shade so the legs separate from the coat hem.\n6. Widen the brown shoes by one pixel each so the sprite stands firmly on the ground.",
+    "usage": {
+      "completion_tokens": 237,
+      "completion_tokens_details": {
+        "reasoning_tokens": 114
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 662
+    }
+  }
+}

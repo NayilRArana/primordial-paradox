@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7e1d29bd0bbf84253d6bf38fa9093ab818561a239d31171ca20fbe5b8a30fc41",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c111e787715714d6:1605 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Cyclist hides by bin. / * Strava loop still pings. / * Bell stays silent now.\n2. * Lycra trembles by bin. / * He wants the canal path. / * He fears wet leaf piles.\n3. * He ducks behind a bin. / * He wants home for tea. / * He fears more bells ring.\n4. * Cyclist grips cold bin. / * He wants a quiet route. / * He fears your muddy feet.\n5. * He hugs his bike close. / * He wants cafe lights. / * He fears dropped chains.",
+    "usage": {
+      "completion_tokens": 436,
+      "completion_tokens_details": {
+        "reasoning_tokens": 301
+      },
+      "prompt_tokens": 419,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 855
+    }
+  }
+}

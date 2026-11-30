@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d667d9acc8c498ee8c5f51c58f9f40bb4e4171bd45b089f05485ad94a90fcad2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8039075afa1b475e:1122 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 pun and tea habit\n2. 5 dry grout joke\n3. 4 clean tea shake\nBEST: 3",
+    "usage": {
+      "completion_tokens": 463,
+      "completion_tokens_details": {
+        "reasoning_tokens": 423
+      },
+      "prompt_tokens": 327,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 790
+    }
+  }
+}

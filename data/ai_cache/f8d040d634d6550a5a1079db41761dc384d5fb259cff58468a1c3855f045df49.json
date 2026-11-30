@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f8d040d634d6550a5a1079db41761dc384d5fb259cff58468a1c3855f045df49",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8e5197b840cc48e6:1031 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 specific foreman, dry British, grammatical\n2. 2 matches first meeting / never heard of player\n3. 1 grout and level, builder-specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 426,
+      "completion_tokens_details": {
+        "reasoning_tokens": 374
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 720
+    }
+  }
+}

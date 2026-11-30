@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "165c15fdc2c607523a92994aa21bad93d51ff78c415c132884423ec9b407754d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:564336ecf05aabed:1020 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best first-meeting fit\n2. 1 specific notebook detail\n3. 3 dry British tone\nBEST: 5",
+    "usage": {
+      "completion_tokens": 677,
+      "completion_tokens_details": {
+        "reasoning_tokens": 637
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 973
+    }
+  }
+}

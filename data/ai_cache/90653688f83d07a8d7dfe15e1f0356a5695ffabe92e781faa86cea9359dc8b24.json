@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "90653688f83d07a8d7dfe15e1f0356a5695ffabe92e781faa86cea9359dc8b24",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ac978a7b948a6ab8:1557 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * They back toward pier / * Hands up, no photos / * Their voice goes thin\n2. * Sun hat tipped low / * They inch past bollard / * Sea gulls hush nearby\n3. * They stare at your boots / * Lanyard swings, still / * Ferry horn sounds far\n4. * They mouth, please no / * Feet shuffle to gangway / * The town feels quiet\n5. * Their tea cools untouched / * They glance at the sign / * Steps fade on wet stone",
+    "usage": {
+      "completion_tokens": 477,
+      "completion_tokens_details": {
+        "reasoning_tokens": 358
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 881
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a87127dd0b8e62f95f50aa8a00aef4e44a2d3f27a432271535575868716296ab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:de1e2d970d89d193:1608 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Local lad, scarf on. / * Wants ferry home fast. / * Fears your quiet steps.\n2. * Southampton docker lad. / * Wants last boat out. / * Fears still town air.\n3. * Chip shop lad, hat low. / * Wants bus to home. / * Fears doors shut soft.\n4. * Ferry queue soft lad. / * Wants tide to hurry. / * Fears your name said.\n5. * Wool hat local man. / * Wants home by night. / * Fears silent streets.",
+    "usage": {
+      "completion_tokens": 477,
+      "completion_tokens_details": {
+        "reasoning_tokens": 346
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 902
+    }
+  }
+}

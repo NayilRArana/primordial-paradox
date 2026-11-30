@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d557bf7531a4b305d199488cbeb98e2ade4b61717a759f043aa6c36c265a8ae0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9ac7764c634f3df2:1057 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 dry understated fear\n2. 5 clear habit and motive\n3. 2 specific quay detail\nBEST: 4",
+    "usage": {
+      "completion_tokens": 391,
+      "completion_tokens_details": {
+        "reasoning_tokens": 351
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 679
+    }
+  }
+}

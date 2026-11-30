@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c42031406ecb9172e54b62157efbca402ad70e46cd04a162bfdc7fbbb84a755e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Sausage Roll' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Grease helps. Wounds close. Belly full.\n2. Flaky, warm, gone in four bites.\n3. Bakery special. Restores health politely.\n4. Eaten over bin. Mends you right up.\n5. Four bites. Zero shame. Fully healed.\n6. Warm flaky joy. You feel full again.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Eaten over bin is pure Southampton JRPG energy \u2014 specific, bleak, and funny as a healing item.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 193,
+      "completion_tokens_details": {
+        "reasoning_tokens": 156
+      },
+      "prompt_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 329
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4dfedd376b75b0ddda9ce2915cf18e37257c4e5be7c2940e5c184216e5b9c7b4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:464c6f3fc79e4920:1032 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most specific and dry\n2. 1 matches first meeting\n3. 6 specific but weaker\nBEST: 3",
+    "usage": {
+      "completion_tokens": 420,
+      "completion_tokens_details": {
+        "reasoning_tokens": 381
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 719
+    }
+  }
+}

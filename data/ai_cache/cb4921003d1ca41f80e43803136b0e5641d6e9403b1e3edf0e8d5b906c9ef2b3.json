@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cb4921003d1ca41f80e43803136b0e5641d6e9403b1e3edf0e8d5b906c9ef2b3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7b14416ab3e950e9:4091 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Honest status as of 2026-12-01\" UNSUPPORTED\n2. \"test_bake_meta 7, test_demo_overlay 9, test_event_audio_map 6, test_project 5, test_scene_palette_set 4, test_demo_cut_180 3, test_final_battle 3, test_map_style 3, test_models_used 3, test_music_coverage 3, test_music_everywhere 3\" UNSUPPORTED\n3. \"one or two each in test_cleanroom, test_fight_endings, test_judge_frames, test_ship_interior, test_talk_live_s5 and 18 other files\" UNSUPPORTED\n4. \"weapon sprite tests in test_final_battle, test_demo_overlay, test_scene_palette_set, test_scene_palettes\" are pre existing OK-CITED\n5. \"test_wessex_court\" generators_current test and script \"tools/wire_s1_approach.py\" would overwrite the dialogue rewrite and is slated for retirement OK-CITED\n6. \"tools/wire_s1_approach.py\" exists CONTRADICTED\n7. \"test_map_style, test_event_audio_map, test_storm_wind\" are pre existing or unrelated OK-CITED\n8. \"enemy_phases director name check\" is pre existing or unrelated OK-CITED\n9. \"a build inputs test that wants two Kirin sound files (kirin_gather.wav and kirin_strike.wav under the sfx audio folder) that have not been generated\" OK-CITED\n10. \"test_bake_meta fails because the baked Meta answers lack rows for newly added reachable cards\" UNSUPPORTED\n11. \"It needs a live key bake\" UNSUPPORTED\n12. \"The remaining failures were not individually triaged\" UNSUPPORTED\n13. \"many are gaps of the slim upload (no audio, caches or generated mirrors)\" OK-CITED\n14. \"most of the newest systems are in a build\" OK-CITED\n15. \"They have not been played through by the project owner\" OK-CITED\n16. \"Picker and save stars\" are unverified OK-CITED\n17. \"Result box paging\" is unverified OK-CITED\n18. \"Sound effects\" are unverified OK-CITED\n19. \"Sky Splitter unlock\" is unverified OK-CITED\n20. \"Ring gun\" is unverified OK-CITED\n21. \"Police heat\" is unverified OK-CITED\n22. \"Calm quay\" is unverified OK-CITED\n23. \"Gemini reviews for the calm world, police and several other lanes were not obtained\" UNSUPPORTED\n24. \"Full local suite re-runs after the last lanes are not recorded\" UNSUPPORTED\n25. \"Konrad post boss unlock flag\" is an open design item UNSUPPORTED\n26. \"Percy still dropping Tide Step as a reward\" is an open design item UNSUPPORTED\n27. \"a fourth party slot\" is an open design item UNSUPPORTED\n28. \"wiring the remaining Percy sound effects\" is an open design item UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 3442,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2775
+      },
+      "prompt_tokens": 1166,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4608
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "031d4983c81c0353fd5bbb0633609468f7c9459f2dc0f9a784b8bcb99eb68af5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9a632408e777bdc1:1058 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 wary and specific to scuffles\n2. 1 dry list joke fits heard something\n3. 3 British report joke fits situation\nBEST: 4",
+    "usage": {
+      "completion_tokens": 311,
+      "completion_tokens_details": {
+        "reasoning_tokens": 264
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 606
+    }
+  }
+}

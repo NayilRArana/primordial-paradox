@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "98ab1a1858252c59551f0997f607537eac4f8108cfb4b7baa1d15bd66f3a7145",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8ecda0b58021671f:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 funniest gull-specific nervous shuffle\n2. 3 casual whistle hiding fear\n3. 5 quay chip backstory, tapping feet\nBEST: 2",
+    "usage": {
+      "completion_tokens": 584,
+      "completion_tokens_details": {
+        "reasoning_tokens": 536
+      },
+      "prompt_tokens": 309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 893
+    }
+  }
+}

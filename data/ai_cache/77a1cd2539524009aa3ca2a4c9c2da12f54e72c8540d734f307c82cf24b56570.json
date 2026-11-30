@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "77a1cd2539524009aa3ca2a4c9c2da12f54e72c8540d734f307c82cf24b56570",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:91e121626fc57f38:1021 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 introduces himself, is actually on the ladder, and the wobbly shelf is character-specific\n2. 5 is below the ladder, fits a first meeting, and wobbly rain is dry British humour\n3. 6 is shouting up to a ladder, but \"ear by ear\" is clumsy repetition\nBEST: 4",
+    "usage": {
+      "completion_tokens": 754,
+      "completion_tokens_details": {
+        "reasoning_tokens": 670
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1051
+    }
+  }
+}

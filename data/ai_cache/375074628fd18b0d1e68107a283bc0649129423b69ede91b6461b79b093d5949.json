@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "375074628fd18b0d1e68107a283bc0649129423b69ede91b6461b79b093d5949",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:26Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ada717e48a75b524:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: For A recolour the orange hood top and chest band of the dog beside A man from orange to the mustard yellow used on B and C dog coats, leaving only the 1 pixel nose and the 2 eye pixels in dark brown so the dog reads as the same dog in all three candidates\nFIX 2: For B replace the solid mustard yellow 6 pixel wide face under the brown hood with the pale skin colour used on A man face, setting the left eye and right eye as single black pixels 3 pixels apart and the mouth as a single black pixel centred below them\nFIX 3: For C add a continuous 1 pixel black outline along the 5 pixel wide top edge of the yellow dog back between the grey head and the rear tip, because those yellow pixels currently touch the dark blue backdrop with no outline separation",
+    "usage": {
+      "completion_tokens": 2913,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2692
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3464
+    }
+  }
+}

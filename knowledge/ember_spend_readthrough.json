@@ -1,0 +1,992 @@
+[
+  {
+    "id": "battle_lose",
+    "line": 1,
+    "old": "* Your last save is safe.",
+    "new": "* The deck stays cold.",
+    "why": "save line breaks tone",
+    "context": "[battle_lose] * The wind knocks you flat. / * Your last save is safe.",
+    "votes": 1
+  },
+  {
+    "id": "prometheus_veil_line",
+    "line": 4,
+    "old": "* \"Stop this, here and now.\"",
+    "new": "* End this, now.",
+    "why": "clumsy and flat",
+    "context": "[prometheus_veil_line] * \"Peace, son of the sea.\" / * \"I carried fire to men.\" / * \"The veil hides the gods.\" / * \"It cannot hide a blade.\" / * \"Stop this, here and now.\" / * \"The dead rise in London.\" / * \"The veil is failing.\"",
+    "votes": 2
+  },
+  {
+    "id": "say_door_telephone",
+    "line": 1,
+    "old": "* Nobody's picking up.",
+    "new": "* The phones ring out.",
+    "why": "repetitive nobody lines",
+    "context": "[say_door_telephone] * Telephone House. Dark. / * Nobody's picking up.",
+    "votes": 1
+  },
+  {
+    "id": "say_door_register",
+    "line": 1,
+    "old": "* Nobody inside. It's late.",
+    "new": "* The lights are off.",
+    "why": "repetitive nobody lines",
+    "context": "[say_door_register] * The registry is shut. / * Nobody inside. It's late.",
+    "votes": 1
+  },
+  {
+    "id": "percy_win_kill",
+    "line": 1,
+    "old": "* Percy follows it down.",
+    "new": "* Percy sinks beside it.",
+    "why": "pronoun is unclear",
+    "context": "[percy_win_kill] * The trident falls first. / * Percy follows it down. / * The sea goes flat.",
+    "votes": 1
+  },
+  {
+    "id": "hound_win_kill",
+    "line": 0,
+    "old": "* One blow. It lies still.",
+    "new": "* It falls, still.",
+    "why": "repeats one blow line",
+    "context": "[hound_win_kill] * One blow. It lies still. / * You step over the rope.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_morgan",
+    "line": 2,
+    "old": "* Talk him round, or fight.",
+    "new": "* Chat him round, or fight.",
+    "why": "repeats quay_morgan_intro",
+    "context": "[battle_intro_morgan] * Morgan drops the barrier. / * \"Bag check. Regulations.\" / * Talk him round, or fight.",
+    "votes": 2
+  },
+  {
+    "id": "drive_radio_5",
+    "line": 2,
+    "old": "* The reader says it twice.",
+    "new": "* He sounds scared now.",
+    "why": "\"reader says it twice\" is flat",
+    "context": "[drive_radio_5] * Force 8 off Wight. / * Force 8 off Portland. / * The reader says it twice.",
+    "votes": 1
+  },
+  {
+    "id": "drive_radio_6",
+    "line": 2,
+    "old": "* The roads are no better.",
+    "new": "* Roads flood by morning.",
+    "why": "clearer, tenser",
+    "context": "[drive_radio_6] * Portsmouth ferries held. / * Nothing sails before dawn. / * The roads are no better.",
+    "votes": 0
+  },
+  {
+    "id": "say_door_red_funnel",
+    "line": 0,
+    "old": "* Ferries. Not your ship.",
+    "new": "* Ferries wait. Not yours.",
+    "why": "smoother, deadpan",
+    "context": "[say_door_red_funnel] * Ferries. Not your ship. / * Yours is further along.",
+    "votes": 1
+  },
+  {
+    "id": "quay_bridge_wind",
+    "line": 1,
+    "old": "* You can't cross yet.",
+    "new": "* The bridge won't budge.",
+    "why": "less flat, more physical",
+    "context": "[quay_bridge_wind] * The wind shoves you back. / * You can't cross yet. / * Deal with Morgan first.",
+    "votes": 1
+  },
+  {
+    "id": "quay_percy_after_kill",
+    "line": 4,
+    "old": "* You did this.",
+    "new": "* You did that, mate.",
+    "why": "drier, less accusatory",
+    "context": "[quay_percy_after_kill] * The wind drops at once. / * One gull cries out. / * Then it's very quiet. // * The sea lies like glass. / * You did this.",
+    "votes": 3
+  },
+  {
+    "id": "s1_approach_lines_2",
+    "line": 0,
+    "old": "Montefiore, fourth block.",
+    "new": "* Montefiore, fourth block.",
+    "why": "adds missing marker",
+    "context": "[s1_approach_lines_2] Montefiore, fourth block. / You're in the small room. // The letter said more room. / With a desk by the window. // I wrote the letter, Zander. / I asked for the small one.",
+    "votes": 0
+  },
+  {
+    "id": "s1_room_lines_4",
+    "line": 3,
+    "old": "hand: MONTE FIORE, 4.12.",
+    "new": "* MONTEFIORE, 4.12.",
+    "why": "matches earlier spelling",
+    "context": "[s1_room_lines_4] * He leaves. The door won't / quite close. / * On the desk, a card in his // hand: MONTE FIORE, 4.12. // Right.",
+    "votes": 0
+  },
+  {
+    "id": "quay_dock_office_pass",
+    "line": 3,
+    "old": "* \"Sign it and come on.\"",
+    "new": "* Come on then. Move.",
+    "why": "avoids third sign line",
+    "context": "[quay_dock_office_pass] * \"Berth nine, deck two.\" / * \"Keep to your cabin.\" / * \"Sign this pink slip.\" // * \"Sign it and come on.\" / * \"I've a ladder to hold.\" / * \"Mind the rail, it's wet.\" // * The slip changes hands. / * It's warm from a pocket. / * The gate shuts behind you.",
+    "votes": 1
+  },
+  {
+    "id": "s1_courtyard_lines_1",
+    "line": 5,
+    "old": "I've got a timetable, mate.",
+    "new": "* I've a timetable.",
+    "why": "adds missing marker",
+    "context": "[s1_courtyard_lines_1] * A square of lawn between / two wings. Bins, and a door / marked LAUNDRY. // Eight hours a day, minimum. / I will be checking. // I've got a timetable, mate.",
+    "votes": 0
+  },
+  {
+    "id": "s1_room_lines_2",
+    "line": 0,
+    "old": "I can turn it round.",
+    "new": "* I can turn it round.",
+    "why": "adds missing marker",
+    "context": "[s1_room_lines_2] I can turn it round. // You can. You won't. // * He squares the last box to / the wall with his foot.",
+    "votes": 0
+  },
+  {
+    "id": "c_konrad_floor",
+    "line": 0,
+    "old": "Top deck, of course.",
+    "new": "* Parked high, naturally.",
+    "why": "cuts repeated top deck",
+    "context": "[c_konrad_floor] Top deck, of course. / Bags up. I'll lock the car.",
+    "votes": 1
+  },
+  {
+    "id": "c_quay_look",
+    "line": 1,
+    "old": "Konrad? Are you with me?",
+    "new": "* Are you with me?",
+    "why": "cuts repeated name",
+    "context": "[c_quay_look] Konrad. Look at me. / Konrad? Are you with me?",
+    "votes": 1
+  },
+  {
+    "id": "intro_wessex_courtyard_3",
+    "line": 0,
+    "old": "* Somewhere above, a window",
+    "new": "* A window shuts upstairs.",
+    "why": "tighter and clearer",
+    "context": "[intro_wessex_courtyard_3] * Somewhere above, a window / closes.",
+    "votes": 3
+  },
+  {
+    "id": "intro_wessex_room_4",
+    "line": 4,
+    "old": "Right.",
+    "new": "* Fine.",
+    "why": "drier deadpan",
+    "context": "[intro_wessex_room_4] * He leaves. The door won't / quite close. / * On the desk, a card in his // hand: MONTE FIORE, 4.12. // Right.",
+    "votes": 1
+  },
+  {
+    "id": "talk_deck_rat",
+    "line": 2,
+    "old": "* It sighs and squeaks.",
+    "new": "* It squeaks, bored.",
+    "why": "less clumsy",
+    "context": "[talk_deck_rat] * You try some small talk. / * It sniffs for biscuits. / * It sighs and squeaks.",
+    "votes": 1
+  },
+  {
+    "id": "deck_rat_win_spare",
+    "line": 2,
+    "old": "* It scurries off happy.",
+    "new": "* It trots off smug.",
+    "why": "avoids repeated exit",
+    "context": "[deck_rat_win_spare] * You share a biscuit. / * It leaves you a crumb. / * It scurries off happy.",
+    "votes": 3
+  },
+  {
+    "id": "gull_win_spare",
+    "line": 2,
+    "old": "* It leaves you a shiny bit.",
+    "new": "* It drops a coin.",
+    "why": "clearer gift",
+    "context": "[gull_win_spare] * You toss chips in the air. / * It catches one cleanly. / * It leaves you a shiny bit.",
+    "votes": 0
+  },
+  {
+    "id": "quay_percy_intro__k3",
+    "line": 2,
+    "old": "* Talk, or fight. Fight.",
+    "new": "* Talk, or fight. Hard.",
+    "why": "removes clumsy repeated Fight.",
+    "context": "[quay_percy_intro__k3] * Percy does not raise it. / * \"I TASTE YOUR VICTORIES.\" / * Talk, or fight. Fight.",
+    "votes": 0
+  },
+  {
+    "id": "talk_navy_sailor__k2",
+    "line": 2,
+    "old": "* \"Please. My watch ends.\"",
+    "new": "* Please. I am barely awake.",
+    "why": "varies repetitive watch ends line.",
+    "context": "[talk_navy_sailor__k2] * \"I heard about the rest.\" / * \"I am only a sailor.\" / * \"Please. My watch ends.\"",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_sailors__k2",
+    "line": 2,
+    "old": "* He means it.",
+    "new": "* He is fully a crate now.",
+    "why": "clearer than flat He means it.",
+    "context": "[battle_intro_sailors__k2] * A sailor ducks the hatch. / * \"I am a crate. A crate.\" / * He means it.",
+    "votes": 2
+  },
+  {
+    "id": "bilge_slime_win_spare",
+    "line": 0,
+    "old": "* You stay for a warm chat.",
+    "new": "* You offer it a warm hello.",
+    "why": "stay for a chat was clumsy.",
+    "context": "[bilge_slime_win_spare] * You stay for a warm chat. / * The slime glows softly. / * It's here tomorrow too.",
+    "votes": 1
+  },
+  {
+    "id": "talk_rope_knot",
+    "line": 2,
+    "old": "* You step back, for now.",
+    "new": "* You let it win this round.",
+    "why": "drier than flat for now ending.",
+    "context": "[talk_rope_knot] * You try to untie it. / * It pulls tighter. / * You step back, for now.",
+    "votes": 3
+  },
+  {
+    "id": "talk_rogue_wave",
+    "line": 2,
+    "old": "* It swells with hope.",
+    "new": "* It just wants a hug.",
+    "why": "swells with hope was off tone.",
+    "context": "[talk_rogue_wave] * You hear a low moan. / * It wants the deck. / * It swells with hope.",
+    "votes": 1
+  },
+  {
+    "id": "talk_gull__k2",
+    "line": 0,
+    "old": "* You mention the weather.",
+    "new": "* You mention the rain.",
+    "why": "duplicate of prior row",
+    "context": "[talk_gull__k2] * You mention the weather. / * It shrieks and hops back. / * It drops a chip. Politely.",
+    "votes": 1
+  },
+  {
+    "id": "talk_deck_rat__k2",
+    "line": 0,
+    "old": "* You try some small talk.",
+    "new": "* You try small talk.",
+    "why": "duplicate of prior row",
+    "context": "[talk_deck_rat__k2] * You try some small talk. / * It trembles mid squeak. / * It offers a crumb.",
+    "votes": 0
+  },
+  {
+    "id": "talk_deck_hound__k2",
+    "line": 1,
+    "old": "* It sniffs, then flinches.",
+    "new": "* It sniffs you. Startled.",
+    "why": "repetitive sniff line",
+    "context": "[talk_deck_hound__k2] * It whimpers and shakes. / * It sniffs, then flinches. / * It hides behind the rope.",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_gull__k2",
+    "line": 2,
+    "old": "* It forgot the chips.",
+    "new": "* It forgot your chips.",
+    "why": "clumsy",
+    "context": "[battle_intro_gull__k2] * A gull clutches the rail. / * It is looking at the sky. / * It forgot the chips.",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_deck_rat__k3",
+    "line": 0,
+    "old": "* A rat holds up a biscuit.",
+    "new": "* A rat offers a biscuit.",
+    "why": "clearer",
+    "context": "[battle_intro_deck_rat__k3] * A rat holds up a biscuit. / * A gift. For your mercy. / * Its legs are ready.",
+    "votes": 0
+  },
+  {
+    "id": "talk_petty_officer__k1",
+    "line": 1,
+    "old": "* He stamps once. Slowly.",
+    "new": "* He taps the desk. Slowly.",
+    "why": "avoids stamp repeat",
+    "context": "[talk_petty_officer__k1] * You ask about his board. / * He stamps once. Slowly. / * He keeps the desk between.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_rogue_wave__k3",
+    "line": 0,
+    "old": "* A wave goes flat.",
+    "new": "* A wave gives up early.",
+    "why": "fresher than flat repeat",
+    "context": "[battle_intro_rogue_wave__k3] * A wave goes flat. / * It lies on the deck. / * It begs the wind to stay.",
+    "votes": 2
+  },
+  {
+    "id": "talk_bilge_slime__k3",
+    "line": 2,
+    "old": "* It begs. In slime.",
+    "new": "* It begs in fluent slime.",
+    "why": "sharper wording",
+    "context": "[talk_bilge_slime__k3] * The slime goes flat. / * It tries to be a stain. / * It begs. In slime.",
+    "votes": 2
+  },
+  {
+    "id": "calm_begins",
+    "line": 2,
+    "old": "* Strangers are only people.",
+    "new": "* Strangers mean no harm.",
+    "why": "less flat",
+    "context": "[calm_begins] * The storm is over. / * Nothing here hunts you. / * Strangers are only people.",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_soton_student",
+    "line": 1,
+    "old": "* Wants Highfield glory",
+    "new": "* He craves Highfield glory.",
+    "why": "fuller line",
+    "context": "[battle_intro_ped_soton_student] * A posh student guards / * Wants Highfield glory / * Fears missing brunch",
+    "votes": 1
+  },
+  {
+    "id": "talk_ped_soton_student",
+    "line": 2,
+    "old": "* Mum pays for oat lattes.",
+    "new": "* Mum funds his oat lattes.",
+    "why": "clearer context",
+    "context": "[talk_ped_soton_student] * You ask about lectures. / * He sighs at attendance. / * Mum pays for oat lattes.",
+    "votes": 2
+  },
+  {
+    "id": "ped_solent_student_win_kill",
+    "line": 1,
+    "old": "* Student counts chips",
+    "new": "* He counts fallen chips.",
+    "why": "repetitive, flat",
+    "context": "[ped_solent_student_win_kill] * Your hit steals chips / * Student counts chips",
+    "votes": 1
+  },
+  {
+    "id": "talk_ped_solent_student",
+    "line": 2,
+    "old": "* Rates Greggs ten",
+    "new": "* Rates Greggs ten out.",
+    "why": "clumsy, incomplete",
+    "context": "[talk_ped_solent_student] * Student has never met you / * Asks about your rent / * Rates Greggs ten",
+    "votes": 2
+  },
+  {
+    "id": "battle_intro_ped_solent_student",
+    "line": 1,
+    "old": "* Wants pound meal deal",
+    "new": "* Wants the pound deal.",
+    "why": "clumsy, unclear",
+    "context": "[battle_intro_ped_solent_student] * Solent student, cheerful / * Wants pound meal deal / * Fears Soton union talk",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_chip_shop__k1",
+    "line": 2,
+    "old": "* Radio hums far away.",
+    "new": "* Radio hums, unbothered.",
+    "why": "flat",
+    "context": "[battle_intro_ped_chip_shop__k1] * He eyes your boots wary. / * Salt stays in fist. / * Radio hums far away.",
+    "votes": 3
+  },
+  {
+    "id": "ped_chip_shop_win_kill",
+    "line": 1,
+    "old": "* He guards his fryer.",
+    "new": "* He clutches his fryer.",
+    "why": "repetitive guarding",
+    "context": "[ped_chip_shop_win_kill] * Chips fly everywhere. / * He guards his fryer.",
+    "votes": 2
+  },
+  {
+    "id": "talk_ped_foreman",
+    "line": 1,
+    "old": "* He says is no problem.",
+    "new": "* He says no problem.",
+    "why": "fixes grammar.",
+    "context": "[talk_ped_foreman] * You ask about the tiles. / * He says is no problem. / * He offers tea. Still hot.",
+    "votes": 3
+  },
+  {
+    "id": "ped_foreman_win_spare",
+    "line": 1,
+    "old": "* He nods. Is no problem.",
+    "new": "* He nods. Problem solved.",
+    "why": "avoids repetitive broken phrase.",
+    "context": "[ped_foreman_win_spare] * You leave his tiles be. / * He nods. Is no problem. / * He pours you hot tea.",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_foreman__k2",
+    "line": 1,
+    "old": "* His tea shakes. Tiles",
+    "new": "* His tea shakes hard.",
+    "why": "completes unfinished line.",
+    "context": "[battle_intro_ped_foreman__k2] * He hides behind tiles. / * His tea shakes. Tiles / * He fears the grout dust.",
+    "votes": 2
+  },
+  {
+    "id": "talk_ped_ladder",
+    "line": 0,
+    "old": "* You say one minute?",
+    "new": "* You ask for one minute.",
+    "why": "clearer than awkward question.",
+    "context": "[talk_ped_ladder] * You say one minute? / * He nods, eyes on shelf. / * He taps spirit level.",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_foreman__k3",
+    "line": 2,
+    "old": "* His tiles beg you leave.",
+    "new": "* Tiles beg you to leave.",
+    "why": "fixes clumsy verb grammar.",
+    "context": "[battle_intro_ped_foreman__k3] * He packs tea. Fast. / * He wants his van now. / * His tiles beg you leave.",
+    "votes": 3
+  },
+  {
+    "id": "talk_ped_saints_fan__k1",
+    "line": 1,
+    "old": "* He guards his chips flat",
+    "new": "* He guards his chips.",
+    "why": "clearer.",
+    "context": "[talk_ped_saints_fan__k1] * Easy now, soft boots / * He guards his chips flat / * His flask taps his scarf",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_saints_fan__k3",
+    "line": 1,
+    "old": "* He grips scarf to run",
+    "new": "* He grips his scarf.",
+    "why": "cleaner.",
+    "context": "[battle_intro_ped_saints_fan__k3] * Terrified he scans gates / * He grips scarf to run / * He whispers of leaving",
+    "votes": 3
+  },
+  {
+    "id": "talk_ped_saints_fan__k3",
+    "line": 0,
+    "old": "* He begs the bus comes",
+    "new": "* He begs the bus soon.",
+    "why": "grammar fixed.",
+    "context": "[talk_ped_saints_fan__k3] * He begs the bus comes / * His shoes squeak wetly / * He mouths ticket, home",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_ladder__k2",
+    "line": 2,
+    "old": "* He mouths one minute.",
+    "new": "* He mouths back softly.",
+    "why": "less repetitive.",
+    "context": "[battle_intro_ped_ladder__k2] * He clutches one rung. / * His ladder feels tall. / * He mouths one minute.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_saints_fan__k2",
+    "line": 1,
+    "old": "* His flask rattles loudly",
+    "new": "* His flask rattles.",
+    "why": "tighter.",
+    "context": "[battle_intro_ped_saints_fan__k2] * He hugs his scarf tight / * His flask rattles loudly / * He steps behind a bin",
+    "votes": 1
+  },
+  {
+    "id": "talk_ped_ladder__k3",
+    "line": 2,
+    "old": "* He mouths bye softly.",
+    "new": "* He waves bye softly.",
+    "why": "less repetitive.",
+    "context": "[talk_ped_ladder__k3] * He points at his van. / * Ladder legs squeak too. / * He mouths bye softly.",
+    "votes": 0
+  },
+  {
+    "id": "talk_ped_greggs__k2",
+    "line": 0,
+    "old": "* He talks, lips flaky.",
+    "new": "* Flakes stick to his lips.",
+    "why": "clumsy.",
+    "context": "[talk_ped_greggs__k2] * He talks, lips flaky. / * He offers crumbs only. / * He begs eat elsewhere.",
+    "votes": 3
+  },
+  {
+    "id": "talk_ped_greggs__k3",
+    "line": 0,
+    "old": "* He squeaks of pastries.",
+    "new": "* Pastries! He squeaks.",
+    "why": "clumsy.",
+    "context": "[talk_ped_greggs__k3] * He squeaks of pastries. / * He points to the exit. / * He waves you off.",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_cruise_tourist__k1",
+    "line": 0,
+    "old": "* A wary tourist grips hat",
+    "new": "* Tourist grips hat, wary.",
+    "why": "repetitive.",
+    "context": "[battle_intro_ped_cruise_tourist__k1] * A wary tourist grips hat / * They keep tea unsipped / * Their lanyard hides low",
+    "votes": 2
+  },
+  {
+    "id": "battle_intro_ped_cruise_tourist__k2",
+    "line": 2,
+    "old": "* Their tea cools untouched",
+    "new": "* Their tea goes cold.",
+    "why": "flat.",
+    "context": "[battle_intro_ped_cruise_tourist__k2] * Tourist shakes in fright / * They clutch their camera / * Their tea cools untouched",
+    "votes": 0
+  },
+  {
+    "id": "talk_ped_pompey_fan__k3",
+    "line": 2,
+    "old": "* He scurries ferryward.",
+    "new": "* He scurries for ferry.",
+    "why": "clumsy.",
+    "context": "[talk_ped_pompey_fan__k3] * He begs for ferry help. / * You wave toward dock. / * He scurries ferryward.",
+    "votes": 0
+  },
+  {
+    "id": "talk_ped_gull_thief__k3",
+    "line": 2,
+    "old": "* No one on the quay speaks.",
+    "new": "* The quay ignores you.",
+    "why": "off tone",
+    "context": "[talk_ped_gull_thief__k3] * You raise one hand. / * He drops his stolen fry. / * No one on the quay speaks.",
+    "votes": 1
+  },
+  {
+    "id": "talk_ped_warden__k2",
+    "line": 2,
+    "old": "* Please take it. Take it.",
+    "new": "* Please take it now.",
+    "why": "repetitive",
+    "context": "[talk_ped_warden__k2] * You talk. He ducks. / * He offers the tablet. / * Please take it. Take it.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_spoons",
+    "line": 1,
+    "old": "* Loves cheapest deal here",
+    "new": "* Loves a cheap deal here",
+    "why": "clumsy",
+    "context": "[battle_intro_ped_spoons] * Ten am. Pint. App open. / * Loves cheapest deal here / * Fears cheap pints ending",
+    "votes": 2
+  },
+  {
+    "id": "ped_gull_thief_win_kill",
+    "line": 1,
+    "old": "* He drops one crumb only.",
+    "new": "* He drops just one crumb",
+    "why": "clumsy",
+    "context": "[ped_gull_thief_win_kill] * You swat the chip thief. / * He drops one crumb only.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_spoons__k2",
+    "line": 1,
+    "old": "* Saved no chips for you.",
+    "new": "* Saved no chips today.",
+    "why": "clumsy",
+    "context": "[battle_intro_ped_spoons__k2] * Grips pint. Table shakes / * Saved no chips for you. / * Cheap deal feels far.",
+    "votes": 1
+  },
+  {
+    "id": "talk_ped_spoons",
+    "line": 1,
+    "old": "* Saved points. He smiles.",
+    "new": "* Points saved. He beams.",
+    "why": "flat",
+    "context": "[talk_ped_spoons] * He taps app. Pint found. / * Saved points. He smiles. / * Loves rain. Cosy seats.",
+    "votes": 2
+  },
+  {
+    "id": "talk_ped_hen_do__k1",
+    "line": 0,
+    "old": "* You ask for pics",
+    "new": "* You ask for cake.",
+    "why": "avoids repeating photos and pics.",
+    "context": "[talk_ped_hen_do__k1] * You ask for pics / * Bride answers short / * L plate blocks lens",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_ferry__k1",
+    "line": 2,
+    "old": "* The 7.45 is late again.",
+    "new": "* Boat delayed. Again.",
+    "why": "cuts repetitive 7.45 mention.",
+    "context": "[battle_intro_ped_ferry__k1] * Wary eyes. Lanyard up. / * They clutch cold coffee. / * The 7.45 is late again.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_ferry__k2",
+    "line": 2,
+    "old": "* The ferry feels far.",
+    "new": "* Ferry seems miles away.",
+    "why": "clearer than feels far.",
+    "context": "[battle_intro_ped_ferry__k2] * Frightened. Lanyard up. / * They hide behind coffee. / * The ferry feels far.",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_ped_ferry__k3",
+    "line": 0,
+    "old": "* Terrified. Lanyard flaps",
+    "new": "* Terrified. Hands flapping",
+    "why": "avoids another lanyard line.",
+    "context": "[battle_intro_ped_ferry__k3] * Terrified. Lanyard flaps / * They want the next boat. / * The 7.45 can wait.",
+    "votes": 0
+  },
+  {
+    "id": "talk_ped_ferry__k2",
+    "line": 1,
+    "old": "* Thermos is their shield.",
+    "new": "* Thermos held like shield.",
+    "why": "clumsy is becomes held like.",
+    "context": "[talk_ped_ferry__k2] * You speak. They flinch. / * Thermos is their shield. / * Lanyard swings wild.",
+    "votes": 1
+  },
+  {
+    "id": "ped_ferry_win_spare",
+    "line": 2,
+    "old": "* The 7.45 says soon.",
+    "new": "* The boat is almost here.",
+    "why": "boat cannot say soon.",
+    "context": "[ped_ferry_win_spare] * You spare the commuter. / * They hug their thermos. / * The 7.45 says soon.",
+    "votes": 0
+  },
+  {
+    "id": "talk_ped_mudlark",
+    "line": 1,
+    "old": "* He smiles, beep proud.",
+    "new": "* He grins at his fork.",
+    "why": "clearer verb and sense.",
+    "context": "[talk_ped_mudlark] * You ask of his finds. / * He smiles, beep proud. / * He shows one bent fork.",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_mudlark__k2",
+    "line": 2,
+    "old": "* Gull shields his knees.",
+    "new": "* A gull eyes his knees.",
+    "why": "less clumsy nonsense.",
+    "context": "[battle_intro_ped_mudlark__k2] * He hides past a bucket. / * His pouch shrinks too. / * Gull shields his knees.",
+    "votes": 0
+  },
+  {
+    "id": "battle_intro_ped_busker",
+    "line": 0,
+    "old": "* Cape busker tunes guitar",
+    "new": "* The busker tunes guitar.",
+    "why": "fuller clearer sentence.",
+    "context": "[battle_intro_ped_busker] * Cape busker tunes guitar / * He wants encore coins / * He fears rain and gulls",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_busker",
+    "line": 1,
+    "old": "* He wants encore coins",
+    "new": "* He wants encore coins.",
+    "why": "more natural phrasing.",
+    "context": "[battle_intro_ped_busker] * Cape busker tunes guitar / * He wants encore coins / * He fears rain and gulls",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_busker",
+    "line": 2,
+    "old": "* He fears rain and gulls",
+    "new": "* He fears rain and gulls.",
+    "why": "more natural phrasing.",
+    "context": "[battle_intro_ped_busker] * Cape busker tunes guitar / * He wants encore coins / * He fears rain and gulls",
+    "votes": 1
+  },
+  {
+    "id": "ped_busker_win_kill",
+    "line": 0,
+    "old": "* Guitar twangs, hat flies",
+    "new": "* His guitar twangs loudly.",
+    "why": "clearer fuller sentence.",
+    "context": "[ped_busker_win_kill] * Guitar twangs, hat flies / * Cape tangles in chords",
+    "votes": 0
+  },
+  {
+    "id": "ped_sotonian_win_kill",
+    "line": 1,
+    "old": "* His chips flee nowhere.",
+    "new": "* Chips spill onto wet slabs",
+    "why": "clearer image",
+    "context": "[ped_sotonian_win_kill] * He drops his knit hat. / * His chips flee nowhere.",
+    "votes": 1
+  },
+  {
+    "id": "talk_ped_busker__k3",
+    "line": 2,
+    "old": "* His three songs merge",
+    "new": "* His songs blur into one.",
+    "why": "clearer than merge",
+    "context": "[talk_ped_busker__k3] * You whisper, he retreats / * Cape startles a gull / * His three songs merge",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_ped_dog_walker",
+    "line": 1,
+    "old": "* Wants treats to share.",
+    "new": "* Begs one treat for himself",
+    "why": "livelier",
+    "context": "[battle_intro_ped_dog_walker] * Dog walker, raincoat on. / * Wants treats to share. / * Fears baths and puddles.",
+    "votes": 2
+  },
+  {
+    "id": "talk_ped_cyclist",
+    "line": 2,
+    "old": "* Maps beep a tiny route.",
+    "new": "* Maps beep a tiny detour.",
+    "why": "funnier route gag",
+    "context": "[talk_ped_cyclist] * You ask about the bell. / * They ring it twice. / * Maps beep a tiny route.",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_ped_sotonian",
+    "line": 2,
+    "old": "* He fears quiet buses.",
+    "new": "* Fears the last bus home.",
+    "why": "local dread lands",
+    "context": "[battle_intro_ped_sotonian] * A kind local waves hi. / * He wants chip shop news. / * He fears quiet buses.",
+    "votes": 2
+  },
+  {
+    "id": "talk_ped_dog_walker",
+    "line": 2,
+    "old": "* He says he is all talk.",
+    "new": "* Says he's all talk, sadly.",
+    "why": "warmer deadpan",
+    "context": "[talk_ped_dog_walker] * You ask about his coat. / * He shows off treat bags. / * He says he is all talk.",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_ped_cyclist__k3",
+    "line": 0,
+    "old": "* They back toward",
+    "new": "* They back down the lane.",
+    "why": "completes unfinished line.",
+    "context": "[battle_intro_ped_cyclist__k3] * They back toward / * Hands shake on bars. / * They want the lane to end.",
+    "votes": 3
+  },
+  {
+    "id": "talk_police_pcso",
+    "line": 1,
+    "old": "* He said morning, sir.",
+    "new": "* He said evening, sir.",
+    "why": "fixes evening contradiction.",
+    "context": "[talk_police_pcso] * You speak to him. / * He said morning, sir. / * His radio crackles.",
+    "votes": 0
+  },
+  {
+    "id": "ped_cyclist_win_spare",
+    "line": 2,
+    "old": "* Bell says close thanks.",
+    "new": "* Bell offers close thanks.",
+    "why": "fixes clumsy grammar.",
+    "context": "[ped_cyclist_win_spare] * You wave them through. / * They nod and pedal off. / * Bell says close thanks.",
+    "votes": 1
+  },
+  {
+    "id": "quay_bloke_idle",
+    "line": 2,
+    "old": "* Buy one, get one shrugged.",
+    "new": "* Second one gets a shrug.",
+    "why": "fixes clumsy grammar.",
+    "context": "[quay_bloke_idle] * Psst. Seagull approved. / * Tastes like chips. Almost. / * Buy one, get one shrugged.",
+    "votes": 0
+  },
+  {
+    "id": "police_pcso_win_spare",
+    "line": 2,
+    "old": "* He keeps big distance.",
+    "new": "* He keeps his distance.",
+    "why": "fixes clumsy grammar.",
+    "context": "[police_pcso_win_spare] * You lower your hands. / * He nods, quite relieved. / * He keeps big distance.",
+    "votes": 2
+  },
+  {
+    "id": "battle_intro_ped_cyclist__k1",
+    "line": 2,
+    "old": "* Bell stays silent this",
+    "new": "* Bell stays silent here.",
+    "why": "completes unfinished line.",
+    "context": "[battle_intro_ped_cyclist__k1] * They eye your fists. / * Lycra stays ready to bolt. / * Bell stays silent this",
+    "votes": 3
+  },
+  {
+    "id": "talk_police_dog_unit__k3",
+    "line": 0,
+    "old": "* Handler walks back slow",
+    "new": "* Handler walks back slowly.",
+    "why": "grammar",
+    "context": "[talk_police_dog_unit__k3] * Handler walks back slow / * His hand shakes on lead / * The dog does not bark",
+    "votes": 0
+  },
+  {
+    "id": "talk_police_dog_unit__k3",
+    "line": 1,
+    "old": "* His hand shakes on lead",
+    "new": "* His hand shakes on lead.",
+    "why": "punctuation",
+    "context": "[talk_police_dog_unit__k3] * Handler walks back slow / * His hand shakes on lead / * The dog does not bark",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_police_constable__k2",
+    "line": 2,
+    "old": "* Several of him arrive.",
+    "new": "* Backup turns up late.",
+    "why": "clearer",
+    "context": "[battle_intro_police_constable__k2] * The Constable frowns. / * \"Hands where I see them.\" / * Several of him arrive.",
+    "votes": 1
+  },
+  {
+    "id": "battle_intro_police_constable__k1",
+    "line": 0,
+    "old": "* The Constable gets a book.",
+    "new": "* A Constable opens a book.",
+    "why": "clearer",
+    "context": "[battle_intro_police_constable__k1] * The Constable gets a book. / * \"I have a list of names.\" / * \"You are on it, sir.\"",
+    "votes": 2
+  },
+  {
+    "id": "talk_police_dog_unit",
+    "line": 2,
+    "old": "* He says, stay behind.",
+    "new": "* He says, \"Stay behind.\"",
+    "why": "punctuation",
+    "context": "[talk_police_dog_unit] * You mutter about leads. / * The dog yanks, thrilled. / * He says, stay behind.",
+    "votes": 3
+  },
+  {
+    "id": "police_dog_unit_win_kill",
+    "line": 1,
+    "old": "* The dog loves the chaos.",
+    "new": "* The dog loves the scrum.",
+    "why": "clearer",
+    "context": "[police_dog_unit_win_kill] * You trip the lead loop. / * The dog loves the chaos.",
+    "votes": 3
+  },
+  {
+    "id": "talk_police_armed",
+    "line": 2,
+    "old": "* He says stay where you",
+    "new": "* Stay where you are.",
+    "why": "completes truncated line.",
+    "context": "[talk_police_armed] * You ask about the laser. / * He logs it. No comment. / * He says stay where you",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_police_riot",
+    "line": 1,
+    "old": "* \"Evening, sir. Please",
+    "new": "* \"Evening, sir. Step back.",
+    "why": "fixes awkward split line.",
+    "context": "[battle_intro_police_riot] * A line of shields forms. / * \"Evening, sir. Please / * step back. All of you.\"",
+    "votes": 0
+  },
+  {
+    "id": "talk_police_inspector",
+    "line": 2,
+    "old": "* I have a few questions.",
+    "new": "* \"I have a few questions.\"",
+    "why": "adds missing speech marks.",
+    "context": "[talk_police_inspector] * You say hello. He sighs. / * He notes your accent. / * I have a few questions.",
+    "votes": 1
+  },
+  {
+    "id": "police_inspector_win_kill",
+    "line": 1,
+    "old": "* Mac flaps. Tea spills",
+    "new": "* Mac flaps. Tea spills.",
+    "why": "completes truncated line.",
+    "context": "[police_inspector_win_kill] * You thump him. He wobbles. / * Mac flaps. Tea spills",
+    "votes": 3
+  },
+  {
+    "id": "talk_police_armed__k1",
+    "line": 2,
+    "old": "* Says keep calm sir",
+    "new": "* \"Keep calm, sir.\"",
+    "why": "clearer quoted speech.",
+    "context": "[talk_police_armed__k1] * Heard about the lad / * He stays two steps back / * Says keep calm sir",
+    "votes": 1
+  },
+  {
+    "id": "talk_police_riot__k1",
+    "line": 2,
+    "old": "* The town rang already.",
+    "new": "* Town rang already.",
+    "why": "removes clumsy article.",
+    "context": "[talk_police_riot__k1] * He taps his shield. / * \"Do not test us.\" / * The town rang already.",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_police_inspector__k2",
+    "line": 0,
+    "old": "* The Inspector sighs.",
+    "new": "* He loosens his tie.",
+    "why": "sighs repeats elsewhere",
+    "context": "[battle_intro_police_inspector__k2] * The Inspector sighs. / * \"I wanted a quiet life.\" / * \"You did not.\"",
+    "votes": 3
+  },
+  {
+    "id": "battle_intro_police_inspector__k3",
+    "line": 2,
+    "old": "* The tea goes cold.",
+    "new": "* Rain hits the window.",
+    "why": "cold tea repeats later",
+    "context": "[battle_intro_police_inspector__k3] * The Inspector sips tea. / * \"Shall we finish this?\" / * The tea goes cold.",
+    "votes": 0
+  },
+  {
+    "id": "police_inspector_phase1_line",
+    "line": 0,
+    "old": "* The Inspector sighs.",
+    "new": "* He checks his watch.",
+    "why": "sighs repeats elsewhere",
+    "context": "[police_inspector_phase1_line] * The Inspector sighs. / * \"Armed unit, then.\" / * A red dot appears.",
+    "votes": 3
+  },
+  {
+    "id": "police_inspector_phase3_line",
+    "line": 0,
+    "old": "* The tea goes cold.",
+    "new": "* The kettle clicks off.",
+    "why": "cold tea repeats earlier",
+    "context": "[police_inspector_phase3_line] * The tea goes cold. / * \"Let us close this.\" / * The file is open.",
+    "votes": 1
+  },
+  {
+    "id": "talk_police_inspector_phase2",
+    "line": 2,
+    "old": "* He sips his tea.",
+    "new": "* He opens the file.",
+    "why": "sipping tea repeats",
+    "context": "[talk_police_inspector_phase2] * \"I have a file on you.\" / * \"It is quite thick.\" / * He sips his tea.",
+    "votes": 0
+  },
+  {
+    "id": "talk_police_inspector__k2",
+    "line": 0,
+    "old": "* He adjusts his mac again",
+    "new": "* He tugs at his coat.",
+    "why": "flat repeated gesture",
+    "context": "[talk_police_inspector__k2] * He adjusts his mac again / * Shoulders climb to ears / * He laughs short and thin",
+    "votes": 0
+  }
+]

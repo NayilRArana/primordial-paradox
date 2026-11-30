@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fa5143bd9b95e0545f321f6433f2263cbe003da550686ff56889092d60a62d3b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:639202e3050a1992:565 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Rum and water. Floor optional after this.\n2. Ships rum. For landlubbers pretending otherwise.\n3. One gulp and the room tilts politely.\n4. Limey rum water. Do not operate the stairs.\n5. Tastes like the navy. Sways like the sea.",
+    "usage": {
+      "completion_tokens": 314,
+      "completion_tokens_details": {
+        "reasoning_tokens": 243
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 461
+    }
+  }
+}

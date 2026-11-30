@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "90def64409d7ce3f83a387e4b9ef138804c239cc44bea6f8cb859d470684bbd8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Suspicious Roll' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Best served with tea and silence\n2. Herbal joke cigarette. Smells faintly of soup.\n3. Mildly funny and lightly healing\n4. Snack ace on a slow roll\n5. Tastes dodgy but works a treat\n6. Heals a bit and raises a smile",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Tastes dodgy but works a treat\n\nBEST: 5",
+    "usage": {
+      "completion_tokens": 303,
+      "completion_tokens_details": {
+        "reasoning_tokens": 280
+      },
+      "prompt_tokens": 125,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 428
+    }
+  }
+}

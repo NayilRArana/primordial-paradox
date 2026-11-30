@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d3bddf943cedaaf8f66f210cd51f6d4f7df49decd3e1dda98c4b22df6c08a276",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:52Z",
+  "request": {
+    "image_bytes": 1183,
+    "image_sha256": "7da8333e9ea07507be32550447a54c3958c231d7d10f8f00deb838adb29e5fb0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c66c955f63715808:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 1\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: In the leftmost down frame the solid black hair block spans the full head width and merges with the black outline so the face below it has no skin tone, change the lower 2 rows of that block to a pale skin colour from a separate head palette and place two 1 by 2 black eye pixels on the face row.\nFIX 2: In the centre up frame the torso below the black hair is the same white as the down frames with no back only distinction, recolour the torso rows to a dark blue grey from the body palette so the up frame reads as a jumper back instead of another face.\nFIX 3: In the rightmost side frame the bottom white block shows two fused legs with no gap and feet in the same position as the previous side frame, cut a 1 pixel wide transparency gap between the legs and offset the leading foot 1 pixel forward and the trailing foot 1 pixel back.",
+    "usage": {
+      "completion_tokens": 1737,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1499
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2202
+    }
+  }
+}

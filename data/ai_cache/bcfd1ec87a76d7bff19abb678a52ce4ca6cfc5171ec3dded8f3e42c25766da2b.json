@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bcfd1ec87a76d7bff19abb678a52ce4ca6cfc5171ec3dded8f3e42c25766da2b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0b6c53f01f7fb520:1579 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Armed copper, scared stiff / * Wants you cuffed, not shot / * Fears this quiet street\n2. * Armed officer, paling / * Wants an exit route / * Fears your past name\n3. * Soton PC, hand shaking / * Wants help, now please / * Fears the town hush\n4. * Red dot, sweaty cop / * Wants you on the floor / * Fears the silent town\n5. * Quiet roads, armed van / * He wants you nicked / * He fears one wrong step",
+    "usage": {
+      "completion_tokens": 730,
+      "completion_tokens_details": {
+        "reasoning_tokens": 601
+      },
+      "prompt_tokens": 411,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1141
+    }
+  }
+}

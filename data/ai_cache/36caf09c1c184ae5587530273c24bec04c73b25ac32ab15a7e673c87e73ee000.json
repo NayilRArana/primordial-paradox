@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "36caf09c1c184ae5587530273c24bec04c73b25ac32ab15a7e673c87e73ee000",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bebb07ba897f163d:11317 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. SCORE 58: strong hook and real systems, but proof and polish gaps will block a win.\n2. The mercy or kill choice with route changing consequences is the memorable core idea.\n3. TALK combat, bullet dodge patterns and kill tiers show unusual technical depth for a hackathon.\n4. Pedestrian and police reactions to kills give the world visible moral feedback.\n5. Put one real Muse Ember prompt and token trace on the demo page and README first screen to win 25 point tooling quickly.\n6. Cut the substances feature or rename it now and document the safety decision to remove the biggest judging risk in under an hour.\n7. Fix or quarantine the failing play demo check and disclose the 77 failing tests with a burn down plan before judges discover them.\n8. Record a clean 180 second capture showing spare route, kill route and a TALK exchange to secure demo points without adding new features.",
+    "usage": {
+      "completion_tokens": 346,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "prompt_tokens": 2871,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 3217
+    }
+  }
+}

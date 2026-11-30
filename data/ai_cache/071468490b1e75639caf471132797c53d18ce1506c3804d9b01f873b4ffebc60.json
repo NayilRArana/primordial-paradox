@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "071468490b1e75639caf471132797c53d18ce1506c3804d9b01f873b4ffebc60",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:21Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:df5051f862b00600:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A left hand white object at hip level is a solid white block touching the striped shirt, so redraw it as a 4 by 4 pixel object in light grey with a 1 pixel dark outline on its bottom and right edges and a 1 pixel dark gap between it and the mustard trousers.\nFIX 2: B lower face beard and skin share the same pale grey, so recolour the bottom 4 rows of the beard to mid grey and keep a 2 pixel pale skin strip above the mouth with 1 pixel dark eye dots placed 3 pixels apart to separate face from beard.\nFIX 3: C bag hanging at the hip on the left side of the sprite merges with the grey trousers, so recolour the bag to dark grey, add a 1 pixel white highlight on its top edge and a 1 pixel dark outline separating it from the red sleeve and the trouser leg.",
+    "usage": {
+      "completion_tokens": 3095,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2858
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3646
+    }
+  }
+}

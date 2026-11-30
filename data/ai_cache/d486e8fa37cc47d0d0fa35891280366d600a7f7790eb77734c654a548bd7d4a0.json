@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d486e8fa37cc47d0d0fa35891280366d600a7f7790eb77734c654a548bd7d4a0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a54153a69c768ca1:1580 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He laughs too loudly. / * He grips lead tighter. / * Staffie licks his hand.\n2. * He jokes about weather. / * He checks his pockets. / * He talks to the Staffie.\n3. * He whistles off key. / * He folds treat bags flat. / * His hands will not stop.\n4. * He says he is fine. / * He offers one biscuit. / * He steps behind the dog.\n5. * He hums the national anthem. / * He pats his stained coat. / * He will not meet your eyes.",
+    "usage": {
+      "completion_tokens": 289,
+      "completion_tokens_details": {
+        "reasoning_tokens": 154
+      },
+      "prompt_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 707
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d20fd49110ce18bbf9bd9463ee88203fec1075ce26310691dc9b29c49bfe9cf6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ed332f33b6a5a043:1057 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 clean whole sentences, specific to the crane and your stare\n2. 4 matches slipping away and being haunted\n3. 5 specific harbour crane but repeats a line from another option\nBEST: 2",
+    "usage": {
+      "completion_tokens": 452,
+      "completion_tokens_details": {
+        "reasoning_tokens": 396
+      },
+      "prompt_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 741
+    }
+  }
+}

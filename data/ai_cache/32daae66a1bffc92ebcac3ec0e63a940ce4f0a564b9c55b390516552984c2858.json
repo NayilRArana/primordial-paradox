@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "32daae66a1bffc92ebcac3ec0e63a940ce4f0a564b9c55b390516552984c2858",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:58Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9e72d08ec6c454ee:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 7\nFIX 1: A change the three light grey speckle pixels on the left chest of the brown coat to dark brown mud pixels so they read as dirt not holes\nFIX 2: B add a one pixel dark outline column along the right edge of the pale sack in the left hand so it separates from the teal trouser leg\nFIX 3: C add two single black eye pixels on the solid pink face block two pixels apart and one pixel above the mouth line so the face reads at battle size",
+    "usage": {
+      "completion_tokens": 1298,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1147
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1858
+    }
+  }
+}

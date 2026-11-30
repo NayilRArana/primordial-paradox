@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9ed3f3b6ea52edf7e47c30b62d6875d48ece0495e597d4abe9c8bdaaef83d873",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:41Z",
+  "request": {
+    "image_bytes": 20745,
+    "image_sha256": "41efe3f0e32529756be273e14997068e99b7d9455a61955d1d3c6c4eef93c1f0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:fcdb57433af8b51d:856 chars>"
+  },
+  "response": {
+    "text": "1. A battle screen on a Southampton street at dusk with a grey-haired WI Lady enemy, player character Zander, and a FIGHT, TALK, ITEM, POWER, SPARE command box.\n2. The WI Lady name and HP and MERCY text sit tight against the top edge of her status box and MERCY 0 is cramped under HP 16/16; add one row of padding above the name.\n3. The white FROZEN text floats over the busy pavement and pink background directly below the status box and is hard to read; move it inside a black box or give it a black outline.\n4. Zander's blue sprite is much larger and more saturated than the WI Lady and clashes with the menu, while her sprite is small and washed out; scale her up one tile or reduce his saturation.\n5. The name ZANDER is clipped at the left edge of its black panel and the top Z meter box is mostly empty black space; inset the name by two pixels and shrink the meter box height to hug the bar.",
+    "usage": {
+      "completion_tokens": 449,
+      "completion_tokens_details": {
+        "reasoning_tokens": 222
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1426
+    }
+  }
+}

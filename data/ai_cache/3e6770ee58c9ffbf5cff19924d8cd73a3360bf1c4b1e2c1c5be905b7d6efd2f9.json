@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3e6770ee58c9ffbf5cff19924d8cd73a3360bf1c4b1e2c1c5be905b7d6efd2f9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:54Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:468cf372c1f331c1:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 6\nFIX 1: A tiara at the top centre of the dark brown hair is only two red pixels and vanishes against the hair, replace those two pixels and one pixel above the hairline with three pale grey white crown pixels in a three pixel zigzag\nFIX 2: B raised right hand gripping the red bucket on the viewer left side has no skin separation from the orange sleeve and red bucket, replace the three central hand pixels with the pale skin colour used on the B face and add a dark outline pixel row between the hand and the bucket\nFIX 3: C pale pink sash crossing the bright pink dress from the right shoulder to the left hip is almost the same value as the dress, recolour its diagonal pixels to NES palette light grey white and keep its upper and lower edge pixels in the dark outline colour",
+    "usage": {
+      "completion_tokens": 3091,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2877
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3642
+    }
+  }
+}

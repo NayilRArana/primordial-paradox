@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "20602b103cd7513dd4074c0cd29ce39400596b7e12d8e3110b10785406181729",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:00Z",
+  "request": {
+    "image_bytes": 19326,
+    "image_sha256": "a1918485fe66b9b080d68c4f8483dbdcb8e26fe70abeb87c6bff91c7c3a77793",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2fde5506f92fa106:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Shorten slot 1 line reading 1 SOUTHAMPTON, TO 0:01 P1 KO so the final KO ends 8 pixels before the white right border of the black menu box and no glyph touches the border\nFIX 2: Remove the large white blob covering the bottom centre copyright line and the white van body at bottom centre, replacing white fill with NES grey and dark blue window pixels and a one pixel dark outline so 2026 HAYILINIS remains legible\nFIX 3: Move the black menu box down 16 pixels so the word PARADOX in the grey title is fully visible above the white top border instead of being sliced by the border",
+    "usage": {
+      "completion_tokens": 995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 807
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2103
+    }
+  }
+}

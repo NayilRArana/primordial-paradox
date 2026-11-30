@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e0896bca06961f16a4f884832b1c143c3be8065e571a82c4cee51c83ac55ff05",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:57Z",
+  "request": {
+    "image_bytes": 20213,
+    "image_sha256": "1ee273ac709e4618f343296aa6d5f4cce5f76d645f6cbd174980d15088bdbc9f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ef9c4a46e2fa12c9:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: Move the HEAT label at the top right down 8 pixels so the letters and the five white squares are fully inside the play area instead of being clipped by the top edge\nFIX 2: Replace the solid blue head and body of the player sprite standing in front of the right orange door with a skin coloured head, two rows of black hair pixels and two dark blue leg pixels using only one dark outline colour\nFIX 3: Move the cropped cream building fragment at the bottom left with two orange windows fully offscreen or at least 32 pixels inside the left and bottom edges so no partial windows remain cut by the frame",
+    "usage": {
+      "completion_tokens": 1211,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1036
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2320
+    }
+  }
+}

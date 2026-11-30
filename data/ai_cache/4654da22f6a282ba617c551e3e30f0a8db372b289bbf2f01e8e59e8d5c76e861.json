@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4654da22f6a282ba617c551e3e30f0a8db372b289bbf2f01e8e59e8d5c76e861",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cb4eff0a69224f40:564 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Huge cheap can. Enemy gets drunk fast.\n2. One crack and the foe is nicely drunk.\n3. Huge can. Bloke swears it works every time.\n4. Cheap and massive. Enemy ends up drunk.\n5. Crack it open. Foe is drunk on the spot.",
+    "usage": {
+      "completion_tokens": 266,
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_tokens": 149,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 415
+    }
+  }
+}

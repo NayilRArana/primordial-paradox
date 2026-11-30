@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b45d2916903dbda84a87a33c8f16c1df10c73b017d308585ff4e9fd7f7f65c4a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:86ca02e66200ec91:1611 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A gull thief watches you. / * He heard about the ruck. / * He hugs his chips tight.\n2. * A chip thief squares up. / * He heard you brawled. / * He fears a firm swat.\n3. * A gull lurks by the bin. / * He wants your last fry. / * He fears your hands.\n4. * A gull thief holds chips. / * He heard the town gossip. / * He fears your shoes.\n5. * A gull eyes your fists. / * He guards a chip bag. / * He hopes you walk on.",
+    "usage": {
+      "completion_tokens": 456,
+      "completion_tokens_details": {
+        "reasoning_tokens": 313
+      },
+      "prompt_tokens": 427,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 883
+    }
+  }
+}

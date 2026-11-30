@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cec413aff894b0530f389127c909560bc3e70075dc7d881e2a88b2130452e25e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:32b52b777f9412e4:1095 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 terrified and slipping away\n2. 4 town going quiet\n3. 5 dog-specific and empty street\nBEST: 3",
+    "usage": {
+      "completion_tokens": 360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 319
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 665
+    }
+  }
+}

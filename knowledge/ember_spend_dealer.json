@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    "* Wanna buy owt, mate? / * Proper dodgy bargains. / * No refunds, sunshine.",
+    "* Fancy a cheeky lager? / * Fell off a lorry, love. / * Cash only, yeah?",
+    "* Brownie here, lad. / * May contain raisins. / * Baked near the bins.",
+    "* Espresso? Gets you flying. / * Straight from Greggs bin. / * Legal, probably, mate.",
+    "* You look like a buyer. / * Indie band asked me first. / * They flaked. Again.",
+    "* Psst. Keep it hush-hush. / * Inspector not looking. / * Yet. Probably. Cheers.",
+    "* Lager's cold, innit. / * Brownie's still warm. / * Espresso's surprise.",
+    "* Bargains by the quay. / * Heavily discounted, innit. / * All sales final. Ta.",
+    "* Psst. Want some lager? / * Cheap. Legal-ish. / * Probably fine, mate.",
+    "* Got brownies. Dodgy ones. / * Fresh from a bin nearby. / * Espresso too. Bargain.",
+    "* Morning. Cold one? / * Lager. Warm. Discounted. / * Don't ask questions, eh?",
+    "* You look thirsty, chief. / * I have lager. And cake. / * Town Quay special prices.",
+    "* Quiet, before the rain. / * Even quieter if you buy. / * Bins are full, mate.",
+    "* New stock just arrived. / * Fell off a lorry again. / * Cash only. No fuss.",
+    "* Psst. Seagull approved. / * Tastes like chips. Almost. / * Buy one, get one shrugged."
+  ],
+  "votes": {
+    "* Fancy a cheeky lager? / * Fell off a lorry, love. / * Cash only, yeah?": 1,
+    "* Psst. Keep it hush-hush. / * Inspector not looking. / * Yet. Probably. Cheers.": 1,
+    "* Psst. Seagull approved. / * Tastes like chips. Almost. / * Buy one, get one shrugged.": 1
+  }
+}

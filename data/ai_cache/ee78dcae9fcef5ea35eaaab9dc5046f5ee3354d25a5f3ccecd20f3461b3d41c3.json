@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ee78dcae9fcef5ea35eaaab9dc5046f5ee3354d25a5f3ccecd20f3461b3d41c3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:32Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:167327745355af95:943 chars>"
+  },
+  "response": {
+    "text": "1. BEST: A, the teal coat reads against the dark blue backdrop\n2. Darken the outline on the left arm; it vanishes into the blue backdrop\n3. Add a two pixel highlight to the coffee cup so the hand separates from the sleeve\n4. Make the bag strap diagonal pixel pattern bolder so it does not read as noise\n5. Give the hair a light brown highlight so the head separates from the trousers\n6. Widen the feet by one pixel each so the sprite stands on the ground line",
+    "usage": {
+      "completion_tokens": 306,
+      "completion_tokens_details": {
+        "reasoning_tokens": 188
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 731
+    }
+  }
+}

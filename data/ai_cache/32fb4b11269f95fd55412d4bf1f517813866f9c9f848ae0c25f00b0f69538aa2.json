@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "32fb4b11269f95fd55412d4bf1f517813866f9c9f848ae0c25f00b0f69538aa2",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:06Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2da4d9c40c3beb01:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 4\nOUTLINE: 6\nANIMATION_POTENTIAL: 3\nFIX 1: B left hand on viewer left holds a clear mug whose white pixels merge with the orange shirt sleeve, so replace the central 2 pixel white column with pale blue grey and insert a 1 pixel dark outline between mug and sleeve\nFIX 2: B right hand on viewer right holds a white spoon whose bowl is only 2 pixels wide and reads as skin highlight, so recolour the bowl to light grey and add a 1 pixel dark outline along its right edge\nFIX 3: B grey shorts bottom edge sits flush on the brown bench with no separation line, so draw a 1 pixel dark outline row under the shorts hem and leave a 1 pixel transparent gap between the two grey shoes",
+    "usage": {
+      "completion_tokens": 1146,
+      "completion_tokens_details": {
+        "reasoning_tokens": 952
+      },
+      "prompt_tokens": 433,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1579
+    }
+  }
+}

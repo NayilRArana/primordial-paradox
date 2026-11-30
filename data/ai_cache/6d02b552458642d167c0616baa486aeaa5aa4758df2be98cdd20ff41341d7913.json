@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6d02b552458642d167c0616baa486aeaa5aa4758df2be98cdd20ff41341d7913",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:84563dec945426d5:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 oat latte tremble\n2. 4 pens shaking\n3. 1 nervous laugh\nBEST: 3",
+    "usage": {
+      "completion_tokens": 449,
+      "completion_tokens_details": {
+        "reasoning_tokens": 412
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 757
+    }
+  }
+}

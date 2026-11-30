@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4a6b01b7475e13e5076e219c84a6d7a2d5ad108a768247868a72674db1a9bb2d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_lose] * The wind knocks you flat. / * Your last save is safe.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * The deck stays cold. 2. * Your last save is safe. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 238,
+      "completion_tokens_details": {
+        "reasoning_tokens": 224
+      },
+      "prompt_tokens": 120,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 358
+    }
+  }
+}

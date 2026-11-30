@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a3c9724d5c7386ed80fed938dbac2fa7ece59fba9910fb9ae2d1f56a0f833a6e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3a08a315fffcf0d0:1157 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 laughs too loud, nervous habit hiding fear\n2. 4 eyes the dead, direct match to killings and meal deal\n3. 3 grips bag tight, pound meal deal is specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 542,
+      "completion_tokens_details": {
+        "reasoning_tokens": 484
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 840
+    }
+  }
+}

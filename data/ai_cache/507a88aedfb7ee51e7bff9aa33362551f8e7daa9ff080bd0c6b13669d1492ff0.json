@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "507a88aedfb7ee51e7bff9aa33362551f8e7daa9ff080bd0c6b13669d1492ff0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8a0ce60a541885b1:533 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 5",
+    "usage": {
+      "completion_tokens": 270,
+      "completion_tokens_details": {
+        "reasoning_tokens": 256
+      },
+      "prompt_tokens": 155,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 425
+    }
+  }
+}

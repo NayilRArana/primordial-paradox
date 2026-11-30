@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4a73c20c126a1267a2801f5e208651b99c828b4790883ba4bdc800e01b014d63",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:08c2fb9555922d68:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 whole sentences, specific, tense\n2. 5 scared stiff, quiet street, British copper\n3. 2 paling, exit route, past name\nBEST: 4",
+    "usage": {
+      "completion_tokens": 712,
+      "completion_tokens_details": {
+        "reasoning_tokens": 662
+      },
+      "prompt_tokens": 306,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1018
+    }
+  }
+}

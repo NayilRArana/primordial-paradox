@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "523689e8608b9362425401fce5e5b217f83255c5d7c13aa72b9c13e0ba133286",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:49Z",
+  "request": {
+    "image_bytes": 1222,
+    "image_sha256": "20cc8044efeeb7fc8ab4aa89b8e8a5a3dd36287fe744041a1b48da0b06d8ca06",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:046b0e7641ff25d6:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nSILHOUETTE: 2\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In sprites 1 to 3 the solid dark red hair block runs from the top of the head straight into the torso with no outline row between hair and shirt, so the back view in sprite 3 is indistinguishable from the front views; insert a 1 pixel horizontal line of the darkest NES brown at the bottom edge of the hair in sprite 3 only.\nFIX 2: In every sprite the orange legs form one solid block with no transparent gap between them, so no stepping motion reads at 1x; clear a 1 pixel transparent column between the legs in sprite 2 and mirror that gap in sprite 5 to create a two step alternation.\nFIX 3: In side sprites 4 to 8 the face is a yellow rectangle whose single eye is also yellow, making the eye invisible against the skin; recolor the eye pixel in sprite 4 to the darkest NES brown and keep the remaining face pixels yellow so the profile reads in side view.",
+    "usage": {
+      "completion_tokens": 1465,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1216
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1930
+    }
+  }
+}

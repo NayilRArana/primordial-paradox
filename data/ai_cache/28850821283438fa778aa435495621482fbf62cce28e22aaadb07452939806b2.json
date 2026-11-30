@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "28850821283438fa778aa435495621482fbf62cce28e22aaadb07452939806b2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:beb586d9b8064fb5:6124 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "* **Battle commands and TALK mercy.** You get FIGHT, POWER, TALK, SPARE, ITEM. TALK is typed text. It is judged for kindness and hostility. Tab offers suggestions. Repeated lines are refused. An insult shakes the screen. The MERCY bar eases up and shows a number (`knowledge/MERCY-V2-PROGRESS-2026-11-28.md`).\n\nAn offline keyword judge covers play with no network (`data/talk_offline.json`, `tests/test_talk_offline.py`). The live path goes through `tools/ai_bridge.py`. Muse Ember critiqued the offline scoring rules. It listed five exploits (negation gaming, kindness stacking and others) in `knowledge/polish_ember_log_mercy.md`.\n\n* **Percy's patterns by mercy band.** Percy has three mercy bands starting at 0, 34 and 67 percent (`mercy_bands` in `data/enemies/all.json`). Speed multiplier rises per band and is capped at 1.3. The effect power rises 1, 2, 3.\n\nHis three patterns are Tide Breaker (`percy_rain`), The Tide Turns (`percy_wall`) and The Whole Sea (`percy_fan`). Each rename themselves per band (for example STORM ANSWERS, THE DEEP CALLS, ABYSSAL CROWN). Each flash a 30 step telegraph before any strike. They never keep more than 4 hazards alive (`tests/test_percy_godly.py`, `tools/gen_percy_patterns.py`, `tools/sim_attack_fairness.py`). The author's notes record the owner calling the redone attacks \"pretty good\".\n\n* **Morality and kill tiers.** `data/project.json` sets `kill_tiers` [1, 3, 6] and four route labels: undecided, mercy, blooded, genocide. The kill tier (0 to 3) is read by dialogue, Percy's variants, the corruption table and the heat system. `tests/test_morality.py` checks that Percy has a variant per tier (plus a pleading one for a pacifist). It also checks that every regular enemy has three fear tiers of intro and TALK lines.\n\n* **Fear.** As kills rise, regular enemies grow afraid. You see this in dialogue variants plus the Frightened and Terrified statuses (`data/status_effects.json`, which holds 22 status effects in total).\n\n* **Sky Splitter unlock.** The power `sky_splitter` is locked behind the flag `all_encounters_killed`. This flag is set when every counted encounter has a `kill_<id>` flag and nothing was spared. It has power 20 against Percy's 40 hp, so it matters but is not an instant kill (`tests/test_morality.py`).\n\nA Kirin variant (`sky_splitter_kirin`, power 22, damage cap 30) plays a lightning dragon effect. Its two sound cues are built by `tools/sfx.py` (`tests/test_kirin_calm_equip.py`).\n\n* **Equipment.** An equipment menu lets the player equip owned weapons. Items carry `own_flag` and `equip_flag`. Dad's Good Knife is the default weapon. Master Bolt is owned from kill tier 2 (`own_kill_tier` in `data/items.json`). It is the weapon both Sky Splitter powers require.\n\nStatic Jab is Zander's own base lightning power (it replaced a borrowed Tide Step). Tide Step belongs to Percy (`tests/test_corruption.py`).\n\n* **Flintlock ring reticle.** Percy's Flintlock is a weapon with the `reticle` action. It is taken from Percy only on the kill routes. It has 3 shots, a shrinking ring you stop over a centre ring, a critical on a near perfect overlap (9 damage against 1 to 6 normally) and an automatic miss if the ring shrinks away (`data/items.json`, `tests/test_gun.py`, which reads the ring constants out of the GML).\n\nThe first version was a sweeping bar. The ring replaced it on 2026-12-01. The knife still uses the bar.\n\n* **Corruption scaling.** The player's weapon and power damage are multiplied by the kill tier. Weapon is x1.0, 1.15, 1.3, 1.5 and power is x1.0, 1.2, 1.4, 1.7. It is capped at 18, 24 and 30 for weapon, power and Kirin.\n\nIt never scales enemies. Tier 0 (spare route) is always x1.0 (`data/project.json`, `tests/test_corruption.py`). Flavour lines mark each tier rise.\n\n* **Three save slots and save stars.** `pp_save_01.json` stays the original file (slot 1). Slots 2 and 3 were added. There is a slot picker on the title, a save written before the credits on the kill route, and three save stars (quay start, bridge approach, ship deck) that save and heal (`tests/test_save_slots.py`, `tests/test_save.py`).\n\nThe env var `PP_LOAD_SLOT=<1..3>` continues a slot automatically for scripted play (`game/scripts/pp_title/pp_title.gml`).\n\n* **Calm world after all kills.** Once `all_encounters_killed` is set, the quay switches to a calm map. The storm HUD and weather go off. The Morgan and Percy navy set dressing is removed. Pedestrians appear instead of encounters (`tests/test_calm_world.py`, `tests/test_kirin_calm_equip.py`). The Percy route is left untouched.\n\n* **Pedestrians.** There are 22 pedestrian types on the quay (`tools/ped_roster.py`, written with Muse Ember in `knowledge/polish_ember_log_calm.md`). They include students, a chip shop owner, a pub landlord, a Pompey fan lost in the wrong city, the WI lady and so on.\n\nEach has hp, an attack pattern, an element and a signature status. Each reacts with fear by kill tier. The author's notes put 8 pedestrian markers on the map.\n\n* **Switchable comic substances and the dealer.** Eight comic, fictional items are flagged `substance` in `data/items.json`. A dealer called Bargate Seagull Steve (shop name Quay Side Oddities) sells them. The whole feature is controlled by `substances_enabled` in `data/project.json` (currently `true`; `tests/test_calm_world.py` checks that the switch gates items, dealer and shop).\n\nMuse Ember's own safety critique in `knowledge/polish_ember_log_calm.md` recommended renaming several of them away from drug references. The items are still there behind the switch. A Gemini review of the dealer copy was attempted and failed (see the logs), so the content decision is open.\n\n* **Police heat.** Kills earn stars (thresholds 1, 2, 4, 7, 10 kills). Heat runs 0 to 5. It loses one level per 3600 calm steps. It applies on 5 maps (the quay, the high street and the Wessex Lane and car park maps).\n\nRoaming police patrol, chase (never faster than the hero) and start a fight on touch. Six police types map to heat (PCSO, Constable, Dog Unit, Armed Response, Riot Squad, and a Detective Inspector boss at heat 5), with 8 attack patterns (`tools/police_roster.py`, `tools/gen_police.py`, `tests/test_police.py`). It is in the source and was built on 2026-12-01.",
+    "usage": {
+      "completion_tokens": 1678,
+      "completion_tokens_details": {
+        "reasoning_tokens": 67
+      },
+      "prompt_tokens": 1760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3438
+    }
+  }
+}

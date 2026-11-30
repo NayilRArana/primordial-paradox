@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1a103328410ef9da294d68900eb424fd192551747d225276f71ff19e98a24ad6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:04Z",
+  "request": {
+    "image_bytes": 1206,
+    "image_sha256": "3b2d4efeacd5252afcff240ba0be0fbcfb47f91adcb13d987832789e2d893cda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:081c3622465be314:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In frames 5 through 8 the side profiles still show two front eye pixels and a centre mouth pixel in light cyan on the face, delete the rear eye pixel and the mouth pixels and keep a single dark blue eye pixel at the forward edge of the face\nFIX 2: In frames 1 and 2 the light cyan arm pixels at the left and right edges of the medium blue torso match the face colour exactly and disappear into it, recolour the arm and hand pixels to medium blue and add one white pixel per hand\nFIX 3: In frames 3 and 4 the dark blue hair block meets the dark blue shoulders with no neck separation, remove the centre bottom row of hair pixels and insert one light cyan neck pixel between the head and torso in each back frame",
+    "usage": {
+      "completion_tokens": 1385,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1174
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1850
+    }
+  }
+}

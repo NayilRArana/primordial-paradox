@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7158b9d2e5bb15b022dbfaacd67e2f78dcf683c676e52ed6e490e4ff3a3025a4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 22126,
+    "image_sha256": "de962ac0dd31e09110950cd02647d329364591b4989d6962a36dd41ca749ac65",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0bd94ed36df117b2:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the white MERCY lettering at top centre down by 8 pixels and paint a 1 pixel black outline behind each letter so it separates from the light grey brick tiles\nFIX 2: Remove the cut off letter fragments along the extreme left edge from top to bottom or shift that whole text block 16 pixels right so each 8x8 glyph is fully inside the 256 pixel width\nFIX 3: Replace the pink and pale yellow dithered tile row on the pier directly under the WIND black bar with solid NES palette tan and brown tiles matching the rows below it",
+    "usage": {
+      "completion_tokens": 1069,
+      "completion_tokens_details": {
+        "reasoning_tokens": 900
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2177
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d50b5c4dd693c68c66f0172159251f420b6a4663b25e0381287275af67d92eae",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fcc05e1f1dc99159:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 no record fits first meeting\n2. 4 dock berth specific dry\n3. 2 ticket warden papers\nBEST: 6",
+    "usage": {
+      "completion_tokens": 385,
+      "completion_tokens_details": {
+        "reasoning_tokens": 342
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 680
+    }
+  }
+}

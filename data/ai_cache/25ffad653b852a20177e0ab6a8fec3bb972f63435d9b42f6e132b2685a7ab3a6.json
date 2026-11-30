@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "25ffad653b852a20177e0ab6a8fec3bb972f63435d9b42f6e132b2685a7ab3a6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:891a32b1b007b4d4:1549 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He backs to the wall / * Case squeaks on stone / * Town hush fits his tune\n2. * You step close, soft / * He shuffles sideways / * Gull cries too loud\n3. * Guitar held like shield / * He mouths no words / * Coins cold in his hat\n4. * He slips past the bin / * Cape snags on bench / * Music dies mid chord\n5. * Quiet roads. No crowd. / * He packs too fast / * Strings hum, hands shake",
+    "usage": {
+      "completion_tokens": 436,
+      "completion_tokens_details": {
+        "reasoning_tokens": 316
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 844
+    }
+  }
+}

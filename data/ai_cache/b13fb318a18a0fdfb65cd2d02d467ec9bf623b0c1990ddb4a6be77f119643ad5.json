@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b13fb318a18a0fdfb65cd2d02d467ec9bf623b0c1990ddb4a6be77f119643ad5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:49Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cd07ce95da0d7c76:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 9\nPALETTE_COHESION: 8\nSILHOUETTE: 9\nOUTLINE: 7\nANIMATION_POTENTIAL: 8\nFIX 1: C: replace the grey pixels on the lower edge of the bag held under the left arm with the near black outline colour so the bag separates from the dark blue backdrop\nFIX 2: B: change the brown trousers on both lower legs to the teal trouser colour used in A and C because the brown merges with the hair and shoes and flattens the leg silhouette\nFIX 3: A: replace the orange brown outline around the right cheek and fingers with the near black outline colour used for the mouth because the warm outline makes the peach skin and Greggs bag tones read as one shape",
+    "usage": {
+      "completion_tokens": 1075,
+      "completion_tokens_details": {
+        "reasoning_tokens": 900
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1634
+    }
+  }
+}

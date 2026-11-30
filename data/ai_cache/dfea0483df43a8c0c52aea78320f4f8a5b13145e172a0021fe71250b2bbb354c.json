@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dfea0483df43a8c0c52aea78320f4f8a5b13145e172a0021fe71250b2bbb354c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5885b600efa4aa40:1088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 nervous habit clear\n2. 4 dry understatement\n3. 2 flask specific\nBEST: 5",
+    "usage": {
+      "completion_tokens": 510,
+      "completion_tokens_details": {
+        "reasoning_tokens": 473
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 813
+    }
+  }
+}

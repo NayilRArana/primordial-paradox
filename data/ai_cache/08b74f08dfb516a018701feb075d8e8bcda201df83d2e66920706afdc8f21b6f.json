@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "08b74f08dfb516a018701feb075d8e8bcda201df83d2e66920706afdc8f21b6f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:57Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:eb6e1a69c5fde8b8:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 5\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: Sprite A: replace the solid light grey face block with skin coloured pixels, add two black 2x2 eye pixels and a dark mouth pixel row so the face reads at NES scale\nFIX 2: Sprite B: shrink the pale bucket in the left hand from a tall solid block to a 4x4 pixel bucket with a dark outline and a grey handle pixel, freeing the brown coat edge behind it\nFIX 3: Sprite C: recolour the pink face pixels to a muted NES skin pink, add dark eye pixels under the hat brim, and change the mustard coat highlight pixels on the right shoulder to brown so the arm separates from the torso",
+    "usage": {
+      "completion_tokens": 902,
+      "completion_tokens_details": {
+        "reasoning_tokens": 715
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1462
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "be7453f3d1fbfcb6a5c36e6c8b55001156939d239e7885f5c63c42077027fe4b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_bilge_slime__k3] * The slime goes flat. / * It tries to be a stain. / * It begs. In slime.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * It begs in fluent slime. 2. * It begs. In slime. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 377,
+      "completion_tokens_details": {
+        "reasoning_tokens": 363
+      },
+      "prompt_tokens": 141,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 518
+    }
+  }
+}

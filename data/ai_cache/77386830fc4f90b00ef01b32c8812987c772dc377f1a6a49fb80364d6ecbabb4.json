@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "77386830fc4f90b00ef01b32c8812987c772dc377f1a6a49fb80364d6ecbabb4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:25689153bd7600d7:1064 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific and dry\n2. 3 clean and complete\n3. 1 complete but Mum repeats\nBEST: 4",
+    "usage": {
+      "completion_tokens": 553,
+      "completion_tokens_details": {
+        "reasoning_tokens": 513
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 855
+    }
+  }
+}

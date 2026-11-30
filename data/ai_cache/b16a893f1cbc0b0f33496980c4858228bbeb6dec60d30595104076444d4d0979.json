@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b16a893f1cbc0b0f33496980c4858228bbeb6dec60d30595104076444d4d0979",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Mint Pouch' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Mint pouch. Heals. Buzzing. Soft wheeze.\n2. Tiny mint pouch, cheek stored. Buzzing. Wheezing softly.\n3. Cheek stored mint. Cures. Steady buzzing.\n4. Cheek mint. Small heal. Buzz and wheeze.\n5. Tiny mint pouch. Restores. Wheezing softly.\n6. Mint pouch. Heals a bit. Low buzz on.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 187,
+      "completion_tokens_details": {
+        "reasoning_tokens": 173
+      },
+      "prompt_tokens": 148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 335
+    }
+  }
+}

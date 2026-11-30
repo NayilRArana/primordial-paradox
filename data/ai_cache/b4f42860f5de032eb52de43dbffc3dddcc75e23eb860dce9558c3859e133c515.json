@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b4f42860f5de032eb52de43dbffc3dddcc75e23eb860dce9558c3859e133c515",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c3b2fe70d4b94e00:1274 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You spare the landlord. / * He soothes the till. / * He offers oatcake.\n2. * You leave him be. / * He polishes a glass. / * He rates your kindness.\n3. * You spare him tonight. / * He waves off the till. / * He pours you lemonade.\n4. * You let him keep quiz night. / * He relaxes his mop. / * He offers crisps.\n5. * You spare the landlord. / * He thanks the saints. / * He pours a small one.",
+    "usage": {
+      "completion_tokens": 412,
+      "completion_tokens_details": {
+        "reasoning_tokens": 284
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 733
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b3f964f0548d3e18ee91b9c1b926c7231b24cf5cd82e6588c575816e0e636bab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ee625b73ca659f37:1106 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most direct fit for terrified, slipping to gangway, and quiet\n2. 2 terrified backing to pier, tourist-specific no photos\n3. 5 sun hat and inching past, gulls hushed for quiet\nBEST: 4",
+    "usage": {
+      "completion_tokens": 452,
+      "completion_tokens_details": {
+        "reasoning_tokens": 388
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 747
+    }
+  }
+}

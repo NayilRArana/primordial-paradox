@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8be97f573d4f548d3109b708b722318504ee0b31edd23036dd79ad1b546306e5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:18Z",
+  "request": {
+    "image_bytes": 1748,
+    "image_sha256": "04479fc29a41a250f55df1b5097496355cd22562d5e740d30873bb960f4d237d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e266bfade9572b80:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 6\nFIX 1: On the first down facing sprite, the solid black hair block has no highlight and merges with the black eyes, change the two centre pixels on the second hair row from black to dark blue and keep the eyes as single black pixels.\nFIX 2: On the front sprites, the white shirt shoulders use white pixels that vanish against the grey backdrop, change the outermost shoulder pixel on each blue sleeve from blue to white and add one black outline pixel under each sleeve.\nFIX 3: On the side view sprites in the middle of the row, the profile face shows skin with no eye pixel, insert one black pixel for the eye one pixel back from the nose tip and change the bottom pixel of the rear leg from black to white for a shoe.",
+    "usage": {
+      "completion_tokens": 1237,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1035
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 1783
+    }
+  }
+}

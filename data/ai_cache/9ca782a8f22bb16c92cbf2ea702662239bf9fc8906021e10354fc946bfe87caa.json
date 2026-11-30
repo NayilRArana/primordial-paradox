@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9ca782a8f22bb16c92cbf2ea702662239bf9fc8906021e10354fc946bfe87caa",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:58Z",
+  "request": {
+    "image_bytes": 1217,
+    "image_sha256": "9324844bef9f698aa4faf78969e2a92369ec1bae750c458a2db726b94936954b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c66c955f63715808:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 5\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: Leftmost sprite black hair cap is a solid block with no highlight pixels merging into the black outline, so change the centre 6 pixels of its top two rows to dark grey from the NES palette to create a hair shine row\nFIX 2: Fifth sprite white staff on the right touches the white shirt sleeve with no dark pixel between, so shift the staff 1 pixel right and paint its left column black to separate the arm from the staff\nFIX 3: Third sprite back view legs form one solid black rectangle with no gap, so cut a 1 pixel vertical grey line between the legs in the bottom 3 rows and move the left foot 1 pixel left for a visible step",
+    "usage": {
+      "completion_tokens": 1449,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1257
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 1914
+    }
+  }
+}

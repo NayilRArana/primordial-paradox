@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0e9db8cc6298aaae89c05181a22bc300774b345ed927fd323b5ef71067df595e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:37Z",
+  "request": {
+    "image_bytes": 25037,
+    "image_sha256": "f4c80c4240be640bb1baa02e20a62b0855c84b63af9bd7437915362939e6283f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c9ea8ad51d626d51:1379 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the word HEAT at the top right down 8 pixels and left 16 pixels so its white 8x8 letters sit fully inside the blue roof tile row instead of being cut by the top screen edge\nFIX 2: Move the clipped vertical text column on the far left edge right by 16 pixels or remove it because its letters are half off screen at the left edge\nFIX 3: Shift the bottom centre cream building up 16 pixels so its two orange doors at the bottom centre are fully on screen instead of being cut in half by the bottom edge",
+    "usage": {
+      "completion_tokens": 1039,
+      "completion_tokens_details": {
+        "reasoning_tokens": 874
+      },
+      "prompt_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2151
+    }
+  }
+}

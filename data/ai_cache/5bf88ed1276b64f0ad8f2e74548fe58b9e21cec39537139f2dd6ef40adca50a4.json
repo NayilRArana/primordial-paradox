@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5bf88ed1276b64f0ad8f2e74548fe58b9e21cec39537139f2dd6ef40adca50a4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0adbcd81887f7943:1591 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He ducks behind a bin. / * He wants town calm again. / * He fears a hard kicking.\n2. * A local eyes your shoes. / * He wants a quiet word. / * He fears his lunch money.\n3. * He heard about the scrap. / * He wants to chat safely. / * He fears a black eye.\n4. * He peers from a doorway. / * He wants proof you calmed. / * He fears nightfall brawls.\n5. * He grips his ferry pass. / * He wants a safe trip home. / * He fears your fists.",
+    "usage": {
+      "completion_tokens": 1106,
+      "completion_tokens_details": {
+        "reasoning_tokens": 968
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1518
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2e19487856c645e27333c36a24cd084863f26451aff551885f80154c2a6b9ddd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:00Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:262bd696a7869037:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A: repaint the pink pixels on the lower ladder step and the white pixels on the upper ladder step in light grey, matching the ladder rails, to remove two extra colours from the ladder\nFIX 2: B: add a one pixel wide dark brown diagonal line across each crossed forearm where it overlaps the gold torso, separating the two forearms from the torso pixels behind them\nFIX 3: C: repaint the peach pixels between the grey arm bar and the brown waistband in orange, leaving peach only on the head hands and calves, so the torso reads as a shirt instead of bare skin",
+    "usage": {
+      "completion_tokens": 3231,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3057
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3781
+    }
+  }
+}

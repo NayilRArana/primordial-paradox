@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b7a84f483e45a7dc4a642585a651309487329a28b1d1465e3ed674f4efa56795",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [ped_solent_student_win_kill] * Your hit steals chips / * Student counts chips\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * Student counts chips 2. * He counts fallen chips. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 225,
+      "completion_tokens_details": {
+        "reasoning_tokens": 211
+      },
+      "prompt_tokens": 116,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 341
+    }
+  }
+}

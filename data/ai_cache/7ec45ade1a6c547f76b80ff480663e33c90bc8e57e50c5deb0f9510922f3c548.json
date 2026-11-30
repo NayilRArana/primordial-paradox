@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7ec45ade1a6c547f76b80ff480663e33c90bc8e57e50c5deb0f9510922f3c548",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:50Z",
+  "request": {
+    "image_bytes": 1183,
+    "image_sha256": "7da8333e9ea07507be32550447a54c3958c231d7d10f8f00deb838adb29e5fb0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9a554e5bf403ecd8:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In frames 1 to 4 change the solid white face block to the NES palette skin tone and place two black eye pixels one pixel apart so the face reads separately from the white shirt pixels below it\nFIX 2: In frames 3 and 4 change the identical A shaped leg blocks by shifting the left leg two pixels left and the right leg two pixels right in frame 3 and reversing those offsets in frame 4 so the steps alternate\nFIX 3: In the side frames on the right half change the white trouser pixels to the NES palette mid grey blue and keep white only for the shirt pixels so the legs stop merging into the torso",
+    "usage": {
+      "completion_tokens": 1682,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1497
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2147
+    }
+  }
+}

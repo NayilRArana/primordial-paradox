@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "36c3b149b550fedc08d4a0511c61e4b6b8c64c0492b6a3e895547c4a37de2330",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0fc02c35b23f5154:1049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 wary ladder steps back one rung\n2. 4 dry British no chat\n3. 6 grips both rails\nBEST: 2",
+    "usage": {
+      "completion_tokens": 587,
+      "completion_tokens_details": {
+        "reasoning_tokens": 545
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 882
+    }
+  }
+}

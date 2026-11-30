@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c92b4a2f4e581ce20b22f8ca54cc6fbad395e8e956c8831aec34dc4b46234014",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [drive_radio_5] * Force 8 off Wight. / * Force 8 off Portland. / * The reader says it twice.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * The reader says it twice. 2. * He sounds scared now. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 288,
+      "completion_tokens_details": {
+        "reasoning_tokens": 274
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 417
+    }
+  }
+}

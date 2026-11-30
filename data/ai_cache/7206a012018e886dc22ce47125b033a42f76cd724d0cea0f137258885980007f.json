@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7206a012018e886dc22ce47125b033a42f76cd724d0cea0f137258885980007f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ed6eaf939168c87f:1537 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Lycra cyclist, bell ready. / * Wants the fast loop. / * Fears wet roundabouts.\n2. * Cyclist clipped in tight. / * Wants a clear Strava run. / * Fears pigeon roadblocks.\n3. * Hill climb fan in lycra. / * Wants that coastal loop. / * Fears slow tourist bikes.\n4. * Road cyclist, queue dodger. / * Wants miles before rain. / * Fears cobbled old town.\n5. * Lycra cyclist, bell on top. / * Wants a PB on that loop. / * Fears slick wet drains.",
+    "usage": {
+      "completion_tokens": 708,
+      "completion_tokens_details": {
+        "reasoning_tokens": 563
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1116
+    }
+  }
+}

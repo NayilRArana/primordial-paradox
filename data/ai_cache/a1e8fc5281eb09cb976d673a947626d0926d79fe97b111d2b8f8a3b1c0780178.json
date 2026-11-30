@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a1e8fc5281eb09cb976d673a947626d0926d79fe97b111d2b8f8a3b1c0780178",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:59Z",
+  "request": {
+    "image_bytes": 19326,
+    "image_sha256": "a1918485fe66b9b080d68c4f8483dbdcb8e26fe70abeb87c6bff91c7c3a77793",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b4f7a2d421b231f9:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the slot 1 SOUTHAMPTON TO 0:01 P1 KO text left by 24 pixels and shorten it so the final characters sit at least 8 pixels inside the white border of the CONTINUE box instead of touching the right edge\nFIX 2: Delete the large white blob covering the right half of the bottom copyright line and redraw the copyright text in white pixels on the dark green strip at y 224 so the full 2026 credit is visible\nFIX 3: Shrink the PRIMORDIAL PARADOX title block so the yellow comet between the two title lines is not split and the word PARADOX is not hidden behind the black CONTINUE box",
+    "usage": {
+      "completion_tokens": 1027,
+      "completion_tokens_details": {
+        "reasoning_tokens": 840
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2135
+    }
+  }
+}

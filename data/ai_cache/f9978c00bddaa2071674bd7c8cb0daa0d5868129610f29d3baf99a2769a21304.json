@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f9978c00bddaa2071674bd7c8cb0daa0d5868129610f29d3baf99a2769a21304",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:34536076be42984d:1561 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He locks shop door / * He wants to slip away / * He fears your knives\n2. * Fryer goes cold now / * He wants quiet night / * He fears loud blood\n3. * Till clicks then stops / * He wants you gone fast / * He fears empty streets\n4. * He begs the bus waits / * He wants last bus home / * He fears his own name\n5. * Gull leaves his chip / * He wants town to wake / * He fears your shadow",
+    "usage": {
+      "completion_tokens": 718,
+      "completion_tokens_details": {
+        "reasoning_tokens": 602
+      },
+      "prompt_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1116
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "325554f324a2e01d87b7f266e4204a4d03f57a397b339bf7a0790b12663f6be3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_intro_ped_ferry__k3] * Terrified. Lanyard flaps / * They want the next boat. / * The 7.45 can wait.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * Terrified. Hands flapping 2. * Terrified. Lanyard flaps Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 351,
+      "completion_tokens_details": {
+        "reasoning_tokens": 337
+      },
+      "prompt_tokens": 141,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 492
+    }
+  }
+}

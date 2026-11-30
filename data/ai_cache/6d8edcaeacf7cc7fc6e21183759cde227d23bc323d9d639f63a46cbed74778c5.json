@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6d8edcaeacf7cc7fc6e21183759cde227d23bc323d9d639f63a46cbed74778c5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:35Z",
+  "request": {
+    "image_bytes": 23050,
+    "image_sha256": "b3dbe73b896060e02f8e19f011a3d7898784ed00003e69e49d4a77aa777fe6a1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e2ea830bd619a1b3:1373 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Move the HEAT lettering on the blue roof at top right down 12 pixels and left 24 pixels so its top pixel row is no longer cut by the window frame, and recolour it to solid NES palette white.\nFIX 2: Remove the 16 pixel high strip of orange and cream tiles visible below the black dialogue box and extend the black dialogue box down to the bottom edge of the 256x240 play area.\nFIX 3: Delete the half visible blue sprite at the extreme left edge at mid height and the half visible green tree column at the extreme right edge, replacing both edge columns with complete grey pavement tiles.",
+    "usage": {
+      "completion_tokens": 1155,
+      "completion_tokens_details": {
+        "reasoning_tokens": 977
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2266
+    }
+  }
+}

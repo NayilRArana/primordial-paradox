@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5616cc31e26ae5f9c6fa0bf1bc5eb344a3e0211cbacb059de2a895b39f444512",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:41Z",
+  "request": {
+    "image_bytes": 21623,
+    "image_sha256": "2e1e34d9f41b9abca2f72c6651cf98172a1e9935ae578c9ab05562988a783047",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d16116b5141281f7:1374 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Remove the 1 pixel high pale grey horizontal line cutting through the middle of every item name from Special Brew Can to Mystery Mushrooms and redraw those names in clean white 8x8 glyphs with no mid row pixels set.\nFIX 2: Raise the shop window so the word HEAT at the top centre is no longer sliced in half by the black box top edge, moving the box down by 10 pixels or moving HEAT up by 10 pixels so all 8 pixel rows of the letters are visible above the green border.\nFIX 3: Right align the price column for 4, 5, 6, 8, 9 and 10 on a single vertical edge and move the small down arrow v beside 10 to the far right margin, as the two digit 10 currently sits too close to the arrow and breaks the column.",
+    "usage": {
+      "completion_tokens": 1320,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1097
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2430
+    }
+  }
+}

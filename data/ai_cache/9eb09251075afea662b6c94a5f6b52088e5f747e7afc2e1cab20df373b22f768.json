@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9eb09251075afea662b6c94a5f6b52088e5f747e7afc2e1cab20df373b22f768",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ee32c1b03b2f8bbe:1523 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He runs the chip shop. / * He wants fast queues. / * He fears soggy chips.\n2. * He wears a wet apron. / * He wants salt on top. / * He fears fryer faults.\n3. * He knows every regular. / * He wants rain to stop. / * He fears cold chips.\n4. * He serves vinegar first. / * He wants tourists fed. / * He fears peas go cold.\n5. * He hums at the fryer. / * He wants six chips sold. / * He fears gulls at door.",
+    "usage": {
+      "completion_tokens": 460,
+      "completion_tokens_details": {
+        "reasoning_tokens": 329
+      },
+      "prompt_tokens": 390,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 850
+    }
+  }
+}

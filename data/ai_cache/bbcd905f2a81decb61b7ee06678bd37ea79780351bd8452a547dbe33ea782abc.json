@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bbcd905f2a81decb61b7ee06678bd37ea79780351bd8452a547dbe33ea782abc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Spoons Pint (will_heal). Current description: Cheapest in town, apparently. Ten in the morning.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. A pint of cheap cheer for ten in the morning.\n2. Wetherspoons finest and technically medicine now.\n3. Tastes like carpet but heals like a miracle.\n4. Breakfast of champions if you hate yourself.",
+    "usage": {
+      "completion_tokens": 369,
+      "completion_tokens_details": {
+        "reasoning_tokens": 313
+      },
+      "prompt_tokens": 118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 487
+    }
+  }
+}

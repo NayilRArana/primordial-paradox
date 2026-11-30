@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1d4b856de1587c1496a5ad1fcdc50981d73666a00706d38783caa4502d0121bf",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:39Z",
+  "request": {
+    "image_bytes": 21194,
+    "image_sha256": "c6719fe87a8edb658ab678718ab41095aecb682928bdc9871b430585a366bc25",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ee66df6ee81e52af:854 chars>"
+  },
+  "response": {
+    "text": "1. A battle screen on a Southampton street at dusk where Zander faces an elderly WI Lady enemy, with ZANDER'S TURN banner top center and FIGHT, TALK, ITEM, POWER, SPARE commands at bottom.\n2. The white FROZEN status text and its icon overlap the enemy info box and the grey pavement, making it unreadable; move it below the box or give it a black outline.\n3. The ZANDER'S TURN banner overlaps the top of the WI Lady sprite and the roofline; shift it up one row or make it narrower so her head is clear.\n4. The player sprite and name at bottom left are clipped by the panel edge and Zander is half the height of the enemy; inset the name by 8 pixels and scale Zander up to match the enemy sprite.\n5. The middle black panel has a large empty strip between the street and the HP/WILL bars; add one row of spacing above HP 20/20 or raise the bars to balance the layout.",
+    "usage": {
+      "completion_tokens": 427,
+      "completion_tokens_details": {
+        "reasoning_tokens": 208
+      },
+      "prompt_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1403
+    }
+  }
+}

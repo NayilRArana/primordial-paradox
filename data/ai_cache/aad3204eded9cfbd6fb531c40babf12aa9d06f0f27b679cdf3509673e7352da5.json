@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "aad3204eded9cfbd6fb531c40babf12aa9d06f0f27b679cdf3509673e7352da5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4b5e7346deb508bc:1614 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Inspector edges to door / * He wants to slip away / * He fears your smile\n2. * Mac man eyes the exit / * He wants just one bus / * He fears you'll follow\n3. * The inspector is stuck / * He wants his radio / * He fears a loud bang\n4. * A cop holds cold tea / * He wants the crowd back / * He fears dead silence\n5. * He nods at the fog / * He wants to run south / * He fears your red boots",
+    "usage": {
+      "completion_tokens": 563,
+      "completion_tokens_details": {
+        "reasoning_tokens": 445
+      },
+      "prompt_tokens": 424,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 987
+    }
+  }
+}

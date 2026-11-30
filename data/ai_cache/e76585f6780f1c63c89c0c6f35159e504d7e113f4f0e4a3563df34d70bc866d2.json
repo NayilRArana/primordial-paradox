@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e76585f6780f1c63c89c0c6f35159e504d7e113f4f0e4a3563df34d70bc866d2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:69009c07b4b2126c:1602 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Student heard the rumours. / * He wants a clean record. / * He fears being filmed.\n2. * Student steps back now. / * He wants to finish brunch. / * He fears a CCTV clip.\n3. * Student eyes your fists. / * He wants no more trouble. / * He fears lectures missed.\n4. * Student grips tote bag. / * He wants a quiet morning. / * He fears spilt oat latte.\n5. * Student waits by library. / * He wants mates nearby. / * He fears viral shame.",
+    "usage": {
+      "completion_tokens": 1420,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1292
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1832
+    }
+  }
+}

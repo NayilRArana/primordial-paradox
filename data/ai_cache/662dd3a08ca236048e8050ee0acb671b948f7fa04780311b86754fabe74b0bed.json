@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "662dd3a08ca236048e8050ee0acb671b948f7fa04780311b86754fabe74b0bed",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:30Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:48d14054d1b39687:1400 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: For B recolour the long coat and trousers from the mid brown to the teal blue used in A and keep the boots in the darkest brown so the hem edge and two legs read as separate shapes at the bottom centre\nFIX 2: For C replace the single horizontal black glasses line across the peach face with two separated 2 pixel black eyes by recolouring the centre 2 pixels of that line to peach and adding one black pixel below each eye\nFIX 3: For A replace the 4 isolated pale pixels scattered across the top and right side of the brown hair with the darkest brown outline colour to close the head silhouette against the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 2221,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2034
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2771
+    }
+  }
+}

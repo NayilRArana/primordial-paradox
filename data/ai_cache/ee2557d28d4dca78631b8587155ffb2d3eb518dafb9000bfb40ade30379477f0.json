@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ee2557d28d4dca78631b8587155ffb2d3eb518dafb9000bfb40ade30379477f0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:45:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7bdab278aafd8928:12039 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "Prioritised list ranked by vote count then value per hour\n\n1. Vote 5 of 5. Criterion Use of Meta AI tooling. Hours 1 hour. First concrete step add the Ember evidence table to the README showing 2594 calls and about 1.11 USD against the 10 USD cap with prompt and token trace from ember_score.py and the usage trace document and dashboard balance.\n\n2. Vote 5 of 5. Criterion Demo. Hours 2 hours. First concrete step ship a scripted demo route loading slot 2 through play_quay_demo_calm.py so Mercy Kill and calm quay consequences are reachable in a short judged run.\n\n3. Vote 4 of 5. Criterion Technical depth and Impact. Hours 2 hours. First concrete step add the Percy mercy band HUD and intro card showing thresholds at 0 and 34 and 67 percent speed cap 1.3 and the 30 step telegraph for the three patterns.\n\n4. Vote 4 of 5. Criterion Impact and Demo. Hours 2 hours. First concrete step show MERCY percent and a kindness hint after every rat TALK line using cached answers from data ai_cache and disclose replay mode.\n\n5. Vote 4 of 5. Criterion Demo and Technical depth. Hours 2 hours. First concrete step fix the failing play_demo check and record a clean Windows run while publishing the honest result of 2883 passed and 77 failed with a named list in the README.\n\n6. Vote 4 of 5. Criterion Technical depth and Impact. Hours 3 hours. First concrete step play through the built Windows game on slot 2 to verify save stars Sky Splitter unlock ring gun police heat and calm quay with 22 pedestrian types and record the run.\n\n7. Vote 3 of 5. Criterion Impact. Hours 1 hour. First concrete step lock route labels Mercy Blooded and Genocide in project data and label the dealer and comic substance items as fictional comedy while keeping them in place.\n\n8. Vote 2 of 5. Criterion Demo and Impact. Hours 1 hour. First concrete step lead with the October 2027 Southampton hurricane title and Percy and Morgan in all caps alien voice before any menu then teach arrows Z X and Enter in a scripted opening.\n\n9. Vote 2 of 5. Criterion Impact. Hours 2 hours. First concrete step put kill tally route label and police stars on the battle and quay HUD at kill tiers 1 3 and 6.\n\n10. Vote 2 of 5. Criterion Impact. Hours 2 hours. First concrete step add the Sky Splitter unlock toast and journal entry the moment all encounters killed becomes true with nobody spared.\n\n11. Vote 2 of 5. Criterion Impact. Hours 4 hours. First concrete step wire Frightened and Terrified statuses into enemy intro and TALK dialogue variants at each kill tier using the 22 status effects.\n\n12. Vote 2 of 5. Criterion Impact. Hours 5 hours. First concrete step tie the six police types and star count directly to recorded kills with on map spawns and dialogue that changes at kill tiers 1 3 and 6.",
+    "usage": {
+      "completion_tokens": 2341,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1680
+      },
+      "prompt_tokens": 2655,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4996
+    }
+  }
+}

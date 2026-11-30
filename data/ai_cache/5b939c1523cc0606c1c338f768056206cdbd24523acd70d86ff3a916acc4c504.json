@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5b939c1523cc0606c1c338f768056206cdbd24523acd70d86ff3a916acc4c504",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d33b5865ae4cc518:1106 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best match for escape and quiet fear\n2. 6 most Southampton-specific\n3. 1 dry and on-theme\nBEST: 5",
+    "usage": {
+      "completion_tokens": 752,
+      "completion_tokens_details": {
+        "reasoning_tokens": 709
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1065
+    }
+  }
+}

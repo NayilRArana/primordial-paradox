@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "567e8d52e3e6f580d85bcfacfca241a0095400b6aa481af021f7d9080d962f11",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:df6a1f72074e02bf:1584 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Lycra cyclist blocks you. / * He wants his lane clear. / * He fears your fists.\n2. * Strava man eyes fists. / * He wants the loop done. / * He fears town fights.\n3. * Bell quiet, lycra tense. / * He wants to ride on. / * He fears another scrap.\n4. * Clip in shoes, wary eyes. / * He wants Hythe Road clear. / * He fears your bad record.\n5. * He heard about the scraps. / * He wants a quiet ride. / * He fears a fall at speed.",
+    "usage": {
+      "completion_tokens": 1159,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1021
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1571
+    }
+  }
+}

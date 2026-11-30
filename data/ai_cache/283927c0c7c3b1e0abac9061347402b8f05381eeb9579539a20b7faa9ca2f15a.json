@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "283927c0c7c3b1e0abac9061347402b8f05381eeb9579539a20b7faa9ca2f15a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:49Z",
+  "request": {
+    "image_bytes": 1383,
+    "image_sha256": "63048ce6002383f59c2ebc9164a2d50c2a326a8e73eb7eefe7e9347639a6fa74",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:46c063e398756e15:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 2\nOUTLINE: 1\nANIMATION_POTENTIAL: 3\nFIX 1: Recolour the head block in frames 1 and 2 from solid royal blue to a separate head palette with black hair pixels on the top 2 rows and pale skin pixels on the face rows, keeping the white eye pixels but adding 1 black pupil pixel inside each eye so the face separates from the blue hood.\nFIX 2: In frames 5 to 8, change the 1 pixel wide white staff shaft on the right side of each figure to brown pixels with a 1 pixel black outline on its left edge, keeping only the top tip pixel white, so the staff no longer merges with the white torso pixels.\nFIX 3: In frames 3 and 4, split the solid white lower body block by inserting a 1 pixel wide vertical line of the darkest blue between the legs in the bottom 3 rows and change the shoe rows at the very bottom to black pixels so the two legs read separately when walking.",
+    "usage": {
+      "completion_tokens": 1245,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1002
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1710
+    }
+  }
+}

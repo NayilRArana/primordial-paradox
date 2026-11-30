@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e3d3a8b732789be98dfe955ee6d9357352e025f92facb2b5158047a236bbdf0d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Brick' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. A classic. Council approved impact.\n2. Thrown once. Works every time. Trust us.\n3. Red. Heavy. From the halls car park.\n4. Red. Heavy. Guaranteed to settle an argument.\n5. Chuck it. Duck back. Job done, mate.\n6. From the halls car park. Do not lick it.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 5",
+    "usage": {
+      "completion_tokens": 204,
+      "completion_tokens_details": {
+        "reasoning_tokens": 190
+      },
+      "prompt_tokens": 134,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 338
+    }
+  }
+}

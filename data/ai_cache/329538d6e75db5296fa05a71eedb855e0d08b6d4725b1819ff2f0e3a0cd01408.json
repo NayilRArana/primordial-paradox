@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "329538d6e75db5296fa05a71eedb855e0d08b6d4725b1819ff2f0e3a0cd01408",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:95bbdd11dab61838:1569 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * PCSO in hi vis vest. / * He wants you to stop now. / * He fiddles with his keys.\n2. * A PCSO stands very still. / * He wants backup soon. / * He bites his lip hard.\n3. * Community officer, alone. / * He wants you to drop it. / * He laughs too loudly.\n4. * PCSO with shaking hands. / * He wants to phone it in. / * He coughs to look calm.\n5. * A PCSO near the docks. / * He wants you to walk away. / * He hums a nervous tune.",
+    "usage": {
+      "completion_tokens": 871,
+      "completion_tokens_details": {
+        "reasoning_tokens": 729
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1279
+    }
+  }
+}

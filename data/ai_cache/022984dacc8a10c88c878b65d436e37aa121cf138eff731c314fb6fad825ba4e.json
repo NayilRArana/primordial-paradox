@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "022984dacc8a10c88c878b65d436e37aa121cf138eff731c314fb6fad825ba4e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:2ef71c241e2fafb9:2663 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "* **Unit and data tests (pytest).** The suite is under `tests/` and is configured by `pytest.ini`. That file defines four markers (`windows_only`, `host_png_bytes`, `needs_git_checkout`, `monorepo`). A test is skipped with a stated reason when the host cannot run it. Most game tests read the GML source and the JSON data, because the engine cannot be run headless.\n* **Latest full run on Pine, 2026-11-30:** three shards, 2883 passed and 77 failed (shard results 932 / 26, 1005 / 42 and 946 / 9). Three tests were deselected on Pine (`test_mix_check_v3` slice run and two `test_project` freshness tests). Wall time per shard was about 3 to 4.5 minutes. The raw results are the files `offload-full3-0.json` to `offload-full3-2.json` in the author's Pine results folder (not in this repo). The Pine result files record an estimated compute cost of about 0.035 USD for the three shards and a separate model cost field of about 0.41 USD, which I report without verifying.\n* **`tools/check_data.py`.** It runs schema, range and reference checks over every data file. It also simulates every bullet pattern with the engine's own rules: the 900 step cap, the 24 pixel spawn exclusion, and the declared hazard count. It passed on this tree when this README was written (`check_data: all files pass`).\n* **Scripted playtests.** They drive the real game window with key presses and screenshots: `tools/play_quay_demo.py` (title, Continue slot 1, FIGHT a rat to the kill), `tools/play_quay_demo_calm.py` (loads a seeded save through `PP_LOAD_SLOT` and shows the calm quay with pedestrians and police), `tools/play_quay_ped.py` (walk to a pedestrian and fight it), `tools/play_quay_dealer.py` (talk to the dealer, open the shop) and `tools/play_encounter_walk.py`. These need Windows, a built game and the idle gate. I did not re-run them for this README.\n* **Real bugs these caught** (from the author's notes): the police spawn code read `map.width` when the real field is `map.w`, which crashed on the first kill on the quay. `play_quay_demo.py` found it, and it was fixed in source and rebuilt. The six once-only side fights also never started because they were `battle` triggers that fire only on CONFIRM. `play_encounter_walk.py` found them, and they were fixed by making them walkable markers (`knowledge/ENCOUNTERS-PROGRESS-2026-11-28.md`).\n\n  A user report that Percy was missing from the party after Continue was traced to a save never being written before the credits. That fix was checked by a headless roster simulation, not by scripted play. Muse Ember vision also flagged HUD clipping and an unaffordable shop in screenshots (`knowledge/polish_ember_log_playtest2.md`). Those findings were not triaged.",
+    "usage": {
+      "completion_tokens": 735,
+      "completion_tokens_details": {
+        "reasoning_tokens": 60
+      },
+      "prompt_tokens": 844,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1579
+    }
+  }
+}

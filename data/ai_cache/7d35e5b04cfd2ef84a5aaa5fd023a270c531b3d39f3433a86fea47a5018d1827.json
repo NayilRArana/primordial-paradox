@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7d35e5b04cfd2ef84a5aaa5fd023a270c531b3d39f3433a86fea47a5018d1827",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:47Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:788954e0526279fe:1442 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 7\nFIX 1: B recolor the central 8 pixel wide coat block from flat brown to teal so the torso separates from the brown hair and boots while keeping the boots brown\nFIX 2: C change the cup in the raised hand by adding one dark rim pixel on top and one dark brown pixel inside the white cup pixels so it reads as a takeaway cup not a white blob\nFIX 3: A change the outer top edge pixels of the hair from mid brown to the darkest outline colour so the head silhouette separates from the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 1337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1176
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1895
+    }
+  }
+}

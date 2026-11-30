@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bd8208bfc11b967437ca12225629a485650df93d791f8cb805f67c73775f6ea3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:34Z",
+  "request": {
+    "image_bytes": 21031,
+    "image_sha256": "3e02b91493952e79f48aa2406b79db4b4eae5300db1a076e139bd67fdb1bf26b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e02197f1c045d95d:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the white 9 AFRAID line below the WI Lady status box down by 10 pixels and shift it left by 16 pixels so the black status box no longer covers the top 4 pixel rows of the text\nFIX 2: Move the white ZANDER label at the lower left of the middle black panel up by 6 pixels and right by 10 pixels so all of its 8 pixel tall letters sit inside the panel above the green bottom border\nFIX 3: Replace the magenta and purple dithered sky tiles directly behind the three ship funnels on the right with flat dark blue backdrop tiles from the NES palette so the WI Lady sprite silhouette is no longer competing with pink highlights",
+    "usage": {
+      "completion_tokens": 1181,
+      "completion_tokens_details": {
+        "reasoning_tokens": 988
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2292
+    }
+  }
+}

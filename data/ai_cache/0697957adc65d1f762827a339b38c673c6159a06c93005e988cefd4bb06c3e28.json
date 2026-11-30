@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0697957adc65d1f762827a339b38c673c6159a06c93005e988cefd4bb06c3e28",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:46Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:41bd1ecc19eac3a1:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: A extended arm hand on the handlebar uses the same light grey as the white frame so recolour its 3 end pixels to the dark brown outline colour and leave 1 light grey pixel for the fingers\nFIX 2: A face under the yellow helmet brim is flat light grey so change the 2 pixels directly below the brim centre to NES white to separate the eye pixel from the helmet shadow\nFIX 3: A right bicycle wheel white centre touches the diagonal white frame so replace the 4 white pixels where the wheel meets the frame with the dark blue backdrop colour to form a 1 pixel gap around the brown tyre ring",
+    "usage": {
+      "completion_tokens": 2262,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2080
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2820
+    }
+  }
+}

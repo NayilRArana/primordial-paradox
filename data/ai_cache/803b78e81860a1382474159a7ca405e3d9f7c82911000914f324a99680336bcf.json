@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "803b78e81860a1382474159a7ca405e3d9f7c82911000914f324a99680336bcf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bd4a1914867ed3b8:1088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 wary and polite\n2. 6 direct about fists\n3. 5 specific reports\nBEST: 4",
+    "usage": {
+      "completion_tokens": 446,
+      "completion_tokens_details": {
+        "reasoning_tokens": 408
+      },
+      "prompt_tokens": 317,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 763
+    }
+  }
+}

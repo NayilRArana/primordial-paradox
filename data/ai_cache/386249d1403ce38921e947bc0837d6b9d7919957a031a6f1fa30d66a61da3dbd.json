@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "386249d1403ce38921e947bc0837d6b9d7919957a031a6f1fa30d66a61da3dbd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:12Z",
+  "request": {
+    "image_bytes": 1759,
+    "image_sha256": "0387b07d8e897983880051169cf3ec9af8a51333e5cacb9fa615fc3c5a14f649",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f2a7eddc35d3aa2e:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 1\nANIMATION_POTENTIAL: 3\nFIX 1: On the leftmost down facing sprite, change the two 1 pixel eye dots and mouth pixel from medium blue to black and add a black 1 pixel outline around the entire hair and torso silhouette so the face separates from the hair at 1x size\nFIX 2: On the side profile sprites near the centre of the row, remove the 2 pixel light cyan nose protrusion and replace it with a single medium blue pixel level profile, and move the light cyan arm pixel block 1 pixel away from the dark blue torso edge so arm and body do not merge into one blob\nFIX 3: On the third sprite from the left and the matching repeated frames to its right, redraw the legs with a 2 pixel gap between feet in alternating frames and separate the shorts colour from the skin colour, instead of the identical merged dark blue leg columns that make every step frame look static",
+    "usage": {
+      "completion_tokens": 1467,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1235
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2013
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0a6865337df56f822e86a9c15c609670f8d8c1093984d98f116f00f93418575e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:00Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c03fc147e4cabf29:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 6\nSILHOUETTE: 9\nOUTLINE: 4\nANIMATION_POTENTIAL: 8\nFIX 1: For sprite A replace the roughly twelve single light grey speckle pixels scattered across the brown torso and thighs with solid mid brown so the coat stops reading as perforated mud noise\nFIX 2: For sprite C replace the solid pink pixels covering the cheeks and chin with the pale skin colour used on sprite B and keep only two dark pixels for eyes and mouth so the face stops clashing with the mustard oilskin coat\nFIX 3: For sprite B add one column of black outline pixels along the right edge of the brown coat from waist to knee and around the teal boot toes where the current brown pixels touch the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 1802,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1623
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2362
+    }
+  }
+}

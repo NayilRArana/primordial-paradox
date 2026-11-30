@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "79c779133d6af9f2ba385edcba035fa0580b21d413e1307633fe07954f532674",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3540c9cd4d116440:1516 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about labs. / * He nods at the door. / * His bus pass expired.\n2. * You ask about tutors. / * He shrugs at office hours. / * He lost his library card.\n3. * You ask about Highfield. / * He points at the tower. / * His rain coat leaks.\n4. * You ask about rent. / * He jokes, rent is due. / * His shift ends at six.\n5. * You ask about clubs. / * He hums near the union. / * His lanyard fell off.",
+    "usage": {
+      "completion_tokens": 595,
+      "completion_tokens_details": {
+        "reasoning_tokens": 462
+      },
+      "prompt_tokens": 394,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 989
+    }
+  }
+}

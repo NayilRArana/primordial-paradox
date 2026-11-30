@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f4f93fba1672f1ea714c549465778309087800da982b7e65da81bacb9dce43b6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:56Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:39a911d4a5bc75ec:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 6\nFIX 1: A left sprite crossed forearms across orange chest use same orange as jacket so hands detach in 2 by 2 grey blocks, change forearm pixels directly left and right of centre zip to dark outline colour and keep only the outer 2 grey hand pixels.\nFIX 2: B middle sprite lower brown ladder side rails merge with brown outline around pink legs, change inner ladder pixels beside thighs to light grey NES palette colour in a 1 pixel wide column to restore leg separation.\nFIX 3: C right sprite bare pink torso rows between arms read as skin not pedestrian clothing, change central 6 pixel wide torso block to orange jacket colour used on A and add 1 pixel dark outline at waist where brown shorts begin.",
+    "usage": {
+      "completion_tokens": 1590,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1393
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2148
+    }
+  }
+}

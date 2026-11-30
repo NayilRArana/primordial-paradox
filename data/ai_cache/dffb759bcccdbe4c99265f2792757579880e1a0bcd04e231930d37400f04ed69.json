@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dffb759bcccdbe4c99265f2792757579880e1a0bcd04e231930d37400f04ed69",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3ebc6374936f4e8d:1562 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He guards the queue. / * He wants a warm roll. / * He fears sore knuckles.\n2. * He heard about fights. / * He wants lunch in peace. / * He fears empty trays.\n3. * Bakery regular on edge. / * He wants sausage rolls. / * He fears cold counters.\n4. * He saw the last scuffle. / * He wants to keep lunch. / * He fears food gets hit.\n5. * Greggs man, all wary. / * He wants one quiet bite. / * He fears crumbs on ground.",
+    "usage": {
+      "completion_tokens": 447,
+      "completion_tokens_details": {
+        "reasoning_tokens": 315
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 855
+    }
+  }
+}

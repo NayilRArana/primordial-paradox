@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d67174d70afb8b021a549d1bc29afdcdaca49bb6e0c2acc1701c403211da76a0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dea189bf4a13a370:1554 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Easy now mate. / * He clutches his chips. / * Eyes on your fists.\n2. * He heard the commotion. / * Scarf tight. Chips tight. / * He steps back a pace.\n3. * He saw the last scrap. / * He guards pub history. / * His voice goes quiet.\n4. * He eyes your hands. / * He will not give chips. / * He nods at the flask.\n5. * He knows your type now. / * He shields his scarf. / * He waits for trouble.",
+    "usage": {
+      "completion_tokens": 502,
+      "completion_tokens_details": {
+        "reasoning_tokens": 371
+      },
+      "prompt_tokens": 411,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 913
+    }
+  }
+}

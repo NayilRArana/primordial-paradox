@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2f96ac106c8d70f52ee8497280bf364bd7e41d19a05cc88edd03ce879e03b4a1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:01Z",
+  "request": {
+    "image_bytes": 1101,
+    "image_sha256": "96907884abd3f2e66b905b74e4b98b36fa1a4460fd72d48a43db07b399edd05b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e6d21b1314f01f6f:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: In frames 1 to 8 change the solid medium grey head fill to a dark NES brown, because the current grey merges with the grey presentation background and the black outline on frames 3 and 4 disappears at the top of the head.\nFIX 2: In frame 5, the left side profile, move the black 1 pixel arm line 2 pixels left of the white torso and insert 1 pixel of dark background between arm and torso, because the arm currently fuses with the torso outline and reads as a leg.\nFIX 3: In frames 2, 4, 6 and 8 raise the entire white torso and head by 2 pixels while keeping the black legs planted, because all eight frames share the same baseline and vertical position, so the walk cycle has no bob and the leg swaps alone do not read as movement.",
+    "usage": {
+      "completion_tokens": 1286,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1060
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1751
+    }
+  }
+}

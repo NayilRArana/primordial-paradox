@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "47db16e85281724bff7b91ceabfa14a33074150a4e75f332e8cb55e2f8754b95",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:59874a144a256cde:1544 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He sees your face / * He backs to the dock / * His scarf goes blue\n2. * You speak. He freezes / * Seagulls go quiet too / * He points at the ferry\n3. * He hears your name / * He hugs his blue scarf / * He shuffles pierward now\n4. * You raise one hand / * He ducks behind a bin / * The town hushes around\n5. * He pleads for ferry help / * You nod to the dock / * He scurries ferryward",
+    "usage": {
+      "completion_tokens": 538,
+      "completion_tokens_details": {
+        "reasoning_tokens": 412
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 952
+    }
+  }
+}

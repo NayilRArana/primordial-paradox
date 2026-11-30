@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8aab4766aead6209ac16d65667ebced4295baafd9341183f38bb053f9a08ebe3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_police_pcso] * You speak to him. / * He said morning, sir. / * His radio crackles.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * He said evening, sir. 2. * He said morning, sir. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 375,
+      "completion_tokens_details": {
+        "reasoning_tokens": 361
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 503
+    }
+  }
+}

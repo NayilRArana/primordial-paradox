@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "370cfa457f5c9949fcf548465f6a570c3888935952c49bb22b0b413e8e7da7bd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7b284cb7d32af522:1564 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Heard about the scraps. / * He wants wet old coins / * He fears your dry boots\n2. * He counts your bruises. / * He wants old silver coins / * He fears dry cracked mud\n3. * He heard Betsy Street talk. / * He wants low tide finds / * He fears warm dry mud\n4. * Detector off. He stays wary. / * He wants town mud coins / * He fears your hard fists\n5. * He heard row at the pier. / * He wants small old coins / * He fears dry sunny June",
+    "usage": {
+      "completion_tokens": 889,
+      "completion_tokens_details": {
+        "reasoning_tokens": 757
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1302
+    }
+  }
+}

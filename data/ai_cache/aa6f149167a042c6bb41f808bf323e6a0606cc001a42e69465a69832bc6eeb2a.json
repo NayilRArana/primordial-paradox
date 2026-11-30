@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "aa6f149167a042c6bb41f808bf323e6a0606cc001a42e69465a69832bc6eeb2a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cf55d03fa4d4dc51:3819 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "s1_approach_lines_2 | 1 | * Montefiore, fourth block. | adds missing marker\ns1_room_lines_4 | 4 | * MONTEFIORE, 4.12. | matches earlier spelling\nquay_dock_office_pass | 4 | * Come on then. Move. | avoids third sign line\ns1_courtyard_lines_1 | 6 | * I've a timetable. | adds missing marker\ns1_room_lines_2 | 1 | * I can turn it round. | adds missing marker\nc_konrad_floor | 1 | * Parked high, naturally. | cuts repeated top deck",
+    "usage": {
+      "completion_tokens": 1274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1125
+      },
+      "prompt_tokens": 1096,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2370
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a12019be5d13a5a56a8d53b9549c632b7d1df6e6609307de2d25c13eb38c7866",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:24Z",
+  "request": {
+    "image_bytes": 6973,
+    "image_sha256": "c1c5b212407ca20d881e354a89f12d1568d047d93305940cda2e1a6aef8186cd",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a6e082b94af6bef:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nTILE_REPETITION: 1\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: The centre sprite standing on the lower green strip is about 10 pixels tall with no visible legs or outline against the green, so redraw it at 16 by 16 pixels with a 1 pixel black outline, a pale face, dark coat and two distinct feet aligned on the brown fence line.\nFIX 2: The long black train across the middle has a continuous white speckle texture from left edge to right edge that reads as static not as windows or panels, so clear the central band to solid dark grey and add two horizontal rows of spaced 8 by 8 pixel light grey window tiles separated by 4 pixel dark dividers.\nFIX 3: The bottom half below the sprites is an unbroken bright green brick tile field from the sprite line to the bottom edge, so replace the lower 64 pixels with a grey pavement and quay tile pattern using 16 by 16 pixel attribute cells with pale grey tops and dark grey edges, leaving only a narrow green verge behind the sprites.",
+    "usage": {
+      "completion_tokens": 1176,
+      "completion_tokens_details": {
+        "reasoning_tokens": 919
+      },
+      "prompt_tokens": 661,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1837
+    }
+  }
+}

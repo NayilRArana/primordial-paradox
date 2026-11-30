@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "1e52bc12bcffc6f107623eba318f94f085544b690460f760d78d4aa1da95c8f1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:6b9f2bc12d15f17f:1935 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. **Concept art from Muse Image.** `tools/ped_sprites_gen.py concepts` asks Muse Image, through `tools/meta_client.py`, for several candidates per character. It uses a short plain brief. `tools/meta_art.py` is the older single asset version. It also asks SAM 3.1 for a cut. It writes a silhouette only when the model answer carried a box.\n\n2. **Our own NES palette quantiser.** `ped_sprites_gen.py build` cuts the white background. It runs a palette first k-means in RGB. K-means groups pixels by colour, then keeps the chosen groups. It snaps the result to the NES colours in `data/nes_palette.json`. It adds an outline ring. It enforces 3 colours per 8x8 tile. Then it writes a strip of three frames, idle0, idle1, hit, at 64x80 pixels. `tools/quantize_concept.py` is the scene level counterpart. It maps each 16x16 attribute area onto the scene palette set. That is the only mapping a NES picture chip can draw. `tools/sprite_pipe.py` is the earlier general pipeline. It does segment, downscale, quantise, per tile solver, sheet assembly.\n\n3. **Ember vision scoring.** `ped_sprites_gen.py judge` builds a contact sheet per character. It asks Muse Ember, vision, to score each candidate from 1 to 10. It scores readability at small size, silhouette and retro look. A sample answer is in `knowledge/polish_ember_log_sprites.md`. It returned scores and a one line reason per candidate.\n\n4. **Install and gate.** `ped_sprites_gen.py install` copies the best strip into `game/sprites_src/enemies/<id>_big.png` with a json sidecar. The validators `tools/nes_check.py`, `tools/palette_synergy.py` and `tools/nes_audit_all.py` are the legality gates. Their rules are not restated in the generator.\n\n5. **Pedestrian sheets.** The calm quay has 22 pedestrian types, from `tools/ped_roster.py`. The author's state notes say each has its own 64x80 battle sheet made this way. They also say each has an overworld sheet of 30 frames, `ped_ow_v1`. The overworld sheet generator is not one of the scripts I read. So treat that second part as uncertain.",
+    "usage": {
+      "completion_tokens": 719,
+      "completion_tokens_details": {
+        "reasoning_tokens": 205
+      },
+      "prompt_tokens": 666,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 1385
+    }
+  }
+}

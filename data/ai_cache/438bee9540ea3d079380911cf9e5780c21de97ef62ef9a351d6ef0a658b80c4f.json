@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "438bee9540ea3d079380911cf9e5780c21de97ef62ef9a351d6ef0a658b80c4f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:56Z",
+  "request": {
+    "image_bytes": 20213,
+    "image_sha256": "1ee273ac709e4618f343296aa6d5f4cce5f76d645f6cbd174980d15088bdbc9f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7189201d41989472:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 3\nCOMPOSITION: 2\nFIX 1: Move the HEAT label and its trailing white pips at the top right edge left by 24 pixels and delete the pips that touch the right screen edge so the text sits fully inside the tile grid\nFIX 2: Remove the random dark grey T shaped brick clusters scattered across the light grey cobblestone ground including the cluster at the centre bottom below the shop door and replace them with the repeating light grey brick tile to restore a clean 8 pixel grid\nFIX 3: Delete the partial orange double window at the bottom left corner and the partial red tiled roof at the bottom right corner and also remove the cut off red roof sliver at the right edge so no incomplete building fragments sit on the screen border",
+    "usage": {
+      "completion_tokens": 1115,
+      "completion_tokens_details": {
+        "reasoning_tokens": 921
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2224
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1ee5f0ac6b02d10c6ceda3c95980f47d8c6f31cf644b185f28fcc31c7c4a826b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:43Z",
+  "request": {
+    "image_bytes": 23050,
+    "image_sha256": "b3dbe73b896060e02f8e19f011a3d7898784ed00003e69e49d4a77aa777fe6a1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:385ccbf02636d081:861 chars>"
+  },
+  "response": {
+    "text": "1. An overworld street in Southampton with two shops, paved ground, three characters including a blue glowing figure, and a text box reading The storm is over.\n2. The HEAT text at the top right is clipped by the window edge and overlaps the blue shop roof; move it down one row or shift it left into clear space.\n3. A character sprite on the far left edge is half cut off by the screen border; pull that spawn position at least one tile right so the full sprite is visible.\n4. The grey pavement tiles repeat with large empty areas in the centre; add a few more obstacles, puddles, or darker paving variation to break up the empty space.\n5. The blue and red benches against the shops lack shadows and float on the same grey as the road; add a one-pixel dark outline underneath them to separate them from the ground.",
+    "usage": {
+      "completion_tokens": 295,
+      "completion_tokens_details": {
+        "reasoning_tokens": 110
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1272
+    }
+  }
+}

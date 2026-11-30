@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "da4ff3e7d328058d2f6c9fd30512ffdf825e7a253ecd1681c13759faefddd479",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [battle_intro_police_riot] * A line of shields forms. / * \"Evening, sir. Please / * step back. All of you.\"\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * \"Evening, sir. Please 2. * \"Evening, sir. Step back. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Line 2 alone is incomplete, but as part of the 3-line box it completes as \u201cPlease / step back. All of you.\u201d That polite, deadpan British phrasing fits the tone better than repeating \u201cStep back\u201d in line 2 and again in line 3.\n\nBEST: 1",
+    "usage": {
+      "completion_tokens": 626,
+      "completion_tokens_details": {
+        "reasoning_tokens": 553
+      },
+      "prompt_tokens": 137,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 763
+    }
+  }
+}

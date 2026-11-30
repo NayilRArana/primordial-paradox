@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b3dee4da9ba3b95035d443e8dc1e0592c678d4cdc51e15089272e42ac9bb7c04",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:35394e53470b9023:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 whole sentences, visibly pale and squeaky, tote as shield\n2. 2 nervous loud laugh as cover, fears dead quiet halls after the kills\n3. 1 hides behind tote, Highfield-specific, dead quiet halls\nBEST: 4",
+    "usage": {
+      "completion_tokens": 549,
+      "completion_tokens_details": {
+        "reasoning_tokens": 483
+      },
+      "prompt_tokens": 278,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 827
+    }
+  }
+}

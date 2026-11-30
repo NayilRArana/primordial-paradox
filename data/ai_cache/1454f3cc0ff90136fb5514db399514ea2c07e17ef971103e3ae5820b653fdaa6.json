@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1454f3cc0ff90136fb5514db399514ea2c07e17ef971103e3ae5820b653fdaa6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:53f8229fc26127ff:1240 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * His chips hit pavement / * He shouts foul play\n2. * His flask drops too / * He moans rainy October\n3. * He falls by the chips / * He yells not our VAR\n4. * His scarf lands apart / * He mutters August again\n5. * He drops his scarf / * He sighs we were robbed",
+    "usage": {
+      "completion_tokens": 368,
+      "completion_tokens_details": {
+        "reasoning_tokens": 279
+      },
+      "prompt_tokens": 319,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 687
+    }
+  }
+}

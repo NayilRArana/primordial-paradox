@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ea15da847ba0d8b8b47b49271d2237c4542c06350b246d0081eb69d74ae109d4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d9c4450f6a244fc7:1136 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 grin habit ship\n2. 2 laugh habit gaze\n3. 5 wave habit home\nBEST: 3",
+    "usage": {
+      "completion_tokens": 368,
+      "completion_tokens_details": {
+        "reasoning_tokens": 330
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 664
+    }
+  }
+}

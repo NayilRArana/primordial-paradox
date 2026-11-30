@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3e2613ace7e0098ebadeb2b921fcb591a55be986866dd0ad1026886579cb4853",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ade951e1da542dc0:1616 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Student freezes mid stride / * Wants UniLink home now / * Fears your cold stare\n2. * He slips for bus exit / * Wants no trouble here / * Fears your killer name\n3. * Student backs to door / * Wants bus, not a fight / * Fears the town gone hush\n4. * He eyes bus stop sign / * Wants last UniLink seat / * Fears you will follow\n5. * Student turns pale fast / * Wants safe trip home / * Fears dead silence now",
+    "usage": {
+      "completion_tokens": 631,
+      "completion_tokens_details": {
+        "reasoning_tokens": 506
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1033
+    }
+  }
+}

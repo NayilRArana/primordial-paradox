@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8351ccaf5eac7ff0ffeda345dbc3531dd31b8652caeed1fed5599f924bf2f10c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e09357e46335d985:793 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 player acts, sun hat and camera are specific to a cruise tourist\n2. 2 clean and specific, though the tourist drops it themselves\n3. 4 lanyard and gull fit Southampton, but it is passive\nBEST: 3",
+    "usage": {
+      "completion_tokens": 406,
+      "completion_tokens_details": {
+        "reasoning_tokens": 341
+      },
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 627
+    }
+  }
+}

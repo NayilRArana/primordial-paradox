@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "14478978394615671566ac0d9c2f11eece1b53c543e36eef49bafe04ad04ff89",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3530d58e4b9a16f1:1545 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about fights. / * She heard it all. / * Tin held like shield.\n2. * You say you mean well. / * She clutches her tin. / * Eyes dart to crowd.\n3. * You ask for tea calm. / * She will not pour yet. / * Tin stays a barrier.\n4. * You mention the ruckus. / * She heard at market. / * She steps back a pace.\n5. * You ask her name soft. / * She eyes your fists. / * Tin stays close.",
+    "usage": {
+      "completion_tokens": 411,
+      "completion_tokens_details": {
+        "reasoning_tokens": 283
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 820
+    }
+  }
+}

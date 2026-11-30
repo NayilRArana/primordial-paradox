@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e166f15992cd6397fd6694a34944fe561d5eb626d836154ac706cc70517424f5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:830cf5f0256f21b3:1042 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 weather joke\n2. 3 nervous habits\n3. 4 scared telling\nBEST: 5",
+    "usage": {
+      "completion_tokens": 523,
+      "completion_tokens_details": {
+        "reasoning_tokens": 488
+      },
+      "prompt_tokens": 285,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 808
+    }
+  }
+}

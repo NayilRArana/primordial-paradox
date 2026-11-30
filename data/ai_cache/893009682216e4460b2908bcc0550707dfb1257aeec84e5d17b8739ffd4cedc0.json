@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "893009682216e4460b2908bcc0550707dfb1257aeec84e5d17b8739ffd4cedc0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:29Z",
+  "request": {
+    "image_bytes": 3964,
+    "image_sha256": "556c9b82bc9ff4642316436443390809af7fc27378d6e7bca566db10511aadb9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f7a6e333b62f0a90:1400 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: B the brown coat and trousers from waist to boots are one solid mass, change the centre leg pixels in the lower 6 rows to dark outline colour and insert 2 pale grey pixels at the hem to split the two boots\nFIX 2: C the dark brown hair blob merges into the brown shoulders with no outline gap, carve a 1 pixel dark outline line under the hair fringe on both sides of the tan face and recolour those fringe pixels from brown to dark outline colour\nFIX 3: A the pale face has grey smudged eyes with no black pupils, change the bottom pixel of each eye cluster to NES palette black and keep the top pixel white so the gaze reads at 256x240",
+    "usage": {
+      "completion_tokens": 2073,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1874
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2623
+    }
+  }
+}

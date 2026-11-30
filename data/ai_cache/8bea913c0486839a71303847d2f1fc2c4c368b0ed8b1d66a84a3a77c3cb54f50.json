@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8bea913c0486839a71303847d2f1fc2c4c368b0ed8b1d66a84a3a77c3cb54f50",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:399d3a773791bc05:569 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Two minutes late. Enemy looks away in confusion.\n2. Fine print. Enemy cannot see you slipping away.\n3. Issued this morning. Enemy blinks and misses you.\n4. Pay or dispute. Enemy loses sight of you anyway.\n5. Stuck on windscreen. Enemy cannot see past it.",
+    "usage": {
+      "completion_tokens": 355,
+      "completion_tokens_details": {
+        "reasoning_tokens": 282
+      },
+      "prompt_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 500
+    }
+  }
+}

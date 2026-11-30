@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fad0aa56da3bc318c9813727f3787c49b39fa92ad63accbadc0406104fc41dcf",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:22Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e6d751c519c38dac:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: B large pink front wheel disc replace all pink pixels with NES white and carve a 3 pixel dark brown spoke cross so the wheel separates from the yellow trouser leg behind it\nFIX 2: A grey face pixels and grey trouser pixels match the grey bike frame pixels replace the face with NES pale peach and the trousers with NES dark blue and keep only the frame in NES medium grey\nFIX 3: C white tank block and white front wheel share the same NES white with no brown divider add a 1 pixel dark brown vertical line between the tank and the front fork and change the lower half of the tank to NES medium grey",
+    "usage": {
+      "completion_tokens": 2354,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2171
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2904
+    }
+  }
+}

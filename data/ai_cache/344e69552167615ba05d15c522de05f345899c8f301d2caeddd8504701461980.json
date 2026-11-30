@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "344e69552167615ba05d15c522de05f345899c8f301d2caeddd8504701461980",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1229e19adcebbfcd:2482 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Primordial Paradox\" UNSUPPORTED\n2. \"reincarnated Greek gods\" UNSUPPORTED\n3. \"a pipeline that uses Meta's Muse models for writing, vision critique and concept art\" UNSUPPORTED\n4. \"This is the main repository\" UNSUPPORTED\n5. \"A second repository holds only the Meta Global AI Developer Hackathon work\" UNSUPPORTED\n6. \"github.com/NayilRArana/primordial paradox ember\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 2522,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2415
+      },
+      "prompt_tokens": 770,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3292
+    }
+  }
+}

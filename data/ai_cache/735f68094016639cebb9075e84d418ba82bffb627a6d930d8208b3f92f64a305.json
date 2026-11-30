@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "735f68094016639cebb9075e84d418ba82bffb627a6d930d8208b3f92f64a305",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:51c4564783756944:1598 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Dog walker waits warily. / * Wants to finish round. / * Fears your fists.\n2. * Walker grips lead hard. / * He heard of town scraps. / * Hopes you love dogs.\n3. * Walker sidesteps warily. / * Wants quiet round done. / * Fears baths and puddles.\n4. * Walker eyes your fists. / * He heard you hit folk. / * Wants treats kept safe.\n5. * Walker hugs treat bag. / * Wants no more bother. / * Fears your boots.",
+    "usage": {
+      "completion_tokens": 629,
+      "completion_tokens_details": {
+        "reasoning_tokens": 495
+      },
+      "prompt_tokens": 422,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1051
+    }
+  }
+}

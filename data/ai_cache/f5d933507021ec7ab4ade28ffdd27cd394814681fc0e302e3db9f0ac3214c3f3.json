@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f5d933507021ec7ab4ade28ffdd27cd394814681fc0e302e3db9f0ac3214c3f3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1883595f7fc7b324:1555 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You shout up to cab / * He eyes your fists / * He heard about scrap\n2. * You wave from ground / * His brow lifts high / * He knows town gossip\n3. * You ask for a chat / * He grips the lever / * He fears more trouble\n4. * You call up polite / * He sips tea in fear / * He heard you hit lads\n5. * You say hello up top / * He ducks half behind / * He will not lean down",
+    "usage": {
+      "completion_tokens": 424,
+      "completion_tokens_details": {
+        "reasoning_tokens": 307
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 828
+    }
+  }
+}

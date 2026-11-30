@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "108e998e191ecef81a46432a04879980d1c65888768cdc81072c0bbf5298da70",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4cb5fd09de300247:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 guars cakes, fears jam on scones, specific and dry\n2. 3 guards tin, fair tea chat, matches first meeting\n3. 1 eyes shoes, scones praised, plausible but less specific\nBEST: 4",
+    "usage": {
+      "completion_tokens": 510,
+      "completion_tokens_details": {
+        "reasoning_tokens": 447
+      },
+      "prompt_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 811
+    }
+  }
+}

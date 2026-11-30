@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0c4daec0f7581bca0cfb03c9bd61a1cd41715d38f0b88718f19577dd9deba065",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:008fb429f3370337:1142 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 clean whole sentences\n2. 2 heard about your fists\n3. 4 saw the last scrap\nBEST: 5",
+    "usage": {
+      "completion_tokens": 589,
+      "completion_tokens_details": {
+        "reasoning_tokens": 548
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 892
+    }
+  }
+}

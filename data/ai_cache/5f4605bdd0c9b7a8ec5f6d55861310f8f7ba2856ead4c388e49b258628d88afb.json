@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5f4605bdd0c9b7a8ec5f6d55861310f8f7ba2856ead4c388e49b258628d88afb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:44Z",
+  "request": {
+    "image_bytes": 25037,
+    "image_sha256": "f4c80c4240be640bb1baa02e20a62b0855c84b63af9bd7437915362939e6283f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ab63da0b5d1bc431:867 chars>"
+  },
+  "response": {
+    "text": "1. A top-down town street with grey paving, red and blue roofed buildings, and three sprites standing in the middle including a glowing blue figure between a blue-clad NPC and a brown-clad dealer.\n2. The word HEAT in the top right is clipped and overlaps the blue roof tiles; move it into a solid UI box with a dark background or lower it onto the pavement.\n3. The left edge shows cut-off white text leaking under the pavement tiles; hide, wrap, or remove that dialogue or debug string so it does not bleed into the play area.\n4. The wide central pavement is mostly empty and repetitive; add market stalls, cracks, manhole covers, or scatter small props to break up the grey grid.\n5. The player, dealer, and glowing sprite are all the same small tile scale and read as identical; give the dealer a distinguishing hat, apron, or speech marker and add a one pixel outline to the glow sprite for contrast.",
+    "usage": {
+      "completion_tokens": 303,
+      "completion_tokens_details": {
+        "reasoning_tokens": 97
+      },
+      "prompt_tokens": 978,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1281
+    }
+  }
+}

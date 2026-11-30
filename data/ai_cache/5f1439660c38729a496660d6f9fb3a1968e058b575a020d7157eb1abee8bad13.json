@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5f1439660c38729a496660d6f9fb3a1968e058b575a020d7157eb1abee8bad13",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:83fa62a66db4e719:6025 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Disable and rename the switchable comic substances and dealer by default and document the safety decision, lifts Impact and Meta AI tooling, about 1 hour, risk if skipped is drug adjacent jokes can sink audience trust, press coverage and the whole judging in under an hour.\n2. Fix the failing play_demo check and rerun the full suite in one clean run, lifts Demo and Technical depth, about 2 hours, risk if skipped is judges who cannot see a working demo or ending will not trust the payoff or the technical claims.\n3. Play the newest systems end to end and record spare route, kill route and a full TALK exchange in a clean 180 second capture, lifts Demo and Impact, about 2 hours, risk if skipped is proof remains shaky and the memorable mercy or kill hook stays unproven.\n4. Publish a one page prompt and token trace export on the demo page and README first screen showing Muse Ember model, date, tokens, cost and shipped file links and reconciling under 1 USD spend against the 10 USD credit, lifts Meta AI tooling, about 1 hour, risk if skipped is judges cannot verify required Muse Ember usage or amount spent and tooling points stay capped.\n5. Show a live 90 second TALK exchange on screen with the real trace beside the MERCY meter filling, lifts Impact, Demo and Meta AI tooling, about 1 hour, risk if skipped is mercy looks like a cached trick rather than real conversation.\n6. Add a visible live versus cached badge in the TALK box and state which demo moments are live calls and which are offline replay, lifts Meta AI tooling and Technical depth, about 1 hour, risk if skipped is judges mistake replay for live inference and credibility collapses when they find the cache.\n7. Disclose the 77 failing tests, offline replayed answers and other known limits in a slide and README section with the last passing run and a burn down plan, lifts Impact, Demo and Technical depth, about 0.5 hours, risk if skipped is judges find the failures first and treat candour as concealment.\n8. Triage the 77 failing tests by lane and fix or quarantine them with documented owners, lifts Technical depth, about 3 hours, risk if skipped is a failing suite undermines the 2700 passing tests, validator and determinism claims.\n9. Rehearse the exact 180 second demo run with captions naming Percy, the mercy bands and the kill consequence and show pedestrian and police reactions at 256 by 240, lifts Demo and Impact, about 1 hour, risk if skipped is viewers miss the moral consequence and retain less of the loop.\n10. Archive one before and after Muse Ember vision critique per sprite class with links to shipped art, lifts Meta AI tooling and Technical depth, about 1 hour, risk if skipped is reviewers cannot verify that Ember critique actually changed shipped sprites.",
+    "usage": {
+      "completion_tokens": 865,
+      "completion_tokens_details": {
+        "reasoning_tokens": 262
+      },
+      "prompt_tokens": 1334,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2199
+    }
+  }
+}

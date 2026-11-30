@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "aa3d982d6e68411a38f05ca54e12222a4da09c7b790eec92be21318054c2a7cf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Pot Noodle' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Beef and tomato. Hot water and hope, combined.\n2. Beef and tomato. Proper lunch if you squint.\n3. Beef and tomato. Southampton in a plastic pot.\n4. Beef and tomato. The safe choice.\n5. Beef and tomato. Maximum student. Minimum effort.\n6. Beef and tomato. HP restored. No questions asked.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 6",
+    "usage": {
+      "completion_tokens": 143,
+      "completion_tokens_details": {
+        "reasoning_tokens": 129
+      },
+      "prompt_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 278
+    }
+  }
+}

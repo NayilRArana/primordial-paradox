@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f70571b08cfdb60cf270a1a54300988ee8e76187c3774e225cd14e307bd6d681",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:07Z",
+  "request": {
+    "image_bytes": 1127,
+    "image_sha256": "baf25d06f39c4dceee1a3550ad628c7168370d079af4fb56c092486446a56d8f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:59a7192cfa61c4ef:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 2\nFIX 1: Recolour the outer 1 pixel border of the solid white hair on sprites 3 and 4 from white to the dark outline colour so the back of the head separates from the grey display background\nFIX 2: In the face on sprite 1 add 1 black pixel for the left eye and 1 black pixel for the right eye inside the peach skin area because at NES size the face currently reads as a blank peach block under the white hair\nFIX 3: In sprites 5 through 8 change the identical white legs with a central black stripe by moving the black stripe 1 pixel left on sprite 6 and 1 pixel right on sprite 8 and splitting the bottom foot row into two offset feet",
+    "usage": {
+      "completion_tokens": 1431,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1232
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 1896
+    }
+  }
+}

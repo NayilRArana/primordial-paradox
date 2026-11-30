@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "33afae0cf5e0cd9078cfb384919978863cf58d31d492ece7ef11f08c87da7ee9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:e8216ecd5117025c:566 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Controls (from the project's earlier README, `README-PROJECT.md` in the ember repo):\n\n- Arrow keys move\n- Z confirms\n- X cancels\n- Enter starts and sends in the TALK box\n- Hold X to skip the credits\n\nThe intro crawl can be read three times faster by holding Z (noted in `arananet/manager/STATE.md` of the author's workspace, not re-checked in code here).\n\nPython is tooling only. It covers data gates, art and music pipelines, the test suite and the build scripts.\n\nThe game itself is GML plus JSON data in `data/`, mirrored into the game's datafiles folder by `tools/sync_data.py`.",
+    "usage": {
+      "completion_tokens": 245,
+      "completion_tokens_details": {
+        "reasoning_tokens": 95
+      },
+      "prompt_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 568
+    }
+  }
+}

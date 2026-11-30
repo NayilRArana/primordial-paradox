@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fef9d7dd2f7b1216cbb8461293a1d71899ad0af94f799051b991e2e5c23d209d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7425f8a74bb2ce0e:8452 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"Tab offers suggestions, repeated lines are refused, an insult shakes the screen, the MERCY bar eases up and shows a number\" UNSUPPORTED\n2. \"An offline keyword judge covers play with no network\" UNSUPPORTED\n3. \"Muse Ember critiqued the offline scoring rules and listed five exploits\" UNSUPPORTED\n4. \"Speed multiplier rises per band and is capped at 1.3\" UNSUPPORTED\n5. \"The effect power rises 1, 2, 3\" UNSUPPORTED\n6. \"His three patterns, Tide Breaker, The Tide Turns and The Whole Sea, each rename themselves per band\" UNSUPPORTED\n7. \"Flash a 30 step telegraph before any strike\" UNSUPPORTED\n8. \"Never keep more than 4 hazards alive\" UNSUPPORTED\n9. \"The owner calling the redone attacks pretty good\" UNSUPPORTED\n10. \"Percy has a variant per tier plus a pleading one for a pacifist\" UNSUPPORTED\n11. \"Every regular enemy has three fear tiers of intro and TALK lines\" UNSUPPORTED\n12. \"The Frightened and Terrified statuses\" UNSUPPORTED\n13. \"The power sky_splitter is locked behind the flag all_encounters_killed\" UNSUPPORTED\n14. \"A Kirin variant plays a lightning dragon effect\" UNSUPPORTED\n15. \"Its two sound cues are built\" UNSUPPORTED\n16. \"Dad's Good Knife is the default weapon\" UNSUPPORTED\n17. \"Master Bolt is owned from kill tier 2 and is the weapon both Sky Splitter powers require\" UNSUPPORTED\n18. \"Static Jab is Zander's own base lightning power and it replaced a borrowed Tide Step\" UNSUPPORTED\n19. \"Tide Step belongs to Percy\" UNSUPPORTED\n20. \"Percy's Flintlock is taken from Percy only on the kill routes\" UNSUPPORTED\n21. \"3 shots, a shrinking ring you stop over a centre ring, a critical on a near perfect overlap\" UNSUPPORTED\n22. \"9 damage against 1 to 6 normally\" UNSUPPORTED\n23. \"An automatic miss if the ring shrinks away\" UNSUPPORTED\n24. \"The first version was a sweeping bar, the ring replaced it on 2026-12-01 and the knife still uses the bar\" UNSUPPORTED\n25. \"Flavour lines mark each tier rise\" UNSUPPORTED\n26. \"pp_save_01.json stays the original file with slots 2 and 3 added, a slot picker on the title, a save written before the credits on the kill route\" UNSUPPORTED\n27. \"Three save stars, quay start, bridge approach, ship deck, that save and heal\" UNSUPPORTED\n28. \"The env var PP_LOAD_SLOT continues a slot automatically for scripted play\" UNSUPPORTED\n29. \"Once all_encounters_killed is set, the quay switches to a calm map and the storm HUD and weather go off\" UNSUPPORTED\n30. \"The Morgan and Percy navy set dressing is removed and pedestrians appear instead of encounters\" UNSUPPORTED\n31. \"Students, a chip shop owner, a pub landlord, a Pompey fan lost in the wrong city, the WI lady and so on\" UNSUPPORTED\n32. \"Each has hp, an attack pattern, an element and a signature status, and reacts with fear by kill tier\" UNSUPPORTED\n33. \"8 pedestrian markers on the map\" UNSUPPORTED\n34. \"A dealer called Bargate Seagull Steve, shop name Quay Side Oddities, sells them\" UNSUPPORTED\n35. \"Renaming several of them away from drug references\" UNSUPPORTED\n36. \"A Gemini review of the dealer copy was attempted and failed\" UNSUPPORTED\n37. \"Kills earn stars, thresholds 1, 2, 4, 7, 10 kills, heat runs 0 to 5, loses one level per 3600 calm steps\" UNSUPPORTED\n38. \"Applies on 5 maps, the quay, the high street and the Wessex Lane and car park maps\" UNSUPPORTED\n39. \"Roaming police patrol, chase, never faster than the hero, and start a fight on touch\" UNSUPPORTED\n40. \"A Detective Inspector boss at heat 5\" UNSUPPORTED\n41. \"8 attack patterns\" UNSUPPORTED\n42. \"It is in the source and was built on 2026-12-01\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 2604,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1668
+      },
+      "prompt_tokens": 2304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4908
+    }
+  }
+}

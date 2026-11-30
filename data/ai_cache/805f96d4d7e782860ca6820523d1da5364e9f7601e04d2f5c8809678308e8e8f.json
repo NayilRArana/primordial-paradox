@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "805f96d4d7e782860ca6820523d1da5364e9f7601e04d2f5c8809678308e8e8f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:40Z",
+  "request": {
+    "image_bytes": 335633,
+    "image_sha256": "05c9b22c604897d43f9a9d4b8d412dabc80f10dd7ef28d8359af1919296429ae",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3511aa9095e30345:1371 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: In the top row second and third QUAY SIDE ODDITIES panels delete the black horizontal strike line running through the Special Brew Can and Wonky Roll Up glyph rows and redraw those two 8 pixel high rows with clean white glyph pixels on black\nFIX 2: In every window move the HEAT label down 8 pixels from the clipped title bar edge so its full 8 pixel high glyph row sits on the blue bar instead of losing its top pixel row\nFIX 3: In the bottom row overworld panels replace the solid blue roof tiles of the large bottom centre building with alternating dark blue horizontal brick lines every 16 pixels to break the flat blue block",
+    "usage": {
+      "completion_tokens": 985,
+      "completion_tokens_details": {
+        "reasoning_tokens": 802
+      },
+      "prompt_tokens": 2650,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3635
+    }
+  }
+}

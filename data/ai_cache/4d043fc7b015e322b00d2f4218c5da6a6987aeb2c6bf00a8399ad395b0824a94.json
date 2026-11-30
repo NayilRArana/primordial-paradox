@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4d043fc7b015e322b00d2f4218c5da6a6987aeb2c6bf00a8399ad395b0824a94",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4abc90809e740333:1120 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best nervous habit\n2. 2 laughs too loud\n3. 3 hums club song\nBEST: 5",
+    "usage": {
+      "completion_tokens": 386,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 701
+    }
+  }
+}

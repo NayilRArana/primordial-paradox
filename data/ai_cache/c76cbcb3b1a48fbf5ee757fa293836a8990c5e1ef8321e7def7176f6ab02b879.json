@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c76cbcb3b1a48fbf5ee757fa293836a8990c5e1ef8321e7def7176f6ab02b879",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0b7bad4e6ebbcaf8:1021 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 full sentences, tea aloft, dry and specific\n2. 4 Southampton dock details, chips and hatch gusts\n3. 1 tide call, gull fear, port flavour\nBEST: 6",
+    "usage": {
+      "completion_tokens": 413,
+      "completion_tokens_details": {
+        "reasoning_tokens": 357
+      },
+      "prompt_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 702
+    }
+  }
+}

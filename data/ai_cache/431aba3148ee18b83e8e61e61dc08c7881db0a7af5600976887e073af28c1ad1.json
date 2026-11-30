@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "431aba3148ee18b83e8e61e61dc08c7881db0a7af5600976887e073af28c1ad1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:50Z",
+  "request": {
+    "image_bytes": 22119,
+    "image_sha256": "8c657808821c424996327129bdb9ba62fc630312a6310d3e6d6a68c020b6ffed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c8f8892df6b5b99d:850 chars>"
+  },
+  "response": {
+    "text": "1. A top-down overworld pier screen with two blue player sprites standing on a boardwalk between blue water, a brick wall above, and MERCY, HEAT and WIND labels at the top and centre right.\n2. The MERCY and HEAT text at the top right overlaps the brick wall pattern and their black bars are hard to read; move them into a solid black HUD strip or add a dark backing box.\n3. The WIND label sits on the black ledge and clashes with the teal sprite head behind it; shift the label one tile left or give the sprite a dark outline so both remain readable.\n4. The blue water on the left and right is mostly empty dotted fill with only a few small white wave marks; add more varied wave tiles or dock posts to break up the empty space and clarify the shore edge.\n5. The blue player sprites blend into the blue water palette and are small against the brown boardwalk tiles; add a pale outline or a shadow tile under each sprite to improve readability and ground their position.",
+    "usage": {
+      "completion_tokens": 295,
+      "completion_tokens_details": {
+        "reasoning_tokens": 74
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1269
+    }
+  }
+}

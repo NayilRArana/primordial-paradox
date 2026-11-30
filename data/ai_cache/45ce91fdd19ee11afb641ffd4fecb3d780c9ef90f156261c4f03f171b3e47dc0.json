@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "45ce91fdd19ee11afb641ffd4fecb3d780c9ef90f156261c4f03f171b3e47dc0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_rogue_wave] * You hear a low moan. / * It wants the deck. / * It swells with hope.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * It swells with hope. 2. * It just wants a hug. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 293,
+      "completion_tokens_details": {
+        "reasoning_tokens": 279
+      },
+      "prompt_tokens": 130,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 423
+    }
+  }
+}

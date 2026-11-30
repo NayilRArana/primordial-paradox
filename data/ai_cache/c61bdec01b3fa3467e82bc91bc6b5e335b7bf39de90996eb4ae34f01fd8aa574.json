@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c61bdec01b3fa3467e82bc91bc6b5e335b7bf39de90996eb4ae34f01fd8aa574",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e84725a5ce53b0f4:1261 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You spare his tiles. / * He nods. No problem. / * He pours tea. It is hot.\n2. * You walk off quiet. / * He grunts. Fair enough. / * He hands you tea. Warm.\n3. * You leave the grout. / * He sighs. No bother. / * He makes tea. Strong.\n4. * You do not touch tiles. / * He nods. All good. / * He pours tea. No fuss.\n5. * You let him keep tiles. / * He grunts. No harm. / * He offers tea. Extra hot.",
+    "usage": {
+      "completion_tokens": 357,
+      "completion_tokens_details": {
+        "reasoning_tokens": 213
+      },
+      "prompt_tokens": 334,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 691
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "aaef61cacb56e56a0a01aa9d053f7e209bedfefa9064dd622459d95720efea28",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:47:55Z",
+  "request": {
+    "image_bytes": 2359,
+    "image_sha256": "39b777893eb7755aeba28b0c69f07f0b0b593d4e4617e7baca6f84dac15417aa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 8\nTILE_REPETITION: 3\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 4\nFIX 1: The round clock at top centre has a white face with thin grey hands that vanish against the light grey siding, add a 1 pixel black outline around the clock circle and thicken the hands to 2 pixels black.\nFIX 2: The central grey door panels use almost the same grey as the surrounding siding, redraw the door frame and both door panels with a 1 pixel black outline and a darker grey fill on the lower panel so the doorway separates from the wall.\nFIX 3: The two brown crates stacked at the bottom left sit on the yellow wood planks with no shadow line under them, add a 2 pixel high dark brown shadow strip directly beneath the lower crate and a black 1 pixel outline on its right edge to lift it off the floor.",
+    "usage": {
+      "completion_tokens": 1225,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1012
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1654
+    }
+  }
+}

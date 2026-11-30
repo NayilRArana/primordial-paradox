@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d4ab44ded45ee6b024463f6cac7910b2c10a5f7972dd69e0b7a62566250d1761",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:50Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:af74e3085bb70cfc:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 5\nANIMATION_POTENTIAL: 3\nFIX 1: A the orange skin on A's face and on A's right hand uses the same orange as the Greggs bag A holds so face and bag merge into one mass recolour the lower half of A's bag to pale grey blue and keep orange only on the face and hand\nFIX 2: C the light grey speckles on the top of C's brown hair and across C's blue jacket chest read as dither noise at NES scale replace the hair speckles with solid dark brown and the jacket speckles with solid medium blue\nFIX 3: B the grey Greggs bag in B's right hand merges with the grey panel on B's jacket and the grey shoes making one grey blob recolour the bag to warm orange and add a dark brown outline pixel row on its left edge",
+    "usage": {
+      "completion_tokens": 1457,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1248
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2016
+    }
+  }
+}

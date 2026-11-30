@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "471cd6820d9a42d2a00faaeea3ef0f75568e81b53497ee45561286bdc35e24ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:56a14e6925b14569:1073 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 wobble and Lycra fit the cyclist perfectly\n2. 1 Portswood is specific and unnoticed fits a first meeting\n3. 4 bell ringing is fitting but plain\nBEST: 3",
+    "usage": {
+      "completion_tokens": 353,
+      "completion_tokens_details": {
+        "reasoning_tokens": 296
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 648
+    }
+  }
+}

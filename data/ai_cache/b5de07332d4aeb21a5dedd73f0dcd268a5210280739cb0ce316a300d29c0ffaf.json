@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b5de07332d4aeb21a5dedd73f0dcd268a5210280739cb0ce316a300d29c0ffaf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2d99c7301d5db9af:1067 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific to Greggs, clean sentences, no internal repetition\n2. 6 Greggs-specific, first roll fits the first meeting, dry and tidy\n3. 5 clean whole sentences and specific to sausage-roll trays\nBEST: 4",
+    "usage": {
+      "completion_tokens": 586,
+      "completion_tokens_details": {
+        "reasoning_tokens": 521
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 874
+    }
+  }
+}

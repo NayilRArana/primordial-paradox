@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bd1d0c16b2eead2b0e4af6e7c18a693d3fa4ec250f6860fa0acbd660de2b0a09",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:06Z",
+  "request": {
+    "image_bytes": 13929,
+    "image_sha256": "7d206f57bd198a9d9003027a6e654c46db502b4ee4e5c8d2bec5fb5ba565e944",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 6\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 4\nFIX 1: The horizontal tan plank strip across the middle needs a 2 pixel dark brown shadow along its entire bottom edge and vertical dark brown 1 pixel seams every 8 pixels at its left end so it separates from the grey tiles below it instead of merging into them\nFIX 2: The vertical ladder on the right side of the upper grey field has pale grey rails and thin yellow rungs that vanish against the grey tiles, so redraw its rails with a 1 pixel black outline and a 1 pixel white left highlight and thicken each yellow rung to 2 pixels tall\nFIX 3: The scattered diagonal hatched grey tiles in the upper and lower grey fields read as random noise, so replace the hatched tiles in the third row from the top and the second row from the bottom with the plain grey tile used in the centre rows to restore a readable quay surface",
+    "usage": {
+      "completion_tokens": 1261,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1029
+      },
+      "prompt_tokens": 1249,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2510
+    }
+  }
+}

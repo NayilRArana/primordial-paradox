@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "abcf587c21edec92e543d9d83cd27d5f23f76a1f1881c9bdb66e8a691d8c9794",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d2bd659c8d957046:1124 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 specific and creepy\n2. 2 clear and terrified\n3. 3 safe way home\nBEST: 4",
+    "usage": {
+      "completion_tokens": 620,
+      "completion_tokens_details": {
+        "reasoning_tokens": 582
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 914
+    }
+  }
+}

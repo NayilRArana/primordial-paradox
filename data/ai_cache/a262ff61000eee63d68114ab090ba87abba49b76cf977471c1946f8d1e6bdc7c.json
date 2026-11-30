@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a262ff61000eee63d68114ab090ba87abba49b76cf977471c1946f8d1e6bdc7c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b833c4b7d463fdce:552 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Eaten over bin. Mends you right up.\n2. Warm flaky joy. You feel full again.\n3. Four bites. Zero shame. Fully healed.\n4. Bakery special. Restores health politely.\n5. Grease helps. Wounds close. Belly full.",
+    "usage": {
+      "completion_tokens": 302,
+      "completion_tokens_details": {
+        "reasoning_tokens": 232
+      },
+      "prompt_tokens": 146,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 448
+    }
+  }
+}

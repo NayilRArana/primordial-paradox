@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f47e0f467ecf9aa41dd3cf19d9bf8866f07965547c62548bde7a7cc0c6689f05",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:56Z",
+  "request": {
+    "image_bytes": 20380,
+    "image_sha256": "e68dcc625a3897083cc5782bb9dc09c09ec838044c556186e9ccdcfee2acd72c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:416fa10c772a8c3a:1361 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the HEAT label at the top right down 8 pixels clear of the window title bar and left 16 pixels, then add a 1 pixel black drop shadow to its right and bottom edges so the white 8x8 letters separate from the grey bricks behind them.\nFIX 2: Delete the floating orange double vent tile at the bottom left or rebuild it as a wall section flush to the 8 pixel grid with a black 1 pixel outline on all four sides, because it currently sits as an isolated beige rectangle on the pavement with no building attached.\nFIX 3: Replace the solid blue head block on the centre sprite standing in the shop doorway with a 6 by 6 pixel face using NES skin tone pixels for rows 2 to 5 and black pixels for the outline, and change its bottom 2 leg pixels from pure blue to the dark outline colour so it no longer merges with the orange door below it.",
+    "usage": {
+      "completion_tokens": 1390,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1152
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2499
+    }
+  }
+}

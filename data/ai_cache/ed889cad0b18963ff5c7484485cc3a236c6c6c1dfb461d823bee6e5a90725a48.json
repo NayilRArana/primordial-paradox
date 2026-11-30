@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ed889cad0b18963ff5c7484485cc3a236c6c6c1dfb461d823bee6e5a90725a48",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d2ad411e41ced540:1096 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 gulls go silent\n2. 6 pubs lock doors\n3. 2 Ocean Way specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 454,
+      "completion_tokens_details": {
+        "reasoning_tokens": 415
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 751
+    }
+  }
+}

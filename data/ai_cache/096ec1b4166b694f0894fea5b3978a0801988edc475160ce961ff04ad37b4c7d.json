@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "096ec1b4166b694f0894fea5b3978a0801988edc475160ce961ff04ad37b4c7d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cc490ac8fed33429:1127 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 pub glass\n2. 5 crisps offer\n3. 6 darts hum\nBEST: 4",
+    "usage": {
+      "completion_tokens": 402,
+      "completion_tokens_details": {
+        "reasoning_tokens": 365
+      },
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 709
+    }
+  }
+}

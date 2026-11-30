@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "13a3ae8bfc196b32ce78a4730bed9712bb0fa9bbea06da20a39db8bc618815e6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:45Z",
+  "request": {
+    "image_bytes": 26725,
+    "image_sha256": "9997bd71e3fbd5ee952086d5e38625a097a63b85397e63522a4aec953b68e3a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b42e3e0bb3b980ce:858 chars>"
+  },
+  "response": {
+    "text": "1. A top-down town plaza with red and blue roofed buildings, grey paving stones, trees on the right, and three small character sprites including a blue player and a glowing blue figure.\n2. The white HEAT text at the top right is clipped by the window edge and overlaps the blue roof; move it left or down one row and add a dark outline for readability.\n3. The two human sprites are only about one tile tall against two-storey buildings, making them hard to spot on the grey tiles; increase sprite height by four pixels or add a dark outline.\n4. The centre plaza is a large repetitive grey area with sparse grey obstacle blocks; add paving variation, benches, or a fountain to break up the empty space.\n5. The glowing blue figure in the centre clashes with the blue ally on the left and lacks an outline against the grey ground; give it a white outline and a distinct silhouette so it is not mistaken for a UI effect.",
+    "usage": {
+      "completion_tokens": 321,
+      "completion_tokens_details": {
+        "reasoning_tokens": 116
+      },
+      "prompt_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1297
+    }
+  }
+}

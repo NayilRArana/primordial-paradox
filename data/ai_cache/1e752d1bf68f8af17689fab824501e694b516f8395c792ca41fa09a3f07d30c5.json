@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1e752d1bf68f8af17689fab824501e694b516f8395c792ca41fa09a3f07d30c5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ae7e39e209c655db:918 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 both mildly annoyed understatement\n2. 3 unbothered dog specifically\n3. 2 clean sigh and wait\nBEST: 6",
+    "usage": {
+      "completion_tokens": 353,
+      "completion_tokens_details": {
+        "reasoning_tokens": 310
+      },
+      "prompt_tokens": 257,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 610
+    }
+  }
+}

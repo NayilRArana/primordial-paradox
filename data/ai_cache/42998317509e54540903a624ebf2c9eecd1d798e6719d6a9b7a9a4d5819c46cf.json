@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "42998317509e54540903a624ebf2c9eecd1d798e6719d6a9b7a9a4d5819c46cf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bcc5aba5d408819c:1014 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 salt and vinegar\n2. 1 ferry bell\n3. 4 pier\nBEST: 2",
+    "usage": {
+      "completion_tokens": 444,
+      "completion_tokens_details": {
+        "reasoning_tokens": 409
+      },
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 730
+    }
+  }
+}

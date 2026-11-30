@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6348e1f9aaca6d9fbdc0ff1feab4085b64bcdf162087e9c4a253d8190290efff",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bc74292de6c54db1:1054 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 heard something\n2. 1 second fight\n3. 5 more bruises\nBEST: 4",
+    "usage": {
+      "completion_tokens": 440,
+      "completion_tokens_details": {
+        "reasoning_tokens": 404
+      },
+      "prompt_tokens": 291,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 731
+    }
+  }
+}

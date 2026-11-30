@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b63c308d77c12cce249cc20db44f362f91df14aca486be46c70b3a03b984a481",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0e0471e795b9988d:1115 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 whistling badly shows fear with a human habit\n2. 4 nervous laugh and shaking hand\n3. 1 truncheon grip is character-specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 243
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 602
+    }
+  }
+}

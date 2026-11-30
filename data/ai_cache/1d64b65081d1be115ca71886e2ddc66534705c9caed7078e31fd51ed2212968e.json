@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1d64b65081d1be115ca71886e2ddc66534705c9caed7078e31fd51ed2212968e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a3ed97748307e0a1:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 best match\n2. 3 nervous laugh\n3. 4 smiles through it\nBEST: 6",
+    "usage": {
+      "completion_tokens": 426,
+      "completion_tokens_details": {
+        "reasoning_tokens": 390
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 726
+    }
+  }
+}

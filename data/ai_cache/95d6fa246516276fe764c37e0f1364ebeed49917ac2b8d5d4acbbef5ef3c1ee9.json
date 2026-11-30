@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "95d6fa246516276fe764c37e0f1364ebeed49917ac2b8d5d4acbbef5ef3c1ee9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:57Z",
+  "request": {
+    "image_bytes": 4364,
+    "image_sha256": "f4166784ef67803f63e0f0bd33e7ae85cbef555d4412a484bf1507bbc2135586",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2dbffeb30ab36550:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: A grey helmet and grey face occupy the top 10 rows as one flat mass with no eyes visible; replace the lower 4 rows of that grey block with light skin pixels and place 2 white pixels for eyes so the head reads separately from the grey arms below\nFIX 2: B brown boots and brown ladder legs form one solid brown block in the lower 14 rows; recolour the ladder frame to middle grey and keep only the 3 white rung rows and the boots brown so leg separation and footing read on the dark blue backdrop\nFIX 3: C pink head torso and arms form one continuous pink column with the grey cross arm bar cutting through the chest; add an orange shirt block of 8 by 8 pixels over the torso between the arms and the brown shorts, leaving pink only on the head and hands",
+    "usage": {
+      "completion_tokens": 2461,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2241
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3011
+    }
+  }
+}

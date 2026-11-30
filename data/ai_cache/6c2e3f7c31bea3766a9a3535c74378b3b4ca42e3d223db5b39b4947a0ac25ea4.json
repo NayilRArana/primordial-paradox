@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6c2e3f7c31bea3766a9a3535c74378b3b4ca42e3d223db5b39b4947a0ac25ea4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [intro_wessex_courtyard_3] * Somewhere above, a window / closes.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * Somewhere above, a window 2. * A window shuts upstairs. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Option 2 is punchier and more naturally deadpan, fitting in one line without the awkward split.\n\nBEST: 2",
+    "usage": {
+      "completion_tokens": 556,
+      "completion_tokens_details": {
+        "reasoning_tokens": 521
+      },
+      "prompt_tokens": 121,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 677
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "db7bd79fba7a105468a7bcbc07fb6d1a57adecb0dceb0a770621e02ed4549a20",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:49Z",
+  "request": {
+    "image_bytes": 1383,
+    "image_sha256": "63048ce6002383f59c2ebc9164a2d50c2a326a8e73eb7eefe7e9347639a6fa74",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:07c07361a1b78379:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 2\nSILHOUETTE: 2\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: In the leftmost down frame, replace the solid blue face block above the white shirt with an 8 pixel wide pale skin tone block, keep hair only in the top 4 rows in dark brown, and set the two eyes as 2x2 black pixels on the skin row.\nFIX 2: In the third frame from the left, separate the blue hair from the blue torso by recoloring the shirt torso to white with a 1 pixel dark outline at the chin row, so the head no longer merges into one blue column.\nFIX 3: In the rightmost side frame, split the merged blue leg column with a 2 pixel wide dark outline between the legs and recolor the bottom 4x2 pixels of each foot to black, so the walk step reads as two feet instead of one blob",
+    "usage": {
+      "completion_tokens": 1171,
+      "completion_tokens_details": {
+        "reasoning_tokens": 953
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1636
+    }
+  }
+}

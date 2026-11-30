@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "956e138d4f7cc0ea85314e27770fd4c11ec62f048beef568da01b5cd64e0f52d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:21Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d1cd56e4d79cf516:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: In B replace the pink front wheel disc and pink fork area with the light grey used for the bike frame in A and keep only the dark brown outline around that wheel so the bike reads as metal not flesh\nFIX 2: In A replace the grey skin pixels on the face below the yellow helmet with the peach skin tone used on the face in B and add one dark pixel for the eye on the left side of that face\nFIX 3: In C insert a one pixel vertical line of the dark brown outline colour between the yellow torso and the white fuel tank and clear a one pixel transparent gap between the grey legs and the brown bike seat",
+    "usage": {
+      "completion_tokens": 2351,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2168
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2901
+    }
+  }
+}

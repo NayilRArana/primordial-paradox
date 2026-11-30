@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e54e34c7693debb5a252ac32267a1b88227b9791df58cdba76af0943945c399a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2d999cf4f71b1d68:1027 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 pun on leads, all whole sentences\n2. 4 specific dog behaviour, clean case intro\n3. 5 also works but repeats the leads idea\nBEST: 1",
+    "usage": {
+      "completion_tokens": 518,
+      "completion_tokens_details": {
+        "reasoning_tokens": 468
+      },
+      "prompt_tokens": 287,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 805
+    }
+  }
+}

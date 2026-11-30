@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "52ef457cd9608bb1723798cdef9e7126169b7339f061c9350682907a2736de31",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:03Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e92e3e9a68afb441:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: On A recolour the solid pink face and pink vertical chest strip to the tan skin tone used on C and restore 2 dark pixels for eyes plus a 1 pixel dark moustache line because the pink block erases all facial features at NES size\nFIX 2: On B recolour the bright green vest to the muted grey vest tone used on C while keeping the 3 dark centre buttons because the green reads as a different character and breaks palette cohesion across the set\nFIX 3: On C add a 1 pixel dark outline around the beer mug on the viewer left hand and change the lower mug pixels from white to amber brown so the mug separates from the white shirt sleeve and reads as a drink at 256 pixel width",
+    "usage": {
+      "completion_tokens": 2529,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2327
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3079
+    }
+  }
+}

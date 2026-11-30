@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "df2039958022212e8a1d1a2aadf264fc5f67f16abb34a370b063c5b57c604edb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:56Z",
+  "request": {
+    "image_bytes": 1400,
+    "image_sha256": "6c744d8acc2b8fa732b053e545e4a24867bded19d69374850bbe29087a3595a3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:46c063e398756e15:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 7\nSILHOUETTE: 2\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: In frames 3 and 4 the back view hair and torso form one solid black block down to the waist, so replace the central 6 pixel wide column in rows 8 to 12 with white shirt pixels and add a 1 pixel skin line at the neck to separate head from body\nFIX 2: In the first down facing frame the black beard covering rows 7 to 10 merges with the black hair above it and erases the mouth, so recolor the lower beard rows to the existing skin colour except for a 2 pixel black mouth and keep black only as a 1 pixel outline on the beard edges\nFIX 3: In the sixth side facing frame the white staff on the right is a detached 2 pixel white bar against the grey background with no hand contact, so shift it 1 pixel left to touch the hand pixel and add a 1 pixel black outline along its left edge",
+    "usage": {
+      "completion_tokens": 1572,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1334
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 2037
+    }
+  }
+}

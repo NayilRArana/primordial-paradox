@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0479d3e516c96556d69b812854b262a7fd2fadfa8bddd831b2fe0f46e57e3ef9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5c81d7325af51fa8:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 cruise-specific and wary\n2. 5 ship and gulls fit\n3. 1 heard about fights\nBEST: 4",
+    "usage": {
+      "completion_tokens": 492,
+      "completion_tokens_details": {
+        "reasoning_tokens": 451
+      },
+      "prompt_tokens": 299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 791
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "09566c0211d9c6e3fa780c52293d4005cb76079ab3d9eec6930e77a4f421ad76",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:23Z",
+  "request": {
+    "image_bytes": 21127,
+    "image_sha256": "91899d4da6b5a7ee9c073b6600b86163cd8036384a65cbda2b43c6b332fe42b3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:227d0dde410b6886:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 5\nFIX 1: Shift the ZANDER name label in the lower left black panel 8 pixels to the right so the left stroke of the Z is fully inside the green border instead of being clipped at the screen edge\nFIX 2: Replace the corrupted white FROZEN text directly below the WI Lady HP box on the grey pavement band with clean 8x8 glyphs on a solid black backing box 8 pixels high so it is readable against the pavement\nFIX 3: Raise the HELD Dad's Good Knife line in the bottom menu box 8 pixels higher and extend the green bordered box 8 pixels lower so the text baseline no longer touches the bottom border",
+    "usage": {
+      "completion_tokens": 1117,
+      "completion_tokens_details": {
+        "reasoning_tokens": 934
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2227
+    }
+  }
+}

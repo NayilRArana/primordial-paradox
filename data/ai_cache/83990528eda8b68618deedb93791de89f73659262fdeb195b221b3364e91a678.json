@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "83990528eda8b68618deedb93791de89f73659262fdeb195b221b3364e91a678",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:43fb50ab29020601:540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Percy lent it. Zander gains a level. Sorry Percy.\n\nBEST: 5",
+    "usage": {
+      "completion_tokens": 356,
+      "completion_tokens_details": {
+        "reasoning_tokens": 328
+      },
+      "prompt_tokens": 153,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 509
+    }
+  }
+}

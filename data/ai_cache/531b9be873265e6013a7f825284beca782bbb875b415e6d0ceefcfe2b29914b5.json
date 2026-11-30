@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "531b9be873265e6013a7f825284beca782bbb875b415e6d0ceefcfe2b29914b5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:73a3589f37a540eb:1581 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Riot copper, face pale. / * Wants you down, hands up. / * Fears your next step.\n2. * Shield wall, no warning. / * Wants crowd gone, fast. / * Fears a quiet street.\n3. * Riot lad on the edge. / * Wants you nicked tonight. / * Fears you walking free.\n4. * Blue line, hands shaking. / * Wants the town to hush. / * Fears your next move.\n5. * Shield man, eyes down low. / * Wants you gone from here. / * Fears a very still town.",
+    "usage": {
+      "completion_tokens": 622,
+      "completion_tokens_details": {
+        "reasoning_tokens": 480
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1035
+    }
+  }
+}

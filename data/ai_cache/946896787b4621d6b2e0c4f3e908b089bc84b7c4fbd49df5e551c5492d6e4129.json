@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "946896787b4621d6b2e0c4f3e908b089bc84b7c4fbd49df5e551c5492d6e4129",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ba0baf1a8c6d3931:1076 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best at sounding normal while terrified\n2. 3 cleanest, most Southampton-specific backing away\n3. 4 funny and purposeful escape\nBEST: 5",
+    "usage": {
+      "completion_tokens": 767,
+      "completion_tokens_details": {
+        "reasoning_tokens": 719
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1075
+    }
+  }
+}

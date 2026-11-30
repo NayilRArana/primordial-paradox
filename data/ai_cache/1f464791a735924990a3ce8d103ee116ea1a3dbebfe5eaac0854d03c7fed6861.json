@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1f464791a735924990a3ce8d103ee116ea1a3dbebfe5eaac0854d03c7fed6861",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Kebab Wrap' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Local pride. Mint sauce. Lovely dread follows.\n2. Warm, filling, quietly ominous. Eaten anyway.\n3. Heals HP. Judgement sits down beside you.\n4. Unwrapped. Garlic helps. Dread arrives free.\n5. Garlic sauce. Regret sold separately.\n6. Stall lights on. Wrap open. Regret on hold.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 5",
+    "usage": {
+      "completion_tokens": 216,
+      "completion_tokens_details": {
+        "reasoning_tokens": 202
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 355
+    }
+  }
+}

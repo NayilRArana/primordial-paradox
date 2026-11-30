@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6c70ffbd95aea3cc599bf49c4afc1cb46e9f48463685b053a515d2f6616f084f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3e1453878ddddd56:986 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 polite British address, shields form for a first encounter\n2. 4 generic riot line, no prior acquaintance implied\n3. 1 new cop blocking the lane fits first meeting\nBEST: 5",
+    "usage": {
+      "completion_tokens": 453,
+      "completion_tokens_details": {
+        "reasoning_tokens": 397
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 730
+    }
+  }
+}

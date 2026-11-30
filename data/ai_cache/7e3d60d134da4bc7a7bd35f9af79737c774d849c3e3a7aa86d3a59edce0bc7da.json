@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7e3d60d134da4bc7a7bd35f9af79737c774d849c3e3a7aa86d3a59edce0bc7da",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Farmhouse Scrumpy (inflict). Current description: Orchard fresh. Thermometer optional.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Fermented apples that could strip paint politely.\n2. Strong cider with a quiet promise of trouble.\n3. Southampton orchard fresh with a serious kick.\n4. Tastes rustic, hurts traditional.",
+    "usage": {
+      "completion_tokens": 315,
+      "completion_tokens_details": {
+        "reasoning_tokens": 263
+      },
+      "prompt_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 428
+    }
+  }
+}

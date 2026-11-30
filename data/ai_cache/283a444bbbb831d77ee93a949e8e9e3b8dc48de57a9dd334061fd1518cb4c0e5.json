@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "283a444bbbb831d77ee93a949e8e9e3b8dc48de57a9dd334061fd1518cb4c0e5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fb0bb606001150bd:1135 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 best habit and British small talk\n2. 5 specific and complete\n3. 1 nil nil specific\nBEST: 4",
+    "usage": {
+      "completion_tokens": 590,
+      "completion_tokens_details": {
+        "reasoning_tokens": 549
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 911
+    }
+  }
+}

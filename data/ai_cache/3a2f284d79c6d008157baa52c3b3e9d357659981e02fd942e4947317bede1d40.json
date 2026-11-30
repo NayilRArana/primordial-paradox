@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3a2f284d79c6d008157baa52c3b3e9d357659981e02fd942e4947317bede1d40",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Warm Lager' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. A can left by a heater. Still lands its mark.\n2. Found behind a radiator in halls. Still warm. Still flat.\n3. Found warm. Thrown warm. Enemy leaves wobbly.\n4. Lukewarm. Flat. Thrown straight at a face.\n5. Warm lager. Poor aim. Enemy ends up tipsy.\n6. Bottom of a student fridge. Thrown with intent.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 281,
+      "completion_tokens_details": {
+        "reasoning_tokens": 267
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 428
+    }
+  }
+}

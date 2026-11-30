@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "eddaf1082f72f4a7c0f14e320fe77aef79741d962867548a576276c719bc2c61",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5dedb6c18fc32cdd:1516 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Greggs veteran on duty / * Wants first warm roll / * Fears empty tray time\n2. * Shop guard for pies / * He wants sausage rolls / * He fears cold trays\n3. * Daily sausage roll man / * Wants a warm fresh tray / * Fears bare shelves\n4. * Local lad on queue duty / * He wants hot sausage rolls / * He fears missing breakfast\n5. * True Greggs queue guard / * He wants warm flaky rolls / * He fears cold pastry trays",
+    "usage": {
+      "completion_tokens": 524,
+      "completion_tokens_details": {
+        "reasoning_tokens": 403
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 921
+    }
+  }
+}

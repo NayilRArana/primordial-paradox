@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "72068cbcfe07dee2d6a3ecaac42a22d20cfdac42bfd4d31ce276d61d49162f4a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Pickled Egg' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Bar jar snack. Age unknown. Smell guaranteed.\n2. From the jar on the bar. Age unknown.\n3. One bite and they wake up terribly hungover.\n4. Salty, vinegary, and legally questionable.\n5. Offer it and inflict crippling morning regret.\n6. Southern England delicacy. Brace yourself.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 219,
+      "completion_tokens_details": {
+        "reasoning_tokens": 205
+      },
+      "prompt_tokens": 134,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 353
+    }
+  }
+}

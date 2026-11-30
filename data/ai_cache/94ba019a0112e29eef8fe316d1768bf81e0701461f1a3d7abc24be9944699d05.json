@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "94ba019a0112e29eef8fe316d1768bf81e0701461f1a3d7abc24be9944699d05",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6991d53f49121b8b:1508 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Ladder man in Portswood / * He wants shelf dead level / * He fears wobbly rungs\n2. * A joiner up a ladder / * He wants plumb straight / * He fears a firm knock\n3. * Shelf fitter, mid job / * He wants a quiet hour / * He fears rain and gulls\n4. * Bloke on top rung / * He wants screws held / * He fears creaks below\n5. * Ladder tradesman, calm / * He wants one level line / * He fears wind at top",
+    "usage": {
+      "completion_tokens": 922,
+      "completion_tokens_details": {
+        "reasoning_tokens": 793
+      },
+      "prompt_tokens": 395,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1317
+    }
+  }
+}

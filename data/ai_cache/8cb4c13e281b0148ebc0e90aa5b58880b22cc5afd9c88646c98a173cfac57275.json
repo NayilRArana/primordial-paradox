@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8cb4c13e281b0148ebc0e90aa5b58880b22cc5afd9c88646c98a173cfac57275",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6699f2709b1dc181:1260 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You back away slowly. / * His shoulders drop. / * Polite nod. Huge relief.\n2. * You wave and leave. / * He stays very still. / * Then mouths thank you.\n3. * You choose not to fight. / * Shield comes down a bit. / * He looks oddly moved.\n4. * You turn and stroll off. / * He watches you go. / * He whispers cheers.\n5. * Peace treaty signed. / * He lowers his shield. / * A tiny nod. Enough.",
+    "usage": {
+      "completion_tokens": 428,
+      "completion_tokens_details": {
+        "reasoning_tokens": 303
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 749
+    }
+  }
+}

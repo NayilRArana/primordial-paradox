@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "94a0ff777bf761b497edc3eb2f426a585c824148e59f90203f796ea98870c7cf",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:48Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:83c326f9672e29bf:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: C face interior uses the same brown as the C outline hair and boots so the C nose chin and open mouth vanish, replace the C face pixels with the peach skin colour used on B and keep a 1 pixel brown border only around the face edge\nFIX 2: A legs and boots form one solid teal block with brown only under the feet and no dark outline against the dark blue backdrop, add a 1 pixel dark outline down the centre gap between the A legs and around the outer edge of the A boots\nFIX 3: B device in the low right hand is a solid grey lump with no screen pixels and merges into the B torso, add a 2 by 2 pixel dark screen and a 1 pixel pale highlight inside the B device so the held object reads separately from the uniform",
+    "usage": {
+      "completion_tokens": 3150,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2934
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3701
+    }
+  }
+}

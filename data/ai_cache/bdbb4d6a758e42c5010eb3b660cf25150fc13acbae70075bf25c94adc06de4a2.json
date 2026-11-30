@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bdbb4d6a758e42c5010eb3b660cf25150fc13acbae70075bf25c94adc06de4a2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:37:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0e6a613ae43a434b:2049 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "high"
+  },
+  "response": {
+    "text": "1. Cast billing exceeds 30 columns and buries the best gag so splitting it gives THE HURRICANE a solo beat. Quote: \"CAST | ZANDER | PERCY | HADRIAN | KONRAD | CAPTAIN MORGAN | AND THE HURRICANE\". Replacement: \"CAST | ZANDER, PERCY, HADRIAN / KONRAD, CAPTAIN MORGAN / AND THE HURRICANE\".\n2. Grammar makes the boy sound like the thing driven south which mutes the next snack joke. Quote: \"THE BOY HE RAISED SOUTH.\" Replacement: \"THE BOY HE RAISED, HEADING SOUTH.\"\n3. The hero list names jobs but never lands the god premise so the closer should name it. Quote: \"WHO THEY ARE. WELCOME BACK.\" Replacement: \"WHO THEY ARE. WELCOME, GODS.\"\n4. Credits end on legal phrasing so the last laugh dies before the title returns. Quote: \"MUSIC, ART AND CODE | ORIGINAL TO THIS PROJECT\". Replacement: \"MUSIC, ART AND CODE | ORIGINAL / NO GODS WERE CONSULTED\".\n5. Storage already used the admin gag so filing a report repeats the joke and flattens the veil reveal. Quote: \"NOBODY HAS FILED A REPORT.\" Replacement: \"NOBODY HAS EVEN LOOKED UP.\"\n6. The long event name delays the title and sounds like a sponsor readout. Quote: \"MADE FOR THE | META GLOBAL AI DEVELOPER | HACKATHON 2026\". Replacement: \"MADE FOR THE META AI / HACKATHON 2026\".",
+    "usage": {
+      "completion_tokens": 8077,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7724
+      },
+      "prompt_tokens": 640,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 8717
+    }
+  }
+}

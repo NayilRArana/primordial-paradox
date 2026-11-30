@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1a990982c738838f8ec69feeaffeeecbc1304703af3576b57b440c399990c422",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:00Z",
+  "request": {
+    "image_bytes": 14114,
+    "image_sha256": "54a12825c744cac2075dcad23a4c7688e92431e8ce658154e665e0bfd143d16d",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist auditing one overworld room of a retro RPG. Reply as a plain text numbered list of at most 6 lines, no markdown: each line names a location, the flaw (stray tiles, mismatched seams, flat or noisy tiles, ugly or unreadable props), and severity 1 to 5 by visibility. Final line: OVERALL score 1 to 10."
+  },
+  "response": {
+    "text": "1. Central wooden pier middle, flat noisy plank tiles with random dark specks, severity 4\n2. Top and bottom grey metal decks, flat monotonous tiles with scattered diagonal hatched stray tiles, severity 3\n3. Centre pier seam below middle, mismatched protruding planks breaking the blue border line, severity 4\n4. Bottom left and top edges, blue water border windows repetitive and unreadable as props, severity 2\n5. Scattered gold crates and life rings, ugly high contrast props clashing with grey tiles, severity 3\n6. OVERALL score 6",
+    "usage": {
+      "completion_tokens": 377,
+      "completion_tokens_details": {
+        "reasoning_tokens": 244
+      },
+      "prompt_tokens": 1004,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1381
+    }
+  }
+}

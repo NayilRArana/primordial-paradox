@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9647fd8022782cc2666699b4fe66c1a1c99e3bf5056806a78df01740b1381697",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_warden__k2] * You talk. He ducks. / * He offers the tablet. / * Please take it. Take it.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Please take it now. 2. * Please take it. Take it. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Option 2 uses deadpan repetition for better comic timing, and at 26 characters it fits the 28-character limit.\n\nBEST: 2",
+    "usage": {
+      "completion_tokens": 302,
+      "completion_tokens_details": {
+        "reasoning_tokens": 263
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 435
+    }
+  }
+}

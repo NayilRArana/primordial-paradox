@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8025ebd549ca50e89e54a6e0adf6dbe49756041798ee98db8cbad16b3bd06d57",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:44668510fb80b7cf:1064 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific student humour\n2. 2 Highfield specific\n3. 1 clean Uni\nBEST: 4",
+    "usage": {
+      "completion_tokens": 590,
+      "completion_tokens_details": {
+        "reasoning_tokens": 552
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 892
+    }
+  }
+}

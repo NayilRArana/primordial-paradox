@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f3533c0864f16b54ae6700918e8657ad08edafcb64697272f285b7a79dab19b3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8b4017325292c950:1550 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You speak, he leans low. / * He twists his strap. / * He tries a thin smile.\n2. * You mutter about kills. / * He rubs one thumb raw. / * He laughs too loud here.\n3. * You bring up the dead. / * He fiddles with his coil. / * And whistles off key.\n4. * You ask him his name. / * He keeps nodding yes. / * His hands shake still.\n5. * You speak of those lost. / * He hums a sea tune. / * His eyes stay on mud.",
+    "usage": {
+      "completion_tokens": 507,
+      "completion_tokens_details": {
+        "reasoning_tokens": 370
+      },
+      "prompt_tokens": 419,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 926
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "121e79eaa6f981238f2c6dc3aea2f3a99199c2a3dfa9cc5551c223feb401cfb5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:48Z",
+  "request": {
+    "image_bytes": 1222,
+    "image_sha256": "20cc8044efeeb7fc8ab4aa89b8e8a5a3dd36287fe744041a1b48da0b06d8ca06",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a5e453b0bc0996be:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 2\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: In the first sprite on the far left replace the yellow mouth block centred below the two eye rectangles with a dark red pixel row so the mouth separates from the yellow beard pixels directly underneath it\nFIX 2: In all eight sprites recolour the lower body and leg pixels that are currently orange and yellow to NES blue and grey tones while keeping the head in red orange and yellow so the body uses its own three colour palette and reads against the grey ground\nFIX 3: In every frame replace the outermost dark red pixels along the top row and side edges of the head with NES black pixels to create a distinct outline instead of the current solid dark red head edge",
+    "usage": {
+      "completion_tokens": 1061,
+      "completion_tokens_details": {
+        "reasoning_tokens": 876
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1526
+    }
+  }
+}

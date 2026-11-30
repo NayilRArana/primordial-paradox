@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f8c7827b4adbda7357b9e1ae5f1afcfb66f8125a9caa831c37210c0eca799ba3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:76c9aa7315139a76:1079 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 smells blood fits beaten up people and dog specific\n2. 6 bruises and Evening trouble is dry British\n3. 5 hands visible mate wary and funny\nBEST: 3",
+    "usage": {
+      "completion_tokens": 348,
+      "completion_tokens_details": {
+        "reasoning_tokens": 296
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 651
+    }
+  }
+}

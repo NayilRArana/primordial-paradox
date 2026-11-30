@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "a5c235e75a67fb7a3af991fa858010bfc973abda965b192b7893fc4e0738ab51",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "<sha256:0b41a1153d25e903:934 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "test_bake_meta fails because the baked Meta answers lack rows for newly added reachable cards. It needs a live key bake.\n\nThe remaining failures were not individually triaged. A note from an earlier Pine run says many are gaps of the slim upload (no audio, caches or generated mirrors), so confirm any one on Windows before acting.\n\n**Unverified.**\n\nThe author's notes say most of the newest systems are in a build. They have not been played through by the project owner.\n\nThese systems are:\n\n- Picker and save stars\n- Result box paging\n- Sound effects\n- Sky Splitter unlock\n- Ring gun\n- Police heat\n- Calm quay\n\nGemini reviews for the calm world, police and several other lanes were not obtained. Full local suite re-runs after the last lanes are not recorded.\n\nOpen design items include the Konrad post-boss unlock flag, Percy still dropping Tide Step as a reward, a fourth party slot and wiring the remaining Percy sound effects.",
+    "usage": {
+      "completion_tokens": 284,
+      "completion_tokens_details": {
+        "reasoning_tokens": 77
+      },
+      "prompt_tokens": 387,
+      "prompt_tokens_details": {
+        "cached_tokens": 116
+      },
+      "total_tokens": 671
+    }
+  }
+}

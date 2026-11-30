@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "07047cedd8308751ac55dc2a10ee4c4f83682f31d6a4e3c3a91497b63acbc871",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ac472c9cc41fe0a7:1549 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You speak. He flinches. / * He sips cold coffee. / * His hands shake a bit.\n2. * You talk. She jumps. / * She laughs too loudly. / * Lanyard gets straightened.\n3. * You speak. He freezes. / * He checks his phone. / * No new boat times.\n4. * You speak. She ducks. / * She sips her thermos. / * Then calls it warm.\n5. * You speak. He steps back. / * He taps his thermos lid. / * Acts like it is fine.",
+    "usage": {
+      "completion_tokens": 747,
+      "completion_tokens_details": {
+        "reasoning_tokens": 612
+      },
+      "prompt_tokens": 417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1164
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5b7c63d1748e147442881a28d45f0ac4eb3773c632c1f2751d699a2f50535e72",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:48Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3990e79fc4fe5c6a:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 8\nSILHOUETTE: 9\nOUTLINE: 7\nANIMATION_POTENTIAL: 8\nFIX 1: For B, redraw the pale paper bundle in the left hand with a 2 pixel dark grey shadow on its lower right edge and a 1 pixel notch separating it from the fingers so it does not merge into a white blob\nFIX 2: For A, add a 2 pixel dark clip at the top centre of the grey clipboard in the left hand and a 1 pixel vertical mid grey line down its centre to break up the plain rectangle\nFIX 3: For C, give the mug in the right hand a 1 pixel dark outline on its right edge and change its inner face from pale yellow to the muted blue grey used for the shirt sleeves",
+    "usage": {
+      "completion_tokens": 1187,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1001
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1746
+    }
+  }
+}

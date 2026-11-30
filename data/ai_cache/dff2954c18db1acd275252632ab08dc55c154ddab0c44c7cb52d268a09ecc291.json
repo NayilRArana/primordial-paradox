@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "dff2954c18db1acd275252632ab08dc55c154ddab0c44c7cb52d268a09ecc291",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:46Z",
+  "request": {
+    "image_bytes": 21446,
+    "image_sha256": "b5bdc8322bec38328c23ecb528fdf620de536975f36af700e9d6fb3e83bfa8e6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a102ac7719446524:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 5\nTEXT_CLIPPING: 3\nCOMPOSITION: 3\nFIX 1: Remove the grey horizontal line striking through Special Brew Can and the other five item names or move it to a sold out price column because it cuts the middle of every 8 pixel letter and destroys legibility.\nFIX 2: Move the HEAT label and its white squares down or shrink the top shop box by 16 pixels so the letters are not sliced by the green top border and the blue bar behind them.\nFIX 3: Move the small v scroll mark beside the 10 price 8 pixels left and align it under the price column because it now touches the right green border and reads as a stray character.",
+    "usage": {
+      "completion_tokens": 1060,
+      "completion_tokens_details": {
+        "reasoning_tokens": 887
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2171
+    }
+  }
+}

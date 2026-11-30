@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "23f1e5582fcfd129d7b27cf01c26f1d3df6c72b551d6ac74a7cd7e66d4c63883",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3c2abbed16a1ce31:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 whole sentences, wary, specific to tiling and tea, no repeated words\n2. 3 heard about scraps matches the situation, tiles specific, no repetition\n3. 1 fists and bother match after fights, dry British tea joke\nBEST: 4",
+    "usage": {
+      "completion_tokens": 579,
+      "completion_tokens_details": {
+        "reasoning_tokens": 511
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 887
+    }
+  }
+}

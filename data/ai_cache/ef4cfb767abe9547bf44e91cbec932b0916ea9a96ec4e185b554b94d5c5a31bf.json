@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ef4cfb767abe9547bf44e91cbec932b0916ea9a96ec4e185b554b94d5c5a31bf",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:09Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4ee2600518126745:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A coat speckles: delete the pale grey single pixels scattered over the chest and coat skirt and fill those pixels with the main coat brown so the coat forms one solid readable mass instead of noise\nFIX 2: B pale beige shape hanging from the viewer left hand to the left boot: recolour those pixels to dark brown and insert a one pixel transparent gap between them and the teal trouser leg so the hand prop and leg separate\nFIX 3: C coat skirt and boots: trace the outer edge of the mustard coat skirt and the brown boots with one pixel of the darkest NES brown so the mustard shape separates from the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 2700,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2517
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3252
+    }
+  }
+}

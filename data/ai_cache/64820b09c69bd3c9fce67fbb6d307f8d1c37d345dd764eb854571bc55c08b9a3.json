@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "64820b09c69bd3c9fce67fbb6d307f8d1c37d345dd764eb854571bc55c08b9a3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:429b1b7c765efdaf:1145 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 clean and player-specific\n2. 6 specific but less scared\n3. 1 dry British tea line\nBEST: 3",
+    "usage": {
+      "completion_tokens": 565,
+      "completion_tokens_details": {
+        "reasoning_tokens": 524
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 879
+    }
+  }
+}

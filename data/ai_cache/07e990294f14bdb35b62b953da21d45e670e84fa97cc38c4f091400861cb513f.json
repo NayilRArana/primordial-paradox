@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "07e990294f14bdb35b62b953da21d45e670e84fa97cc38c4f091400861cb513f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:10Z",
+  "request": {
+    "image_bytes": 20408,
+    "image_sha256": "24fb2245a1f3af62cc27b90de71c412da9b389170f478603d2b96c5bb2359df9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4131b32510ef8cae:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 3\nCOMPOSITION: 3\nFIX 1: Move the HEAT label and its five white pips in the top right corner down one 8 pixel tile row and left by 16 pixels so the letters and final pip stop touching the cropped roof edge and window border\nFIX 2: Recolour the light cyan sprite in the centre of the quay to match the navy tunic and skin tones of the two dark sprites to its right and below so all three read as characters instead of one ghost outline against the grey bricks\nFIX 3: Raise the black dialogue box by 8 pixels or extend its black fill to the bottom edge to hide the thin strip of yellow tiles and orange door fragments visible below its green border",
+    "usage": {
+      "completion_tokens": 1028,
+      "completion_tokens_details": {
+        "reasoning_tokens": 843
+      },
+      "prompt_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2137
+    }
+  }
+}

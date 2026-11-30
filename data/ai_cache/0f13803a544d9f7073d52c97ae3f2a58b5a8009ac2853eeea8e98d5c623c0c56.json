@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0f13803a544d9f7073d52c97ae3f2a58b5a8009ac2853eeea8e98d5c623c0c56",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:15Z",
+  "request": {
+    "image_bytes": 22631,
+    "image_sha256": "6a6f9c77de681e4108baa6dd5fcd0c1550e8667e980696885cb6d38345bd0084",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c13b9e35512ee48e:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: Move the white HEAT text at the top centre right down 16 pixels so the full 8 pixel high glyphs sit inside the screen instead of being cropped at the top edge over the red roof\nFIX 2: Remove the half cut vertical letters visible at the extreme left edge and the extreme right edge, or move that text column 8 pixels inward so no glyph is sliced by the screen border\nFIX 3: Add a 1 pixel dark navy outline to the right arm and right leg of the bright blue sprite in the centre of the plaza, which currently blends into the grey cobblestones with no separation on its right side",
+    "usage": {
+      "completion_tokens": 1067,
+      "completion_tokens_details": {
+        "reasoning_tokens": 889
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2177
+    }
+  }
+}

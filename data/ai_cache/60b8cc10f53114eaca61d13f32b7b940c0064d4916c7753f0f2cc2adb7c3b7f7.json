@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "60b8cc10f53114eaca61d13f32b7b940c0064d4916c7753f0f2cc2adb7c3b7f7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:00Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c66e4dc63fc8f8a4:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 7\nANIMATION_POTENTIAL: 7\nFIX 1: A brown fringe pixels above the pale face blend into the eyes so replace the bottom fringe row with one dark outline colour row across the forehead to separate hair from skin\nFIX 2: B white beard pixels merge with the white horizontal shirt stripes so change the two lowest beard rows to mid grey pixels and keep a dark outline row between beard and chest\nFIX 3: C grey flat cap top pixels merge with the dark blue backdrop so add a one pixel dark outline along the top and sides of the cap and change the cap band pixels to red to match the jacket",
+    "usage": {
+      "completion_tokens": 871,
+      "completion_tokens_details": {
+        "reasoning_tokens": 705
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1430
+    }
+  }
+}

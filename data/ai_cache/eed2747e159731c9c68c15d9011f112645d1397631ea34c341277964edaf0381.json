@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "eed2747e159731c9c68c15d9011f112645d1397631ea34c341277964edaf0381",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:732ed8daf1fb0010:1623 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * The constable crept back. / * He wants a quiet exit. / * He fears loud bloodshed.\n2. * A tired young constable. / * He wants to go home. / * He fears your cold stare.\n3. * Constable steps back slow. / * He wants no sudden moves. / * He fears public killings.\n4. * A Southampton constable. / * He wants this night over. / * He fears another scream.\n5. * The constable shook badly. / * He wants it all done. / * He fears dying tonight.",
+    "usage": {
+      "completion_tokens": 647,
+      "completion_tokens_details": {
+        "reasoning_tokens": 514
+      },
+      "prompt_tokens": 422,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1069
+    }
+  }
+}

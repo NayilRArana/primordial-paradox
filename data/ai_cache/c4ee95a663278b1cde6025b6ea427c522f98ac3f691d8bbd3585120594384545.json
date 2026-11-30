@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c4ee95a663278b1cde6025b6ea427c522f98ac3f691d8bbd3585120594384545",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:39Z",
+  "request": {
+    "image_bytes": 2745,
+    "image_sha256": "e89e1a4eba003782424d8719ad577f03033531871940605b6b6a2675ee11d34f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nTILE_REPETITION: 1\nDEPTH_AND_LAYERING: 1\nWALKABLE_CLARITY: 1\nFIX 1: Top right corner yellow figure on a black square is only about 8 pixels tall and unreadable so redraw it as a 16 pixel tall sprite with a black outline and pale skin and dark coat colours distinct from the red bricks\nFIX 2: Three small red blocks in the upper left area and the three small red blocks in the middle right area use the same red as the surrounding bricks so recolour their top pixel row to pale grey and add a one pixel black bottom edge to separate them from the brick field\nFIX 3: The full screen from the top edge to the bottom edge is one unbroken brick tile pattern so replace the lower half rows with grey pavement tiles using light grey and dark grey and add a pale grey quay edge line to create a walkable strip",
+    "usage": {
+      "completion_tokens": 1230,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1016
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1659
+    }
+  }
+}

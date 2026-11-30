@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3cd1480fe408936e418e74edb4d2c8484b62ca299446cb2d884029237e2ee44e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:40Z",
+  "request": {
+    "image_bytes": 4244,
+    "image_sha256": "35445beaa2567348dd2cad00e615a7122a698dc242bdd83b6ab5affcaa24c7a4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a1ff807207794bb9:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: B centre sprite: replace the grey pixels across the lower face and chin with the peach skin tone used on A so the eyes separate from the silver thermos on the left hand against the dark blue backdrop\nFIX 2: A leftmost sprite: change the solid dark brown block on the right side of the peach jacket to the orange used on the helmet shell and add one dark outline pixel column where the jacket meets the brown trousers so the pocket stops merging with the legs\nFIX 3: C rightmost sprite: replace the teal blue pixels in the centre trousers with the brown used for the boots and remove the white pixels in the centre of the helmet so the extra colours and small silver chest details stop reading as noise at battle scale",
+    "usage": {
+      "completion_tokens": 1212,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1010
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1771
+    }
+  }
+}

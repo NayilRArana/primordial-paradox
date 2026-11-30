@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "280631bb5c842bd11faa48ee6b1dfdd71c7d5a9d1e52b7606583bb78b4bb815f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2b7805471098d96f:1100 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 bride knows your fists, fears torn white dress, dry and specific\n2. 6 bride heard fists, her lot want cake snaps, good British phrasing\n3. 5 sash bride hears fists, fears mud on dress, matches situation\nBEST: 3",
+    "usage": {
+      "completion_tokens": 417,
+      "completion_tokens_details": {
+        "reasoning_tokens": 345
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 713
+    }
+  }
+}

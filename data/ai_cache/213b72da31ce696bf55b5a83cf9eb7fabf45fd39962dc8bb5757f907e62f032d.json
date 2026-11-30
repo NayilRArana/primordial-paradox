@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "213b72da31ce696bf55b5a83cf9eb7fabf45fd39962dc8bb5757f907e62f032d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:00Z",
+  "request": {
+    "image_bytes": 1101,
+    "image_sha256": "96907884abd3f2e66b905b74e4b98b36fa1a4460fd72d48a43db07b399edd05b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a23a96fbbb86fd41:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: On the leftmost down frame the white torso is a solid white blob with no shirt shading or belt pixels, so change the bottom two rows of the torso to NES light grey and add one black pixel column in the centre to separate the shirt from the trousers\nFIX 2: On the third frame from the left the medium grey hair has no internal pixels and merges into the black outline at the chin, so replace the lower hair row with a darker NES grey and add one black pixel between the hair and the white shoulders to create a neck gap\nFIX 3: On the fifth frame from the left the side profile nose is white against the grey head with no outline pixel underneath, so change that protruding nose pixel to black and move the single black eye pixel one pixel left so it sits inside the grey hair field",
+    "usage": {
+      "completion_tokens": 979,
+      "completion_tokens_details": {
+        "reasoning_tokens": 761
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1444
+    }
+  }
+}

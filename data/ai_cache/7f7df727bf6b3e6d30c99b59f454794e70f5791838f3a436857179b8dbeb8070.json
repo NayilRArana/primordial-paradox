@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7f7df727bf6b3e6d30c99b59f454794e70f5791838f3a436857179b8dbeb8070",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:42Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1dd2ee1a779e0345:1564 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Hands shake on pint / * He laughs too loud / * Counts doors twice\n2. * Pint near his chest / * He checks app twice / * Smile does not hold\n3. * He sips. Hands shake / * Says nice weather here / * Eyes stay on exits\n4. * He taps phone fast / * Joke lands too flat / * Pint wobbles close\n5. * He hums. Tune wobbles / * Greets staff by name / * Steps back to wall",
+    "usage": {
+      "completion_tokens": 344,
+      "completion_tokens_details": {
+        "reasoning_tokens": 229
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 752
+    }
+  }
+}

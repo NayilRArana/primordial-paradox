@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ea8a414415d0274d1cfdcc87364a6d7232efc7dc67d5ca8fd48b97e620fe531a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9c50a16ae1041046:572 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Beans egg toast bacon sausage. No tomato. HP full.\n2. You eat everything. Plates empty. HP fully restored.\n3. Tea optional. Beans compulsory. Pls quiet full.\n4. Grease toast sausage bacon egg beans. All scoffed.\n5. Proper breakfast. Properly gone. HP fully restored.",
+    "usage": {
+      "completion_tokens": 244,
+      "completion_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "prompt_tokens": 146,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 390
+    }
+  }
+}

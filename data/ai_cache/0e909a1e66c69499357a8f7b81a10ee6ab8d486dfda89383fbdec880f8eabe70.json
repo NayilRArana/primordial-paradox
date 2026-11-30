@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0e909a1e66c69499357a8f7b81a10ee6ab8d486dfda89383fbdec880f8eabe70",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:44Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b2dcd00a14d26746:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 8\nSILHOUETTE: 9\nOUTLINE: 8\nANIMATION_POTENTIAL: 8\nFIX 1: B: change the man 10 by 8 pixel solid yellow face block to the pale skin colour used in A and place two black eye pixels 3 pixels apart with a 3 pixel dark brown mouth pixel line under them so the face reads at NES size\nFIX 2: C: change the dog lower face patch from flat grey to the tan colour used on A dog muzzle and add one centred black nose pixel plus two black eye pixels 2 pixels apart so the dog head stops merging with the yellow coat\nFIX 3: B: cut a 2 pixel wide dark blue backdrop gap between the man solid brown trouser block from the coat hem to the shoe row and give each shoe a separate dark outline pixel edge so the two legs can animate independently",
+    "usage": {
+      "completion_tokens": 1266,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1060
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1825
+    }
+  }
+}

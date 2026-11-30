@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c422c952c49101d0c74f1af0b98952937f1beb1b2d6589aaa4b940061d7eab01",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:81d6b2180aa2ddd0:1065 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 full sentences, specific to a multi-dog walker, dry and apt\n2. 5 full sentences, muddy pack is specific, clean\n3. 1 specific raincoat detail, but sentence fragments\nBEST: 4",
+    "usage": {
+      "completion_tokens": 513,
+      "completion_tokens_details": {
+        "reasoning_tokens": 452
+      },
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 820
+    }
+  }
+}

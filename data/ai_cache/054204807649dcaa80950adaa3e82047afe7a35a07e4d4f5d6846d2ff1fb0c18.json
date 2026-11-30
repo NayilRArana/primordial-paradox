@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "054204807649dcaa80950adaa3e82047afe7a35a07e4d4f5d6846d2ff1fb0c18",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:45Z",
+  "request": {
+    "image_bytes": 21587,
+    "image_sha256": "198e245c7e5063e1d7990ad49efd020c7209998c66f4e64c97fa5459129d5eda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8b62cd3b354ff549:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Delete the 1 pixel pale horizontal line crossing the vertical middle of Special Brew Can Wonky Roll Up Mint Pouch Fruity Disposable Suspicious Roll and Mystery Mushrooms so the white 8x8 glyphs read without a strike through them\nFIX 2: Erase or move the HEAT label at the top centre right because only its lower half is visible above the top black panel and shift it down 16 pixels onto the blue bar with its full 8 pixel height clear of the panel border\nFIX 3: Delete the stray v glyph immediately right of the price 10 beside Mystery Mushrooms and right align the price column for 4 5 6 8 9 and 10 to a single fixed x coordinate so the two digit 10 does not protrude past the other prices",
+    "usage": {
+      "completion_tokens": 1118,
+      "completion_tokens_details": {
+        "reasoning_tokens": 906
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2229
+    }
+  }
+}

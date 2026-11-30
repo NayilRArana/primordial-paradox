@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f024dcf7232b36a64508bd7e1a6033f28cdb6127daa9cae30ceb5c3da75b8d92",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:16Z",
+  "request": {
+    "image_bytes": 5528,
+    "image_sha256": "eb68829b9d8598feec2f25099de87f1e5c56f2f80c4debb5d0c29d4d29d002f7",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d4bc83ba47b9b4ff:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: A shorts on both legs contain scattered single dark pixels that read as dirt at NES scale, replace those dark speckle pixels with the solid medium grey used for the shorts hem and keep only a clean 1 pixel hem line above the knees\nFIX 2: B thighs below the shirt hem are all one skin colour down to the shoes so the shorts hem is invisible, insert a 1 pixel row in the medium grey of the A shorts across both thighs directly below the shirt hem to define the shorts\nFIX 3: C shoes are pale cream blobs extending wider than the socks and merge with the gold outline, narrow each shoe by 1 pixel on the outer side and recolour the remaining shoe pixels to the dark brown used for the A camera",
+    "usage": {
+      "completion_tokens": 3095,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2893
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3646
+    }
+  }
+}

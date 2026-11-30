@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0ec8d3820089deb87507199b83b14224fdca7256d00cbecca0f8f25fc25a59b3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:980a23cf98d605a7:1020 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 seagulls and chips\n2. 6 busking-specific\n3. 3 clean\nBEST: 1",
+    "usage": {
+      "completion_tokens": 394,
+      "completion_tokens_details": {
+        "reasoning_tokens": 356
+      },
+      "prompt_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 683
+    }
+  }
+}

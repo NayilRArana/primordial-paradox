@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8152f1e706adea3a10803b54bb138d76cf3891f27aa5c9705f20b2bde4ae66e6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:45Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:aec41312e5532465:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: A raised bake on the viewer left of A face has orange pixels that merge with the brown outline at its top edge so change the top three orange pixels to pale tan and change the grey side pixels of the bake to dark brown\nFIX 2: B face has two grey pixels directly under the nose that read as stubble and hide the mouth so change those two pixels to brown hair colour and place two dark pixels one pixel lower as B mouth\nFIX 3: C jacket on the viewer right sleeve has light grey speckle pixels that merge with the grey gull held across C chest so change those speckle pixels to solid dark blue jacket colour and change the lowest two grey pixels of the gull to dark brown outline colour",
+    "usage": {
+      "completion_tokens": 3658,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3461
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4209
+    }
+  }
+}

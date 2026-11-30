@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6a47634cfd161a7377f08da30ea825fbbab80d8fa4cce2e5c189b7d013862988",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:02Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6dea41773511e00e:1404 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A viewer left raised hand and fish merge into one grey blob so add a 1 pixel dark outline column between hand pixels and fish pixels and change the fish body to white with 2 grey pixels only for shading\nFIX 2: B trousers and shoes use the same brown as the outline so the legs disappear so change the trouser pixels to teal as used on C legs and keep only the shoes brown with a 1 pixel gap between the legs\nFIX 3: C face is flat light grey with only 2 eye dots so add 2 dark pixels for a moustache under the nose and 2 dark pixels for eyebrows above the eyes",
+    "usage": {
+      "completion_tokens": 2574,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2388
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3125
+    }
+  }
+}

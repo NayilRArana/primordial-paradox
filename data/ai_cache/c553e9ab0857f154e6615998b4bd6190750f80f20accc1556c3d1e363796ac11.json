@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c553e9ab0857f154e6615998b4bd6190750f80f20accc1556c3d1e363796ac11",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:00Z",
+  "request": {
+    "image_bytes": 1162,
+    "image_sha256": "96431996f94b69dce299b5d77c0be9608cb6c3ae8892cd654f79c7adb3d143f8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:beb5b9a5bc062264:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 3\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: Redraw the sixth figure from the left as the side frame by deleting its centred eye bar and small mouth pixel and moving the eye to a single pixel on the right side of the white head with the cap brim extended only to the right\nFIX 2: Split the solid blue leg block on every figure with a 1 pixel wide dark blue vertical line from the waist to the feet and offset the left foot 2 pixels forward and the right foot 2 pixels back on alternating frames so the walk cycle reads at 8 by 8 scale\nFIX 3: Change the white crossed arm pixels on the torso of the third figure from the left to use the body palette skin tone instead of head white and add a 1 pixel dark blue outline around the white cap on the first figure so the cap separates from the grey surround",
+    "usage": {
+      "completion_tokens": 1347,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1127
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1812
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "378166e35d160fb93e317cb9a993127e44c64d95c065c87b0678935d82ad5915",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8734852edd0279b9:1551 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pub landlord in vest. / * He wants a quiet bar. / * He fears bar fights.\n2. * He runs the Itchy Arms. / * He wants calm stocktake. / * He fears rowdy crowds.\n3. * He guards fruit machine. / * He wants ten pin bingo. / * He fears lost change.\n4. * He mops the dart board. / * He wants trivia respect. / * He fears chip fights.\n5. * He knows every regular. / * He wants no trouble. / * He fears smashed pints.",
+    "usage": {
+      "completion_tokens": 836,
+      "completion_tokens_details": {
+        "reasoning_tokens": 709
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1239
+    }
+  }
+}

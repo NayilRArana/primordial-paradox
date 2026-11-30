@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c9314d0e0e38664e62e55c1b054f2d1d7fc79a71d573cbbfd92e30b24a235db4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:02Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b44533f80ec2da5e:1404 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 2\nSILHOUETTE: 7\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: A replace the all grey face pixels and white cap pixels that merge into one blob with B skin tone on the lower half of the head and a 1 pixel dark brown line across the forehead between cap and face and add two 1 pixel black eyes and a 2 pixel mouth\nFIX 2: B redraw the small fish in the raised hand on the left side of the sprite from tan brown pixels to pale grey with a single black eye pixel and a dark outline so it separates from the brown hand behind it\nFIX 3: C replace the teal pixels filling both trouser legs below the white apron with the dark brown trouser colour used in A and B and replace the blank light grey face with skin tone plus a 2 pixel dark mouth so the legs and face match the other candidates",
+    "usage": {
+      "completion_tokens": 2249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2034
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2800
+    }
+  }
+}

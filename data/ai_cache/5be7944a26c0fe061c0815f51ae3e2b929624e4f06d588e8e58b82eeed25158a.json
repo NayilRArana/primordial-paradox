@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5be7944a26c0fe061c0815f51ae3e2b929624e4f06d588e8e58b82eeed25158a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [police_inspector_phase1_line] * The Inspector sighs. / * \"Armed unit, then.\" / * A red dot appears.\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * The Inspector sighs. 2. * He checks his watch. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 309
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 452
+    }
+  }
+}

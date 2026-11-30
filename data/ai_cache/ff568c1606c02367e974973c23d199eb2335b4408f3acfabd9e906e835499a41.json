@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ff568c1606c02367e974973c23d199eb2335b4408f3acfabd9e906e835499a41",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:41Z",
+  "request": {
+    "image_bytes": 18509,
+    "image_sha256": "33b127626dc8da185282efe138dccbc083ba71bc6768174cad14918fa13a1aa3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0ab8071ee0c1d564:856 chars>"
+  },
+  "response": {
+    "text": "1. A battle screen shows a WI Lady enemy on a Southampton street with damage text, a text box about Dad's Good Knife humming, and ZANDER's HP and WILL stats at the bottom.\n2. The damage numbers 9 and 1 FROZEN overlap the pavement and each other and are clipped at the right edge; move the damage text higher and keep it inside the playfield.\n3. The WI Lady sprite is cut off at the top by the upper text box and overlaps the background building; lower the sprite one row or shrink the text box.\n4. The bottom half of the screen is a large empty black box with no commands or prompts; add the action menu there or reduce the box height.\n5. The WI Lady name and HP/MERCY bars are cramped in the top-right box with uneven spacing; add one pixel between rows and align the green and grey bars.",
+    "usage": {
+      "completion_tokens": 345,
+      "completion_tokens_details": {
+        "reasoning_tokens": 153
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1322
+    }
+  }
+}

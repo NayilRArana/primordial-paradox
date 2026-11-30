@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "382026ca176d9007348fc661dc90a8a30773e74ca306a45027115f9303dac6ac",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:805fdd0e8fe7e107:1569 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * WI lady, jam apron. / * She wants tea in peace. / * She fears you hugely.\n2. * WI lady, tin held up. / * She wants to slip out. / * She fears a scene here.\n3. * WI lady, eyes on door. / * She wants home for tea. / * She fears your bad name.\n4. * WI lady, backing off. / * She wants no trouble now. / * She fears quiet town talk.\n5. * WI lady, near the exit. / * She wants a quiet cup. / * She fears being seen near you.",
+    "usage": {
+      "completion_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 153
+      },
+      "prompt_tokens": 417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 708
+    }
+  }
+}

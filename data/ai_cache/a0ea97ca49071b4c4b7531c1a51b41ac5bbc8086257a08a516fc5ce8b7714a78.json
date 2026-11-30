@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a0ea97ca49071b4c4b7531c1a51b41ac5bbc8086257a08a516fc5ce8b7714a78",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:49Z",
+  "request": {
+    "image_bytes": 1183,
+    "image_sha256": "7da8333e9ea07507be32550447a54c3958c231d7d10f8f00deb838adb29e5fb0",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:26bcc0bc40127330:1475 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 2\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: In sprites 1 and 2 facing down, carve a 4 pixel wide skin tone notch into the centre of the solid black hair block at its bottom edge and add two 1 pixel white highlight pixels at the top left of that hair block to break the solid black mass\nFIX 2: In sprites 5 to 8 facing sideways, add a 1 pixel high black outline row directly under the chin and recolour the nose pixel from white to skin tone so the white face stops merging into the white shirt and trousers below\nFIX 3: In sprite 4 facing up, shift the left foot 1 pixel left and the right foot 1 pixel right and recolour the right foot black instead of white so its leg step differs visibly from sprite 3 and does not read as a duplicate of sprite 2",
+    "usage": {
+      "completion_tokens": 1332,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1110
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1797
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "38ed7acea68e918dd9f2205542a4c7199c27c2550656afd38fc03565ae85b719",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [percy_win_kill] * The trident falls first. / * Percy follows it down. / * The sea goes flat.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * Percy sinks beside it. 2. * Percy follows it down. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 197,
+      "completion_tokens_details": {
+        "reasoning_tokens": 183
+      },
+      "prompt_tokens": 126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 323
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "facaee50727fb0441ff537020e5d36f18719612ca0893d66c6f2d8e80ece0abd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:17Z",
+  "request": {
+    "image_bytes": 1748,
+    "image_sha256": "04479fc29a41a250f55df1b5097496355cd22562d5e740d30873bb960f4d237d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f2a7eddc35d3aa2e:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: The mouth on the first down facing sprite at the far left is a solid black 2 by 2 block, replace the bottom pixel with a skin tone pixel and the top pixel with a dark red palette pixel so the mouth reads as a mouth not a hole\nFIX 2: The back facing sprites in the centre of the row have hair forming one black mass down to the shoulders with no separation from the black legs, add a 1 pixel row of blue collar pixels directly under the hair edge on the torso tiles\nFIX 3: The side facing sprites on the right half have white sleeve pixels merging into the white front of the shirt, change the outermost arm pixel on each side sprite to the shirt blue palette colour to separate arm from torso",
+    "usage": {
+      "completion_tokens": 1216,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1013
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1762
+    }
+  }
+}

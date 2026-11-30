@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9ca03a62351cd1caccc1a9f7024a9cecdde3d51be599850913243b6bffd8d0af",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:20Z",
+  "request": {
+    "image_bytes": 22631,
+    "image_sha256": "6a6f9c77de681e4108baa6dd5fcd0c1550e8667e980696885cb6d38345bd0084",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b05ccd4321650b41:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 5\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the white HEAT lettering at the top right down by 8 pixels and left by 8 pixels so the letter tops are not cut by the window border, and add a 1 pixel black outline around each letter\nFIX 2: Remove the half cut white letter fragments running down the extreme left edge and place any text inside the playfield at least 8 pixels from the left edge\nFIX 3: Recolour the central bright blue player sprite shirt to pale yellow with a 1 pixel black outline, so it is distinct from the two dark blue NPC sprites on the grey cobbles",
+    "usage": {
+      "completion_tokens": 1255,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1084
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2365
+    }
+  }
+}

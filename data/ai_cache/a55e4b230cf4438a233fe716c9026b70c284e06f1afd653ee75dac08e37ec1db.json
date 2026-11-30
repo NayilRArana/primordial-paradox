@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a55e4b230cf4438a233fe716c9026b70c284e06f1afd653ee75dac08e37ec1db",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7092c480e4f56bb9:1577 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A Saints fan freezes / * He wants gate, quietly / * He fears your stare\n2. * Scarf round his throat / * He wants home, no fuss / * He fears the quiet\n3. * He nods at your knife / * He wants St Marys alive / * He fears the silence\n4. * He backs to the lane / * He wants next match / * He fears being seen\n5. * He clutches his scarf / * He wants chips at home / * He fears this street",
+    "usage": {
+      "completion_tokens": 458,
+      "completion_tokens_details": {
+        "reasoning_tokens": 337
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 870
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6c44047bd537a3fe4d76102ca9a57445a8a7202a430f5596ed898fb46fe4a34e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:479b3e03c0e7b1c3:1272 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He nods at your mercy. / * He offers half a chip. / * He asks which ferry home.\n2. * He blinks, still hungry. / * He splits his last chip. / * He trusts the cold wind.\n3. * He mutters soft thanks. / * He shows his blue scarf. / * He finds the dock gate.\n4. * He pockets his pride. / * He shares ferry news. / * He warms by your side.\n5. * He waves off the fight. / * He keeps one cold chip. / * He seeks the slow ferry.",
+    "usage": {
+      "completion_tokens": 518,
+      "completion_tokens_details": {
+        "reasoning_tokens": 382
+      },
+      "prompt_tokens": 333,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 851
+    }
+  }
+}

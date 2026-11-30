@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1e818dcfa2880743922b84e14a48d8a9e17107ffabfff14789c3d888f69abfcd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:00Z",
+  "request": {
+    "image_bytes": 1101,
+    "image_sha256": "96907884abd3f2e66b905b74e4b98b36fa1a4460fd72d48a43db07b399edd05b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:190d9589293e946b:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: Recolour the white face fill on sprites 1 and 2 from white to an NES palette skin tone and move the two black eye pixels one pixel down so the head separates from the white torso below it\nFIX 2: Change the flat grey fill of the back of the head on sprites 3 and 4 by making the top 6 pixels black hair and adding a 2 pixel darker grey part line down the centre\nFIX 3: Separate the black right arm line from the white torso on side sprites 5 to 8 by shifting that arm outline one pixel to the right and inserting a one pixel grey gap between arm and torso",
+    "usage": {
+      "completion_tokens": 1206,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1022
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1671
+    }
+  }
+}

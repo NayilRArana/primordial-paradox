@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0a945934fb1d10b08e55d61244c0a0a64f7dfa4f3d859ad03df1250b4f1ce7c4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:850cf57f7f082817:1115 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 clean and specific\n2. 1 lunch in peace fits wary\n3. 2 warm roll specific\nBEST: 4",
+    "usage": {
+      "completion_tokens": 414,
+      "completion_tokens_details": {
+        "reasoning_tokens": 374
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 719
+    }
+  }
+}

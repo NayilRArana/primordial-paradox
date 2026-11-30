@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d5975b3532e455701992e57537341c49646940236e589d3d9fa17d760ac552ab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:58718ddf19fea4f1:1796 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "battle_intro_police_inspector__k2 | 1 | * He loosens his tie. | sighs repeats elsewhere\nbattle_intro_police_inspector__k3 | 3 | * Rain hits the window. | cold tea repeats later\npolice_inspector_phase1_line | 1 | * He checks his watch. | sighs repeats elsewhere\npolice_inspector_phase3_line | 1 | * The kettle clicks off. | cold tea repeats earlier\ntalk_police_inspector_phase2 | 3 | * He opens the file. | sipping tea repeats\ntalk_police_inspector__k2 | 1 | * He tugs at his coat. | flat repeated gesture",
+    "usage": {
+      "completion_tokens": 468,
+      "completion_tokens_details": {
+        "reasoning_tokens": 315
+      },
+      "prompt_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 990
+    }
+  }
+}

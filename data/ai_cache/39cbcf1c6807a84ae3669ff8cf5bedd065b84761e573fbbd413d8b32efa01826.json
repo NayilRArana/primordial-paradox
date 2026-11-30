@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "39cbcf1c6807a84ae3669ff8cf5bedd065b84761e573fbbd413d8b32efa01826",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e702fa8e123e7b27:2365 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"(c) 2026 Nayil Arana\" UNSUPPORTED\n2. \"(see LICENCE)\" UNSUPPORTED\n3. \"Made for the Meta Global AI Developer Hackathon 2026\" UNSUPPORTED\n4. \"Press Start 2P\" UNSUPPORTED\n5. \"SIL Open Font Licence 1.1\" UNSUPPORTED\n6. \"knowledge/licences/\" UNSUPPORTED\n7. \"map data (c) OpenStreetMap contributors\" UNSUPPORTED\n8. \"ODbL 1.0\" UNSUPPORTED\n9. \"GameMaker LTS2026 by YoYo Games\" UNSUPPORTED\n10. \"The in game credits roll lives in data/credits.json\" UNSUPPORTED",
+    "usage": {
+      "completion_tokens": 1352,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1197
+      },
+      "prompt_tokens": 767,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2119
+    }
+  }
+}

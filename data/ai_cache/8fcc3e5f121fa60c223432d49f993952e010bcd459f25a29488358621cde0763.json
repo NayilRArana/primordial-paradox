@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8fcc3e5f121fa60c223432d49f993952e010bcd459f25a29488358621cde0763",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:25Z",
+  "request": {
+    "image_bytes": 4955,
+    "image_sha256": "df8f87f924d2575d241830dfde3a0233ba70929fb259854ef3a5bb2480846795",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4b54ef08cf623f4b:1409 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: In A, replace the teal pixels in both trouser legs between the red hoodie hem and the red shoes with the medium grey used for the trouser legs in B and C, and replace the red shoe upper pixels with dark brown to keep A inside the same limited sprite palette as B and C.\nFIX 2: In B, raise the red cap brim over the left side of the face by one pixel row and change the small orange eye pixel under that brim to a black one pixel eye matching the right eye dot in C, so the wink reads at NES size instead of looking like cap shading.\nFIX 3: In C, recolour the grey cap panel pixels on top of the head to the red used for the C hoodie and add a dark brown one pixel row between the cap and the hair fringe, separating the cap silhouette from the grey trousers and grey bag held in the left hand.",
+    "usage": {
+      "completion_tokens": 2537,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2297
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3089
+    }
+  }
+}

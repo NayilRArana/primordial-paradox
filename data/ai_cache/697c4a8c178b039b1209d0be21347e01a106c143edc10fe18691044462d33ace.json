@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "697c4a8c178b039b1209d0be21347e01a106c143edc10fe18691044462d33ace",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Irn-Bru' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Fizzy. Orange. Will restored. Do not shake.\n2. Made in Scotland from girders.\n3. One sip. Will back. Student approved.\n4. Made from girders and pure denial.\n5. Liquid sunshine. Carbonated and brave.\n6. Tastes like a traffic cone. Works.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Made from girders and pure denial.\n\nBEST: 4",
+    "usage": {
+      "completion_tokens": 199,
+      "completion_tokens_details": {
+        "reasoning_tokens": 177
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 327
+    }
+  }
+}

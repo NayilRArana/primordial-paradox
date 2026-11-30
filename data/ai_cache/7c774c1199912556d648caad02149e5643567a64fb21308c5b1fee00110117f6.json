@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7c774c1199912556d648caad02149e5643567a64fb21308c5b1fee00110117f6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:42Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:321897e605aa61d9:1072 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 Dry, sparing acknowledged, and the ferry home back to Pompey is specific and situationally apt.\n2. 1 Explicitly spares the fan, with shared food and ferry chat tying him to Portsmouth.\n3. 3 Waves off the fight and mentions the ferry, though keeping his chip and seeking a ferry are less warm.\nBEST: 4",
+    "usage": {
+      "completion_tokens": 667,
+      "completion_tokens_details": {
+        "reasoning_tokens": 580
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 969
+    }
+  }
+}

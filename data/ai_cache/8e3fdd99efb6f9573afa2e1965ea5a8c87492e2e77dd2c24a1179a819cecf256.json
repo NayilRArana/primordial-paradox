@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8e3fdd99efb6f9573afa2e1965ea5a8c87492e2e77dd2c24a1179a819cecf256",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:02Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b28ca8a8d0875990:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: B pink rectangular face in the centre of B is framed by brown hood pixels that hide both eyes, so add two black eye pixels on the pink face and change the brown pixels directly beside the face to black\nFIX 2: C yellow guitar in the lower centre of C touches the brown torso with no separation, so add a one pixel black outline along the top edge of the yellow guitar and change its brown neck pixels to grey\nFIX 3: A brown guitar on the right side of A merges with the brown jacket in the centre of A, so change the guitar body pixels touching the jacket to light tan and add black pixels along its left edge",
+    "usage": {
+      "completion_tokens": 2207,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2023
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2758
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "312393c2a0aa140242f01b32efca7e7814f759a6c90879e3f7d58fd4ef914be3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:42Z",
+  "request": {
+    "image_bytes": 21031,
+    "image_sha256": "3e02b91493952e79f48aa2406b79db4b4eae5300db1a076e139bd67fdb1bf26b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:63c6d0dc8f012148:856 chars>"
+  },
+  "response": {
+    "text": "1. A battle screen showing Zander's turn against a WI Lady on a Southampton street with fight commands below.\n2. The text \"9 AFRAID\" is clipped behind the enemy status box; move the status box up or shift that text down one row.\n3. Zander's sprite is half the WI Lady's height and reads as an enemy; scale him up or move him forward to match her footprint.\n4. The enemy HP and MERCY labels are right-aligned raggedly against the bars; align the numbers in a fixed column so 13/16 and 0 line up cleanly.\n5. The bottom menu's HELD: line sits one pixel from the border and looks cramped; add a blank row above it or increase the box padding.",
+    "usage": {
+      "completion_tokens": 308,
+      "completion_tokens_details": {
+        "reasoning_tokens": 142
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1285
+    }
+  }
+}

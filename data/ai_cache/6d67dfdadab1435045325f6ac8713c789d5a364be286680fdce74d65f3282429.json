@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6d67dfdadab1435045325f6ac8713c789d5a364be286680fdce74d65f3282429",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ea1f81b11f2b40c6:1107 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 wipes hands after killings, nervous laugh\n2. 6 smiles too much, taps keys fast\n3. 4 hums to stay calm\nBEST: 3",
+    "usage": {
+      "completion_tokens": 375,
+      "completion_tokens_details": {
+        "reasoning_tokens": 325
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 690
+    }
+  }
+}

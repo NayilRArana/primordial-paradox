@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1b5d28902eecab5051256695e3e5e3469f3fa451a25050b18276118ec32ed1d2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Mystery Mushrooms' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Seagulls meet. You feel slightly better.\n2. Common mushrooms. Carpet breathes. Seagulls meet.\n3. Mildly wobbly. Heal first. Questions later.\n4. Carpet breathes. You take a brave bite.\n5. Eat them anyway. The room wobbles politely.\n6. A common mushroom, eaten on principle.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 5",
+    "usage": {
+      "completion_tokens": 263,
+      "completion_tokens_details": {
+        "reasoning_tokens": 249
+      },
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 403
+    }
+  }
+}

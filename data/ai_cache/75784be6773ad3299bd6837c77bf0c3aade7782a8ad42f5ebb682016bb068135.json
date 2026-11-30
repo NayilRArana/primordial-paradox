@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "75784be6773ad3299bd6837c77bf0c3aade7782a8ad42f5ebb682016bb068135",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Adamantine Scythe' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Grey strong and unbreakable. No refunds needed.\n2. Unbreakable scythe. Ideal for a proper swing.\n3. An unbreakable blade, grey as old weather.\n4. Grey adamant blade. Polite but effective.\n5. Old weather grey. Still cuts very well.\n6. Unbreakable grey blade. Konrad likes it.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 4",
+    "usage": {
+      "completion_tokens": 198,
+      "completion_tokens_details": {
+        "reasoning_tokens": 184
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 337
+    }
+  }
+}

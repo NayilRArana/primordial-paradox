@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "847f35efe366152fcd3c419699580cdbc7999c9d242b5afcc3a31e806c05ba91",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:505e9042b621f743:1048 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 most understated and shield-free relief fits a riot officer\n2. 1 clear shield lower and grateful nod\n3. 6 dry treaty joke with shield lower\nBEST: 3",
+    "usage": {
+      "completion_tokens": 445,
+      "completion_tokens_details": {
+        "reasoning_tokens": 393
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 737
+    }
+  }
+}

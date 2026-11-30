@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c1ae7e0fd7d3718c872725dd3382614596b07166b39469f0a73d6a70d755e8ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:19748d164fed8cd0:1560 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask about the brawl. / * He heard the bins rattle. / * He mops faster than usual.\n2. * You ask about last night. / * He eyes bruised chairs. / * He grips his tray tighter.\n3. * You ask for a quiet word. / * He bolts the side door. / * He keeps his mop ready.\n4. * You ask about the scuffle. / * He heard it down the lane. / * He brings tea, no chat.\n5. * You ask how his day was. / * He says it was very noisy. / * He sweeps toward the door.",
+    "usage": {
+      "completion_tokens": 664,
+      "completion_tokens_details": {
+        "reasoning_tokens": 520
+      },
+      "prompt_tokens": 399,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1063
+    }
+  }
+}

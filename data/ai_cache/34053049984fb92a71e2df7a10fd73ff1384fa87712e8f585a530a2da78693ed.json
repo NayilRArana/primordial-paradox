@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "34053049984fb92a71e2df7a10fd73ff1384fa87712e8f585a530a2da78693ed",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Snow Day Powder (inflict). Current description: Fizzy white parody sachet. Fast, then flat.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Tastes faintly of cancelled trains and school closures.\n2. One pinch and Southampton declares a national emergency.\n3. White dust that shuts schools faster than Ofsted fears.\n4. Sprinkle it and the whole city pretends it cannot move.",
+    "usage": {
+      "completion_tokens": 633,
+      "completion_tokens_details": {
+        "reasoning_tokens": 571
+      },
+      "prompt_tokens": 118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 751
+    }
+  }
+}

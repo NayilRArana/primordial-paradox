@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f451edb5229984b980cc4d049016f7fd4ea113411f72316e61daaf5c470d7329",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:332ec5d9661ca5b0:1112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 hums to hide fear\n2. 6 sips tea, hands shake\n3. 4 laughs too loud\nBEST: 1",
+    "usage": {
+      "completion_tokens": 614,
+      "completion_tokens_details": {
+        "reasoning_tokens": 571
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 918
+    }
+  }
+}

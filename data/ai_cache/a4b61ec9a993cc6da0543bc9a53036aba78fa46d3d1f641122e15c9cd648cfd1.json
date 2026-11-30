@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a4b61ec9a993cc6da0543bc9a53036aba78fa46d3d1f641122e15c9cd648cfd1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:03Z",
+  "request": {
+    "image_bytes": 22150,
+    "image_sha256": "a9cf0903a78886976ea33a6dbbdb0428e3de5f3d5b4b8486c2e64be64fab9714",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d4f86ef1dbd9258c:1363 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Mask the stray cropped letters at the extreme left edge columns 0 to 8 and shift the grey brick wall playfield right by 8 pixels so no text is cut by the window border\nFIX 2: Rebuild the MERCY and HEAT meters at top right on a shared 8 pixel grid with both labels left aligned at the same x coordinate and both bars the same length and y offset\nFIX 3: Move the black WIND banner down 8 pixels and rebuild its white 8x8 letters fully inside the black strip so it no longer overlaps the teal slime and the pier tiles",
+    "usage": {
+      "completion_tokens": 1098,
+      "completion_tokens_details": {
+        "reasoning_tokens": 925
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2206
+    }
+  }
+}

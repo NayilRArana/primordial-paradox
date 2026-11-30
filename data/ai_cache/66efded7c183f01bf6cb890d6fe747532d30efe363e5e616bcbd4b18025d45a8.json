@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "66efded7c183f01bf6cb890d6fe747532d30efe363e5e616bcbd4b18025d45a8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:324fb7cc46a9c97b:11329 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. SCORE 6: strong pipeline and honesty, undermined by failing checks.\n2. Data driven battle patterns with mercy bands, telegraphs and fairness simulation show real engineering depth.\n3. About 2700 unit tests plus validator and palette gate give verifiable determinism for data and art.\n4. Morality, corruption, heat, save slots and calm world are pinned by tests linking GML constants to JSON.\n5. Fix play_demo and rerun full suite so demo and tests pass in one clean run.\n6. Triage 77 failing tests by lane and either fix or quarantine with documented owners.\n7. Play through newest systems end to end and record footage proving they work in a build.\n8. Make offline TALK cache explicit in game UI so judges do not mistake replay for live inference.",
+    "usage": {
+      "completion_tokens": 512,
+      "completion_tokens_details": {
+        "reasoning_tokens": 338
+      },
+      "prompt_tokens": 2876,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3388
+    }
+  }
+}

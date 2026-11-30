@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e871bbf4a4145f40564395bd692af6481c9170dc0478677de0ebaf91635482b2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:45:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d589a528671c9ffa:10330 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Add README Ember trace table with 2594 calls and 1.11 USD of 10 USD cap plus prompt and token examples from tools/ember_score.py and knowledge/EMBER-USAGE-TRACE.md | Use of Meta AI tooling 25 | 2 hours | Judges cannot verify Muse Ember use and tooling points collapse\n2. Show kill count and current route label and police stars on battle HUD and quay HUD whenever kill tiers 1 and 3 and 6 are crossed | Impact 30 | 2 hours | Moral consequences stay invisible and choice feels meaningless\n3. Add Sky Splitter unlock toast and journal entry the moment all_encounters_killed becomes true with nobody spared | Impact 30 | 2 hours | Genocide payoff is missed and Sky Splitter looks like dead content\n4. Ship scripted demo using PP_LOAD_SLOT=2 and tools/play_quay_demo_calm.py walking past all 22 calm quay pedestrian types after Percy dies | Demo 25 | 3 hours | Judges never see calm quay consequence and demo points collapse\n5. Wire Frightened and Terrified statuses into regular enemy intro and TALK dialogue variants at each kill tier using the 22 status effects | Impact 30 | 4 hours | Fear system reads as unused data and moral impact scores low\n6. Tie six police types and star count directly to recorded kills with on map spawns and dialogue that changes at kill tiers 1 and 3 and 6 | Impact 30 | 5 hours | Police heat feels decorative and consequence system looks unfinished\n7. Play through mercy and blooded and genocide routes in the built Windows game to verify calm unlock and Sky Splitter and police heat beyond headless tests | Technical depth 20 | 6 hours | Unverified newest systems fail live and technical depth drops\n8. Contrast Percy mercy bands at 0 and 34 and 67 percent with speed multiplier to 1.3 against kill tier variants so mercy and killing visibly change the boss fight | Technical depth 20 | 6 hours | Boss fights ignore earlier choices and moral design looks shallow",
+    "usage": {
+      "completion_tokens": 1709,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1268
+      },
+      "prompt_tokens": 2620,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4329
+    }
+  }
+}

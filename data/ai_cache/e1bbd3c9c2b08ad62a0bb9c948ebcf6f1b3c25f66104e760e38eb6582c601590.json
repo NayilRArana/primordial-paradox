@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e1bbd3c9c2b08ad62a0bb9c948ebcf6f1b3c25f66104e760e38eb6582c601590",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:54Z",
+  "request": {
+    "image_bytes": 5081,
+    "image_sha256": "e0308c1d14cd9dea1bd8fe610c9cb554b0e53f1e76d06fecdc15a752db5f1364",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:70081b2ea5d91b59:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A solid teal skirt block below the grey jacket replace every teal pixel with the dark grey used in B trousers and add one vertical outline colour pixel column in the centre of the skirt to separate the legs\nFIX 2: B orange waist band with dark dotted pixels replace the full orange row with three outline colour pixels centred under the jacket hem and fill the remaining waist pixels with the pale grey used on B shoulders so the band reads as shadow not a tray\nFIX 3: C check pattern on both trousers remove all dark check pixels below the clasped hands and fill the lower trousers with the same mid grey as the hooded top leaving one outline colour pixel column between the legs",
+    "usage": {
+      "completion_tokens": 2617,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2423
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3168
+    }
+  }
+}

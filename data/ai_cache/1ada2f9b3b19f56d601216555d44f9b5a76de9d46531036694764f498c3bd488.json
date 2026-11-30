@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1ada2f9b3b19f56d601216555d44f9b5a76de9d46531036694764f498c3bd488",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:53Z",
+  "request": {
+    "image_bytes": 5658,
+    "image_sha256": "7eabe64e33b7a658774c3721b2d005ae6d5879b6152290b418011fcd03cb0ab1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:632c5d92ca30e1cc:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A white card in her raised right hand at image left has a 2 pixel grey L that disappears against the cream card face so recolour that L in the dark outline colour using a 3 pixel vertical stroke and a 3 pixel horizontal stroke and add a 1 pixel dark outline along the top edge of the card\nFIX 2: B pale pigtail on image right uses peach pixels that match her orange dress shoulder so change the inner 6 pigtail pixels to the palest face colour and keep a continuous 1 pixel dark outline separating the pigtail from the shoulder\nFIX 3: C light pink sash across her hot pink dress is only one shade lighter than the dress so recolour the sash centre pixels to the white used on the paper in her left hand and add a 1 pixel dark outline row along the lower edge of the sash",
+    "usage": {
+      "completion_tokens": 2679,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2452
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3230
+    }
+  }
+}

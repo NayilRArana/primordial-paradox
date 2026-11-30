@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c0c7b3c1bf49b1c037dbd2c089a3a8bb83e89bbd51790b1b91d59349f91983cc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b55634b3df0394ee:1568 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Crane op shakes in cab / * He hides by sipping tea / * He wants home shift done\n2. * He clutches his flask / * Tea sloshes down his vest / * He fears next shot fired\n3. * Cab glass shakes like mad / * He pretends to check levers / * He wants quiet shift ends\n4. * He wipes palms on trousers / * Flask shakes in his grip / * He fears mugs and gulls\n5. * He hums to calm his nerves / * Tea goes cold untouched / * He fears loud bangs now",
+    "usage": {
+      "completion_tokens": 789,
+      "completion_tokens_details": {
+        "reasoning_tokens": 654
+      },
+      "prompt_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1194
+    }
+  }
+}

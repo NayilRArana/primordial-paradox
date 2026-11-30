@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "134a826956988af93790ec97803908a3be0f7472342ba38f95f68f9561e32fad",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:04Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a53cb26bd08c0923:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 8\nFIX 1: A face and both hands are solid bright pink so recolour those pixels to the tan skin tone used on C face and insert 2 pixel dark eyes and a 4 pixel dark moustache row\nFIX 2: B raised hand at upper right is a pale beige rectangle with no mug top so add a 2 pixel white foam row and a 1 pixel dark outline around its outer edge to read as a raised pint\nFIX 3: C beige towel hanging over the left shoulder has no inner separation from the grey vest so add a 1 pixel dark outline down its inner edge from shoulder to waist",
+    "usage": {
+      "completion_tokens": 2978,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2802
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3528
+    }
+  }
+}

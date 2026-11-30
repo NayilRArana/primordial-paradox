@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9a9d7b188a0e6f0fac6bf6d5c9a44f6036901c1fb63c8ce5a598a5792e84b4dc",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:25Z",
+  "request": {
+    "image_bytes": 6973,
+    "image_sha256": "c1c5b212407ca20d881e354a89f12d1568d047d93305940cda2e1a6aef8186cd",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nTILE_REPETITION: 1\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: Redraw the centre sprite on the lower brown strip at 16 pixels tall with a 1 pixel black outline, white face pixels in the top 4 rows and brown coat pixels below, replacing its current 8 pixel black rectangle so it reads at 256 by 240 scale\nFIX 2: Replace the white single pixel speckling across the central black railway band with solid dark grey ballast tiles using only 4 colours per 16 by 16 cell, keeping the 4 horizontal white rail lines at the same y positions and deleting the noisy rows between them\nFIX 3: Repaint the top green band above the upper brown strip from bright green to NES grey sky in the top 48 pixel rows, add a 16 pixel brick brown quay wall along its bottom row, and move the identical green brick pattern now filling the bottom 64 pixel rows to match the top foreground colour so walkable grass is one flat 4 colour tile",
+    "usage": {
+      "completion_tokens": 1326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1077
+      },
+      "prompt_tokens": 661,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1987
+    }
+  }
+}

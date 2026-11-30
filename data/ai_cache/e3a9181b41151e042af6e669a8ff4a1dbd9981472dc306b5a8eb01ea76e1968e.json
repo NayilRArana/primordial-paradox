@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e3a9181b41151e042af6e669a8ff4a1dbd9981472dc306b5a8eb01ea76e1968e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:45Z",
+  "request": {
+    "image_bytes": 21587,
+    "image_sha256": "198e245c7e5063e1d7990ad49efd020c7209998c66f4e64c97fa5459129d5eda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5e4fe5bcc71ce8ee:858 chars>"
+  },
+  "response": {
+    "text": "1. A shop screen for Quay Side Oddities showing a list of six items with prices, a description box, and a bought item confirmation with buy and leave prompts.\n2. The horizontal line striking through every item name makes the text hard to read; remove the strikethrough or reserve it for unaffordable items only.\n3. Gold is 3 but every item costs 4 to 10, yet the bottom box says Special Brew Can was bought; block purchases you cannot afford or fix the gold or price values.\n4. The scroll arrow v sits too close to the 10 price on the last row; move the arrow one tile right and align all prices to a fixed right column.\n5. The HEAT bar at the top is clipped by the shop window border; shift the shop window down two rows or move the HEAT label so it is fully visible.",
+    "usage": {
+      "completion_tokens": 337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 153
+      },
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1314
+    }
+  }
+}

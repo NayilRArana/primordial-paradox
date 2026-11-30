@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "cee6e1c77c3715ae5abd9fd18f4c3173024bc0b6e8a0aeada07c3915d55be7c3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:43Z",
+  "request": {
+    "image_bytes": 21373,
+    "image_sha256": "140cd2fb344376084f893872fa1723d805c4f12f833bf32ac6ab36963b529862",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a9d7d9fc4bedf5c6:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Lower the HEAT label at top centre so its 8 pixel white glyphs sit fully above the green top border of the QUAY SIDE ODDITIES box instead of being bisected by that border\nFIX 2: Move the price column including 10 and the small v beside Mystery Mushrooms 16 pixels left so the v has an 8 pixel clear margin from the right green border\nFIX 3: Remove the 1 pixel pale horizontal line crossing Fruity Disposable and Suspicious Roll and Mystery Mushrooms at mid glyph height and restore the white pixels of the 8 pixel font in those three rows",
+    "usage": {
+      "completion_tokens": 1316,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1143
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2427
+    }
+  }
+}

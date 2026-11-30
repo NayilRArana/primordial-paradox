@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f1e79c4f5eaa12aa2d874f26968ef734d98b142865723d6947ef829ca232a3ae",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:51Z",
+  "request": {
+    "image_bytes": 490417,
+    "image_sha256": "1cc8ca01d416d392aaa39466ae37bcae115b91cb73c2183d324dd0b99c9f9353",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4b7f83b58a391b43:1365 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 2\nFIX 1: Top centre panel text box reading \"* A rat ey\" cuts off mid word at the right edge, extend that black box by two 8 pixel rows downward and rewrite the full sentence on one line within the 8x8 font width\nFIX 2: Bottom centre and bottom right panels \"MERCY HEAT 0\" text at the top of the grey brick wall is pale grey on mid grey bricks, add a solid black backing strip 16 pixels high behind both words and change the letters to white from the NES palette\nFIX 3: Top centre and bottom left Deck Rat status box overlaps the beige building windows and the yellow rat sprite, shift that box 24 pixels to the right and 8 pixels down so its black background clears the rat and its HP and MERCY lines no longer sit over building bricks",
+    "usage": {
+      "completion_tokens": 1385,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1170
+      },
+      "prompt_tokens": 1485,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2870
+    }
+  }
+}

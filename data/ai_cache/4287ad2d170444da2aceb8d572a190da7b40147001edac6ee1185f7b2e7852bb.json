@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4287ad2d170444da2aceb8d572a190da7b40147001edac6ee1185f7b2e7852bb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6aa40845927a17db:560 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Rattle the bag and watch them melt quietly\n2. One shake and all bravado quietly melts away\n3. The staffie barks but the treat does the melting\n4. Shake the bag. Resolve melts. No fuss made\n5. A rattle of the bag and their resolve just melts",
+    "usage": {
+      "completion_tokens": 324,
+      "completion_tokens_details": {
+        "reasoning_tokens": 251
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 471
+    }
+  }
+}

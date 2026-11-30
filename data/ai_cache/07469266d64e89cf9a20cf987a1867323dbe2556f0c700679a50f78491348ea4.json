@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "07469266d64e89cf9a20cf987a1867323dbe2556f0c700679a50f78491348ea4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2367f655a585a478:1032 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 most Southampton-specific and deadpan\n2. 5 clean local reference\n3. 4 dry and British",
+    "usage": {
+      "completion_tokens": 551,
+      "completion_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 849
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e9e4d478b0af03e8ece28c9018d8631fd547d784b23d8dbdea7378582d189bd8",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:34Z",
+  "request": {
+    "image_bytes": 9677,
+    "image_sha256": "0cd4111eae52d01450b595b1bbd3acee9fa5066e1d4997344d7489fe54a87b45",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 6\nFIX 1: Change the bottom right 4 by 4 pixels of the third window down on the left orange building from pale blue to dark blue so it no longer exactly matches the right building window at the same height.\nFIX 2: Replace the third white H shaped marking from the top in the centre of the grey road with a 2 pixel wide vertical dashed white line 16 pixels long on a 8 pixel gap so the road reads as a road at NES scale.\nFIX 3: Add a 1 pixel wide dark grey curb line along the left edge of the grey road beside the second pavement slab from the top and remove the small dark grey rectangle on that slab so the walkable pavement edge is separated from the road by colour.",
+    "usage": {
+      "completion_tokens": 897,
+      "completion_tokens_details": {
+        "reasoning_tokens": 692
+      },
+      "prompt_tokens": 492,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1389
+    }
+  }
+}

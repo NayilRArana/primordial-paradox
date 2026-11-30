@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "86356ae27b4b66311f7946d6e22a10669b0903ad0aed8cf4c42434ec126668df",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7e257f3ab1c67770:1503 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You step close now / * He backs to the rail / * He prays to the gulls\n2. * You breathe out slow / * He counts to ten loud / * He drops his tablet\n3. * You smile too wide / * He hears the hull creak / * He runs for the slip\n4. * You ask of tickets / * He hides his tablet / * His voice goes thin\n5. * You raise one hand / * He reads the tide wrong / * He flees past bollards",
+    "usage": {
+      "completion_tokens": 360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 241
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 757
+    }
+  }
+}

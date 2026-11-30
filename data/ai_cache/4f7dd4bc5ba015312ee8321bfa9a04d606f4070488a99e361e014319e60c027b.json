@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4f7dd4bc5ba015312ee8321bfa9a04d606f4070488a99e361e014319e60c027b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Master Bolt' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Zander hurls it. Lightning settles the argument.\n2. Ends arguments. Usually with a loud bang.\n3. A hurled bolt. Disagreement resolved by thunder.\n4. Thrown by Zander. A very final word indeed.\n5. The lightning bolt that ends arguments.\n6. Hurl lightning. No debate required afterwards.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 155,
+      "completion_tokens_details": {
+        "reasoning_tokens": 141
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 288
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "42332805b1600ecb4ec6f5ae363b2c705943e2e11e790085bea0080b12e72df8",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:40:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c0f7a0967736f894:1627 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "medium"
+  },
+  "response": {
+    "text": "10 1 0 40 92 2.0 0 0 85 32 0\n40 1 0 216 148 2.0 180 0 85 32 0\n70 1 0 40 96 2.0 0 0 85 32 0\n100 1 0 216 144 2.0 180 0 85 32 0\n130 1 0 40 92 2.0 0 0 85 32 0\n160 1 0 216 148 2.7 180 0 65 32 0\n188 1 0 40 96 2.7 0 0 65 32 0\n216 1 0 216 144 2.7 180 0 65 32 0\n241 1 0 40 92 2.7 0 0 65 32 0\n266 1 0 216 148 2.7 180 0 65 32 0\n296 1 0 40 96 3.4 0 0 50 32 0\n316 1 0 216 144 3.4 180 0 50 32 0\n336 1 0 40 92 3.4 0 0 50 32 0\n356 1 0 216 148 3.4 180 0 50 32 0\n376 1 0 40 96 3.4 0 0 50 32 0\n436 2 20 128 62 2.0 90 0 70 16 0",
+    "usage": {
+      "completion_tokens": 7561,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7169
+      },
+      "prompt_tokens": 473,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 8034
+    }
+  }
+}

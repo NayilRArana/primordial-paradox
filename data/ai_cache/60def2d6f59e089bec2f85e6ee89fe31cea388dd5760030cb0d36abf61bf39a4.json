@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "60def2d6f59e089bec2f85e6ee89fe31cea388dd5760030cb0d36abf61bf39a4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a49b7ec102ae115a:1563 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * PCSO at the bus stop. / * Wants someone else sent. / * Fears your right hand.\n2. * A PCSO checks his radio. / * Wants backup to arrive. / * Fears eye contact now.\n3. * The PCSO takes one step back. / * Wants this shift to end. / * Fears loud quiet streets.\n4. * PCSO by the closed shops. / * Wants the killer caught. / * Fears being left alone.\n5. * A PCSO holds his notebook. / * Wants to look very brave. / * Fears you a great deal.",
+    "usage": {
+      "completion_tokens": 289,
+      "completion_tokens_details": {
+        "reasoning_tokens": 146
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 703
+    }
+  }
+}

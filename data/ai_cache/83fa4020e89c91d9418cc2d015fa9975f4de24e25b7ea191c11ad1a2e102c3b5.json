@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "83fa4020e89c91d9418cc2d015fa9975f4de24e25b7ea191c11ad1a2e102c3b5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "## Tools\n\nPython is tooling only. It covers data gates, art and music pipelines, the test suite and the build scripts.\n\nThe game itself is GML plus JSON data in `data/`. The file `tools/sync_data.py` mirrors that data into the game's datafiles folder.\n\n",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "## Tools\n\nPython is for tooling only. It covers data gates, art and music pipelines, the test suite, and the build scripts.\n\nThe game itself uses GML plus JSON data in `data/`. The file `tools/sync_data.py` mirrors that data into the game's datafiles folder.",
+    "usage": {
+      "completion_tokens": 301,
+      "completion_tokens_details": {
+        "reasoning_tokens": 230
+      },
+      "prompt_tokens": 249,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 550
+    }
+  }
+}

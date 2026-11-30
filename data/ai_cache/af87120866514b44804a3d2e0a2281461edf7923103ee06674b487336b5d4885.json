@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "af87120866514b44804a3d2e0a2281461edf7923103ee06674b487336b5d4885",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:22c69aa9e593acbb:1557 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A quay warden, shaking / * He wants to slip away / * He fears your cold stare\n2. * Warden eyes the quiet quay / * He wants home, now / * He fears your known crimes\n3. * Tablet held like a shield / * He wants a clean escape / * He fears dying on duty\n4. * He backs off by the rail / * He wants you gone fast / * He fears town goes silent\n5. * Warden counts to ten, low / * He wants a way back home / * He fears your reputation",
+    "usage": {
+      "completion_tokens": 581,
+      "completion_tokens_details": {
+        "reasoning_tokens": 453
+      },
+      "prompt_tokens": 403,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 984
+    }
+  }
+}

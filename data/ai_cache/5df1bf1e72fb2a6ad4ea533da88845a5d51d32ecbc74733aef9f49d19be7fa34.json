@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5df1bf1e72fb2a6ad4ea533da88845a5d51d32ecbc74733aef9f49d19be7fa34",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:14ffa62bc96a4d31:1082 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 blocks the gate for a first-meeting battle and Highfield is Southampton-specific\n2. 1 names Soton directly and library fines is a dry student fear\n3. 3 saved seats and group projects are specific, but waits is less confrontational\nBEST: 4",
+    "usage": {
+      "completion_tokens": 503,
+      "completion_tokens_details": {
+        "reasoning_tokens": 433
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 793
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4329619880db39c438d131876a308bf533aca3ac200b51a8ad067de3e4c7b597",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e97d4af8a799d8a3:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 full sentences, dry grout joke, wary and specific\n2. 6 specific shift and grout details, but fragments\n3. 4 heard about scraps and tiles, but fragmented and generic\nBEST: 3",
+    "usage": {
+      "completion_tokens": 461,
+      "completion_tokens_details": {
+        "reasoning_tokens": 401
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 769
+    }
+  }
+}

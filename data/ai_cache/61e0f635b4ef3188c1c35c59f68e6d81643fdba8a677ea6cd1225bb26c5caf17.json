@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "61e0f635b4ef3188c1c35c59f68e6d81643fdba8a677ea6cd1225bb26c5caf17",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Bag of Chips' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Eaten standing up. Very efficient.\n2. Vinegar stings. HP goes up anyway.\n3. Salt and vinegar. Pain briefly replaced.\n4. Hot chips eaten fast. Stops the shouting too.\n5. Salt, vinegar, and one eye on the sky.\n6. Grease on fingertips. Morale restored.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 181,
+      "completion_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "prompt_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 312
+    }
+  }
+}

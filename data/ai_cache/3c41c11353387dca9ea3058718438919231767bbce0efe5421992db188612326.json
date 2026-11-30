@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3c41c11353387dca9ea3058718438919231767bbce0efe5421992db188612326",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_hen_do__k1] * You ask for pics / * Bride answers short / * L plate blocks lens\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * You ask for pics 2. * You ask for cake. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 298,
+      "completion_tokens_details": {
+        "reasoning_tokens": 284
+      },
+      "prompt_tokens": 125,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 423
+    }
+  }
+}

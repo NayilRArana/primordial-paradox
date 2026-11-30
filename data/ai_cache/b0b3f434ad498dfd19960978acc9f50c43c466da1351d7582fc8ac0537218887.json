@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b0b3f434ad498dfd19960978acc9f50c43c466da1351d7582fc8ac0537218887",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:06Z",
+  "request": {
+    "image_bytes": 1216,
+    "image_sha256": "77f30fc97ec6338108a4c2f9ae1baf4d5ff0f5e042cad1771db7f694e8df8818",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ac9474d23530535a:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 5\nOUTLINE: 4\nANIMATION_POTENTIAL: 2\nFIX 1: The legs and black shoes on all eight figures are identical solid blocks with no step offset so move the left shoe one pixel up and one pixel left on figures 2 and 6 and move the right shoe one pixel up and one pixel right on figures 4 and 8 using the background grey pixel as a gap between the legs\nFIX 2: The crossed arms on every figure show the same white horizontal stripe merging with the blue jumper so change the centre white pixels on the arms of figures 3, 5 and 7 to skin tone pixels and shift the lower arm down one pixel on alternating figures to create a visible walk swing\nFIX 3: The black eyes and mouth on the faces of figures 2, 4, 6 and 8 sit directly under the black hat band and merge into one black blob so insert one row of skin tone pixels between hat band and eyes and widen the mouth to two pixels using the darkest NES skin shade",
+    "usage": {
+      "completion_tokens": 1041,
+      "completion_tokens_details": {
+        "reasoning_tokens": 795
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1506
+    }
+  }
+}

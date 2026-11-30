@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "027ab831514ffcc576cf7158e4dd926ca6850de31411e0fe7df34f1c4499e500",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:42Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1f8e786916ec384a:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: A the 2 pixel bright orange fringe around the left edge of his hair and around the Greggs bag in his right hand glows against the dark blue backdrop, replace it with 1 pixel dark brown outline and make the top edge of the bag pale cream with a 1 pixel dark brown border\nFIX 2: B the grey bag at his right hip is one flat mass merging into his blue jacket sleeve with no separation, add a 1 pixel dark outline down the centre of the bag and a 2 pixel white strip on its upper half and shrink the bottom of the bag by 2 pixels so his white fingers show below it\nFIX 3: C the scattered white pixels across the top 2 rows of his hair and across his teal jacket chest read as noise at this scale, replace them with the solid brown hair colour and solid teal jacket colour and add 1 pixel dark outline around the grey item in his right arm to separate it from the jacket",
+    "usage": {
+      "completion_tokens": 2632,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2382
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3183
+    }
+  }
+}

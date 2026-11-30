@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b48f8a0f540bf244004279820a28ec90530c5097194729ab6997a32f5eeb1311",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a8c22c567b94eb92:1070 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 spare fits win_spare and quiet queue is specific\n2. 1 dry gull detail fits Southampton chip shop\n3. 4 dry bit is British and specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 442,
+      "completion_tokens_details": {
+        "reasoning_tokens": 389
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 745
+    }
+  }
+}

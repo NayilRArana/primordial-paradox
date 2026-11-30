@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fa2aed30bff431b8f3650c15de36bf3735b0febbeb97f0ca82a9bf50d73fa6a9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_soton_student] * You ask about lectures. / * He sighs at attendance. / * Mum pays for oat lattes.\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * Mum pays for oat lattes. 2. * Mum funds his oat lattes. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 369,
+      "completion_tokens_details": {
+        "reasoning_tokens": 355
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 502
+    }
+  }
+}

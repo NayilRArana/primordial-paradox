@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d18f012d81db3444dc245d0bb354d48070b0aa76eb513ab23e608a0d9b1ab2a7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_saints_fan__k1] * Easy now, soft boots / * He guards his chips flat / * His flask taps his scarf\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * He guards his chips flat 2. * He guards his chips. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 261
+      },
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 408
+    }
+  }
+}

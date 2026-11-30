@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "79a16fcf30a911e3e99e378565ebb488e9dc6c723833d12a23147031435b9897",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:16Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "a456b5bbc340281ac5b122c946b43a1d3f64ff8f9f15ce9307d4daf4efbe83df",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6ff59d51b1cc4c09:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: In the top black dialogue box wrap the clipped line after the word to and add a second 8x8 text row 16 pixels below it instead of leaving the sentence unfinished on one line\nFIX 2: Move the white 9 1 FROZEN text off the grey pavement tiles and place it on black in one row below the MERCY bar inside the WI Lady stats box\nFIX 3: Shift the WI Lady sprite 24 pixels to the left so the black WI Lady stats box stops covering the right side of her grey cardigan and orange top and fill the large empty black box at the bottom with battle menu text",
+    "usage": {
+      "completion_tokens": 1341,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1163
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2451
+    }
+  }
+}

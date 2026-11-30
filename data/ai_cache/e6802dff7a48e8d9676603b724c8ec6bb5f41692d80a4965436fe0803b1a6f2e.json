@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e6802dff7a48e8d9676603b724c8ec6bb5f41692d80a4965436fe0803b1a6f2e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:48Z",
+  "request": {
+    "image_bytes": 1222,
+    "image_sha256": "20cc8044efeeb7fc8ab4aa89b8e8a5a3dd36287fe744041a1b48da0b06d8ca06",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8e238f98328f6721:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: In frames 5 to 7 the side profile still uses a centred yellow mouth block and a square front facing eye inside the red hair mass, replace those pixels with a single eye pixel at the front edge of the hair and a small nose pixel below it towards the right edge\nFIX 2: In frames 1 and 2 the red hair pixels connect directly to the red torso pixels with no neck row, recolour the two torso pixels directly below the yellow jaw in frame 1 and frame 2 to the dark blue third colour so head and body read as separate tiles\nFIX 3: In frame 1 the two orange yellow leg columns touch in the centre and have no transparent gap, remove the centre pixel column between the legs in the bottom two rows of frame 1 and frame 2 and leave transparency there",
+    "usage": {
+      "completion_tokens": 1064,
+      "completion_tokens_details": {
+        "reasoning_tokens": 845
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1529
+    }
+  }
+}

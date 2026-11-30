@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0a43537e576e9c1867a48d8c19ff4c842ac95c95e19b7648e6c4a217c892f449",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:07278cb5b2749ab9:556 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Press play. Enemy joins the chorus.\n2. Loud shanties. Foes sing along.\n3. Volume three. Now stuck in heads.\n4. Play it. Enemy cannot resist singing.\n5. Shanty CD. Earworm guaranteed.",
+    "usage": {
+      "completion_tokens": 227,
+      "completion_tokens_details": {
+        "reasoning_tokens": 166
+      },
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 374
+    }
+  }
+}

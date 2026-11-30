@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e5c90f1eab18a089d22a7282f8e40f2922c65315af9e2a93a10b98bd9c3288e4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:46fc51a33378d549:1061 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 best habit and situation match\n2. 4 clean nervous habit\n3. 1 good tote shield\nBEST: 3",
+    "usage": {
+      "completion_tokens": 388,
+      "completion_tokens_details": {
+        "reasoning_tokens": 348
+      },
+      "prompt_tokens": 278,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 666
+    }
+  }
+}

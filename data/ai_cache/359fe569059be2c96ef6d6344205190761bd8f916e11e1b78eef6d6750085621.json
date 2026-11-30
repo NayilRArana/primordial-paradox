@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "359fe569059be2c96ef6d6344205190761bd8f916e11e1b78eef6d6750085621",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ebcdd314edbd762c:1104 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 edges sideways, town shutting down\n2. 5 counting panic, silence\n3. 4 avoids eyes, Southampton quiet\nBEST: 1",
+    "usage": {
+      "completion_tokens": 594,
+      "completion_tokens_details": {
+        "reasoning_tokens": 550
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 894
+    }
+  }
+}

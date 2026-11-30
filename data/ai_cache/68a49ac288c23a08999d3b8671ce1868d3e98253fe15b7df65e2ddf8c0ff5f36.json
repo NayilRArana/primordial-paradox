@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "68a49ac288c23a08999d3b8671ce1868d3e98253fe15b7df65e2ddf8c0ff5f36",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "For example, run `python tools/gen_percy_patterns.py`, then run `python tools/sync_data.py`.\n\nRun `python -m pytest tests -q` for the suite. Or run `python tools/run_tests.py` to use Pine.\n\n",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "For example, run `python tools/gen_percy_patterns.py`, then run `python tools/sync_data.py`.\n\nRun `python -m pytest tests -q` for the suite. Or run `python tools/run_tests.py` to use Pine.",
+    "usage": {
+      "completion_tokens": 91,
+      "completion_tokens_details": {
+        "reasoning_tokens": 32
+      },
+      "prompt_tokens": 239,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 330
+    }
+  }
+}

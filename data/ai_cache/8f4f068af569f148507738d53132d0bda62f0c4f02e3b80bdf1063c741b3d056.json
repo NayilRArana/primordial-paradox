@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8f4f068af569f148507738d53132d0bda62f0c4f02e3b80bdf1063c741b3d056",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:36Z",
+  "request": {
+    "image_bytes": 23050,
+    "image_sha256": "b3dbe73b896060e02f8e19f011a3d7898784ed00003e69e49d4a77aa777fe6a1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6f3761c1038e79a0:1373 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the HEAT lettering at the top right of the blue roof down 8 pixels and left 24 pixels so all four letters sit fully inside the blue tiles instead of being cut by the top edge of the screen\nFIX 2: Replace the 8 pixel high strip of cropped building roofs visible below the black dialogue box with the same grey paving tiles used above it so the bottom of the play area is not sliced mid tile\nFIX 3: Move the half visible dark blue character at the extreme left edge midway down the screen 16 pixels to the right so the full sprite is visible instead of being sliced by the left border",
+    "usage": {
+      "completion_tokens": 1229,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1052
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2340
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c4776498de71ca5fa15e55c88ffcff2976b48bb2ac05cee548a372643239a602",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:49Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:20b0e0e646e90532:1479 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You ask for snaps. / * Bride steps back wary. / * She heard about fists.\n2. * You ask for photos. / * Bride holds L plate up. / * She heard you scrapped.\n3. * You ask for pictures. / * Bride fears your fists. / * Sash squad shuffles back.\n4. * You mention the fights. / * Bride hugs her camera. / * She will not pose now.\n5. * You ask for a snap. / * Bride eyes the pier road. / * News of fists got round.",
+    "usage": {
+      "completion_tokens": 558,
+      "completion_tokens_details": {
+        "reasoning_tokens": 427
+      },
+      "prompt_tokens": 382,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 940
+    }
+  }
+}

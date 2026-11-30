@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4a9d2b2629794c77ffc3744cbfb6fccb06cd25b72bb0125b963b789d41038e2f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f538ec3b73262d4e:1125 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 coughs to hide fear\n2. 2 dry joke under pressure\n3. 6 laser and body count\nBEST: 4",
+    "usage": {
+      "completion_tokens": 415,
+      "completion_tokens_details": {
+        "reasoning_tokens": 373
+      },
+      "prompt_tokens": 319,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 734
+    }
+  }
+}

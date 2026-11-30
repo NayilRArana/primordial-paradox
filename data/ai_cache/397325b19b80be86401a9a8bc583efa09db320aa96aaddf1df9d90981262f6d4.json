@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "397325b19b80be86401a9a8bc583efa09db320aa96aaddf1df9d90981262f6d4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b10457bb696e6ec3:1145 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 tea and bin cover, dry and complete\n2. 1 Strava and silent bell, very cyclist\n3. 4 bike hug and cafe, specific and complete\nBEST: 5",
+    "usage": {
+      "completion_tokens": 640,
+      "completion_tokens_details": {
+        "reasoning_tokens": 587
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 954
+    }
+  }
+}

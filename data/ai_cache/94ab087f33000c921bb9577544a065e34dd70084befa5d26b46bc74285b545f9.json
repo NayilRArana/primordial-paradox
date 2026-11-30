@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "94ab087f33000c921bb9577544a065e34dd70084befa5d26b46bc74285b545f9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:49Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:120ea8fb3164ba44:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A left sprite the solid grey band across the upper face hides the eyes and mouth at NES size so replace the centre grey pixels between the eyes with white face pixels and keep only 1 dark brown pixel for each eye\nFIX 2: B centre sprite the small light grey shape protruding from the lower left side of the white body under the left wing reads as a stray foot so delete those grey pixels and fill that body edge with white pixels bordered by 1 brown outline pixel\nFIX 3: C right sprite the pale beak in the centre of the grey facial ring has no separation from the white chin so recolour the lowest 3 beak pixels to the brown outline colour to give the mouth a readable edge",
+    "usage": {
+      "completion_tokens": 3102,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2904
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3654
+    }
+  }
+}

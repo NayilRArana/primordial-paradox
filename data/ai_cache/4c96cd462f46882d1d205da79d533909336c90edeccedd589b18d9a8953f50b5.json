@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4c96cd462f46882d1d205da79d533909336c90edeccedd589b18d9a8953f50b5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4734b4fb7bb5fe0e:1607 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Inspector in grey mac. / * Wants talk. No trouble. / * Fears more sore faces.\n2. * He heard about the scrap. / * He wants names. Today. / * He fears tea gone cold.\n3. * Copper on wet beat. / * He wants quiet streets. / * He fears hard fists.\n4. * Inspector with thick file. / * He wants the truth. / * He fears a punch up.\n5. * Plain coat. Sharp eyes. / * Wants you down town. / * Fears mess and noise.",
+    "usage": {
+      "completion_tokens": 552,
+      "completion_tokens_details": {
+        "reasoning_tokens": 422
+      },
+      "prompt_tokens": 422,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 974
+    }
+  }
+}

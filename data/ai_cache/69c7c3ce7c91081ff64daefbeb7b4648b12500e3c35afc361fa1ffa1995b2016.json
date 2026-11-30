@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "69c7c3ce7c91081ff64daefbeb7b4648b12500e3c35afc361fa1ffa1995b2016",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:30178a25b95cdd0c:1584 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He works the big crane. / * He wants to climb down. / * He fears your cold stare.\n2. * He runs the harbour crane. / * He wants shore leave now. / * He fears you watch him.\n3. * He lifts crates all day. / * He wants to slip away. / * He fears your footsteps.\n4. * He sits high in the cab. / * He wants the ladder down. / * He fears the quiet docks.\n5. * He steers the big hook. / * He wants to go home. / * He fears your long silence.",
+    "usage": {
+      "completion_tokens": 403,
+      "completion_tokens_details": {
+        "reasoning_tokens": 267
+      },
+      "prompt_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 819
+    }
+  }
+}

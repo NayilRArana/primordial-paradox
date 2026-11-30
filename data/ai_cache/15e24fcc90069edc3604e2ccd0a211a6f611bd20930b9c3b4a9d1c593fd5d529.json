@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "15e24fcc90069edc3604e2ccd0a211a6f611bd20930b9c3b4a9d1c593fd5d529",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:38Z",
+  "request": {
+    "image_bytes": 4641,
+    "image_sha256": "fb66bf32a05ab7447f5f36cf4ec2f4530053b02bd4774689cfa50c6e3fe15399",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:35e706967e423ef5:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: A left hand clipboard on viewer right is a solid pale grey rectangle that hides his forearm and hand so recolour its outer 2 pixel border to the dark brown outline colour and shrink its width by 3 pixels to reveal 3 pixels of tan hand skin at its top edge\nFIX 2: B right hand mug on viewer left is off white and merges with his off white vest cuff so add a 1 pixel transparent gap between mug and cuff and add 2 pixels of dark outline at the mug handle on its upper side and change the mug body to NES pale yellow to separate it from the vest\nFIX 3: C left hand paper stack on viewer right is peach beige and merges straight into the yellow vest with no hand visible so move the stack 2 pixels outward to the right add a 1 pixel dark brown outline column between stack and vest and paint the lowest 2 pixels of the stack skin tan to show his fingers",
+    "usage": {
+      "completion_tokens": 2748,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2507
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3299
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "eb7750711099f5976825ff1dfe624018235e1af5c3c355360c1259b8c05554b4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:49Z",
+  "request": {
+    "image_bytes": 22150,
+    "image_sha256": "a9cf0903a78886976ea33a6dbbdb0428e3de5f3d5b4b8486c2e64be64fab9714",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:71c1b375965a7079:851 chars>"
+  },
+  "response": {
+    "text": "1. A top-down overworld pier scene with two blue player sprites on a red and gold bridge over blue water, a turquoise slime enemy near bins, and MERCY and HEAT meters at the top right.\n2. The black WIND label clips over the right water and bridge edge and sits too low; move it one tile up and align its left edge with the path.\n3. MERCY and HEAT white text has poor contrast on the grey brick wall and the meter bars are hard to read; add a black outline or put them in a solid black box.\n4. Stray cropped letters are visible down the far left and right screen edges; hide off-screen dialogue or text so only the intended UI shows.\n5. The huge flat blue water on both sides is empty and the dithered blue speckles clash with the bright blue player sprites; add foam or darker outlines to the players and vary the water with a few wave tiles.",
+    "usage": {
+      "completion_tokens": 334,
+      "completion_tokens_details": {
+        "reasoning_tokens": 133
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1308
+    }
+  }
+}

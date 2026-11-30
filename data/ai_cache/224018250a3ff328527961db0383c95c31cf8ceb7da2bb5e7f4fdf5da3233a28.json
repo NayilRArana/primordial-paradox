@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "224018250a3ff328527961db0383c95c31cf8ceb7da2bb5e7f4fdf5da3233a28",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3a493ebb0c1457af:1085 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 taps wood twice, dry British nerves\n2. 2 whistles too loud, clear scared habit\n3. 5 grips rung tight, ladder-specific and frightened\nBEST: 3",
+    "usage": {
+      "completion_tokens": 387,
+      "completion_tokens_details": {
+        "reasoning_tokens": 334
+      },
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 694
+    }
+  }
+}

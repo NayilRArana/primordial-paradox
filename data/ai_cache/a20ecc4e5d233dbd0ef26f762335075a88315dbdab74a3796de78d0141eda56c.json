@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a20ecc4e5d233dbd0ef26f762335075a88315dbdab74a3796de78d0141eda56c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1b3a99845d6e6a12:1557 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Inspector in damp mac. / * He wants your statement. / * He fears paperwork pile.\n2. * Plainclothes bloke, tired. / * He seeks a confession. / * He fears a silent suspect.\n3. * Goddard Park bench sitter. / * He wants tea and answers. / * He fears cold chips.\n4. * Civic Centre man, bored. / * He wants your full story. / * He fears wasps at lunch.\n5. * Dockside inspector, pale. / * He wants a tidy alibi. / * He fears loose paperwork.",
+    "usage": {
+      "completion_tokens": 969,
+      "completion_tokens_details": {
+        "reasoning_tokens": 835
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1383
+    }
+  }
+}

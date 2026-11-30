@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "88ac2fe3e37d0d22343cd2ecde89572e03765cd8e933699da967c1de249123b1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:22Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7a0a0114de6971e3:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: B: replace the pale pink pixels inside the front and rear wheel discs with the dark blue backdrop colour and keep only the brown tyre ring and a single grey hub pixel per wheel\nFIX 2: A: remove the white pixels on the top tube of the bike frame that touch the dark blue backdrop and replace the top row with 1 px dark brown outline pixels from the handlebar to the seat post\nFIX 3: C: add two 1 px black eye pixels and a 1 px dark mouth pixel to the grey face area below the yellow helmet and change the grey pixels directly under the chin to yellow jacket colour to stop face and torso merging",
+    "usage": {
+      "completion_tokens": 2238,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2053
+      },
+      "prompt_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2788
+    }
+  }
+}

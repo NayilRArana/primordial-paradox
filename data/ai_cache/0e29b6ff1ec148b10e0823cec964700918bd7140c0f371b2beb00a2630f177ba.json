@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0e29b6ff1ec148b10e0823cec964700918bd7140c0f371b2beb00a2630f177ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ce763d659d69c7f7:1147 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 specific to Highfield and heard your name matches the situation\n2. 6 wary stillness and fears another scuffle after fights in town\n3. 5 keeps distance and fears being next after others beaten up\nBEST: 3",
+    "usage": {
+      "completion_tokens": 601,
+      "completion_tokens_details": {
+        "reasoning_tokens": 539
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 906
+    }
+  }
+}

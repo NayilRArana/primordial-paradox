@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8ac32ad1943cf4c4d80d070cd23efb06dd89cda232f38badfcd1748defb8806f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2581a278964fa7ec:1115 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 best whistle habit\n2. 2 nervous laugh\n3. 1 truncheon specific\nBEST: 3",
+    "usage": {
+      "completion_tokens": 329,
+      "completion_tokens_details": {
+        "reasoning_tokens": 291
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 637
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "823060e5d9168223f2c7914e980b9e2ac25d7492fede4ba6cd0ccc456a5e07db",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:30Z",
+  "request": {
+    "image_bytes": 18024,
+    "image_sha256": "2653f6601c2dd55f718b952c9121bff51e8f5a5512cea825fb45acff934489bc",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:770a1a9e9098304a:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 4\nCOMPOSITION: 2\nFIX 1: Move the 9 AFRAID text on the pale grey quay bricks in the centre right of the battle strip onto a solid black rectangle 8 pixels high directly below the WI Lady HP box and redraw the white pixels with a 1 pixel black outline so every letter separates from the brick lines\nFIX 2: Recolour the blue ZANDER sprite in the bottom left box by replacing its bright cyan highlight pixels with the dark blue NES palette colour used for its legs and keep only three sprite colours plus a black outline so it reads as one limited palette sprite instead of a glowing modern icon\nFIX 3: Delete the large empty black rectangle occupying the bottom quarter of the screen and reduce the top WI Lady cannot attack box by 32 pixels in height then align both green borders to an 8 pixel grid giving the WI Lady sprite and the beige building at least 64 pixels of vertical battle space",
+    "usage": {
+      "completion_tokens": 1225,
+      "completion_tokens_details": {
+        "reasoning_tokens": 994
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2336
+    }
+  }
+}

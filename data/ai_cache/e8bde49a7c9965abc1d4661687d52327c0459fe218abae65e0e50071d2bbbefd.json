@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e8bde49a7c9965abc1d4661687d52327c0459fe218abae65e0e50071d2bbbefd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:85ae14e7a5c7c6e9:1540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A riot cop steps out. / * He wants you back. / * He fears a thrown bottle.\n2. * Shields line the road. / * He wants the crowd still. / * He fears push and shove.\n3. * New cop blocks the lane. / * He wants space to work. / * He fears a late order.\n4. * A tired cop holds rank. / * He wants curfew kept. / * He fears loud lads.\n5. * A quiet cop lifts shield. / * He wants calm, not trouble. / * He fears cold tea break.",
+    "usage": {
+      "completion_tokens": 491,
+      "completion_tokens_details": {
+        "reasoning_tokens": 357
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 893
+    }
+  }
+}

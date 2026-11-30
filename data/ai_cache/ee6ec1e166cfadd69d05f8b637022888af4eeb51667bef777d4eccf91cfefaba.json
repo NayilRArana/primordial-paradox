@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ee6ec1e166cfadd69d05f8b637022888af4eeb51667bef777d4eccf91cfefaba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Brick (attack). Current description: Red. Heavy. From the halls car park.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Red brick nicked from the car park.\n2. Heavy, loyal and faintly damp.\n3. Architecture, now available as weaponry.\n4. Do not throw at the tour guide.",
+    "usage": {
+      "completion_tokens": 339,
+      "completion_tokens_details": {
+        "reasoning_tokens": 289
+      },
+      "prompt_tokens": 112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 451
+    }
+  }
+}

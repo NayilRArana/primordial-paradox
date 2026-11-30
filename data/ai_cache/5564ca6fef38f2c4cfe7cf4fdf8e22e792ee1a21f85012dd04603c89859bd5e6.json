@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5564ca6fef38f2c4cfe7cf4fdf8e22e792ee1a21f85012dd04603c89859bd5e6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:89c7ba0849d17f04:1115 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 laughs too loud to hide fear\n2. 3 hums while staring at mud, very mudlark\n3. 4 thin smile masks fear\nBEST: 2",
+    "usage": {
+      "completion_tokens": 548,
+      "completion_tokens_details": {
+        "reasoning_tokens": 498
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 863
+    }
+  }
+}

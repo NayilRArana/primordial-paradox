@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d2a3910fedc7d0e13c38fb10cb64ecb10f9ca273f3fe1db5ac6074688bd13b38",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b975a4bc97fcd61c:1599 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A dog and his handler. / * He wants calm streets. / * He fears scrappy fights.\n2. * A police dog at work. / * He wants no more scraps. / * He heard you started some.\n3. * A handler with his dog. / * He wants a quiet night. / * He fears another scrap.\n4. * A dog on a tight lead. / * He wants this settled. / * He heard about the quay.\n5. * A dog and his handler. / * He wants folks left be. / * He fears your fists.",
+    "usage": {
+      "completion_tokens": 678,
+      "completion_tokens_details": {
+        "reasoning_tokens": 544
+      },
+      "prompt_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1096
+    }
+  }
+}

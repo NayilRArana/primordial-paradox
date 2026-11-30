@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f34d0b1c0bbbe80fec40ace6587d284f804cbe6edaa84cf221aafc66c5e0fec1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:34Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:93ed12e97a60cf36:1408 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 6\nSILHOUETTE: 6\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: A: replace the beige pixels on both lower legs below the teal blazer hem with the grey trouser colour used on B and C, and keep a 1 pixel dark gap between the legs, so A no longer reads as having bare skin coloured shorts matching the beige bag in the right hand\nFIX 2: B: add facial features to the blank beige face on B by placing two 1 pixel dark eyes 4 pixels apart and a 2 pixel dark mouth centred below them, because B currently has no eyes or mouth at all unlike A and C\nFIX 3: C: add a 1 pixel darkest outline colour around the brown shoes at the bottom of C and along the top edge of the brown hair where it meets the dark blue backdrop, because those brown areas currently merge into the backdrop and lose the feet and head silhouette",
+    "usage": {
+      "completion_tokens": 2817,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2593
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3369
+    }
+  }
+}

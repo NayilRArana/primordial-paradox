@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "33f8d3588da076bb3648cdd2cfc9091ebcd31d0951b101b1ab44833957e82331",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f4d369f942f116e6:1573 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He sees your face. / * He steps back slowly. / * Boots scrape. Quiet now.\n2. * He raises both hands. / * He says nothing at all. / * Then he backs away.\n3. * The laser drifts off you. / * He turns. He must go. / * His radio stays silent.\n4. * He checks for gaps. / * He swallows. Hard. / * Southampton goes quiet.\n5. * He grips the rifle tight. / * He will not look at you. / * He edges to the cordon.",
+    "usage": {
+      "completion_tokens": 630,
+      "completion_tokens_details": {
+        "reasoning_tokens": 501
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1043
+    }
+  }
+}

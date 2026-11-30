@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "10ca60c7a8caa3870a25c22e95b6a7599a9c02ff4eeabecf366b71595e603931",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9a3812c549fa2d53:1241 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He drops the tea. / * Tiles stay wonky.\n2. * He sighs at 6am. / * Tea goes cold.\n3. * He nods off mid job. / * Grout holds firm.\n4. * He still wants 6am. / * Cup rolls away.\n5. * He misses his tea. / * Tiles crack on.",
+    "usage": {
+      "completion_tokens": 312,
+      "completion_tokens_details": {
+        "reasoning_tokens": 224
+      },
+      "prompt_tokens": 325,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 637
+    }
+  }
+}

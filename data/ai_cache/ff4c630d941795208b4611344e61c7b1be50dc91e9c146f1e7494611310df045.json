@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ff4c630d941795208b4611344e61c7b1be50dc91e9c146f1e7494611310df045",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:56Z",
+  "request": {
+    "image_bytes": 5053,
+    "image_sha256": "4c35c19b4d4b29e4fa1a71645ddc86f377ec4f52dcc2ec5e1eca5632167fa439",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8f01d17a9b1deb73:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 7\nSILHOUETTE: 8\nOUTLINE: 6\nANIMATION_POTENTIAL: 7\nFIX 1: A: Replace the vertical pink block down the centre of A's chest and belly between the grey vest edges with white shirt pixels and a two pixel dark outline down the centre, reserving pink for the face and both hands only.\nFIX 2: B: Replace the bright green waistcoat pixels on B's torso with the muted grey brown used on C's vest and darken the three centre buttons to the trouser brown, so B stops reading as a different character against the dark blue backdrop.\nFIX 3: C: Add a one pixel dark outline around the beige mug in C's raised right hand on the left side of the sprite and separate the fingers with dark pixels, because the mug foam and hand currently merge into one pale blob at NES size.",
+    "usage": {
+      "completion_tokens": 1455,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1251
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2013
+    }
+  }
+}

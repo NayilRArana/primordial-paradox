@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8df26507fcc18da8994d5fb47a155e2a3bd4110ac39379023388c1ff3b31637f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d972853ed3d83b0c:1608 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He swallows hard and loud. / * He licks his lips dry. / * He grips his truncheon.\n2. * He laughs too loud. / * He taps his pocket. / * His hand still shakes.\n3. * He keeps his eyes low. / * He whistles in a tune. / * He misses every note.\n4. * He bites his thumbnail. / * He pretends not to mind. / * The radio crackles.\n5. * He shifts his weight. / * He smiles at the floor. / * His boots squeak.",
+    "usage": {
+      "completion_tokens": 787,
+      "completion_tokens_details": {
+        "reasoning_tokens": 656
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1196
+    }
+  }
+}

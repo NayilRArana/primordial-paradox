@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ec1ecd2a621be291155d6b5d5cce5b2c30e0efeda18921cb9fce4cd71b5fb35a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:35Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a45aa661862336d:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 4\nSILHOUETTE: 8\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: B pink face pixels on both cheeks and chin replace with one flat NES skin colour keeping only two single black eye pixels and a two pixel mouth line and delete the pink shading\nFIX 2: C teal outline pixels along the outer edge of the right leg and right shoe replace with the same single dark NES outline colour used around the cap so the cyan leg separates from the dark blue backdrop at NES scale\nFIX 3: A tan shoe ovals under both legs replace with the dark outline colour and one tracksuit shade only to remove the extra fourth colour and add one transparent pixel gap between the two shoe fronts",
+    "usage": {
+      "completion_tokens": 2750,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2574
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3302
+    }
+  }
+}

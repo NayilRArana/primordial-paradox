@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2a113ff918aae526f57b5e1b7a7f82ea883004f7953b489da79b719bd30b8545",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:02Z",
+  "request": {
+    "image_bytes": 33099,
+    "image_sha256": "9528a2b1f6c2bc6f92404bd5ac212148d21f79c0e25724f56aa452141941d23f",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist auditing the overworld tiles of a retro RPG (a harbour quay town, 2x zoom). Reply as a plain text numbered list of at most 10 lines, no markdown. Each line: location in the image, what is broken or low quality (stray tiles, split or misjoined ships, mismatched seams, flat or noisy tiles, ugly props), and severity 1 to 5 by visibility."
+  },
+  "response": {
+    "text": "1. Centre cobblestone plaza, scattered dark grey and black single tiles with no pattern, noisy stray tiles breaking the paving grid, severity 4\n2. Centre pier over the water, red and yellow checkered tiles are flat, oversized and misjoined to the grey quay edge, severity 5\n3. Bottom centre ship, hull and deck are split and mismatched with the pier above it, cabins floating on a flat brown bar, severity 5\n4. Left water, two small brown and blue barges are truncated, identical and pointed the wrong way, hulls read as flat bars, severity 4\n5. Right water, small tug ship is split into brown bar, blue bar and a tiny cabin with a cross mast, misjoined and unreadable, severity 4\n6. Bottom half water, dozens of identical light blue square ice tiles scattered randomly, flat noisy filler with white tops, severity 5\n7. Top left and top right edges, trees and foliage cut off at frame edge and repeated in a flat border, severity 3\n8. Right quay beside blue roofed building, blue container stack and orange crates are flat solid rectangles with no shading or seams, severity 4\n9. Top row shops and houses, awnings, windows and doors are repeated identically with flat colours and hard seams against the grey tiles, severity 3\n10. Quay edge along the water, lamp posts, bins and benches are tiny sparse props sitting on a black and grey strip with mismatched spacing, severity 3",
+    "usage": {
+      "completion_tokens": 428,
+      "completion_tokens_details": {
+        "reasoning_tokens": 103
+      },
+      "prompt_tokens": 1641,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2069
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2678dd85a5f01234108fdb0691dc4a72d66c6f028eab0cb66e085136991efac5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:95dd360a32fada75:1249 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * His laser dies first. / * Awkward silence follows.\n2. * Visor intact. Laser not. / * Protocol resumes anyway.\n3. * He asked you to stay put. / * He will not repeat it.\n4. * Radio still crackles. / * Nobody answers it now.\n5. * The red dot is gone. / * Tea break was cancelled.",
+    "usage": {
+      "completion_tokens": 434,
+      "completion_tokens_details": {
+        "reasoning_tokens": 344
+      },
+      "prompt_tokens": 319,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 753
+    }
+  }
+}

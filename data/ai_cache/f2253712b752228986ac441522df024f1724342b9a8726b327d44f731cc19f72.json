@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f2253712b752228986ac441522df024f1724342b9a8726b327d44f731cc19f72",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:710b66fa3ce08bc8:1100 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 Bride knows your fists / Her girls want calm cake / She fears torn white dress\n2. 4 Sash squad saw bruises / Bride wants photo peace / She fears a wet tiara\n3. 5 Bride quiets on pier / Squad wants sweet snaps / She fears scuffed heels\nBEST: 6",
+    "usage": {
+      "completion_tokens": 581,
+      "completion_tokens_details": {
+        "reasoning_tokens": 500
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 877
+    }
+  }
+}

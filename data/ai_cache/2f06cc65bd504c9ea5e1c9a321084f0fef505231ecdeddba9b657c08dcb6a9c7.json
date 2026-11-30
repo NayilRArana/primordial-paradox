@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2f06cc65bd504c9ea5e1c9a321084f0fef505231ecdeddba9b657c08dcb6a9c7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:47:50Z",
+  "request": {
+    "image_bytes": 2443,
+    "image_sha256": "3cd31ef7c414a41114ad2fd6dfa791cea581051b5af9a26cc594d77fc2731083",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5a6e082b94af6bef:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 6\nTILE_REPETITION: 3\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: Add a 2 pixel black outline around the central grey door and darken its two inner panels by one palette step so the door separates from the grey horizontal wall behind it\nFIX 2: Change the five solid black rectangles in the lower half of the left window and the five in the right window to dark grey and add one white pixel highlight to the top left of each rectangle so the items stop merging into a single black band\nFIX 3: Break the uniform horizontal planks in the bottom floor by adding vertical seam pixels every 16 pixels and a 1 pixel dark brown shadow row directly beneath the stacked boxes at bottom left, the central crate and the ladder at bottom right",
+    "usage": {
+      "completion_tokens": 1112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 918
+      },
+      "prompt_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1541
+    }
+  }
+}

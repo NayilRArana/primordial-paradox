@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bcf07bbcc2efc022269fe30adc3f87dfaa1c719bd9aad013360015e00f77dc4f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2f47c287103964e9:1048 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 specific and wary\n2. 1 push-and-fall fits\n3. 3 clean and steady\nBEST: 4",
+    "usage": {
+      "completion_tokens": 437,
+      "completion_tokens_details": {
+        "reasoning_tokens": 397
+      },
+      "prompt_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 721
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6a6a93a5b236f7b91ffb13a7929f7f7ae3e03b4cb42f8c6353b526400dac20a7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:255a37b83bbb9847:1149 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 hides fear in sip, dry pub humour\n2. 5 holds pint too tight, clean and specific\n3. 1 sips with shaking hands, matches the fear\nBEST: 4",
+    "usage": {
+      "completion_tokens": 790,
+      "completion_tokens_details": {
+        "reasoning_tokens": 736
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1098
+    }
+  }
+}

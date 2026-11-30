@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4f275bcfbe72b9360bb0ffc74dbb5dfe469a8fde13111f6e0718db8bded789ce",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6e8eb5b577b2b3a0:1565 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You step back slowly. / * He shuffles toward sea. / * The quay goes very still.\n2. * You raise one hand. / * He drops his stolen fry. / * No one on the quay speaks.\n3. * You whisper about chips. / * He eyes the exit sign. / * He will not look up.\n4. * You ask for a crumb. / * He backs to the rail. / * The gulls stop mid cry.\n5. * You say nice weather. / * He mouths not today. / * He slips toward dock nine.",
+    "usage": {
+      "completion_tokens": 855,
+      "completion_tokens_details": {
+        "reasoning_tokens": 722
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1269
+    }
+  }
+}

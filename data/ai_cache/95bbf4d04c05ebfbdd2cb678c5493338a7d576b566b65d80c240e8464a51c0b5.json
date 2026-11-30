@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "95bbf4d04c05ebfbdd2cb678c5493338a7d576b566b65d80c240e8464a51c0b5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:495f903fc556957d:533 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Bubbly lift off. Fast legs. Flat landing. Lovely.\n\nBEST: 2",
+    "usage": {
+      "completion_tokens": 211,
+      "completion_tokens_details": {
+        "reasoning_tokens": 182
+      },
+      "prompt_tokens": 155,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 366
+    }
+  }
+}

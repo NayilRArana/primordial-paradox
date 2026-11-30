@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b5599443d49720a4d54d834d6b09f1ca6dbc0ba0b94b84e43c966f646ebaf741",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:37Z",
+  "request": {
+    "image_bytes": 20643,
+    "image_sha256": "7df0c3f5fd641142171f9e0a4c244fe5ac8c6fa3829936e0a618881f07f48e93",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:34fe6ed8b2b6f07f:1368 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 5\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the white 9 AFRAID caption 8 pixels down and 16 pixels left so the WI Lady status box no longer covers its top edge and the grey pavement does not cut the letterforms\nFIX 2: Recolour the pink and purple dithered sky band in the top right behind the crane to flat dark blue NES blue and remove the pink horizontal pixels so the WI Lady grey coat separates from the backdrop\nFIX 3: Fill the black area behind the blue ZANDER sprite in the bottom left panel with dark blue and move the ZANDER label 8 pixels right so its Z no longer touches the white outer border",
+    "usage": {
+      "completion_tokens": 1597,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1416
+      },
+      "prompt_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2708
+    }
+  }
+}

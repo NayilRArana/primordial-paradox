@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7e357ce7f9939e18f09970b266647d5d2878bcd6c4c1f4e63471e9f481021a4f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_police_armed] * You ask about the laser. / * He logs it. No comment. / * He says stay where you\nWhich version of line 3 is better (funnier, in tone, not cut off)? 1. * He says stay where you 2. * Stay where you are. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Option 1 is 24 characters but trails off mid-sentence, breaking the deadpan flow established by the previous lines. Option 2 is complete at 21 characters, keeps the police officer's terse tone, and provides a natural comic beat after \"He logs it. No comment.\"\n\nBEST: 2",
+    "usage": {
+      "completion_tokens": 428,
+      "completion_tokens_details": {
+        "reasoning_tokens": 355
+      },
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 557
+    }
+  }
+}

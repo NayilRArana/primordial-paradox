@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4aa0548fbaf6d19e8551be4476a35db5f51a42a3e17ebc893d740f256dfdac8e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0d75baeb0fd1e116:1109 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 cleanest\n2. 1 quiet gulls\n3. 2 still quay\nBEST: 4",
+    "usage": {
+      "completion_tokens": 659,
+      "completion_tokens_details": {
+        "reasoning_tokens": 623
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 969
+    }
+  }
+}

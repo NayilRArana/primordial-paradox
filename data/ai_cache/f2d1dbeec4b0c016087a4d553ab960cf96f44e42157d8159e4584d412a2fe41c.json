@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f2d1dbeec4b0c016087a4d553ab960cf96f44e42157d8159e4584d412a2fe41c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:10Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9f937ece2d4c9aa5:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 7\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 5\nANIMATION_POTENTIAL: 7\nFIX 1: A the raised parking device in the character right hand is a white and pale grey rectangle that merges with the skin hand, redraw it as a 4 pixel wide dark grey rectangle with a 1 pixel white highlight on the top left corner only\nFIX 2: B the mouth on the face is a single light pixel under the nose shadow and disappears at NES scale, replace it with a 2 pixel horizontal white line 2 pixels below the eyes and keep the surrounding skin color unchanged\nFIX 3: C the cap badge and cap brim are covered by a 3 pixel brown outline that makes the badge unreadable, cut the outline around the brim to 1 pixel dark blue and leave the badge as 2 white pixels on a grey square",
+    "usage": {
+      "completion_tokens": 1107,
+      "completion_tokens_details": {
+        "reasoning_tokens": 902
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1666
+    }
+  }
+}

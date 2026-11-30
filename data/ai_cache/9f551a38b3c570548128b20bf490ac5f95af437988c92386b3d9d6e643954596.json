@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9f551a38b3c570548128b20bf490ac5f95af437988c92386b3d9d6e643954596",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Flaming Shot' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Tastes of fire. Comes back up as damage.\n2. Flammable. Technically a drink.\n3. Flaming shot. Burns you, then burns them. Standard.\n4. One brave sip. Two lots of burning. Lovely.\n5. Yeet it down. It yeets you back. Fair trade.\n6. Down it. Feel it bite. Watch them feel it too.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 2",
+    "usage": {
+      "completion_tokens": 125,
+      "completion_tokens_details": {
+        "reasoning_tokens": 111
+      },
+      "prompt_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 270
+    }
+  }
+}

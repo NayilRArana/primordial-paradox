@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f06cf3069d8d32e60293d11a3d328ce3e460ff1cf670252756ffd5a1e50403a6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6755744095ac181d:1518 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Crane op, bored in cab / * Wants chips by one / * Fears hatch gusts\n2. * Dock crane driver waits / * Wants tide call clear / * Fears cabin gulls\n3. * High cab, damp flask / * Wants shift end soon / * Fears port checks\n4. * Crane man, tea in hand / * Wants rain to stop / * Fears quota checks\n5. * Crane op, hard hat on / * Wants lunch break / * Fears paperwork pile",
+    "usage": {
+      "completion_tokens": 395,
+      "completion_tokens_details": {
+        "reasoning_tokens": 275
+      },
+      "prompt_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 793
+    }
+  }
+}

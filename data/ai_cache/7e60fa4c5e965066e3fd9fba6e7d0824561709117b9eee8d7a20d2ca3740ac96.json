@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7e60fa4c5e965066e3fd9fba6e7d0824561709117b9eee8d7a20d2ca3740ac96",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5a81353585753508:6892 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "KRONOS FIGHT DESIGN 180 HP\n\nPhase 1\n1. Pattern name SICKLE RAIN plus STAMP RAIN\n2. Shape rain in 5 columns at x 12, 40, 68, 96, 124 and mirrored columns at x 72, 100, 128, 156, 184 with safe gaps at x 58, 114, 142, 170, 198\n3. Numbers speed 2.4 plus 0.2 every 30 HP lost from 180, drops leave harvest marks and ink blots for 45 to 60 frames, standing in a blot halves heart speed from 2.0 per frame, heart hitbox shrinks from 12 to 8 pixels on kind TALK answers\n4. Telegraph white sickle outline and pen cap flash for 20 frames above each column, box edge ticks, first 90 frames of phase have no attack\n5. TALK interaction ask about Southampton rain and Town Quay, kind answer cuts fall speed 2.4 to 1.6 for 3 turns, at 33 percent MERCY columns drop from 5 to 3 every 120 frames\n6. Boss speech Harvest time Konrad\n\nPhase 2\n1. Pattern name GENERATION WALL plus HOURGLASS SPILL\n2. Shape wall with two mirrored markers at x 28 and x 112 and twin walls at y 30 and y 60, second wave drops sand bullets from x 88 and x 168 splitting into 4 grains at y 120, plus golden apples homing at speed 1.6 for 90 frames\n3. Numbers speed 3.0 rising to 3.8, sand speed 3.1, markers start at 2.0 in fair mode rising 0.3 every 10 seconds, gap width 28 centered at x 70, on blooded route both markers must survive and a marker hitting a wall takes 1 damage and speeds up, patterns stay mirrored and never overlap, centre x 128 stays clear for 45 frames each cycle\n4. Telegraph both markers glow gold and amber flash 30 frames before speed rise, mirrored line shows exact gap, spawn on beat 1 and beat 3 at 140 BPM with one beat 26 frames and one bar 103 frames\n5. TALK interaction ask who taught him to hold the sickle, naming his dad adds 25 MERCY and drops mirror speed 2.8 to 2.0, ask for a harvest year, correct memory of grandmother or seed sowing lowers sweep speed 3.0 to 2.0 for 3 turns\n6. Boss speech I am your yesterday\n\nPhase 3\n1. Pattern name ANCESTRY SPIRAL plus SICKLE STORM plus CUT THE TIDE\n2. Shape spiral one sickle bullet from x 70 y 45, 12 sickles spiralling outward, final wave 20 bullets in a full circle repeated mirrored\n3. Numbers speed 3.2 angle increases 4 degrees per frame with wobble 6, reversal every 120 frames with acceleration plus 0.02 per reversal, storm speed 2.8 for 180 frames respawning at centre every 60 frames, final wave speed 3.8 then 4.2 leaving 30 frame black trail, reap sweep speed 2.0 stepping down 40 pixels every 45 frames in phase 1 style finale\n4. Telegraph Kronos ancestor silhouette flashes behind box for 20 frames, rotating arrow marks next reversal direction, white flash and yellow spark trail 8 frames, square click 28 and noise hat 12 on spawn with squeak up 2 semitones per phase\n5. TALK interaction at 66 percent MERCY Kronos lowers sickle, patterns stop accelerating and wobble falls 3 to 0, spare only action GENEALOGY HUG for 120 frames heart cannot move, MERCY fills to 100 and Kronos walks away alive, kill path disintegrates Kronos counting as kill changing route to prison cutscene and Kronos ending\n6. Boss speech End me. Become me.\n\nScaling and fairness\n1. 0 kills speed stays 2.4 telegraph 20 frames HP 180\n2. 1 to 4 kills speed rises to 3.0 telegraph drops to 14 frames\n3. 5 or more kills speed rises to 3.8 telegraph drops to 10 frames matching police bolt speed 3.8\n4. All prompts lock to 28 columns by 3 lines\n\nMost impressive ideas ranked\n1. Both mirrored markers must survive on blooded route turning escort into bullet hell\n2. GENEALOGY HUG spare only action where heart stops and Konrad is embraced\n3. Harvest marks and ink blots blocking movement forcing route planning under rain\n\nRisks ranked\n1. Spiral reversal plus acceleration plus wobble may become unreadable at speed 3.8 for new players\n2. TALK answers via muse spark 1.3 may be slow or obscure causing MERCY stalls mid phase\n3. Phase 2 wall plus splitting sand plus homing apples together may overlap telegraphs and hide safe gaps",
+    "usage": {
+      "completion_tokens": 1375,
+      "completion_tokens_details": {
+        "reasoning_tokens": 272
+      },
+      "prompt_tokens": 1866,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 3241
+    }
+  }
+}

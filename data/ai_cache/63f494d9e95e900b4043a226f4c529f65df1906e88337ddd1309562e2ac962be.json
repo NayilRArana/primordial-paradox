@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "63f494d9e95e900b4043a226f4c529f65df1906e88337ddd1309562e2ac962be",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:10Z",
+  "request": {
+    "image_bytes": 14392,
+    "image_sha256": "44d377b5369dbcaefdb33d02fee5921502c1625874584da712a8c9b9ce9bc735",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:b0160c00dd3a28c7:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 3\nWALKABLE_CLARITY: 3\nFIX 1: Enlarge the small blue character sprite at top centre between the two bookshelf columns from about 8 pixels wide to 16 pixels wide and replace its lower blue pixels with black pixels for legs so it reads as a person not a blue ball\nFIX 2: Recolour the white rectangles on the front face of the upper brown desk in the centre to dark brown and add a 2 pixel black shadow line below the desk top edge to separate the desk from the red carpet\nFIX 3: Change the gold diamond motifs on the red carpet in the bottom left quadrant to dark red on every second tile row to break the uniform repeating diamond grid across the whole floor",
+    "usage": {
+      "completion_tokens": 1046,
+      "completion_tokens_details": {
+        "reasoning_tokens": 854
+      },
+      "prompt_tokens": 1067,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 2113
+    }
+  }
+}

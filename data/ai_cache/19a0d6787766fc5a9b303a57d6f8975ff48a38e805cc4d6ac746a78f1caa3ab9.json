@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "19a0d6787766fc5a9b303a57d6f8975ff48a38e805cc4d6ac746a78f1caa3ab9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:27:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_ped_saints_fan__k3] * He begs the bus comes / * His shoes squeak wetly / * He mouths ticket, home\nWhich version of line 1 is better (funnier, in tone, not cut off)? 1. * He begs the bus soon. 2. * He begs the bus comes Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Line 2 fits the frantic, prayer-like desperation better \u2014 begging the bus *comes* sounds like he's pleading with a god, which is funnier and more in character than the flatter \"soon.\"\n\nBEST: 2",
+    "usage": {
+      "completion_tokens": 377,
+      "completion_tokens_details": {
+        "reasoning_tokens": 318
+      },
+      "prompt_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 515
+    }
+  }
+}

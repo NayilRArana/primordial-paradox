@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2721fb6bcc1ec4ddb36f11e4cb336bf88e8237dfc1c9fbdb9201c6623953e839",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7cc94538036a6a6c:564 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. One sip and they will wobble politely.\n2. Locally brewed. Instantly unsteady.\n3. Pour generously. Apologies in advance.\n4. Apple based. Balance based. Optional.\n5. Tastes like orchard. Acts like trapdoor.",
+    "usage": {
+      "completion_tokens": 317,
+      "completion_tokens_details": {
+        "reasoning_tokens": 251
+      },
+      "prompt_tokens": 146,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 463
+    }
+  }
+}

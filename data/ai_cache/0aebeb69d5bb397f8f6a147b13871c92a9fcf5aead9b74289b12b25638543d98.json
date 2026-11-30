@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0aebeb69d5bb397f8f6a147b13871c92a9fcf5aead9b74289b12b25638543d98",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d4d08e79fc922d2:1120 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best match\n2. 3 nervous habit\n3. 2 classic nerves\nBEST: 5",
+    "usage": {
+      "completion_tokens": 485,
+      "completion_tokens_details": {
+        "reasoning_tokens": 450
+      },
+      "prompt_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 800
+    }
+  }
+}

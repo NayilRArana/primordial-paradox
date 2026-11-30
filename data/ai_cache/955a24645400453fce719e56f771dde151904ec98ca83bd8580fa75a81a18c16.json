@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "955a24645400453fce719e56f771dde151904ec98ca83bd8580fa75a81a18c16",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:44a1a12bbfc2acf0:556 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Unwrapped. Garlic helps. Dread arrives free.\n2. Stall lights on. Wrap open. Regret on hold.\n3. Warm, filling, quietly ominous. Eaten anyway.\n4. Heals HP. Judgement sits down beside you.\n5. Local pride. Mint sauce. Lovely dread follows.",
+    "usage": {
+      "completion_tokens": 311,
+      "completion_tokens_details": {
+        "reasoning_tokens": 235
+      },
+      "prompt_tokens": 144,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 455
+    }
+  }
+}

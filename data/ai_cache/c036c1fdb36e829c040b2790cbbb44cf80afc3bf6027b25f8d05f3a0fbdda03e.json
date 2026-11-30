@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c036c1fdb36e829c040b2790cbbb44cf80afc3bf6027b25f8d05f3a0fbdda03e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:00Z",
+  "request": {
+    "image_bytes": 1101,
+    "image_sha256": "96907884abd3f2e66b905b74e4b98b36fa1a4460fd72d48a43db07b399edd05b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:03a4eb6b524cb059:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 2\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: Add a 2 pixel high black neck row under the white face of figure 1 and figure 2 so the white head stops merging into the white shirt torso\nFIX 2: Move the 1 pixel black leg under the white torso of figure 6 two pixels forward and add a second offset leg three pixels back, because figures 5 and 6 currently show an identical static single leg line\nFIX 3: Replace the solid grey oval hair cap on figures 3 and 4 with a 1 pixel black centre part and a 2 pixel white highlight on the upper left, because the back view heads read as empty grey balloons",
+    "usage": {
+      "completion_tokens": 1247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1065
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1712
+    }
+  }
+}

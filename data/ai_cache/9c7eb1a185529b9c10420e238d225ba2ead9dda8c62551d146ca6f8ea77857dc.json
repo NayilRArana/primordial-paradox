@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9c7eb1a185529b9c10420e238d225ba2ead9dda8c62551d146ca6f8ea77857dc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5d4a6024fb5eb4f7:1252 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He misses the ferry / * Scarf flaps in sea wind\n2. * Chips land by the dock / * Blue scarf flutters still\n3. * His chanting stops at last / * He rests by the water\n4. * No return ticket is needed / * Chips cool on wet stone\n5. * The quay keeps his secret / * He sails no more tonight",
+    "usage": {
+      "completion_tokens": 606,
+      "completion_tokens_details": {
+        "reasoning_tokens": 515
+      },
+      "prompt_tokens": 326,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 932
+    }
+  }
+}

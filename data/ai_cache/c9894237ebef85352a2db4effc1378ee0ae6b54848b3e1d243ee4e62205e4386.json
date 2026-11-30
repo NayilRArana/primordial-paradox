@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c9894237ebef85352a2db4effc1378ee0ae6b54848b3e1d243ee4e62205e4386",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:945fc25f43c57ded:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 most specific to Southampton\n2. 3 clean and classic\n3. 2 fine\nBEST: 4",
+    "usage": {
+      "completion_tokens": 355,
+      "completion_tokens_details": {
+        "reasoning_tokens": 318
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 651
+    }
+  }
+}

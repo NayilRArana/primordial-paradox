@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "949763f74f58df48ee3967efdc43ee15cf812650fbdbdeebfe96a6edf0ee47ca",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7f30f6349d9350f8:1569 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He taps shield twice. / * He whistles a tune. / * His hand shakes a bit.\n2. * He counts to ten, twice. / * He asks about parking. / * His voice goes high.\n3. * He fixes his visor strap. / * He hums, then stops. / * He steps back an inch.\n4. * He checks his watch twice. / * He clears his throat. / * He holds shield tighter.\n5. * He asks about the weather. / * He hums off key, quiet. / * His knees knock softly.",
+    "usage": {
+      "completion_tokens": 543,
+      "completion_tokens_details": {
+        "reasoning_tokens": 410
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 947
+    }
+  }
+}

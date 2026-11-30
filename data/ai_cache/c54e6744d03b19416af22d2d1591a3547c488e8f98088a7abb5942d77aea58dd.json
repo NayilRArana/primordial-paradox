@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c54e6744d03b19416af22d2d1591a3547c488e8f98088a7abb5942d77aea58dd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fa2f94bb8354434c:2068 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Phase 1 STAMP RAIN: shape rain, five stamps start at x 10, 38, 70, 102, 130 and y 0, speed 2.4, twist is each stamp leaves an ink blot for 60 frames that slows the heart by half.\n2. Telegraph: the petty officer lifts his clipboard for 20 frames and a thin white line appears above each column.\n3. Phase 2 CUTLASS LANES: shape lanes, three cutlasses start at x 0, 46, 92 and y 20, 50, 80 moving right, speed 3.0, twist is the middle lane reverses direction every 90 frames.\n4. Telegraph: the cutlass flashes silver for 20 frames and a red arrow points along each lane.\n5. Phase 3 RUM RING: shape ring, twelve bottles start in a circle at center x 70 y 45 radius 35, speed 1.8, twist is every second bottle is fake and vanishes after 45 frames without damage.\n6. Telegraph: the rum bottle glows amber for 20 frames and a ring of white dots marks the circle before release.",
+    "usage": {
+      "completion_tokens": 520,
+      "completion_tokens_details": {
+        "reasoning_tokens": 264
+      },
+      "prompt_tokens": 556,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 1076
+    }
+  }
+}

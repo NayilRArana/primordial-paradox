@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3b6a5ae6822fb24b1fc7f0323528cd367518539b426d0f3f1cfd861e648b3d32",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:58f9ce22e4daa50a:3291 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "talk_gull__k2 | 1 | * You mention the rain. | duplicate of prior row\ntalk_deck_rat__k2 | 1 | * You try small talk. | duplicate of prior row\ntalk_deck_hound__k2 | 2 | * It sniffs you. Startled. | repetitive sniff line\nbattle_intro_gull__k2 | 3 | * It forgot your chips. | clumsy\nbattle_intro_deck_rat__k3 | 1 | * A rat offers a biscuit. | clearer",
+    "usage": {
+      "completion_tokens": 580,
+      "completion_tokens_details": {
+        "reasoning_tokens": 454
+      },
+      "prompt_tokens": 1033,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1613
+    }
+  }
+}

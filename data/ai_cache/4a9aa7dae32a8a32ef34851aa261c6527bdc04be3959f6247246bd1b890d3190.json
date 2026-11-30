@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4a9aa7dae32a8a32ef34851aa261c6527bdc04be3959f6247246bd1b890d3190",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fa907fc459cdce61:1610 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Solent student eyes you / * He wants chips in peace / * He fears another scuffle\n2. * Chips held to his chest / * He wants his meal deal / * He fears Southampton scraps\n3. * He heard about the fights / * He wants a quiet lunch / * He fears Uni of Soton lot\n4. * Student is wary of you / * He wants cheap lunch kept / * He fears Soton talk again\n5. * Lad grips chips tightly / * He wants no more fights / * He fears Soton union chats",
+    "usage": {
+      "completion_tokens": 576,
+      "completion_tokens_details": {
+        "reasoning_tokens": 450
+      },
+      "prompt_tokens": 406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 982
+    }
+  }
+}

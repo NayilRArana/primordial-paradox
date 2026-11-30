@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d6461c88e0c59ec46c18f6ec1e8ad6eafb1d8e276ff214f45dc7c3da4960b70c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:45a03abb0c516ca0:1119 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 radio and Southampton gulls, terrified and town quiet\n2. 5 fumbling keys shows slipping away in panic\n3. 4 raised hands and pier are specific, though less quiet\nBEST: 2",
+    "usage": {
+      "completion_tokens": 446,
+      "completion_tokens_details": {
+        "reasoning_tokens": 389
+      },
+      "prompt_tokens": 310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 756
+    }
+  }
+}

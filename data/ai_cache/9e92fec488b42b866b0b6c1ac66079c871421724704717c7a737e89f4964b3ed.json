@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9e92fec488b42b866b0b6c1ac66079c871421724704717c7a737e89f4964b3ed",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:02d0c90f9a5d72d9:560 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Tastes like warm pub carpet. Fixes you fast.\n2. Fizzes on opening. So do you, briefly.\n3. Cheap, cold and regrettably effective.\n4. Tastes awful. Works in seconds flat.\n5. A Southampton classic. Healing, somehow.",
+    "usage": {
+      "completion_tokens": 270,
+      "completion_tokens_details": {
+        "reasoning_tokens": 204
+      },
+      "prompt_tokens": 146,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 416
+    }
+  }
+}

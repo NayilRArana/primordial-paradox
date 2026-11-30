@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6603221137b1f3c86b9a48d32d3dba73f12910adcafc239f55e034ca9ca2a05e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:52Z",
+  "request": {
+    "image_bytes": 4906,
+    "image_sha256": "5beefcf3af1e931db55da3d9444b3065a922bb3d543a161ece0a774ff3d3254e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:80bc3964a19aa930:1443 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 5\nSILHOUETTE: 7\nOUTLINE: 6\nANIMATION_POTENTIAL: 4\nFIX 1: B face: recolour the pale grey skin pixels on the forehead and chin to NES palette light peach and keep only the two dark eye pixels, so the mouth and nose read in one colour.\nFIX 2: A paper bag in the raised right hand: recolour its orange body from skin tone to NES palette light grey and add a one pixel dark outline column between the fingers and the bag edge.\nFIX 3: C denim jacket chest and sleeves: remove the scattered one pixel light grey highlights across the torso and replace the mid blue pixels with the main jacket blue, leaving the bag as the only grey element on the left side.",
+    "usage": {
+      "completion_tokens": 1176,
+      "completion_tokens_details": {
+        "reasoning_tokens": 994
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1735
+    }
+  }
+}

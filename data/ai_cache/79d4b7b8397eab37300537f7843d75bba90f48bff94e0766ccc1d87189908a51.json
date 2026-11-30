@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "79d4b7b8397eab37300537f7843d75bba90f48bff94e0766ccc1d87189908a51",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1e580f8d44c8fc57:1223 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Queue still moves fast. / * Chips go cold now.\n2. * Fryer keeps humming low. / * Ketchup stays open.\n3. * Salt pot tips and spills. / * Till stays shut all day.\n4. * Chips land by the door. / * Radio still cheers a six.\n5. * Fryer guard duty ends. / * Rain hits the shutter.",
+    "usage": {
+      "completion_tokens": 570,
+      "completion_tokens_details": {
+        "reasoning_tokens": 479
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 872
+    }
+  }
+}

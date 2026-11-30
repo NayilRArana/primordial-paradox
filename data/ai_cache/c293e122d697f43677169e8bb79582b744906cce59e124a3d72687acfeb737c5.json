@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c293e122d697f43677169e8bb79582b744906cce59e124a3d72687acfeb737c5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:14b8ad4b1024bbc4:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 dockside, specific, complete sentences\n2. 2 dry tea and grout, complete sentences\n3. 5 tea, level tiles and wonky grout\nBEST: 4",
+    "usage": {
+      "completion_tokens": 448,
+      "completion_tokens_details": {
+        "reasoning_tokens": 395
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 748
+    }
+  }
+}

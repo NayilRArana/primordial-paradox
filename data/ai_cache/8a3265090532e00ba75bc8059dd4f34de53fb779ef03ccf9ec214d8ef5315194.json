@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8a3265090532e00ba75bc8059dd4f34de53fb779ef03ccf9ec214d8ef5315194",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c76ea28a506d2875:1213 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * You punch him once. / * His clipboard lands.\n2. * He folds like a deckchair. / * His radio squeaks.\n3. * He does not get up again. / * His whistle rolls away.\n4. * You take his hat off him. / * It rests on him.\n5. * His torch hits the curb. / * He stays quite still.",
+    "usage": {
+      "completion_tokens": 401,
+      "completion_tokens_details": {
+        "reasoning_tokens": 311
+      },
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 708
+    }
+  }
+}

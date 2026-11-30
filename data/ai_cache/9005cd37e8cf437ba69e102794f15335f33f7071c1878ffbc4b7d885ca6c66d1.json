@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9005cd37e8cf437ba69e102794f15335f33f7071c1878ffbc4b7d885ca6c66d1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c1cc0aaad0f0aea1:923 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 stalls, hugs the level tool, checks grout twice\n2. 2 watches your fists, points at tiles\n3. 1 looks nervous, offers cold tea\nBEST: 3",
+    "usage": {
+      "completion_tokens": 327,
+      "completion_tokens_details": {
+        "reasoning_tokens": 272
+      },
+      "prompt_tokens": 257,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 584
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "7427f8bf4e4e1dba0b75dac5ce5de44230778de331842034f4124834b9718c6c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:59Z",
+  "request": {
+    "image_bytes": 20908,
+    "image_sha256": "5de8651ccb7760c0dbfc2980861dde51731b8384d9529e14436eff7c20e9e57a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2d1cf3339acab4c4:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Remove the two black horizontal bars cutting across PRIMORDIAL and PARADOX and the blue and white horizontal lines cutting across X CANCEL TAB START in the black band, repaint those rows with the band background colour for 2 pixels vertically\nFIX 2: Move the green box at the bottom left 8 pixels right and 4 pixels down so the clipped KE and DN letters are fully inside the white border and add the missing starting letters in white 8x8 font pixels\nFIX 3: Erase the large white blob covering the lower right road and the 2026 NAYILINIST copyright text, repaint that area with the black and dark blue diagonal road pattern and redraw the full copyright line in white on black at the bottom centre",
+    "usage": {
+      "completion_tokens": 1109,
+      "completion_tokens_details": {
+        "reasoning_tokens": 908
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2217
+    }
+  }
+}

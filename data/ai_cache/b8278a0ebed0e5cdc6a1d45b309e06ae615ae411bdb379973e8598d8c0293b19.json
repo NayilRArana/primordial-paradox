@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b8278a0ebed0e5cdc6a1d45b309e06ae615ae411bdb379973e8598d8c0293b19",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Victoria Sponge (heal). Current description: Jam first. Do not discuss it.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. A slice that fights back with cream and composure.\n2. Tastes of sponge and winning arguments quietly.\n3. Restores health and mildly judgey about crumbs.\n4. Quite restoring in a stiff upper lip way.",
+    "usage": {
+      "completion_tokens": 473,
+      "completion_tokens_details": {
+        "reasoning_tokens": 417
+      },
+      "prompt_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 586
+    }
+  }
+}

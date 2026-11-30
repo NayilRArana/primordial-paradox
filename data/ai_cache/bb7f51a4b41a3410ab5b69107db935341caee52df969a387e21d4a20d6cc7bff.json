@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "bb7f51a4b41a3410ab5b69107db935341caee52df969a387e21d4a20d6cc7bff",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:49Z",
+  "request": {
+    "image_bytes": 20908,
+    "image_sha256": "5de8651ccb7760c0dbfc2980861dde51731b8384d9529e14436eff7c20e9e57a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ac030960a46636dc:850 chars>"
+  },
+  "response": {
+    "text": "1. A glitchy title screen showing PRIMORDIAL PARADOX above control instructions, a green field, a white car on a road, and a clipped stats box at the bottom left.\n2. The blue horizontal line cuts through the middle of X CANCEL TAB START; move that line down or remove it so the text sits cleanly on the black band.\n3. The stats box at the bottom left is clipped off the left edge showing KE 20 and ON 55; shift the whole box right by at least eight pixels and add a full label so the numbers are readable.\n4. A large white torn shape at the bottom right obscures the copyright text and the car area; replace it with a proper ground or border sprite, or erase it entirely to reveal (C) 2026 NAYILINIST.\n5. The title letters clash with black horizontal bars and a yellow spear icon sits awkwardly over the gap between words; either raise the spear into clear blue space or remove the bars to stop the lettering looking sliced.",
+    "usage": {
+      "completion_tokens": 340,
+      "completion_tokens_details": {
+        "reasoning_tokens": 118
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1314
+    }
+  }
+}

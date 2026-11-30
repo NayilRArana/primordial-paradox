@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "66e0ab425f11b32cc5e91a9366719966b51f2e9459147ae25d7c0b34171b2e8c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e31613348a77d110:1572 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Crane op eyes you wary / * Cab door stays shut tight / * He wants your fists gone\n2. * Harbour crane op watches / * He heard about the scraps / * He fears lunch gets trashed\n3. * Crane man spies your fists / * Tea cup pauses mid sip / * He wants dock work not fights\n4. * Crane op holds the flask / * He heard you roughed folks up / * He fears his lunch is next\n5. * Cab man stares down wary / * He knows your last scrap / * He wants gulls not trouble",
+    "usage": {
+      "completion_tokens": 261,
+      "completion_tokens_details": {
+        "reasoning_tokens": 128
+      },
+      "prompt_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 662
+    }
+  }
+}

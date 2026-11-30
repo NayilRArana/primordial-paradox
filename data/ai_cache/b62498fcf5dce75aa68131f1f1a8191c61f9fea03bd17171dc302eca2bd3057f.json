@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b62498fcf5dce75aa68131f1f1a8191c61f9fea03bd17171dc302eca2bd3057f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9d722b7af7d26b6d:1114 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 explicit killer match\n2. 4 sidling away\n3. 3 last boat escape\nBEST: 2",
+    "usage": {
+      "completion_tokens": 274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 236
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 566
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ebe903129767ad782cfef776c8ebd175a7b22033bdb18e3d963d6b487e1bb1d6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0fd1b53fde13b3a4:1093 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 drizzle and VAR\n2. 5 dreads downpours\n3. 4 flask out\nBEST: 2",
+    "usage": {
+      "completion_tokens": 529,
+      "completion_tokens_details": {
+        "reasoning_tokens": 490
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 831
+    }
+  }
+}

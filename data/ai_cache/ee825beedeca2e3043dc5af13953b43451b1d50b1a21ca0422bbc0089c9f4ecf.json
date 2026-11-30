@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ee825beedeca2e3043dc5af13953b43451b1d50b1a21ca0422bbc0089c9f4ecf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a73953b7678eac48:1581 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Cape busker shakes hard / * Wants to slip past you / * Fears your known face\n2. * Busker with guitar stops / * Wants to creep to pier / * Fears being seen by you\n3. * Cape busker tiptoes off / * Wants dawn busking only / * Fears your killer fame\n4. * He holds his hat tight / * Wants Southampton calm / * Fears the silent street\n5. * Busker freezes by post / * Wants one safe busk / * Fears you end the song",
+    "usage": {
+      "completion_tokens": 600,
+      "completion_tokens_details": {
+        "reasoning_tokens": 470
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1010
+    }
+  }
+}

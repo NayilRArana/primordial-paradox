@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7b0736317153e23663722a6d6c1b79e910850b1274d997bf8da200049f4ba783",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:613a7f75c91b0863:1124 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 pier and quiet streets fit Southampton and the hushed town\n2. 4 frozen and wanting a safe way home show terror and slipping away\n3. 6 bus back south is specific and fear at the window is a killer touch\nBEST: 2",
+    "usage": {
+      "completion_tokens": 471,
+      "completion_tokens_details": {
+        "reasoning_tokens": 405
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 765
+    }
+  }
+}

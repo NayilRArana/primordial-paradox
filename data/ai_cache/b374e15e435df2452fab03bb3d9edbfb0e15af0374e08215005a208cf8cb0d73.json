@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b374e15e435df2452fab03bb3d9edbfb0e15af0374e08215005a208cf8cb0d73",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6f7b7313b8996d0e:1587 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A riot cop in full kit. / * He wants a peaceful night. / * He fears more bruises.\n2. * A riot cop, shield up. / * He wants you gone home. / * He fears a second fight.\n3. * A tired riot cop stands. / * He wants your hands seen. / * He fears what he heard.\n4. * A riot cop blocks the lane. / * He wants no more fists. / * He fears a CCTV clip.\n5. * A riot cop on night shift. / * He wants a cup of tea. / * He fears sore knuckles.",
+    "usage": {
+      "completion_tokens": 858,
+      "completion_tokens_details": {
+        "reasoning_tokens": 717
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1272
+    }
+  }
+}

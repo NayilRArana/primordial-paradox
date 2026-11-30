@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f684c4f173d4f3a22e992028e3915e168c0181548401060e7649262eb8c2254e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:13349782436a6bfc:1082 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 complete sentences, van escape, tape measure specific\n2. 6 complete sentences, ladder specific, terrified\n3. 4 Southampton specific, fears your stare matches killer\nBEST: 1",
+    "usage": {
+      "completion_tokens": 455,
+      "completion_tokens_details": {
+        "reasoning_tokens": 402
+      },
+      "prompt_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 752
+    }
+  }
+}

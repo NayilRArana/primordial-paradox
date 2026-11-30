@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "782dfdd5ca24ecd07867c02fad6129a55477583edfe80fb70e99fb785681f66b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:15671520a5334ac2:1071 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 backs to door with roll clutched\n2. 4 warm rolls and loud silence\n3. 5 quiet town and home soon\nBEST: 1",
+    "usage": {
+      "completion_tokens": 475,
+      "completion_tokens_details": {
+        "reasoning_tokens": 428
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 767
+    }
+  }
+}

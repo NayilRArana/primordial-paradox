@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f1a67dcded6def5e4b6b69328b750d1a94b681d1315edfe57f444a712cae5f31",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 19063,
+    "image_sha256": "736159f8e260c096aa02d9cf945feb29f52999be0a202964b0e8e5f85f72488d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6eccd7d3daeef96b:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 2\nFIX 1: Move the ZANDER label in the bottom left of the middle black battle panel 8 pixels right and 8 pixels up so the full 8x8 letters sit inside the white dotted panel border instead of being cut by the left and bottom edges\nFIX 2: Replace the two solid white bars to the right of HP 20/20 and WILL 3/3 in the top black strip with filled bars using the same green and blue used for the HP and WILL bars on the right side of the battle panel, or delete both white bars completely\nFIX 3: Replace the black backdrop of the battle panel and the dithered pink and orange sky above the quay on the right with a flat dark blue fill from the NES palette and a flat grey fill from the NES palette, removing the checkerboard dither that creates extra colours in every 16x16 attribute cell",
+    "usage": {
+      "completion_tokens": 1132,
+      "completion_tokens_details": {
+        "reasoning_tokens": 904
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2240
+    }
+  }
+}

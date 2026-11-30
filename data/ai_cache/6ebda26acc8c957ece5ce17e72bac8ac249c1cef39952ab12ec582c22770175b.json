@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6ebda26acc8c957ece5ce17e72bac8ac249c1cef39952ab12ec582c22770175b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:33:30Z",
+  "request": {
+    "image_bytes": 67781,
+    "image_sha256": "08eeed6f545045024d7ab313e73b44507195f676b71e27f88fbe2eefb3ccf5c4",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. Score this 8-bit overworld map 1 to 10 on: CLEAN (no stray noise or tiles), READABLE (props, ships, buildings), CONSISTENT (light direction, seams), NES polish. Reply as exactly 5 plain text lines: four scores with short reasons and a line TOTAL out of 40."
+  },
+  "response": {
+    "text": "CLEAN: 6/10 - cobble noise scatters but no major stray tiles\nREADABLE: 7/10 - buildings, stalls and pier clear, ships clipped\nCONSISTENT: 5/10 - frontal facades clash with top-down seams and pier\nNES POLISH: 6/10 - strong palette and density, clutter dulls finish\nTOTAL: 24/40",
+    "usage": {
+      "completion_tokens": 264,
+      "completion_tokens_details": {
+        "reasoning_tokens": 174
+      },
+      "prompt_tokens": 2840,
+      "prompt_tokens_details": {
+        "cached_tokens": 2790
+      },
+      "total_tokens": 3104
+    }
+  }
+}

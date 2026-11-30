@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fd6f5e03b511194b11d22c3f86918163b3c82aae3a7c0f98e7a62a4d25344152",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2fdb8f25c5580454:1070 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 dry rivalry humour, specific Saints taunts, clean whole sentences\n2. 3 specific Fratton and ferry, no repetition\n3. 6 clear ferry aim, though second line is awkward\nBEST: 5",
+    "usage": {
+      "completion_tokens": 447,
+      "completion_tokens_details": {
+        "reasoning_tokens": 388
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 745
+    }
+  }
+}

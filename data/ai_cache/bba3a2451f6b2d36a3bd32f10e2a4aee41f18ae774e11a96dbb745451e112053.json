@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bba3a2451f6b2d36a3bd32f10e2a4aee41f18ae774e11a96dbb745451e112053",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:26:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Game: comic NES JRPG, modern Southampton, Greek gods reincarnated as English people, deadpan British humour. Boxes are 3 lines of at most 28 characters. Row: [talk_deck_hound__k2] * It whimpers and shakes. / * It sniffs, then flinches. / * It hides behind the rope.\nWhich version of line 2 is better (funnier, in tone, not cut off)? 1. * It sniffs you. Startled. 2. * It sniffs, then flinches. Reply with a final line exactly like 'BEST: 1'.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "BEST: 1",
+    "usage": {
+      "completion_tokens": 301,
+      "completion_tokens_details": {
+        "reasoning_tokens": 287
+      },
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 441
+    }
+  }
+}

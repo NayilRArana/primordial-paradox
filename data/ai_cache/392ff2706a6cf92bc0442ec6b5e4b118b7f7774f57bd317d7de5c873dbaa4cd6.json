@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "392ff2706a6cf92bc0442ec6b5e4b118b7f7774f57bd317d7de5c873dbaa4cd6",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:17Z",
+  "request": {
+    "image_bytes": 18114,
+    "image_sha256": "45f28108ba49b96bcb5a5685ac9214b1fd2548945d2a1dabb24a53edc41bf34e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4c38fa568f807ac1:630 chars>"
+  },
+  "response": {
+    "text": "1. percy_ow_v2 - 3/10\n  1. Fix side-frame prop clipping frame edge / stray pixels.\n  2. Make down/up walk frames differ in body, not just legs.\n  3. Strengthen face contrast; eye bar blends with head.\n\n2. konrad_ow_v2 - 4/10\n  1. Reduce hair mass; silhouette is a single blob.\n  2. Separate legs/feet in walk frames - currently identical.\n  3. Darken outline; red/orange self-outlines vanish on dark tiles.\n\n3. zeus_ow_walk8 - 5/10\n  1. Trim duplicate frames; 16 frames repeat zander poses.\n  2. Remove stray white pixels in up-frames.\n  3. Clarify side face/arms; too light-on-light.\n\n4. sailor_ow_v2 - 5/10\n  1. Differentiate the 2 frames per direction; legs barely move.\n  2. Add mouth/chin; white head + eye bar reads as mask.\n  3. Thicken outline around white head for tile edges.\n\n5. zander_ow_v2 - 6/10\n  1. Darken skin to separate face from light shirt at 256x240.\n  2. Increase side-walk leg separation.\n  3. Standardize dark-blue outline width top vs bottom.\n\n6. uniel_ow_v2 - 6/10\n  1. Add eye/mouth contrast; face reads blank at 1x.\n  2. Make side prop stick consistent, not floating.\n  3. Increase down-walk foot difference.\n\n7. police_ow_v1 - 6/10\n  1. Finish sheet - only 6 frames, no side walk pair.\n  2. Vary up/side silhouettes vs down; hat dominates.\n  3. Fix badge/white marks blending with outline.\n\nRank worst first: percy, konrad, zeus, sailor, zander, uniel, police",
+    "usage": {
+      "completion_tokens": 779,
+      "completion_tokens_details": {
+        "reasoning_tokens": 328
+      },
+      "prompt_tokens": 1619,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2398
+    }
+  }
+}

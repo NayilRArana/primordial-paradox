@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d4561380070f7ee1afe2eff198aae5128ab240e263eea01eb242492867a39883",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5a02161e26cd30d8:581 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 You wheeze. You pose by the rain. Sorted.\n2 Dramatic wheeze. Posing in Southampton rain.\n3 Heals will. Mostly theatrical wheeze.\n4 Rolled thin. Wheeze first. Posing second.\n5 Pouch fresh. Wheeze loudly. Pose correctly.",
+    "usage": {
+      "completion_tokens": 281,
+      "completion_tokens_details": {
+        "reasoning_tokens": 212
+      },
+      "prompt_tokens": 151,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 432
+    }
+  }
+}

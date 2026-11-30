@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "51abf4f92ad1b524047adf5266c67448e735b5126d4def9fd151fda245bfeb6f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:42Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bf6c45f4f9b1c688:1263 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * The lead goes slack. / * The dog grins, unbothered.\n2. * You step on the lead. / * Handler sighs. Dog waits.\n3. * Lead tangles your feet. / * The dog looks delighted.\n4. * You knock the lead loose. / * Both look mildly annoyed.\n5. * The lead slips your way. / * The dog barks at you.",
+    "usage": {
+      "completion_tokens": 668,
+      "completion_tokens_details": {
+        "reasoning_tokens": 572
+      },
+      "prompt_tokens": 320,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 988
+    }
+  }
+}

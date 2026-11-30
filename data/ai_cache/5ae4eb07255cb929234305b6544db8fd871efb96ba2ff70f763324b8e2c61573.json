@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5ae4eb07255cb929234305b6544db8fd871efb96ba2ff70f763324b8e2c61573",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Hot Cross Bun' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Toasted cross. Butter. Immediate relief. Sort of.\n2. Spiced bun. Southampton finest medical miracle.\n3. Toasted. Butter to the edges.\n4. Nibble it. Hangover lifts. Do not ask how.\n5. Eat one. The night before is politely forgotten.\n6. Basically breakfast. But for hangover emergencies.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Nibble it. Hangover lifts. Do not ask how.\nBEST: 4",
+    "usage": {
+      "completion_tokens": 194,
+      "completion_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "prompt_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 330
+    }
+  }
+}

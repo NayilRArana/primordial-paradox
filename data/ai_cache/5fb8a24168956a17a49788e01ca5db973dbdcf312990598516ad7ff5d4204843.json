@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5fb8a24168956a17a49788e01ca5db973dbdcf312990598516ad7ff5d4204843",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:16Z",
+  "request": {
+    "image_bytes": 22631,
+    "image_sha256": "6a6f9c77de681e4108baa6dd5fcd0c1550e8667e980696885cb6d38345bd0084",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:452182f21a5b7c2f:1366 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 3\nFIX 1: Add a 1 pixel black outline around the glowing blue pedestrian sprite in the centre of the cobbles so its white head and blue body separate from the light grey tiles behind it\nFIX 2: Move the HEAT lettering at the top right down 8 pixels and left 16 pixels off the red roof tiles and black chimney block that clip the H and T, placing it on a solid dark strip\nFIX 3: Recolour the bright blue roof tiles of the bottom right building to the dark slate grey used for the chimney stacks on the right edge, and darken every second 8 by 8 cobble tile in the empty middle ground to medium grey to break the flat light grey field",
+    "usage": {
+      "completion_tokens": 1511,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1320
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2621
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "12fd7b1b16d1bbf3a57078c674daef0ad1e9868137fe71fd43723626d3fb7f58",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c656d331f017cb41:1615 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Walker shields with dog. / * Wants to keep his treats. / * Fears the muddy puddles.\n2. * Man hugs his Staffie. / * Wants his treats to last. / * Fears cold wet puddles.\n3. * Walker laughs too loudly. / * Wants his treats shared. / * Fears he will be next.\n4. * Walker waves treat bag. / * Wants one last dog walk. / * Fears rain and puddles.\n5. * Walker hides by Staffie. / * Wants biscuits to share. / * Fears baths and puddles.",
+    "usage": {
+      "completion_tokens": 671,
+      "completion_tokens_details": {
+        "reasoning_tokens": 530
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1097
+    }
+  }
+}

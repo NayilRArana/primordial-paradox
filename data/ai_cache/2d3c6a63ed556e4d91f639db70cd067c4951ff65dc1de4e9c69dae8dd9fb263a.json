@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2d3c6a63ed556e4d91f639db70cd067c4951ff65dc1de4e9c69dae8dd9fb263a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:31f014d7d7f781f3:901 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 funny and dry, Staffie-specific\n2. 4 funny, treat bag and wagging Staffie\n3. 2 clean whole sentences, polite first-meeting decline\nBEST: 3",
+    "usage": {
+      "completion_tokens": 428,
+      "completion_tokens_details": {
+        "reasoning_tokens": 374
+      },
+      "prompt_tokens": 256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 684
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b06db40629fdf44ba5faa5809c5864484aa966cf77bfba830841eedb1e19af20",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6ad566b32b3801d2:1129 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 specific Red Funnel\n2. 5 dry commuter timing\n3. 6 clear scared habit\nBEST: 2",
+    "usage": {
+      "completion_tokens": 578,
+      "completion_tokens_details": {
+        "reasoning_tokens": 538
+      },
+      "prompt_tokens": 313,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 891
+    }
+  }
+}

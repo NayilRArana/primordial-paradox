@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "af351efc7c18cd9f0a58192f81686374ea2ee8b684a796b388dafb23f8304ccb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fcbf12f6aa451b1e:584 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Quay scrolls alone. Orders popped out for tea.\n2. Tiny stamp. Quay scrolls. Orders take five.\n3. Paper stamp magic. Quay moves. Tea break time.\n4. Quay scrolls itself. Deliveries lost the plot.\n5. Stamp the dock. It scrolls. Orders brew up.",
+    "usage": {
+      "completion_tokens": 426,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 150,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 576
+    }
+  }
+}

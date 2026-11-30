@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b86ecfb91152ea1a5d3eb2c79beb16330259e8aa378bf972345b5540584a1898",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:223b7e04c65328d4:1090 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 tide money and loud bangs fit a scared mudlark after killings\n2. 5 bucket, old coins, and fear of your hands are specific and reactive\n3. 3 licking a dry lip and fearing the last shot fits the situation\nBEST: 2",
+    "usage": {
+      "completion_tokens": 402,
+      "completion_tokens_details": {
+        "reasoning_tokens": 330
+      },
+      "prompt_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 710
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "eeee8da9f1c7dcd650d201d95a517bd591f9d69ed45fcc1bad4e58e32b15282e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Trident' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. For stabbing things in Southampton\n2. Salty fork poked off the pier\n3. Royal Navy issued. Percy found it.\n4. The sea's own fork.\n5. Three prongs. Zero regrets. Mostly.\n6. It stabs. It sparkles. It smells of sea.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Item 3 is dry, short, and true to the trident while adding the most local character \u2014 Royal Navy issue, conveniently 'found' by Percy.\n\nBEST: 3",
+    "usage": {
+      "completion_tokens": 249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 203
+      },
+      "prompt_tokens": 126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 375
+    }
+  }
+}

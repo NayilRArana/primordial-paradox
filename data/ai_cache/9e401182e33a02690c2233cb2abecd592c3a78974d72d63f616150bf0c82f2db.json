@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9e401182e33a02690c2233cb2abecd592c3a78974d72d63f616150bf0c82f2db",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cf722c3999b1385f:1075 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 wary, heard it at market, steps back\n2. 5 heard it all, tin as shield\n3. 3 clutches tin, eyes dart to crowd\nBEST: 2",
+    "usage": {
+      "completion_tokens": 372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 318
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 672
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cc4e9d90fe1d104e3ab2682ae8114035e38d332e2f02578021593802851b0405",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7ee68e2d0e33490f:1056 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 heard specific\n2. 2 clean whole\n3. 3 coherent\nBEST: 4",
+    "usage": {
+      "completion_tokens": 445,
+      "completion_tokens_details": {
+        "reasoning_tokens": 411
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 722
+    }
+  }
+}

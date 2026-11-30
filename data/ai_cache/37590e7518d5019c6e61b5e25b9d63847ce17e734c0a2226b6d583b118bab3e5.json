@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "37590e7518d5019c6e61b5e25b9d63847ce17e734c0a2226b6d583b118bab3e5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:48:28Z",
+  "request": {
+    "image_bytes": 6336,
+    "image_sha256": "f9936976a4791fdfcda50d8d1f82e09942a95caf951f6225ce07b50a193f6e34",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:54358cae80668c58:1288 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nTILE_REPETITION: 2\nDEPTH_AND_LAYERING: 2\nWALKABLE_CLARITY: 3\nFIX 1: Replace the solid green rows above the upper brown fence with light grey sky tiles and place one 8x8 white gull sprite at x 180 y 20\nFIX 2: Enlarge the centre figure on the brown strip below the tracks from 8 pixels tall to 16 pixels tall and redraw its head and legs with a 1 pixel dark outline so it reads against the green\nFIX 3: Replace the two central black track bands between the white rail lines with dark grey ballast tiles and add a 2 pixel pale grey platform edge along the lower track",
+    "usage": {
+      "completion_tokens": 1157,
+      "completion_tokens_details": {
+        "reasoning_tokens": 983
+      },
+      "prompt_tokens": 661,
+      "prompt_tokens_details": {
+        "cached_tokens": 230
+      },
+      "total_tokens": 1818
+    }
+  }
+}

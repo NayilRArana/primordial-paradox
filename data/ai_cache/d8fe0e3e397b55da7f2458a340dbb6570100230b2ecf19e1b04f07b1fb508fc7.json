@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d8fe0e3e397b55da7f2458a340dbb6570100230b2ecf19e1b04f07b1fb508fc7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8f898afdfb4cf810:1262 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Student drops meal deal / * Chips roll under bench\n2. * Solent student falls quiet / * Union stickers scatter\n3. * Student loses last chip / * Meal deal goes cold\n4. * Your hit ends meal deal / * Student stops counting\n5. * Student drops pound coin / * Nobody knew your name",
+    "usage": {
+      "completion_tokens": 327,
+      "completion_tokens_details": {
+        "reasoning_tokens": 249
+      },
+      "prompt_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 630
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "314341dafb45f6f7822980e3706c322c348096533fe29dfa3e667e10bb2c4a25",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9ff64a6ad5cf670c:1107 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 laser and silence is specific to armed police, terrified and slipping away\n2. 6 Southampton going quiet matches the town, swallowing hard is terrified\n3. 2 hands up then backing away is clear, dry and complete sentences\nBEST: 3",
+    "usage": {
+      "completion_tokens": 328,
+      "completion_tokens_details": {
+        "reasoning_tokens": 262
+      },
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 632
+    }
+  }
+}

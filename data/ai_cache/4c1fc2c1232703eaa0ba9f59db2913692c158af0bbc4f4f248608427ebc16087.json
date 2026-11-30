@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4c1fc2c1232703eaa0ba9f59db2913692c158af0bbc4f4f248608427ebc16087",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dc655d50e5a3b35d:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 whole sentences and landlord-specific\n2. 1 last orders and smashed glasses, dry British\n3. 2 bruised fists matches the fighting\nBEST: 4",
+    "usage": {
+      "completion_tokens": 545,
+      "completion_tokens_details": {
+        "reasoning_tokens": 496
+      },
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 822
+    }
+  }
+}

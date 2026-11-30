@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c0419851195ee378976b7efa05f349c43710ed13aa7f8b360d2413fab74e2ce1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:48Z",
+  "request": {
+    "image_bytes": 26725,
+    "image_sha256": "9997bd71e3fbd5ee952086d5e38625a097a63b85397e63522a4aec953b68e3a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0fa9ba8a514cba2a:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 1\nCOMPOSITION: 3\nFIX 1: Move the HEAT text at the top right down 8 pixels and left 24 pixels so every white letter and every white dot sits fully inside the 256 by 240 play area instead of being sliced by the top edge and the right edge.\nFIX 2: Replace the gold horizontal rail segments that cross the dark teal background behind the three tree columns on the right edge with the dark blue backdrop colour already used near the top centre, and shift the dark pixels in every second tree canopy 2 pixels so the identical repeating green pattern stops forming hard striped bands behind the trees.\nFIX 3: Delete the scattered medium grey stone clusters on the light grey plaza at centre left, centre, right middle and lower right, or redraw each cluster exactly on the 16 pixel paving grid using the same light grey and dark grey as the surrounding paving tiles so they no longer read as dark holes in the pavement.",
+    "usage": {
+      "completion_tokens": 1416,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1185
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2526
+    }
+  }
+}

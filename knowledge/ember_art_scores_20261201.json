@@ -1,0 +1,555 @@
+[
+  {
+    "name": "hadrian_ow_v2",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/hadrian_ow_v2_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 3,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 1,
+        "SILHOUETTE": 2,
+        "OUTLINE": 1,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "overall": 2.6,
+      "fixes": [
+        "On the leftmost down facing frame, replace the solid black hair and face block with a skin colour forehead row and two single dark eye pixels so the head reads separately from the hair at 6x scale",
+        "On the third frame from the left, split the merged white leg blob with a 1 pixel vertical dark trouser line and add a dark shoe pixel under each foot to show stride separation",
+        "On the rightmost side facing frame, add a 1 pixel dark outline along the white arm and shirt edge where the arm currently disappears into the white torso"
+      ],
+      "all_fixes": [
+        "On the leftmost down facing frame, replace the solid black hair and face block with a skin colour forehead row and two single dark eye pixels so the head reads separately from the hair at 6x scale",
+        "On the third frame from the left, split the merged white leg blob with a 1 pixel vertical dark trouser line and add a dark shoe pixel under each foot to show stride separation",
+        "On the rightmost side facing frame, add a 1 pixel dark outline along the white arm and shirt edge where the arm currently disappears into the white torso",
+        "In the first down frame on the far left replace the solid black hair block above the eyes with a dark brown NES colour and add a 1 pixel pale highlight column on its left edge so the hair separates from the grey backdrop",
+        "In the second frame from the left repaint the white torso rectangle below the chin with a muted red jumper colour from the body palette so the face and body no longer merge into one white blob",
+        "In the two side frames on the far right redraw the thin black leg sticks below the torso with 2 pixel wide legs separated by a 1 pixel transparent gap and alternate their forward and back offsets between frames so the walk cycle reads at 1x scale",
+        "In the leftmost down frame the solid black hair block spans the full head width and merges with the black outline so the face below it has no skin tone, change the lower 2 rows of that block to a pale skin colour from a separate head palette and place two 1 by 2 black eye pixels on the face row.",
+        "In the centre up frame the torso below the black hair is the same white as the down frames with no back only distinction, recolour the torso rows to a dark blue grey from the body palette so the up frame reads as a jumper back instead of another face.",
+        "In the rightmost side frame the bottom white block shows two fused legs with no gap and feet in the same position as the previous side frame, cut a 1 pixel wide transparency gap between the legs and offset the leading foot 1 pixel forward and the trailing foot 1 pixel back."
+      ]
+    },
+    "size": [
+      128,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/hadrian_ow_v2_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 5,
+        "SILHOUETTE": 4,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 5
+      },
+      "overall": 3.6,
+      "fixes": [
+        "In frames 3 and 4 the black hair mass drops to chin level and erases the face, so cut the bottom 4 pixel rows of hair in those frames and restore an 8 pixel wide skin rectangle with 2 black eye pixels",
+        "In every frame the white trouser legs and black feet sit in identical columns, so in frames 2, 4, 6 and 8 shift the left foot 2 pixels left and the right foot 2 pixels right and add 1 black pixel notch between the legs",
+        "The white staff pole beside the first sprite is a 2 pixel wide white line on the grey backdrop with no dark separation, so add 1 black outline pixel on each side of the pole and widen its top head to 6 pixels"
+      ],
+      "all_fixes": [
+        "In frames 3 and 4 the black hair mass drops to chin level and erases the face, so cut the bottom 4 pixel rows of hair in those frames and restore an 8 pixel wide skin rectangle with 2 black eye pixels",
+        "In every frame the white trouser legs and black feet sit in identical columns, so in frames 2, 4, 6 and 8 shift the left foot 2 pixels left and the right foot 2 pixels right and add 1 black pixel notch between the legs",
+        "The white staff pole beside the first sprite is a 2 pixel wide white line on the grey backdrop with no dark separation, so add 1 black outline pixel on each side of the pole and widen its top head to 6 pixels",
+        "In frame 1 the pale hand pixels at the right edge of the white shirt vanish against the white staff so recolour those 2 hand pixels to the black outline colour",
+        "In frames 3 and 4 the solid black hair block has zero separation from the white collar so change the bottom centre 2 hair pixels to the dark grey palette colour",
+        "In frame 5 the white staff has no dark outline on its left column so add a 1 pixel wide black column along its left edge in all 6 frames",
+        "Leftmost sprite black hair cap is a solid block with no highlight pixels merging into the black outline, so change the centre 6 pixels of its top two rows to dark grey from the NES palette to create a hair shine row",
+        "Fifth sprite white staff on the right touches the white shirt sleeve with no dark pixel between, so shift the staff 1 pixel right and paint its left column black to separate the arm from the staff",
+        "Third sprite back view legs form one solid black rectangle with no gap, so cut a 1 pixel vertical grey line between the legs in the bottom 3 rows and move the left foot 1 pixel left for a visible step"
+      ]
+    }
+  },
+  {
+    "name": "konrad_ow_v2",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/konrad_ow_v2_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 1,
+        "SILHOUETTE": 2,
+        "OUTLINE": 1,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "overall": 2.6,
+      "fixes": [
+        "In frames 5 to 7 the side profile still uses a centred yellow mouth block and a square front facing eye inside the red hair mass, replace those pixels with a single eye pixel at the front edge of the hair and a small nose pixel below it towards the right edge",
+        "In frames 1 and 2 the red hair pixels connect directly to the red torso pixels with no neck row, recolour the two torso pixels directly below the yellow jaw in frame 1 and frame 2 to the dark blue third colour so head and body read as separate tiles",
+        "In frame 1 the two orange yellow leg columns touch in the centre and have no transparent gap, remove the centre pixel column between the legs in the bottom two rows of frame 1 and frame 2 and leave transparency there"
+      ],
+      "all_fixes": [
+        "In frames 5 to 7 the side profile still uses a centred yellow mouth block and a square front facing eye inside the red hair mass, replace those pixels with a single eye pixel at the front edge of the hair and a small nose pixel below it towards the right edge",
+        "In frames 1 and 2 the red hair pixels connect directly to the red torso pixels with no neck row, recolour the two torso pixels directly below the yellow jaw in frame 1 and frame 2 to the dark blue third colour so head and body read as separate tiles",
+        "In frame 1 the two orange yellow leg columns touch in the centre and have no transparent gap, remove the centre pixel column between the legs in the bottom two rows of frame 1 and frame 2 and leave transparency there",
+        "In sprites 1 to 3 the solid dark red hair block runs from the top of the head straight into the torso with no outline row between hair and shirt, so the back view in sprite 3 is indistinguishable from the front views; insert a 1 pixel horizontal line of the darkest NES brown at the bottom edge of the hair in sprite 3 only.",
+        "In every sprite the orange legs form one solid block with no transparent gap between them, so no stepping motion reads at 1x; clear a 1 pixel transparent column between the legs in sprite 2 and mirror that gap in sprite 5 to create a two step alternation.",
+        "In side sprites 4 to 8 the face is a yellow rectangle whose single eye is also yellow, making the eye invisible against the skin; recolor the eye pixel in sprite 4 to the darkest NES brown and keep the remaining face pixels yellow so the profile reads in side view.",
+        "In the first sprite on the far left replace the yellow mouth block centred below the two eye rectangles with a dark red pixel row so the mouth separates from the yellow beard pixels directly underneath it",
+        "In all eight sprites recolour the lower body and leg pixels that are currently orange and yellow to NES blue and grey tones while keeping the head in red orange and yellow so the body uses its own three colour palette and reads against the grey ground",
+        "In every frame replace the outermost dark red pixels along the top row and side edges of the head with NES black pixels to create a distinct outline instead of the current solid dark red head edge"
+      ]
+    },
+    "size": [
+      128,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/konrad_ow_v2_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 4,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 4,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 4
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 1,
+        "SILHOUETTE": 3,
+        "OUTLINE": 1,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 3.6,
+      "fixes": [
+        "In the far left down facing frame, widen the mouth below the eyes from a 2 pixel black blob to a 4 pixel wide 1 pixel tall black line and move it down 1 pixel so it separates from the pale chin block at NES scale.",
+        "In the third frame from the left up facing frame, add a 2 pixel wide pale neck pixel row at the bottom centre of the solid black hair block so the head separates from the orange back instead of merging into one black mass.",
+        "In the fifth frame from the left side facing frame, add 1 pale pixel protruding right at the middle height of the white face rectangle for a nose and add a 1 pixel black vertical line between the orange arm and the yellow torso so the arm does not read as part of the jacket."
+      ],
+      "all_fixes": [
+        "In the far left down facing frame, widen the mouth below the eyes from a 2 pixel black blob to a 4 pixel wide 1 pixel tall black line and move it down 1 pixel so it separates from the pale chin block at NES scale.",
+        "In the third frame from the left up facing frame, add a 2 pixel wide pale neck pixel row at the bottom centre of the solid black hair block so the head separates from the orange back instead of merging into one black mass.",
+        "In the fifth frame from the left side facing frame, add 1 pale pixel protruding right at the middle height of the white face rectangle for a nose and add a 1 pixel black vertical line between the orange arm and the yellow torso so the arm does not read as part of the jacket.",
+        "In the leftmost front frame remove the reddish orange pixels scattered across the yellow shirt and replace them with yellow so the body tile uses only black yellow and orange tones",
+        "In the fifth and sixth side frames the skin coloured profile nose sticks one pixel beyond the black hair outline on the left edge so pull that pixel back into the face rectangle and restore black outline at the edge",
+        "In the seventh and eighth rightmost frames the crossing yellow leg pixels have no black separation pixel between them so change the centre crossing pixel in each leg to black to define two legs during the cycle",
+        "In frames 1 and 2 replace the single beige mouth bar on the face with two separate black eye pixels at the left and right edges of the beige face and a 2 pixel black mouth below them so the down facing head reads at 1x",
+        "In frames 1 to 6 add a 1 pixel high beige neck row between the bottom of the black hair mass and the orange torso because the black hair and black torso outline currently merge into one blob",
+        "In frames 7 and 8 move the single black eye pixel 1 pixel toward the hair side of the beige face and add a 1 pixel beige nose protrusion on the front edge of the face so the side profile stops reading as a front facing head"
+      ]
+    }
+  },
+  {
+    "name": "percy_ow_v2",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/percy_ow_v2_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 2,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 1,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 2.4,
+      "fixes": [
+        "On the leftmost sprite change the solid blue head block and its two white square eyes to a pale skin face with two 1 pixel black eyes and a 1 pixel dark outline around the head so the face reads at 1x size",
+        "On the third and fourth sprites in the centre change the merged white torso and blue leg blob by adding a separate skin tone head palette and a dark brown belt row across the white torso then two separated blue trouser legs",
+        "On the rightmost sprite change the thin white vertical staff on its right edge to pale yellow with a 1 pixel dark outline and add a 2 pixel white hand grip at mid height so the held item separates from the blue body"
+      ],
+      "all_fixes": [
+        "On the leftmost sprite change the solid blue head block and its two white square eyes to a pale skin face with two 1 pixel black eyes and a 1 pixel dark outline around the head so the face reads at 1x size",
+        "On the third and fourth sprites in the centre change the merged white torso and blue leg blob by adding a separate skin tone head palette and a dark brown belt row across the white torso then two separated blue trouser legs",
+        "On the rightmost sprite change the thin white vertical staff on its right edge to pale yellow with a 1 pixel dark outline and add a 2 pixel white hand grip at mid height so the held item separates from the blue body",
+        "In the leftmost down frame, replace the solid blue face block above the white shirt with an 8 pixel wide pale skin tone block, keep hair only in the top 4 rows in dark brown, and set the two eyes as 2x2 black pixels on the skin row.",
+        "In the third frame from the left, separate the blue hair from the blue torso by recoloring the shirt torso to white with a 1 pixel dark outline at the chin row, so the head no longer merges into one blue column.",
+        "In the rightmost side frame, split the merged blue leg column with a 2 pixel wide dark outline between the legs and recolor the bottom 4x2 pixels of each foot to black, so the walk step reads as two feet instead of one blob",
+        "In the first sprite on the left recolour the pupils inside the two white rectangles on the blue head to the single dark outline colour and add a 1 pixel dark outline around the white face area so the eyes stop merging with the light blue pixels below them",
+        "On the staff held at the right side of the first sprite change the white shaft pixels that touch the white torso to blue and keep white only as a 1 pixel wide highlight on the outer edge of the staff",
+        "In the side view sprites in the centre of the sheet change the bottom 2 pixel rows of the white legs to the dark outline colour and leave only 1 light blue pixel on each foot so the feet separate from the grey background"
+      ]
+    },
+    "size": [
+      128,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/percy_ow_v2_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 4,
+        "PALETTE_COHESION": 4,
+        "SILHOUETTE": 3,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 4,
+        "SILHOUETTE": 3,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 3.4,
+      "fixes": [
+        "In the leftmost down facing frame, remove the two lowest rows of black hair pixels directly above the peach face tile and move the single black eye pixel one pixel lower, so the head tile uses only black hair, peach skin and its dark outline instead of merging into one black blob.",
+        "In the white tunic on the down facing frames, replace the central black belt pixel with a two pixel wide horizontal blue belt row and remove the second blue pixel under the left arm, so the body tile stays within white, blue and black outline only and does not reuse the head hair black.",
+        "In the rightmost side facing frame, add one dark outline pixel to the left edge of the white staff shaft in every row and shift the front blue leg pixel one pixel forward while shifting the rear blue leg pixel one pixel backward in the alternate side frame, so the staff separates from the grey surround and the walk cycle reads at 1x NES scale."
+      ],
+      "all_fixes": [
+        "In the leftmost down facing frame, remove the two lowest rows of black hair pixels directly above the peach face tile and move the single black eye pixel one pixel lower, so the head tile uses only black hair, peach skin and its dark outline instead of merging into one black blob.",
+        "In the white tunic on the down facing frames, replace the central black belt pixel with a two pixel wide horizontal blue belt row and remove the second blue pixel under the left arm, so the body tile stays within white, blue and black outline only and does not reuse the head hair black.",
+        "In the rightmost side facing frame, add one dark outline pixel to the left edge of the white staff shaft in every row and shift the front blue leg pixel one pixel forward while shifting the rear blue leg pixel one pixel backward in the alternate side frame, so the staff separates from the grey surround and the walk cycle reads at 1x NES scale.",
+        "In the leftmost front frame remove the black pixels joining the beard to the hair at the jaw line and keep two skin tone pixels for the chin so the face reads at 1x",
+        "In the second sprite the white wrench shaft on the right side is invisible against the grey backdrop so recolour the shaft dark blue and keep only the wrench head white",
+        "In the third back frame the two blue trouser legs are solid identical blocks so shift the blue pixels on the left leg one pixel left and on the right leg one pixel right to suggest a stride",
+        "In the first two down frames, the peach face is only about 4 pixels wide with eyes merged into the black hairline, so move the hairline up one pixel row and place two single black eye pixels on the peach row below it to separate face from hair.",
+        "In the third and fourth up frames, the head is a solid black block with no skin or hair highlight pixels, so change the bottom centre two pixels of that block to peach skin to show neck and break the black mass against the white and blue body below.",
+        "On the rightmost side frame, the white staff is a one pixel wide white vertical line touching the white shirt sleeve pixels so edges disappear, so recolour the staff pixels in the middle rows to NES dark grey and shift the top hook pixel one pixel left away from the white sleeve."
+      ]
+    }
+  },
+  {
+    "name": "sailor_ow_v2",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/sailor_ow_v2_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 4,
+        "SILHOUETTE": 3,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 0,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 2.8,
+      "fixes": [
+        "Redraw the sixth figure from the left as the side frame by deleting its centred eye bar and small mouth pixel and moving the eye to a single pixel on the right side of the white head with the cap brim extended only to the right",
+        "Split the solid blue leg block on every figure with a 1 pixel wide dark blue vertical line from the waist to the feet and offset the left foot 2 pixels forward and the right foot 2 pixels back on alternating frames so the walk cycle reads at 8 by 8 scale",
+        "Change the white crossed arm pixels on the torso of the third figure from the left to use the body palette skin tone instead of head white and add a 1 pixel dark blue outline around the white cap on the first figure so the cap separates from the grey surround"
+      ],
+      "all_fixes": [
+        "Redraw the sixth figure from the left as the side frame by deleting its centred eye bar and small mouth pixel and moving the eye to a single pixel on the right side of the white head with the cap brim extended only to the right",
+        "Split the solid blue leg block on every figure with a 1 pixel wide dark blue vertical line from the waist to the feet and offset the left foot 2 pixels forward and the right foot 2 pixels back on alternating frames so the walk cycle reads at 8 by 8 scale",
+        "Change the white crossed arm pixels on the torso of the third figure from the left to use the body palette skin tone instead of head white and add a 1 pixel dark blue outline around the white cap on the first figure so the cap separates from the grey surround",
+        "On all eight white heads replace the single 6 pixel horizontal dark blue bar across the centre of the face with two separate 2 by 2 pixel dark outline eyes and a 3 pixel mouth line 2 rows below in the same outline colour so the face reads at 1x.",
+        "On the head sprite palette stop using solid NES white for the whole head and body white for the arms and chest and rebuild the head with a skin tone colour plus hair colour plus the outline colour and rebuild the torso with exactly three blue values plus outline so each tile obeys the 3 colour plus outline limit.",
+        "On frames 1 to 8 the legs and boots are identical 2 pixel wide solid blue columns with no stride change so redraw the left and right boot rows in alternating 1 pixel offsets across the row to create a visible down up and side walk cycle instead of eight copies of the same pose.",
+        "On every head replace the single full width horizontal blue eye bar with two separate 2 by 2 pixel dark blue eyes separated by 3 white pixels so down and side views read as a face at 6x scale",
+        "On the lower body of every figure fill the centre column between the legs with transparency for a 1 pixel wide gap and move the left foot 1 pixel up in frames 2 and 4 and the right foot 1 pixel up in frames 3 and 6 to create a visible walk cycle instead of eight identical blue blocks",
+        "Around the white head of every figure replace the outermost white border pixels with 1 pixel of the darkest NES blue already used in the trousers to give the head a dark outline that separates it from the grey background and from the white waist stripe"
+      ]
+    },
+    "size": [
+      128,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/sailor_ow_v2_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 4,
+        "PALETTE_COHESION": 5,
+        "SILHOUETTE": 3,
+        "OUTLINE": 4,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "spread": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 3.6,
+      "fixes": [
+        "Frames 5 to 8 repeat the front face from frames 1 to 4 so move the two black eye pixels and the black mouth pixel one pixel to the right edge of the skin area to make a true side profile",
+        "The white marking across the blue chest in all eight frames is one solid blob so carve a one pixel black vertical divider through its centre and delete its lowest white pixel to suggest crossed arms or a belt buckle instead of a chest emblem",
+        "The white cap brim in frame 1 and frame 2 is a solid white bar with no black separation from the skin forehead so change the bottom row of the cap from white to black across the full cap width to separate hat from face"
+      ],
+      "all_fixes": [
+        "Frames 5 to 8 repeat the front face from frames 1 to 4 so move the two black eye pixels and the black mouth pixel one pixel to the right edge of the skin area to make a true side profile",
+        "The white marking across the blue chest in all eight frames is one solid blob so carve a one pixel black vertical divider through its centre and delete its lowest white pixel to suggest crossed arms or a belt buckle instead of a chest emblem",
+        "The white cap brim in frame 1 and frame 2 is a solid white bar with no black separation from the skin forehead so change the bottom row of the cap from white to black across the full cap width to separate hat from face",
+        "Rework the white flat cap on all eight sailors by replacing its solid white top edge with light grey pixels and adding one dark outline pixel row beneath the brim so it separates from the black eye line on the peach face",
+        "Remove the white horizontal chest band with the central black dot on each blue torso and replace those white pixels with the jacket blue so the crossed arms read as a single blue mass at 6x size",
+        "Split the solid black leg block under each torso into two separate legs by clearing the centre column to the grey backdrop colour and moving the black foot pixels one pixel left on frames 2 4 6 and 8 and one pixel right on frames 3 5 and 7",
+        "The legs and black shoes on all eight figures are identical solid blocks with no step offset so move the left shoe one pixel up and one pixel left on figures 2 and 6 and move the right shoe one pixel up and one pixel right on figures 4 and 8 using the background grey pixel as a gap between the legs",
+        "The crossed arms on every figure show the same white horizontal stripe merging with the blue jumper so change the centre white pixels on the arms of figures 3, 5 and 7 to skin tone pixels and shift the lower arm down one pixel on alternating figures to create a visible walk swing",
+        "The black eyes and mouth on the faces of figures 2, 4, 6 and 8 sit directly under the black hat band and merge into one black blob so insert one row of skin tone pixels between hat band and eyes and widen the mouth to two pixels using the darkest NES skin shade"
+      ]
+    }
+  },
+  {
+    "name": "uriel_ow_v2",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/uriel_ow_v2_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 3,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 2.6,
+      "fixes": [
+        "Recolour the white face fill on sprites 1 and 2 from white to an NES palette skin tone and move the two black eye pixels one pixel down so the head separates from the white torso below it",
+        "Change the flat grey fill of the back of the head on sprites 3 and 4 by making the top 6 pixels black hair and adding a 2 pixel darker grey part line down the centre",
+        "Separate the black right arm line from the white torso on side sprites 5 to 8 by shifting that arm outline one pixel to the right and inserting a one pixel grey gap between arm and torso"
+      ],
+      "all_fixes": [
+        "Recolour the white face fill on sprites 1 and 2 from white to an NES palette skin tone and move the two black eye pixels one pixel down so the head separates from the white torso below it",
+        "Change the flat grey fill of the back of the head on sprites 3 and 4 by making the top 6 pixels black hair and adding a 2 pixel darker grey part line down the centre",
+        "Separate the black right arm line from the white torso on side sprites 5 to 8 by shifting that arm outline one pixel to the right and inserting a one pixel grey gap between arm and torso",
+        "On the leftmost down frame the white torso is a solid white blob with no shirt shading or belt pixels, so change the bottom two rows of the torso to NES light grey and add one black pixel column in the centre to separate the shirt from the trousers",
+        "On the third frame from the left the medium grey hair has no internal pixels and merges into the black outline at the chin, so replace the lower hair row with a darker NES grey and add one black pixel between the hair and the white shoulders to create a neck gap",
+        "On the fifth frame from the left the side profile nose is white against the grey head with no outline pixel underneath, so change that protruding nose pixel to black and move the single black eye pixel one pixel left so it sits inside the grey hair field",
+        "Recolour the flat mid grey heads in frames 3 to 8, currently a single grey blob with no hair or skin split, by adding dark hair pixels across the top 4 rows and NES palette skin tone pixels for the lower head rows and the 2 pixel neck below each head",
+        "Change the pure white torso fill in frames 1 and 2, which merges completely with the white heads and hides the chin line, to a pale blue shirt colour from the NES palette with a dark collar row under the chin, and apply the same shirt colour to the white torsos in frames 3 to 8",
+        "Fix the legs in frames 5 to 8, which are solid black vertical sticks with no feet and merge with the outline, by shortening them by 2 pixels, separating the two legs with a 2 pixel background gap, and adding 3 pixel wide horizontal feet on the bottom row in dark trouser colour"
+      ]
+    },
+    "size": [
+      128,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/uriel_ow_v2_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 4,
+        "PALETTE_COHESION": 4,
+        "SILHOUETTE": 5,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 3,
+        "OUTLINE": 6,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "overall": 3.8,
+      "fixes": [
+        "Frames 3 and 4 back view solid white head oval: add a 1px black outline along the top and side edges of the hair and add a 2px NES light grey shade column on the right side so it does not read as a blank bald mask.",
+        "Frames 1 and 2 front view white trousers: the single central black stripe reads as one black leg, so replace that centre column with transparent pixels between the legs and add black outer edge pixels on both legs.",
+        "Frame 5 side view left shoulder and grey cloak top edge blend into the grey backdrop: recolour the top 2px row of the cloak to NES black to create a separated shoulder line and roof like silhouette against the backdrop."
+      ],
+      "all_fixes": [
+        "Frames 3 and 4 back view solid white head oval: add a 1px black outline along the top and side edges of the hair and add a 2px NES light grey shade column on the right side so it does not read as a blank bald mask.",
+        "Frames 1 and 2 front view white trousers: the single central black stripe reads as one black leg, so replace that centre column with transparent pixels between the legs and add black outer edge pixels on both legs.",
+        "Frame 5 side view left shoulder and grey cloak top edge blend into the grey backdrop: recolour the top 2px row of the cloak to NES black to create a separated shoulder line and roof like silhouette against the backdrop.",
+        "In frame 5 the side profile peach face touches the white hair with no separating pixel so add a 1 pixel black outline along the top edge of the cheek and 1 black eye pixel 2 pixels below it",
+        "In frames 3 and 4 the solid white hair block uses the exact same white as the trousers so recolour the lower 2 rows of hair to the NES light grey to separate head tile from body tile",
+        "In frames 1 and 2 the white trousers are two identical columns with only a centre black line so shift the left leg of frame 1 forward 2 pixels and remove the centre black pixel on frame 2 to create a readable step difference",
+        "Recolour the outer 1 pixel border of the solid white hair on sprites 3 and 4 from white to the dark outline colour so the back of the head separates from the grey display background",
+        "In the face on sprite 1 add 1 black pixel for the left eye and 1 black pixel for the right eye inside the peach skin area because at NES size the face currently reads as a blank peach block under the white hair",
+        "In sprites 5 through 8 change the identical white legs with a central black stripe by moving the black stripe 1 pixel left on sprite 6 and 1 pixel right on sprite 8 and splitting the bottom foot row into two offset feet"
+      ]
+    }
+  },
+  {
+    "name": "zander_ow_v2",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/zander_ow_v2_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 3,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 1,
+        "SILHOUETTE": 2,
+        "OUTLINE": 0,
+        "ANIMATION_POTENTIAL": 1
+      },
+      "overall": 2.6,
+      "fixes": [
+        "In frames 1 and 2 the down facing face is a solid light cyan block that merges visually with the light cyan hands and shoes, so replace the two interior face pixels forming the mouth and eyes with the darkest blue and add a 1 pixel dark blue row between the hair fringe and the forehead to separate head from torso.",
+        "In frames 3 and 4 the up facing back is one uninterrupted dark blue rectangle from hair to legs with no neck or waist break, so insert a 1 pixel light cyan neck row under the hair and a 1 pixel medium blue horizontal belt line across the lower torso to create head, back and legs as three readable masses.",
+        "In frames 5 to 8 the side profile has a vertical light cyan front edge that runs from face through chest to the forward leg, so add a 1 pixel darkest blue outline column on the front edge of the face and hand and change the trailing foot in frames 6 and 8 from light cyan to darkest blue to make the step read against the grey ground."
+      ],
+      "all_fixes": [
+        "In frames 1 and 2 the down facing face is a solid light cyan block that merges visually with the light cyan hands and shoes, so replace the two interior face pixels forming the mouth and eyes with the darkest blue and add a 1 pixel dark blue row between the hair fringe and the forehead to separate head from torso.",
+        "In frames 3 and 4 the up facing back is one uninterrupted dark blue rectangle from hair to legs with no neck or waist break, so insert a 1 pixel light cyan neck row under the hair and a 1 pixel medium blue horizontal belt line across the lower torso to create head, back and legs as three readable masses.",
+        "In frames 5 to 8 the side profile has a vertical light cyan front edge that runs from face through chest to the forward leg, so add a 1 pixel darkest blue outline column on the front edge of the face and hand and change the trailing foot in frames 6 and 8 from light cyan to darkest blue to make the step read against the grey ground.",
+        "In frames 5 through 8 the side profiles still show two front eye pixels and a centre mouth pixel in light cyan on the face, delete the rear eye pixel and the mouth pixels and keep a single dark blue eye pixel at the forward edge of the face",
+        "In frames 1 and 2 the light cyan arm pixels at the left and right edges of the medium blue torso match the face colour exactly and disappear into it, recolour the arm and hand pixels to medium blue and add one white pixel per hand",
+        "In frames 3 and 4 the dark blue hair block meets the dark blue shoulders with no neck separation, remove the centre bottom row of hair pixels and insert one light cyan neck pixel between the head and torso in each back frame",
+        "Frames 1 and 2 front face has eyes and mouth rendered in the same medium blue as the shirt so the face reads as a blank light blue block at 6x, recolour the two eye pixels and the mouth pixel to the darkest outline colour and keep the face in a separate head palette from the torso",
+        "Frame 3 back view merges hair and torso because both use the same dark blue and medium blue pixels with no outline between head bottom row and shoulders, change the head tile to its own three colour palette and add a one pixel dark outline row under the hair across the full head width",
+        "Frames 6 and 8 side walk legs are identical medium blue columns whose feet touch the grey line with no alternating foot pixel, add two dark outline pixels under the forward foot in frame 6 and lift the rear foot one pixel in frame 8 so the scissor reads in the walk cycle"
+      ]
+    },
+    "size": [
+      128,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/zander_ow_v2_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 4,
+        "PALETTE_COHESION": 6,
+        "SILHOUETTE": 5,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 2,
+        "PALETTE_COHESION": 3,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 5
+      },
+      "overall": 4.2,
+      "fixes": [
+        "In the third frame from the left the back view hair is a solid black block merging into the black jacket outline, so change the bottom centre 2 pixels of that hair block to the peach skin colour used in frame one to separate the head from the torso",
+        "In the fifth frame from the left the side profile nose sticks out 2 peach pixels with a black pixel floating beside it, so delete the lower protruding peach pixel and move the eye black pixel 1 pixel right into the face edge",
+        "In the first frame on the left the open mouth is a 3 pixel wide black rectangle under the eyes, so replace the left and right mouth pixels with peach and leave a single black pixel in the centre"
+      ],
+      "all_fixes": [
+        "In the third frame from the left the back view hair is a solid black block merging into the black jacket outline, so change the bottom centre 2 pixels of that hair block to the peach skin colour used in frame one to separate the head from the torso",
+        "In the fifth frame from the left the side profile nose sticks out 2 peach pixels with a black pixel floating beside it, so delete the lower protruding peach pixel and move the eye black pixel 1 pixel right into the face edge",
+        "In the first frame on the left the open mouth is a 3 pixel wide black rectangle under the eyes, so replace the left and right mouth pixels with peach and leave a single black pixel in the centre",
+        "In frames 5 to 8 the side profile hair mass touches the blue collar with no neck separation so add one skin colour pixel directly under each chin pixel to split the head tile from the body tile",
+        "In frames 1 and 2 the white torso centre merges with the white sleeves so recolour the central 2 pixel wide white torso block in frame 1 to NES blue and keep white only on the outer arm pixels",
+        "In frames 3 and 4 the back view legs are the same blue and white block pattern in both frames so redraw the bottom 4 rows of frame 4 with the left leg pixel advanced one pixel forward and the right leg pixel pulled back one pixel",
+        "In frames 3 and 4 the bottom edge of the black back hair sits directly on the black jacket pixels with no collar gap, so recolour the centre collar pixel row to white to separate head from torso.",
+        "In frames 1 and 2 the white trouser pixels on the outer left leg have no dark edge against the grey backdrop, so change the outermost white pixel column of that leg to black outline pixels.",
+        "Frame 4 repeats the leg position of frame 3 with only a one pixel foot shift, so move the left foot of frame 4 two pixels forward and lift its black shoe pixel one pixel up to create a distinct stride."
+      ]
+    }
+  },
+  {
+    "name": "zeus_ow_walk8",
+    "before": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/zeus_ow_walk8_before.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 3,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 3,
+        "OUTLINE": 1,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "spread": {
+        "NES_READABILITY": 1,
+        "PALETTE_COHESION": 2,
+        "SILHOUETTE": 0,
+        "OUTLINE": 1,
+        "ANIMATION_POTENTIAL": 2
+      },
+      "overall": 2.4,
+      "fixes": [
+        "Add a one pixel dark outline row around the top and side edges of the solid blue hair block on the leftmost frame and on every other frame so the head separates from the grey backdrop",
+        "Change the eye pixels on the pale face of the second frame from pale cyan to the dark outline colour and move the mouth pixel down one row to make the down facing expression readable at 6x",
+        "In the centre side walking frames change the bottom four rows of the legs so the front leg is shifted one pixel forward and the rear leg one pixel backward on alternate frames instead of repeating the same planted leg pixels"
+      ],
+      "all_fixes": [
+        "Add a one pixel dark outline row around the top and side edges of the solid blue hair block on the leftmost frame and on every other frame so the head separates from the grey backdrop",
+        "Change the eye pixels on the pale face of the second frame from pale cyan to the dark outline colour and move the mouth pixel down one row to make the down facing expression readable at 6x",
+        "In the centre side walking frames change the bottom four rows of the legs so the front leg is shifted one pixel forward and the rear leg one pixel backward on alternate frames instead of repeating the same planted leg pixels",
+        "Recolour the face tiles on the leftmost four front facing sprites from light cyan to a NES skin tone and set the two eye pixels and the mouth pixel to NES black so the eyes persist at 6x",
+        "Add a one pixel NES black or darkest blue outline around the dark blue hair mass on every sprite, especially the hair pixels that meet the mid blue shoulders on sprites 1 to 4, because hair and body currently merge with no separation",
+        "Change the bottom two rows of leg pixels on sprites 7 to 10 from identical mid blue blocks to alternating forward and back leg positions with one light cyan shoe pixel offset by one pixel, because those frames are unreadable duplicates with no walk step",
+        "First down frame face: its two eye pixels and mouth pixel are same light blue as surrounding skin so the face reads blank, change the eye row to two darkest NES blue pixels and the mouth to one darkest NES blue pixel",
+        "Up frames in centre of strip: solid dark blue hair merges into medium blue torso with no neck or hem break, insert a one pixel horizontal row of light blue pixels at neck height and a one pixel light blue hem row above the legs",
+        "Rightmost side profile frame: front and back legs are both medium blue and touch each other so stride steps disappear, clear the two centre leg pixels to background grey transparency and recolour the trailing foot pixels light blue to separate the stride"
+      ]
+    },
+    "size": [
+      256,
+      16
+    ],
+    "after": {
+      "image": "C:/Users/naran/AppData/Local/Temp/ember_art_zme0fzez/zeus_ow_walk8_after.png",
+      "rubric": "sprite",
+      "votes": 5,
+      "median": {
+        "NES_READABILITY": 4,
+        "PALETTE_COHESION": 5,
+        "SILHOUETTE": 4,
+        "OUTLINE": 3,
+        "ANIMATION_POTENTIAL": 4
+      },
+      "spread": {
+        "NES_READABILITY": 0,
+        "PALETTE_COHESION": 4,
+        "SILHOUETTE": 2,
+        "OUTLINE": 2,
+        "ANIMATION_POTENTIAL": 3
+      },
+      "overall": 4,
+      "fixes": [
+        "On the first down facing sprite, the solid black hair block has no highlight and merges with the black eyes, change the two centre pixels on the second hair row from black to dark blue and keep the eyes as single black pixels.",
+        "On the front sprites, the white shirt shoulders use white pixels that vanish against the grey backdrop, change the outermost shoulder pixel on each blue sleeve from blue to white and add one black outline pixel under each sleeve.",
+        "On the side view sprites in the middle of the row, the profile face shows skin with no eye pixel, insert one black pixel for the eye one pixel back from the nose tip and change the bottom pixel of the rear leg from black to white for a shoe."
+      ],
+      "all_fixes": [
+        "On the first down facing sprite, the solid black hair block has no highlight and merges with the black eyes, change the two centre pixels on the second hair row from black to dark blue and keep the eyes as single black pixels.",
+        "On the front sprites, the white shirt shoulders use white pixels that vanish against the grey backdrop, change the outermost shoulder pixel on each blue sleeve from blue to white and add one black outline pixel under each sleeve.",
+        "On the side view sprites in the middle of the row, the profile face shows skin with no eye pixel, insert one black pixel for the eye one pixel back from the nose tip and change the bottom pixel of the rear leg from black to white for a shoe.",
+        "In the far left down facing sprite, change the bottom pixel of each black hair column beside the face to the skin colour and add one dark outline pixel between the hair and the blue collar, so the chin and neck stop merging into one black block.",
+        "In the middle up facing sprites, the solid black back of the head spans the full head width for seven rows with no neck pixel, so insert one centred skin pixel at the bottom row of the head and one blue pixel row for the collar below it to separate head from torso.",
+        "In the right hand side facing sprites, the arm is a fused blue blob with no hand, so replace the lowest outer blue pixel of the arm with one skin pixel and shift the arm one pixel forward in the second stride frame to create visible arm swing.",
+        "In frames 1 to 4 the white chest pixels use a fourth sprite colour beyond black hair, skin tone, and blue, so remap the white chest and sleeve pixels in the front view to the pale blue already used for the shirt trim",
+        "In the rear view frames 6 to 9 the bottom row of black hair pixels touches the black pant pixels directly, so insert a 1 pixel horizontal gap of the grey backdrop between hair and blue shirt and shorten the hair by 1 pixel at the centre",
+        "In the side view frames 13 to 16 the leading shoe is a single black pixel at the same height as the trailing shoe, so move the leading shoe 2 pixels forward and 1 pixel down and recolour it with the blue used on the sleeve"
+      ]
+    }
+  }
+]

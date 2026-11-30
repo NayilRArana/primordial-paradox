@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "202be9572785c356f2b006a80d96df5e518bcb034be45c25843ee6d134bd53dc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a015476aabe104c5:1114 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 explicit killer and quiet town\n2. 5 slipping away to last boat\n3. 6 sidling away, fearing quiet\nBEST: 4",
+    "usage": {
+      "completion_tokens": 316,
+      "completion_tokens_details": {
+        "reasoning_tokens": 270
+      },
+      "prompt_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 608
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "178deb6ed733ed5145cd45d3da45068a73b1c1739f84f04c380f977037024198",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4d6bf8c72b92d529:1581 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * WI lady with cake tin / * She wants tea kept calm / * She laughs too loud\n2. * WI lady, tin held tight / * She wants one quiet chat / * She hums to hide fear\n3. * WI lady eyes the door / * She wants no more fuss / * She sips tea, hands shake\n4. * WI lady with sponge / * She wants fair tea time / * She giggles, quite forced\n5. * WI lady holds tin lid / * She wants calm WI chat / * She smiles, eyes wet",
+    "usage": {
+      "completion_tokens": 641,
+      "completion_tokens_details": {
+        "reasoning_tokens": 514
+      },
+      "prompt_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1059
+    }
+  }
+}

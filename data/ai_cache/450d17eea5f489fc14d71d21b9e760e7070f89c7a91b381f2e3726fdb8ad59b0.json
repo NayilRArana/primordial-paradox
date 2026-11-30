@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "450d17eea5f489fc14d71d21b9e760e7070f89c7a91b381f2e3726fdb8ad59b0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:25f536f34db15892:1112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 seagulls specific, loud jokes hide fear\n2. 3 knuckles white, humming habit\n3. 5 hands shake, pretends rain drips\nBEST: 4",
+    "usage": {
+      "completion_tokens": 367,
+      "completion_tokens_details": {
+        "reasoning_tokens": 314
+      },
+      "prompt_tokens": 312,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 679
+    }
+  }
+}

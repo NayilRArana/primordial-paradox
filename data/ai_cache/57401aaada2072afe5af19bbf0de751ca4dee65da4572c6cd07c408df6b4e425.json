@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "57401aaada2072afe5af19bbf0de751ca4dee65da4572c6cd07c408df6b4e425",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b466d953b3241a63:1598 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Inspector Roy waits. / * He wants you nicked. / * He fears loud bangs.\n2. * Mac collar held tight. / * He wants the truth. / * He fears your hands.\n3. * He sips cold tea. / * He wants you held. / * He fears sudden noise.\n4. * He keeps coughing. / * He wants you in cells. / * He fears your stare.\n5. * He checks his notes. / * He wants clear answers. / * He fears gun sounds.",
+    "usage": {
+      "completion_tokens": 412,
+      "completion_tokens_details": {
+        "reasoning_tokens": 290
+      },
+      "prompt_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 828
+    }
+  }
+}

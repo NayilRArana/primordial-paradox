@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "43909cc3e977478d139ce0d2028320ae8e857adfff9cef02e9eaebafbf5cbfc8",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:12Z",
+  "request": {
+    "image_bytes": 5081,
+    "image_sha256": "e0308c1d14cd9dea1bd8fe610c9cb554b0e53f1e76d06fecdc15a752db5f1364",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9583f9c9fb755819:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 6\nSILHOUETTE: 8\nOUTLINE: 4\nANIMATION_POTENTIAL: 7\nFIX 1: B the orange belt across the midriff touches both coat edges and its black dots are unevenly spaced so change the belt end pixels at both sides to the dark outline colour and leave only the centre orange pixels as the accent\nFIX 2: A the pink nose and pink mouth pixels on the face merge into one pink blob with no separation so add one dark outline pixel between the nose and mouth and change the lower mouth row to the dark outline colour\nFIX 3: C the checkered pixels on the trousers below the coat hem form a grey grid that merges with the grey coat above so change every second check pixel to the dark outline colour to create a clear vertical leg split",
+    "usage": {
+      "completion_tokens": 1460,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1270
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2019
+    }
+  }
+}

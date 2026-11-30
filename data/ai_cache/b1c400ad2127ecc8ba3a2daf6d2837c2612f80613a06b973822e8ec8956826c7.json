@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b1c400ad2127ecc8ba3a2daf6d2837c2612f80613a06b973822e8ec8956826c7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:90aac592634559c4:552 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Hurl pint glass. Enemy now squints at Southampton sky.\n2. Throw pint glass. Foe cannot see. Quite polite about it.\n3. Lob the pint glass. Enemy blinks. Blimey, what accuracy.\n4. Pint glass hurled. Enemy vision taken. Sorry, mate.\n5. Throw glass. Eyes shut by splashless splendour. No harm.",
+    "usage": {
+      "completion_tokens": 675,
+      "completion_tokens_details": {
+        "reasoning_tokens": 585
+      },
+      "prompt_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 820
+    }
+  }
+}

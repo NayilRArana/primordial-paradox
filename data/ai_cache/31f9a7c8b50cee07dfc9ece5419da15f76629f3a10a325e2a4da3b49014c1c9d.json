@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "31f9a7c8b50cee07dfc9ece5419da15f76629f3a10a325e2a4da3b49014c1c9d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:13:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ebcd8bf8ca114d4c:1595 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Saints fan hugs scarf / * He wants match, quiet / * He fears loud trouble\n2. * Saints pensioner shakes / * He wants chips and calm / * He fears VAR and rain\n3. * A Saints scarfed lad / * He wants August hope / * He fears pies gone cold\n4. * Saints fan grips flask / * He wants a calm cuppa / * He fears free kicks lost\n5. * Saints lad counts coins / * He wants chips, no fuss / * He fears weather turning",
+    "usage": {
+      "completion_tokens": 471,
+      "completion_tokens_details": {
+        "reasoning_tokens": 350
+      },
+      "prompt_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 889
+    }
+  }
+}

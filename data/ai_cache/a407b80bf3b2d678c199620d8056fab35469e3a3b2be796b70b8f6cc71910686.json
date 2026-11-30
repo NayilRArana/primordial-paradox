@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a407b80bf3b2d678c199620d8056fab35469e3a3b2be796b70b8f6cc71910686",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:11Z",
+  "request": {
+    "image_bytes": 1759,
+    "image_sha256": "0387b07d8e897983880051169cf3ec9af8a51333e5cacb9fa615fc3c5a14f649",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4fc053236495f102:1472 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 1\nANIMATION_POTENTIAL: 4\nFIX 1: In the leftmost down frame replace the medium blue hair pixels with the NES palette darkest colour and keep the face only in light blue so the head separates from the blue torso in one tile height\nFIX 2: In the middle side frames shift the left leg one pixel left and the right leg one pixel right and paint the feet in the darkest NES colour to create two distinct leg steps instead of one blue blob\nFIX 3: In the rightmost side frame change the two eye pixels and the mouth pixel from light blue to the darkest NES colour so the face reads at 6x scale",
+    "usage": {
+      "completion_tokens": 916,
+      "completion_tokens_details": {
+        "reasoning_tokens": 745
+      },
+      "prompt_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1462
+    }
+  }
+}

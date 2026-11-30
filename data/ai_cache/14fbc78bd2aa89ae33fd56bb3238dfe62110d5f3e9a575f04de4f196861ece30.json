@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "14fbc78bd2aa89ae33fd56bb3238dfe62110d5f3e9a575f04de4f196861ece30",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:33Z",
+  "request": {
+    "image_bytes": 31663,
+    "image_sha256": "2b6ace5e0ab54ffaeea934e9e29f22cafad5824c6f575a687d4937793a10a50b",
+    "model": "muse-ember-1.0",
+    "prompt": "You are a veteran NES pixel artist. This image is a retro RPG harbour quay at 2x zoom: plaza paving on top, sea and ships below. Score it 1 to 10 on each of: PAVING (clean, no stray dark noise), WATER (calm, no stray tiles), SHIPS (hull and deck joined, readable), OVERALL NES polish. Reply as a plain text numbered list of exactly 5 lines: lines 1 to 4 are the four scores each with a short reason, line 5 the single biggest remaining flaw."
+  },
+  "response": {
+    "text": "1. PAVING: 4/10 - Grey brick base reads well, but stray black dots and random dark grey patches scatter the plaza.\n2. WATER: 3/10 - Bright blue strip is okay, but dark lower sea is littered with stray pale-blue tiles and heavy speckle noise.\n3. SHIPS: 4/10 - Bottom-center ship is joined and readable, but the other hulls float detached below their decks with visible gaps.\n4. OVERALL NES polish: 4/10 - NES palette and tile scale fit, but stray tiles, disjoint sprites, and unpolished edges undercut the finish.\n5. Biggest remaining flaw: The scattered stray tiles floating in the dark water, which break calmness and tie all other defects together.",
+    "usage": {
+      "completion_tokens": 381,
+      "completion_tokens_details": {
+        "reasoning_tokens": 215
+      },
+      "prompt_tokens": 1777,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2158
+    }
+  }
+}

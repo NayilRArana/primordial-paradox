@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "77cd6fa5dff92f44ffc07f90eb4fef72b1788795e4a6cc7978f38391eed86fad",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:32Z",
+  "request": {
+    "image_bytes": 4259,
+    "image_sha256": "ab3e165aad8745125d2aa39faf175786b4c280dbd285b92ef1b1ea761a982900",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:77e0ead1fe4c49ce:1408 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 5\nANIMATION_POTENTIAL: 3\nFIX 1: A his two beige trouser legs below the teal blazer read as bare skin because they share the peach skin tone and have no centre leg split, repaint the lower 10 pixels of each leg in the flat grey used for the B trousers and add a 1 pixel dark outline down the middle\nFIX 2: B the three grey pixels across the top of his brown hair read as a flat cap against the dark blue backdrop, recolour those pixels to the light brown hair shade used on the left edge of the A hair and keep only one grey pixel at the front fringe\nFIX 3: C the beige shoulder bag on his left hip on the right side of the sprite is a solid block that merges with his brown shoe and hides his left hand, move the bag up 3 pixels and draw a 1 pixel dark outline along its top edge and between the bag and the hand",
+    "usage": {
+      "completion_tokens": 2212,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1978
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2764
+    }
+  }
+}

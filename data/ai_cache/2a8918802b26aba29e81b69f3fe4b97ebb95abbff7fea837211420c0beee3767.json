@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2a8918802b26aba29e81b69f3fe4b97ebb95abbff7fea837211420c0beee3767",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:049fdff755dfb815:1102 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 1 whistles off key\n2. 2 shuffles his feet\n3. 4 checks his pockets\nBEST: 1",
+    "usage": {
+      "completion_tokens": 580,
+      "completion_tokens_details": {
+        "reasoning_tokens": 540
+      },
+      "prompt_tokens": 309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 889
+    }
+  }
+}

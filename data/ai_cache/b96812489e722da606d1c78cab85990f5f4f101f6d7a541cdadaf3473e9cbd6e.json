@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b96812489e722da606d1c78cab85990f5f4f101f6d7a541cdadaf3473e9cbd6e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:03Z",
+  "request": {
+    "image_bytes": 1206,
+    "image_sha256": "3b2d4efeacd5252afcff240ba0be0fbcfb47f91adcb13d987832789e2d893cda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:27b42956be248cda:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In frame 1 and frame 2 replace the single light cyan face row with two black eye pixels separated by two skin pixels and a one pixel mouth below using the dark outline colour instead of medium blue\nFIX 2: In frame 3 and frame 4 replace the solid dark blue hair and back block that merges into the torso with a separate head palette using peach skin on the neck pixel and red on the torso pixels below the hair edge\nFIX 3: In frames 6 and 8 move the forward leg two pixels to the right and raise the trailing foot by one pixel so the two side steps do not share identical crossed leg pixels",
+    "usage": {
+      "completion_tokens": 1322,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1139
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1787
+    }
+  }
+}

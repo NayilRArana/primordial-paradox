@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ff5499cacba0ddb05156d780b9f9cd1a3baae7ceb7900f93e8aa3935eaf3fe0a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:37Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d1004d589335cb60:946 chars>"
+  },
+  "response": {
+    "text": "1. BEST: C, the cap and face read cleanest at small size.\n2. Thicken the black outline around the arms so they separate from the dark blue backdrop.\n3. Add two darker pixels under the cap brim to shade the eyes and stop the grey face looking blank.\n4. Make the feet one pixel wider and add a dark sole line so the sprite plants on the ground.\n5. Give the jacket a two pixel light blue highlight down the centre to break up the flat torso.\n6. Replace the stray teal pixels at the shoulders with dark outline pixels to clean the silhouette.",
+    "usage": {
+      "completion_tokens": 269,
+      "completion_tokens_details": {
+        "reasoning_tokens": 138
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 695
+    }
+  }
+}

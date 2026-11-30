@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6c69fdabb6a8518e7ee85f073f55d7fc7f4cb593b6c1dedc12278b477592b1f1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:36Z",
+  "request": {
+    "image_bytes": 4955,
+    "image_sha256": "df8f87f924d2575d241830dfde3a0233ba70929fb259854ef3a5bb2480846795",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:060f09b38399be57:952 chars>"
+  },
+  "response": {
+    "text": "1. BEST: A, the orange hoodie and pale tote bag both read clearly at small size.\n2. Darken the outline on the right arm; the glove lightens and vanishes into the blue backdrop.\n3. Add one dark pixel between the feet so the legs separate instead of merging into one block.\n4. Shrink the tote bag by two pixels at the top; it currently competes with the torso for attention.\n5. Give the orange cap a one pixel highlight on its left edge so it separates from the hair underneath.\n6. Widen the shoes by one pixel each so the sprite stands firmly on the ground line.",
+    "usage": {
+      "completion_tokens": 236,
+      "completion_tokens_details": {
+        "reasoning_tokens": 98
+      },
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 662
+    }
+  }
+}

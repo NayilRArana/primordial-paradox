@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0598e00092fcb8bf1cb1ad89874ee03839d540d48be7a370209ac60fee32f153",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:64b892bf8467e358:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 best Greggs-specific, terrified, slipping away\n2. 2 matches town going quiet and backing away\n3. 3 pastry-specific, slips past queue\nBEST: 5",
+    "usage": {
+      "completion_tokens": 458,
+      "completion_tokens_details": {
+        "reasoning_tokens": 407
+      },
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 748
+    }
+  }
+}

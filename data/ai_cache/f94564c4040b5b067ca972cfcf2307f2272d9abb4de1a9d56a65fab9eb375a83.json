@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f94564c4040b5b067ca972cfcf2307f2272d9abb4de1a9d56a65fab9eb375a83",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9a71d228ee5cd835:1057 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 2 crane cab and ladder specific, quiet docks match the silence\n2. 4 slip away matches his aim, but less crane-specific\n3. 1 cold stare fits a known killer, but ladder wanting is generic\nBEST: 2",
+    "usage": {
+      "completion_tokens": 346,
+      "completion_tokens_details": {
+        "reasoning_tokens": 283
+      },
+      "prompt_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 635
+    }
+  }
+}

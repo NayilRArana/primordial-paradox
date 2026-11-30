@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fcc72e1ac3135dd96790a3c51f664bba815283b2496a0646dca76bda8ea103d4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 22150,
+    "image_sha256": "a9cf0903a78886976ea33a6dbbdb0428e3de5f3d5b4b8486c2e64be64fab9714",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:91748b43d5d98dd1:1363 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 4\nUI_ALIGNMENT: 2\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the MERCY and HEAT text block at the top right left by 24 pixels and down by 8 pixels so HEAT and the small white square after it sit fully on grey bricks instead of being sliced by the top window edge\nFIX 2: Move the black WIND label bar in the middle right down by 8 pixels and move the cyan round sprite sitting above it up by 8 pixels so its lower blue edge is not hidden behind the black bar and the WIND text does not straddle the water line\nFIX 3: Remove the clipped white letter fragments at the extreme left edge around mid height and the clipped yellow and red boat fragment at the extreme right edge around mid height, or pull both fully inside the frame by 8 pixels so no half sprite is cut by the border",
+    "usage": {
+      "completion_tokens": 1251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1040
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2359
+    }
+  }
+}

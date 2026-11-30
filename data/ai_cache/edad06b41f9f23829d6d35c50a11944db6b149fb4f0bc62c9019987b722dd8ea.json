@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "edad06b41f9f23829d6d35c50a11944db6b149fb4f0bc62c9019987b722dd8ea",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:56Z",
+  "request": {
+    "image_bytes": 1400,
+    "image_sha256": "6c744d8acc2b8fa732b053e545e4a24867bded19d69374850bbe29087a3595a3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:216285bb95f0341e:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 4\nSILHOUETTE: 3\nOUTLINE: 4\nANIMATION_POTENTIAL: 3\nFIX 1: In the leftmost down facing frame, remove the two lowest rows of black hair pixels directly above the peach face tile and move the single black eye pixel one pixel lower, so the head tile uses only black hair, peach skin and its dark outline instead of merging into one black blob.\nFIX 2: In the white tunic on the down facing frames, replace the central black belt pixel with a two pixel wide horizontal blue belt row and remove the second blue pixel under the left arm, so the body tile stays within white, blue and black outline only and does not reuse the head hair black.\nFIX 3: In the rightmost side facing frame, add one dark outline pixel to the left edge of the white staff shaft in every row and shift the front blue leg pixel one pixel forward while shifting the rear blue leg pixel one pixel backward in the alternate side frame, so the staff separates from the grey surround and the walk cycle reads at 1x NES scale.",
+    "usage": {
+      "completion_tokens": 1450,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1203
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1915
+    }
+  }
+}

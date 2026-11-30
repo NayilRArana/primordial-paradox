@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b36be4c11d54f06baadb1585c10d5d3ce4d98861dc9f18807ed0dcba6e7eaf0f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:06:03Z",
+  "request": {
+    "image_bytes": 1206,
+    "image_sha256": "3b2d4efeacd5252afcff240ba0be0fbcfb47f91adcb13d987832789e2d893cda",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c451b3d3e786f3dc:1474 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 3\nSILHOUETTE: 3\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: In frames 1 and 2 change the two eye pixels and the mouth pixel in the light cyan face from light cyan to the darkest navy palette colour so the face reads at 6x instead of a blank cyan block\nFIX 2: In frame 3 change the solid royal blue hair mass covering rows 1 to 5 to the darkest navy palette colour and keep only the lower shirt rows in royal blue so the back of the head separates from the torso\nFIX 3: In frames 5 to 8 change the bottom two rows of the legs from light cyan diagonal pixels to the darkest navy palette colour and shift the front foot one pixel forward so each walk step has a distinct outline against the grey backdrop",
+    "usage": {
+      "completion_tokens": 1128,
+      "completion_tokens_details": {
+        "reasoning_tokens": 931
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1593
+    }
+  }
+}

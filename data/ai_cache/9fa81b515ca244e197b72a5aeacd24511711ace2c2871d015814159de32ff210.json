@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9fa81b515ca244e197b72a5aeacd24511711ace2c2871d015814159de32ff210",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:64fb19715505e83a:1104 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 4 heard about the scrap, wary and specific\n2. 6 saw the fight, steps back a bit\n3. 5 heard the noise, holds his meal deal\nBEST: 4",
+    "usage": {
+      "completion_tokens": 430,
+      "completion_tokens_details": {
+        "reasoning_tokens": 377
+      },
+      "prompt_tokens": 309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 739
+    }
+  }
+}

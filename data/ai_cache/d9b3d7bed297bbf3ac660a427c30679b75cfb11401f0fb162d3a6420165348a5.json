@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d9b3d7bed297bbf3ac660a427c30679b75cfb11401f0fb162d3a6420165348a5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:27Z",
+  "request": {
+    "image_bytes": 5058,
+    "image_sha256": "61ac43d3b5e97af81f5a949d0229644961de1292f71095a72a507236bebc26ea",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bff3c820d37e55bc:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 4\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 4\nFIX 1: B dog's grey face meets its pale yellow chest with no dark separating pixel so the chin and forelegs merge into one blob add a 1 pixel dark brown outline row under the grey face and recolour the bottom 2 yellow pixels to dark brown paws\nFIX 2: C man's face and C dog's coat share the same pale yellow so skin and dog read as one mass at small size recolour the 6 pale yellow skin pixels on C man's face to the pale skin tone used on A man's face and keep the black eye pixels unchanged\nFIX 3: A man's solid brown shoes merge into his dark trousers with no ankle gap add a 1 pixel black outline row directly above each shoe and remove 1 brown pixel from the inner edge of each shoe",
+    "usage": {
+      "completion_tokens": 3287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3078
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3838
+    }
+  }
+}

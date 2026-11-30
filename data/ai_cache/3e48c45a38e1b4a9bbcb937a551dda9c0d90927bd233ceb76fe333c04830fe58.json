@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3e48c45a38e1b4a9bbcb937a551dda9c0d90927bd233ceb76fe333c04830fe58",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2a4b433c2e868d89:1257 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Hands up, no trouble / * He nods from the cab / * Flask held safe and warm\n2. * You wave, he waves back / * Cab nod past the fog / * Tea stays dry for now\n3. * You spare the man lunch / * He keeps his flask aloft / * Gulls get no feast today\n4. * He lowers hook a notch / * Nods at you below / * Soup stays warm up high\n5. * No fight, just clank / * He sips tea from cab / * Harbour breeze says hi",
+    "usage": {
+      "completion_tokens": 424,
+      "completion_tokens_details": {
+        "reasoning_tokens": 296
+      },
+      "prompt_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 745
+    }
+  }
+}

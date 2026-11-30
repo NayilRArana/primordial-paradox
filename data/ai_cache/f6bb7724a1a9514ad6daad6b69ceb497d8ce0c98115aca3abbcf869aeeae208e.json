@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f6bb7724a1a9514ad6daad6b69ceb497d8ce0c98115aca3abbcf869aeeae208e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:45Z",
+  "request": {
+    "image_bytes": 2040,
+    "image_sha256": "9fb2f34bb85a0d92560257dbcceb99db26f9d53e946780949a863bfbc8011b60",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e693dd4c50f1ed8f:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 4\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: Recolour the brown object in B left hand at viewer right from bench brown to light grey and add a 1 pixel dark outline around its outer edge so it separates from the bench top row directly below it.\nFIX 2: Change the two 1 pixel pale grey eye dots in B face to 2 pixel wide very dark pixels with 1 pixel of skin between them and add a 1 pixel dark line under the brown fringe to separate hair from forehead skin.\nFIX 3: Replace the three orange pixels on the top left edge of B bench and the one orange pixel on its top right edge with the bench brown fill and replace the single orange pixel on the grey shorts with grey so orange is limited to the shirt.",
+    "usage": {
+      "completion_tokens": 3037,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2837
+      },
+      "prompt_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3462
+    }
+  }
+}

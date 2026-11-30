@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e31b1df1fce36ac293e9b63b3e4d0f1a158dfdb8bfc172e3b56ee690997d0d97",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:07Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2543a7635f48f031:1445 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 9\nSILHOUETTE: 9\nOUTLINE: 8\nANIMATION_POTENTIAL: 3\nFIX 1: C face grey pixels under the cap brim read as stone so recolour the central face block to NES palette pale skin pink while keeping the two black eye pixels unchanged\nFIX 2: C cap dome cyan pixels match the jacket cyan pixels so recolour the top three cap rows to NES palette light grey blue to separate head from torso\nFIX 3: C legs form one solid cyan block with no knee break so insert dark outline pixels down the inner right leg and inner left leg for two separable legs",
+    "usage": {
+      "completion_tokens": 1566,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1412
+      },
+      "prompt_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2126
+    }
+  }
+}

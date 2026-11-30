@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6560c51017f395ef719cc63ee4899bb3f64a4410b0e27c1b0d5369770e9e94ba",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:66898c0c9ec787fd:1592 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He crouches by a bucket. / * He wants old coins. / * He fears your hands.\n2. * He licks his dry lip. / * He wants to go home. / * He fears the last shot.\n3. * He hums, off key. / * He wants tide money. / * He fears loud bangs.\n4. * He wipes his nose. / * He wants thin soup. / * He fears your boots.\n5. * He folds his gloves. / * He wants dry socks. / * He fears cold mud.",
+    "usage": {
+      "completion_tokens": 477,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 423,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 900
+    }
+  }
+}

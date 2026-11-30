@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "27db2b29bfd3cbb192576fdae29e562333772a2d58b493d1d182913943a28f9e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:15:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1804d095a0119b7b:1515 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Mudlark scrapes shore mud. / * He wants lost coins. / * He fears dry hot sun.\n2. * Man pokes wet flat mud. / * He wants old rings. / * He fears boots on toes.\n3. * Local lad digs low tide. / * He wants tideline loot. / * He fears sun baked mud.\n4. * Hunched man beeps at mud / * He wants cash today. / * He fears cold lunch.\n5. * Beep hunter stalks shore. / * He wants coins with dates. / * He fears mud that is warm.",
+    "usage": {
+      "completion_tokens": 561,
+      "completion_tokens_details": {
+        "reasoning_tokens": 424
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 969
+    }
+  }
+}

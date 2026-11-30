@@ -1,0 +1,9 @@
+# README section draft, 2026-12-01 (Muse Ember draft, check every number before use)
+
+How Muse Ember was used
+
+Muse Ember was used during the hackathon window from 28 November 2026 to 30 November 2026. In that window muse-ember-1.0 made 2526 calls with 1032321 prompt tokens of which 51020 were cached and 1865033 completion tokens. At list price that is 1.0309 USD against a 10.00 USD cap leaving 8.9691 USD by that calculation. That remaining balance must be read from the Meta dashboard. The client has no balance endpoint and these numbers are logged tokens times list price. The cache is overwritten when an identical request repeats and failed calls are not logged so the true figure can only be higher than the older entries show. Full per call detail is rebuilt by python tools/ember_trace.py.
+
+Concrete jobs were limited to drafting with review and to critique with checking. Muse Ember drafted dialogue and produced judged selection among candidate lines and a human reviewed and approved the final text before it entered game data. It also gave sprite and screenshot vision critique on generated art and on in game screenshots and that critique was used to choose and revise assets. For boss work it produced boss pattern tables and the data validator simulation checked those tables before they were accepted. Scoring and selection across those jobs used the shared scoring CLI tools/ember_score.py so human judgement and model scores stayed comparable.
+
+Limits are stated plainly. Some answers were replayed from the cache in data/ai_cache for identical requests and were not fresh generation. Some tests were still failing at submission and not every system was verified in a compiled build with some areas only tested headlessly. Human review remained the final gate for dialogue and for art choices.

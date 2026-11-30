@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c65f1189cc82d46a4d5fb2f599bb12163229bb4463b1b19038df440d20c6d5ba",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:22:43Z",
+  "request": {
+    "image_bytes": 5187,
+    "image_sha256": "4250f337ce21328cb5ab8b21a67080c24665ec5a4c8f0abcb827e3c7a3aad60a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c268c5e8e24e2994:1444 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: B: replace the pink flat block on the centre of the bike frame with the light grey already used for the tank on C to remove the extra pink colour\nFIX 2: A: replace the grey face block under the yellow helmet with the pale skin tone used on B and add 1 pixel of dark outline under the jaw so the face separates from the yellow jacket\nFIX 3: C: add a 1 pixel dark outline along the white bike tank where it touches the grey trousers so the leg silhouette stops merging into the frame",
+    "usage": {
+      "completion_tokens": 1320,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1158
+      },
+      "prompt_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1878
+    }
+  }
+}

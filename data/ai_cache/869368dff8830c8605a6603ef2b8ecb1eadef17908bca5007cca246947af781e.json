@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "869368dff8830c8605a6603ef2b8ecb1eadef17908bca5007cca246947af781e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b74f1844a7c1754a:1088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 whole sentences and fleeing\n2. 3 slip away, chip shop specific\n3. 1 empty streets fits quiet town\nBEST: 6",
+    "usage": {
+      "completion_tokens": 579,
+      "completion_tokens_details": {
+        "reasoning_tokens": 534
+      },
+      "prompt_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 874
+    }
+  }
+}

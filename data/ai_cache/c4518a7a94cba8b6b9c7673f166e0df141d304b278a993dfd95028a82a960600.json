@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c4518a7a94cba8b6b9c7673f166e0df141d304b278a993dfd95028a82a960600",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:02Z",
+  "request": {
+    "image_bytes": 5288,
+    "image_sha256": "defacb5cb208aee781df09dc6ede84e94e5c86faea8f950346ed563ae48309a6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c519a4914f644b7b:1447 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 9\nSILHOUETTE: 8\nOUTLINE: 7\nANIMATION_POTENTIAL: 7\nFIX 1: C left hand on the right side of the sprite is a solid brown block merged into the red sleeve, insert 1 pixel of dark outline vertically and 1 pixel of skin tone at the fingertip edge to separate hand from jacket\nFIX 2: C shoes at the bottom are the same brown as the trouser outline and vanish on the dark blue backdrop, recolour the bottom 2 rows of each shoe to the darkest brown in the NES palette and add 1 white pixel sock line above each shoe\nFIX 3: A white tote held in the hand on the left side of sprite A reads as a face highlight blob, recolour its lower 2 rows to Saints red and keep a single 1 pixel white stripe row so the bag separates from the pale hand",
+    "usage": {
+      "completion_tokens": 1397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1188
+      },
+      "prompt_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1956
+    }
+  }
+}

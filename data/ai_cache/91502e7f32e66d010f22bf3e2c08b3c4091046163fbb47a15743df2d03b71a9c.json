@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "91502e7f32e66d010f22bf3e2c08b3c4091046163fbb47a15743df2d03b71a9c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:12:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fa99aa697b36cc74:885 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 slip away to NCP\n2. 2 Highfield specific\n3. 1 generic but matches\nBEST: 3",
+    "usage": {
+      "completion_tokens": 297,
+      "completion_tokens_details": {
+        "reasoning_tokens": 257
+      },
+      "prompt_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 539
+    }
+  }
+}

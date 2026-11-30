@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9f9cecef9d41a6431216f19bda37bb6057ad7d657c53d0687638977a7585d1ac",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 22126,
+    "image_sha256": "de962ac0dd31e09110950cd02647d329364591b4989d6962a36dd41ca749ac65",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e6639e8ef61a96aa:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 3\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the cropped brown and blue boat sprite at the right edge middle, currently cut off at the screen border, 24 pixels left so its full 16 pixel width is visible in the blue water\nFIX 2: Move the MERCY text at the top right down 8 pixels and right 8 pixels off the stone wall bench so the white 8x8 letters no longer overlap the bench legs and the beige building edge\nFIX 3: Replace the dithered red white yellow checkered tile on the bridge directly above the central blue sprite with a solid two colour tile in NES red and dark brown, removing the extra colours in that 16x16 cell",
+    "usage": {
+      "completion_tokens": 976,
+      "completion_tokens_details": {
+        "reasoning_tokens": 791
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2084
+    }
+  }
+}

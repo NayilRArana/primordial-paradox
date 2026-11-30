@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "028c303831ed6b5456805be038a7fddb5097ff4bc0647f9292c6feeb0b269d87",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e26d23b89ccf9382:1195 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Bride exhales slowly / * Confetti stays airborne / * Nobody asks your name\n2. * Sashes relax at last / * Bride finds her voice / * Cake is briefly forgotten\n3. * Squad drifts to pier / * Glitter sticks to shoes / * Rain holds its grudge\n4. * You walk off spare / * Bride remains baffled / * Hens approve quietly\n5. * Their phones lower / * Photos postponed somehow / * Bride fears next round",
+    "usage": {
+      "completion_tokens": 398,
+      "completion_tokens_details": {
+        "reasoning_tokens": 290
+      },
+      "prompt_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 700
+    }
+  }
+}

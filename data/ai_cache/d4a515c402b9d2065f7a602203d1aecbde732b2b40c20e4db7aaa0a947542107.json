@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d4a515c402b9d2065f7a602203d1aecbde732b2b40c20e4db7aaa0a947542107",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9b44bd545607bbfd:908 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 5 tea break and red dot\n2. 3 visor and laser intact\n3. 1 laser dies cleanly\nBEST: 5",
+    "usage": {
+      "completion_tokens": 300,
+      "completion_tokens_details": {
+        "reasoning_tokens": 257
+      },
+      "prompt_tokens": 253,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 553
+    }
+  }
+}

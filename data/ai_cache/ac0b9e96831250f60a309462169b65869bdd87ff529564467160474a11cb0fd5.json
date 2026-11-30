@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ac0b9e96831250f60a309462169b65869bdd87ff529564467160474a11cb0fd5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:05:55Z",
+  "request": {
+    "image_bytes": 1400,
+    "image_sha256": "6c744d8acc2b8fa732b053e545e4a24867bded19d69374850bbe29087a3595a3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4ea2768d92728d7c:1473 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 5\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: In the first two down frames, the peach face is only about 4 pixels wide with eyes merged into the black hairline, so move the hairline up one pixel row and place two single black eye pixels on the peach row below it to separate face from hair.\nFIX 2: In the third and fourth up frames, the head is a solid black block with no skin or hair highlight pixels, so change the bottom centre two pixels of that block to peach skin to show neck and break the black mass against the white and blue body below.\nFIX 3: On the rightmost side frame, the white staff is a one pixel wide white vertical line touching the white shirt sleeve pixels so edges disappear, so recolour the staff pixels in the middle rows to NES dark grey and shift the top hook pixel one pixel left away from the white sleeve.",
+    "usage": {
+      "completion_tokens": 1611,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1388
+      },
+      "prompt_tokens": 465,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      },
+      "total_tokens": 2076
+    }
+  }
+}

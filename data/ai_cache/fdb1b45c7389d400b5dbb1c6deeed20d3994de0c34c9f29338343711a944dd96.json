@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fdb1b45c7389d400b5dbb1c6deeed20d3994de0c34c9f29338343711a944dd96",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:46Z",
+  "request": {
+    "image_bytes": 4148,
+    "image_sha256": "587f5dc334d83fca346702ed5c297bae6f2943bcf01d5617d6fb5cae210f094a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a3af53b7b0397418:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 6\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 2\nANIMATION_POTENTIAL: 4\nFIX 1: A recolor the outermost pixel column of both trouser legs and the shoe row to the darkest NES palette colour so the teal legs separate from the dark blue backdrop at the bottom edge.\nFIX 2: B replace the two pixel wide brown outline around the left arm, right hip and boots with a single pixel darkest colour outline and recolor boot pixels to dark teal leaving only the hair brown.\nFIX 3: C recolor the brown chin and cheek pixels to the pale skin colour used on B face and add one dark mouth pixel in the centre of the face so the face reads as skin not as part of the brown outline.",
+    "usage": {
+      "completion_tokens": 2470,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2288
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3021
+    }
+  }
+}

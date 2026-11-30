@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6eb98f83c9baec78bbbc3ea70fa03f88068d2aae3e0fc71cebf8d5e1add6cdc0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:34Z",
+  "request": {
+    "image_bytes": 4413,
+    "image_sha256": "3699100d82ede91f9fad1dc36d99de64303c1602db38fa2962ecf9555a2e1fb1",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:97763ba43a3a25f2:1403 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 3\nPALETTE_COHESION: 2\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 2\nFIX 1: C face and ears use pale grey skin pixels that read as undead against the cyan cap and jacket, recolour the face block to the warm peach skin tone used on A and make both eyes solid 2 pixel black squares\nFIX 2: A cap brim merges into the hair and forehead because the brim row uses the same periwinkle as the jacket, insert a continuous 1 pixel dark navy row across the full 8 pixel brim width under the cap crown\nFIX 3: B shoes are blue purple and merge with the cyan trouser hems and brown outline at the toe, recolour the top 4 pixels of each shoe to cream beige and add a 1 pixel black sole row under each shoe",
+    "usage": {
+      "completion_tokens": 2078,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1877
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2630
+    }
+  }
+}

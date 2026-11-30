@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e6a5f319be00ce9d4d37b8c7696f0a87ab62513226511d1411fb21fa9a48ab1f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:20Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:46e818673334bdb9:1092 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 nicked and Roy\n2. 6 cold tea\n3. 5 coughing and cells\nBEST: 3",
+    "usage": {
+      "completion_tokens": 476,
+      "completion_tokens_details": {
+        "reasoning_tokens": 437
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 776
+    }
+  }
+}

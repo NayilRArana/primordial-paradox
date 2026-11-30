@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1c55c9676894c80eeb59ff8735b69824984d4e29860c0c2ed9dafcbe373317cd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0f4bcd47f4d8b970:1608 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Police dog handler. / * He wants the killer gone. / * He fears you, a lot.\n2. * Dog handler on duty. / * He wants you nicked fast. / * He fears this quiet town.\n3. * PC with a big dog. / * He wants backup to arrive. / * He fears being alone.\n4. * Young handler, pale face. / * He wants to walk away. / * He fears the night air.\n5. * A copper and his dog. / * He wants you in cuffs. / * He fears your cold stare.",
+    "usage": {
+      "completion_tokens": 431,
+      "completion_tokens_details": {
+        "reasoning_tokens": 298
+      },
+      "prompt_tokens": 420,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 851
+    }
+  }
+}

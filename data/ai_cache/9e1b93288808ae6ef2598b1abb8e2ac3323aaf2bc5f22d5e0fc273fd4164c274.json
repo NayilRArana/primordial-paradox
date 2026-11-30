@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9e1b93288808ae6ef2598b1abb8e2ac3323aaf2bc5f22d5e0fc273fd4164c274",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:50Z",
+  "request": {
+    "image_bytes": 4392,
+    "image_sha256": "6023b66ef5da383b35087bca0b78a0323dbd2eee0db04f6bf1d6d1d829cdec3c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:57040c3e60d34c88:1405 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 8\nPALETTE_COHESION: 3\nSILHOUETTE: 8\nOUTLINE: 2\nANIMATION_POTENTIAL: 7\nFIX 1: On sprite A left wing tip at viewer left, delete the two stray light grey pixels protruding beyond the brown edge and replace them with darkest NES grey so the feather tip ends in a clean 1 pixel outline point\nFIX 2: On sprite B face centre, replace the single reddish pixels for the eyes and the light grey beak drop with a 2 pixel vertical darkest NES grey eye on each side of the beak and a 3 pixel medium grey beak so the angry expression reads against the white head\nFIX 3: On sprite C head crest and outer edges of both grey wings, replace every brown gold outline pixel with darkest NES grey at 1 pixel thickness and recolour the 4 pixel tan beak in the centre of the face to medium grey so the head and wing edges separate from the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 3236,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3014
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3788
+    }
+  }
+}

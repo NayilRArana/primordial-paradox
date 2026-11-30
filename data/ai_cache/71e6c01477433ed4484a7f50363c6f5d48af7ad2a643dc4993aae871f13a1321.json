@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "71e6c01477433ed4484a7f50363c6f5d48af7ad2a643dc4993aae871f13a1321",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:16:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:493e25bf17a1444e:1051 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 3 lowers the hook and keeps the soup warm up high\n2. 1 spares the lunch and the gulls go unfed\n3. 6 harbour clank and a cab tea-sip\nBEST: 3",
+    "usage": {
+      "completion_tokens": 453,
+      "completion_tokens_details": {
+        "reasoning_tokens": 394
+      },
+      "prompt_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 749
+    }
+  }
+}

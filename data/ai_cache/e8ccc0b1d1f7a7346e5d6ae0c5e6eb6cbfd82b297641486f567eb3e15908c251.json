@@ -1,0 +1,37 @@
+{
+  "backend": "meta",
+  "key": "e8ccc0b1d1f7a7346e5d6ae0c5e6eb6cbfd82b297641486f567eb3e15908c251",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T22:03:33Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:baaf17f99c322fbe:808 chars>",
+        "role": "system"
+      },
+      {
+        "content": "The routing rules: draft with Ember first, run tests on Pine rather than locally, batch art through Muse Image or Kaggle, ask Gemini for a second opinion with short prompts, and log every node call in `knowledge/polish_*_log_*.md`.\n\n",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**Routing rules**\n\nWe draft with Ember first.\n\nWe run tests on Pine, not locally.\n\nWe batch art through Muse Image or Kaggle.\n\nWe ask Gemini for a second opinion with short prompts.\n\nWe log every node call in `knowledge/polish_*_log_*.md`.",
+    "usage": {
+      "completion_tokens": 158,
+      "completion_tokens_details": {
+        "reasoning_tokens": 92
+      },
+      "prompt_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 400
+    }
+  }
+}

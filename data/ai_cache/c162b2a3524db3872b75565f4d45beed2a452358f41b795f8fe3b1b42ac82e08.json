@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c162b2a3524db3872b75565f4d45beed2a452358f41b795f8fe3b1b42ac82e08",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:24:04Z",
+  "request": {
+    "image_bytes": 22126,
+    "image_sha256": "de962ac0dd31e09110950cd02647d329364591b4989d6962a36dd41ca749ac65",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3c37472a571a163c:1362 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Shift the MERCY text at the top right left by 24 pixels so the final Y clears the black bar and the peach building at the right edge is moved fully on screen or removed, since both words and the orange door are clipped by the window border.\nFIX 2: Replace the solid black square voids in the grey brick wall above the central pier, including the one left of the blue diamond and the one right of it, with the surrounding light grey brick pattern so they stop reading as holes or UI buttons.\nFIX 3: Move the cyan dome sprite above the WIND black bar up by 8 pixels and left by 8 pixels so its full bottom edge sits on the grey quay railing instead of being sliced by the black bar, and align the WIND bar left edge to the pier rail at the central checkered tile.",
+    "usage": {
+      "completion_tokens": 956,
+      "completion_tokens_details": {
+        "reasoning_tokens": 736
+      },
+      "prompt_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2064
+    }
+  }
+}

@@ -1,0 +1,2090 @@
+[
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_busker_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 6,
+      "PALETTE_COHESION": 5,
+      "SILHOUETTE": 6,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 5,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 4,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 5.4,
+    "fixes": [
+      "A recolour the outer two pixel columns of the purple cape hem from dark purple to pale lavender so the cape separates from the dark blue backdrop",
+      "A change the brown pixels of the guitar body at waist height to mustard yellow to separate the instrument from the brown trousers and boots",
+      "A replace the grey pixels at the centre of the tall hat with bright blue to match the two feather plumes and reduce the extra colour on the head"
+    ],
+    "all_fixes": [
+      "A recolour the outer two pixel columns of the purple cape hem from dark purple to pale lavender so the cape separates from the dark blue backdrop",
+      "A change the brown pixels of the guitar body at waist height to mustard yellow to separate the instrument from the brown trousers and boots",
+      "A replace the grey pixels at the centre of the tall hat with bright blue to match the two feather plumes and reduce the extra colour on the head",
+      "A is the best candidate so keep A and recolour the guitar body at his right hand from outline brown to pale tan with a single black pixel sound hole so it stops merging with his brown boots",
+      "B recolour the central torso from solid dark brown to the purple used on the hat so the peach face sits on a visible shirt and the two brown legs read as separate limbs",
+      "C replace the grey three pixel highlight cluster on the top left of the head with one dark outline pixel and add one black pixel eye on the pale face so the head stops merging with the white scarf",
+      "B the solid brown torso and splayed legs read as one blob so carve a 2 pixel wide transparent notch between the legs and recolour the inner thigh pixels to the purple cape colour to split the silhouette",
+      "C the pale grey gull shape on the top left of the head blends into the grey face pixels so recolour the gull beak and eye pixels to the dark outline colour and shift the gull 2 pixels left to separate it from the hair pixels",
+      "A the brown guitar body held at the right hip is a featureless brown block so add a 1 pixel wide pale wood stripe along its lower edge and a 2 pixel dark sound hole in its centre to make the busker instrument readable"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_chip_shop_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 2,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "overall": 6.6,
+    "fixes": [
+      "B the small fish held up on the viewer's left is a brown grey blob matching the sleeve so change its top two pixels to NES white and keep one dark pixel for the eye so it reads as a fish rather than a fist",
+      "C the flat grey face has no visible eyes or mouth so add two single dark pixels for eyes spaced three pixels apart and a two pixel dark mouth below the centre pixel to match B expression level readability",
+      "A the white cap blends into the white apron against the dark blue backdrop so add a one pixel light grey shading row under the cap brim and remove the white pixel at the centre top of the cap to separate hat from face"
+    ],
+    "all_fixes": [
+      "B the small fish held up on the viewer's left is a brown grey blob matching the sleeve so change its top two pixels to NES white and keep one dark pixel for the eye so it reads as a fish rather than a fist",
+      "C the flat grey face has no visible eyes or mouth so add two single dark pixels for eyes spaced three pixels apart and a two pixel dark mouth below the centre pixel to match B expression level readability",
+      "A the white cap blends into the white apron against the dark blue backdrop so add a one pixel light grey shading row under the cap brim and remove the white pixel at the centre top of the cap to separate hat from face",
+      "B raised right hand fish is a muddy grey brown blob that merges with the fingers so redraw it as a separate 6 pixel pale grey fish with one dark pixel for the eye and one dark pixel tail",
+      "B white apron bottom is a solid block with no leg separation so add a 2 pixel dark brown vertical gap in the centre of the apron hem and split the brown trousers below into two 4 pixel wide legs",
+      "C face is flat light grey with two dot eyes and no mouth so replace the grey face pixels with the skin tone and dark moustache pixels from B and remove the teal trouser pixels to match B brown legs",
+      "B forehead: add an 8 pixel wide white paper hat in two rows above the bald peach dome so B reads as chip shop staff rather than a customer, leaving a 1 pixel skin brow line below it",
+      "A raised right hand: carve a 1 pixel transparent gap through the grey pixels where the large fish touches the grey sleeve and recolour the fish belly pixels to pale blue grey so the tail and head separate at NES scale",
+      "C apron bottom edge: cut a 2 pixel wide notch in the centre of the white apron hem and recolour the 4 exposed trouser pixels below it to dark navy so the two teal legs read as separate instead of one block"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_crane_op_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 1,
+      "OUTLINE": 0,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 7.2,
+    "fixes": [
+      "B centre sprite: replace the grey pixels across the lower face and chin with the peach skin tone used on A so the eyes separate from the silver thermos on the left hand against the dark blue backdrop",
+      "A leftmost sprite: change the solid dark brown block on the right side of the peach jacket to the orange used on the helmet shell and add one dark outline pixel column where the jacket meets the brown trousers so the pocket stops merging with the legs",
+      "C rightmost sprite: replace the teal blue pixels in the centre trousers with the brown used for the boots and remove the white pixels in the centre of the helmet so the extra colours and small silver chest details stop reading as noise at battle scale"
+    ],
+    "all_fixes": [
+      "B centre sprite: replace the grey pixels across the lower face and chin with the peach skin tone used on A so the eyes separate from the silver thermos on the left hand against the dark blue backdrop",
+      "A leftmost sprite: change the solid dark brown block on the right side of the peach jacket to the orange used on the helmet shell and add one dark outline pixel column where the jacket meets the brown trousers so the pocket stops merging with the legs",
+      "C rightmost sprite: replace the teal blue pixels in the centre trousers with the brown used for the boots and remove the white pixels in the centre of the helmet so the extra colours and small silver chest details stop reading as noise at battle scale",
+      "B raised left brown glove is merged with sleeve as one dark blob, add a 1 pixel black separation line between glove and orange sleeve and add 2 tan highlight pixels on glove edge",
+      "B pale grey face and beard area reads as a mask, replace the 4 grey pixels around the nose and mouth with mid skin tone from the NES palette and keep only the beard grey",
+      "B lower legs and boots are one solid brown block, add a 1 pixel black vertical line down the centre of the legs from the jacket hem to the boots to separate the stride for walking animation",
+      "B change the solid brown pixels of the trousers between the legs and directly above the boots to dark blue for the inner leg gap and the lowest trouser row so the two legs read as separate shapes",
+      "B replace the flat grey pixels of the face under the orange hard hat brim with skin tone pixels and add two single black eye pixels one row below the brim so the eyes and mouth are visible at NES scale",
+      "B change the outer brown pixels of the raised glove on the right side of the image to the dark outline colour and add a 1 pixel transparent gap between that glove and the orange sleeve so the hand does not merge into the arm"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_cruise_tourist_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 5,
+      "SILHOUETTE": 8,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 1,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 0
+    },
+    "overall": 6,
+    "fixes": [
+      "C face: add two black 1 by 1 pixel eyes and a 2 pixel dark mouth using the black already used for the C camera because the current face is almost blank pale pixels with no readable expression",
+      "A chest and shirt front: remove the scattered grey 1 pixel speckles left and right of the camera strap and fill that area with the plain cream shirt colour because the speckles read as dirt and break the torso at small size",
+      "B camera: recolour the brown camera body to the near black used for the C camera and keep a 1 pixel brown gap between camera and shirt because the present brown on brown edge makes the right side of the B camera disappear"
+    ],
+    "all_fixes": [
+      "C face: add two black 1 by 1 pixel eyes and a 2 pixel dark mouth using the black already used for the C camera because the current face is almost blank pale pixels with no readable expression",
+      "A chest and shirt front: remove the scattered grey 1 pixel speckles left and right of the camera strap and fill that area with the plain cream shirt colour because the speckles read as dirt and break the torso at small size",
+      "B camera: recolour the brown camera body to the near black used for the C camera and keep a 1 pixel brown gap between camera and shirt because the present brown on brown edge makes the right side of the B camera disappear",
+      "A camera strap diagonal pixels on the chest are light grey and vanish against the pale shirt. Replace the broken strap with solid 2 pixel wide dark brown diagonals so the camera reads at NES size.",
+      "B thighs and shorts share identical peach pixels making the legs look bare to the waist. Recolour B shorts to the flat grey used for A trousers and separate the thighs with 1 pixel dark brown outline columns.",
+      "C eyes are single pale pixels almost invisible on the cream face. Replace each eye with 2 vertical dark brown pixels and add a 2 pixel dark brown mouth line below them.",
+      "Sprite C face on the pale blue grey skin pixels change the two eye pixels to NES black move them one pixel further apart and add one dark brown mouth pixel one pixel below and between the eyes",
+      "Sprite C cream shoes at the bottom of the left and right feet shrink each shoe by one pixel on the outer edge and recolour the remaining shoe pixels from cream white to the grey used for the Sprite C shorts",
+      "Sprite C dark brown camera on the upper torso enlarge it to 6 pixels wide and 5 pixels tall centred on the chest and add a 2 pixel wide light grey strap pixel row directly above it across the shirt collar"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_cyclist_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 6,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 5,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 4,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 5
+    },
+    "overall": 5.4,
+    "fixes": [
+      "B front wheel inner pale pink pixels convert to light grey pixels from C bike frame and keep only one white pixel for specular highlight so wheel reads as tyre not pink disc",
+      "A left hand on handlebar is hidden inside grey bike frame pixels so shift hand one pixel left and add a single dark brown outline pixel between hand and frame",
+      "C yellow jacket hem and grey trousers merge at waist with no outline pixel so insert one horizontal dark brown pixel row at waist and move bike front fork one pixel right to clear legs"
+    ],
+    "all_fixes": [
+      "B front wheel inner pale pink pixels convert to light grey pixels from C bike frame and keep only one white pixel for specular highlight so wheel reads as tyre not pink disc",
+      "A left hand on handlebar is hidden inside grey bike frame pixels so shift hand one pixel left and add a single dark brown outline pixel between hand and frame",
+      "C yellow jacket hem and grey trousers merge at waist with no outline pixel so insert one horizontal dark brown pixel row at waist and move bike front fork one pixel right to clear legs",
+      "B: replace the pink flat block on the centre of the bike frame with the light grey already used for the tank on C to remove the extra pink colour",
+      "A: replace the grey face block under the yellow helmet with the pale skin tone used on B and add 1 pixel of dark outline under the jaw so the face separates from the yellow jacket",
+      "C: add a 1 pixel dark outline along the white bike tank where it touches the grey trousers so the leg silhouette stops merging into the frame",
+      "A extended arm hand on the handlebar uses the same light grey as the white frame so recolour its 3 end pixels to the dark brown outline colour and leave 1 light grey pixel for the fingers",
+      "A face under the yellow helmet brim is flat light grey so change the 2 pixels directly below the brim centre to NES white to separate the eye pixel from the helmet shadow",
+      "A right bicycle wheel white centre touches the diagonal white frame so replace the 4 white pixels where the wheel meets the frame with the dark blue backdrop colour to form a 1 pixel gap around the brown tyre ring"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_dog_walker_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 7.2,
+    "fixes": [
+      "A left hand at the end of the black leash by the orange dog should lose its pale skin pixels against the grey sleeve and gain one dark outline pixel on its outer edge so the hand reads as a separate grip",
+      "A grey beanie brim above the eyes should gain a one pixel high dark grey arc across the forehead because the current mid grey brim pixels merge into the black side hair and shorten the face",
+      "A orange dog face should gain one pale tan pixel between the black nose and the viewer right eye because the black nose and eye pixels currently touch and blur the dog expression at NES scale"
+    ],
+    "all_fixes": [
+      "A left hand at the end of the black leash by the orange dog should lose its pale skin pixels against the grey sleeve and gain one dark outline pixel on its outer edge so the hand reads as a separate grip",
+      "A grey beanie brim above the eyes should gain a one pixel high dark grey arc across the forehead because the current mid grey brim pixels merge into the black side hair and shorten the face",
+      "A orange dog face should gain one pale tan pixel between the black nose and the viewer right eye because the black nose and eye pixels currently touch and blur the dog expression at NES scale",
+      "B: change the man 10 by 8 pixel solid yellow face block to the pale skin colour used in A and place two black eye pixels 3 pixels apart with a 3 pixel dark brown mouth pixel line under them so the face reads at NES size",
+      "C: change the dog lower face patch from flat grey to the tan colour used on A dog muzzle and add one centred black nose pixel plus two black eye pixels 2 pixels apart so the dog head stops merging with the yellow coat",
+      "B: cut a 2 pixel wide dark blue backdrop gap between the man solid brown trouser block from the coat hem to the shoe row and give each shoe a separate dark outline pixel edge so the two legs can animate independently",
+      "A man's grey beanie on the upper right edge touches the dark blue backdrop with no dark separation pixel so add a 1 pixel wide dark brown outline along that right edge",
+      "B dog's grey round face merges into its yellow coat on the left side so insert a 1 pixel wide dark brown vertical line between the grey face and the yellow coat",
+      "C man's left boot at the bottom left is a solid dark brown block with no toe highlight so add 2 light grey pixels on the front toe of that boot"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_ferry_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 3,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 6.8,
+    "fixes": [
+      "For B change the coat pixels from the same mid brown as the hair and boots to the teal used for the A coat, keeping brown only for hair, boots and bag so the torso separates from the head and feet at 8 by 8 tile scale",
+      "For C lift the dark fringe of hair up by 2 pixels above the eyebrows and restore the pale skin and dark eye pixels used in A, because the current fringe covers the eyes and makes the face read as a solid brown block against the dark blue backdrop",
+      "For A remove the scattered white single pixels in the top of the hair and keep only one 2 pixel highlight cluster, and add dark outline pixels around the white cup in the raised right hand so the cup does not blend into the hair highlights"
+    ],
+    "all_fixes": [
+      "For B change the coat pixels from the same mid brown as the hair and boots to the teal used for the A coat, keeping brown only for hair, boots and bag so the torso separates from the head and feet at 8 by 8 tile scale",
+      "For C lift the dark fringe of hair up by 2 pixels above the eyebrows and restore the pale skin and dark eye pixels used in A, because the current fringe covers the eyes and makes the face read as a solid brown block against the dark blue backdrop",
+      "For A remove the scattered white single pixels in the top of the hair and keep only one 2 pixel highlight cluster, and add dark outline pixels around the white cup in the raised right hand so the cup does not blend into the hair highlights",
+      "B recolor the central 8 pixel wide coat block from flat brown to teal so the torso separates from the brown hair and boots while keeping the boots brown",
+      "C change the cup in the raised hand by adding one dark rim pixel on top and one dark brown pixel inside the white cup pixels so it reads as a takeaway cup not a white blob",
+      "A change the outer top edge pixels of the hair from mid brown to the darkest outline colour so the head silhouette separates from the dark blue backdrop",
+      "B lower coat and trousers in centre sprite recolour centre pixels below coat hem from mid brown to NES dark blue grey to create two leg shapes against brown boots",
+      "C hairline and chin in right sprite insert one pixel row of black outline between dark brown hair mass and peach face and coat collar to stop face merging into hair",
+      "A eyes on left sprite change two light grey eye pixels to black pixels and add one white highlight pixel on left eye to make gaze readable at 8 pixel face size"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_foreman_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 9,
+      "OUTLINE": 7,
+      "ANIMATION_POTENTIAL": 8
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 1,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 7.6,
+    "fixes": [
+      "For B, redraw the pale paper bundle in the left hand with a 2 pixel dark grey shadow on its lower right edge and a 1 pixel notch separating it from the fingers so it does not merge into a white blob",
+      "For A, add a 2 pixel dark clip at the top centre of the grey clipboard in the left hand and a 1 pixel vertical mid grey line down its centre to break up the plain rectangle",
+      "For C, give the mug in the right hand a 1 pixel dark outline on its right edge and change its inner face from pale yellow to the muted blue grey used for the shirt sleeves"
+    ],
+    "all_fixes": [
+      "For B, redraw the pale paper bundle in the left hand with a 2 pixel dark grey shadow on its lower right edge and a 1 pixel notch separating it from the fingers so it does not merge into a white blob",
+      "For A, add a 2 pixel dark clip at the top centre of the grey clipboard in the left hand and a 1 pixel vertical mid grey line down its centre to break up the plain rectangle",
+      "For C, give the mug in the right hand a 1 pixel dark outline on its right edge and change its inner face from pale yellow to the muted blue grey used for the shirt sleeves",
+      "A the grey clipboard in the right hand is a solid light block with no inner detail so add four dark outline pixels down its left edge and a two by three darker grey sheet mark near its top centre",
+      "B the white mug in the left hand touches the pale vest at its right edge so change that right column of mug pixels to the dark outline colour and leave one transparent pixel gap between mug and vest",
+      "C the cream papers in the right hand match the cream shirt front so recolour the lower four paper pixels to mid grey while keeping the top three paper pixels cream",
+      "A clipboard in the viewer right hand is a solid light grey rectangle with no inner pixels, add a 1 pixel dark outline on its left edge and 2 dark pixels for clip lines near the top so it reads as a clipboard not a blank block",
+      "B hard hat dome uses the same off white as the papers in the viewer right hand, recolour the top 3 rows of the B hat to pale yellow from the NES palette to separate head from props",
+      "C papers in the viewer right hand blend into the dark blue backdrop on their right edge, add a 1 pixel dark outline down the rightmost column of the paper sheet and keep the skin tone pixels of the fingers inside that outline"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_greggs_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 5,
+      "SILHOUETTE": 7,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 3,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 5
+    },
+    "overall": 5.8,
+    "fixes": [
+      "A the orange skin on A's face and on A's right hand uses the same orange as the Greggs bag A holds so face and bag merge into one mass recolour the lower half of A's bag to pale grey blue and keep orange only on the face and hand",
+      "C the light grey speckles on the top of C's brown hair and across C's blue jacket chest read as dither noise at NES scale replace the hair speckles with solid dark brown and the jacket speckles with solid medium blue",
+      "B the grey Greggs bag in B's right hand merges with the grey panel on B's jacket and the grey shoes making one grey blob recolour the bag to warm orange and add a dark brown outline pixel row on its left edge"
+    ],
+    "all_fixes": [
+      "A the orange skin on A's face and on A's right hand uses the same orange as the Greggs bag A holds so face and bag merge into one mass recolour the lower half of A's bag to pale grey blue and keep orange only on the face and hand",
+      "C the light grey speckles on the top of C's brown hair and across C's blue jacket chest read as dither noise at NES scale replace the hair speckles with solid dark brown and the jacket speckles with solid medium blue",
+      "B the grey Greggs bag in B's right hand merges with the grey panel on B's jacket and the grey shoes making one grey blob recolour the bag to warm orange and add a dark brown outline pixel row on its left edge",
+      "B face: recolour the pale grey skin pixels on the forehead and chin to NES palette light peach and keep only the two dark eye pixels, so the mouth and nose read in one colour.",
+      "A paper bag in the raised right hand: recolour its orange body from skin tone to NES palette light grey and add a one pixel dark outline column between the fingers and the bag edge.",
+      "C denim jacket chest and sleeves: remove the scattered one pixel light grey highlights across the torso and replace the mid blue pixels with the main jacket blue, leaving the bag as the only grey element on the left side.",
+      "C: replace the grey pixels on the lower edge of the bag held under the left arm with the near black outline colour so the bag separates from the dark blue backdrop",
+      "B: change the brown trousers on both lower legs to the teal trouser colour used in A and C because the brown merges with the hair and shoes and flattens the leg silhouette",
+      "A: replace the orange brown outline around the right cheek and fingers with the near black outline colour used for the mouth because the warm outline makes the peach skin and Greggs bag tones read as one shape"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_gull_thief_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 5,
+      "SILHOUETTE": 8,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 6.6,
+    "fixes": [
+      "B left eye slanted brown pixels merge into the white head with no dark pixel above them so change the 2 white pixels directly above that eye to the dark outline colour",
+      "B right wing inner edge has a 2 pixel white notch halfway down the grey wing so replace those white pixels with wing grey to restore a clean diagonal wing edge",
+      "B beak grey block blends into the grey cheek pixels below the eyes so change the centre beak row to 2 NES orange brown pixels to separate beak from face"
+    ],
+    "all_fixes": [
+      "B left eye slanted brown pixels merge into the white head with no dark pixel above them so change the 2 white pixels directly above that eye to the dark outline colour",
+      "B right wing inner edge has a 2 pixel white notch halfway down the grey wing so replace those white pixels with wing grey to restore a clean diagonal wing edge",
+      "B beak grey block blends into the grey cheek pixels below the eyes so change the centre beak row to 2 NES orange brown pixels to separate beak from face",
+      "For C, change the light orange pixel at the centre of its beak to dark grey so the beak colour matches its grey cheek feathers and removes an extra colour from the sprite",
+      "For B, erode the topmost brown outline pixel on its raised left wing tip and add one grey pixel to the bottom edge of its right wing so the wing span reads symmetrical in the battle stance",
+      "For A, repaint the brown pixels on its two feet to dark grey and delete the isolated brown pixel below its left foot so each foot is a solid 2 pixel wide block that separates from the dark blue backdrop",
+      "B change the tan pixels along the top edge of the viewer right wing to the dark outline colour used on the body so the wing stops glowing against the dark blue backdrop",
+      "A carve a 2 pixel dark eye and a 3 pixel white beak opening out of the grey smudge on the upper head and tail patch so the thief expression reads at battle size",
+      "C split the merged brown foot blobs at the bottom with a 2 pixel transparent gap and add 3 toe pixels to each foot using the mid brown colour"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_hen_do_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 8,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 1,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 6.4,
+    "fixes": [
+      "C tiara on top of head has grey spikes that merge into the brown outline at 8 pixel width, replace the centre 3 spikes with white palette pixels and keep a single dark outline pixel on the outer spikes only.",
+      "C face and neck use the same pale pink as the highlights in the magenta dress, so the chin vanishes into the sash, change the chin row to the lightest skin tone in the palette and add one dark outline pixel row between chin and dress collar.",
+      "C white handbag at the lower right hand shows a grey L mark that reads as a hole, fill the bag interior with white, move the grey mark to a 2 by 2 pixel corner clasp and thin the brown outline to 1 pixel on the outer edge."
+    ],
+    "all_fixes": [
+      "C tiara on top of head has grey spikes that merge into the brown outline at 8 pixel width, replace the centre 3 spikes with white palette pixels and keep a single dark outline pixel on the outer spikes only.",
+      "C face and neck use the same pale pink as the highlights in the magenta dress, so the chin vanishes into the sash, change the chin row to the lightest skin tone in the palette and add one dark outline pixel row between chin and dress collar.",
+      "C white handbag at the lower right hand shows a grey L mark that reads as a hole, fill the bag interior with white, move the grey mark to a 2 by 2 pixel corner clasp and thin the brown outline to 1 pixel on the outer edge.",
+      "C the white bag in her left hand at lower right, repaint its pale grey inner shape as dark blue pixels and add a 1 pixel pink clasp dot at its top edge so it separates from the pink dress hem",
+      "C the tiara across the top of her head, delete the scattered light grey pixels above her forehead and replace them with a solid 2 pixel high dark outline row so the tiara reads as one object against her brown hair",
+      "C the two brown shoes at the bottom of the pink dress, insert a 1 pixel transparent gap between the shoes and the dress hem and darken the outer shoe pixels to the sprite outline colour so the feet do not merge into the dress",
+      "A paper in raised left hand has a pale yellow bottom edge with no dark separation from the skin forearm, add a 1 pixel dark brown outline along the bottom 4 pixels of the paper where it meets the forearm.",
+      "A sash across the torso ends in scattered white pixels at the waist above the orange trousers, replace the lowest 3 white sash pixels with the red sash colour so the sash edge is a clean 3 pixel diagonal.",
+      "A red bow on top of the head uses the same red as the trousers and reads as hair noise against the dark blue backdrop, recolour the centre 2 red pixels to white so the bow separates from the dark brown fringe below it."
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_ladder_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 1,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 5
+    },
+    "overall": 6.6,
+    "fixes": [
+      "A left sprite crossed forearms across orange chest use same orange as jacket so hands detach in 2 by 2 grey blocks, change forearm pixels directly left and right of centre zip to dark outline colour and keep only the outer 2 grey hand pixels.",
+      "B middle sprite lower brown ladder side rails merge with brown outline around pink legs, change inner ladder pixels beside thighs to light grey NES palette colour in a 1 pixel wide column to restore leg separation.",
+      "C right sprite bare pink torso rows between arms read as skin not pedestrian clothing, change central 6 pixel wide torso block to orange jacket colour used on A and add 1 pixel dark outline at waist where brown shorts begin."
+    ],
+    "all_fixes": [
+      "A left sprite crossed forearms across orange chest use same orange as jacket so hands detach in 2 by 2 grey blocks, change forearm pixels directly left and right of centre zip to dark outline colour and keep only the outer 2 grey hand pixels.",
+      "B middle sprite lower brown ladder side rails merge with brown outline around pink legs, change inner ladder pixels beside thighs to light grey NES palette colour in a 1 pixel wide column to restore leg separation.",
+      "C right sprite bare pink torso rows between arms read as skin not pedestrian clothing, change central 6 pixel wide torso block to orange jacket colour used on A and add 1 pixel dark outline at waist where brown shorts begin.",
+      "A grey helmet and face area. Replace the central light grey pixels touching the dark blue backdrop with one pixel wide NES palette dark outline colour pixels so the head separates from the background at 8x8 scale.",
+      "A crossed forearms over the orange jacket. Change the grey hand pixels at the centre of the chest to 2x2 blocks of peach skin NES palette colour so the hands read apart from the orange sleeves and grey helmet.",
+      "B brown A frame ladder. Change the dark brown side and rung outline pixels to light grey NES palette colour pixels because the brown ladder currently merges with the brown figure outline and the white rung pixels have no contrast.",
+      "A the white vertical stripe down the centre of the orange coat connects the chin to the ladder top and should be narrowed to one pixel and changed to pale grey so the torso reads as one shape",
+      "B the brown A frame ladder uses the same dark brown as the outline around the pink legs and brown shoes so replace the lower two rungs with light grey pixels to separate feet from ladder",
+      "C the pink torso has no clothing pixels between the dark brown shorts and the chin so add a 4 pixel wide orange high vis band across the chest and shoulders to make this a pedestrian in Southampton"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_landlord_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 9,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 8
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 1,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 7.6,
+    "fixes": [
+      "In sprite C, separate the pale raised right hand on the image left into hand and pint by adding a 1 pixel dark brown column behind the thumb and 3 tan beer pixels below the white foam pixels",
+      "In sprite C, add 2 dark red pixels for the mouth directly below the centre of the brown moustache so the smile reads against the pale skin",
+      "In sprite C, extend the grey waistcoat down 2 pixels over the centre of the white shirt band above the brown trousers to stop the belly silhouette splitting into grey, white and brown stripes"
+    ],
+    "all_fixes": [
+      "In sprite C, separate the pale raised right hand on the image left into hand and pint by adding a 1 pixel dark brown column behind the thumb and 3 tan beer pixels below the white foam pixels",
+      "In sprite C, add 2 dark red pixels for the mouth directly below the centre of the brown moustache so the smile reads against the pale skin",
+      "In sprite C, extend the grey waistcoat down 2 pixels over the centre of the white shirt band above the brown trousers to stop the belly silhouette splitting into grey, white and brown stripes",
+      "A: Replace the vertical pink block down the centre of A's chest and belly between the grey vest edges with white shirt pixels and a two pixel dark outline down the centre, reserving pink for the face and both hands only.",
+      "B: Replace the bright green waistcoat pixels on B's torso with the muted grey brown used on C's vest and darken the three centre buttons to the trouser brown, so B stops reading as a different character against the dark blue backdrop.",
+      "C: Add a one pixel dark outline around the beige mug in C's raised right hand on the left side of the sprite and separate the fingers with dark pixels, because the mug foam and hand currently merge into one pale blob at NES size.",
+      "C, best choice, the raised beer mug in his right hand shows a beige fist with no separation from the white shirt cuff, insert a 1 pixel dark brown outline column between fist and cuff and change the top 3 foam pixels to NES palette white",
+      "B, the saturated green vest front in the centre sprite has 4 brown button pixels that vanish at NES scale, change the buttons to 1 pixel NES palette black squares and add a 1 pixel dark outline along the vest edge beside his raised left arm where the white sleeve merges into the beige hand shape",
+      "A, the pink splotches on the white shirt chest below the grey vest in the left sprite read as exposed skin, replace the 6 pink chest pixels with NES palette white, keep pink only on the face and both hands, and change the grey side hair pixels to dark brown to match the trousers outline"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_mudlark_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 8,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 0,
+      "SILHOUETTE": 4,
+      "OUTLINE": 2,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 6.6,
+    "fixes": [
+      "Sprite A: replace the solid light grey face block with skin coloured pixels, add two black 2x2 eye pixels and a dark mouth pixel row so the face reads at NES scale",
+      "Sprite B: shrink the pale bucket in the left hand from a tall solid block to a 4x4 pixel bucket with a dark outline and a grey handle pixel, freeing the brown coat edge behind it",
+      "Sprite C: recolour the pink face pixels to a muted NES skin pink, add dark eye pixels under the hat brim, and change the mustard coat highlight pixels on the right shoulder to brown so the arm separates from the torso"
+    ],
+    "all_fixes": [
+      "Sprite A: replace the solid light grey face block with skin coloured pixels, add two black 2x2 eye pixels and a dark mouth pixel row so the face reads at NES scale",
+      "Sprite B: shrink the pale bucket in the left hand from a tall solid block to a 4x4 pixel bucket with a dark outline and a grey handle pixel, freeing the brown coat edge behind it",
+      "Sprite C: recolour the pink face pixels to a muted NES skin pink, add dark eye pixels under the hat brim, and change the mustard coat highlight pixels on the right shoulder to brown so the arm separates from the torso",
+      "For sprite A replace the roughly twelve single light grey speckle pixels scattered across the brown torso and thighs with solid mid brown so the coat stops reading as perforated mud noise",
+      "For sprite C replace the solid pink pixels covering the cheeks and chin with the pale skin colour used on sprite B and keep only two dark pixels for eyes and mouth so the face stops clashing with the mustard oilskin coat",
+      "For sprite B add one column of black outline pixels along the right edge of the brown coat from waist to knee and around the teal boot toes where the current brown pixels touch the dark blue backdrop",
+      "A change the three light grey speckle pixels on the left chest of the brown coat to dark brown mud pixels so they read as dirt not holes",
+      "B add a one pixel dark outline column along the right edge of the pale sack in the left hand so it separates from the teal trouser leg",
+      "C add two single black eye pixels on the solid pink face block two pixels apart and one pixel above the mouth line so the face reads at battle size"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_pompey_fan_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 7,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 3,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 6,
+    "fixes": [
+      "A recolor the 1 pixel square badge on the left chest of the blue shirt from dark brown to white with a 1 pixel blue centre so the Pompey identity reads at 1x scale",
+      "B recolor the teal cap, teal shirt and teal shorts to Pompey blue and repaint the front held map paper from grey brown to white and pale grey in a 3 pixel checker pattern so the hands and map stop merging into the dark blue backdrop",
+      "C replace the brown hair fringe across the top 4 rows of the head with a blue cap covering rows 1 to 5 and 1 pixel white badge pixel at the front centre so C matches the Pompey fan identity of A"
+    ],
+    "all_fixes": [
+      "A recolor the 1 pixel square badge on the left chest of the blue shirt from dark brown to white with a 1 pixel blue centre so the Pompey identity reads at 1x scale",
+      "B recolor the teal cap, teal shirt and teal shorts to Pompey blue and repaint the front held map paper from grey brown to white and pale grey in a 3 pixel checker pattern so the hands and map stop merging into the dark blue backdrop",
+      "C replace the brown hair fringe across the top 4 rows of the head with a blue cap covering rows 1 to 5 and 1 pixel white badge pixel at the front centre so C matches the Pompey fan identity of A",
+      "B centre newspaper is a plain light grey block covering the hands so print two rows of two pixel dark grey lines across its middle and keep a one pixel dark border on its left edge",
+      "B cap brim and crown are same teal as the shirt and melt into the dark blue backdrop so change the top two pixels of the cap crown to light blue and leave the brown outline on the brim edge",
+      "B shoes are same teal as shorts so the feet vanish at small scale so change the bottom two rows of each shoe to navy blue with one white pixel highlight on each toe",
+      "A replace the light cyan pixels on the cap peak with the Pompey blue from the shirt and add one white pixel on the cap front edge so the cap separates from the dark blue backdrop",
+      "B recolor the teal cap and teal shirt pixels to the exact bright Pompey blue used on the A shirt and remove the grey dot pixels on the centre of the map so the map does not read as a grey chest panel",
+      "C add a blue baseball cap by replacing the top row of brown curly hair pixels on the head and delete the dark grey patch pixels on the right edge of the held map that read as holes"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_saints_fan_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 7,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 0,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 0
+    },
+    "overall": 7.4,
+    "fixes": [
+      "C grey bag in his left hand at the lower left merges with the grey trousers so change the bag bottom two rows to dark grey and add one dark outline pixel on its left edge",
+      "B thin pipe to the right of his mouth is one white pixel thick against the dark blue backdrop so make the pipe bowl and stem two pixels thick in brown and add a white pixel tip",
+      "A white object in his right hand at the lower left has no dark outline and reads as background so add a one pixel dark outline around its left and bottom edges"
+    ],
+    "all_fixes": [
+      "C grey bag in his left hand at the lower left merges with the grey trousers so change the bag bottom two rows to dark grey and add one dark outline pixel on its left edge",
+      "B thin pipe to the right of his mouth is one white pixel thick against the dark blue backdrop so make the pipe bowl and stem two pixels thick in brown and add a white pixel tip",
+      "A white object in his right hand at the lower left has no dark outline and reads as background so add a one pixel dark outline around its left and bottom edges",
+      "A brown fringe pixels above the pale face blend into the eyes so replace the bottom fringe row with one dark outline colour row across the forehead to separate hair from skin",
+      "B white beard pixels merge with the white horizontal shirt stripes so change the two lowest beard rows to mid grey pixels and keep a dark outline row between beard and chest",
+      "C grey flat cap top pixels merge with the dark blue backdrop so add a one pixel dark outline along the top and sides of the cap and change the cap band pixels to red to match the jacket",
+      "C left hand on the right side of the sprite is a solid brown block merged into the red sleeve, insert 1 pixel of dark outline vertically and 1 pixel of skin tone at the fingertip edge to separate hand from jacket",
+      "C shoes at the bottom are the same brown as the trouser outline and vanish on the dark blue backdrop, recolour the bottom 2 rows of each shoe to the darkest brown in the NES palette and add 1 white pixel sock line above each shoe",
+      "A white tote held in the hand on the left side of sprite A reads as a face highlight blob, recolour its lower 2 rows to Saints red and keep a single 1 pixel white stripe row so the bag separates from the pale hand"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_solent_student_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 8,
+      "OUTLINE": 6,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "SILHOUETTE": 2,
+      "OUTLINE": 1,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 6.8,
+    "fixes": [
+      "For C change the light grey backwards cap to the same Solent red used for the hoodie and add a 2 pixel white patch on the front so the head reads as a cap at 256x240 scale",
+      "For B change the 1 pixel orange dot pattern on the grey bag in the left hand to white pixels with a dark outline pixel between each dot so the bag does not merge with the orange hoodie",
+      "For A change the teal trouser block to the dark grey trouser colour used by B and C and recolour the 2 pixel red shoe toes to dark grey with a 1 pixel white highlight so the lower body stays within the 3 colour sprite limit"
+    ],
+    "all_fixes": [
+      "For C change the light grey backwards cap to the same Solent red used for the hoodie and add a 2 pixel white patch on the front so the head reads as a cap at 256x240 scale",
+      "For B change the 1 pixel orange dot pattern on the grey bag in the left hand to white pixels with a dark outline pixel between each dot so the bag does not merge with the orange hoodie",
+      "For A change the teal trouser block to the dark grey trouser colour used by B and C and recolour the 2 pixel red shoe toes to dark grey with a 1 pixel white highlight so the lower body stays within the 3 colour sprite limit",
+      "A best sprite, change the pale grey pixels on the chin and mouth below the nose to NES skin tone pale peach so the face reads against brown hair and orange hoodie",
+      "B bag in right hand, remove the pale grey pixels at the bottom left edge of the bag that merge with the grey trousers and add one dark outline pixel column between the bag and the left leg",
+      "C backwards grey cap, replace the top row grey cap pixels with orange to match the hoodie and separate the cap from the grey bag and grey trousers below",
+      "For A the beige tote bag in the left hand has pale grey cat detail that disappears on the dark blue backdrop so replace the 3 pale grey pixels on the cat face with the dark outline colour and keep the bag white",
+      "For B the face shows only one clear dark eye and the other eye reads as an orange smudge so set both eyes to 2 pixel vertical dark marks and remove the orange pixel beside the nose",
+      "For C the grey cap crown and grey tote bag use the same mid grey so repaint the cap panels with the red orange used in A hoodie and leave grey only for the trousers and bag trim"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_soton_student_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 7,
+      "SILHOUETTE": 8,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 2,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 5
+    },
+    "overall": 6.2,
+    "fixes": [
+      "B face has no visible eye pixels in the beige face rectangle, add two 1 pixel dark brown eyes 4 pixels apart above the small mouth pixel and keep 1 pixel skin gap between them",
+      "C messenger bag strap crossing the teal chest is 1 pixel brown and merges with the brown jacket outline, change the strap to 2 pixel wide beige with 1 pixel dark brown edge on the lower side",
+      "A beige trousers are the same pale beige as the face and bag with no outline between the two legs, add a 1 pixel dark brown vertical line between the legs and along the outer edge of each leg down to the brown shoes"
+    ],
+    "all_fixes": [
+      "B face has no visible eye pixels in the beige face rectangle, add two 1 pixel dark brown eyes 4 pixels apart above the small mouth pixel and keep 1 pixel skin gap between them",
+      "C messenger bag strap crossing the teal chest is 1 pixel brown and merges with the brown jacket outline, change the strap to 2 pixel wide beige with 1 pixel dark brown edge on the lower side",
+      "A beige trousers are the same pale beige as the face and bag with no outline between the two legs, add a 1 pixel dark brown vertical line between the legs and along the outer edge of each leg down to the brown shoes",
+      "B left bag outer grey pixels merge with B grey trouser pixels at the lower left edge, replace the 3 edge grey pixels with the tan hair highlight colour to separate bag from legs at NES scale",
+      "B centre blazer lower button pixel vanishes against the teal torso, change that single button pixel to the pale shirt colour used at B collar so the torso midpoint reads in one frame",
+      "B right shoe toe pixels merge with the brown outline along the bottom right edge, set the 2 outermost toe pixels to the darkest NES brown used for B hair shadow to harden the foot silhouette",
+      "C the cream satchel at viewer right hip is a flat 10 by 12 pixel block with no flap, add a 1 pixel brown horizontal line across its top third and a 2 pixel dark buckle square to separate it from the grey trousers below",
+      "A the pale peach lower legs between the beige shorts hem and the brown shoes read as one block with the tote, recolour those 8 pixels of leg to the grey trouser colour used on B and add a 1 pixel dark outline between leg and shoe",
+      "B the blank beige face under the grey streaked fringe has no eyes, add two 1 by 2 pixel dark navy eyes spaced 4 pixels apart and a 2 pixel dark mouth centred below the nose gap to fix the featureless head"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_sotonian_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 8,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 3,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "overall": 6.2,
+    "fixes": [
+      "B replace the brown beard pixels and brown side hair pixels with the dark outline colour already used on the trouser hem so the chin and ears stop showing an orange halo",
+      "A replace the lavender torso and leg pixels with the bright cyan colour used on the B tracksuit so the pale blue cap and cream face no longer merge into one low contrast mass",
+      "C replace the grey face pixels with the pink skin tone used on the B face and the grey cap top with the darker blue cap pixels from B so the head reads as skin and hat instead of one grey block"
+    ],
+    "all_fixes": [
+      "B replace the brown beard pixels and brown side hair pixels with the dark outline colour already used on the trouser hem so the chin and ears stop showing an orange halo",
+      "A replace the lavender torso and leg pixels with the bright cyan colour used on the B tracksuit so the pale blue cap and cream face no longer merge into one low contrast mass",
+      "C replace the grey face pixels with the pink skin tone used on the B face and the grey cap top with the darker blue cap pixels from B so the head reads as skin and hat instead of one grey block",
+      "B the cap on the head has its upper blue edge touching the dark blue backdrop, recolour the top 2 rows of the cap to the brown outline colour used around the left arm",
+      "B both shoes at the bottom of the trousers are dark blue and disappear into the backdrop, recolour the bottom row of each shoe to white pixels",
+      "B the hand on the viewer right side at the hoodie pocket is a solid cyan lump with no skin, insert a 2 by 2 pixel pink patch at the pocket opening",
+      "C face grey pixels under the cap brim read as stone so recolour the central face block to NES palette pale skin pink while keeping the two black eye pixels unchanged",
+      "C cap dome cyan pixels match the jacket cyan pixels so recolour the top three cap rows to NES palette light grey blue to separate head from torso",
+      "C legs form one solid cyan block with no knee break so insert dark outline pixels down the inner right leg and inner left leg for two separable legs"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_spoons_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 4,
+      "SILHOUETTE": 6,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 3,
+      "OUTLINE": 3,
+      "ANIMATION_POTENTIAL": 2
+    },
+    "overall": 4.8,
+    "fixes": [
+      "B viewer left hand white spoon cluster merges into the orange sleeve with no dark separation so add a one pixel wide dark outline colour border around the white cluster and shape three separate spoon bowls in the top row",
+      "B viewer right hand brown blob beside the head merges with the brown hair mass so recolour the lower four pixels of that hand to the face skin tone and add one dark outline pixel between the hand and the orange shirt",
+      "B grey trainers on both dangling feet blend into the grey shorts and brown block so change the sole row on each trainer to white and add one dark outline pixel between each grey shoe and the skin of the leg"
+    ],
+    "all_fixes": [
+      "B viewer left hand white spoon cluster merges into the orange sleeve with no dark separation so add a one pixel wide dark outline colour border around the white cluster and shape three separate spoon bowls in the top row",
+      "B viewer right hand brown blob beside the head merges with the brown hair mass so recolour the lower four pixels of that hand to the face skin tone and add one dark outline pixel between the hand and the orange shirt",
+      "B grey trainers on both dangling feet blend into the grey shorts and brown block so change the sole row on each trainer to white and add one dark outline pixel between each grey shoe and the skin of the leg",
+      "B left hand on viewer left holds a clear mug whose white pixels merge with the orange shirt sleeve, so replace the central 2 pixel white column with pale blue grey and insert a 1 pixel dark outline between mug and sleeve",
+      "B right hand on viewer right holds a white spoon whose bowl is only 2 pixels wide and reads as skin highlight, so recolour the bowl to light grey and add a 1 pixel dark outline along its right edge",
+      "B grey shorts bottom edge sits flush on the brown bench with no separation line, so draw a 1 pixel dark outline row under the shorts hem and leave a 1 pixel transparent gap between the two grey shoes",
+      "B left hand spoons held at viewer left merge into pale skin and the grey mug, so redraw 2 separate spoon bowls in NES white with 1 pixel dark outline between each handle and remove the grey mug interior fill",
+      "B brown bench block under the legs uses the same brown as the hair and the orange speckles on its front edge break the sprite colour limit, so recolour the bench to dark blue grey quay concrete and delete the orange speckles on the left and right ends",
+      "B face eyes are pale blue pixels lost against pale skin, so change both eye pixels to the dark outline colour and add 1 pixel dark mouth below the nose to separate the fringe of brown hair from the forehead"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_warden_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 7,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 8,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 7
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 3,
+      "SILHOUETTE": 2,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 1
+    },
+    "overall": 6.6,
+    "fixes": [
+      "For B, redraw the left hand on the viewer right side as a 3 by 3 pixel fist with a 1 pixel dark outline along the bottom edge and a 1 pixel notch between thumb and fingers instead of the current solid beige block",
+      "For A, add 2 black eye pixels and a 2 pixel horizontal mouth line to the solid pale grey face rectangle under the cap peak, and add a 1 pixel dark vertical line 6 pixels tall between the two legs to separate them",
+      "For C, carve a 2 pixel wide dark gap between the merged brown boots at the bottom and recolour the outer boot pixels to the uniform teal so the feet read as two separate feet against the dark blue backdrop"
+    ],
+    "all_fixes": [
+      "For B, redraw the left hand on the viewer right side as a 3 by 3 pixel fist with a 1 pixel dark outline along the bottom edge and a 1 pixel notch between thumb and fingers instead of the current solid beige block",
+      "For A, add 2 black eye pixels and a 2 pixel horizontal mouth line to the solid pale grey face rectangle under the cap peak, and add a 1 pixel dark vertical line 6 pixels tall between the two legs to separate them",
+      "For C, carve a 2 pixel wide dark gap between the merged brown boots at the bottom and recolour the outer boot pixels to the uniform teal so the feet read as two separate feet against the dark blue backdrop",
+      "B left hand device at waist level recolour its 2 by 2 pixel screen to the second lightest NES grey and keep its outer body to mid grey so it stops merging with its hand skin tone",
+      "B brown hair fringe under the cap brim reduce the fringe from 3 pixels tall above the eyes to 1 pixel tall so both black eye pixels stay fully visible",
+      "B left boot on image left side remove 1 outer column of brown outline where it is 2 pixels wide against 1 pixel wide on the trousers so the boot width matches the leg width",
+      "A the raised parking device in the character right hand is a white and pale grey rectangle that merges with the skin hand, redraw it as a 4 pixel wide dark grey rectangle with a 1 pixel white highlight on the top left corner only",
+      "B the mouth on the face is a single light pixel under the nose shadow and disappears at NES scale, replace it with a 2 pixel horizontal white line 2 pixels below the eyes and keep the surrounding skin color unchanged",
+      "C the cap badge and cap brim are covered by a 3 pixel brown outline that makes the badge unreadable, cut the outline around the brim to 1 pixel dark blue and leave the badge as 2 white pixels on a grey square"
+    ]
+  },
+  {
+    "image": "D:/AI Agent Automations/Shared/projects/primordial-paradox/out/sprites_gen/ped_wi_lady_sheet.png",
+    "rubric": "sprite",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 8,
+      "PALETTE_COHESION": 6,
+      "SILHOUETTE": 8,
+      "OUTLINE": 4,
+      "ANIMATION_POTENTIAL": 6
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "SILHOUETTE": 1,
+      "OUTLINE": 5,
+      "ANIMATION_POTENTIAL": 3
+    },
+    "overall": 6.4,
+    "fixes": [
+      "B, the best candidate, has a dotted dark row inside the orange mid torso stripe that reads as dirt, so replace those dotted pixels with solid orange pixels and keep only one dark pixel at each stripe end",
+      "A has a solid pink face block with pink pixels extending into the cheeks and chin, so change the cheek and chin pixels to the pale flesh tone used in B and leave pink only for a two pixel mouth",
+      "C has grey and light grey checker pixels across both trouser legs that merge the legs into one mass, so replace the inner two pixel columns of each leg with the dark outline colour to create a clear gap between the thighs"
+    ],
+    "all_fixes": [
+      "B, the best candidate, has a dotted dark row inside the orange mid torso stripe that reads as dirt, so replace those dotted pixels with solid orange pixels and keep only one dark pixel at each stripe end",
+      "A has a solid pink face block with pink pixels extending into the cheeks and chin, so change the cheek and chin pixels to the pale flesh tone used in B and leave pink only for a two pixel mouth",
+      "C has grey and light grey checker pixels across both trouser legs that merge the legs into one mass, so replace the inner two pixel columns of each leg with the dark outline colour to create a clear gap between the thighs",
+      "A on the left has a solid pink face with pink nose and cheeks and a pink horizontal line across the chest, replace the pink skin pixels with the pale skin tone used on B and replace the pink chest line with the orange tray colour used on B",
+      "C on the right has beige horizontal stripes across the hands and lower torso that read as a waffle pattern against the grey cardigan, replace those stripe pixels with solid dark grey and add one dark outline pixel between each finger",
+      "B in the middle has light grey hair merging into the light grey cardigan at the left shoulder and top of the head, insert a continuous dark brown outline pixel row along the hair edge and between hair and shoulders",
+      "B the orange belt across the midriff touches both coat edges and its black dots are unevenly spaced so change the belt end pixels at both sides to the dark outline colour and leave only the centre orange pixels as the accent",
+      "A the pink nose and pink mouth pixels on the face merge into one pink blob with no separation so add one dark outline pixel between the nose and mouth and change the lower mouth row to the dark outline colour",
+      "C the checkered pixels on the trousers below the coat hem form a grey grid that merges with the grey coat above so change every second check pixel to the dark outline colour to create a clear vertical leg split"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_00_start.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Move the HEAT label and its five white pips in the top right corner down one 8 pixel tile row and left by 16 pixels so the letters and final pip stop touching the cropped roof edge and window border",
+      "Recolour the light cyan sprite in the centre of the quay to match the navy tunic and skin tones of the two dark sprites to its right and below so all three read as characters instead of one ghost outline against the grey bricks",
+      "Raise the black dialogue box by 8 pixels or extend its black fill to the bottom edge to hide the thin strip of yellow tiles and orange door fragments visible below its green border"
+    ],
+    "all_fixes": [
+      "Move the HEAT label and its five white pips in the top right corner down one 8 pixel tile row and left by 16 pixels so the letters and final pip stop touching the cropped roof edge and window border",
+      "Recolour the light cyan sprite in the centre of the quay to match the navy tunic and skin tones of the two dark sprites to its right and below so all three read as characters instead of one ghost outline against the grey bricks",
+      "Raise the black dialogue box by 8 pixels or extend its black fill to the bottom edge to hide the thin strip of yellow tiles and orange door fragments visible below its green border",
+      "Move the word HEAT at the top right down 8 pixels into the cream wall area below the red roof and remove the black blocks sitting on the E and T so all four letters sit fully inside the screen",
+      "Replace the glowing blue sprite in the centre of the plaza with a normal 3 colour plus dark outline sprite using the same dark blue jacket colours as the two human figures at centre right and lower centre so it reads as a character not a light effect",
+      "Shift the bottom black dialogue box up 8 pixels and crop or fill the half visible tile row beneath it so no cut off orange and grey tiles show along the very bottom edge of the screen",
+      "Move the HEAT text at the top right corner down 16 pixels so its white 8x8 letters sit fully on the cream wall below the red roof instead of overlapping red roof tiles and the black block above the T",
+      "Delete the sliced white letter fragments visible down the extreme left edge at x0 to x8 from top to bottom, as they are clipped text outside the 256 pixel playfield and read as rendering errors",
+      "Shift the bright blue bench on the right edge immediately above the dialogue box left by 32 pixels so it is fully inside the frame, and change the scattered dark grey 16 pixel square patches across the centre pavement, including the one directly behind the central blue figure, to the pavement grey with one darker dot so they stop reading as holes"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_01_after_intro.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Move the HEAT text at the top right corner down 10 pixels and place it on a solid black 8 pixel high backing strip so the white letters are not clipped by the window top edge and not lost against the red roof tiles",
+      "Delete the truncated white letter fragments bleeding off the left edge and bottom left corner and keep all text inside the 256 pixel wide play area with a 8 pixel black border",
+      "Recolour the blue roof tiles on the bottom right building to the same dark red and black tile colours used on the top left and top right roofs so the single blue roof stops breaking the street palette"
+    ],
+    "all_fixes": [
+      "Move the HEAT text at the top right corner down 10 pixels and place it on a solid black 8 pixel high backing strip so the white letters are not clipped by the window top edge and not lost against the red roof tiles",
+      "Delete the truncated white letter fragments bleeding off the left edge and bottom left corner and keep all text inside the 256 pixel wide play area with a 8 pixel black border",
+      "Recolour the blue roof tiles on the bottom right building to the same dark red and black tile colours used on the top left and top right roofs so the single blue roof stops breaking the street palette",
+      "Move the HEAT label and its five white square pips down 8 pixels at the top right so the full 8x8 letter tops sit below the top edge of the red roof building instead of being cropped by the viewport.",
+      "Fill the dark teal vertical strip between the bottom centre red roof building and the bottom right blue roof building with the same grey brick pixels from the surrounding pavement and close the gap with a continuous cream wall edge.",
+      "Change the bright cyan blue figure at centre left to the same dark blue body pixels and black outline pixels as the two figures at middle right and centre bottom so all three sprites share one readable three colour sprite palette and stop reading as a glowing special effect.",
+      "Move the white HEAT text at the top right down 8 pixels so its top row is fully below the window title bar and change the 4 small white squares beside it to dark brown pixels on the red roof tile row so the text reads as one aligned unit.",
+      "Recolour the scattered grey obstacle blocks in the centre plaza, especially the pair directly above the glowing blue figure, from light grey to dark slate blue grey with a 1 pixel black outline on all four sides so they separate from the light grey cobblestones.",
+      "Change the bright blue roof tiles on the bottom right building to the same red orange NES palette colour used on the top left and bottom centre roofs, keeping only the cream wall and dark window colours below it, to remove its isolated blue clash with the rest of the street."
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_02_walk0.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Add a 1 pixel black outline around the glowing blue pedestrian sprite in the centre of the cobbles so its white head and blue body separate from the light grey tiles behind it",
+      "Move the HEAT lettering at the top right down 8 pixels and left 16 pixels off the red roof tiles and black chimney block that clip the H and T, placing it on a solid dark strip",
+      "Recolour the bright blue roof tiles of the bottom right building to the dark slate grey used for the chimney stacks on the right edge, and darken every second 8 by 8 cobble tile in the empty middle ground to medium grey to break the flat light grey field"
+    ],
+    "all_fixes": [
+      "Add a 1 pixel black outline around the glowing blue pedestrian sprite in the centre of the cobbles so its white head and blue body separate from the light grey tiles behind it",
+      "Move the HEAT lettering at the top right down 8 pixels and left 16 pixels off the red roof tiles and black chimney block that clip the H and T, placing it on a solid dark strip",
+      "Recolour the bright blue roof tiles of the bottom right building to the dark slate grey used for the chimney stacks on the right edge, and darken every second 8 by 8 cobble tile in the empty middle ground to medium grey to break the flat light grey field",
+      "Move the white HEAT text at the top centre right down 16 pixels so the full 8 pixel high glyphs sit inside the screen instead of being cropped at the top edge over the red roof",
+      "Remove the half cut vertical letters visible at the extreme left edge and the extreme right edge, or move that text column 8 pixels inward so no glyph is sliced by the screen border",
+      "Add a 1 pixel dark navy outline to the right arm and right leg of the bright blue sprite in the centre of the plaza, which currently blends into the grey cobblestones with no separation on its right side",
+      "Move the white HEAT lettering at the top right down by 8 pixels and left by 8 pixels so the letter tops are not cut by the window border, and add a 1 pixel black outline around each letter",
+      "Remove the half cut white letter fragments running down the extreme left edge and place any text inside the playfield at least 8 pixels from the left edge",
+      "Recolour the central bright blue player sprite shirt to pale yellow with a 1 pixel black outline, so it is distinct from the two dark blue NPC sprites on the grey cobbles"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_02_walk1.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 3,
+    "fixes": [
+      "In the top dialogue box the line \"* She backs to\" ends mid sentence at the right edge so split it after \"to\" onto a second 8x8 line inside the black box and keep the text 16 pixels from the left border.",
+      "The white \"9 FROZEN\" text sits directly across the grey pavement tiles to the right of the WI Lady sprite so move that status line down into the black enemy box under MERCY 0 and delete the pavement overlap tile row.",
+      "The name ZANDER at the bottom left corner touches the green frame and is clipped at the left edge so shift the name 8 pixels right and 4 pixels up and change the black backdrop behind the blue ZANDER sprite to dark blue."
+    ],
+    "all_fixes": [
+      "In the top dialogue box the line \"* She backs to\" ends mid sentence at the right edge so split it after \"to\" onto a second 8x8 line inside the black box and keep the text 16 pixels from the left border.",
+      "The white \"9 FROZEN\" text sits directly across the grey pavement tiles to the right of the WI Lady sprite so move that status line down into the black enemy box under MERCY 0 and delete the pavement overlap tile row.",
+      "The name ZANDER at the bottom left corner touches the green frame and is clipped at the left edge so shift the name 8 pixels right and 4 pixels up and change the black backdrop behind the blue ZANDER sprite to dark blue.",
+      "In the top black dialogue box wrap the clipped line after the word to and add a second 8x8 text row 16 pixels below it instead of leaving the sentence unfinished on one line",
+      "Move the white 9 1 FROZEN text off the grey pavement tiles and place it on black in one row below the MERCY bar inside the WI Lady stats box",
+      "Shift the WI Lady sprite 24 pixels to the left so the black WI Lady stats box stops covering the right side of her grey cardigan and orange top and fill the large empty black box at the bottom with battle menu text",
+      "In the top black dialogue box the line starting \"* She backs to\" is cut off at the right edge, so wrap the remaining words onto a second 8x8 text row inside that box and move the text start 8 pixels down from the top border.",
+      "On the grey pavement strip the \"FROZEN\" status text is half hidden behind the bottom edge of the WI Lady HP box, so shift that whole status line 16 pixels down and 24 pixels right until every 8x8 character sits clear of the box on the pavement tiles.",
+      "In the lower black box the \"ZANDER\" label is clipped by the left border and the blue Zander sprite sits on pure black, so move the label and sprite 8 pixels right and 8 pixels up and fill the sprite area behind the blue pixels with the NES dark blue backdrop colour instead of black."
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_02_walk2.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.6,
+    "fixes": [
+      "In the top black text box replace the third line She p with She pauses so the final s ends at least 8 pixels before the green right border and no glyph is cut off.",
+      "In the middle grey pavement strip delete the overlapping 9 icon 1 FROZEN glyphs from the tile pattern and redraw FROZEN in white 8x8 font on a solid black 8 pixel high strip below the WI Lady box.",
+      "At the bottom move the empty black box green border left edge left by 24 pixels and its right edge right by 16 pixels to align with the borders above and reduce its height by 48 pixels to remove the blank lower area."
+    ],
+    "all_fixes": [
+      "In the top black text box replace the third line She p with She pauses so the final s ends at least 8 pixels before the green right border and no glyph is cut off.",
+      "In the middle grey pavement strip delete the overlapping 9 icon 1 FROZEN glyphs from the tile pattern and redraw FROZEN in white 8x8 font on a solid black 8 pixel high strip below the WI Lady box.",
+      "At the bottom move the empty black box green border left edge left by 24 pixels and its right edge right by 16 pixels to align with the borders above and reduce its height by 48 pixels to remove the blank lower area.",
+      "In the top black text box the third line reading She p is truncated mid word so rewrite it as She pushes back and move the middle scene down 8 pixels to give that line full 8x8 font height inside the box",
+      "Move the WI Lady sprite 16 pixels left and move its black HP box 8 pixels right so the sprite head no longer covers the first letters of WI Lady and HP 16/16 and MERCY 0 sit clear of the building roof edge",
+      "Move the 9 1 FROZEN status line 16 pixels down onto the solid black panel above ZANDER and shift the ZANDER name 8 pixels inward from the left window edge so both lines are no longer clipped by the pavement railings",
+      "In the top black text box replace the truncated third line \"* She p\" with a complete line that fits inside the 232 pixel wide box at 8x8 font size, for example \"* She pauses.\" on the third line only.",
+      "Remove the garbled \"9 1 FROZEN\" status text that straddles the grey pavement row beneath the WI Lady HP box and move it fully inside a black status box below that pavement row so no glyph overlaps the paving tiles.",
+      "Shift the \"ZANDER\" name in the lower left panel 8 pixels to the right so the initial Z is no longer clipped by the left border, and shift the blue ZANDER sprite with it."
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_02_walk3.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 0
+    },
+    "overall": 3.4,
+    "fixes": [
+      "Move the white FROZEN status line reading 9 then a black glyph then 1 FROZEN at centre to 10 pixels below the WI Lady box and place it on solid black inside the ZANDER panel because its right half is hidden behind that box and its left half is white on pale grey paving.",
+      "Shift the ZANDER name label at the lower left of the player panel 6 pixels right and 2 pixels up because the left edge of the Z is cropped by the screen edge and the blue sprite feet sit only 1 pixel above the text.",
+      "Replace the pink and purple dithered sky and the pink checkered band behind the orange and blue brick roofs with flat grey and dark blue NES palette rows because that band spends at least 6 colours across one 16 by 16 cell and clashes with the grey sky and dark blue backdrop required for this Southampton quay scene."
+    ],
+    "all_fixes": [
+      "Move the white FROZEN status line reading 9 then a black glyph then 1 FROZEN at centre to 10 pixels below the WI Lady box and place it on solid black inside the ZANDER panel because its right half is hidden behind that box and its left half is white on pale grey paving.",
+      "Shift the ZANDER name label at the lower left of the player panel 6 pixels right and 2 pixels up because the left edge of the Z is cropped by the screen edge and the blue sprite feet sit only 1 pixel above the text.",
+      "Replace the pink and purple dithered sky and the pink checkered band behind the orange and blue brick roofs with flat grey and dark blue NES palette rows because that band spends at least 6 colours across one 16 by 16 cell and clashes with the grey sky and dark blue backdrop required for this Southampton quay scene.",
+      "Move the ZANDER name text at the bottom left 8 pixels right and 4 pixels up inside the black panel so the cropped Z at the left screen edge is fully visible",
+      "Move the white \"9 1 FROZEN\" text under the WI Lady box 32 pixels right and add a solid black 8x8 backing behind each glyph because the 9 is hidden behind the box border and white pixels vanish on the grey pavement",
+      "Replace the purple blue and pink dithered sky behind the ZANDER'S TURN banner and behind the orange ship funnels at the top right with one solid dark blue NES palette colour for the battle backdrop",
+      "Move the WI Lady black status box 24 pixels right and 16 pixels down so its lower edge clears the white 9 1 FROZEN pavement text and no longer covers the right side of the WI Lady sprite near her grey coat",
+      "Shift the blue ZANDER sprite and the ZANDER name label 6 pixels right inside the lower black panel so the first letter Z is fully inside the green border instead of being clipped at the left edge",
+      "Replace the magenta pink and purple sky bands above the red roof house on the left and the orange black ship funnels on the right with the flat dark blue battle backdrop and restrict the WI Lady sprite to grey hair, skin tone and grey coat plus one black outline, removing the orange stripe across her torso"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_02_walk4.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 2
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Put the white 9 II 1 FROZEN text in the centre over the pavement onto a solid black backing box with 2 pixels of black padding on every side so the letters are no longer broken by the grey brick pavement behind them",
+      "Replace the purple and pink dithered sky tiles above the red brick roof at top left with a flat NES grey sky in 2 colours so the WI Lady sprite and the ZANDERS TURN banner stop competing with a saturated sunset background",
+      "Move the HELD Dad's Good Knife line at the bottom of the menu box up by 8 pixels and left align it with FIGHT so its descenders stop sitting 2 pixels from the green menu border"
+    ],
+    "all_fixes": [
+      "Put the white 9 II 1 FROZEN text in the centre over the pavement onto a solid black backing box with 2 pixels of black padding on every side so the letters are no longer broken by the grey brick pavement behind them",
+      "Replace the purple and pink dithered sky tiles above the red brick roof at top left with a flat NES grey sky in 2 colours so the WI Lady sprite and the ZANDERS TURN banner stop competing with a saturated sunset background",
+      "Move the HELD Dad's Good Knife line at the bottom of the menu box up by 8 pixels and left align it with FIGHT so its descenders stop sitting 2 pixels from the green menu border",
+      "Move the white FROZEN text on the grey pavement down 8 pixels and right 16 pixels so the WI Lady HP box no longer covers its left half",
+      "Replace the pink and purple dither sky above the orange ship funnels on the right with flat NES grey and dark grey tiles to match the Southampton grey sky and the 4 colour attribute limit",
+      "Shift the ZANDER name label in the lower black panel 4 pixels right and 2 pixels up so the Z clears the green border, and align the HP 20/20 text block to the same 4 pixel margin as the WILL 3/3 bar",
+      "Shift the ZANDER name label in the lower left black panel 8 pixels to the right so the left stroke of the Z is fully inside the green border instead of being clipped at the screen edge",
+      "Replace the corrupted white FROZEN text directly below the WI Lady HP box on the grey pavement band with clean 8x8 glyphs on a solid black backing box 8 pixels high so it is readable against the pavement",
+      "Raise the HELD Dad's Good Knife line in the bottom menu box 8 pixels higher and extend the green bordered box 8 pixels lower so the text baseline no longer touches the bottom border"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_02_walk5.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 0
+    },
+    "overall": 3.4,
+    "fixes": [
+      "Move the black WI Lady HP and MERCY box up by 16 pixels so its bottom edge no longer covers the white 9II1 FROZEN status text on the pavement, and redraw that status text on solid black tiles behind it.",
+      "Shift the ZANDER name label at the bottom left 6 pixels to the right and 4 pixels up inside the black panel and move the small blue Zander sprite 6 pixels right so neither is cut by the panel border.",
+      "Replace the purple and pink dithered sky band across the top behind ZANDERS TURN and the ship funnels on the right with flat NES grey and dark blue tiles matching the dark blue battle backdrop, keeping only the brick red roof on the left house as warm accent."
+    ],
+    "all_fixes": [
+      "Move the black WI Lady HP and MERCY box up by 16 pixels so its bottom edge no longer covers the white 9II1 FROZEN status text on the pavement, and redraw that status text on solid black tiles behind it.",
+      "Shift the ZANDER name label at the bottom left 6 pixels to the right and 4 pixels up inside the black panel and move the small blue Zander sprite 6 pixels right so neither is cut by the panel border.",
+      "Replace the purple and pink dithered sky band across the top behind ZANDERS TURN and the ship funnels on the right with flat NES grey and dark blue tiles matching the dark blue battle backdrop, keeping only the brick red roof on the left house as warm accent.",
+      "Replace the purple pink and orange sky and ship area above the grey pavement with a solid dark blue backdrop from the NES palette across the full width behind the WI Lady sprite and the ZANDERS TURN banner",
+      "Move the white FROZEN status text currently crossing the pavement and partly hidden behind the right edge of the WI Lady HP box so only 9 and 1 remain visible, and place it inside that black box below MERCY 0 on a clear 8 pixel high line",
+      "Shift the ZANDER name label at the lower left of the middle black panel 8 pixels right and 4 pixels up inside the border because its leftmost letters are clipped by the panel edge and the blue sprite feet sit on the text",
+      "Move the FROZEN status line 10 pixels down out from under the WI Lady box and place it on a solid black 8 pixel high strip so its white glyphs stop sitting across the light grey pavement tiles",
+      "Shift the ZANDER label at the bottom left 6 pixels right and 2 pixels up inside the green border so the Z and R no longer touch and clip the left edge of the battle box",
+      "Shorten the WI Lady status box on the right by 24 pixels from its left edge so it stops covering the yellow street lamp and the leftmost orange and black ship funnel"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_03_encounter.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 0,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 0
+    },
+    "overall": 3.4,
+    "fixes": [
+      "Move the white FROZEN status text on the grey pavement directly below the WI Lady box down by 8 pixels and clear its top row so it is not struck through by the black box border",
+      "Shift the ZANDER name label in the lower left black panel right by 4 pixels because its leftmost stroke is cut off at the screen edge",
+      "Recolour the dithered magenta and purple sky band above the red and blue rooftops to flat grey and pale blue NES palette entries matching overcast Southampton and remove the pink horizontal cloud bars"
+    ],
+    "all_fixes": [
+      "Move the white FROZEN status text on the grey pavement directly below the WI Lady box down by 8 pixels and clear its top row so it is not struck through by the black box border",
+      "Shift the ZANDER name label in the lower left black panel right by 4 pixels because its leftmost stroke is cut off at the screen edge",
+      "Recolour the dithered magenta and purple sky band above the red and blue rooftops to flat grey and pale blue NES palette entries matching overcast Southampton and remove the pink horizontal cloud bars",
+      "Move the ZANDER name label at the lower left up 8 pixels inside the black stat box so its bottom edge no longer sits on and is cut by the green border.",
+      "Move the WI Lady HP and MERCY box up 16 pixels or move the 9 1 FROZEN status line down 16 pixels so the white status text under the box is no longer partly hidden behind the box edge.",
+      "Replace the pink and purple dithered sky and pink halftone dots over the red roof tile area on the left and over the ship funnels on the right with flat NES palette grey sky pixels limited to 4 colours per 16 by 16 cell.",
+      "Shift the ZANDER nameplate in the bottom left player box 6 pixels to the right so the left stroke of the Z is fully inside the black box and not cut off by the window edge",
+      "Move the white FROZEN status text that crosses the grey pavement in the centre and is hidden behind the WI Lady enemy box into that box under MERCY 0 in white 8x8 font so no characters are obscured",
+      "Replace the pink purple orange dithered sunset sky and ship funnels across the top third behind the WI Lady sprite with a solid dark blue NES palette backdrop so the battle sprite sits on the required dark blue background"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_04_battle0.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 3,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 0
+    },
+    "overall": 3.6,
+    "fixes": [
+      "Move the 9 snowflake 1 FROZEN line below the WI Lady box down 10 pixels onto a solid black strip and shift it 4 pixels right, because the box covers its top pixels and the grey pavement dither behind it breaks the white letters.",
+      "Redraw the ZANDER blue figure in the lower left black panel with a 1 pixel dark navy outline and two extra blue shades on the torso and legs, because the current uniform cyan silhouette has no leg separation and no outline against black.",
+      "Recolour the blue roof tiles directly behind the WI Lady head to the same brick red as the left roof and add a 1 pixel black outline around her grey hair bun, because the blue tile block makes her hair merge into the background and adds a conflicting colour in that attribute cell."
+    ],
+    "all_fixes": [
+      "Move the 9 snowflake 1 FROZEN line below the WI Lady box down 10 pixels onto a solid black strip and shift it 4 pixels right, because the box covers its top pixels and the grey pavement dither behind it breaks the white letters.",
+      "Redraw the ZANDER blue figure in the lower left black panel with a 1 pixel dark navy outline and two extra blue shades on the torso and legs, because the current uniform cyan silhouette has no leg separation and no outline against black.",
+      "Recolour the blue roof tiles directly behind the WI Lady head to the same brick red as the left roof and add a 1 pixel black outline around her grey hair bun, because the blue tile block makes her hair merge into the background and adds a conflicting colour in that attribute cell.",
+      "Delete or move the white 9 1 FROZEN string running across the grey pavement beneath the WI Lady HP box, as its left glyphs are covered by that box and its right end runs off the playfield edge, and re render it in white on black inside the lower panel",
+      "Replace the magenta and purple dithered sky tiles in the upper right corner above the orange quay buildings with flat NES grey and dark blue tiles for an overcast Southampton sky and cut that area to 4 colours per 16x16 attribute cell",
+      "Add a 1 pixel dark outline around the cyan ZANDER sprite in the lower left party panel and shift the ZANDER name 4 pixels right so the initial Z no longer touches the panel border",
+      "Shift the ZANDER label in the lower left black panel 8 pixels right so its leftmost pixels sit inside the white border instead of being cut off at the panel left edge",
+      "Move the white FROZEN status text on the grey pavement strip up 8 pixels onto a solid black 16 pixel high strip so the top border of the ZANDER panel no longer covers its glyphs",
+      "Recolour the blue brick roof section directly behind the WI Lady head to the red brick NES palette used on the left roof and replace the pink and purple sky tiles above it with grey sky tiles and a dark blue backdrop behind the enemy sprite"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_04_battle1.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 1
+    },
+    "overall": 3,
+    "fixes": [
+      "Shift the old lady sprite down 8 pixels and restore the 4 cropped rows of grey hair above her forehead so her head is not cut by the bottom border of the top black text box",
+      "Move the white FROZEN text from the grey pavement strip up into the black WI Lady box under MERCY 0 and keep it on black in 8x8 white pixels because white on light grey pavement is illegible and the box overlaps its left characters",
+      "Align the empty bottom black panel so its left and right white green borders match the x positions of the top text box and shrink its height by 32 pixels or add menu text because its inset border wastes the lower third"
+    ],
+    "all_fixes": [
+      "Shift the old lady sprite down 8 pixels and restore the 4 cropped rows of grey hair above her forehead so her head is not cut by the bottom border of the top black text box",
+      "Move the white FROZEN text from the grey pavement strip up into the black WI Lady box under MERCY 0 and keep it on black in 8x8 white pixels because white on light grey pavement is illegible and the box overlaps its left characters",
+      "Align the empty bottom black panel so its left and right white green borders match the x positions of the top text box and shrink its height by 32 pixels or add menu text because its inset border wastes the lower third",
+      "Move the central WI Lady sprite down 10 pixels so the top of its grey hair clears the green bottom border of the top dialogue box and its brown boots sit fully on the grey quay pavement row instead of being cropped at the head.",
+      "Place the white 9 1 FROZEN text in the middle right on a solid black rectangle instead of over the grey quay pavement tiles and redraw its corrupted middle glyph as a clean readable 8x8 character.",
+      "Change the solid black backdrop behind the cyan blue ZANDER sprite at bottom left to the dark blue battle backdrop colour from the NES palette and shift the ZANDER name 2 pixels right so its leftmost pixels do not touch the green left border.",
+      "The white FROZEN text crossing the grey pavement bricks below the WI Lady panel contains a garbled glyph between 9 and 1 and is struck through by the panel border. Delete that floating line and redraw FROZEN in 8x8 white font inside a black status box at the right edge of the middle strip.",
+      "The ZANDER name at the lower left corner of the lower black panel is cut by the left green border and the blue sprite feet sit on the name pixels. Move the name 12 pixels right and 4 pixels up and place the blue sprite on a solid dark blue rectangle behind its feet.",
+      "The WI Lady panel in the middle strip extends past the right edge where its border overlaps the orange and white barrier at the far right, and its MERCY bar is empty black. Resize that panel to end at pixel 248 and align its HP 13 slash 16 text and green bar to the same left margin as HP 20 slash 20 in the lower panel."
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_04_battle2.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 3,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 1
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Move the 9 AFRAID text on the pale grey quay bricks in the centre right of the battle strip onto a solid black rectangle 8 pixels high directly below the WI Lady HP box and redraw the white pixels with a 1 pixel black outline so every letter separates from the brick lines",
+      "Recolour the blue ZANDER sprite in the bottom left box by replacing its bright cyan highlight pixels with the dark blue NES palette colour used for its legs and keep only three sprite colours plus a black outline so it reads as one limited palette sprite instead of a glowing modern icon",
+      "Delete the large empty black rectangle occupying the bottom quarter of the screen and reduce the top WI Lady cannot attack box by 32 pixels in height then align both green borders to an 8 pixel grid giving the WI Lady sprite and the beige building at least 64 pixels of vertical battle space"
+    ],
+    "all_fixes": [
+      "Move the 9 AFRAID text on the pale grey quay bricks in the centre right of the battle strip onto a solid black rectangle 8 pixels high directly below the WI Lady HP box and redraw the white pixels with a 1 pixel black outline so every letter separates from the brick lines",
+      "Recolour the blue ZANDER sprite in the bottom left box by replacing its bright cyan highlight pixels with the dark blue NES palette colour used for its legs and keep only three sprite colours plus a black outline so it reads as one limited palette sprite instead of a glowing modern icon",
+      "Delete the large empty black rectangle occupying the bottom quarter of the screen and reduce the top WI Lady cannot attack box by 32 pixels in height then align both green borders to an 8 pixel grid giving the WI Lady sprite and the beige building at least 64 pixels of vertical battle space",
+      "Shrink the empty black box below the ZANDER panel by 48 pixels in height and move the grey pavement strip and the 9 AFRAID text down into that space so both battle sprites sit on a dark blue backdrop",
+      "Move the white 9 AFRAID text 8 pixels down off the light grey pavement row and place a solid black 72 by 8 pixel backing behind it at centre right",
+      "Move the ZANDER name label 8 pixels right and 4 pixels up inside the lower left panel so its leftmost white pixels are not clipped by the green border and align its baseline with the bottom of the blue sprite",
+      "Move the 9 AFRAID status text 12 pixels down and 16 pixels right so it lies fully on the grey pavement strip below the WI Lady HP box and stops straddling that black box border",
+      "Move the ZANDER name and the blue sprite above it 10 pixels right and 6 pixels up inside the lower left black panel so the initial Z no longer touches the left panel border at pixel column zero",
+      "Remove 56 pixels of height from the empty black rectangle at the very bottom of the screen and give that space to the grey pavement scene in the middle so the battle view is no longer compressed into a thin strip"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_04_battle3.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 5,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 3,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 0,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 0
+    },
+    "overall": 3.8,
+    "fixes": [
+      "Move the white text reading 9 AFRAID underneath the WI Lady HP box down 8 pixels and left 16 pixels so the full line sits on the grey pavement tiles instead of being covered by the bottom edge of that box",
+      "Move the ZANDER name label at the lower left of the black battle panel up 8 pixels and right 4 pixels so its bottom row of 8x8 font pixels clears the green panel border and is fully inside the panel",
+      "Replace the pink and purple dithered sky rows above the red and blue roofs with a solid dark blue NES palette backdrop in the top 32 pixel rows so the WI Lady sprite and the ZANDERS TURN box sit on the required battle backdrop"
+    ],
+    "all_fixes": [
+      "Move the white text reading 9 AFRAID underneath the WI Lady HP box down 8 pixels and left 16 pixels so the full line sits on the grey pavement tiles instead of being covered by the bottom edge of that box",
+      "Move the ZANDER name label at the lower left of the black battle panel up 8 pixels and right 4 pixels so its bottom row of 8x8 font pixels clears the green panel border and is fully inside the panel",
+      "Replace the pink and purple dithered sky rows above the red and blue roofs with a solid dark blue NES palette backdrop in the top 32 pixel rows so the WI Lady sprite and the ZANDERS TURN box sit on the required battle backdrop",
+      "Move the white 9 AFRAID line below the WI Lady status box down by 10 pixels and shift it left by 16 pixels so the black status box no longer covers the top 4 pixel rows of the text",
+      "Move the white ZANDER label at the lower left of the middle black panel up by 6 pixels and right by 10 pixels so all of its 8 pixel tall letters sit inside the panel above the green bottom border",
+      "Replace the magenta and purple dithered sky tiles directly behind the three ship funnels on the right with flat dark blue backdrop tiles from the NES palette so the WI Lady sprite silhouette is no longer competing with pink highlights",
+      "Move the WI Lady status box in the upper right up by 16 pixels or move the white 9 AFRAID text below its bottom border by 8 pixels so the full line is not covered by the black box",
+      "Recolour the purple and pink sky band above the red brick roof on the left and the pink sky behind the orange ship funnels on the right to the grey NES palette colour used for the quay pavement and reduce each 16x16 tile there to 4 colours",
+      "Shift the ZANDER name text at the bottom left 8 pixels right and 8 pixels up inside the black panel so the Z is not touching the left edge and the blue Zander sprite feet do not sit on top of the text"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_04_battle4.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 5,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 3,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 0,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 3.8,
+    "fixes": [
+      "Move the white 9 AFRAID caption 8 pixels down and 16 pixels left so the WI Lady status box no longer covers its top edge and the grey pavement does not cut the letterforms",
+      "Recolour the pink and purple dithered sky band in the top right behind the crane to flat dark blue NES blue and remove the pink horizontal pixels so the WI Lady grey coat separates from the backdrop",
+      "Fill the black area behind the blue ZANDER sprite in the bottom left panel with dark blue and move the ZANDER label 8 pixels right so its Z no longer touches the white outer border"
+    ],
+    "all_fixes": [
+      "Move the white 9 AFRAID caption 8 pixels down and 16 pixels left so the WI Lady status box no longer covers its top edge and the grey pavement does not cut the letterforms",
+      "Recolour the pink and purple dithered sky band in the top right behind the crane to flat dark blue NES blue and remove the pink horizontal pixels so the WI Lady grey coat separates from the backdrop",
+      "Fill the black area behind the blue ZANDER sprite in the bottom left panel with dark blue and move the ZANDER label 8 pixels right so its Z no longer touches the white outer border",
+      "Move the WI Lady box 24 pixels right and 16 pixels down so its left border stops covering the AFRAID text and the lady right arm, and shift AFRAID fully onto the grey pavement row below it.",
+      "Shrink the top black Z slider box by 32 pixels in width and move it up 8 pixels so its bottom border no longer cuts across the red brick roof edge and the blue roof tiles behind the WI Lady head.",
+      "Replace the pink magenta and purple dithered sky in the top right quadrant around the lamp post with flat NES grey from the palette in 16x16 cells, matching the deadpan Southampton grey sky and removing the magenta pixels that clash with the beige house wall.",
+      "Move the AFRAID text below the WI Lady black box by 16 pixels so its top row of 8x8 glyphs is no longer hidden behind the box bottom edge and the full word is visible over the grey quay tiles",
+      "Move the ZANDER name label at the bottom left of the lower black panel 8 pixels right and 4 pixels up inside the green border so the Z and R are not clipped by the panel edge and the blue sprite feet no longer overlap the text",
+      "Replace the purple pink and orange dithered sky tiles across the top behind the WI Lady sprite with a flat dark blue NES palette colour for the battle backdrop so the grey haired sprite in the centre is separated from the background and the sky matches the required battle backdrop"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_00_start.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 1
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Move the HEAT lettering on the blue roof at top right down 12 pixels and left 24 pixels so its top pixel row is no longer cut by the window frame, and recolour it to solid NES palette white.",
+      "Remove the 16 pixel high strip of orange and cream tiles visible below the black dialogue box and extend the black dialogue box down to the bottom edge of the 256x240 play area.",
+      "Delete the half visible blue sprite at the extreme left edge at mid height and the half visible green tree column at the extreme right edge, replacing both edge columns with complete grey pavement tiles."
+    ],
+    "all_fixes": [
+      "Move the HEAT lettering on the blue roof at top right down 12 pixels and left 24 pixels so its top pixel row is no longer cut by the window frame, and recolour it to solid NES palette white.",
+      "Remove the 16 pixel high strip of orange and cream tiles visible below the black dialogue box and extend the black dialogue box down to the bottom edge of the 256x240 play area.",
+      "Delete the half visible blue sprite at the extreme left edge at mid height and the half visible green tree column at the extreme right edge, replacing both edge columns with complete grey pavement tiles.",
+      "Move the HEAT lettering at the top right of the blue roof down 8 pixels and left 24 pixels so all four letters sit fully inside the blue tiles instead of being cut by the top edge of the screen",
+      "Replace the 8 pixel high strip of cropped building roofs visible below the black dialogue box with the same grey paving tiles used above it so the bottom of the play area is not sliced mid tile",
+      "Move the half visible dark blue character at the extreme left edge midway down the screen 16 pixels to the right so the full sprite is visible instead of being sliced by the left border",
+      "Move the white HEAT lettering at the top right of the blue roofed shop down by 8 pixels so all four letters sit fully inside the blue tile row and none are cut by the top edge of the screen.",
+      "Remove the strip of building tiles visible below the black dialogue box and shift the view up by that strip height so the dialogue box sits flush with the bottom edge of the 256 by 240 screen with no tiles bleeding below it.",
+      "Replace the mustard yellow horizontal bars repeated down the dark teal tree strip on the far right edge with dark green foliage pixels in the same 16 pixel wide positions so the right edge stops reading as a striped ladder."
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_01_after_intro.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 3.4,
+    "fixes": [
+      "Move the word HEAT at the top right down 8 pixels and left 16 pixels so its white 8x8 letters sit fully inside the blue roof tile row instead of being cut by the top screen edge",
+      "Move the clipped vertical text column on the far left edge right by 16 pixels or remove it because its letters are half off screen at the left edge",
+      "Shift the bottom centre cream building up 16 pixels so its two orange doors at the bottom centre are fully on screen instead of being cut in half by the bottom edge"
+    ],
+    "all_fixes": [
+      "Move the word HEAT at the top right down 8 pixels and left 16 pixels so its white 8x8 letters sit fully inside the blue roof tile row instead of being cut by the top screen edge",
+      "Move the clipped vertical text column on the far left edge right by 16 pixels or remove it because its letters are half off screen at the left edge",
+      "Shift the bottom centre cream building up 16 pixels so its two orange doors at the bottom centre are fully on screen instead of being cut in half by the bottom edge",
+      "Move the white HEAT lettering at the top right 16 pixels left and 8 pixels down so the full 8x8 letters sit complete on the blue roof tiles instead of being cropped by the top window edge",
+      "Recolour the centre blue figure's outer outline and hand pixels from bright cyan to black and change its feet pixels to dark blue so its silhouette separates from the grey cobbles directly under it",
+      "Replace the grey rubble cluster directly above the centre blue figure and the matching cluster to its upper right with the plain cobble pattern from the empty centre of the square, removing the repeated dark grey 8x8 blocks",
+      "Move the white HEAT lettering on the top right blue roof down by 8 pixels so the top pixel row of every letter is fully visible inside the frame",
+      "Move the half clipped blue figure on the far left edge at mid height 24 pixels to the right so its full 8 pixel width is on screen",
+      "Change the scattered 16 by 16 grey patch tiles across the central pavement to the plain light grey pavement tile, leaving only a 1 pixel darker border"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_sheet2.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 6,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 5,
+      "TEXT_CLIPPING": 4,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 3,
+      "COMPOSITION": 1
+    },
+    "overall": 4.4,
+    "fixes": [
+      "In the top row second and third QUAY SIDE ODDITIES panels delete the black horizontal strike line running through the Special Brew Can and Wonky Roll Up glyph rows and redraw those two 8 pixel high rows with clean white glyph pixels on black",
+      "In every window move the HEAT label down 8 pixels from the clipped title bar edge so its full 8 pixel high glyph row sits on the blue bar instead of losing its top pixel row",
+      "In the bottom row overworld panels replace the solid blue roof tiles of the large bottom centre building with alternating dark blue horizontal brick lines every 16 pixels to break the flat blue block"
+    ],
+    "all_fixes": [
+      "In the top row second and third QUAY SIDE ODDITIES panels delete the black horizontal strike line running through the Special Brew Can and Wonky Roll Up glyph rows and redraw those two 8 pixel high rows with clean white glyph pixels on black",
+      "In every window move the HEAT label down 8 pixels from the clipped title bar edge so its full 8 pixel high glyph row sits on the blue bar instead of losing its top pixel row",
+      "In the bottom row overworld panels replace the solid blue roof tiles of the large bottom centre building with alternating dark blue horizontal brick lines every 16 pixels to break the flat blue block",
+      "Move the HEAT label at the top centre of every frame down by 8 pixels so the white 8x8 text clears the blue header bar instead of being cut in half by the window border.",
+      "In the top left overworld frame replace the bright blue 16x32 roof on the large building at bottom centre with grey slate and dark grey tiles because it matches the blue dealer sprite standing in the middle of the cobbles and makes that sprite disappear.",
+      "In the QUAY SIDE ODDITIES list inset the scroll v beside the 10 price for Mystery Mushrooms by 8 pixels from the right green border and move the GOLD 3 header value left by 8 pixels to align with the price column.",
+      "Delete the horizontal strike line crossing the 8x8 text in the QUAY SIDE ODDITIES item list in the shop frames, the line passes through Special Brew Can and Wonky Roll Up at mid character height and makes both names unreadable at 256x240 scale",
+      "Move the HEAT label in the title bar of the top left overworld frame down 4 pixels and right 16 pixels so the top row of its white pixels is no longer clipped by the window border in all twelve frames",
+      "Separate the scroll v from the price 10 on the Mystery Mushrooms row in every QUAY SIDE ODDITIES frame by moving the v to the extreme right border column and right aligning the 4 5 6 8 9 10 prices in a fixed 16 pixel column"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_shop_down.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 3.4,
+    "fixes": [
+      "Erase the 1 pixel grey midline striking through Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms and restore the white mid row pixels on every letter against the black box",
+      "Move the top green bordered shop window down 8 pixels or move the HEAT label up so the full 8 pixel tall HEAT letters at the top centre right are not sliced in half by the top window edge",
+      "Set the prices 4, 5, 6, 8, 9 and 10 to one shared right aligned x column and move the small v marker on the Mystery Mushrooms row 4 pixels left of the green right border and 4 pixels below the 10 so it does not sit on the price row"
+    ],
+    "all_fixes": [
+      "Erase the 1 pixel grey midline striking through Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms and restore the white mid row pixels on every letter against the black box",
+      "Move the top green bordered shop window down 8 pixels or move the HEAT label up so the full 8 pixel tall HEAT letters at the top centre right are not sliced in half by the top window edge",
+      "Set the prices 4, 5, 6, 8, 9 and 10 to one shared right aligned x column and move the small v marker on the Mystery Mushrooms row 4 pixels left of the green right border and 4 pixels below the 10 so it does not sit on the price row",
+      "Remove the 1 pixel high pale grey horizontal line cutting through the middle of every item name from Special Brew Can to Mystery Mushrooms and redraw those names in clean white 8x8 glyphs with no mid row pixels set.",
+      "Raise the shop window so the word HEAT at the top centre is no longer sliced in half by the black box top edge, moving the box down by 10 pixels or moving HEAT up by 10 pixels so all 8 pixel rows of the letters are visible above the green border.",
+      "Right align the price column for 4, 5, 6, 8, 9 and 10 on a single vertical edge and move the small down arrow v beside 10 to the far right margin, as the two digit 10 currently sits too close to the arrow and breaks the column.",
+      "Delete the 1 pixel light grey line crossing the centre of every item name from Special Brew Can through Mystery Mushrooms and leave the white 8x8 letters on pure black unobstructed",
+      "Shift the top black shop box down 16 pixels so the HEAT label at the top centre is fully visible above its green border instead of being sliced in half",
+      "Move GOLD 3 and the price column with 4 5 6 8 9 10 v to share one right edge 8 pixels inside the green border and move the small v in an 8 pixel cell so it does not sit on the border"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_talk0.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 6,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 3
+    },
+    "overall": 3.8,
+    "fixes": [
+      "Move the blue HEAT text at the top centre down by 8 pixels so the full 8 pixel high letters are inside the play area and not cut by the window edge",
+      "Shift the 10 v on the Mystery Mushrooms price row left by 8 pixels and place the scroll v fully inside the green border so it is not clipped on the right edge",
+      "Remove the grey strikethrough line through Fruity Disposable, Suspicious Roll and Mystery Mushrooms and recolour those three names in a dim NES grey while keeping Special Brew Can and Wonky Roll Up in white"
+    ],
+    "all_fixes": [
+      "Move the blue HEAT text at the top centre down by 8 pixels so the full 8 pixel high letters are inside the play area and not cut by the window edge",
+      "Shift the 10 v on the Mystery Mushrooms price row left by 8 pixels and place the scroll v fully inside the green border so it is not clipped on the right edge",
+      "Remove the grey strikethrough line through Fruity Disposable, Suspicious Roll and Mystery Mushrooms and recolour those three names in a dim NES grey while keeping Special Brew Can and Wonky Roll Up in white",
+      "Lower the HEAT label at top centre so its 8 pixel white glyphs sit fully above the green top border of the QUAY SIDE ODDITIES box instead of being bisected by that border",
+      "Move the price column including 10 and the small v beside Mystery Mushrooms 16 pixels left so the v has an 8 pixel clear margin from the right green border",
+      "Remove the 1 pixel pale horizontal line crossing Fruity Disposable and Suspicious Roll and Mystery Mushrooms at mid glyph height and restore the white pixels of the 8 pixel font in those three rows",
+      "Redraw the grey 1 pixel horizontal line crossing Fruity Disposable, Suspicious Roll and Mystery Mushrooms at their mid row with solid black pixels so the item names are unobstructed",
+      "Move the top shop box down by 16 pixels so the white HEAT letters at the top right are no longer hidden behind its green bordered top edge",
+      "Shrink the top shop box by the empty black rows below FOE GETS DRUNK and narrow it from the left so the dealer sprite and quay background are visible instead of being covered across the full width"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_talk1.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 0,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 0
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Remove the 1 pixel high grey line crossing the centre of Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms and repaint the white glyph pixels it erased in that middle row of each 8x8 character",
+      "Move the HEAT label at the top centre down one full 8 pixel tile row so the whole height of its white letters sits on the blue bar instead of being sliced by the top edge of the QUAY SIDE ODDITIES box",
+      "Move the small v scroll arrow beside the 10 price for Mystery Mushrooms 16 pixels left and drop it to the same 8 pixel baseline as the other item names so it no longer touches the 0 or the right border"
+    ],
+    "all_fixes": [
+      "Remove the 1 pixel high grey line crossing the centre of Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms and repaint the white glyph pixels it erased in that middle row of each 8x8 character",
+      "Move the HEAT label at the top centre down one full 8 pixel tile row so the whole height of its white letters sits on the blue bar instead of being sliced by the top edge of the QUAY SIDE ODDITIES box",
+      "Move the small v scroll arrow beside the 10 price for Mystery Mushrooms 16 pixels left and drop it to the same 8 pixel baseline as the other item names so it no longer touches the 0 or the right border",
+      "Delete the 1 pixel pale horizontal line crossing the vertical middle of Special Brew Can Wonky Roll Up Mint Pouch Fruity Disposable Suspicious Roll and Mystery Mushrooms so the white 8x8 glyphs read without a strike through them",
+      "Erase or move the HEAT label at the top centre right because only its lower half is visible above the top black panel and shift it down 16 pixels onto the blue bar with its full 8 pixel height clear of the panel border",
+      "Delete the stray v glyph immediately right of the price 10 beside Mystery Mushrooms and right align the price column for 4 5 6 8 9 and 10 to a single fixed x coordinate so the two digit 10 does not protrude past the other prices",
+      "Remove the pale grey horizontal line running through the mid height of Special Brew Can, Wonky Roll Up, Mint Pouch, Fruity Disposable, Suspicious Roll and Mystery Mushrooms, redraw those six names on solid black with no line pixels crossing the glyphs",
+      "Move the top black menu box down 8 pixels and redraw the partially hidden HEAT text at the top right in a clear 8x8 white row above the box so the full letters are not cut by the window title bar and the blue bar behind it",
+      "Move Z BUY X LEAVE up from the bottom of the lower black box to 8 pixels below Bought Special Brew Can, or replace it with a leave prompt only, to remove the roughly 40 pixels of empty black space and the contradictory buy prompt after a completed purchase"
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_talk2.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Remove the grey horizontal line striking through Special Brew Can and the other five item names or move it to a sold out price column because it cuts the middle of every 8 pixel letter and destroys legibility.",
+      "Move the HEAT label and its white squares down or shrink the top shop box by 16 pixels so the letters are not sliced by the green top border and the blue bar behind them.",
+      "Move the small v scroll mark beside the 10 price 8 pixels left and align it under the price column because it now touches the right green border and reads as a stray character."
+    ],
+    "all_fixes": [
+      "Remove the grey horizontal line striking through Special Brew Can and the other five item names or move it to a sold out price column because it cuts the middle of every 8 pixel letter and destroys legibility.",
+      "Move the HEAT label and its white squares down or shrink the top shop box by 16 pixels so the letters are not sliced by the green top border and the blue bar behind them.",
+      "Move the small v scroll mark beside the 10 price 8 pixels left and align it under the price column because it now touches the right green border and reads as a stray character.",
+      "Delete the grey horizontal bars cutting through Special Brew Can and the five lines below it and restore clean white 8x8 pixels on black across those rows",
+      "Move the HEAT label at top centre down by 8 pixels and clear the blue bar behind it so all letters sit fully inside the screen",
+      "Move the small v at the right end of the Mystery Mushrooms line left by 16 pixels inside the green border and right align 10 with the single digit prices above",
+      "Remove the 1 pixel pale grey horizontal line running through the middle height of all six shop item names from Special Brew Can down to Mystery Mushrooms, as it cuts every glyph in half, and instead show unavailable items in dim grey white with no line.",
+      "Move the HEAT text at the top centre down by 8 pixels so its full 8 pixel tall glyphs are clear of the top green border of the QUAY SIDE ODDITIES box, where the bottom half of the letters is currently clipped and hidden.",
+      "Right align the price column for 4, 5, 6, 8, 9 and 10 to the same x coordinate 16 pixels left of the right green border of the shop box, and shift the small v scroll glyph beside 10 left by 8 pixels so it no longer touches and is clipped by that border."
+    ]
+  },
+  {
+    "image": "D:/Temp/ped_dealer_walk0.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Move the HEAT text at the top right left by 24 pixels and redraw the tree pixels behind its final T as solid dark teal so every letter sits on a flat background",
+      "Erase the clipped vertical letter fragments along the left edge in columns 0 to 8 and replace them with grey cobble pixels matching the rows beside them",
+      "Recolour the outer outline of the glowing pale blue sprite in the centre of the pavement from light blue to black and remove its 2 central white pixels so its silhouette separates from the grey cobbles"
+    ],
+    "all_fixes": [
+      "Move the HEAT text at the top right left by 24 pixels and redraw the tree pixels behind its final T as solid dark teal so every letter sits on a flat background",
+      "Erase the clipped vertical letter fragments along the left edge in columns 0 to 8 and replace them with grey cobble pixels matching the rows beside them",
+      "Recolour the outer outline of the glowing pale blue sprite in the centre of the pavement from light blue to black and remove its 2 central white pixels so its silhouette separates from the grey cobbles",
+      "Move the HEAT text at the top right down 8 pixels and left 24 pixels so every white letter and every white dot sits fully inside the 256 by 240 play area instead of being sliced by the top edge and the right edge.",
+      "Replace the gold horizontal rail segments that cross the dark teal background behind the three tree columns on the right edge with the dark blue backdrop colour already used near the top centre, and shift the dark pixels in every second tree canopy 2 pixels so the identical repeating green pattern stops forming hard striped bands behind the trees.",
+      "Delete the scattered medium grey stone clusters on the light grey plaza at centre left, centre, right middle and lower right, or redraw each cluster exactly on the 16 pixel paving grid using the same light grey and dark grey as the surrounding paving tiles so they no longer read as dark holes in the pavement.",
+      "Move the HEAT label at the top right corner down 10 pixels and left 40 pixels so the full word and its following blocks sit inside the 256 by 240 frame instead of being cut by the top edge.",
+      "Delete the partial white glyphs running down the dark teal strip on the far left edge or shift that text block 16 pixels right so no clipped letter edges remain visible beside the red roof building.",
+      "Recolour the blue ghost sprite in the centre between the blue clothed figure on the left and the brown figure on the right by replacing its light blue fill pixels with white and adding a one pixel dark outline around its outer silhouette so it reads against the light grey pavement bricks."
+    ]
+  },
+  {
+    "image": "D:/Temp/calm_sheet.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 0
+    },
+    "overall": 3,
+    "fixes": [
+      "Move the HEAT label in the top middle panel down 8 pixels from the window title bar and shift the small blue icon beside it down 8 pixels so no 8x8 glyph or icon pixel touches the title bar.",
+      "Recolour the blue player sprite standing in front of the striped awning in the top middle panel by changing its light blue pixels to NES white and its mid blue pixels to NES dark blue so the sprite separates from the pink and cream awning stripes.",
+      "Delete the partial red roof fragment at the bottom right corner of the bottom right panel because its clipped slice at the panel edge reads as a rendering error and leave light grey pavement pixels in that 32x16 pixel area."
+    ],
+    "all_fixes": [
+      "Move the HEAT label in the top middle panel down 8 pixels from the window title bar and shift the small blue icon beside it down 8 pixels so no 8x8 glyph or icon pixel touches the title bar.",
+      "Recolour the blue player sprite standing in front of the striped awning in the top middle panel by changing its light blue pixels to NES white and its mid blue pixels to NES dark blue so the sprite separates from the pink and cream awning stripes.",
+      "Delete the partial red roof fragment at the bottom right corner of the bottom right panel because its clipped slice at the panel edge reads as a rendering error and leave light grey pavement pixels in that 32x16 pixel area.",
+      "Shift the blue HEAT walker sprite in the top middle frame 24 pixels right and 8 pixels down so it stops covering the last two white pixels of the HEAT word, then redraw HEAT in NES black with a 1 pixel white outline",
+      "In the bottom middle frame change the 2 pixel dark slate speckles scattered across the empty grey cobble foreground to the lighter cobble grey for at least half of them, leaving only the NPC shadow tile south of the shop door as a marker",
+      "In the top left frame replace the saturated blue water pixels under the brown and yellow crates with NES palette dark blue and reduce white sparkle pixels to one per 16 pixel row so the crate edges read against the quay wall",
+      "In the top middle frame move the blue player sprite at the top centre down at least 24 pixels so it no longer sits on the white HEAT text and its 8x8 pips at the top right.",
+      "In the bottom right frame remove or move the clipped blue vertical rectangle at the left edge beside the building, it reads as a broken sprite column at x0 to x16 and mid height.",
+      "In the five repeated building frames fill the empty lower half of light grey brick paving with a quay bin, bollard and gull in the dark slate outline colour, breaking the scattered dark grey 8x8 clusters that currently leave the foreground blank."
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_sheet.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 3
+    },
+    "overall": 2.8,
+    "fixes": [
+      "In the top left CONTINUE box, slots 2 and 3 read CMPTY with the left stroke of E cut by the box edge and slot 1 SOUTHAMPTON, TO 0:01 P1 KO touches the right border, so move the whole slot list 16 pixels right and shorten slot 1 to fit inside the inner border",
+      "In the top middle panel the black text box at the top reads * A rat ey with the final word cut at the right edge, so inset that line by 16 pixels and wrap it onto a second 8x8 font line inside the black box like the bottom left panel does",
+      "In the top right panel the HP 20/20 and WILL 3/3 bars at the top are solid white with no green or blue fill and the right side HP 20 20 has lost its slash while the building dithering turns magenta and pink, so restore the green HP fill and blue WILL fill from the top middle panel and remove the magenta dither pixels from the roof area"
+    ],
+    "all_fixes": [
+      "In the top left CONTINUE box, slots 2 and 3 read CMPTY with the left stroke of E cut by the box edge and slot 1 SOUTHAMPTON, TO 0:01 P1 KO touches the right border, so move the whole slot list 16 pixels right and shorten slot 1 to fit inside the inner border",
+      "In the top middle panel the black text box at the top reads * A rat ey with the final word cut at the right edge, so inset that line by 16 pixels and wrap it onto a second 8x8 font line inside the black box like the bottom left panel does",
+      "In the top right panel the HP 20/20 and WILL 3/3 bars at the top are solid white with no green or blue fill and the right side HP 20 20 has lost its slash while the building dithering turns magenta and pink, so restore the green HP fill and blue WILL fill from the top middle panel and remove the magenta dither pixels from the roof area",
+      "In the top middle panel the dialogue text reading A rat ey is truncated at the right edge of the black text box, so wrap it onto a second 8x8 font line inside the box or shorten it to fit between the green border pixels.",
+      "In the top right panel the right hand HP readout shows HP 20 20 with the slash missing and the bars are empty white outlines over the purple and pink dithered building, so restore the slash glyph and fill the HP bar with NES green and the WILL bar with NES blue on a black backing.",
+      "In the bottom middle and bottom right panels the MERCY and HEAT text at the top right is white 8x8 font on light grey brick tiles and is unreadable, so place it on a solid dark blue 16 pixel high strip with white font and move the WIND label clear of the pier edge",
+      "Top centre panel text box reading \"* A rat ey\" cuts off mid word at the right edge, extend that black box by two 8 pixel rows downward and rewrite the full sentence on one line within the 8x8 font width",
+      "Bottom centre and bottom right panels \"MERCY HEAT 0\" text at the top of the grey brick wall is pale grey on mid grey bricks, add a solid black backing strip 16 pixels high behind both words and change the letters to white from the NES palette",
+      "Top centre and bottom left Deck Rat status box overlaps the beige building windows and the yellow rat sprite, shift that box 24 pixels to the right and 8 pixels down so its black background clears the rat and its HP and MERCY lines no longer sit over building bricks"
+    ]
+  },
+  {
+    "image": "D:/Temp/calm_12.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 4,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 5,
+      "COMPOSITION": 1
+    },
+    "overall": 3.8,
+    "fixes": [
+      "Move the HEAT text at the top right down 8 pixels and place a solid black rectangle 56 by 12 pixels behind it so the white letters stop blending into the grey brick tiles",
+      "Reduce the dialogue box at the bottom from its current tall black block to 48 pixels high and move the line The storm is over up to sit directly under the green top border leaving no empty black space below it",
+      "Shift the house on the right edge left by 32 pixels so its red roof, beige wall, orange door and rightmost window are fully inside the frame instead of being cropped by the window border"
+    ],
+    "all_fixes": [
+      "Move the HEAT text at the top right down 8 pixels and place a solid black rectangle 56 by 12 pixels behind it so the white letters stop blending into the grey brick tiles",
+      "Reduce the dialogue box at the bottom from its current tall black block to 48 pixels high and move the line The storm is over up to sit directly under the green top border leaving no empty black space below it",
+      "Shift the house on the right edge left by 32 pixels so its red roof, beige wall, orange door and rightmost window are fully inside the frame instead of being cropped by the window border",
+      "Move the top right HEAT text and the small blue figure beside it down by 8 pixels and left by 24 pixels so the figure head is fully inside the play area and the text sits on the 8 pixel grid away from the window frame.",
+      "Delete the stray partial white letters visible along the extreme left edge and crop the white Primordial Paradox title bar and the clipped blue and gold strip at the very bottom so the view is exactly the 256 by 240 game screen.",
+      "Move the red roofed house on the upper right left by 16 pixels so its rightmost window and orange door are fully visible instead of being cut by the right edge, and replace the saturated bright blue water pixels at bottom with the darker NES blue used for the central blue character outline.",
+      "Move the cream house with the red roof on the right edge 32 pixels left so the orange door and the right window are not sliced by the screen edge and the roof completes a full tile row instead of ending mid tile",
+      "Raise the green border of the black dialogue box at the bottom by 16 pixels and reduce its height by 16 pixels so the two small white squares at its bottom right sit on a clear black margin and the blue water strip below is not squeezed into an 8 pixel peeking row",
+      "Replace the isolated solid black 8 by 8 paving squares including the one left of the central blue sprite and the one right of the right hand bench with the normal light grey brick and one dark blue mortar dot so they stop reading as black holes in the quay"
+    ]
+  },
+  {
+    "image": "D:/Temp/calm_20.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Replace the solid blue 8x16 character centred on the orange shop doors with a 1 pixel black outline, a 4x4 skin tone face block and a white shirt pixel row so the head and body separate from the blue fill",
+      "Delete the half visible beige shopfront at the left edge about 200 pixels down and the half visible red roof at the bottom right corner or shift those tiles fully inside the 256x240 frame so no cropped building edges remain",
+      "Move HEAT and its row of white pips at the top right down by 8 pixels and left by 16 pixels and place them over a solid black 8 pixel high strip so the final T and last pips are not flush with the screen edge"
+    ],
+    "all_fixes": [
+      "Replace the solid blue 8x16 character centred on the orange shop doors with a 1 pixel black outline, a 4x4 skin tone face block and a white shirt pixel row so the head and body separate from the blue fill",
+      "Delete the half visible beige shopfront at the left edge about 200 pixels down and the half visible red roof at the bottom right corner or shift those tiles fully inside the 256x240 frame so no cropped building edges remain",
+      "Move HEAT and its row of white pips at the top right down by 8 pixels and left by 16 pixels and place them over a solid black 8 pixel high strip so the final T and last pips are not flush with the screen edge",
+      "Move the HEAT label at the top right corner down 8 pixels from the top edge and give its white 8x8 letters a 1 pixel black outline so it separates from the pale grey pavement tiles behind it.",
+      "Delete the chopped white letter fragments running down the leftmost 8 pixel column from the top to the bottom of the screen and fill those tiles with plain grey pavement tiles.",
+      "Remove the dark grey T shaped tile clusters scattered across the pavement including the cluster right of the blue figure at the bottom left and the cluster above the blue figure at the bottom right and replace them with the surrounding light grey brick pattern.",
+      "The centre blue sprite standing on the orange door threshold is a solid blue blob with no dark outline or face so add a 1 pixel darkest palette outline around it and a small skin tone face block at the top of its head",
+      "The vertical white letter fragments clipped at the left screen edge are cut mid glyph so move that text block 16 pixels to the right inside the frame or delete it completely",
+      "The HEAT text and dotted meter at the top right are clipped by the top and right edges and the partial red roof building at the right edge and bottom right are cut mid tile so pan the camera 16 pixels left and 8 pixels down to show complete tiles and the full HEAT text"
+    ]
+  },
+  {
+    "image": "D:/Temp/calm_29.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Move the HEAT lettering at the top right down 8 pixels clear of the title bar and align its baseline with the top pavement tile row so the white 8 by 8 glyphs are not clipped",
+      "Remove the cropped letter fragments running down the extreme left edge or shift that text column 16 pixels right fully inside the 256 pixel width so no glyph is sliced by the border",
+      "Recolour the solid electric blue sprite standing before the central orange double doors with a flesh tone face block and a dark outline on its feet and head edges so it reads as a person at NES scale rather than a blue blob"
+    ],
+    "all_fixes": [
+      "Move the HEAT lettering at the top right down 8 pixels clear of the title bar and align its baseline with the top pavement tile row so the white 8 by 8 glyphs are not clipped",
+      "Remove the cropped letter fragments running down the extreme left edge or shift that text column 16 pixels right fully inside the 256 pixel width so no glyph is sliced by the border",
+      "Recolour the solid electric blue sprite standing before the central orange double doors with a flesh tone face block and a dark outline on its feet and head edges so it reads as a person at NES scale rather than a blue blob",
+      "Lower the HEAT text at the top right by 10 pixels so its white 8x8 glyphs sit fully below the title bar instead of being sliced across the top edge",
+      "Add a 1 pixel black outline around the solid blue sprite standing in the central orange doorway and replace its flat blue fill with two NES palette blues to separate it from the orange door and peach awning",
+      "Delete the cropped red roof and beige wall slice on the right edge and the cropped red roof at the bottom right corner or pan the view left by 32 pixels so no building is cut by the screen edge",
+      "Move the HEAT label at the top right down 8 pixels clear of the window title bar and left 16 pixels, then add a 1 pixel black drop shadow to its right and bottom edges so the white 8x8 letters separate from the grey bricks behind them.",
+      "Delete the floating orange double vent tile at the bottom left or rebuild it as a wall section flush to the 8 pixel grid with a black 1 pixel outline on all four sides, because it currently sits as an isolated beige rectangle on the pavement with no building attached.",
+      "Replace the solid blue head block on the centre sprite standing in the shop doorway with a 6 by 6 pixel face using NES skin tone pixels for rows 2 to 5 and black pixels for the outline, and change its bottom 2 leg pixels from pure blue to the dark outline colour so it no longer merges with the orange door below it."
+    ]
+  },
+  {
+    "image": "D:/Temp/calm_38.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 2
+    },
+    "overall": 2.8,
+    "fixes": [
+      "Move the HEAT label at the top right down 8 pixels onto a solid black 8 pixel high strip and give its white 8x8 letters a 1 pixel black shadow so they clear the pale grey brick tiles behind them",
+      "Delete the half visible letter column running down the extreme left edge from the top corner to the bottom corner or move it right 16 pixels fully inside the 256 pixel wide playfield",
+      "Redraw the solid blue character standing on the orange door mat in the centre of the building front with a 8 pixel high skin tone head black hair pixels and 1 pixel black outline on its feet so it reads as a person not a blue block"
+    ],
+    "all_fixes": [
+      "Move the HEAT label at the top right down 8 pixels onto a solid black 8 pixel high strip and give its white 8x8 letters a 1 pixel black shadow so they clear the pale grey brick tiles behind them",
+      "Delete the half visible letter column running down the extreme left edge from the top corner to the bottom corner or move it right 16 pixels fully inside the 256 pixel wide playfield",
+      "Redraw the solid blue character standing on the orange door mat in the centre of the building front with a 8 pixel high skin tone head black hair pixels and 1 pixel black outline on its feet so it reads as a person not a blue block",
+      "Move the HEAT label and its trailing white pips at the top right edge left by 24 pixels and delete the pips that touch the right screen edge so the text sits fully inside the tile grid",
+      "Remove the random dark grey T shaped brick clusters scattered across the light grey cobblestone ground including the cluster at the centre bottom below the shop door and replace them with the repeating light grey brick tile to restore a clean 8 pixel grid",
+      "Delete the partial orange double window at the bottom left corner and the partial red tiled roof at the bottom right corner and also remove the cut off red roof sliver at the right edge so no incomplete building fragments sit on the screen border",
+      "Move the HEAT label at the top right down 8 pixels so the letters and the five white squares are fully inside the play area instead of being clipped by the top edge",
+      "Replace the solid blue head and body of the player sprite standing in front of the right orange door with a skin coloured head, two rows of black hair pixels and two dark blue leg pixels using only one dark outline colour",
+      "Move the cropped cream building fragment at the bottom left with two orange windows fully offscreen or at least 32 pixels inside the left and bottom edges so no partial windows remain cut by the frame"
+    ]
+  },
+  {
+    "image": "D:/Temp/calm_47.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Move the clipped letter fragments at x 0 down the left edge fully inside the playfield at x 8 or delete them, because only the right halves of the glyphs are visible",
+      "Redraw the solid blue figure standing on the central orange door step with skin tone pixels for the head, black outline pixels and separate leg pixels, because the current blue block merges with the awning and reads as a rectangle",
+      "Delete the stranded cream rectangle with two orange vent panels in the lower left corner or attach it flush to the south wall of the main building, because it sits alone on the cobbles and breaks the ground plane"
+    ],
+    "all_fixes": [
+      "Move the clipped letter fragments at x 0 down the left edge fully inside the playfield at x 8 or delete them, because only the right halves of the glyphs are visible",
+      "Redraw the solid blue figure standing on the central orange door step with skin tone pixels for the head, black outline pixels and separate leg pixels, because the current blue block merges with the awning and reads as a rectangle",
+      "Delete the stranded cream rectangle with two orange vent panels in the lower left corner or attach it flush to the south wall of the main building, because it sits alone on the cobbles and breaks the ground plane",
+      "Move the HEAT text and its white pips at the top right 12 pixels left and place a solid 8 pixel black border box behind the letters so the final pip ends 8 pixels from the right edge instead of touching it",
+      "Recolour the outer 1 pixel border of the grey clothed figure at the top centre to the darkest NES blue grey and change its light grey torso pixels to the same NES medium blue used by the figure at the bottom right so its silhouette separates from the pavement tiles behind it",
+      "Delete the partial red roof and cream wall slice at the extreme right edge and the isolated red roof block in the bottom right corner so no cropped building fragments remain",
+      "Move the HEAT text at the top right corner left by 16 pixels and replace the five white block glyphs after the T with spaced 8 by 8 letter tiles so the word ends before the right edge tile column",
+      "Shift the central blue sprite standing on the right orange door of the middle building down by 8 pixels onto the grey pavement and add a one pixel black ground shadow under its feet because its blue trousers merge with the door frame and awning stripes above",
+      "Remove or inset the orange double panel floating in the lower left corner by 8 pixels from the left edge because it is cropped by the screen edge and duplicates the orange vent shapes on the building second floor"
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_00.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 0,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.2,
+    "fixes": [
+      "Remove the two black horizontal bars cutting across PRIMORDIAL and PARADOX and the blue and white horizontal lines cutting across X CANCEL TAB START in the black band, repaint those rows with the band background colour for 2 pixels vertically",
+      "Move the green box at the bottom left 8 pixels right and 4 pixels down so the clipped KE and DN letters are fully inside the white border and add the missing starting letters in white 8x8 font pixels",
+      "Erase the large white blob covering the lower right road and the 2026 NAYILINIST copyright text, repaint that area with the black and dark blue diagonal road pattern and redraw the full copyright line in white on black at the bottom centre"
+    ],
+    "all_fixes": [
+      "Remove the two black horizontal bars cutting across PRIMORDIAL and PARADOX and the blue and white horizontal lines cutting across X CANCEL TAB START in the black band, repaint those rows with the band background colour for 2 pixels vertically",
+      "Move the green box at the bottom left 8 pixels right and 4 pixels down so the clipped KE and DN letters are fully inside the white border and add the missing starting letters in white 8x8 font pixels",
+      "Erase the large white blob covering the lower right road and the 2026 NAYILINIST copyright text, repaint that area with the black and dark blue diagonal road pattern and redraw the full copyright line in white on black at the bottom centre",
+      "Shift the green stat box in the lower left corner right by 16 pixels so KE 20 and ON 55 are fully inside the screen instead of being cut off at the left edge",
+      "Delete the large white angular blob covering the bottom right copyright text and road, and restore the black road tiles with white dashed centre line that appear left of the white car",
+      "Remove the thin blue and black horizontal lines striking through the X CANCEL TAB START row and restore solid black pixels behind those letters",
+      "Move the PRIMORDIAL title block down 16 pixels so the tops of the P at the top left and the L at the top right are fully inside the 256 by 240 play area instead of being cut by the top edge",
+      "Delete the large white blob at the bottom right that covers the copyright line and fill the road area under the white car with black and dark blue pixels so the full (C) 2026 NAYILINIS text reads on one unobstructed line",
+      "Move the small green status box at the middle left edge right by 16 pixels and redraw KE 20 and ON 55 in white 8 by 8 pixels with a 1 pixel white border so no letters are cut off at the left edge"
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_11.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 4,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 2
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Move the slot 1 SOUTHAMPTON TO 0:01 P1 KO text left by 24 pixels and shorten it so the final characters sit at least 8 pixels inside the white border of the CONTINUE box instead of touching the right edge",
+      "Delete the large white blob covering the right half of the bottom copyright line and redraw the copyright text in white pixels on the dark green strip at y 224 so the full 2026 credit is visible",
+      "Shrink the PRIMORDIAL PARADOX title block so the yellow comet between the two title lines is not split and the word PARADOX is not hidden behind the black CONTINUE box"
+    ],
+    "all_fixes": [
+      "Move the slot 1 SOUTHAMPTON TO 0:01 P1 KO text left by 24 pixels and shorten it so the final characters sit at least 8 pixels inside the white border of the CONTINUE box instead of touching the right edge",
+      "Delete the large white blob covering the right half of the bottom copyright line and redraw the copyright text in white pixels on the dark green strip at y 224 so the full 2026 credit is visible",
+      "Shrink the PRIMORDIAL PARADOX title block so the yellow comet between the two title lines is not split and the word PARADOX is not hidden behind the black CONTINUE box",
+      "Move the slot 1 line starting with 1 SOUTHAMPTON left by 16 pixels and replace P1 KO with P1 so the final character stops 10 pixels before the right white border of the black dialog box",
+      "Delete the large white blob at bottom right that covers the copyright line and replace those pixels with the dark blue grey road pattern so the copyright text on the bottom green strip is fully visible",
+      "Move slots 2 and 3 EMPTY left to align the E under the S of SOUTHAMPTON on slot 1 and remove the green horizontal strike through both EMPTY words",
+      "Shorten slot 1 line reading 1 SOUTHAMPTON, TO 0:01 P1 KO so the final KO ends 8 pixels before the white right border of the black menu box and no glyph touches the border",
+      "Remove the large white blob covering the bottom centre copyright line and the white van body at bottom centre, replacing white fill with NES grey and dark blue window pixels and a one pixel dark outline so 2026 HAYILINIS remains legible",
+      "Move the black menu box down 16 pixels so the word PARADOX in the grey title is fully visible above the white top border instead of being sliced by the border"
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_132.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 4,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 0
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Move the MERCY and HEAT text block at the top right left by 24 pixels and down by 8 pixels so HEAT and the small white square after it sit fully on grey bricks instead of being sliced by the top window edge",
+      "Move the black WIND label bar in the middle right down by 8 pixels and move the cyan round sprite sitting above it up by 8 pixels so its lower blue edge is not hidden behind the black bar and the WIND text does not straddle the water line",
+      "Remove the clipped white letter fragments at the extreme left edge around mid height and the clipped yellow and red boat fragment at the extreme right edge around mid height, or pull both fully inside the frame by 8 pixels so no half sprite is cut by the border"
+    ],
+    "all_fixes": [
+      "Move the MERCY and HEAT text block at the top right left by 24 pixels and down by 8 pixels so HEAT and the small white square after it sit fully on grey bricks instead of being sliced by the top window edge",
+      "Move the black WIND label bar in the middle right down by 8 pixels and move the cyan round sprite sitting above it up by 8 pixels so its lower blue edge is not hidden behind the black bar and the WIND text does not straddle the water line",
+      "Remove the clipped white letter fragments at the extreme left edge around mid height and the clipped yellow and red boat fragment at the extreme right edge around mid height, or pull both fully inside the frame by 8 pixels so no half sprite is cut by the border",
+      "Top right MERCY HEAT text: remove the black segmented bar overlapping the end of MERCY and move HEAT 16 pixels left so its H aligns exactly under the M in MERCY in the 8x8 font grid",
+      "Centre right WIND label: move the black WIND box 8 pixels right so the W no longer overlaps the pink checkered pier tile and the box edge aligns with the black ledge below the turquoise blob sprite",
+      "Far right edge boat and door sprite: move the boat and door 24 pixels left so the full hull and door are inside the 256 pixel width instead of being cropped by the window edge",
+      "Mask the stray cropped letters at the extreme left edge columns 0 to 8 and shift the grey brick wall playfield right by 8 pixels so no text is cut by the window border",
+      "Rebuild the MERCY and HEAT meters at top right on a shared 8 pixel grid with both labels left aligned at the same x coordinate and both bars the same length and y offset",
+      "Move the black WIND banner down 8 pixels and rebuild its white 8x8 letters fully inside the black strip so it no longer overlaps the teal slime and the pier tiles"
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_30.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 0,
+      "PALETTE_COHESION": 1,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 1
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Shift the MERCY text at the top right left by 24 pixels so the final Y clears the black bar and the peach building at the right edge is moved fully on screen or removed, since both words and the orange door are clipped by the window border.",
+      "Replace the solid black square voids in the grey brick wall above the central pier, including the one left of the blue diamond and the one right of it, with the surrounding light grey brick pattern so they stop reading as holes or UI buttons.",
+      "Move the cyan dome sprite above the WIND black bar up by 8 pixels and left by 8 pixels so its full bottom edge sits on the grey quay railing instead of being sliced by the black bar, and align the WIND bar left edge to the pier rail at the central checkered tile."
+    ],
+    "all_fixes": [
+      "Shift the MERCY text at the top right left by 24 pixels so the final Y clears the black bar and the peach building at the right edge is moved fully on screen or removed, since both words and the orange door are clipped by the window border.",
+      "Replace the solid black square voids in the grey brick wall above the central pier, including the one left of the blue diamond and the one right of it, with the surrounding light grey brick pattern so they stop reading as holes or UI buttons.",
+      "Move the cyan dome sprite above the WIND black bar up by 8 pixels and left by 8 pixels so its full bottom edge sits on the grey quay railing instead of being sliced by the black bar, and align the WIND bar left edge to the pier rail at the central checkered tile.",
+      "Move the cropped brown and blue boat sprite at the right edge middle, currently cut off at the screen border, 24 pixels left so its full 16 pixel width is visible in the blue water",
+      "Move the MERCY text at the top right down 8 pixels and right 8 pixels off the stone wall bench so the white 8x8 letters no longer overlap the bench legs and the beige building edge",
+      "Replace the dithered red white yellow checkered tile on the bridge directly above the central blue sprite with a solid two colour tile in NES red and dark brown, removing the extra colours in that 16x16 cell",
+      "Move the white MERCY lettering at top centre down by 8 pixels and paint a 1 pixel black outline behind each letter so it separates from the light grey brick tiles",
+      "Remove the cut off letter fragments along the extreme left edge from top to bottom or shift that whole text block 16 pixels right so each 8x8 glyph is fully inside the 256 pixel width",
+      "Replace the pink and pale yellow dithered tile row on the pier directly under the WIND black bar with solid NES palette tan and brown tiles matching the rows below it"
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_52.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 3,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 2
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 0,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2,
+    "fixes": [
+      "Move the ZANDER label at the bottom left edge right 16 pixels so all six characters sit inside the dotted battle panel border instead of being clipped off the left side of the screen",
+      "Redraw the bottom right HP 20 20 and WILL 3/3 text in solid white 8x8 font on black, removing the checker dither over the numbers that makes them illegible at NES scale",
+      "Change the solid black battle backdrop behind the cyan figure and the blue heart to dark blue from the NES palette and shift the cyan figure up 8 pixels so its feet no longer touch the dotted border"
+    ],
+    "all_fixes": [
+      "Move the ZANDER label at the bottom left edge right 16 pixels so all six characters sit inside the dotted battle panel border instead of being clipped off the left side of the screen",
+      "Redraw the bottom right HP 20 20 and WILL 3/3 text in solid white 8x8 font on black, removing the checker dither over the numbers that makes them illegible at NES scale",
+      "Change the solid black battle backdrop behind the cyan figure and the blue heart to dark blue from the NES palette and shift the cyan figure up 8 pixels so its feet no longer touch the dotted border",
+      "Move the ZANDER label in the bottom left of the middle black battle panel 8 pixels right and 8 pixels up so the full 8x8 letters sit inside the white dotted panel border instead of being cut by the left and bottom edges",
+      "Replace the two solid white bars to the right of HP 20/20 and WILL 3/3 in the top black strip with filled bars using the same green and blue used for the HP and WILL bars on the right side of the battle panel, or delete both white bars completely",
+      "Replace the black backdrop of the battle panel and the dithered pink and orange sky above the quay on the right with a flat dark blue fill from the NES palette and a flat grey fill from the NES palette, removing the checkerboard dither that creates extra colours in every 16x16 attribute cell",
+      "Replace the ghosted dotted HP 20 20 lettering on the right side of the lower battle panel with solid white 8x8 font pixels on solid black, deleting the white checker dither between every letter.",
+      "Shift the ZANDER name label at the lower left corner right by 16 pixels so the clipped Z on the panel edge sits fully on black inside the green and white border.",
+      "In the upper right pink building, replace the black pink orange and blue checker dither with solid pink brick pixels and one dark outline colour, reducing each 16x16 attribute cell to three colours total."
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_74.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 3
+    },
+    "spread": {
+      "NES_READABILITY": 1,
+      "PALETTE_COHESION": 2,
+      "UI_ALIGNMENT": 1,
+      "TEXT_CLIPPING": 1,
+      "COMPOSITION": 1
+    },
+    "overall": 2.6,
+    "fixes": [
+      "Shrink the teal VICTORY box from about 184 NES pixels wide to 128 pixels wide and centre it at x 128 so the ZANDER sprite on the left and the green and blue bars on the right are no longer covered",
+      "Replace the dithered purple and pink sky behind the red and blue roofs with a solid dark blue backdrop in one NES palette colour so the battle sprites read against the expected backdrop",
+      "Move the black Deck Rat box down and left so its top edge clears the yellow dock lamp and crane, and replace the lowercase kill line under VICTORY with a centred uppercase word in the 8x8 font"
+    ],
+    "all_fixes": [
+      "Shrink the teal VICTORY box from about 184 NES pixels wide to 128 pixels wide and centre it at x 128 so the ZANDER sprite on the left and the green and blue bars on the right are no longer covered",
+      "Replace the dithered purple and pink sky behind the red and blue roofs with a solid dark blue backdrop in one NES palette colour so the battle sprites read against the expected backdrop",
+      "Move the black Deck Rat box down and left so its top edge clears the yellow dock lamp and crane, and replace the lowercase kill line under VICTORY with a centred uppercase word in the 8x8 font",
+      "Shrink the teal VICTORY box on its right edge by 64 pixels and centre it so the bottom right player stats reading /20 and 6/3 and their green and blue bars are fully visible instead of being cut off.",
+      "Move the teal VICTORY box right by 32 pixels at the bottom left so the ZANDER name and the blue sprite are no longer covered by its left border, and change the black tiles directly behind that blue sprite to the NES dark blue backdrop colour.",
+      "Replace the purple and pink checkerboard dither and pink star pixels across the top 48 pixels of sky with flat grey NES palette tiles, and change the bright blue roof tiles on the right hand house to the same brick red as the left hand house to keep the 16x16 attribute cell within 4 colours.",
+      "Move the right hand status panel showing /20 and 6/3 left by 40 pixels and shrink the VICTORY box width by 32 pixels so its right border no longer covers that panel text",
+      "Cut the height of the empty black box at the bottom by half and move the VICTORY box down 16 pixels so the blue ZANDER sprite on the left edge is fully visible above the ZANDER label",
+      "Replace the black fill inside the VICTORY box with NES dark blue and change the lowercase kill under the grey rule line to uppercase KILL in the same white 8x8 font"
+    ]
+  },
+  {
+    "image": "D:/Temp/probe_95.png",
+    "rubric": "screenshot",
+    "votes": 3,
+    "median": {
+      "NES_READABILITY": 4,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 3,
+      "TEXT_CLIPPING": 2,
+      "COMPOSITION": 4
+    },
+    "spread": {
+      "NES_READABILITY": 2,
+      "PALETTE_COHESION": 3,
+      "UI_ALIGNMENT": 2,
+      "TEXT_CLIPPING": 0,
+      "COMPOSITION": 2
+    },
+    "overall": 3.2,
+    "fixes": [
+      "Clear the clipped letter fragments at x 0 to 6 on the left edge and the matching fragments on the right edge by masking the play area to 256 by 240 pixels and filling the border columns with palette black.",
+      "Rebuild the MERCY HEAT block at the top right on one baseline using 8 by 8 font tiles and delete the three black rectangles that cross the letters so MERCY and HEAT sit left aligned in white pixels on the grey brick.",
+      "Recolour the two blue sprites on the central mustard pier tiles by adding a solid 1 pixel palette black outline around each sprite and changing the torso pixels from medium blue to palette white to separate them from the red brown tiles."
+    ],
+    "all_fixes": [
+      "Clear the clipped letter fragments at x 0 to 6 on the left edge and the matching fragments on the right edge by masking the play area to 256 by 240 pixels and filling the border columns with palette black.",
+      "Rebuild the MERCY HEAT block at the top right on one baseline using 8 by 8 font tiles and delete the three black rectangles that cross the letters so MERCY and HEAT sit left aligned in white pixels on the grey brick.",
+      "Recolour the two blue sprites on the central mustard pier tiles by adding a solid 1 pixel palette black outline around each sprite and changing the torso pixels from medium blue to palette white to separate them from the red brown tiles.",
+      "Move the MERCY HEAT text at the top right down 8 pixels below the top edge and place it on a solid black strip 8 pixels high so the white 8x8 letters stop being truncated by the window frame",
+      "Narrow the black WIND label box over the centre pier to just enclose the five white letters and move its left edge 16 pixels to the right so it no longer covers the tan pier tiles or the red tile row beneath them",
+      "Delete the white speckle pixels scattered across the left and right bright blue water panels, keeping only the short horizontal white wave caps and replacing the deleted speckles with the surrounding bright blue so the blue sprite near the centre pier stays readable",
+      "Move the MERCY and HEAT text block at the top right down 8 pixels onto the grey brick and delete the black censor bars slicing through MERCY and HEAT so both words render in full 8x8 white font with a one pixel black shadow and stay inside the 256 pixel width",
+      "Replace the solid bright blue left and right panels flanking the central column with the dark blue backdrop colour and reduce the white speckles to one 2 pixel speck per 16x16 tile so the turquoise blob sprite on the right black ledge stops merging with the ground below it",
+      "Recolour the two stacked blue sprites in the central red and mustard tile column by changing their bright blue outline to the single dark outline colour and their fill to off white with a 4 pixel dark blue eye cluster so they separate from the red tiles directly behind them"
+    ]
+  }
+]

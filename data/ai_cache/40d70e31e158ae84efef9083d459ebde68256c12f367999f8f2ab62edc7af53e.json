@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "40d70e31e158ae84efef9083d459ebde68256c12f367999f8f2ab62edc7af53e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:18:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9e5cbe1079acba52:1392 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "The hush-hush urgency and dodgy inspector timing give him the most shady, characterful dealer energy.\n\nBEST: 6",
+    "usage": {
+      "completion_tokens": 345,
+      "completion_tokens_details": {
+        "reasoning_tokens": 309
+      },
+      "prompt_tokens": 437,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 782
+    }
+  }
+}

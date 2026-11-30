@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1df6fe69eb3e1a00ed72b1772ca38f25752ae143f2ada0dbebf2ac35c597dacd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:14:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a2d4beef641211b8:1036 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 6 whole sentences, ferry-specific, delayed gag fits first meeting\n2. 4 dry thermos detail, complete sentences\n3. 3 complete sentences, Southampton commuter setting\nBEST: 6",
+    "usage": {
+      "completion_tokens": 461,
+      "completion_tokens_details": {
+        "reasoning_tokens": 407
+      },
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 755
+    }
+  }
+}

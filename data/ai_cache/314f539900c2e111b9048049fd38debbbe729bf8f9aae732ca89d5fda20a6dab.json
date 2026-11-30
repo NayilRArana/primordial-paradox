@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "314f539900c2e111b9048049fd38debbbe729bf8f9aae732ca89d5fda20a6dab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:19:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A comic NES JRPG set in Southampton, England, deadpan British humour. Item: Commentary Radio (inflict). Current description: Test match. Nobody scores. Everyone calm.. Write 4 alternative one sentence descriptions, each under 60 characters, as a plain numbered list, no dashes, plain ASCII. Tone examples: 1. Steel, wood, and thirty years of being the good one. 2. The lightning bolt that ends arguments. 3. An unbreakable blade, grey as old weather.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Brian reads the scores. Nobody has scored.\n2. Rain in Southampton. Match abandoned. Tea anyway.\n3. Repeat commentary. Listeners pretend to listen.\n4. Crowd murmurs politely for ninety minutes.",
+    "usage": {
+      "completion_tokens": 276,
+      "completion_tokens_details": {
+        "reasoning_tokens": 221
+      },
+      "prompt_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 389
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7dcdf54012b8b35e324c6086f74b3a2b49f569f21c8e6052ecbaaadf36a4de94",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:59:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6377d08112a070be:2471 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"These controls come from the project's earlier README, `README-PROJECT.md` in the ember repo.\" OK-CITED\n2. \"Use the arrow keys to move.\" UNSUPPORTED\n3. \"Press Z to confirm.\" UNSUPPORTED\n4. \"Press X to cancel.\" UNSUPPORTED\n5. \"Press Enter to start and to send messages in the TALK box.\" UNSUPPORTED\n6. \"Hold X to skip the credits.\" UNSUPPORTED\n7. \"You can read the intro crawl three times faster by holding Z.\" OK-CITED",
+    "usage": {
+      "completion_tokens": 1695,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1570
+      },
+      "prompt_tokens": 771,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2466
+    }
+  }
+}

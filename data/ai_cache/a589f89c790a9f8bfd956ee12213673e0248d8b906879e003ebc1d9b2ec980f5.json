@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a589f89c790a9f8bfd956ee12213673e0248d8b906879e003ebc1d9b2ec980f5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:36:11Z",
+  "request": {
+    "image_bytes": 4059,
+    "image_sha256": "66c4ca43aba9cd0c742c5f357cbcc7984a69e402c7da74f3eaaa8ac61aabbdab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:bd256d0224a0b069:1402 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 6\nOUTLINE: 2\nANIMATION_POTENTIAL: 3\nFIX 1: A the pale grey face is a flat block merging into the white speckles on the brown coat, shrink the face to 6 pixels wide, set the eyes as two separate 1 by 2 pixel dark holes 3 pixels apart, and remove the white coat speckles so the face reads at NES size.\nFIX 2: B the beige sack hanging from the grey tool at the viewer left covers the left teal leg, narrow the sack to 4 pixels wide by 8 pixels tall, shift it 1 pixel outward, and leave a 1 pixel dark brown gap between the sack and the teal boot so both legs stay separate.\nFIX 3: C the mustard yellow coat sides below the arms use a fourth colour and have no dark edge against the blue backdrop, recolour those yellow pixels to the dark brown used for the boots and add a 1 pixel dark brown outer edge down the left and right coat sides.",
+    "usage": {
+      "completion_tokens": 3238,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2996
+      },
+      "prompt_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 3790
+    }
+  }
+}

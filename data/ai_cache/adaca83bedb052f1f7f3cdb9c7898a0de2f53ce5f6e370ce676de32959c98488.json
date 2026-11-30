@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "adaca83bedb052f1f7f3cdb9c7898a0de2f53ce5f6e370ce676de32959c98488",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:25:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Pick the funniest, most characterful menu description for item 'Saints Scarf' in a comic Southampton JRPG (dry, short, true to the item, never cut off mid word). Reply with a final line exactly like 'BEST: 2'.\n1. Red stripes. White trim. Pride included free.\n2. Red and white and hopeful every August.\n3. Tie it on. Stand taller. Sing up the Saints.\n4. Red and white. Tie it on. Feel pride instantly.\n5. Southampton scarf. Warm neck. Warmer heart.\n6. Wear it. Feel pride. Ignore the league table.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "Wear it. Feel pride. Ignore the league table.\n\nBEST: 6",
+    "usage": {
+      "completion_tokens": 103,
+      "completion_tokens_details": {
+        "reasoning_tokens": 78
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 242
+    }
+  }
+}

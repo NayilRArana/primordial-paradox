@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c0cb0e7a9944343755340f8f7e9f41cbdab3abc0c3b4e521b3d306f8679f2e40",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:03Z",
+  "request": {
+    "image_bytes": 4549,
+    "image_sha256": "2997916a3dc32fbee6ce000ff4d88404989cddc8279651f53e1f5b756955a5ed",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:400baa06f79ac599:1401 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 2\nPALETTE_COHESION: 2\nSILHOUETTE: 3\nOUTLINE: 1\nANIMATION_POTENTIAL: 3\nFIX 1: A recolour the brown outline pixels around the purple cape hem and around both brown boots at the base of A to NES black and recolour the left boot fill from dark brown to the grey already used on the left trouser leg so the legs become two flat colour shapes against the dark blue backdrop\nFIX 2: B replace the solid dark brown torso and crossed leg mass in B by inserting a vertical column of NES black pixels between the two pink hands down through the centre and recolouring both lower leg blocks from dark brown to grey so the X shape reads as two separate trouser legs\nFIX 3: C recolour the small mustard yellow guitar body at the centre of C to bright NES yellow and recolour the grey wing shape on the viewer left side of C to white and add NES black pixels around the open hand at the far viewer right of C so the four finger pixels separate from the dark blue backdrop",
+    "usage": {
+      "completion_tokens": 2790,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2552
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3341
+    }
+  }
+}

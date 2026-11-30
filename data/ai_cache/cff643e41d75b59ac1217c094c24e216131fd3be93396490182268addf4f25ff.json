@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cff643e41d75b59ac1217c094c24e216131fd3be93396490182268addf4f25ff",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:17:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3706cc84a03d0677:1264 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * He goes down quietly. / * His tea stays warm.\n2. * The mac settles neatly. / * Nobody hears a thing.\n3. * He loses his balance. / * The paperwork drifts.\n4. * His hat lands nearby. / * He does not get up.\n5. * He tiptoes into a nap. / * His notebook stays shut.",
+    "usage": {
+      "completion_tokens": 377,
+      "completion_tokens_details": {
+        "reasoning_tokens": 289
+      },
+      "prompt_tokens": 327,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 704
+    }
+  }
+}

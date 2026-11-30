@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2bad54dee2b3c311e3454b759d186dbdeb3c378176c95030220b711e79c051ee",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:35:01Z",
+  "request": {
+    "image_bytes": 4797,
+    "image_sha256": "af1ff4cb3110b24f54de71af4a0c642483456218f7a45921b5744be401de9f68",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:701eba917e92c6e6:1404 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nSILHOUETTE: 7\nOUTLINE: 3\nANIMATION_POTENTIAL: 3\nFIX 1: C lower legs below the apron hem are teal blue blocks that match neither A trousers nor B trousers so recolour those leg pixels to the brown used for C shoes leaving a one pixel dark line between the legs\nFIX 2: A raised hand on the viewer left holding the fish is mottled grey pixels with no eye or fin separation so change the outer fish pixels to white and keep 2 dark pixels inside as the fish eye and fin line against the brown outline\nFIX 3: B moustache and mouth area is one dark brown horizontal smear under the nose so raise the moustache by one pixel and cut a 2 pixel light gap below it to separate mouth from chin pixels",
+    "usage": {
+      "completion_tokens": 2186,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1989
+      },
+      "prompt_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2737
+    }
+  }
+}

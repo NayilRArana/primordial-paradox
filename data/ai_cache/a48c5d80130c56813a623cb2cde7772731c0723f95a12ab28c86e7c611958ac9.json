@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a48c5d80130c56813a623cb2cde7772731c0723f95a12ab28c86e7c611958ac9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:23:24Z",
+  "request": {
+    "image_bytes": 21070,
+    "image_sha256": "d101e613aef1fc26e2d4ec44b2974fb5666341dd33b79a124345b5fd8d47d13a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:377f070f10b48cff:1370 chars>"
+  },
+  "response": {
+    "text": "NES_READABILITY: 4\nPALETTE_COHESION: 3\nUI_ALIGNMENT: 4\nTEXT_CLIPPING: 2\nCOMPOSITION: 4\nFIX 1: Move the ZANDER name label at the lower left up 8 pixels inside the black stat box so its bottom edge no longer sits on and is cut by the green border.\nFIX 2: Move the WI Lady HP and MERCY box up 16 pixels or move the 9 1 FROZEN status line down 16 pixels so the white status text under the box is no longer partly hidden behind the box edge.\nFIX 3: Replace the pink and purple dithered sky and pink halftone dots over the red roof tile area on the left and over the ship funnels on the right with flat NES palette grey sky pixels limited to 4 colours per 16 by 16 cell.",
+    "usage": {
+      "completion_tokens": 979,
+      "completion_tokens_details": {
+        "reasoning_tokens": 785
+      },
+      "prompt_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2089
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b0b3a08923d9e2e9fa5542c9e631a3889c34cddfff5f40d88c7fe142c2762a10",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T21:10:50Z",
+  "request": {
+    "image_bytes": 18013,
+    "image_sha256": "7b55bfd7baf5cfdfd3963d7a6e75f7751968b74d2fa9b0d8461865c8b4197e3f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:23eb8ce0c28d0678:850 chars>"
+  },
+  "response": {
+    "text": "1. A victory screen in Southampton with a defeated Deck Rat enemy box and Zander's status panel visible beneath a VICTORY kill text box.\n2. The VICTORY text box overlaps and clips the ZANDER nameplate and the right-side HP numbers; shrink the box height or move it up to reveal the full nameplate.\n3. The lowercase kill under VICTORY looks like a debug leftover and clashes in tone; replace it with a proper message like Deck Rat defeated or award text.\n4. The empty black text box at the bottom wastes a third of the screen; remove it on victory or fill it with EXP and gold amounts.\n5. The Deck Rat HP 0/12 and MERCY 0 panel overlaps the enemy sprite and background chimneys; move it right or down one row and add a darker outline for readability against the pink sky.",
+    "usage": {
+      "completion_tokens": 247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 61
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1221
+    }
+  }
+}
