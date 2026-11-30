@@ -51,6 +51,8 @@ def main():
     if worst > 3:
         raise SystemExit("an 8x8 tile carries %d codes; a sprite tile holds 3" % worst)
     sheet = v2.image_of(fs, PALETTE)
+    import polish_ow_faces_20261201 as _faces  # 2026-12-01 charart lane: mouth pixels (Ember pick)
+    _faces.apply_sheet(sheet, [0, 1, 2, 5], 1)
     out = os.path.join(ROOT, "game", "sprites_src", "chars")
     sheet.save(os.path.join(out, "police_ow_v1.png"), "PNG")
     with open(os.path.join(out, "police_ow_v1.json"), "w", encoding="utf-8", newline="\n") as h:

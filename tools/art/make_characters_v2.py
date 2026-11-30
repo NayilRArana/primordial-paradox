@@ -493,6 +493,11 @@ def frame(spec, view, walk):
     return grid
 
 
+class _Frames(list):
+    """A list of frames that remembers which cast member it is (read by image_of for the face pass)."""
+    name = None
+
+
 def sheet_frames(spec):
     """8 frames, the order sync_art.py and pp_world_sheet_frame use: down 0/1, up 0/1, right 0/1, left 0/1."""
     frames = []
@@ -501,7 +506,9 @@ def sheet_frames(spec):
             frames.append(frame(spec, view, walk))
     frames.append(frames[4].mirrored())
     frames.append(frames[5].mirrored())
-    return frames
+    out = _Frames(frames)
+    out.name = spec.get("name")
+    return out
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -533,10 +540,35 @@ def band_colours(grid, y0, y1):
     return codes
 
 
-def image_of(frames, palette):
+def image_of(frames, palette, walk_polish=True):
     sheet = Image.new("RGBA", (OW_W * len(frames), OW_H), (0, 0, 0, 0))
     for index, grid in enumerate(frames):
         sheet.alpha_composite(grid.to_image(palette), (index * OW_W, 0))
+    if len(frames) == 8 and walk_polish:  # standing figure sheets (pedestrians) pass walk_polish=False
+        # 2026-12-01 charart lane: the side walk step frames get a real stride (tools/polish_ow_stride_20261201.py)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "polish_ow_stride_20261201", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                      "polish_ow_stride_20261201.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for stand, step in ((4, 5), (6, 7)):
+            mod.stride(sheet, stand, step)
+        if getattr(frames, "name", None) in ("zander", "sailor", "hadrian"):  # Ember picked the mouth for these
+            fspec = importlib.util.spec_from_file_location(
+                "polish_ow_faces_20261201", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                         "polish_ow_faces_20261201.py"))
+            fmod = importlib.util.module_from_spec(fspec)
+            fspec.loader.exec_module(fmod)
+            fmod.apply_sheet(sheet, [0, 1], 1)
+        split_name = "%s_ow_v2" % getattr(frames, "name", None)
+        sspec = importlib.util.spec_from_file_location(
+            "char_split_palette_20261201", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                        "char_split_palette_20261201.py"))
+        smod = importlib.util.module_from_spec(sspec)
+        sspec.loader.exec_module(smod)
+        if split_name in smod.SHEETS:  # head/body split sprite palette (CHAR-ART-4COLOUR-2026-12-01)
+            smod.recolour(sheet, smod.SHEETS[split_name])
     return sheet
 
 

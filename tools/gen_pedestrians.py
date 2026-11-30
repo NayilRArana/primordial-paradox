@@ -101,7 +101,7 @@ def fetch():
 
 def clean(s, limit, star=False, upper=False, lower=False):
     s = s.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "")
-    s = re.sub(r"[–—]", ", ", s).replace(" - ", ", ").replace("-", " ")
+    s = re.sub(r"[\u2013\u2014]", ", ", s).replace(" - ", ", ").replace("-", " ")
     s = s.encode("ascii", "ignore").decode()
     s = re.sub(r"\*+", "", s).strip()
     s = re.sub(r"\s+", " ", s)

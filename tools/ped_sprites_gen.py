@@ -69,7 +69,7 @@ CANVAS_BG = (8, 8, 40)
 def log(text):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with open(LOG, "a", encoding="utf-8", newline="\n") as h:
-        h.write(text.replace("—", ";").replace("–", "-") + "\n")
+        h.write(text.replace("\u2014", ";").replace("\u2013", "-") + "\n")
 
 
 def prompt_for(pid):

@@ -1,4 +1,4 @@
-"""Pedestrian overworld sheet ped_ow_v1 (2026-11-30): 8 frames of 16 x 16, one standing figure each, facing down. They are
+"""Pedestrian overworld sheet ped_ow_v1 (2026-11-30, 30 frames since 2026-12-01: 8 grey base figures plus one look per type): 8 frames of 16 x 16, one standing figure each, facing down. They are
 variants of one generic body (hat, hair, build and a prop), in the three entry palette art/make_uriel_ow.py uses (k ink,
 s white, a grey), so they are legal on every ground. Frame 7 is the trench coat bloke by the bins.
 Usage: python art/make_pedestrians.py  writes game/sprites_src/chars/ped_ow_v1.png and .json ; then python -I tools/sync_art.py"""
@@ -143,7 +143,7 @@ def main():
     worst = max([worst] + [v2.tile_audit(g)[0] for g, _ in extra])
     if worst > 3:
         raise SystemExit("an 8x8 tile carries %d codes; a sprite tile holds 3" % worst)
-    sheet = v2.image_of(fs, PALETTE)
+    sheet = v2.image_of(fs, PALETTE, walk_polish=False)  # standing figures: no side walk stride
     wide = Image.new("RGBA", (16 * (8 + len(extra)), 16), (0, 0, 0, 0))
     wide.alpha_composite(sheet, (0, 0))
     for n, (g, pal) in enumerate(extra):
@@ -153,6 +153,12 @@ def main():
     cell.alpha_composite(fs[7].to_image({"k": v2.INK, "s": SKIN["light"], "a": "#503000"}), (0, 0))
     wide.paste(cell, (16 * 7, 0))
     sheet = wide
+    # 2026-12-01 charart lane: a mouth on the grey pedestrians (frames 0 to 6), then every colour snapped to the 2C02 palette, so the
+    # sheet regenerates from this file with its fixes (tools/polish_ow_faces_20261201.py, tools/polish_ped_palette_20261201.py).
+    import polish_ow_faces_20261201 as _faces
+    import polish_ped_palette_20261201 as _snap
+    _faces.apply_sheet(sheet, list(range(0, 7)), 1)
+    _snap.snap(sheet)
     out = os.path.join(ROOT, "game", "sprites_src", "chars")
     sheet.save(os.path.join(out, "ped_ow_v1.png"), "PNG")
     with open(os.path.join(out, "ped_ow_v1.json"), "w", encoding="utf-8", newline="\n") as h:

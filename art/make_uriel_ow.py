@@ -152,6 +152,10 @@ def main():
     if worst > 3:
         raise SystemExit("an 8x8 tile carries %d codes; a sprite tile holds 3" % worst)
     sheet = v2.image_of(fs, PALETTE)
+    import polish_ow_faces_20261201 as _faces  # 2026-12-01 charart lane: mouth pixels (Ember pick)
+    _faces.apply_sheet(sheet, [0, 1], 1)
+    import char_split_palette_20261201 as _split  # head/body split sprite palette (CHAR-ART-4COLOUR-2026-12-01)
+    _split.recolour(sheet, _split.SHEETS["uriel_ow_v2"])
     out_dir = os.path.join(ROOT, "game", "sprites_src", "chars")
     png = os.path.join(out_dir, "uriel_ow_v2.png")
     sheet.save(png, "PNG")
