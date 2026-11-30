@@ -69,6 +69,9 @@ review's method: the "clean-room re-review 2026-10-19" section at the end of `kn
 | game/scripts/pp_text/pp_text.gml | confirmed | gamedev review | 2026-10-22 |
 | game/scripts/pp_title/pp_title.gml | reviewed | gamedev | 2026-10-21 |
 | game/scripts/pp_touch/pp_touch.gml | reviewed | gamedev | 2026-10-27 |
+| game/scripts/pp_pause_menu/pp_pause_menu.gml | reviewed | manager | 2026-12-01 |
+| game/scripts/pp_police/pp_police.gml | reviewed | manager | 2026-12-01 |
+| game/scripts/pp_shop/pp_shop.gml | reviewed | manager | 2026-12-01 |
 
 The two rows that were `pending` were reviewed by gamedev on 2026-10-21 and raised to `confirmed` by code-review on
 2026-10-22 (card t_edf0aafe, the gate on the save work and its tests), so each row names its own reviewer and date
@@ -364,3 +367,6 @@ A confirmed row is not a proof that no sentence in a module resembles a sentence
 statement that the module's structure is reachable from its spec, and that the spec is reachable from genre design and
 the manual, having read this repository's own text only. A text diff against the quarantined copy is the one check the
 rule forbids, so this file does not pretend to have run it.
+
+
+Rows raised 2026-12-01 by the manager at the final QA pass: `pp_pause_menu`, `pp_police` and `pp_shop` (Ember-era modules). Each is `reviewed`: the header of each cites this repository's own data (`data\project.json` heat, `data\shop.json`, the ledger and party data) and the genre-neutral design, the check_cleanroom name and phrase scan passes on them, and the manager read the headers only, not every line.

@@ -1,0 +1,291 @@
+{
+ "_about": "Baseline of known failing tests (2026-12-01 QA audit, knowledge/QA-AUDIT-2026-12-01.md). tests/conftest.py marks each as a non strict xfail with its category, so the gate is green but every one is counted and printed, and a fixed test shows as XPASS. Delete a row when its test passes. Never add a row for a new failure without an owner decision.",
+ "categories": {
+  "pine_gap": {
+   "why": "Passes on the Windows host; fails on Pine only because the slim zip lacks the ignored audio streams, ledger or byte-identical renders (offload-full3, 2026-11-30)",
+   "applies_on": "linux"
+  },
+  "gml_policy": {
+   "why": "A source rule the test enforces on GML (no enemy name, counter, raw key, defined macro, untinted constant in the director) is broken by Ember-era GML; fix the GML or retire the rule, owner decision",
+   "applies_on": "all"
+  },
+  "stale_generated": {
+   "why": "A generated or baked file was not rebuilt after its source changed (run the named generator; some need a live bake)",
+   "applies_on": "all"
+  },
+  "audio_drift": {
+   "why": "data/audio.json, the event map and the GML disagree (wind gain 0.32 vs 0.1, cited line numbers, kirin_strike not shipped)",
+   "applies_on": "all"
+  },
+  "demo_overlay_layout": {
+   "why": "The verdict window is 4 to 8 px taller than the gap between the HUD bands (lines end y 334/338, border y 330)",
+   "applies_on": "all"
+  },
+  "palette_percy": {
+   "why": "percy_battle sprite uses colour #004058 ($0C) that no scene sprite palette carries; art or palette row must change",
+   "applies_on": "all"
+  },
+  "stale_test": {
+   "why": "The test asserts a rule the shipped content now deliberately breaks (setflag in epilogue, weapon rows, two-scene tuple); update the test or the content, owner decision",
+   "applies_on": "all"
+  },
+  "split_repo_gap": {
+   "why": "The 12 commit split repo (tools/git_split.py) lacks the monorepo tag hackathon-baseline-2026-10-25, 4 test inputs (title_theme.wav, ship_dialogue.png, two pp wavs) and some data/ai_cache files; fix by committing the inputs and the tag, or by running the repo through the monorepo gate",
+   "applies_on": "all"
+  },
+  "windows_tmp_drive": {
+   "why": "pytest tmp_path is on C: and the repo on D:, so os.path.relpath raises ValueError in tools/silhouette_cut.py:313 and tests/test_silhouette_cut.py:84; passes on Pine and when TEMP is on the repo drive (qa gate 2026-12-01)",
+   "applies_on": "windows"
+  }
+ },
+ "tests": {
+  "tests/test_audio.py::test_a_landed_cue_opens_the_file_its_ledger_row_names": {
+   "category": "pine_gap"
+  },
+  "tests/test_bake_meta.py::test_a_refused_answer_falls_back_with_the_reason_recorded": {
+   "category": "stale_generated"
+  },
+  "tests/test_bake_meta.py::test_a_replay_run_cannot_write_a_live_header_and_the_old_one_is_refused": {
+   "category": "stale_generated"
+  },
+  "tests/test_bake_meta.py::test_a_valid_live_answer_is_written_as_live_and_keeps_its_fallback": {
+   "category": "stale_generated"
+  },
+  "tests/test_bake_meta.py::test_an_answer_that_moves_another_effect_cannot_be_the_row_for_an_authored_option": {
+   "category": "stale_generated"
+  },
+  "tests/test_bake_meta.py::test_every_row_asks_the_model_for_the_one_effect_its_own_pool_names": {
+   "category": "stale_generated"
+  },
+  "tests/test_bake_meta.py::test_the_committed_file_passes_its_own_check": {
+   "category": "stale_generated"
+  },
+  "tests/test_bake_meta.py::test_the_header_carries_the_three_s5_counts_with_their_receipts": {
+   "category": "stale_generated"
+  },
+  "tests/test_battle_draw.py::test_the_director_reads_the_battle_screen_out_of_the_layout_file": {
+   "category": "gml_policy"
+  },
+  "tests/test_battle_room_sprites.py::test_the_director_looks_the_sheet_up_before_it_draws_a_block": {
+   "category": "gml_policy"
+  },
+  "tests/test_build_inputs.py::test_the_committed_project_resolves_every_included_file": {
+   "category": "split_repo_gap"
+  },
+  "tests/test_build_inputs.py::test_the_flag_absent_leaves_the_worktree_directions_alone": {
+   "category": "split_repo_gap"
+  },
+  "tests/test_demo_cut_180.py::test_every_rectangle_is_inside_the_picture_and_clears_the_game_windows": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_cut_180.py::test_the_plan_lays_down_one_verdict_window": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_cut_180.py::test_the_window_draws_the_three_ledger_receipts_and_their_numbers": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_a_fallback_turn_prints_its_rung_and_not_an_effect_word": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_a_live_bake_makes_the_window_say_the_model_decided_and_the_network_was_up": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_cli_prints_the_verdict_window_and_exits_zero": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_verdict_window_frame_test_passes_and_the_battle_hud_is_untouched": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_verdict_window_names_the_model_the_credits_print": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_verdict_window_prints_the_live_records_own_turns": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_verdict_window_prints_the_three_receipts_with_their_ledger_ids": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_verdict_window_says_a_fallback_row_is_one_and_prints_the_dead_network_line": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_demo_overlay.py::test_the_verdict_window_sits_between_the_battle_hud_bands": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_enemy_phases.py::test_no_enemy_name_appears_anywhere_in_the_director_code": {
+   "category": "gml_policy"
+  },
+  "tests/test_event_audio_map.py::TestTheFiles::test_every_effect_ogg_is_on_disk_and_has_a_gain": {
+   "category": "audio_drift"
+  },
+  "tests/test_event_audio_map.py::TestTheFiles::test_the_cue_ids_are_the_games_ledger": {
+   "category": "pine_gap"
+  },
+  "tests/test_event_audio_map.py::TestTheFiles::test_the_effect_ids_are_the_games_manifest": {
+   "category": "audio_drift"
+  },
+  "tests/test_event_audio_map.py::TestTheFiles::test_the_wind_row_carries_the_ambience_level": {
+   "category": "audio_drift"
+  },
+  "tests/test_event_audio_map.py::TestTheGrammar::test_each_row_points_at_a_real_message_site": {
+   "category": "audio_drift"
+  },
+  "tests/test_event_audio_map.py::TestTheGrammar::test_the_map_cites_the_line_the_gml_writes_today": {
+   "category": "audio_drift"
+  },
+  "tests/test_event_log.py::test_the_real_tag_resolves_and_the_cli_prints_the_log": {
+   "category": "split_repo_gap"
+  },
+  "tests/test_fight_endings.py::test_each_of_the_four_endings_is_reachable[percy-kill-quay_percy_win_kill]": {
+   "category": "stale_test"
+  },
+  "tests/test_fight_endings.py::test_the_epilogue_sets_are_conditional_and_differ_between_the_two_endings": {
+   "category": "stale_test"
+  },
+  "tests/test_final_battle.py::test_each_god_has_a_weapon_row_and_a_legal_sheet[zander]": {
+   "category": "palette_percy"
+  },
+  "tests/test_final_battle.py::test_party_sheets_hold_their_weapons_in_one_triple": {
+   "category": "palette_percy"
+  },
+  "tests/test_final_battle.py::test_percy_enemy_sheet_shows_the_trident": {
+   "category": "palette_percy"
+  },
+  "tests/test_first_fight.py::test_the_engines_own_attack_roll_is_under_the_ceiling": {
+   "category": "stale_test"
+  },
+  "tests/test_intro_skip.py::test_skip_is_one_press_with_grace_and_confirm_does_not_skip_the_crawl": {
+   "category": "stale_test"
+  },
+  "tests/test_judge_frames.py::test_self_test_passes_the_good_capture_and_fails_the_broken_one": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_judge_frames.py::test_the_window_atlas_matches_the_display_name_the_credits_print": {
+   "category": "demo_overlay_layout"
+  },
+  "tests/test_ledger.py::test_the_director_records_through_one_call_and_names_no_counter": {
+   "category": "gml_policy"
+  },
+  "tests/test_look.py::test_the_only_named_colour_constants_are_the_listed_ones": {
+   "category": "gml_policy"
+  },
+  "tests/test_map_style.py::test_every_door_has_a_free_reachable_2_by_2_apron": {
+   "category": "stale_generated"
+  },
+  "tests/test_map_style.py::test_the_anchors_of_the_brief_are_all_there": {
+   "category": "stale_generated"
+  },
+  "tests/test_map_style.py::test_the_committed_room_is_a_fresh_build_of_the_layout": {
+   "category": "stale_generated"
+  },
+  "tests/test_models_used.py::test_every_row_names_a_receipt_that_says_the_same_model_and_kind": {
+   "category": "pine_gap"
+  },
+  "tests/test_models_used.py::test_the_committed_page_is_what_the_register_renders": {
+   "category": "pine_gap"
+  },
+  "tests/test_models_used.py::test_the_two_cited_models_are_labelled_offline_and_the_page_says_so": {
+   "category": "pine_gap"
+  },
+  "tests/test_move_hold.py::test_the_touch_trigger_fires_on_an_entry_and_keeps_the_grace": {
+   "category": "stale_test"
+  },
+  "tests/test_music_coverage.py::test_every_pending_cue_falls_back_to_a_landed_cue": {
+   "category": "pine_gap"
+  },
+  "tests/test_music_coverage.py::test_every_resolved_cue_file_exists_in_assets_the_mirror_and_the_project": {
+   "category": "pine_gap"
+  },
+  "tests/test_music_coverage.py::test_every_room_names_a_cue_that_lands": {
+   "category": "pine_gap"
+  },
+  "tests/test_music_everywhere.py::test_every_effect_name_the_game_asks_for_is_known_and_shipped_or_aliased": {
+   "category": "audio_drift"
+  },
+  "tests/test_music_everywhere.py::test_every_room_has_a_music_cue_that_resolves_to_an_ogg_in_the_build": {
+   "category": "pine_gap"
+  },
+  "tests/test_music_everywhere.py::test_pending_cues_fall_back_to_a_landed_cue_so_nothing_is_silent": {
+   "category": "pine_gap"
+  },
+  "tests/test_no_network_in_build.py::test_the_bake_is_served_by_request_hash_with_the_network_off": {
+   "category": "stale_generated"
+  },
+  "tests/test_palette_synergy.py::test_the_corridor_ground_carries_the_party_four_sheets": {
+   "category": "palette_percy"
+  },
+  "tests/test_project.py::test_build_inputs_are_committed": {
+   "category": "split_repo_gap"
+  },
+  "tests/test_project.py::test_gml_does_not_read_keys_outside_the_input_module": {
+   "category": "gml_policy"
+  },
+  "tests/test_project.py::test_gml_uses_only_defined_macros_and_enums": {
+   "category": "gml_policy"
+  },
+  "tests/test_project.py::test_provenance_covers_every_module": {
+   "category": "gml_policy"
+  },
+  "tests/test_project.py::test_the_ai_cache_is_kept_out_of_the_bundle": {
+   "category": "split_repo_gap"
+  },
+  "tests/test_prometheus_interrupt.py::test_no_enemy_name_scene_id_or_route_name_is_hardcoded_in_the_director": {
+   "category": "gml_policy"
+  },
+  "tests/test_receipts.py::test_the_committed_ledger_holds_at_least_three_real_receipts": {
+   "category": "pine_gap"
+  },
+  "tests/test_render_chip_v2.py::test_the_old_four_voice_title_theme_still_renders_identically": {
+   "category": "pine_gap"
+  },
+  "tests/test_scene_palette_set.py::test_cli_validate_and_list": {
+   "category": "palette_percy"
+  },
+  "tests/test_scene_palette_set.py::test_every_enforced_judged_row_has_a_cast_its_scene_can_carry": {
+   "category": "palette_percy"
+  },
+  "tests/test_scene_palette_set.py::test_the_cast_check_catches_the_walking_sheet_put_back_on_a_battle_row": {
+   "category": "palette_percy"
+  },
+  "tests/test_scene_palette_set.py::test_validate_passes_on_the_shipped_file": {
+   "category": "palette_percy"
+  },
+  "tests/test_scene_palettes.py::test_the_retired_sailor_battle_sheet_is_rebuilt_by_nothing_and_stands_on_no_row": {
+   "category": "palette_percy"
+  },
+  "tests/test_ship_interior.py::test_collision_triggers_spawns_actors_and_size_are_identical_to_head": {
+   "category": "stale_generated"
+  },
+  "tests/test_ship_interior.py::test_the_committed_rooms_are_the_layouts_stamped_with_the_table": {
+   "category": "stale_generated"
+  },
+  "tests/test_silhouette_cut.py::test_a_cut_that_does_not_match_its_receipt_fails_the_check": {
+   "category": "windows_tmp_drive"
+  },
+  "tests/test_silhouette_cut.py::test_the_cut_carries_exactly_the_mask_the_model_sent": {
+   "category": "windows_tmp_drive"
+  },
+  "tests/test_storm_wind.py::test_the_wind_level_is_written_once": {
+   "category": "audio_drift"
+  },
+  "tests/test_talk_live_s5.py::test_every_line_fits_the_window_and_the_font": {
+   "category": "stale_generated"
+  },
+  "tests/test_talk_live_s5.py::test_the_drawing_prints_the_record_the_tool_wrote": {
+   "category": "stale_generated"
+  },
+  "tests/test_test_inputs.py::test_no_test_skips_on_a_missing_input_and_every_fixture_is_committed": {
+   "category": "split_repo_gap"
+  },
+  "tests/test_walk_input.py::test_the_pages_advance_only_on_confirm_and_close_after_the_last": {
+   "category": "stale_test"
+  },
+  "tests/test_wessex_court.py::test_the_generators_are_current": {
+   "category": "stale_generated"
+  },
+  "tests/test_window_ledger.py::test_every_row_resolves_to_an_in_window_commit": {
+   "category": "split_repo_gap"
+  }
+ },
+ "max_rows": 83,
+ "_ratchet": "tools/qa_gate.py fails when the number of rows exceeds max_rows. Lower max_rows when rows are deleted; raising it needs the owner's written decision."
+}

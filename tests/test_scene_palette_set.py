@@ -347,7 +347,9 @@ def test_the_four_walking_grounds_carry_the_party_four_walking_triples():
     import scene_palette
 
     payload = data()
-    party = [(0x00, 0x0F, 0x30), (0x07, 0x17, 0x28), (0x01, 0x11, 0x31), (0x02, 0x12, 0x30)]
+    # 2026-12-01 (CHAR-ART-4COLOUR-2026-12-01): the head tiles of every walking sheet use one shared HEAD row {black, skin, white},
+    # the body tiles use the hero's body row: grey (hadrian), orange (konrad), navy (percy, zander, sailor).
+    party = [(0x00, 0x0F, 0x30), (0x0F, 0x17, 0x28), (0x0F, 0x36, 0x30), (0x0F, 0x12, 0x30)]
     walking = {}
     for scene_id in ("southampton", "westminster", "winchester", "ship"):
         rows = [tuple(int(value) for value in row["colours"])
@@ -356,7 +358,8 @@ def test_the_four_walking_grounds_carry_the_party_four_walking_triples():
     for scene_id, rows in walking.items():
         assert rows == sorted(party), (scene_id, rows)
 
-    def sheet_entries(name):
+    def sheet_entries(name, rows=(0, 8)):
+        """The entries of the 8x8 tiles whose top row is in `rows`: (0,) is the head tiles, (8,) the body tiles."""
         from PIL import Image
         scene = scene_palette_set.scene(ROOT, "ship")
         path = os.path.join(ROOT, "game", "sprites_src", "chars", name + ".png")
@@ -364,17 +367,19 @@ def test_the_four_walking_grounds_carry_the_party_four_walking_triples():
             image = handle.convert("RGBA")
         out = set()
         for frame in range(image.width // 16):
-            for ty in (0, 8):
+            for ty in rows:
                 for tx in (0, 8):
                     box = (frame * 16 + tx, ty, frame * 16 + tx + 7, ty + 7)
                     out.update(scene_palette._pixel_counts(image, box, scene.index_of, {}))
         return out
 
-    assert sheet_entries("sailor_ow_v2") == sheet_entries("percy_ow_v2") == {0x02, 0x12, 0x30}, (
-        "the walking sailor and Percy share one triple, which is why the sailor needs no row of his own")
-    for name, triple in (("hadrian_ow_v2", {0x00, 0x0F, 0x30}), ("konrad_ow_v2", {0x07, 0x17, 0x28}),
-                         ("zander_ow_v2", {0x01, 0x11, 0x31}), ("percy_ow_v2", {0x02, 0x12, 0x30})):
-        assert sheet_entries(name) == triple, (name, sheet_entries(name))
+    head = {0x0F, 0x36, 0x30}
+    assert sheet_entries("sailor_ow_v2", (8,)) == sheet_entries("percy_ow_v2", (8,)) == {0x0F, 0x12, 0x30}, (
+        "the walking sailor and Percy share one body triple, which is why the sailor needs no row of his own")
+    for name, triple in (("hadrian_ow_v2", {0x00, 0x0F, 0x30}), ("konrad_ow_v2", {0x0F, 0x17, 0x28}),
+                         ("zander_ow_v2", {0x0F, 0x12, 0x30}), ("percy_ow_v2", {0x0F, 0x12, 0x30})):
+        assert sheet_entries(name, (8,)) == triple, (name, sheet_entries(name, (8,)))
+        assert sheet_entries(name, (0,)) <= head, (name, sheet_entries(name, (0,)))
 
 
 def test_the_cloud_declares_itself_a_layer_in_its_sidecar_and_in_its_generator():
@@ -476,14 +481,15 @@ def test_the_committed_cloud_ground_is_the_crop_its_generator_builds():
 
 WALKING_SHEETS = ("percy_ow_v2.png", "konrad_ow_v2.png", "zander_ow_v2.png", "hadrian_ow_v2.png")
 # The four rows in the order the towns declare them, then the sheet each row carries.
-WALKING_ROWS = ((0, 15, 48), (7, 23, 40), (1, 17, 49), (2, 18, 48))
-SHEET_TRIPLES = {"hadrian_ow_v2.png": (0, 15, 48), "konrad_ow_v2.png": (7, 23, 40),
-                 "zander_ow_v2.png": (1, 17, 49), "percy_ow_v2.png": (2, 18, 48)}
+WALKING_ROWS = ((0, 15, 48), (15, 23, 40), (15, 54, 48), (15, 18, 48))  # grey, orange, HEAD, navy (CHAR-ART-4COLOUR-2026-12-01)
+SHEET_TRIPLES = {"hadrian_ow_v2.png": (0, 15, 48), "konrad_ow_v2.png": (15, 23, 40),
+                 "zander_ow_v2.png": (15, 18, 48), "percy_ow_v2.png": (15, 18, 48)}  # the BODY tiles (rows 8 to 15)
+HEAD_TRIPLE = (15, 54, 48)
 TOWNS = ("southampton", "westminster", "winchester")
 
 
-def sheet_entries(name):
-    """The 2C02 entry set of one sheet's inked pixels, read through the tool's own Grid."""
+def sheet_entries(name, y_range=None):
+    """The 2C02 entry set of one sheet's inked pixels (optionally only rows in y_range), read through the tool's own Grid."""
     from PIL import Image
     import palette_synergy
 
@@ -491,7 +497,7 @@ def sheet_entries(name):
     image = Image.open(os.path.join(ROOT, "game", "sprites_src", "chars", name)).convert("RGBA")
     pixels = image.load()
     out = set()
-    for y in range(image.height):
+    for y in (y_range or range(image.height)):
         for x in range(image.width):
             r, g, b, a = pixels[x, y]
             if a:
@@ -516,12 +522,15 @@ def test_the_towns_four_sprite_rows_are_the_party_that_walks_there():
         assert rows == [list(triple) for triple in WALKING_ROWS], (scene_id, rows)
     # And the sheets themselves say the same thing: each one's own colours fit exactly one of those four rows.
     for name, triple in SHEET_TRIPLES.items():
-        entries = sheet_entries(name)
+        entries = sheet_entries(name, range(8, 16))  # body tiles
         assert entries == set(triple), (name, sorted(entries), triple)
+        assert sheet_entries(name, range(0, 8)) <= set(HEAD_TRIPLE), (name, "head tiles leave the shared head row")
         for scene_id in TOWNS:
             rows = scene_palette_set.allowed_sprite_sets(data(), scene_id)
             fits = [index for index, row in enumerate(rows) if entries <= set(row)]
             assert len(fits) == 1, (scene_id, name, fits, rows)
+            head_fits = [index for index, row in enumerate(rows) if sheet_entries(name, range(0, 8)) <= set(row)]
+            assert WALKING_ROWS.index(HEAD_TRIPLE) in head_fits, (scene_id, name, head_fits)
 
 
 def test_each_town_judged_row_names_the_four_walking_sheets_on_its_own_frame():

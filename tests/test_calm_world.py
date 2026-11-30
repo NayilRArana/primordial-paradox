@@ -44,7 +44,7 @@ def test_pedestrian_roster_is_wide_complete_and_safe():
     cards = {c["id"] for c in load("data/talk_cards.json")["cards"]}
     off = load("data/talk_offline.json")
     assert len(encs) >= 16
-    bad = re.compile(r"[–—]")
+    bad = re.compile(r"[\u2013\u2014]")
     for e in encs:
         assert e["unlock_exempt"] is True  # the Sky Splitter rule must not count them
         eid = e["enemies"][0]

@@ -1,0 +1,9 @@
+#!/bin/sh
+# pre-commit gate (QA audit 2026-12-01). Install: python tools/hooks/install.py
+# Runs the fast audit stage on every commit. Skip once with: PP_SKIP_HOOK=1 git commit ...
+# The full gate (tests) is python tools/qa_gate.py; run it before you push.
+[ -n "$PP_SKIP_HOOK" ] && exit 0
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+PY=python
+command -v python >/dev/null 2>&1 || PY=python3
+exec "$PY" "$ROOT/tools/qa_gate.py" --stage audit

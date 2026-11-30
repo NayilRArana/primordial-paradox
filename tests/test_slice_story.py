@@ -410,7 +410,9 @@ def band_problems(story):
     """
     problems = []
     for enemy_id, row in sorted(story.enemies.items()):
-        if not row.get("phases"):
+        if not any(isinstance(phase, dict) and phase.get("attack") for phase in row.get("phases") or []):
+            # No phase raises the attack (morgan's phase only swaps pattern and talk set), so the boss band is not
+            # this row's business; it stays a regular with the tutorial range.
             continue
         ranges = [("attack", row.get("attack"))]
         ranges += [("phases[%d].attack" % index, phase.get("attack"))
