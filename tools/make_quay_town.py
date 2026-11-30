@@ -42,7 +42,7 @@ ROOF_GLYPHS = set("^rQqCE+" + LANTERN)
 WALL_GLYPHS = set("WVPwxGtkAD")
 STRUCT = ROOF_GLYPHS | WALL_GLYPHS
 
-WATER_NAMES = {"water_mid", "water_deep", "water_foam"}
+WATER_NAMES = {"water_mid", "water_deep", "water_foam", "water_shelf"}
 BUILDING_NAMES = {"roof_ridge_a", "roof_eave_a", "roof_ridge_b", "roof_eave_b", "chimney_a", "chimney_b", "wall",
                   "wall_boards", "pilaster", "window_lit", "window_dark", "awning", "gable_clock", "ticket_window",
                   "finial", "band_stripe", "quay_wall_face", "pier_rail", "hull", "deck_plank", "cabin", "mast",
@@ -253,6 +253,8 @@ def dress(rows, plaza=None):
                     grid[y][x] = "-"
                 elif y >= 38:
                     grid[y][x] = "_"
+                elif y == 37:
+                    grid[y][x] = "y"     # envart 2026-12-01: the shelf row, a gradient from the shallows into the deep
     # water: regular foam flecks (a skewed lattice, not a scatter) so the sea reads as waves; run limit as a backstop
     for y in range(h):
         for x in range(w):

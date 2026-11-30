@@ -9,15 +9,15 @@ Ground rule this audit serves: every asset in this project is original work draw
 | class | files | pass | fail | unmeasured | gated | what a red here means |
 |---|---|---|---|---|---|---|
 | frame | 22 | 22 | 0 | 0 | 22 of 22 | a finished 256x240 screen, GATED |
-| asset | 155 | 155 | 0 | 0 | 155 of 155 | a shipped art source under game/sprites_src, GATED |
+| asset | 213 | 211 | 2 | 0 | 213 of 213 | a shipped art source under game/sprites_src, GATED |
 | sheet | 21 | 1 | 20 | 0 | 0 of 21 | a contact sheet built to be looked at, advisory |
 | capture | 8 | 4 | 4 | 0 | 0 of 8 | a window capture of the running game, advisory |
 
-Verdict: **PASS**. 206 file(s) checked, 24 failing, 0 the checker could not read, 0 gated failure(s).
+Verdict: **FAIL**. 264 file(s) checked, 26 failing, 0 the checker could not read, 2 gated failure(s).
 
-Failures by class: **sheet 20, capture 4**. One red number is not one kind of red, so it is never printed as one: a `frame` or an `asset` red is shipped art and it gates, while a `sheet` or a `capture` red is a viewing aid and it is advisory. The table above is that split, and a class with no files in this run is left out rather than printed as a zero.
+Failures by class: **asset 2, sheet 20, capture 4**. One red number is not one kind of red, so it is never printed as one: a `frame` or an `asset` red is shipped art and it gates, while a `sheet` or a `capture` red is a viewing aid and it is advisory. The table above is that split, and a class with no files in this run is left out rather than printed as a zero.
 
-Exit code from `tools/nes_audit_all.py`: 0. A gated row is a shipped asset or a finished 256x240 frame. A sheet or a window capture is ADVISORY: a 3x contact sheet and a window capture carrying the compositor's own scaling measure a viewing aid and the capture path before they measure the art, so their rows carry their own verdict and are never counted as a pass.
+Exit code from `tools/nes_audit_all.py`: 1. A gated row is a shipped asset or a finished 256x240 frame. A sheet or a window capture is ADVISORY: a 3x contact sheet and a window capture carrying the compositor's own scaling measure a viewing aid and the capture path before they measure the art, so their rows carry their own verdict and are never counted as a pass.
 
 Sorted by how visible each failure is. The count is the pixels a fix has to repaint: a block's pixels that are not among its three most common colours, an off-palette colour's pixels, or the excess beyond 25 colours; the percentage is that count over the visible image.
 
@@ -35,8 +35,63 @@ These are the shipped art sources and the finished frames: a failure here is a r
 
 | # | file | class | pixels to repaint | % of image | rules | worst block |
 |---|---|---|---|---|---|---|
+| 1 | `game/sprites_src/chars/spr_pp_portrait_morgan.png` | asset | 146 | 10.9% | sprite_tile x22 | sprite_tile at [24, 16] |
+| 2 | `game/sprites_src/chars/spr_pp_portrait_uriel.png` | asset | 32 | 2.4% | sprite_tile x8 | sprite_tile at [16, 8] |
 
 ## Gated failures, with their fix
+
+### 1. `game/sprites_src/chars/spr_pp_portrait_morgan.png` (asset, GATED, 48x48, 5 colours)
+
+Checker: `tools/nes_check.py check()`. named spr*, which is this project's prefix for a sprite sheet
+
+- pixels to repaint: 146 of 1,344 visible (10.9%)
+- rules: sprite_tile x22
+- 22 block(s) over the limit; worst five:
+  - sprite_tile at [24, 16] size 8x8 carries 5 colours besides the backdrop, 20 pixel(s) to repaint: #000000 #503000 #787878 #bcbcbc #f0d0b0
+  - sprite_tile at [16, 8] size 8x8 carries 5 colours besides the backdrop, 12 pixel(s) to repaint: #000000 #503000 #787878 #bcbcbc #f0d0b0
+  - sprite_tile at [24, 8] size 8x8 carries 5 colours besides the backdrop, 12 pixel(s) to repaint: #000000 #503000 #787878 #bcbcbc #f0d0b0
+  - sprite_tile at [24, 0] size 8x8 carries 5 colours besides the backdrop, 10 pixel(s) to repaint: #000000 #503000 #787878 #bcbcbc #f0d0b0
+  - sprite_tile at [32, 8] size 8x8 carries 5 colours besides the backdrop, 10 pixel(s) to repaint: #000000 #503000 #787878 #bcbcbc #f0d0b0
+
+Proposed fix:
+
+- split the sprite or merge its colours: the 8x8 tile at [0, 40] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [8, 0] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [8, 8] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [8, 16] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [8, 24] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 0] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 8] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 16] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 24] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 32] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 40] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [24, 0] carries 5 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #000000 #503000 #787878 #bcbcbc #f0d0b0 and repaint the rest, or split one sprite into two at that tile edge.
+- ... and 10 more fix(es) of the same kind: the whole list is in `output/nes_audit/game__sprites_src__chars__spr_pp_portrait_morgan.png.json`.
+
+### 2. `game/sprites_src/chars/spr_pp_portrait_uriel.png` (asset, GATED, 48x48, 4 colours)
+
+Checker: `tools/nes_check.py check()`. named spr*, which is this project's prefix for a sprite sheet
+
+- pixels to repaint: 32 of 1,341 visible (2.4%)
+- rules: sprite_tile x8
+- 8 block(s) over the limit; worst five:
+  - sprite_tile at [16, 8] size 8x8 carries 4 colours besides the backdrop, 9 pixel(s) to repaint: #503000 #787878 #bcbcbc #f8d8f8
+  - sprite_tile at [24, 32] size 8x8 carries 4 colours besides the backdrop, 9 pixel(s) to repaint: #503000 #787878 #bcbcbc #f8d8f8
+  - sprite_tile at [16, 40] size 8x8 carries 4 colours besides the backdrop, 5 pixel(s) to repaint: #503000 #787878 #bcbcbc #f8d8f8
+  - sprite_tile at [24, 40] size 8x8 carries 4 colours besides the backdrop, 4 pixel(s) to repaint: #503000 #787878 #bcbcbc #f8d8f8
+  - sprite_tile at [24, 16] size 8x8 carries 4 colours besides the backdrop, 2 pixel(s) to repaint: #503000 #787878 #bcbcbc #f8d8f8
+
+Proposed fix:
+
+- split the sprite or merge its colours: the 8x8 tile at [8, 16] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [8, 40] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 8] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [16, 40] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [24, 16] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [24, 32] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [24, 40] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
+- split the sprite or merge its colours: the 8x8 tile at [40, 40] carries 4 colours, and a sprite tile carries 3 plus transparent. Keep 3 of #503000 #787878 #bcbcbc #f8d8f8 and repaint the rest, or split one sprite into two at that tile edge.
 
 ## Advisory failures, worst first
 
@@ -45,11 +100,11 @@ Sheets and window captures. These measure a viewing aid and the capture path bef
 | # | file | class | pixels to repaint | % of image | rules | worst block |
 |---|---|---|---|---|---|---|
 | 1 | `output/music_style_bible_preview.png` | sheet | 11,571,120 | 100.0% | background_area x9694, grid x2, palette x61, screen_colours x1 | background_area at [976, 656] |
-| 2 | `output/render2_demo_preview.png` | sheet | 3,889,920 | 100.0% | background_area x186, grid x1, palette x538, screen_colours x1 | background_area at [352, 1696] |
-| 3 | `output/title_theme_v2_preview_3x.png` | sheet | 3,847,680 | 100.0% | background_area x181, grid x1, palette x530, screen_colours x1 | background_area at [352, 1696] |
-| 4 | `output/title_ui_preview.png` | sheet | 1,488,817 | 98.9% | background_area x301, palette x7 | background_area at [496, 208] |
-| 5 | `output/icons_preview.png` | sheet | 576,091 | 81.1% | background_area x613, grid x2, palette x418, screen_colours x1 | background_area at [176, 528] |
-| 6 | `output/sfx_preview_3x.png` | sheet | 449,280 | 100.0% | background_area x408, palette x215, screen_colours x1 | background_area at [0, 0] |
+| 2 | `output/sfx_preview_3x.png` | sheet | 5,812,560 | 100.0% | background_area x2745, grid x1, palette x574, screen_colours x1 | background_area at [96, 1472] |
+| 3 | `output/render2_demo_preview.png` | sheet | 3,889,920 | 100.0% | background_area x186, grid x1, palette x538, screen_colours x1 | background_area at [352, 1696] |
+| 4 | `output/title_theme_v2_preview_3x.png` | sheet | 3,847,680 | 100.0% | background_area x181, grid x1, palette x530, screen_colours x1 | background_area at [352, 1696] |
+| 5 | `output/title_ui_preview.png` | sheet | 1,488,817 | 98.9% | background_area x301, palette x7 | background_area at [496, 208] |
+| 6 | `output/icons_preview.png` | sheet | 576,091 | 81.1% | background_area x613, grid x2, palette x418, screen_colours x1 | background_area at [176, 528] |
 | 7 | `output/title_car_preview.png` | sheet | 292,812 | 98.4% | background_area x28, palette x14 | background_area at [176, 64] |
 | 8 | `output/title_preview_3x.png` | sheet | 122,880 | 100.0% | background_area x267, palette x32, screen_colours x1 | background_area at [144, 128] |
 | 9 | `output/percy_theme_preview_3x.png` | sheet | 65,536 | 100.0% | background_area x137, palette x292, screen_colours x1 | background_area at [208, 64] |
@@ -103,7 +158,39 @@ Proposed fix:
 - merge colours: #d2d6df is not a PPU output (off palette at 9637 pixels). Repaint it with #d8b8f8, the nearest of the 64, and this problem goes to zero.
 - ... and 9746 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__music_style_bible_preview.png.json`.
 
-### 2. `output/render2_demo_preview.png` (sheet, advisory, 1920x2026, 538 colours)
+### 2. `output/sfx_preview_3x.png` (sheet, advisory, 1560x3726, 574 colours)
+
+Checker: `tools/nes_check.py check()`. a preview that is neither a 256x240 frame nor a 3x sheet, read at 1x
+
+- pixels to repaint: 5,812,560 of 5,812,560 visible (100.0%)
+- rules: background_area x2745, grid x1, palette x574, screen_colours x1
+- backdrop: #101018 (guessed from the pixels, shared by every background area)
+- 2745 block(s) over the limit; worst five:
+  - background_area at [96, 1472] size 16x16 carries 79 colours besides the backdrop, 98 pixel(s) to repaint: #12121a #16161f #191921 #1a1a23 #1b1b24 #21212a #22222b #24242d (and 71 more, see the JSON)
+  - background_area at [912, 1008] size 16x16 carries 63 colours besides the backdrop, 97 pixel(s) to repaint: #111119 #12121a #12121b #13141c #14151e #15151e #161720 #171822 (and 55 more, see the JSON)
+  - background_area at [912, 1168] size 16x16 carries 63 colours besides the backdrop, 97 pixel(s) to repaint: #111119 #12121a #12121b #13141c #14151e #15151e #161720 #171822 (and 55 more, see the JSON)
+  - background_area at [912, 2304] size 16x16 carries 63 colours besides the backdrop, 97 pixel(s) to repaint: #111119 #12121a #12121b #13141c #14151e #15151e #161720 #171822 (and 55 more, see the JSON)
+  - background_area at [912, 2464] size 16x16 carries 63 colours besides the backdrop, 97 pixel(s) to repaint: #111119 #12121a #12121b #13141c #14151e #15151e #161720 #171822 (and 55 more, see the JSON)
+- off-palette or semi-transparent pixels: 5,812,560
+- colours beyond the 25 a frame can show: 69,987 pixel(s) sit on colours past the 25 most common
+
+Proposed fix:
+
+- align to the 8 pixel grid: height 3726 is not a multiple of 8, so the image cannot be cut into 8x8 tiles. Recrop or repaint to the nearest multiple of 8.
+- merge colours: #101018 is not a PPU output (off palette at 5233502 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
+- merge colours: #78dca0 is not a PPU output (off palette at 228817 pixels). Repaint it with #58f898, the nearest of the 64, and this problem goes to zero.
+- merge colours: #3c3c5a is not a PPU output (off palette at 80138 pixels). Repaint it with #004058, the nearest of the 64, and this problem goes to zero.
+- merge colours: #28283c is not a PPU output (off palette at 69210 pixels). Repaint it with #004058, the nearest of the 64, and this problem goes to zero.
+- merge colours: #f0be78 is not a PPU output (off palette at 57562 pixels). Repaint it with #f8d878, the nearest of the 64, and this problem goes to zero.
+- merge colours: #96aac8 is not a PPU output (off palette at 33476 pixels). Repaint it with #bcbcbc, the nearest of the 64, and this problem goes to zero.
+- merge colours: #dcdcf0 is not a PPU output (off palette at 16523 pixels). Repaint it with #f8d8f8, the nearest of the 64, and this problem goes to zero.
+- merge colours: #90a3c0 is not a PPU output (off palette at 2430 pixels). Repaint it with #bcbcbc, the nearest of the 64, and this problem goes to zero.
+- merge colours: #8495b0 is not a PPU output (off palette at 2372 pixels). Repaint it with #7c7c7c, the nearest of the 64, and this problem goes to zero.
+- merge colours: #404857 is not a PPU output (off palette at 1972 pixels). Repaint it with #004058, the nearest of the 64, and this problem goes to zero.
+- merge colours: #111119 is not a PPU output (off palette at 1914 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
+- ... and 3309 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__sfx_preview_3x.png.json`.
+
+### 3. `output/render2_demo_preview.png` (sheet, advisory, 1920x2026, 538 colours)
 
 Checker: `tools/nes_check.py check()`. a preview that is neither a 256x240 frame nor a 3x sheet, read at 1x
 
@@ -135,7 +222,7 @@ Proposed fix:
 - merge colours: #15151d is not a PPU output (off palette at 102 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
 - ... and 714 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__render2_demo_preview.png.json`.
 
-### 3. `output/title_theme_v2_preview_3x.png` (sheet, advisory, 1920x2004, 530 colours)
+### 4. `output/title_theme_v2_preview_3x.png` (sheet, advisory, 1920x2004, 530 colours)
 
 Checker: `tools/nes_check.py check()`. a preview that is neither a 256x240 frame nor a 3x sheet, read at 1x
 
@@ -167,7 +254,7 @@ Proposed fix:
 - merge colours: #767688 is not a PPU output (off palette at 111 pixels). Repaint it with #7c7c7c, the nearest of the 64, and this problem goes to zero.
 - ... and 701 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__title_theme_v2_preview_3x.png.json`.
 
-### 4. `output/title_ui_preview.png` (sheet, advisory, 1920x784, 9 colours)
+### 5. `output/title_ui_preview.png` (sheet, advisory, 1920x784, 9 colours)
 
 Checker: `tools/nes_check.py check()`. a preview that is neither a 256x240 frame nor a 3x sheet, read at 1x
 
@@ -198,7 +285,7 @@ Proposed fix:
 - merge colours inside the attribute area at [48, 144]: it carries 4 colours besides the backdrop and the limit is 3. Keep 3 of #0b0b0f #75634c #a6957c #b38f28, or move the band so the colours fall into different areas.
 - ... and 296 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__title_ui_preview.png.json`.
 
-### 5. `output/icons_preview.png` (sheet, advisory, 884x804, 426 colours)
+### 6. `output/icons_preview.png` (sheet, advisory, 884x804, 426 colours)
 
 Checker: `tools/nes_check.py check()`. a preview that is neither a 256x240 frame nor a 3x sheet, read at 1x
 
@@ -229,38 +316,6 @@ Proposed fix:
 - merge colours: #1e1e2a is not a PPU output (off palette at 258 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
 - merge colours: #1f1f2a is not a PPU output (off palette at 238 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
 - ... and 1022 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__icons_preview.png.json`.
-
-### 6. `output/sfx_preview_3x.png` (sheet, advisory, 520x864, 215 colours)
-
-Checker: `tools/nes_check.py check()`. a 3x contact sheet, downsampled by nearest to its 1x art before the background rules run
-
-- pixels to repaint: 449,280 of 449,280 visible (100.0%)
-- rules: background_area x408, palette x215, screen_colours x1
-- backdrop: #101018 (guessed from the pixels, shared by every background area)
-- 408 block(s) over the limit; worst five:
-  - background_area at [0, 0] size 16x16 carries 33 colours besides the backdrop, 42 pixel(s) to repaint: #171822 #1c1c25 #282831 #2a2e3a #34343e #363640 #363c4a #383842 (and 25 more, see the JSON)
-  - background_area at [32, 0] size 16x16 carries 39 colours besides the backdrop, 39 pixel(s) to repaint: #111119 #14141c #15151d #16161e #171822 #1a1a23 #1c1c25 #1e1e27 (and 31 more, see the JSON)
-  - background_area at [0, 112] size 16x16 carries 35 colours besides the backdrop, 39 pixel(s) to repaint: #111119 #12121b #171822 #1c1c25 #282831 #2a2e3a #30303a #34343e (and 27 more, see the JSON)
-  - background_area at [0, 272] size 16x16 carries 35 colours besides the backdrop, 39 pixel(s) to repaint: #111119 #12121b #171822 #1c1c25 #282831 #2a2e3a #30303a #34343e (and 27 more, see the JSON)
-  - background_area at [0, 432] size 16x16 carries 39 colours besides the backdrop, 39 pixel(s) to repaint: #111119 #12121a #171822 #181922 #1c1c25 #1d1d26 #252834 #282831 (and 31 more, see the JSON)
-- off-palette or semi-transparent pixels: 449,280
-- colours beyond the 25 a frame can show: 3,535 pixel(s) sit on colours past the 25 most common
-
-Proposed fix:
-
-- merge colours: #101018 is not a PPU output (off palette at 406880 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
-- merge colours: #28283c is not a PPU output (off palette at 15872 pixels). Repaint it with #004058, the nearest of the 64, and this problem goes to zero.
-- merge colours: #78dca0 is not a PPU output (off palette at 13517 pixels). Repaint it with #58f898, the nearest of the 64, and this problem goes to zero.
-- merge colours: #f0be78 is not a PPU output (off palette at 3655 pixels). Repaint it with #f8d878, the nearest of the 64, and this problem goes to zero.
-- merge colours: #96aac8 is not a PPU output (off palette at 2164 pixels). Repaint it with #bcbcbc, the nearest of the 64, and this problem goes to zero.
-- merge colours: #dcdcf0 is not a PPU output (off palette at 1198 pixels). Repaint it with #f8d8f8, the nearest of the 64, and this problem goes to zero.
-- merge colours: #404857 is not a PPU output (off palette at 338 pixels). Repaint it with #004058, the nearest of the 64, and this problem goes to zero.
-- merge colours: #636370 is not a PPU output (off palette at 200 pixels). Repaint it with #787878, the nearest of the 64, and this problem goes to zero.
-- merge colours: #111119 is not a PPU output (off palette at 185 pixels). Repaint it with #000000, the nearest of the 64, and this problem goes to zero.
-- merge colours: #899cb7 is not a PPU output (off palette at 149 pixels). Repaint it with #bcbcbc, the nearest of the 64, and this problem goes to zero.
-- merge colours: #3b4150 is not a PPU output (off palette at 139 pixels). Repaint it with #004058, the nearest of the 64, and this problem goes to zero.
-- merge colours: #5e6a7f is not a PPU output (off palette at 127 pixels). Repaint it with #787878, the nearest of the 64, and this problem goes to zero.
-- ... and 612 more fix(es) of the same kind: the whole list is in `output/nes_audit/output__sfx_preview_3x.png.json`.
 
 ### 7. `output/title_car_preview.png` (sheet, advisory, 400x744, 18 colours)
 
@@ -739,45 +794,100 @@ Every file below passes every rule that applies to it. A pass is a rules pass on
 - `game/sprites_src/bg/bg_battle_ship_deck.png` (asset, 256x168, 10 colours)
 - `game/sprites_src/bg/bg_battle_ship_office.png` (asset, 256x168, 15 colours)
 - `game/sprites_src/bg/bg_battle_wardroom.png` (asset, 256x112, 9 colours)
+- `game/sprites_src/bullets/spr_pp_bul_blade_spin.png` (asset, 64x16, 2 colours)
+- `game/sprites_src/bullets/spr_pp_bul_bolt_spin.png` (asset, 64x16, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_clipboard.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_crest.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_cutlass.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_gull.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_knot.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_mop.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_paper.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_prong.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_rat.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_rum.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_slime.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_stamp.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_swirl_spin.png` (asset, 32x8, 2 colours)
+- `game/sprites_src/bullets/spr_pp_bul_tide.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_trident_spin.png` (asset, 64x16, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_tsunami.png` (asset, 64x32, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_wave.png` (asset, 32x16, 3 colours)
+- `game/sprites_src/bullets/spr_pp_bul_whistle.png` (asset, 16x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_soul_hadrian.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_soul_hero.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_soul_konrad.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_soul_percy.png` (asset, 32x8, 3 colours)
+- `game/sprites_src/bullets/spr_pp_soul_zander.png` (asset, 32x8, 3 colours)
 - `game/sprites_src/chars/hadrian_battle.png` (asset, 168x32, 3 colours)
 - `game/sprites_src/chars/hadrian_god_battle.png` (asset, 168x32, 6 colours)
 - `game/sprites_src/chars/hadrian_ow.png` (asset, 128x16, 5 colours)
-- `game/sprites_src/chars/hadrian_ow_v2.png` (asset, 128x16, 3 colours)
+- `game/sprites_src/chars/hadrian_ow_v2.png` (asset, 128x16, 4 colours)
 - `game/sprites_src/chars/konrad_battle.png` (asset, 168x32, 3 colours)
 - `game/sprites_src/chars/konrad_god_battle.png` (asset, 168x32, 9 colours)
 - `game/sprites_src/chars/konrad_ow.png` (asset, 128x16, 6 colours)
-- `game/sprites_src/chars/konrad_ow_v2.png` (asset, 128x16, 3 colours)
+- `game/sprites_src/chars/konrad_ow_v2.png` (asset, 128x16, 4 colours)
 - `game/sprites_src/chars/kronos_ow24.png` (asset, 16x24, 3 colours)
 - `game/sprites_src/chars/ouranos_ow24.png` (asset, 16x24, 3 colours)
-- `game/sprites_src/chars/percy_battle.png` (asset, 168x32, 3 colours)
+- `game/sprites_src/chars/ped_ow_v1.png` (asset, 480x16, 23 colours)
+- `game/sprites_src/chars/percy_battle.png` (asset, 168x32, 4 colours)
 - `game/sprites_src/chars/percy_god_battle.png` (asset, 168x32, 11 colours)
 - `game/sprites_src/chars/percy_man_1_ow24.png` (asset, 16x24, 3 colours)
 - `game/sprites_src/chars/percy_man_2_ow24.png` (asset, 16x24, 3 colours)
 - `game/sprites_src/chars/percy_man_3_ow24.png` (asset, 16x24, 3 colours)
 - `game/sprites_src/chars/percy_ow.png` (asset, 128x16, 5 colours)
 - `game/sprites_src/chars/percy_ow24.png` (asset, 16x24, 3 colours)
-- `game/sprites_src/chars/percy_ow_v2.png` (asset, 128x16, 3 colours)
+- `game/sprites_src/chars/percy_ow_v2.png` (asset, 128x16, 4 colours)
+- `game/sprites_src/chars/police_ow_v1.png` (asset, 96x16, 3 colours)
 - `game/sprites_src/chars/sailor_ow.png` (asset, 128x16, 2 colours)
-- `game/sprites_src/chars/sailor_ow_v2.png` (asset, 128x16, 3 colours)
+- `game/sprites_src/chars/sailor_ow_v2.png` (asset, 128x16, 4 colours)
+- `game/sprites_src/chars/save_star_ow.png` (asset, 64x16, 3 colours)
 - `game/sprites_src/chars/spr_pp_portrait_guard.png` (asset, 48x48, 3 colours)
-- `game/sprites_src/chars/spr_pp_portrait_percy.png` (asset, 48x48, 3 colours)
+- `game/sprites_src/chars/spr_pp_portrait_konrad.png` (asset, 48x48, 4 colours)
+- `game/sprites_src/chars/spr_pp_portrait_percy.png` (asset, 48x48, 4 colours)
 - `game/sprites_src/chars/spr_pp_portrait_prometheus.png` (asset, 48x48, 3 colours)
+- `game/sprites_src/chars/spr_pp_portrait_zander.png` (asset, 48x48, 4 colours)
+- `game/sprites_src/chars/uriel_ow_v2.png` (asset, 128x16, 4 colours)
 - `game/sprites_src/chars/zander_battle.png` (asset, 168x32, 3 colours)
 - `game/sprites_src/chars/zander_god_battle.png` (asset, 168x32, 9 colours)
 - `game/sprites_src/chars/zander_ow.png` (asset, 128x16, 7 colours)
-- `game/sprites_src/chars/zander_ow_v2.png` (asset, 128x16, 3 colours)
-- `game/sprites_src/chars/zeus_ow_walk8.png` (asset, 256x16, 3 colours)
+- `game/sprites_src/chars/zander_ow_v2.png` (asset, 128x16, 4 colours)
+- `game/sprites_src/chars/zeus_ow_walk8.png` (asset, 256x16, 4 colours)
 - `game/sprites_src/enemies/bilge_slime.png` (asset, 96x32, 3 colours)
+- `game/sprites_src/enemies/dealer_big.png` (asset, 192x80, 8 colours)
 - `game/sprites_src/enemies/deck_rat.png` (asset, 96x32, 3 colours)
 - `game/sprites_src/enemies/gull.png` (asset, 96x32, 3 colours)
-- `game/sprites_src/enemies/morgan_big.png` (asset, 192x80, 5 colours)
+- `game/sprites_src/enemies/morgan_big.png` (asset, 192x80, 9 colours)
 - `game/sprites_src/enemies/navy_sailor.png` (asset, 96x32, 3 colours)
 - `game/sprites_src/enemies/navy_sailor_big.png` (asset, 192x80, 5 colours)
-- `game/sprites_src/enemies/percy_big.png` (asset, 192x80, 6 colours)
+- `game/sprites_src/enemies/ped_busker_big.png` (asset, 192x80, 9 colours)
+- `game/sprites_src/enemies/ped_chip_shop_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_crane_op_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_cruise_tourist_big.png` (asset, 192x80, 7 colours)
+- `game/sprites_src/enemies/ped_cyclist_big.png` (asset, 192x80, 9 colours)
+- `game/sprites_src/enemies/ped_dog_walker_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_ferry_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_foreman_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/ped_greggs_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/ped_gull_thief_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_hen_do_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_ladder_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_landlord_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/ped_mudlark_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_pompey_fan_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/ped_saints_fan_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/ped_solent_student_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/ped_soton_student_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_sotonian_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_spoons_big.png` (asset, 192x80, 8 colours)
+- `game/sprites_src/enemies/ped_warden_big.png` (asset, 192x80, 6 colours)
+- `game/sprites_src/enemies/ped_wi_lady_big.png` (asset, 192x80, 10 colours)
+- `game/sprites_src/enemies/percy_big.png` (asset, 192x80, 9 colours)
 - `game/sprites_src/enemies/petty_officer.png` (asset, 96x32, 3 colours)
 - `game/sprites_src/enemies/rogue_wave.png` (asset, 96x32, 3 colours)
 - `game/sprites_src/enemies/rope_knot.png` (asset, 96x32, 3 colours)
 - `game/sprites_src/env/halls/halls_tiles.png` (asset, 128x192, 9 colours)
+- `game/sprites_src/env/halls/wessex_court_tiles.png` (asset, 256x80, 14 colours)
 - `game/sprites_src/env/quay/quay_tiles.png` (asset, 128x48, 11 colours)
 - `game/sprites_src/env/quay/quay_v2_tiles.png` (asset, 256x64, 24 colours)
 - `game/sprites_src/env/quay_storm/quay_storm_tiles.png` (asset, 128x48, 11 colours)
@@ -813,7 +923,7 @@ Every file below passes every rule that applies to it. A pass is a rules pass on
 - `game/sprites_src/title/spr_title_cone_fade2.png` (asset, 96x40, 2 colours)
 - `game/sprites_src/title/spr_title_cone_fade3.png` (asset, 96x40, 1 colours)
 - `game/sprites_src/title/spr_title_cone_fade4.png` (asset, 96x40, 1 colours)
-- `game/sprites_src/title/spr_title_cone_flash.png` (asset, 96x40, 1 colours)
+- `game/sprites_src/title/spr_title_cone_flash.png` (asset, 96x40, 3 colours)
 - `game/sprites_src/title/spr_title_exhaust.png` (asset, 64x16, 2 colours)
 - `game/sprites_src/title/spr_title_exhaust_fade1.png` (asset, 64x16, 4 colours)
 - `game/sprites_src/title/spr_title_exhaust_fade2.png` (asset, 64x16, 2 colours)
@@ -885,6 +995,7 @@ Every file below passes every rule that applies to it. A pass is a rules pass on
 - `game/sprites_src/weapons/spr_pp_bident.png` (asset, 128x32, 3 colours)
 - `game/sprites_src/weapons/spr_pp_knife.png` (asset, 64x16, 3 colours)
 - `game/sprites_src/weapons/spr_pp_master_bolt.png` (asset, 128x32, 3 colours)
+- `game/sprites_src/weapons/spr_pp_percys_flintlock.png` (asset, 32x16, 3 colours)
 - `game/sprites_src/weapons/spr_pp_trident.png` (asset, 128x32, 3 colours)
 - `output/art_plates_r17_deck_night_plate_preview.png` (frame, 256x240, 7 colours)
 - `output/art_plates_r17_quay_dusk_plate_preview.png` (frame, 256x240, 9 colours)
@@ -916,23 +1027,23 @@ Every file below passes every rule that applies to it. A pass is a rules pass on
 
 ## The 3x preview a person can look at
 
-`output\nes_audit_worst_3x.png` is `output/music_style_bible_preview.png` at 3x with every offending block boxed in magenta (9694 box(es)). Nothing in this repository can see it: the manager looks, and turns a boxed block into a specific repaint.
+`output\nes_audit_worst_3x.png` is `game/sprites_src/chars/spr_pp_portrait_morgan.png` at 3x with every offending block boxed in magenta (22 box(es)). Nothing in this repository can see it: the manager looks, and turns a boxed block into a specific repaint.
 
 ## Palette synergy: does the sprite read on the ground it stands on
 
-10 pair(s) checked by `tools/palette_synergy.py` against ART-BIBLE RULE 0: 0 gated failure(s), 3 advisory failure(s). Report: `output/palette_synergy.json`.
+10 pair(s) checked by `tools/palette_synergy.py` against ART-BIBLE RULE 0: 0 gated failure(s), 9 advisory failure(s). Report: `output/palette_synergy.json`.
 
 | scene | background | verdict | failures | rules | first failure |
 |---|---|---|---|---|---|
-| battle_corridor | `output/bg_battle_corridor_frame.png` | PASS (advisory) | 0 | - | - |
+| battle_corridor | `output/bg_battle_corridor_frame.png` | FAIL (advisory) | 392 | body_ground, palette_count, same_hue_row, set_member | sprite colour #004058 ($0C) is not in any of the scene's 4 sprite palettes |
 | battle_corridor | `output/bg_battle_corridor_frame.png` | FAIL (advisory) | 220 | set_member, sprite_tile | sprite colour #fcfcfc ($30) is not in any of the scene's 4 sprite palettes |
-| battle_deck_night | `output/bg_battle_deck_night_frame.png` | PASS (advisory) | 0 | - | - |
+| battle_deck_night | `output/bg_battle_deck_night_frame.png` | FAIL (advisory) | 392 | body_ground, palette_count, same_hue_row, set_member | sprite colour #004058 ($0C) is not in any of the scene's 4 sprite palettes |
 | ship | `game/sprites_src/env/ts_ship.png` | PASS (advisory) | 0 | - | - |
-| ship | `output/nes_title_frame.png` | FAIL (advisory) | 245 | body_ground, palette_count, set_member, white_blob | background area 0,16 needs colours $0C $12, which no single background palette carries, so the frame needs a fifth background palette |
-| southampton | `output/southampton_sample_frame.png` | PASS (advisory) | 0 | - | - |
+| ship | `output/nes_title_frame.png` | FAIL (advisory) | 237 | body_ground, palette_count, set_member | background area 0,16 needs colours $0C $12, which no single background palette carries, so the frame needs a fifth background palette |
+| southampton | `output/southampton_sample_frame.png` | FAIL (advisory) | 2 | body_ground | the frame's body vs ground at 128,112: body $12 (row 1) and ground $00 (row 0) are 1 luminance row(s) apart at 1.34:1, and RULE 0 point 2 wants 2 rows or 3.0:1 |
 | title | `output/nes_title_frame.png` | FAIL (advisory) | 135 | overlay_contrast, palette_count, set_member | background area 0,16 needs colours $0C $12, which no single background palette carries, so the frame needs a fifth background palette |
-| westminster | `output/westminster_sample_frame.png` | PASS (advisory) | 0 | - | - |
-| westminster | `output/westminster_sample_frame.png` | PASS (advisory) | 0 | - | - |
-| winchester | `output/winchester_sample_frame.png` | PASS (advisory) | 0 | - | - |
+| westminster | `output/westminster_sample_frame.png` | FAIL (advisory) | 2 | body_ground | the frame's body vs ground at 128,112: body $12 (row 1) and ground $00 (row 0) are 1 luminance row(s) apart at 1.34:1, and RULE 0 point 2 wants 2 rows or 3.0:1 |
+| westminster | `output/westminster_sample_frame.png` | FAIL (advisory) | 4 | body_ground | the frame's body vs ground at 96,176: body $12 (row 1) and ground $09 (row 0) are 1 luminance row(s) apart at 1.02:1, and RULE 0 point 2 wants 2 rows or 3.0:1 |
+| winchester | `output/winchester_sample_frame.png` | FAIL (advisory) | 2 | body_ground | the frame's body vs ground at 128,112: body $12 (row 1) and ground $00 (row 0) are 1 luminance row(s) apart at 1.34:1, and RULE 0 point 2 wants 2 rows or 3.0:1 |
 
 A scene is gated once gamedev sets `gate: true` in `data/scene_palettes.json`; until then its pairs are reported and do not stop the build, because the art has not been repainted yet.

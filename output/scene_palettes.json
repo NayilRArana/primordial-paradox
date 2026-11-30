@@ -74,10 +74,10 @@
           ]
         ]
       ],
-      "distinct_colours": 13,
+      "distinct_colours": 11,
       "limit": 25,
       "scene": "ship",
-      "sprite_colours": 11,
+      "sprite_colours": 7,
       "sprite_palettes": [
         [
           [
@@ -100,7 +100,7 @@
           [
             0,
             0,
-            188
+            0
           ],
           [
             0,
@@ -117,23 +117,23 @@
           [
             0,
             0,
-            252
+            0
           ],
           [
-            0,
-            120,
-            248
+            240,
+            208,
+            176
           ],
           [
-            164,
-            228,
+            252,
+            252,
             252
           ]
         ],
         [
           [
-            136,
-            20,
+            0,
+            0,
             0
           ],
           [
@@ -335,7 +335,7 @@
         16
       ],
       "frames": 8,
-      "groups": 16,
+      "groups": 32,
       "groups_outside_a_palette": 0,
       "groups_over_three": 0,
       "worst_colours": 3
@@ -346,7 +346,7 @@
         16
       ],
       "frames": 8,
-      "groups": 16,
+      "groups": 32,
       "groups_outside_a_palette": 0,
       "groups_over_three": 0,
       "worst_colours": 3
@@ -357,7 +357,7 @@
         16
       ],
       "frames": 8,
-      "groups": 16,
+      "groups": 32,
       "groups_outside_a_palette": 0,
       "groups_over_three": 0,
       "worst_colours": 3
@@ -368,7 +368,7 @@
         16
       ],
       "frames": 8,
-      "groups": 16,
+      "groups": 32,
       "groups_outside_a_palette": 0,
       "groups_over_three": 0,
       "worst_colours": 3
@@ -379,7 +379,7 @@
         16
       ],
       "frames": 8,
-      "groups": 16,
+      "groups": 32,
       "groups_outside_a_palette": 0,
       "groups_over_three": 0,
       "worst_colours": 3

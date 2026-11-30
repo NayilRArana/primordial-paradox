@@ -45,6 +45,9 @@ import scene_palette  # noqa: E402  (the art lane's single authority for which p
 
 SCENE_NAMES = ("title", "ship")
 SPRITE_HEIGHT = 16
+# 2026-12-01 (CHAR-ART-4COLOUR): the party's 16x16 walking sheets are drawn as 8x8 hardware sprites, one sprite palette per 8x8 tile
+# (the ruling scene_palette.CAST_SPRITES already carries for the title cast), so a head tile and a body tile may use two rows.
+WALK_SPRITE_HEIGHT = 8
 SUBTILE = 8
 CELL = 16
 FRAME_W, FRAME_H = 256, 240
@@ -231,7 +234,7 @@ def check_ship(root: str, report: dict) -> list[str]:
         with Image.open(base + ".png") as handle:
             image = handle.convert("RGBA")
         fw, fh = meta["frame_w"], meta["frame_h"]
-        groups = list(group_colours(image, scene, fw, fh))
+        groups = list(group_colours(image, scene, fw, fh, WALK_SPRITE_HEIGHT))
         over = [g for g in groups if len(g[3]) > 3]
         homeless = [g for g in groups if not any(g[3] <= row for row in sprite_sets)]
         per_asset[name] = {"frame": [fw, fh], "frames": max(1, image.width // fw),
@@ -240,7 +243,7 @@ def check_ship(root: str, report: dict) -> list[str]:
                            "worst_colours": max((len(g[3]) for g in groups), default=0)}
         if over:
             failures.append("ship: %s has %d group(s) of 8x%d with more than 3 colours (worst %d)"
-                            % (name, len(over), SPRITE_HEIGHT, per_asset[name]["worst_colours"]))
+                            % (name, len(over), WALK_SPRITE_HEIGHT, per_asset[name]["worst_colours"]))
         if homeless:
             failures.append("ship: %s has %d group(s) whose colours fit none of the four sprite palettes"
                             % (name, len(homeless)))
@@ -304,7 +307,7 @@ def main(argv=None) -> int:
         for name, asset in report.get("ship_sprites", {}).items():
             print("  ship sprite %-18s %dx%d %2d frames  %3d groups of 8x%d  over three: %d  worst %d"
                   % (name, asset["frame"][0], asset["frame"][1], asset["frames"], asset["groups"],
-                     SPRITE_HEIGHT, asset["groups_over_three"], asset["worst_colours"]))
+                     WALK_SPRITE_HEIGHT, asset["groups_over_three"], asset["worst_colours"]))
         if report["failures"]:
             for line in report["failures"]:
                 print("FAIL %s" % line)

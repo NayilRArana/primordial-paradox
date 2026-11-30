@@ -113,8 +113,7 @@ def plank(v):
         t.rect(joints[r], y0, joints[r], y0 + 2, DGO)
         t.px(joints[r] + 2, y0 + 1, BRN)
         t.px(joints[r] - 2, y0 + 1, BRN)
-        for i in range(3):
-            t.px(hsh(i, r, v + 3) % 14 + 1, y0 + 1 + (i % 2), DGO)
+        t.px(hsh(1, r, v + 3) % 14 + 1, y0 + 1, DGO)  # envart 2026-12-01: one grain mark a plank, not three
     if v == 2:
         for x, y in ((7, 6), (8, 6), (9, 6), (7, 7), (9, 7), (8, 5)):
             t.px(x, y, BRN)
@@ -319,26 +318,33 @@ def sconce():
 
 
 def bookcase():
+    """Books standing on shelf boards (envart 2026-12-01): red and blue spines in an alternating run, one gold book,
+    a shelf board under each row, so it reads as shelves instead of confetti."""
     t = Tile(K)
-    cols = (RED, BLU, DGO)
     for r, y0 in enumerate((1, 6, 11)):
         x = 1
+        i = 0
         while x < 15:
-            w = 2 + hsh(x, r, 5) % 2
-            c = cols[hsh(x, r, 9) % 3]
-            h = 3 + hsh(r, x, 4) % 2
+            w = 2 if (i + r) % 3 else 3
+            c = RED if (i + r) % 2 == 0 else BLU
+            if hsh(x, r, 9) % 7 == 0:
+                c = DGO
+            h = 4 if (i + r) % 3 else 3
             t.rect(x, y0 + 4 - h, min(x + w - 1, 14), y0 + 3, c)
-            x += w + 1 - (1 if hsh(x, r, 2) % 3 == 0 else 0)
+            x += w + 1
+            i += 1
+        t.rect(0, y0 + 4, 15, y0 + 4, DGO)
     return t
 
 
 def carpet(n=False, e=False, s=False, w=False):
+    # envart 2026-12-01: one open diamond and a centre dot per tile instead of two busy ones, so the field is calm
     t = Tile(DRD)
-    for cx, cy in ((4, 4), (12, 12)):
-        for d in range(-3, 4):
-            for ee in range(-3, 4):
-                if abs(d) + abs(ee) == 3:
-                    t.px(cx + d, cy + ee, DGO)
+    for d in range(-4, 5):
+        for ee in range(-4, 5):
+            if abs(d) + abs(ee) == 4:
+                t.px(8 + d, 8 + ee, DGO)
+    t.px(8, 8, DGO)
     for on, rr in ((n, (0, 0, 15, 2)), (s, (0, 13, 15, 15)), (w, (0, 0, 2, 15)), (e, (13, 0, 15, 15))):
         if on:
             t.rect(*rr, GLD)

@@ -277,7 +277,16 @@ def roof(v):
     """
     g = cell()
     box(g, 0, 0, 15, 15, "grey_3")
-    dots(g, "sea_1", 9, 4 + v)
+    # envart 2026-12-01: slate courses (a dark line every fourth row, staggered joints, a pale lip under each course)
+    # instead of random black specks; the courses repeat every 4 rows so the three roof rows join without banding.
+    for c in range(4):
+        y = c * 4 + 3
+        hline(g, y, 0, 15, "sea_1")
+        if y - 1 >= 0:
+            for x in range(0, 16, 2):
+                g[y - 1][x] = "grey_4"
+        for x in range((c % 2) * 4 + (v % 2) * 2 + 1, 16, 8):
+            vline(g, x, y - 3, y - 1, "sea_1")
     return g
 
 
@@ -323,15 +332,16 @@ def hedge(v):
 
 
 def lawn(v):
+    """Cut grass drawn as tufts (envart 2026-12-01): a lit blade over a two pixel shadow, a few per tile, instead of a
+    random pixel scatter on every second row. Light from the top left."""
     g = cell()
     box(g, 0, 0, 15, 15, "moss_2")
-    for y in range(0, 16, 2):
-        for x in range(0, 16):
-            k = hsh(x, y, 5 + v) % 7
-            if k == 0:
-                g[y][x] = "moss_3"
-            elif k == 1:
-                g[y][x] = "moss_1"
+    for i in range(3):
+        x = 1 + hsh(i, v, 5) % 13
+        y = 2 + hsh(v, i, 6) % 12
+        g[y][x] = "moss_1"
+        g[y + 1][x] = "moss_3"
+        g[y + 1][x + 1] = "moss_3"
     # Mowing stripes: one lawn variant carries a cooler column every four pixels, so a wide lawn reads as cut grass
     # instead of a flat fill.
     if v == 2:
@@ -368,10 +378,21 @@ def court_paving(v):
 
 
 def tarmac(v):
+    """Asphalt (envart 2026-12-01): a clean field with two light aggregate flecks and, on one variant in three, a short
+    hairline crack, instead of the old black and grey dot noise across the whole lot."""
     g = cell()
     box(g, 0, 0, 15, 15, "grey_3")
-    dots(g, "sea_1", 11, 7 + v)
-    dots(g, "grey_4", 17, 11 + v)
+    for i in range(2):
+        x = hsh(i, v, 7) % 14
+        y = hsh(v, i, 9) % 15
+        g[y][x] = "grey_4"
+        g[y][x + 1] = "grey_4"
+    if v % 3 == 0:
+        y = 5 + hsh(v, 3, 4) % 7
+        x = 2 + hsh(3, v, 4) % 6
+        for dx in range(4):
+            g[y][x + dx] = "sea_1"
+        g[y + 1][x + 4] = "sea_1"
     return g
 
 

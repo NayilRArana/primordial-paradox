@@ -40,6 +40,7 @@ SETS = {
     "wessex_court_tiles": (os.path.join(ROOT, "data", "tile_classes_wessex_court.json"),
                            os.path.join(HALLS, "wessex_court_tiles.png")),
     "halls_tiles": (None, os.path.join(HALLS, "halls_tiles.png")),
+    "street_tiles": (None, os.path.join(ROOT, "game", "sprites_src", "env", "street", "street_tiles.png")),
 }
 
 
@@ -53,10 +54,10 @@ def load(path):
 
 
 def classes_for(tileset):
-    if tileset == "halls_tiles":
-        # The halls sheet has no class file: the map's own tiles grid is already a grid of the sheet's characters, so
+    if tileset in ("halls_tiles", "street_tiles"):
+        # The halls (and street) sheet has no class file: the map's own tiles grid is already a grid of the sheet's characters, so
         # the sidecar's character field is the whole mapping, and every cell is a ground cell on the sheet's 8 columns.
-        sidecar = load(os.path.join(HALLS, "halls_tiles.json"))
+        sidecar = load(SETS[tileset][1][:-4] + ".json")
         return {row["character"]: {"index": row["index"], "plane": "ground", "under": -1}
                 for row in sidecar["tiles"]}
     entry = SETS.get(tileset)

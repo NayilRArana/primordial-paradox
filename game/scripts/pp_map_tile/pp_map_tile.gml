@@ -226,7 +226,8 @@ function pp_map_tile_rows_quay_v2() {
         { ch: "J", gid: 57, plane: PP_TILE_PLANE_ABOVE, group: "", under: 19 },  // crane_jib
         { ch: "U", gid: 58, plane: PP_TILE_PLANE_ABOVE, group: "", under: 19 },  // crane_hook
         { ch: "K", gid: 59, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // crane_base
-        { ch: chr(923), gid: 60, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // lighthouse_gallery
+        { ch: chr(923), gid: 60, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // lighthouse_gallery
+        { ch: "y", gid: 61, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // water_shelf
     ];
 }
 

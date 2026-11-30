@@ -493,6 +493,14 @@
       "walkable": false,
       "trigger": false,
       "plane": "ground"
+    },
+    "y": {
+      "index": 61,
+      "name": "water_shelf",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground"
     }
   }
 }

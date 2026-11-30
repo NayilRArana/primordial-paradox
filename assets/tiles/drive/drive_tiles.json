@@ -212,10 +212,10 @@
           "grey_0"
         ],
         "lightest_role": "dim",
-        "lightest_share_percent": 29.3,
+        "lightest_share_percent": 15.6,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 40,
-        "interior_dark_pixels": 149
+        "horizontal_dark_runs": 27,
+        "interior_dark_pixels": 177
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -227,7 +227,6 @@
       "palette": "bg0_asphalt",
       "roles": [
         "asphalt",
-        "bright",
         "dim"
       ],
       "note": "the same tarmac with a reinstatement seam across it",
@@ -235,21 +234,20 @@
       "walkable": true,
       "walk_reason": "a road surface: the corridor is driven and walked across",
       "blob": {
-        "colours": 3,
+        "colours": 2,
         "roles": [
           "asphalt",
-          "bright",
           "dim"
         ],
         "dark_roles": [
           "asphalt",
           "grey_0"
         ],
-        "lightest_role": "bright",
-        "lightest_share_percent": 7.0,
-        "rows_without_dark": 1,
-        "horizontal_dark_runs": 35,
-        "interior_dark_pixels": 129
+        "lightest_role": "dim",
+        "lightest_share_percent": 29.3,
+        "rows_without_dark": 2,
+        "horizontal_dark_runs": 23,
+        "interior_dark_pixels": 150
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -282,8 +280,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 1.6,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 39,
-        "interior_dark_pixels": 137
+        "horizontal_dark_runs": 27,
+        "interior_dark_pixels": 165
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -314,10 +312,10 @@
           "grey_0"
         ],
         "lightest_role": "bright",
-        "lightest_share_percent": 7.0,
+        "lightest_share_percent": 6.6,
         "rows_without_dark": 3,
-        "horizontal_dark_runs": 32,
-        "interior_dark_pixels": 139
+        "horizontal_dark_runs": 19,
+        "interior_dark_pixels": 161
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -348,10 +346,10 @@
           "grey_0"
         ],
         "lightest_role": "bright",
-        "lightest_share_percent": 12.5,
+        "lightest_share_percent": 9.8,
         "rows_without_dark": 2,
-        "horizontal_dark_runs": 38,
-        "interior_dark_pixels": 118
+        "horizontal_dark_runs": 21,
+        "interior_dark_pixels": 122
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -384,8 +382,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 2.3,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 32,
-        "interior_dark_pixels": 94
+        "horizontal_dark_runs": 31,
+        "interior_dark_pixels": 110
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -418,8 +416,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 1.6,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 43,
-        "interior_dark_pixels": 132
+        "horizontal_dark_runs": 30,
+        "interior_dark_pixels": 160
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -452,8 +450,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 12.9,
         "rows_without_dark": 5,
-        "horizontal_dark_runs": 31,
-        "interior_dark_pixels": 112
+        "horizontal_dark_runs": 19,
+        "interior_dark_pixels": 130
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"

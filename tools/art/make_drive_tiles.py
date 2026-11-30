@@ -175,7 +175,7 @@ class Canvas:
 # -----------------------------------------------------------------------------------------------------------------
 # Grounds.
 
-def grain(c, seed, count=24, top=0, bottom=15, role="dim", cover="asphalt"):
+def grain(c, seed, count=9, top=0, bottom=15, role="dim", cover="asphalt"):
     """Tarmac grain: a fixed irregular scatter, not a rule, so the seam of the tile never marches.
 
     A modulo rule draws one pixel a row and the eye locks onto the diagonal: that is the difference between
@@ -243,7 +243,7 @@ def t_road_shoulder(c):
     # The hard shoulder: a continuous white line, then a rougher, darker 3.3 m of tarmac.
     c.hline(9, 0, 15, "bright")
     c.rect(0, 10, 16, 6, "dim")
-    grain(c, 55, count=14, top=10, bottom=15, role="asphalt", cover="dim")
+    grain(c, 55, count=6, top=10, bottom=15, role="asphalt", cover="dim")
 
 
 def t_road_wet(c):

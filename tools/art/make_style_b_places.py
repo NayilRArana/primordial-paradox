@@ -325,10 +325,10 @@ def draw_halls_window(f, x0, y0, w, h, pal):
             cyy = (y0 // TILE + row) * TILE
             tall = 5 + ((tx * 3 + row) % 3) * 3
             base = cyy + 15
-            f.rect(cxx + 2, base - tall, cxx + 13, base, "ink")
-            # Two lit windows, two by two: a single pixel inside a dark block is an orphan, and the audit counts it.
-            f.rect(cxx + 5, base - tall + 3, cxx + 6, base - tall + 4, pal["light"])
-            f.rect(cxx + 9, base - tall + 3, cxx + 10, base - tall + 4, pal["light"])
+            # envart 2026-12-01: the blocks run edge to edge so the skyline is one silhouette, and a block carries one
+            # lit window, not two (two read as a pair of eyes: a row of little faces in every pane).
+            f.rect(cxx, base - tall, cxx + 15, base, "ink")
+            f.rect(cxx + 6, base - tall + 3, cxx + 7, base - tall + 4, pal["light"])
     # The sill: a lit top, a dark face, flush with the frame's own attribute rows.
     f.rect(x0, y0 + h, x0 + w - 1, y0 + h + 7, pal["dark"])
     f.hline(x0, x0 + w - 1, y0 + h, pal["light"])

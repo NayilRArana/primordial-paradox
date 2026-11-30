@@ -137,21 +137,45 @@ class Tile:
 # painters, one per tile
 
 def paving(seed, light=True):
-    t = Tile("s1" if light else "s2")
+    """Dressed stone, lit from the top left (envart 2026-12-01).
+
+    The face is the lit slab ($10), the joints are the wet face ($00) drawn on each brick's bottom and right edge so the
+    top left edge reads as the lit one, a dark pit sits where two joints meet, and one chip per third brick replaces the
+    old scatter of dark speckle. The alt stone is the same slab, shaded by a checker dither on its lower three rows, so
+    a worn stone reads as worn instead of as a dark hole in the paving.
+    """
+    t = Tile("s1")
     for y in range(T):
         for x in range(T):
-            if y % 8 == 0 or x % 8 == (0 if (y // 8) % 2 == 0 else 4):
-                t.px(x, y, "s2" if light else "s3")
-    for i in range(5):
-        t.px(h(i, seed, 1) % 15, h(seed, i, 2) % 15, "s3" if light else "s4")
+            off = 0 if (y // 8) % 2 == 0 else 4
+            if y % 8 == 7 or (x - off) % 8 == 7:
+                t.px(x, y, "s2")
+    for y in (7, 15):
+        off = 0 if y < 8 else 4
+        for x in range(T):
+            if (x - off) % 8 == 7:
+                t.px(x, y, "s3")
+    for by in range(2):
+        for bx in range(2):
+            if h(bx, by, seed) % 3 == 0:
+                t.px((bx * 8 + 1 + h(bx, by, seed + 1) % 5 + (4 if by else 0)) % 16, by * 8 + 1 + h(bx, by, seed + 2) % 5, "s2")
+    if not light:
+        for by in range(2):
+            for y in range(by * 8 + 4, by * 8 + 7):
+                for x in range(T):
+                    if (x + y) % 2 == 0 and t.roles[y][x] == "s1":
+                        t.px(x, y, "s2")
     return t
 
 
 def paving_drain():
+    """An iron grate in a black frame, four slots, instead of the old black hole."""
     t = paving(7)
-    t.rect(5, 5, 10, 10, "s4")
-    for x in (6, 8, 10 - 1):
-        t.vline(x, 6, 9, "s5")
+    t.rect(3, 3, 12, 12, "ink")
+    t.rect(4, 4, 11, 11, "s3")
+    for x in (5, 7, 9):
+        t.vline(x, 5, 10, "s2")
+    t.hline(4, 11, 4, "s2")
     return t
 
 
@@ -337,34 +361,81 @@ def quay_face():
 
 
 def water(frame):
+    """Harbour water. Bright swell: three pixel light dashes with a shade pixel under them (light from the top left).
+    Deep: a few faint wave dashes only, so a whole sea of it is calm instead of speckled (envart 2026-12-01)."""
     base = ("a2", "a3", "a4")[frame % 3]
-    t = Tile(base)
     hi = ("a1", "a2", "a3")[frame % 3]
-    for x in range(T):
-        for y in range(T):
-            if (x + 2 * y + frame * 3) % 11 == 0 and h(x, y, 9) % 3 == 0:
-                t.px(x, y, hi)
+    t = Tile(base)
+    if frame % 3 == 1:
+        for y, x0, n in ((3, 1, 3), (9, 8, 3), (12, 2, 3)):
+            for dx in range(n):
+                t.px((x0 + dx) % 16, y, "a2")
+    else:
+        for y, x0 in ((3, 2), (10, 9)):
+            for dx in range(3):
+                t.px((x0 + dx) % 16, y, hi)
+            if frame % 3 == 0:
+                t.px(x0 + 2, y + 1, "a3")
     return t
 
 
 def foam_water():
-    t = water(0)
+    """A wave crest that sits on bright and on deep water alike (envart 2026-12-01).
+
+    Foam lip on top, then a dither that fades from the swell blue to the deep tone, so on a bright field it reads as
+    a darker ripple and on a deep field as a lighter one. Both contrasts are half of the old solid bright block, which
+    read as a stray ice cube in the dark sea. It is also the foam line under the quay wall."""
+    t = Tile("a3")
+    for y in range(2, 9):
+        for x in range(T):
+            if (y < 5 and (x + y) % 2 == 0) or (y >= 5 and (x + y) % 4 == 0):
+                t.px(x, y, "a2")
     for x in range(T):
-        t.px(x, 0, "foam")
         if x % 3 != 0:
+            t.px(x, 0, "foam")
+        if x % 6 == 1:
             t.px(x, 1, "foam")
     return t
 
 
+def water_shelf():
+    """The step from the bright shallows to the deep sea (envart 2026-12-01): swell blue on top, a two row dither into
+    the deep tone, then deep with faint dashes, so the seam between the two fields is a gradient, not a hard line."""
+    t = Tile("a2")
+    for y in range(T):
+        for x in range(T):
+            if y < 5:
+                deep = False
+            elif y < 7:
+                deep = (x + y) % 4 == 0
+            elif y < 9:
+                deep = (x + y) % 2 == 0
+            elif y < 11:
+                deep = (x + y) % 4 != 0
+            else:
+                deep = True
+            if deep:
+                t.px(x, y, "a3")
+    for x0 in (2, 9):
+        for dx in range(3):
+            t.px((x0 + dx) % 16, 2, "a1")
+    for x0 in (4, 11):
+        for dx in range(3):
+            t.px((x0 + dx) % 16, 13, "a2")
+    return t
+
+
 def plank(dark):
-    t = Tile("t1" if not dark else "t2")
+    """Pier boards: a seam top and bottom, staggered grain dashes, nail heads in the corners (envart 2026-12-01)."""
+    base = "t2" if dark else "t1"
+    t = Tile(base)
     t.hline(0, 15, 0, "t3")
     t.hline(0, 15, 15, "t3")
-    for x in (2, 9):
-        t.px(x, 3, "t3")
-        t.px(x + 4, 11, "t3")
-    t.vline(0, 0, 15, "t3")
-    t.vline(15, 0, 15, "t3")
+    for x, y, n in ((3, 4, 4), (9, 8, 5), (1, 11, 3)):
+        for dx in range(n):
+            t.px(x + dx, y, "t3" if dark else "t2")
+    for x, y in ((1, 2), (14, 2), (1, 13), (14, 13)):
+        t.px(x, y, "t3")
     return t
 
 
@@ -387,11 +458,14 @@ def bollard():
 
 
 def step(n):
+    """Landing steps: one continuous run across the three tiles, a bright tread lip and a shade row (envart 2026-12-01)."""
     c = ("ac", "ac2", "t3")[n]
     t = Tile("s3")
-    t.rect(0, 2, 15, 13, "ink")
-    t.rect(0, 3, 15, 12, c)
-    t.hline(0, 15, 3, "glow" if n == 0 else c)
+    t.rect(0, 1, 15, 14, "ink")
+    t.rect(0, 2, 15, 13, c)
+    t.hline(0, 15, 2, ("glow", "ac", "t2")[n])
+    if n < 2:
+        t.hline(0, 15, 12, "ink")
     return t
 
 
@@ -462,12 +536,16 @@ def barrel():
 
 
 def container(side):
-    t = Tile("rb2")
+    """Shipping container: top light edge, ribs, a shade row under them (envart 2026-12-01)."""
+    blue = side != 1
+    base, rib, hi = ("rb2", "rb3", "rb1") if blue else ("g2", "g3", "g1")
+    t = Tile(base)
     t.rect(0, 1, 15, 14, "ink")
-    t.rect(0, 2, 15, 13, "rb2" if side != 1 else "g2")
-    for x in range(1 + side, 16, 3):
-        t.vline(x, 3, 12, "rb3" if side != 1 else "g3")
-    t.hline(0, 15, 2, "rb1" if side != 1 else "g1")
+    t.rect(0, 2, 15, 12, base)
+    t.hline(0, 15, 13, rib)
+    for x in range(1 + side, 15, 3):
+        t.vline(x, 4, 11, rib)
+    t.hline(0, 15, 2, hi)
     return t
 
 
@@ -514,12 +592,14 @@ def tree(var):
             if dx * dx / 55.0 + dy * dy / 33.0 <= 1.0:
                 t.px(x, y, "g2")
             if dx * dx / 45.0 + dy * dy / 24.0 <= 1.0 and (x + y) % 5 != 0:
-                t.px(x, y, "g1" if (x + y * 2 + var) % 4 else "g2")
+                # envart 2026-12-01: lit from the top left, so the highlight leaves clump on the upper left half
+                lit = (dx + dy) < 1 and (x + y * 2 + var) % 3 == 0
+                t.px(x, y, "g1" if lit else "g2")
     for y in range(0, 13):
         for x in range(16):
             dx, dy = x - cx, y - 6
             d = dx * dx / 55.0 + dy * dy / 33.0
-            if 0.82 <= d <= 1.0:
+            if 0.82 <= d <= 1.0 and (dx + dy) >= -2:
                 t.px(x, y, "g3")
     return t
 
@@ -538,27 +618,32 @@ def centrepiece():
 
 
 def hull(kind):
-    t = water(0)
-    t.rect(0, 2, 15, 12, "ink")
-    t.rect(0, 3, 15, 11, "rb3")
-    t.hline(0, 15, 3, "rb2")
-    t.rect(0, 9, 15, 11, "ra3")
-    t.hline(0, 15, 8, "ink")
+    """The hull side. Row 0 is the gunwale that meets the deck tile above it, so deck and hull are one body with no
+    water gap between them (the old tile started its hull at row 2, which split every ship). The water behind is the
+    deep tone, so the strip under the keel reads as the hull's shadow in shallow and deep water alike."""
+    t = water(1)
+    t.rect(0, 0, 15, 12, "ink")
+    t.rect(0, 1, 15, 11, "rb3")
+    t.hline(0, 15, 1, "rb2")
+    t.rect(0, 8, 15, 11, "ra3")
+    t.hline(0, 15, 7, "ink")
     for x in range(2, 15, 4):
-        t.px(x, 6, "glow2")
+        t.px(x, 4, "glow2")
     t.hline(0, 15, 13, "foam")
     return t
 
 
 def bow():
-    t = water(0)
-    for y in range(2, 13):
-        w = 15 - max(0, (y - 5)) * 2 if y > 5 else 15
-        w = max(5, 15 - (abs(y - 6)) * 2)
+    """The stem: full width at the gunwale (row 0 meets the deck), then the keel line rakes back to the point."""
+    t = water(1)
+    for y in range(0, 13):
+        w = 15 if y <= 2 else max(4, 15 - int((y - 2) * 1.3))
         t.rect(0, y, w, y, "ink")
-        if y > 2 and y < 12:
-            t.rect(0, y, max(0, w - 1), y, "rb3")
-    t.hline(0, 12, 13, "foam")
+        if 1 <= y <= 11:
+            t.rect(0, y, max(0, w - 1), y, "rb3" if y < 8 else "ra3")
+    t.hline(0, 14, 1, "rb2")
+    t.hline(0, max(0, 15 - int(5 * 1.3)), 7, "ink")
+    t.hline(0, 11, 13, "foam")
     return t
 
 
@@ -587,11 +672,14 @@ def cabin():
 
 
 def mast():
-    t = water(2)
-    t.rect(7, 0, 8, 15, "ink")
+    """A mast and yard on bright water (it was on black, which read as a hole in the sea)."""
+    t = water(0)
+    t.rect(6, 0, 9, 15, "ink")
     t.vline(7, 0, 15, "t1")
-    t.rect(3, 4, 12, 5, "ink")
-    t.hline(4, 11, 4, "t1")
+    t.vline(8, 0, 15, "t3")
+    t.rect(2, 4, 13, 6, "ink")
+    t.hline(3, 12, 4, "t1")
+    t.hline(3, 12, 5, "t3")
     return t
 
 
@@ -741,6 +829,7 @@ def table():
     add("U", "crane_hook", crane_hook, False, False, False, "above")
     add("K", "crane_base", crane_base, True, False)
     add("Λ", "lighthouse_gallery", lighthouse_gallery, True, False)
+    add("y", "water_shelf", water_shelf, True, False)
     return g
 
 

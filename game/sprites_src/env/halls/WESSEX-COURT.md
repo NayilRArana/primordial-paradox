@@ -51,8 +51,8 @@ The sheet spends 14 of the 25 colours a screen may carry (spec 13).
 | 7 | `7` | `lawn_2` | ground | no | `moss_1` `moss_2` `moss_3` |
 | 8 | `8` | `lawn_0` | ground | no | `moss_1` `moss_2` `moss_3` |
 | 9 | `9` | `lawn_1` | ground | no | `moss_1` `moss_2` `moss_3` |
-| 10 | `a` | `roof_0` | ground | yes | `grey_3` `sea_1` |
-| 11 | `b` | `roof_1` | ground | yes | `grey_3` `sea_1` |
+| 10 | `a` | `roof_0` | ground | yes | `grey_3` `grey_4` `sea_1` |
+| 11 | `b` | `roof_1` | ground | yes | `grey_3` `grey_4` `sea_1` |
 | 12 | `c` | `bin_store_0` | ground | yes | `grey_3` `grey_4` `sea_1` |
 | 13 | `d` | `bin_0` | ground | yes | `grey_4` `moss_1` `moss_2` |
 | 14 | `e` | `tree_1` | above | yes | `moss_2` `moss_3` `stone_2` |
@@ -73,8 +73,8 @@ The sheet spends 14 of the 25 colours a screen may carry (spec 13).
 | 29 | `t` | `lamp_0` | above | yes | `grey_5` `moss_2` `paper` |
 | 30 | `u` | `tree_0` | above | yes | `moss_2` `moss_3` `stone_2` |
 | 31 | `v` | `bay_line_0` | ground | no | `grey_3` `grey_4` `paper` |
-| 32 | `w` | `tarmac_2` | ground | no | `grey_3` `grey_4` `sea_1` |
-| 33 | `x` | `tarmac_1` | ground | no | `grey_3` `grey_4` `sea_1` |
+| 32 | `w` | `tarmac_2` | ground | no | `grey_3` `grey_4` |
+| 33 | `x` | `tarmac_1` | ground | no | `grey_3` `grey_4` |
 | 34 | `y` | `tarmac_0` | ground | no | `grey_3` `grey_4` `sea_1` |
 | 35 | `z` | `bay_divider_0` | ground | no | `grey_3` `grey_4` `paper` |
 | 36 | `A` | `gate_post_0` | ground | yes | `blood_4` `grey_3` `paper` |

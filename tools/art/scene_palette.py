@@ -888,10 +888,10 @@ def cast_profiles(root: str, names, index_of):
         fw, fh = meta["frame_w"], meta["frame_h"]
         for frame in range(max(1, image.width // fw)):
             ox = frame * fw
-            for ty in range(0, fh, 16):
+            for ty in range(0, fh, 8):  # 2026-12-01: the walking cast is 8x8 sprites (CHAR-ART-4COLOUR)
                 for tx in range(0, fw, SUBTILE):
                     counts = _pixel_counts(image, (ox + tx, ty, min(ox + fw, ox + tx + SUBTILE) - 1,
-                                                   min(fh, ty + 16) - 1), index_of, {})
+                                                   min(fh, ty + 8) - 1), index_of, {})
                     if counts:
                         out.append(counts)
     return out

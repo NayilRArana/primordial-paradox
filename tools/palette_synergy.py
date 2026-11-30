@@ -119,6 +119,9 @@ SPRITE_FIGURE_H = 32
 # multi-tile figure and R6 is asked per 8x8 tile, because a 24x32 figure spends more than one palette by design.
 WHOLE_FRAME_W = 16
 WHOLE_FRAME_H = 16
+# 2026-12-01 (knowledge/CHAR-ART-4COLOUR-2026-12-01.md): the walking cast is drawn as 8x8 hardware sprites, one sprite palette per 8x8
+# tile (the head tiles use the shared head row, the body tiles the hero's own row), so its R6 is per 8x8 tile like a multi-tile figure.
+WALKING_CAST = ("hadrian_ow_v2", "konrad_ow_v2", "zander_ow_v2", "percy_ow_v2", "sailor_ow_v2", "zeus_ow_walk8", "uriel_ow_v2")
 # WCAG large text contrast, already implemented in contrast_check.contrast(). An overlay has no feet, so this
 # is the floor it has to read on: its ink or its body, whichever carries the edge.
 OVERLAY_CONTRAST_MIN = 3.0
@@ -378,7 +381,7 @@ def layer_rules(grid: Grid, body: int, ink, ground: int, where: str) -> list:
 
 
 def frame_report(grid: Grid, scene, image: Image.Image, box, background: Image.Image, at,
-                 declared_layer: bool = False) -> dict:
+                 declared_layer: bool = False, split_8x8: bool = False) -> dict:
     counts = frame_pixels(image, box)
     frame_w, frame_h = box[2] - box[0], box[3] - box[1]
     if not counts:
@@ -403,7 +406,7 @@ def frame_report(grid: Grid, scene, image: Image.Image, box, background: Image.I
     ink = grid.entry(outline_rgb)
     figure = is_sprite_frame(frame_w, frame_h, declared_layer)
     layer = not figure
-    whole = is_whole_frame(figure, frame_w, frame_h)
+    whole = is_whole_frame(figure, frame_w, frame_h) and not split_8x8
 
     def verdict(candidate: int, ground_entry: int, where: str) -> list:
         """R1 and R2 for a figure, R1b for a tiled layer: the sheet's own declaration decides which."""
@@ -555,7 +558,8 @@ def analyse(root: str, scene_id: str, background_path: str, sprite_targets, at=N
                   "figure": is_sprite_frame(fw, fh, declared_layer), "frames": [],
                   "tiles": {"inked": 0, "uncovered": 0}}
         for box in frames(image, fw, fh):
-            info = frame_report(grid, scene, image, box, background, at, declared_layer)
+            info = frame_report(grid, scene, image, box, background, at, declared_layer,
+                                os.path.splitext(os.path.basename(path))[0] in WALKING_CAST)
             if info.get("skipped"):
                 continue
             if info.get("tiles"):
