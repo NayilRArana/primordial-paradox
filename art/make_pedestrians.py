@@ -6,6 +6,8 @@ import json
 import os
 import sys
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
@@ -44,18 +46,119 @@ def frames():
     return out
 
 
+# ---- per type looks (2026-12-01): frames 8 and up, in the order of tools/ped_roster.py ROSTER. Each frame has its own
+# three code palette (k ink, s skin, a cloth), so the clothes colour and a held prop tell the types apart.
+HAIRK = [r.replace("a", "k") for r in HEADS["hair"]]
+HEADS["hairk"] = HAIRK
+BODY2 = {
+ "plain": ["....aaaaaaaa....", "...aaaaaaaaaa...", "...aaaaaaaaaa...", "...aaaaaaaaaa...", "....aaaaaaaa...."],
+ "stripe": ["....aaaaaaaa....", "...kkkkkkkkkk...", "...aaaaaaaaaa...", "...kkkkkkkkkk...", "....aaaaaaaa...."],
+ "coat": ["....aaaaaaaa....", "...aaaaakaaaa...", "...aaaaakaaaa...", "...aaaaakaaaa...", "....aaaaaaaa...."],
+ "wide": ["...aaaaaaaaaa...", "..aaaaaaaaaaaa..", "..aaaaakaaaaaa..", "..aaaaaaaaaaaa..", "...aaaaaaaaaa..."],
+}
+SKIN = {"light": "#fcd8a8", "tan": "#d8a060", "deep": "#a86428", "white": "#fcfcfc"}
+BIG_HAT = ["...aaaaaaaaaa...", "..aaaaaaaaaaaa..", ".....ssssss.....", ".....skssks.....", ".....ssssss.....", "......ssss......", ".......ss.......", "................"]
+GULL = ["................", "................", "................", "......sss.......", ".....sskss......", "....kksss.......", ".....ssss.......",
+        "....sssssaa.....", "...ssssssaaa....", "..sssssssaaaa...", "..sssssssaaaaa..", "...ssssssaaa.aa.", "....sssss....a..",
+        ".....k..k.......", ".....k..k.......", "....kk.kk......."]
+
+
+def _tote(g): g.fill(13, 10, 15, 13, "k"); g.put(14, 9, "k"); g.put(14, 11, "s")
+def _bag(g): g.fill(13, 12, 14, 14, "k"); g.put(13, 13, "s")
+def _cone(g): g.fill(13, 9, 15, 9, "k"); g.fill(14, 10, 14, 11, "k"); g.put(14, 8, "s"); g.put(15, 8, "s")
+def _pint(g): g.fill(14, 10, 14, 12, "k"); g.fill(15, 10, 15, 12, "s"); g.put(15, 9, "k")
+def _board(g): g.fill(13, 9, 15, 12, "k"); g.put(14, 10, "s"); g.put(14, 11, "s")
+def _ladder(g):
+    g.fill(0, 4, 0, 15, "k"); g.fill(2, 4, 2, 15, "k")
+    for y in (6, 9, 12, 15): g.put(1, y, "k")
+def _flask(g): g.fill(14, 10, 15, 12, "k"); g.put(15, 10, "s")
+def _map(g): g.fill(13, 9, 15, 11, "s"); g.put(14, 10, "k")
+def _camera(g): g.fill(6, 9, 9, 10, "k"); g.put(7, 9, "s")
+def _paper(g): g.fill(13, 10, 15, 12, "s"); g.put(14, 11, "k"); g.put(13, 9, "k"); g.put(15, 9, "k")
+def _sash(g): g.stroke(4, 8, 11, 12, "k", 1); g.put(7, 0, "s"); g.put(9, 0, "s")
+def _detector(g): g.stroke(14, 5, 14, 14, "k", 1); g.fill(13, 14, 15, 15, "k"); g.put(14, 14, "s")
+def _guitar(g): g.fill(12, 10, 15, 13, "k"); g.put(13, 11, "s"); g.stroke(14, 6, 14, 10, "k", 1)
+def _dog(g): g.fill(11, 13, 15, 15, "k"); g.put(12, 12, "k"); g.put(15, 12, "k"); g.put(13, 14, "s")
+def _bike(g):
+    g.fill(11, 11, 15, 15, "k")
+    for p in ((12, 12), (13, 12), (14, 12), (12, 13), (14, 13), (12, 14), (13, 14), (14, 14)):
+        g.px.pop(p, None)
+    g.put(13, 13, "s")
+def _can(g): g.fill(14, 10, 14, 11, "s"); g.put(14, 12, "k")
+def _none(g): pass
+
+
+# id: (head, body, skin, cloth, prop)
+LOOKS = {
+ "ped_soton_student": ("hairk", "coat", "light", "#0000bc", _tote),
+ "ped_solent_student": ("cap", "plain", "light", "#f83800", _bag),
+ "ped_chip_shop": ("bald", "wide", "tan", "#fcfcfc", _cone),
+ "ped_landlord": ("bald", "wide", "tan", "#00a844", _pint),
+ "ped_foreman": ("hat", "stripe", "light", "#f8b800", _board),
+ "ped_ladder": ("hairk", "coat", "light", "#fc7460", _ladder),
+ "ped_saints_fan": ("cap", "stripe", "light", "#f83800", _flask),
+ "ped_pompey_fan": ("cap", "plain", "light", "#0058f8", _map),
+ "ped_cruise_tourist": ("bighat", "plain", "light", "#f8d878", _camera),
+ "ped_greggs": ("cap", "coat", "tan", "#3cbcfc", _paper),
+ "ped_warden": ("cap", "coat", "light", "#545454", _board),
+ "ped_gull_thief": ("gull", "", "white", "#bcbcbc", _none),
+ "ped_spoons": ("bald", "wide", "light", "#a81000", _pint),
+ "ped_hen_do": ("hairk", "stripe", "light", "#f878f8", _sash),
+ "ped_ferry": ("hairk", "coat", "deep", "#005800", _can),
+ "ped_wi_lady": ("hat", "plain", "light", "#b8f8b8", _paper),
+ "ped_mudlark": ("hat", "coat", "light", "#503000", _detector),
+ "ped_busker": ("hat", "wide", "light", "#7800bc", _guitar),
+ "ped_dog_walker": ("hairk", "plain", "light", "#00a800", _dog),
+ "ped_sotonian": ("cap", "plain", "light", "#3cbcfc", _can),
+ "ped_cyclist": ("cap", "stripe", "light", "#f8d800", _bike),
+ "ped_crane_op": ("hat", "wide", "tan", "#f87858", _flask),
+}
+
+
+def look_index(ped_id):
+    """The frame of ped_ow_v1 a pedestrian type is drawn with (frames 0 to 7 are the generic crowd and the dealer)."""
+    return 8 + list(LOOKS).index(ped_id)
+
+
+def type_frame(ped_id):
+    head, body, skin, cloth, prop = LOOKS[ped_id]
+    g = Grid(16, 16)
+    if head == "gull":
+        for y, row in enumerate(GULL):
+            g.text(y, row)
+    else:
+        rows = (BIG_HAT if head == "bighat" else HEADS[head]) + BODY2[body] + LEGS
+        for y, row in enumerate(rows):
+            g.text(y, row)
+        prop(g)
+    g.outline("k")
+    pal = {"k": v2.INK, "s": SKIN[skin], "a": cloth}
+    return g, pal
+
+
 def main():
     fs = frames()
     worst = max(v2.tile_audit(g)[0] for g in fs)
+    extra = [type_frame(i) for i in LOOKS]
+    worst = max([worst] + [v2.tile_audit(g)[0] for g, _ in extra])
     if worst > 3:
         raise SystemExit("an 8x8 tile carries %d codes; a sprite tile holds 3" % worst)
     sheet = v2.image_of(fs, PALETTE)
+    wide = Image.new("RGBA", (16 * (8 + len(extra)), 16), (0, 0, 0, 0))
+    wide.alpha_composite(sheet, (0, 0))
+    for n, (g, pal) in enumerate(extra):
+        wide.alpha_composite(g.to_image(pal), (16 * (8 + n), 0))
+    # frame 7 is the dealer by the bins: a brown trench coat, skin showing
+    cell = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    cell.alpha_composite(fs[7].to_image({"k": v2.INK, "s": SKIN["light"], "a": "#503000"}), (0, 0))
+    wide.paste(cell, (16 * 7, 0))
+    sheet = wide
     out = os.path.join(ROOT, "game", "sprites_src", "chars")
     sheet.save(os.path.join(out, "ped_ow_v1.png"), "PNG")
     with open(os.path.join(out, "ped_ow_v1.json"), "w", encoding="utf-8", newline="\n") as h:
-        json.dump({"name": "ped_ow_v1", "frame_w": 16, "frame_h": 16, "frames": 8, "fps": 6.0}, h, indent=2)
+        json.dump({"name": "ped_ow_v1", "frame_w": 16, "frame_h": 16, "frames": 8 + len(extra), "fps": 6.0}, h, indent=2)
         h.write("\n")
-    print("ped_ow_v1: 8 frames, worst tile %d/3 codes" % worst)
+    print("ped_ow_v1: %d frames, worst tile %d/3 codes" % (8 + len(extra), worst))
 
 
 if __name__ == "__main__":

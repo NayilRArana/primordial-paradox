@@ -4,6 +4,7 @@
   "encounters": [
     {
       "id": "tutorial_sailors",
+      "unlock_exempt": true,
       "background": "ship_deck",
       "name": "Deck Watch",
       "enemies": [
@@ -57,6 +58,7 @@
     },
     {
       "id": "deck_hound",
+      "unlock_exempt": true,
       "name": "Deck Hound",
       "enemies": [
         "deck_hound"
@@ -136,6 +138,7 @@
     },
     {
       "id": "percy",
+      "unlock_exempt": true,
       "interrupt_off": true,
       "background": "quay_town",
       "name": "Percy, Town Quay",
@@ -149,7 +152,12 @@
       "win_dialogue_spare": "quay_percy_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 2,
-      "talk_mercy": { "soften": 50, "nudge": 35, "setback": 20, "none": 35 },
+      "talk_mercy": {
+        "soften": 50,
+        "nudge": 35,
+        "setback": 20,
+        "none": 35
+      },
       "flags_on_kill": [
         "percy_killed",
         "demo_complete"
@@ -175,7 +183,12 @@
       "win_dialogue_spare": "quay_morgan_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 2,
-      "talk_mercy": { "soften": 50, "nudge": 35, "setback": 20, "none": 35 },
+      "talk_mercy": {
+        "soften": 50,
+        "nudge": 35,
+        "setback": 20,
+        "none": 35
+      },
       "flags_on_kill": [
         "morgan_killed",
         "morgan_resolved"
@@ -199,6 +212,1257 @@
           "* He ticks a box.",
           "* He sighs at your handwriting.",
           "* He checks his clipboard."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "quay_gull",
+      "background": "quay_town",
+      "name": "Gull",
+      "enemies": [
+        "gull"
+      ],
+      "seed": 202611002,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_gull",
+      "win_dialogue_kill": "gull_win_kill",
+      "win_dialogue_spare": "gull_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "talk": {
+        "card": "gull",
+        "card_home": "data/talk_cards.json, id gull",
+        "options_dialogue": "talk_gull",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Loud. I am loud. Yes.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Loud. I am loud. Yes.",
+          "Say it in chips.",
+          "You talk. I listen. Briefly."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "quay_rats",
+      "background": "quay_town",
+      "name": "Deck Rat",
+      "enemies": [
+        "deck_rat"
+      ],
+      "seed": 202611001,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_deck_rat",
+      "win_dialogue_kill": "deck_rat_win_kill",
+      "win_dialogue_spare": "deck_rat_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "talk": {
+        "card": "deck_rat",
+        "card_home": "data/talk_cards.json, id deck_rat",
+        "options_dialogue": "talk_deck_rat",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Fast talk. Empty hands.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Fast talk. Empty hands.",
+          "I am listening. Mostly.",
+          "You smell like no lunch."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "quay_knot",
+      "background": "quay_town",
+      "name": "Rope Knot",
+      "enemies": [
+        "rope_knot"
+      ],
+      "seed": 202611004,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_rope_knot",
+      "win_dialogue_kill": "rope_knot_win_kill",
+      "win_dialogue_spare": "rope_knot_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "talk": {
+        "card": "rope_knot",
+        "card_home": "data/talk_cards.json, id rope_knot",
+        "options_dialogue": "talk_rope_knot",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I am tied. That is all.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I am tied. That is all.",
+          "Say it once. I heard it.",
+          "You are not the end of me."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "quay_officer",
+      "background": "quay_town",
+      "name": "Petty Officer",
+      "enemies": [
+        "petty_officer"
+      ],
+      "seed": 202611005,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_petty_officer",
+      "win_dialogue_kill": "petty_officer_win_kill",
+      "win_dialogue_spare": "petty_officer_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "talk": {
+        "card": "petty_officer",
+        "card_home": "data/talk_cards.json, id petty_officer",
+        "options_dialogue": "talk_petty_officer",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Noted. Not approved.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Noted. Not approved.",
+          "Your handwriting, though.",
+          "Speak up. I am writing."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "quay_wave",
+      "background": "quay_town",
+      "name": "Rogue Wave",
+      "enemies": [
+        "rogue_wave"
+      ],
+      "seed": 202611006,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_rogue_wave",
+      "win_dialogue_kill": "rogue_wave_win_kill",
+      "win_dialogue_spare": "rogue_wave_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "talk": {
+        "card": "rogue_wave",
+        "card_home": "data/talk_cards.json, id rogue_wave",
+        "options_dialogue": "talk_rogue_wave",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "You stand on wood. I am below.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "You stand on wood. I am below.",
+          "The sea is patient. I am the sea.",
+          "Say less. The tide is turning."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "office_slime",
+      "unlock_exempt": true,
+      "background": "corridor",
+      "name": "Bilge Slime",
+      "enemies": [
+        "bilge_slime"
+      ],
+      "seed": 202611003,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_bilge_slime",
+      "win_dialogue_kill": "bilge_slime_win_kill",
+      "win_dialogue_spare": "bilge_slime_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "talk": {
+        "card": "bilge_slime",
+        "card_home": "data/talk_cards.json, id bilge_slime",
+        "options_dialogue": "talk_bilge_slime",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Down here. It is quiet.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Down here. It is quiet.",
+          "You came down. Why.",
+          "I do not get many words."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_soton_student",
+      "background": "quay_town",
+      "name": "Soton Student",
+      "enemies": [
+        "ped_soton_student"
+      ],
+      "seed": 202611301,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_soton_student",
+      "win_dialogue_kill": "ped_soton_student_win_kill",
+      "win_dialogue_spare": "ped_soton_student_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_soton_student",
+        "card_home": "data/talk_cards.json, id ped_soton_student",
+        "options_dialogue": "talk_ped_soton_student",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I brought my coat again",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I brought my coat again",
+          "I nap under a warm tree",
+          "My bus was late today"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_solent_student",
+      "background": "quay_town",
+      "name": "Solent Student",
+      "enemies": [
+        "ped_solent_student"
+      ],
+      "seed": 202611302,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_solent_student",
+      "win_dialogue_kill": "ped_solent_student_win_kill",
+      "win_dialogue_spare": "ped_solent_student_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_solent_student",
+        "card_home": "data/talk_cards.json, id ped_solent_student",
+        "options_dialogue": "talk_ped_solent_student",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I check weather then eat",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I check weather then eat",
+          "I queue for pasties at noon",
+          "My hobbies cost one pound"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_chip_shop",
+      "background": "quay_town",
+      "name": "Chip Shop Owner",
+      "enemies": [
+        "ped_chip_shop"
+      ],
+      "seed": 202611303,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_chip_shop",
+      "win_dialogue_kill": "ped_chip_shop_win_kill",
+      "win_dialogue_spare": "ped_chip_shop_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_chip_shop",
+        "card_home": "data/talk_cards.json, id ped_chip_shop",
+        "options_dialogue": "talk_ped_chip_shop",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I heard that near counter.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I heard that near counter.",
+          "My radio hums through lunch.",
+          "I salt while clouds gather."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_landlord",
+      "background": "quay_town",
+      "name": "Pub Landlord",
+      "enemies": [
+        "ped_landlord"
+      ],
+      "seed": 202611304,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_landlord",
+      "win_dialogue_kill": "ped_landlord_win_kill",
+      "win_dialogue_spare": "ped_landlord_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_landlord",
+        "card_home": "data/talk_cards.json, id ped_landlord",
+        "options_dialogue": "talk_ped_landlord",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Rain today, I brought tea",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Rain today, I brought tea",
+          "I refill pints, one moment",
+          "I say toilet is for all"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_foreman",
+      "background": "quay_town",
+      "name": "Crew Foreman",
+      "enemies": [
+        "ped_foreman"
+      ],
+      "seed": 202611305,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_foreman",
+      "win_dialogue_kill": "ped_foreman_win_kill",
+      "win_dialogue_spare": "ped_foreman_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_foreman",
+        "card_home": "data/talk_cards.json, id ped_foreman",
+        "options_dialogue": "talk_ped_foreman",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Oh, rain delays my pour",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Oh, rain delays my pour",
+          "I check my level twice",
+          "My tea fixes my morning"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_ladder",
+      "background": "quay_town",
+      "name": "Man on Ladder",
+      "enemies": [
+        "ped_ladder"
+      ],
+      "seed": 202611306,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_ladder",
+      "win_dialogue_kill": "ped_ladder_win_kill",
+      "win_dialogue_spare": "ped_ladder_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_ladder",
+        "card_home": "data/talk_cards.json, id ped_ladder",
+        "options_dialogue": "talk_ped_ladder",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I am in position for now",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I am in position for now",
+          "My spirit level says wait",
+          "One minute please, I measure"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_saints_fan",
+      "background": "quay_town",
+      "name": "Saints Pensioner",
+      "enemies": [
+        "ped_saints_fan"
+      ],
+      "seed": 202611307,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_saints_fan",
+      "win_dialogue_kill": "ped_saints_fan_win_kill",
+      "win_dialogue_spare": "ped_saints_fan_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_saints_fan",
+        "card_home": "data/talk_cards.json, id ped_saints_fan",
+        "options_dialogue": "talk_ped_saints_fan",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I check the sky first",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I check the sky first",
+          "I share my chips gladly",
+          "I queue for pie at six"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_pompey_fan",
+      "background": "quay_town",
+      "name": "Lost Pompey Fan",
+      "enemies": [
+        "ped_pompey_fan"
+      ],
+      "seed": 202611308,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_pompey_fan",
+      "win_dialogue_kill": "ped_pompey_fan_win_kill",
+      "win_dialogue_spare": "ped_pompey_fan_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_pompey_fan",
+        "card_home": "data/talk_cards.json, id ped_pompey_fan",
+        "options_dialogue": "talk_ped_pompey_fan",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Help, I need the ferry",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Help, I need the ferry",
+          "I took the wrong train again",
+          "I whisper, Play up Pompey"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_cruise_tourist",
+      "background": "quay_town",
+      "name": "Cruise Tourist",
+      "enemies": [
+        "ped_cruise_tourist"
+      ],
+      "seed": 202611309,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_cruise_tourist",
+      "win_dialogue_kill": "ped_cruise_tourist_win_kill",
+      "win_dialogue_spare": "ped_cruise_tourist_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_cruise_tourist",
+        "card_home": "data/talk_cards.json, id ped_cruise_tourist",
+        "options_dialogue": "talk_ped_cruise_tourist",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I have two hours ashore now.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I have two hours ashore now.",
+          "My lanyard swings as I walk.",
+          "Queen Mary looms past my hat"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_greggs",
+      "background": "quay_town",
+      "name": "Greggs Veteran",
+      "enemies": [
+        "ped_greggs"
+      ],
+      "seed": 202611310,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_greggs",
+      "win_dialogue_kill": "ped_greggs_win_kill",
+      "win_dialogue_spare": "ped_greggs_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_greggs",
+        "card_home": "data/talk_cards.json, id ped_greggs",
+        "options_dialogue": "talk_ped_greggs",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Rain means I queue inside",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Rain means I queue inside",
+          "I know stock by heart",
+          "I note vegan rolls exist"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_warden",
+      "background": "quay_town",
+      "name": "Parking Warden",
+      "enemies": [
+        "ped_warden"
+      ],
+      "seed": 202611311,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_warden",
+      "win_dialogue_kill": "ped_warden_win_kill",
+      "win_dialogue_spare": "ped_warden_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_warden",
+        "card_home": "data/talk_cards.json, id ped_warden",
+        "options_dialogue": "talk_ped_warden",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "'I checked the bays at dawn'",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "'I checked the bays at dawn'",
+          "'I note rain, then move on'",
+          "'I chalk tyres, no hard"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_gull_thief",
+      "background": "quay_town",
+      "name": "Chip Thief Gull",
+      "enemies": [
+        "ped_gull_thief"
+      ],
+      "seed": 202611312,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_gull_thief",
+      "win_dialogue_kill": "ped_gull_thief_win_kill",
+      "win_dialogue_spare": "ped_gull_thief_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_gull_thief",
+        "card_home": "data/talk_cards.json, id ped_gull_thief",
+        "options_dialogue": "talk_ped_gull_thief",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I patrol the quay for lunch.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I patrol the quay for lunch.",
+          "Gulls gossip, I just listen.",
+          "I count crumbs, never coins."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_spoons",
+      "background": "quay_town",
+      "name": "Spoons Regular",
+      "enemies": [
+        "ped_spoons"
+      ],
+      "seed": 202611313,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_spoons",
+      "win_dialogue_kill": "ped_spoons_win_kill",
+      "win_dialogue_spare": "ped_spoons_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_spoons",
+        "card_home": "data/talk_cards.json, id ped_spoons",
+        "options_dialogue": "talk_ped_spoons",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Rain outside, I still came",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Rain outside, I still came",
+          "I like my window table daily",
+          "I saved chips for that gull"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_hen_do",
+      "background": "quay_town",
+      "name": "Hen Do",
+      "enemies": [
+        "ped_hen_do"
+      ],
+      "seed": 202611314,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_hen_do",
+      "win_dialogue_kill": "ped_hen_do_win_kill",
+      "win_dialogue_spare": "ped_hen_do_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_hen_do",
+        "card_home": "data/talk_cards.json, id ped_hen_do",
+        "options_dialogue": "talk_ped_hen_do",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I wear one L plate!",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I wear one L plate!",
+          "I share my chips gladly!",
+          "I smile at big crowds!"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_ferry",
+      "background": "quay_town",
+      "name": "Ferry Commuter",
+      "enemies": [
+        "ped_ferry"
+      ],
+      "seed": 202611315,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_ferry",
+      "win_dialogue_kill": "ped_ferry_win_kill",
+      "win_dialogue_spare": "ped_ferry_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_ferry",
+        "card_home": "data/talk_cards.json, id ped_ferry",
+        "options_dialogue": "talk_ped_ferry",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I watch boats from here",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I watch boats from here",
+          "I sip coffee on deck",
+          "I queue like everyone else"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_wi_lady",
+      "background": "quay_town",
+      "name": "WI Lady",
+      "enemies": [
+        "ped_wi_lady"
+      ],
+      "seed": 202611316,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_wi_lady",
+      "win_dialogue_kill": "ped_wi_lady_win_kill",
+      "win_dialogue_spare": "ped_wi_lady_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_wi_lady",
+        "card_home": "data/talk_cards.json, id ped_wi_lady",
+        "options_dialogue": "talk_ped_wi_lady",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I like rain at fairs",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I like rain at fairs",
+          "I note the weather",
+          "I smell flowers in hall"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_mudlark",
+      "background": "quay_town",
+      "name": "Mudlarker",
+      "enemies": [
+        "ped_mudlark"
+      ],
+      "seed": 202611317,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_mudlark",
+      "win_dialogue_kill": "ped_mudlark_win_kill",
+      "win_dialogue_spare": "ped_mudlark_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_mudlark",
+        "card_home": "data/talk_cards.json, id ped_mudlark",
+        "options_dialogue": "talk_ped_mudlark",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I hear it beep again",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I hear it beep again",
+          "I walk till tide turns",
+          "My coil sweeps slow and low"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_busker",
+      "background": "quay_town",
+      "name": "Bargate Busker",
+      "enemies": [
+        "ped_busker"
+      ],
+      "seed": 202611318,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_busker",
+      "win_dialogue_kill": "ped_busker_win_kill",
+      "win_dialogue_spare": "ped_busker_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_busker",
+        "card_home": "data/talk_cards.json, id ped_busker",
+        "options_dialogue": "talk_ped_busker",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I play by the Bargate",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I play by the Bargate",
+          "My guitar needs new strings",
+          "I count gulls at noon"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_dog_walker",
+      "background": "quay_town",
+      "name": "Dog Walker",
+      "enemies": [
+        "ped_dog_walker"
+      ],
+      "seed": 202611319,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_dog_walker",
+      "win_dialogue_kill": "ped_dog_walker_win_kill",
+      "win_dialogue_spare": "ped_dog_walker_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_dog_walker",
+        "card_home": "data/talk_cards.json, id ped_dog_walker",
+        "options_dialogue": "talk_ped_dog_walker",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "'Puddles? We splash home.'",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "'Puddles? We splash home.'",
+          "'Sniff sniff. We read mail.'",
+          "'Lead on. I bring bags.'"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_sotonian",
+      "background": "quay_town",
+      "name": "Local Sotonian",
+      "enemies": [
+        "ped_sotonian"
+      ],
+      "seed": 202611320,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_sotonian",
+      "win_dialogue_kill": "ped_sotonian_win_kill",
+      "win_dialogue_spare": "ped_sotonian_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_sotonian",
+        "card_home": "data/talk_cards.json, id ped_sotonian",
+        "options_dialogue": "talk_ped_sotonian",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Alright mush, I know all",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Alright mush, I know all",
+          "I have it sorted, mush",
+          "Proper job, I say mush"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_cyclist",
+      "background": "quay_town",
+      "name": "Itchen Cyclist",
+      "enemies": [
+        "ped_cyclist"
+      ],
+      "seed": 202611321,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_cyclist",
+      "win_dialogue_kill": "ped_cyclist_win_kill",
+      "win_dialogue_spare": "ped_cyclist_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_cyclist",
+        "card_home": "data/talk_cards.json, id ped_cyclist",
+        "options_dialogue": "talk_ped_cyclist",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I ride the bridge at dawn.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I ride the bridge at dawn.",
+          "I check weather then ride.",
+          "I wave at cyclists daily."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "walk_crane_op",
+      "background": "quay_town",
+      "name": "Crane Operator",
+      "enemies": [
+        "ped_crane_op"
+      ],
+      "seed": 202611322,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_ped_crane_op",
+      "win_dialogue_kill": "ped_crane_op_win_kill",
+      "win_dialogue_spare": "ped_crane_op_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "ped_crane_op",
+        "card_home": "data/talk_cards.json, id ped_crane_op",
+        "options_dialogue": "talk_ped_crane_op",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I see three boats drifting",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I see three boats drifting",
+          "I count clouds by lunch",
+          "I watch rain hit the dock"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_pcso",
+      "background": "quay_town",
+      "name": "PCSO",
+      "enemies": [
+        "police_pcso"
+      ],
+      "seed": 202612011,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_pcso",
+      "win_dialogue_kill": "police_pcso_win_kill",
+      "win_dialogue_spare": "police_pcso_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_pcso",
+        "card_home": "data/talk_cards.json, id police_pcso",
+        "options_dialogue": "talk_police_pcso",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Weather remains as",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Weather remains as",
+          "I logged that on Tuesday.",
+          "I see paperwork pending."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_constable",
+      "background": "quay_town",
+      "name": "Constable",
+      "enemies": [
+        "police_constable"
+      ],
+      "seed": 202612012,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_constable",
+      "win_dialogue_kill": "police_constable_win_kill",
+      "win_dialogue_spare": "police_constable_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_constable",
+        "card_home": "data/talk_cards.json, id police_constable",
+        "options_dialogue": "talk_police_constable",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Come with me, please.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Come with me, please.",
+          "Notebook updated. Walk on.",
+          "Nothing to add. Move."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_dog_unit",
+      "background": "quay_town",
+      "name": "Dog Unit",
+      "enemies": [
+        "police_dog_unit"
+      ],
+      "seed": 202612013,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_dog_unit",
+      "win_dialogue_kill": "police_dog_unit_win_kill",
+      "win_dialogue_spare": "police_dog_unit_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_dog_unit",
+        "card_home": "data/talk_cards.json, id police_dog_unit",
+        "options_dialogue": "talk_police_dog_unit",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I patrol the old dockside.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I patrol the old dockside.",
+          "We walk this route daily.",
+          "He pulls. I keep walking."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_armed",
+      "background": "quay_town",
+      "name": "Armed Response",
+      "enemies": [
+        "police_armed"
+      ],
+      "seed": 202612014,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_armed",
+      "win_dialogue_kill": "police_armed_win_kill",
+      "win_dialogue_spare": "police_armed_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_armed",
+        "card_home": "data/talk_cards.json, id police_armed",
+        "options_dialogue": "talk_police_armed",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Hm. Go on then.",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Hm. Go on then.",
+          "Hm. Go on then.",
+          "Hm. Go on then."
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_riot",
+      "background": "quay_town",
+      "name": "Riot Squad",
+      "enemies": [
+        "police_riot"
+      ],
+      "seed": 202612015,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_riot",
+      "win_dialogue_kill": "police_riot_win_kill",
+      "win_dialogue_spare": "police_riot_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [],
+      "flags_on_spare": [],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_riot",
+        "card_home": "data/talk_cards.json, id police_riot",
+        "options_dialogue": "talk_police_riot",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I stand here in rain",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I stand here in rain",
+          "I hold this shield steady",
+          "I hear the helicopter above"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_inspector",
+      "background": "quay_town",
+      "name": "Detective Inspector",
+      "enemies": [
+        "police_inspector"
+      ],
+      "seed": 202612016,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_inspector",
+      "win_dialogue_kill": "police_inspector_win_kill",
+      "win_dialogue_spare": "police_inspector_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "police_inspector_done"
+      ],
+      "flags_on_spare": [
+        "police_inspector_done"
+      ],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_inspector",
+        "card_home": "data/talk_cards.json, id police_inspector",
+        "options_dialogue": "talk_police_inspector",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I have a few questions",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I have a few questions",
+          "I am simply observing you",
+          "I note that for the file"
         ],
         "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
       }

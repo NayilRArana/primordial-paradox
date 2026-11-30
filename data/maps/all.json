@@ -106,6 +106,14 @@
           "facing": "left",
           "kind": "sailor",
           "dialogue": "talk_navy_sailor"
+        },
+        {
+          "id": "save_star_deck",
+          "x": 16,
+          "y": 3,
+          "facing": "down",
+          "kind": "save_point",
+          "dialogue": "save_point_ask"
         }
       ],
       "triggers": [
@@ -634,7 +642,8 @@
           "id": "quay_bridge_wind",
           "once": false,
           "condition": "!morgan_resolved",
-          "touch": true
+          "touch": true,
+          "calm": "off"
         },
         {
           "x": 23,
@@ -643,7 +652,8 @@
           "id": "quay_bridge_wind",
           "once": false,
           "condition": "!morgan_resolved",
-          "touch": true
+          "touch": true,
+          "calm": "off"
         },
         {
           "x": 24,
@@ -652,7 +662,8 @@
           "id": "quay_bridge_wind",
           "once": false,
           "condition": "!morgan_resolved",
-          "touch": true
+          "touch": true,
+          "calm": "off"
         },
         {
           "x": 23,
@@ -669,6 +680,157 @@
           "id": "quay_rest_tower",
           "once": false,
           "condition": ""
+        },
+        {
+          "x": 24,
+          "y": 9,
+          "kind": "marker",
+          "id": "quay_gull",
+          "once": true,
+          "condition": "",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 22,
+          "y": 33,
+          "kind": "marker",
+          "id": "quay_rats",
+          "once": true,
+          "condition": "!kill_quay_rats",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 23,
+          "y": 33,
+          "kind": "marker",
+          "id": "quay_rats",
+          "once": true,
+          "condition": "!kill_quay_rats",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 24,
+          "y": 33,
+          "kind": "marker",
+          "id": "quay_rats",
+          "once": true,
+          "condition": "!kill_quay_rats",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 24,
+          "y": 21,
+          "kind": "marker",
+          "id": "quay_knot",
+          "once": true,
+          "condition": "",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 25,
+          "y": 30,
+          "kind": "marker",
+          "id": "quay_officer",
+          "once": true,
+          "condition": "",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 27,
+          "y": 31,
+          "kind": "marker",
+          "id": "quay_wave",
+          "once": true,
+          "condition": "",
+          "marker_kind": "wild"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 36,
+          "y": 9,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 8,
+          "y": 18,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 34,
+          "y": 18,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 14,
+          "y": 20,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 30,
+          "y": 20,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 10,
+          "y": 29,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
+        },
+        {
+          "x": 20,
+          "y": 17,
+          "kind": "marker",
+          "id": "walk_soton_student",
+          "once": false,
+          "condition": "",
+          "marker_kind": "pedestrian",
+          "calm": "only",
+          "look": 8
         }
       ],
       "actors": [
@@ -681,7 +843,8 @@
           "dialogue": "quay_morgan_thanks",
           "scene": "quay_morgan_encounter",
           "done_flag": "morgan_spared",
-          "gone_flag": "morgan_killed"
+          "gone_flag": "morgan_killed",
+          "calm_hide": true
         },
         {
           "id": "percy",
@@ -692,7 +855,8 @@
           "dialogue": "quay_percy_after_spare",
           "scene": "quay_percy_encounter",
           "done_flag": "percy_spared",
-          "gone_flag": "percy_killed"
+          "gone_flag": "percy_killed",
+          "calm_hide": true
         },
         {
           "id": "shopkeeper",
@@ -701,6 +865,32 @@
           "facing": "left",
           "kind": "sailor",
           "dialogue": "quay_shopkeeper_idle"
+        },
+        {
+          "id": "save_star_quay",
+          "x": 26,
+          "y": 5,
+          "facing": "down",
+          "kind": "save_point",
+          "dialogue": "save_point_ask"
+        },
+        {
+          "id": "save_star_bridge",
+          "x": 21,
+          "y": 29,
+          "facing": "down",
+          "kind": "save_point",
+          "dialogue": "save_point_ask"
+        },
+        {
+          "id": "bloke_bins",
+          "x": 41,
+          "y": 18,
+          "facing": "left",
+          "kind": "dealer",
+          "dialogue": "quay_bloke_idle",
+          "calm_only": true,
+          "shop": "bloke_by_the_bins"
         }
       ],
       "rails": [],
@@ -786,6 +976,15 @@
           "id": "quay_dock_office_play",
           "once": true,
           "condition": ""
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "kind": "marker",
+          "id": "office_slime",
+          "once": true,
+          "condition": "",
+          "marker_kind": "wild"
         }
       ],
       "actors": [
@@ -1298,7 +1497,37 @@
         "v": "floor",
         "w": "floor",
         "x": "floor",
-        "y": "floor"
+        "y": "floor",
+        "z": "floor",
+        "A": "wall",
+        "B": "wall",
+        "C": "wall",
+        "D": "wall",
+        "E": "floor",
+        "F": "wall",
+        "G": "wall",
+        "H": "wall",
+        "I": "wall",
+        "J": "wall",
+        "K": "wall",
+        "L": "wall",
+        "M": "wall",
+        "N": "wall",
+        "O": "wall",
+        "P": "wall",
+        "Q": "wall",
+        "R": "wall",
+        "S": "wall",
+        "T": "wall",
+        "U": "wall",
+        "V": "wall",
+        "W": "wall",
+        "X": "wall",
+        "Y": "wall",
+        "Z": "wall",
+        ".": "wall",
+        ",": "wall",
+        ":": "wall"
       },
       "tiles": [
         "01010101010102010101010101010101",
@@ -1442,7 +1671,37 @@
         "v": "floor",
         "w": "floor",
         "x": "floor",
-        "y": "floor"
+        "y": "floor",
+        "z": "floor",
+        "A": "wall",
+        "B": "wall",
+        "C": "wall",
+        "D": "wall",
+        "E": "floor",
+        "F": "wall",
+        "G": "wall",
+        "H": "wall",
+        "I": "wall",
+        "J": "wall",
+        "K": "wall",
+        "L": "wall",
+        "M": "wall",
+        "N": "wall",
+        "O": "wall",
+        "P": "wall",
+        "Q": "wall",
+        "R": "wall",
+        "S": "wall",
+        "T": "wall",
+        "U": "wall",
+        "V": "wall",
+        "W": "wall",
+        "X": "wall",
+        "Y": "wall",
+        "Z": "wall",
+        ".": "wall",
+        ",": "wall",
+        ":": "wall"
       },
       "tiles": [
         "01010101010101010101010101010101",
@@ -1452,22 +1711,22 @@
         "0u788ffffffffffffffffffffff899e1",
         "19978kgkgkikikljjkgklkgklkl77790",
         "06555566666d566556o5666665655551",
-        "19u998t887898879988988789t897e80",
-        "0yxxxwxxyxxxxxwwwwxyxxwxwxwxywx1",
-        "1vyyvywvyxvyxvyxvwwvwxvxyvyxvyw0",
-        "0wyxwyxxywwwwxxyxxxyyxxyywxwxwx1",
-        "1xxxxwyyxxywwxyxwyxxwwywwywwwxy0",
-        "0ywyyxyywwxyxxywxyxwywwxwwwxwwx1",
-        "1vwxvyxvywvyyvyxvwwvxyvywvwxvxx0",
+        "19u998t887898866658988789t897e80",
+        "0566D666566C66EE6665C66666665661",
+        "1wyyyywyyxxyxxyxxwwywxyxywyxwyw0",
+        "5Ayxwyxxywwwwxxyxxxyyxxyywxwxwx1",
+        "5Bxxxwyyxxywwxyxwyxxwwywwywwwxy0",
+        "5Bwyyxyywwxyxxywxyxwywwxwwwxwwx1",
+        "6Awxxyxxywxyyxyxxwwyxywywywxxxx0",
         "0xwxxwwywywwxwwxwwwxwyyxxxywwwy1",
-        "1yxwxxwxxyxxyxwywxxyywxyywyxyxy0",
-        "56666665566655565666666666556551",
-        "65566665655666666656666655566650",
-        "077u789789998877988877e778998771",
-        "1999979797u798797887798977977780",
-        "0877788797997987799978787889e871",
-        "187989d897988998u879799979787780",
-        "09777987879899988987899889998981",
+        "1zXYzLMzxyzRSzFGzLMzXYzyyzRSzLM0",
+        "0zZ.zNOzywzTUzHIzNOzZ.zwwzTUzNO1",
+        "1z,:zPQzwyzVWzJKzPQz,:zwyzVWzPQ0",
+        "06666566566655666555666665665661",
+        "199e979797879879788779u977977780",
+        "0877788797e979877999787878898871",
+        "187989d897988998987979997978u780",
+        "0977798787989998e987899889998981",
         "10101010101010101010101010101010"
       ],
       "collision": [
@@ -1479,21 +1738,21 @@
         "10000111111111100111111111100001",
         "10000000000100000010000000000001",
         "10100010000000000000000001000101",
+        "10001000000100000000100000000001",
         "10000000000000000000000000000001",
+        "01000000000000000000000000000001",
+        "01000000000000000000000000000001",
+        "01000000000000000000000000000001",
+        "01000000000000000000000000000001",
         "10000000000000000000000000000001",
+        "10110110000110110110110000110111",
+        "10110110000110110110110000110111",
+        "10110110000110110110110000110111",
         "10000000000000000000000000000001",
-        "10000000000000000000000000000001",
-        "10000000000000000000000000000001",
-        "10000000000000000000000000000001",
-        "10000000000000000000000000000001",
-        "10000000000000000000000000000001",
-        "00000000000000000000000000000001",
-        "00000000000000000000000000000001",
         "10010000000000000000001000000001",
         "10000000001000000000000000000001",
-        "10000000000000000000000000001001",
-        "10000010000000001000000000000001",
-        "10000000000000000000000000000001",
+        "10000010000000000000000000001001",
+        "10000000000000001000000000000001",
         "11111111111111111111111111111111"
       ],
       "palette_indices": [
