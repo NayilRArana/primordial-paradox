@@ -121,8 +121,8 @@ function pp_police_spawn(_world, _heat) {
     if (_heat <= 0) return;
     var _total = _c.count_by_heat[min(_heat, array_length(_c.count_by_heat) - 1)];
     var _rng = pp_rng_new(20261201 + _heat * 131 + string_length(string(_world.map.id)));
-    var _w = _world.map.width;
-    var _h = _world.map.height;
+    var _w = _world.map.w;
+    var _h = _world.map.h;
     var _placed = 0;
     var _tries = 0;
     while (_placed < _total && _tries < 400) {
