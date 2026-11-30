@@ -305,6 +305,12 @@ function pp_talk_live_state_init(_battle) {
     if (!variable_struct_exists(_battle, "live_back_hold")) _battle.live_back_hold = 0;
     if (!variable_struct_exists(_battle, "live_deferred")) _battle.live_deferred = undefined;
     if (!variable_struct_exists(_battle, "live_deferred_steps")) _battle.live_deferred_steps = 0;
+    // MERCY v2: the lines already said this fight (a repeat is refused without a try), the suggestion the Tab key is on,
+    // the tries a confused answer gave back, and the meter value the bar shows while it eases to the real one.
+    if (!variable_struct_exists(_battle, "live_said")) _battle.live_said = [];
+    if (!variable_struct_exists(_battle, "live_suggest")) _battle.live_suggest = -1;
+    if (!variable_struct_exists(_battle, "live_refunds")) _battle.live_refunds = 0;
+    if (!variable_struct_exists(_battle, "live_mercy_shown")) _battle.live_mercy_shown = -1;
     return _battle;
 }
 
@@ -360,6 +366,7 @@ function pp_talk_live_open(_battle) {
     _battle.live_back_hold = 0;
     _battle.live_note = "";
     _battle.live_note_steps = 0;
+    _battle.live_suggest = -1;
     pp_input_text_begin();
     show_debug_message("PP: talk live open, mode " + pp_talk_live_mode() + ", try "
         + string(_battle.live_tries + 1) + " of " + string(_d.tries_max) + ", will " + string(_battle.talk_mercy));
@@ -463,6 +470,9 @@ function pp_talk_live_step_entry(_battle) {
     if (is_struct(_in) && variable_struct_exists(_in, "text_del") && _in.text_del == true) {
         pp_talk_live_delete(_battle);
     }
+    if (is_struct(_in) && variable_struct_exists(_in, "text_tab") && _in.text_tab == true) {
+        pp_talk_live_suggest_next(_battle);
+    }
     if (is_struct(_in) && variable_struct_exists(_in, "text_send") && _in.text_send == true) {
         pp_talk_live_submit(_battle);
         return;
@@ -471,8 +481,10 @@ function pp_talk_live_step_entry(_battle) {
         pp_talk_live_abandon(_battle);
         return;
     }
-    if (pp_pressed("left") || pp_pressed("right") || pp_pressed("up") || pp_pressed("down")
-        || pp_repeat("up") || pp_repeat("down") || pp_repeat("left") || pp_repeat("right")) {
+    // MERCY v2: the keyboard is the primary path. The letter grid is for a controller, so arrow keys alone no longer
+    // swap the typing box for it (that swap hid the player's own text).
+    if (pp_talk_live_pad_present() && (pp_pressed("left") || pp_pressed("right") || pp_pressed("up") || pp_pressed("down")
+        || pp_repeat("up") || pp_repeat("down") || pp_repeat("left") || pp_repeat("right"))) {
         _battle.live_mode = "grid";
         _battle.live_grid = pp_talk_live_grid_index_of(_battle, "END");
         if (_battle.live_grid < 0) _battle.live_grid = 0;
@@ -669,10 +681,22 @@ function pp_talk_live_submit(_battle) {
     var _line = pp_talk_live_scrub(_battle.live_text);
     if (_line == "") {
         pp_audio_play("menu_move");
-        _battle.live_note = _d.empty_note;
-        _battle.live_note_steps = 90;
+        _battle.live_note = pp_talk_live_offline_string("empty_hint", _d.empty_note);
+        _battle.live_note_steps = 120;
         return false;
     }
+    // MERCY v2: the same words twice are refused here, before a try or a turn is spent, and the box stays open.
+    var _norm = pp_talk_normalise(_line);
+    for (var s = 0; s < array_length(_battle.live_said); s++) {
+        if (_battle.live_said[s] == _norm) {
+            pp_audio_play("menu_move");
+            _battle.live_note = pp_talk_live_offline_string("repeat", "ALREADY SAID THAT.");
+            _battle.live_note_steps = 120;
+            show_debug_message("PP: talk live repeat refused, no try spent");
+            return false;
+        }
+    }
+    array_push(_battle.live_said, _norm);
     _battle.live_text = _line;
     _battle.live_tries += 1;
     _battle.live_steps = 0;
@@ -1093,6 +1117,17 @@ function pp_talk_live_answer(_battle, _doc, _via) {
     }
     _battle.talk_delta = _battle.live_delta;
     _battle.talk_last_effect = _battle.talk_effect;
+    // MERCY v2: the meter's pop ("+10 MERCY" beside the enemy, drawn by the director), a shake for an insult, and a try
+    // given back (twice a fight) for a line the offline judge could not place at all, so a confused enemy is not a lost turn.
+    if (_battle.live_delta > 0) {
+        _battle.mercy_popup = _battle.live_delta;
+        _battle.mercy_popup_steps = 80;
+    } else if (_battle.live_delta < 0) {
+        _battle.shake = 24;
+    } else if (_answer.source == "offline" && _answer.verdict == "unmoved" && _battle.live_refunds < 2) {
+        _battle.live_tries = max(0, _battle.live_tries - 1);
+        _battle.live_refunds += 1;
+    }
 
     // The history the bridge uses for the turn number and the last reply, never the player's earlier lines
     // (spec 19 section 3). Capped, so a long fight cannot grow a request without a bound.
@@ -1148,6 +1183,13 @@ function pp_talk_live_answer(_battle, _doc, _via) {
 /// The failure a turn takes when nothing answered: the tape's own miss row, which is the same shape as a real
 /// answer so nothing downstream has to test for "no answer at all".
 function pp_talk_live_tape_miss(_battle) {
+    // MERCY lane 2026-11-28: a typed line nobody recorded (or a bridge that never answered) is judged by the offline
+    // tone rules, so typed talk still moves the meter in the shipped replay build. Root cause of "typing does nothing":
+    // the miss row is will_delta 0, and every line off the tape landed on it.
+    if (is_struct(_battle) && variable_struct_exists(_battle, "live_text") && is_string(_battle.live_text)
+        && _battle.live_text != "" && !pp_talk_live_is_persona(_battle) && !pp_talk_live_is_scene(_battle)) {
+        return pp_talk_live_offline_answer(_battle, _battle.live_text);
+    }
     var _tape = pp_talk_live_tape();
     if (is_struct(_tape) && variable_struct_exists(_tape, "miss") && is_struct(_tape.miss)) return _tape.miss;
     return {
@@ -1157,6 +1199,243 @@ function pp_talk_live_tape_miss(_battle) {
         source: "fallback",
         mood: "guarded"
     };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The offline judge (MERCY lane 2026-11-28). Rules and per enemy reaction lines are data/talk_offline.json.
+
+function pp_talk_live_offline_data() {
+    if (variable_global_exists("pp_talk_offline") && is_struct(global.pp_talk_offline)) return global.pp_talk_offline;
+    var _doc = pp_data_json("talk_offline.json");
+    var _out = { rules: { kind: [], hostile: [], calm_phrases: [], negators: ["not", "no", "never"],
+        delta: { soften: 20, nudge: 10, kind_only: 5, angry: -10 } }, reactions: {}, waiting: {}, suggestions: {}, strings: {} };
+    if (is_struct(_doc)) {
+        if (variable_struct_exists(_doc, "rules") && is_struct(_doc.rules)) {
+            var _keys = ["kind", "hostile", "calm_phrases", "negators"];
+            for (var i = 0; i < array_length(_keys); i++) {
+                if (variable_struct_exists(_doc.rules, _keys[i]) && is_array(_doc.rules[$ _keys[i]])) {
+                    _out.rules[$ _keys[i]] = _doc.rules[$ _keys[i]];
+                }
+            }
+            if (variable_struct_exists(_doc.rules, "delta") && is_struct(_doc.rules.delta)) _out.rules.delta = _doc.rules.delta;
+        }
+        if (variable_struct_exists(_doc, "reactions") && is_struct(_doc.reactions)) _out.reactions = _doc.reactions;
+        var _extra = ["waiting", "suggestions", "strings"];
+        for (var xi = 0; xi < array_length(_extra); xi++) {
+            if (variable_struct_exists(_doc, _extra[xi]) && is_struct(_doc[$ _extra[xi]])) _out[$ _extra[xi]] = _doc[$ _extra[xi]];
+        }
+    }
+    global.pp_talk_offline = _out;
+    return _out;
+}
+
+function pp_talk_live_offline_has(_list, _word) {
+    for (var i = 0; i < array_length(_list); i++) {
+        if (string(_list[i]) == _word) return true;
+    }
+    return false;
+}
+
+/// The line as lower case words: apostrophes dropped (don't is dont), every other mark a space.
+function pp_talk_live_offline_words(_line) {
+    var _s = string_lower(_line);
+    var _clean = "";
+    for (var i = 1; i <= string_length(_s); i++) {
+        var _c = string_char_at(_s, i);
+        if (_c == "'") continue;
+        var _o = ord(_c);
+        if ((_o >= 97 && _o <= 122) || (_o >= 48 && _o <= 57)) _clean += _c; else _clean += " ";
+    }
+    var _words = [];
+    var _cur = "";
+    for (var j = 1; j <= string_length(_clean) + 1; j++) {
+        var _ch = (j <= string_length(_clean)) ? string_char_at(_clean, j) : " ";
+        if (_ch == " ") {
+            if (_cur != "") { array_push(_words, _cur); _cur = ""; }
+        } else {
+            _cur += _ch;
+        }
+    }
+    return _words;
+}
+
+/// Judge one typed line without the bridge. Returns an answer shaped like the bridge's (verdict, will_delta, effect,
+/// reply, source "offline", mood), so pp_talk_live_answer applies it through the one path every answer takes.
+/// Hostile word (not negated) is angered; the card's weak topic keywords make a line relevant; unique words only, so
+/// stuffing one word earns nothing extra.
+/// One drawn string of the offline judge's data, or the default when the file does not carry it.
+function pp_talk_live_offline_string(_key, _default) {
+    var _st = pp_talk_live_offline_data().strings;
+    if (is_struct(_st) && variable_struct_exists(_st, _key) && is_string(_st[$ _key])) return _st[$ _key];
+    return _default;
+}
+
+/// The key this fight's per enemy rows are filed under: the card's id first (percy_phase2 is its own card), then the
+/// enemy id, then "default".
+function pp_talk_live_offline_key(_battle, _table) {
+    if (!is_struct(_table)) return "default";
+    if (is_struct(_battle) && variable_struct_exists(_battle, "enemy")) {
+        var _card = pp_talk_live_offline_card(_battle);
+        if (is_struct(_card) && variable_struct_exists(_card, "id") && variable_struct_exists(_table, string(_card.id))) {
+            return string(_card.id);
+        }
+        var _id = pp_talk_enemy_id(_battle);
+        if (_id != "" && variable_struct_exists(_table, _id)) return _id;
+    }
+    return "default";
+}
+
+/// The three lines this enemy likes to hear, drawn as the Tab key's ideas. Data, never invented in code.
+function pp_talk_live_suggestions(_battle) {
+    var _sg = pp_talk_live_offline_data().suggestions;
+    if (!is_struct(_sg)) return [];
+    var _key = pp_talk_live_offline_key(_battle, _sg);
+    if (variable_struct_exists(_sg, _key) && is_array(_sg[$ _key])) return _sg[$ _key];
+    return [];
+}
+
+/// Tab: put the next suggested line in the box (replacing what is there). Enter then says it, so a player with
+/// nothing to type is never stuck.
+function pp_talk_live_suggest_next(_battle) {
+    var _list = pp_talk_live_suggestions(_battle);
+    if (array_length(_list) == 0 || pp_talk_live_is_persona(_battle) || pp_talk_live_is_scene(_battle)) return false;
+    _battle.live_suggest = (_battle.live_suggest + 1) mod array_length(_list);
+    _battle.live_text = pp_talk_live_scrub(string(_list[_battle.live_suggest]));
+    pp_audio_play("menu_select");
+    return true;
+}
+
+/// What the enemy is doing while the answer is on its way. In character, per enemy; the data file's old line is the
+/// last resort.
+function pp_talk_live_wait_hint(_battle, _default) {
+    var _w = pp_talk_live_offline_data().waiting;
+    if (!is_struct(_w) || pp_talk_live_is_persona(_battle) || pp_talk_live_is_scene(_battle)) return _default;
+    var _key = pp_talk_live_offline_key(_battle, _w);
+    if (variable_struct_exists(_w, _key) && is_string(_w[$ _key])) return _w[$ _key];
+    return _default;
+}
+
+/// The card this fight's enemy talks with, found by scanning data/talk_cards.json for the encounter's card id, then the
+/// enemy id (the pp_talk_card_row index missed in the shipped build, so the judge owns this lookup).
+function pp_talk_live_offline_card(_battle) {
+    if (!variable_global_exists("pp_talk_offline_cards")) {
+        var _doc = pp_data_json("talk_cards.json");
+        global.pp_talk_offline_cards = (is_struct(_doc) && variable_struct_exists(_doc, "cards") && is_array(_doc.cards)) ? _doc.cards : [];
+    }
+    var _want = [];
+    if (is_struct(_battle) && variable_struct_exists(_battle, "encounter") && is_struct(_battle.encounter)
+        && variable_struct_exists(_battle.encounter, "talk") && is_struct(_battle.encounter.talk)
+        && variable_struct_exists(_battle.encounter.talk, "card")) array_push(_want, string(_battle.encounter.talk.card));
+    var _eid = pp_talk_enemy_id(_battle);
+    if (_eid != "") array_push(_want, _eid);
+    var _cards = global.pp_talk_offline_cards;
+    for (var w = 0; w < array_length(_want); w++) {
+        for (var c = 0; c < array_length(_cards); c++) {
+            if (is_struct(_cards[c]) && variable_struct_exists(_cards[c], "id") && string(_cards[c].id) == _want[w]) return _cards[c];
+        }
+    }
+    return undefined;
+}
+
+function pp_talk_live_offline_answer(_battle, _line) {
+    var _o = pp_talk_live_offline_data();
+    var _r = _o.rules;
+    var _words = pp_talk_live_offline_words(_line);
+    var _joined = " ";
+    for (var i = 0; i < array_length(_words); i++) _joined += _words[i] + " ";
+
+    var _weak_words = [];
+    var _card = undefined;
+    if (is_struct(_battle) && variable_struct_exists(_battle, "enemy")) _card = pp_talk_live_offline_card(_battle);
+    if (is_struct(_card) && variable_struct_exists(_card, "weak_topics") && is_array(_card.weak_topics)) {
+        for (var t = 0; t < array_length(_card.weak_topics); t++) {
+            var _topic = _card.weak_topics[t];
+            if (is_struct(_topic) && variable_struct_exists(_topic, "keywords") && is_array(_topic.keywords)) {
+                for (var k = 0; k < array_length(_topic.keywords); k++) array_push(_weak_words, string(_topic.keywords[k]));
+            }
+        }
+    }
+
+    var _kind = 0, _hostile = 0, _weak = 0;
+    var _seen = [];
+    for (var w = 0; w < array_length(_words); w++) {
+        var _word = _words[w];
+        if (pp_talk_live_offline_has(_seen, _word)) continue;
+        array_push(_seen, _word);
+        var _negated = false;
+        for (var b = max(0, w - 2); b < w; b++) {
+            if (pp_talk_live_offline_has(_r.negators, _words[b])) _negated = true;
+        }
+        if (pp_talk_live_offline_has(_r.hostile, _word)) {
+            if (_negated) _kind += 1; else _hostile += 1;
+        } else if (pp_talk_live_offline_has(_r.kind, _word)) {
+            if (!_negated) _kind += 1;
+        }
+        for (var q = 0; q < array_length(_weak_words); q++) {
+            var _kw = string_lower(_weak_words[q]);
+            if (_kw == _word || (string_length(_kw) >= 4 && string_pos(_kw, _word) == 1)) { _weak += 1; break; }
+        }
+    }
+    // Weak topic phrases of more than one word (way out, no riddles) match on the joined line.
+    for (var p = 0; p < array_length(_weak_words); p++) {
+        var _ph = string_lower(_weak_words[p]);
+        if (string_pos(" ", _ph) > 0 && string_pos(" " + _ph + " ", _joined) > 0) _weak += 1;
+    }
+    var _calm = false;
+    for (var c = 0; c < array_length(_r.calm_phrases); c++) {
+        if (string_pos(" " + string(_r.calm_phrases[c]) + " ", _joined) > 0) { _calm = true; break; }
+    }
+    if (string_pos("'", _line) > 0) {
+        // the apostrophe form of a calm phrase (lets stay calm) is stored without it
+        for (var c2 = 0; c2 < array_length(_r.calm_phrases); c2++) {
+            if (string_pos(string(_r.calm_phrases[c2]), _joined) > 0) { _calm = true; break; }
+        }
+    }
+
+    var _tier = "flat";
+    var _delta = 0;
+    var _verdict = "unmoved";
+    var _effect = "none";
+    var _mood = "guarded";
+    if (_hostile > 0) {
+        _tier = "angry"; _delta = _r.delta.angry; _verdict = "angered"; _effect = "setback"; _mood = "angry";
+    } else if (_weak >= 1 && (_kind > 0 || _calm || _weak >= 2)) {
+        _tier = "warm"; _delta = _r.delta.soften; _verdict = "persuaded"; _effect = "soften"; _mood = "warm";
+    } else if (_weak >= 1) {
+        _tier = "nudge"; _delta = _r.delta.nudge; _verdict = "persuaded"; _effect = "nudge"; _mood = "warm";
+    } else if (_kind > 0 || _calm) {
+        _tier = "nudge"; _delta = _r.delta.kind_only; _verdict = "persuaded"; _effect = "nudge"; _mood = "warm";
+    }
+
+    var _rx = _o.reactions;
+    var _set = undefined;
+    var _rkey = pp_talk_live_offline_key(_battle, _rx);
+    if (variable_struct_exists(_rx, _rkey)) _set = _rx[$ _rkey];
+    var _reply = ["YOU ARE NOT ON", "THE LIST."];
+    if (_delta != 0 || _tier == "flat") {
+        _reply = _tier == "flat" ? ["THAT DID NOT MOVE ME."] : ["I HEARD YOU."];
+    }
+    if (is_struct(_set) && variable_struct_exists(_set, _tier) && is_array(_set[$ _tier]) && array_length(_set[$ _tier]) > 0) {
+        var _pool = _set[$ _tier];
+        _reply = [string(_pool[pp_talk_hash(string_lower(_line)) mod array_length(_pool)])];
+    }
+    // MERCY v2: the second row says what the line did, in plain words. A hostile line is told it did not help; a line
+    // that touched nothing is told where this enemy listens (the card's own first weak topic).
+    if (_tier == "angry") {
+        array_push(_reply, pp_talk_live_offline_string("hostile", "THAT DID NOT HELP."));
+    } else if (_tier == "flat") {
+        var _topic = "";
+        if (is_struct(_card) && variable_struct_exists(_card, "weak_topics") && is_array(_card.weak_topics)
+            && array_length(_card.weak_topics) > 0) {
+            var _tp = _card.weak_topics[pp_talk_hash(string_lower(_line)) mod array_length(_card.weak_topics)];
+            if (is_struct(_tp) && variable_struct_exists(_tp, "topic")) _topic = string_upper(string(_tp.topic));
+        }
+        if (_topic != "") array_push(_reply, pp_talk_cut(pp_talk_live_offline_string("confused_pre", "TRY:") + " " + _topic, 28));
+    }
+    show_debug_message("PP: talk offline card " + (is_struct(_card) ? "found" : "missing") + ", weak words " + string(array_length(_weak_words)) + ", key " + pp_talk_bake_key(_battle));
+    show_debug_message("PP: talk offline judge, tier " + _tier + ", kind " + string(_kind) + ", hostile " + string(_hostile)
+        + ", weak " + string(_weak) + ", delta " + string(_delta));
+    return { verdict: _verdict, will_delta: _delta, effect: _effect, reply: _reply, source: "offline", mood: _mood };
 }
 
 /// One answer, checked against the bridge's documented shape. Undefined means the whole answer is refused: no will
@@ -1433,17 +1712,28 @@ function pp_talk_live_draw(_battle) {
             break;
 
         case "wait":
-            pp_font_draw(pp_talk_live_dots(_battle.live_steps), _x, pp_talk_live_rows_y(), 1);
-            pp_talk_live_draw_hint(_d.hint_wait);
+            var _said = pp_talk_live_rows(_battle.live_text);
+            for (var r = 0; r < array_length(_said); r++) {
+                pp_font_draw(_said[r], _x, pp_talk_live_rows_y() + r * pp_talk_live_row_pitch(), 1);
+            }
+            pp_font_draw(pp_talk_live_dots(_battle.live_steps), _x, pp_talk_live_rows_y() + 2 * pp_talk_live_row_pitch(), 1);
+            pp_talk_live_draw_hint(pp_talk_live_wait_hint(_battle, _d.hint_wait));
             break;
     }
 
-    if (_battle.live_note != "" && _battle.live_note_steps > 0) pp_talk_live_draw_hint(_battle.live_note);
+    // In the keyboard box the note takes the prompt row (draw_keys), so it never prints over the key hints.
+    var _keys_box = (_battle.live_stage == "entry" && _battle.live_mode != "grid");
+    if (!_keys_box && _battle.live_note != "" && _battle.live_note_steps > 0) pp_talk_live_draw_hint(_battle.live_note);
 }
 
 function pp_talk_live_draw_keys(_battle) {
     var _d = pp_talk_live_data();
-    var _rows = pp_talk_live_rows(_battle.live_text);
+    // MERCY v2: the typed line is always ONE row. A line longer than the row shows ".." and its last characters, so
+    // the cursor stays visible at the end and the row below it is never printed over.
+    var _one = _battle.live_text;
+    var _fit = _d.cols - 1;
+    if (string_length(_one) > _fit) _one = ".." + string_copy(_one, string_length(_one) - (_fit - 3), _fit - 2);
+    var _rows = [_one];
     var _x = pp_talk_live_box_x();
     for (var i = 0; i < array_length(_rows); i++) {
         pp_font_draw(_rows[i], _x, pp_talk_live_rows_y() + i * pp_talk_live_row_pitch(), 1);
@@ -1461,7 +1751,26 @@ function pp_talk_live_draw_keys(_battle) {
                        _x + _col * 8 + 5, pp_talk_live_rows_y() + _row * pp_talk_live_row_pitch() + 8, false);
     }
 
-    pp_talk_live_draw_hint(_d.hint_keys);
+    // MERCY v2: say what to do (row 3) and what the keys are (row 4), so nobody has to guess.
+    var _cols = _d.cols;
+    var _prompt = pp_talk_live_offline_string("hint_typing", "TYPE, THEN ENTER");
+    if (_battle.live_note != "" && _battle.live_note_steps > 0) _prompt = _battle.live_note;
+    pp_font_draw(pp_talk_cut(_prompt, _cols - 7), _x, pp_talk_live_hint_y() - 8, 1);
+    var _count = string(string_length(_battle.live_text)) + "/" + string(_d.chars_max);
+    pp_font_draw(_count, _x + _cols * 8 - pp_font_width(_count), pp_talk_live_hint_y() - 8, 1);
+    var _n = array_length(pp_talk_live_suggestions(_battle));
+    var _tab = "";
+    if (_n > 0 && !pp_talk_live_is_persona(_battle) && !pp_talk_live_is_scene(_battle)) {
+        _tab = pp_talk_live_offline_string("idea", "TAB IDEA") + " " + string(max(1, _battle.live_suggest + 2 > _n ? 1 : _battle.live_suggest + 2)) + "/" + string(_n) + "   ";
+    }
+    pp_talk_live_draw_hint(_tab + pp_talk_live_offline_string("hint_keys2", "ESC BACK"));
+}
+
+function pp_talk_live_pad_present() {
+    for (var g = 0; g < 4; g++) {
+        if (gamepad_is_connected(g)) return true;
+    }
+    return false;
 }
 
 function pp_talk_live_draw_grid(_battle) {
@@ -1483,7 +1792,13 @@ function pp_talk_live_draw_grid(_battle) {
         // The window's border owns y 46 and 47, so a cell whose bottom would reach them is not drawn at all: a grid
         // that prints a letter over the frame is worse than a grid one row shorter.
         if (_cy + 8 > 46) break;
-        pp_font_draw(_cell, _cx, _cy, 1);
+        // DEL is three glyphs on a 20 pixel pitch, so it starts a half cell early and END reads OK (two glyphs), which
+        // keeps the last row from printing DELEND as one word.
+        var _shown = _cell;
+        var _dx = 0;
+        if (_cell == "DEL") _dx = -4;
+        if (_cell == "END") { _shown = "OK"; _dx = 4; }
+        pp_font_draw(_shown, _cx + _dx, _cy, 1);
         if (i == _battle.live_grid) {
             // The selected cell carries a one pixel rule under it: one ink, no tint, and no colour the room's palette
             // set has to carry (rule 6 of the font contract).

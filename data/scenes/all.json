@@ -231,6 +231,18 @@
       },
       "commands": [
         {
+          "cmd": "setflag",
+          "name": "own_percys_flintlock"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item_get"
+        },
+        {
+          "cmd": "say",
+          "id": "percy_gun_get"
+        },
+        {
           "cmd": "say",
           "id": "quay_percy_after_kill"
         },
@@ -441,6 +453,18 @@
         "y": 7
       },
       "commands": [
+        {
+          "cmd": "setflag",
+          "name": "own_percys_flintlock"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item_get"
+        },
+        {
+          "cmd": "say",
+          "id": "percy_gun_get"
+        },
         {
           "cmd": "say",
           "id": "percy_epilogue_kill"
@@ -995,7 +1019,7 @@
         },
         {
           "cmd": "wait",
-          "steps": 90
+          "steps": 60
         },
         {
           "cmd": "sfx",
@@ -1058,6 +1082,12 @@
           "steps": 75
         },
         {
+          "cmd": "spawn",
+          "actor": "urien",
+          "x": 16,
+          "y": 6
+        },
+        {
           "cmd": "fade",
           "mode": "in",
           "steps": 1
@@ -1113,6 +1143,18 @@
           "id": "door_hatch"
         },
         {
+          "cmd": "wait",
+          "steps": 24
+        },
+        {
+          "cmd": "sfx",
+          "id": "door_hatch"
+        },
+        {
+          "cmd": "wait",
+          "steps": 20
+        },
+        {
           "cmd": "ambience",
           "id": "car_engine_loop",
           "gain": 0.26
@@ -1133,7 +1175,8 @@
         {
           "cmd": "end"
         }
-      ]
+      ],
+      "intro": true
     },
     {
       "id": "s0_quay",
@@ -1228,7 +1271,8 @@
         {
           "cmd": "end"
         }
-      ]
+      ],
+      "intro": true
     },
     {
       "id": "wessex_approach",

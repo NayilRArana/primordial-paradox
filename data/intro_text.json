@@ -1,24 +1,26 @@
 {
-  "_note": "PP-VOICE-1, 2026-10-26. Six beats, 32 columns maximum, capital letters. The snack and parking jokes make the mythic disaster ordinary without explaining it.",
+  "_note": "PP-VOICE-1, revised 2026-11-29 (INTRO-SKIP). Six beats, 32 columns maximum, capital letters. Skip: START (TAB) or ESC or X after half a second.",
   "columns": 32,
   "beats": [
     [
       "THE GODS NEVER DIED.",
-      "THEY WERE PUT IN STORAGE."
+      "THEY WERE PUT IN STORAGE.",
+      "NOBODY CAME BACK FOR THEM."
     ],
     [
       "WE FORGOT THEM. THE VEIL",
       "BETWEEN THEIR WORLD AND OURS",
-      "IS COMING APART AT THE SEAMS."
+      "IS COMING APART AT THE SEAMS.",
+      "NOBODY HAS FILED A REPORT."
     ],
     [
       "TODAY, A SCIENTIST, A STUDENT,",
       "A SAILOR AND A CEO FORGET",
-      "WHO THEY WERE. WELCOME BACK."
+      "WHO THEY ARE. WELCOME BACK."
     ],
     [
-      "TONIGHT, A FATHER DRIVES",
-      "HIS SON SOUTH TO THE SEA.",
+      "THIS AFTERNOON, A MAN DRIVES",
+      "THE BOY HE RAISED SOUTH.",
       "THE SNACKS ARE NOT FOR YOU."
     ],
     [
@@ -26,8 +28,8 @@
       "THE QUEUE IS NOT."
     ],
     [
-      "SOUTHAMPTON.",
-      "OCTOBER.",
+      "SOUTHAMPTON, ENGLAND.",
+      "OCTOBER 2027. TEN PAST FOUR.",
       "RAIN, OBVIOUSLY."
     ]
   ],

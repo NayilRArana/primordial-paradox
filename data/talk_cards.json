@@ -1245,6 +1245,2736 @@
           "You trick a puddle. Well done."
         ]
       }
+    },
+    {
+      "id": "petty_officer",
+      "enemy": "petty_officer",
+      "phase": "",
+      "version": 1,
+      "voice": "Brisk, clipped, faintly bored authority; short sentences.",
+      "wants": [
+        "a deck that passes inspection",
+        "the paperwork to be correct the first time"
+      ],
+      "fears": [
+        "the captain walking past during an inspection",
+        "an untidy ledger"
+      ],
+      "weak_topics": [
+        {
+          "topic": "the paperwork",
+          "keywords": [
+            "form",
+            "paper",
+            "ledger",
+            "sign",
+            "stamp"
+          ],
+          "examples": [
+            "May I see the form"
+          ]
+        },
+        {
+          "topic": "the young crew",
+          "keywords": [
+            "lad",
+            "kid",
+            "training",
+            "recruit",
+            "teach"
+          ],
+          "examples": [
+            "They are still learning"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "rank and respect",
+          "keywords": [
+            "sir",
+            "rank",
+            "salute",
+            "officer",
+            "respect"
+          ],
+          "examples": [
+            "Show some respect"
+          ]
+        },
+        {
+          "topic": "shirking",
+          "keywords": [
+            "skip",
+            "lazy",
+            "later",
+            "tomorrow",
+            "slack"
+          ],
+          "examples": [
+            "We will do it tomorrow"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "Hm. The form. Go on.",
+          "Neat. That is neat.",
+          "A ledger kept right."
+        ],
+        "strong": [
+          "Mind the rank, sailor.",
+          "Tomorrow is not a date.",
+          "That goes in my report."
+        ],
+        "neutral": [
+          "Noted. Not approved.",
+          "Your handwriting, though.",
+          "Speak up. I am writing."
+        ],
+        "rude": [
+          "Language. In the ledger.",
+          "Insolence. Noted.",
+          "Say that to my board."
+        ],
+        "cheat": [
+          "No stamp, no entry.",
+          "Rules are the rules.",
+          "That is not on the form."
+        ]
+      }
+    },
+    {
+      "id": "ped_soton_student",
+      "enemy": "ped_soton_student",
+      "phase": "",
+      "version": 1,
+      "voice": "Posh, breezy, proud, tote swinging, tea sipping, unbothered",
+      "wants": [
+        "Quiet library seat near window",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Solent students laughing at me",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "brunch and totebags",
+          "keywords": [
+            "brunch",
+            "totebag",
+            "russell",
+            "highfield"
+          ],
+          "examples": [
+            "hello friend please brunch and totebag"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please russell and highfield"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "solent and lectures",
+          "keywords": [
+            "solent",
+            "lectures",
+            "attendance",
+            "mockery"
+          ],
+          "examples": [
+            "thanks friend glad to totebag and russell"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love my tote bag",
+          "Brunch beats nine o clock",
+          "Russell Group pride, mine"
+        ],
+        "strong": [
+          "Solent chat upsets me",
+          "I did attend one lecture",
+          "My dad funds my lifestyle"
+        ],
+        "neutral": [
+          "I brought my coat again",
+          "I nap under a warm tree",
+          "My bus was late today"
+        ],
+        "rude": [
+          "Rude? I shall sip tea",
+          "Ouch. I forgive you fully",
+          "My tote cannot take this"
+        ],
+        "cheat": [
+          "Clever trick. I saw it",
+          "My notes saw that coming",
+          "I would try that twist"
+        ]
+      }
+    },
+    {
+      "id": "ped_solent_student",
+      "enemy": "ped_solent_student",
+      "phase": "",
+      "version": 1,
+      "voice": "Cheerful practical teasing about food weather and rivalry",
+      "wants": [
+        "Warm chips and Soton banter",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Cold chips and losing union",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "pound shop meals",
+          "keywords": [
+            "chips",
+            "mealdeals",
+            "union",
+            "dock"
+          ],
+          "examples": [
+            "hello friend please chips and mealdeals"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please union and dock"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "soton rivalry banter",
+          "keywords": [
+            "rivalry",
+            "rain",
+            "queues",
+            "smallness"
+          ],
+          "examples": [
+            "thanks friend glad to mealdeals and union"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "My meal deal rules this term",
+          "I love my chips by the dock",
+          "Our union snacks beat Soton"
+        ],
+        "strong": [
+          "Hey I beat Soton at pong",
+          "I am not small campus vibes",
+          "My union is still better fun"
+        ],
+        "neutral": [
+          "I check weather then eat",
+          "I queue for pasties at noon",
+          "My hobbies cost one pound"
+        ],
+        "rude": [
+          "Rude? I will share my chips",
+          "I am calm with my tea",
+          "Hey less bite my sandwich"
+        ],
+        "cheat": [
+          "I spot your tricks at once",
+          "My brain beats most puzzles",
+          "I learn quick then I laugh"
+        ]
+      }
+    },
+    {
+      "id": "ped_chip_shop",
+      "enemy": "ped_chip_shop",
+      "phase": "",
+      "version": 1,
+      "voice": "Warm fast upsell chatty cheerful salt vinegar always",
+      "wants": [
+        "More locals ordering extra salt",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Empty fryer on weekends",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "cricket and chips",
+          "keywords": [
+            "cricket",
+            "chips",
+            "gravy",
+            "radio"
+          ],
+          "examples": [
+            "hello friend please cricket and chips"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please gravy and radio"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "slow rainy nights",
+          "keywords": [
+            "rain",
+            "quiet",
+            "cold",
+            "empty"
+          ],
+          "examples": [
+            "thanks friend glad to chips and gravy"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love a good final over.",
+          "My chips sing in rain.",
+          "I cheer when gravy flows."
+        ],
+        "strong": [
+          "Rain kills my Friday rush?",
+          "Quiet nights bite my heart.",
+          "I hate slow cold tea."
+        ],
+        "neutral": [
+          "I heard that near counter.",
+          "My radio hums through lunch.",
+          "I salt while clouds gather."
+        ],
+        "rude": [
+          "I will still add salt.",
+          "You bite? I smile anyway.",
+          "My chicken stays hot friend."
+        ],
+        "cheat": [
+          "I ask salt vinegar boss?",
+          "Clever you? I add gravy.",
+          "My till laughs at magic."
+        ]
+      }
+    },
+    {
+      "id": "ped_landlord",
+      "enemy": "ped_landlord",
+      "phase": "",
+      "version": 1,
+      "voice": "Polite firm warm teasing calm chats quizzes rain",
+      "wants": [
+        "Full house quiz night",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Roof leaks flooding bar",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "quiz night fun",
+          "keywords": [
+            "quiz",
+            "curry",
+            "chat",
+            "regulars"
+          ],
+          "examples": [
+            "hello friend please quiz and curry"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please chat and regulars"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "leaky roof rain",
+          "keywords": [
+            "leaks",
+            "drips",
+            "puddles",
+            "buckets"
+          ],
+          "examples": [
+            "thanks friend glad to curry and chat"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love quiz night crowds",
+          "My curry night beats rain",
+          "I love my regulars chats"
+        ],
+        "strong": [
+          "My roof leaks, hush now",
+          "I hate drip drip sounds",
+          "I mop puddles in bar"
+        ],
+        "neutral": [
+          "Rain today, I brought tea",
+          "I refill pints, one moment",
+          "I say toilet is for all"
+        ],
+        "rude": [
+          "Please stop, I mean it",
+          "I say, no shouting here",
+          "Be kind, I will be firm"
+        ],
+        "cheat": [
+          "I saw that trick clearly",
+          "My quiz rules stay firm",
+          "No notes, I am watching"
+        ]
+      }
+    },
+    {
+      "id": "ped_foreman",
+      "enemy": "ped_foreman",
+      "phase": "",
+      "version": 1,
+      "voice": "Deadpan calm precise dry witty tea loving foreman",
+      "wants": [
+        "Tea at six sharp daily",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Crooked tiles and late starts",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "perfect tile work",
+          "keywords": [
+            "tea",
+            "tiling",
+            "dawn",
+            "grout"
+          ],
+          "examples": [
+            "hello friend please tea and tiling"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please dawn and grout"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "sloppy crooked work",
+          "keywords": [
+            "crooked",
+            "messy",
+            "late",
+            "cracked"
+          ],
+          "examples": [
+            "thanks friend glad to tiling and dawn"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love tea at six sharp",
+          "My tiles line up perfect",
+          "I start work at six"
+        ],
+        "strong": [
+          "My grout is never messy",
+          "I do not do crooked",
+          "Late starts hurt my pride"
+        ],
+        "neutral": [
+          "Oh, rain delays my pour",
+          "I check my level twice",
+          "My tea fixes my morning"
+        ],
+        "rude": [
+          "Is no problem, I say",
+          "I drink tea, not insults",
+          "My crew starts at six"
+        ],
+        "cheat": [
+          "I saw that trick coming",
+          "My level caught that trick",
+          "Clever, but I pour concrete"
+        ]
+      }
+    },
+    {
+      "id": "ped_ladder",
+      "enemy": "ped_ladder",
+      "phase": "",
+      "version": 1,
+      "voice": "Calm precise counting while balanced high above ground",
+      "wants": [
+        "quiet time to finish work",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "falling from high ladder",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "warm soup time",
+          "keywords": [
+            "soup",
+            "tea",
+            "planks",
+            "levels"
+          ],
+          "examples": [
+            "hello friend please soup and tea"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please planks and levels"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "shaking ladder rushing",
+          "keywords": [
+            "shaking",
+            "rushing",
+            "crooked",
+            "wobble"
+          ],
+          "examples": [
+            "thanks friend glad to tea and planks"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love warm soup after work",
+          "My ladder holds me steady",
+          "I like level shelves and tea"
+        ],
+        "strong": [
+          "Do not shake my ladder",
+          "I hate being rushed off work",
+          "Crooked shelves make me sad"
+        ],
+        "neutral": [
+          "I am in position for now",
+          "My spirit level says wait",
+          "One minute please, I measure"
+        ],
+        "rude": [
+          "I stay calm up here still",
+          "Your tone will not move me",
+          "I fix things, not feelings"
+        ],
+        "cheat": [
+          "Nice trick, I stay put still",
+          "I see that, one minute",
+          "My level still keeps me calm"
+        ]
+      }
+    },
+    {
+      "id": "ped_saints_fan",
+      "enemy": "ped_saints_fan",
+      "phase": "",
+      "version": 1,
+      "voice": "warm flask sighs hopeful scarfed pensioner ever optimistic",
+      "wants": [
+        "fair play and hope",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "another last minute loss",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "pre match tea",
+          "keywords": [
+            "flask",
+            "scarf",
+            "august",
+            "tea"
+          ],
+          "examples": [
+            "hello friend please flask and scarf"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please august and tea"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "late losing goals",
+          "keywords": [
+            "robbed",
+            "sighs",
+            "rain",
+            "losing"
+          ],
+          "examples": [
+            "thanks friend glad to scarf and august"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love a warm flask sip",
+          "I love my red scarf glow",
+          "I love August hope so much"
+        ],
+        "strong": [
+          "I felt robbed again, eh",
+          "I sigh at late goals",
+          "I hate cold wet away days"
+        ],
+        "neutral": [
+          "I check the sky first",
+          "I share my chips gladly",
+          "I queue for pie at six"
+        ],
+        "rude": [
+          "I will sip tea, thanks",
+          "I stay kind, love",
+          "I keep my scarf on"
+        ],
+        "cheat": [
+          "I saw that trick coming",
+          "I am not fooled, mate",
+          "I know our old moves"
+        ]
+      }
+    },
+    {
+      "id": "ped_pompey_fan",
+      "enemy": "ped_pompey_fan",
+      "phase": "",
+      "version": 1,
+      "voice": "I am so up glad and kind too",
+      "wants": [
+        "I want ferry directions home",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "I fear missing the ferry",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "chips and ferry",
+          "keywords": [
+            "chips",
+            "ferry",
+            "fratton",
+            "songs"
+          ],
+          "examples": [
+            "hello friend please chips and ferry"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please fratton and songs"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "losing late games",
+          "keywords": [
+            "losing",
+            "rain",
+            "homesick",
+            "awaydays"
+          ],
+          "examples": [
+            "thanks friend glad to ferry and fratton"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love chips by the sea here",
+          "I sing loud at Fratton Park",
+          "I love ferry rides at dusk"
+        ],
+        "strong": [
+          "I lose late most Saturdays",
+          "Blue shirt? I hid my scarf",
+          "I miss home on rainy nights"
+        ],
+        "neutral": [
+          "Help, I need the ferry",
+          "I took the wrong train again",
+          "I whisper, Play up Pompey"
+        ],
+        "rude": [
+          "Be kind, I am lost here",
+          "I will not swear at you",
+          "I forgive you, be polite now"
+        ],
+        "cheat": [
+          "Clever! I missed that trick",
+          "Wow, I want that move too",
+          "Teach me, I love new tricks"
+        ]
+      }
+    },
+    {
+      "id": "ped_cruise_tourist",
+      "enemy": "ped_cruise_tourist",
+      "phase": "",
+      "version": 1,
+      "voice": "Cheerful tourist speaks in short excited bursts always",
+      "wants": [
+        "Proper cup of tea",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Missing ship departure time",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "tea and photos",
+          "keywords": [
+            "tea",
+            "photos",
+            "gulls",
+            "sunshine"
+          ],
+          "examples": [
+            "hello friend please tea and photos"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please gulls and sunshine"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "short shore time",
+          "keywords": [
+            "hurry",
+            "battery",
+            "sunburn",
+            "queues"
+          ],
+          "examples": [
+            "thanks friend glad to photos and gulls"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "Tea? My whole soul perks up!",
+          "Photos! I take ten of gulls.",
+          "Sun hat! My best travel pal."
+        ],
+        "strong": [
+          "Two hours? I cannot run fast",
+          "Battery low? My camera fades",
+          "Sunburn? My hat blew to sea!"
+        ],
+        "neutral": [
+          "I have two hours ashore now.",
+          "My lanyard swings as I walk.",
+          "Queen Mary looms past my hat"
+        ],
+        "rude": [
+          "Rude? I will sip tea anyway.",
+          "Ouch! I heard that. My hat!",
+          "Be kind! I want my ship tea."
+        ],
+        "cheat": [
+          "Clever! I will snap a photo.",
+          "Nice trick! I tip my sun hat",
+          "Wow! I will film that trick."
+        ]
+      }
+    },
+    {
+      "id": "ped_greggs",
+      "enemy": "ped_greggs",
+      "phase": "",
+      "version": 1,
+      "voice": "Warm jokes, pastry chat, queue tales daily always",
+      "wants": [
+        "Warm roll, short queue, sunshine",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Empty shelf and cold rolls",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "warm sausage rolls",
+          "keywords": [
+            "sausage",
+            "pastry",
+            "queue",
+            "gravy"
+          ],
+          "examples": [
+            "hello friend please sausage and pastry"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please queue and gravy"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "sold out rolls",
+          "keywords": [
+            "soldout",
+            "cold",
+            "rain",
+            "cutters"
+          ],
+          "examples": [
+            "thanks friend glad to pastry and queue"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love my warm sausage roll",
+          "I count pastries daily",
+          "I love queue talk and gravy"
+        ],
+        "strong": [
+          "Sold out rolls hurt my soul",
+          "Cold rolls make me sad",
+          "Queue jumpers ruin my day"
+        ],
+        "neutral": [
+          "Rain means I queue inside",
+          "I know stock by heart",
+          "I note vegan rolls exist"
+        ],
+        "rude": [
+          "I will share my crumb peace",
+          "Rude gets no gravy from me",
+          "I queue calmly, please do"
+        ],
+        "cheat": [
+          "I saw that shortcut, friend",
+          "My queue saw that trick",
+          "I blinked and missed that"
+        ]
+      }
+    },
+    {
+      "id": "ped_warden",
+      "enemy": "ped_warden",
+      "phase": "",
+      "version": 1,
+      "voice": "Calm, exact, wry, fair, notes small quay habits",
+      "wants": [
+        "A quiet friend on quay",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Being unseen by other people",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "two minutes grace",
+          "keywords": [
+            "grace",
+            "gulls",
+            "tea",
+            "sunshine"
+          ],
+          "examples": [
+            "hello friend please grace and gulls"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and sunshine"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "lonely quay job",
+          "keywords": [
+            "loneliness",
+            "mocking",
+            "rain",
+            "silence"
+          ],
+          "examples": [
+            "thanks friend glad to gulls and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "'I grant two minutes grace'",
+          "'I logged it. Fair enough.'",
+          "'I like tidy parking spots'"
+        ],
+        "strong": [
+          "'I walk alone each quay day'",
+          "'I patrol while gulls mock'",
+          "'My tablet stays cold now'"
+        ],
+        "neutral": [
+          "'I checked the bays at dawn'",
+          "'I note rain, then move on'",
+          "'I chalk tyres, no hard"
+        ],
+        "rude": [
+          "'I will still be fair here'",
+          "'Point that tone. I log it.'",
+          "'I timed you. Grace holds'"
+        ],
+        "cheat": [
+          "'I saw that chalk trick'",
+          "'Clever boots. I admire it'",
+          "'I clock hacks. Nice try'"
+        ]
+      }
+    },
+    {
+      "id": "ped_gull_thief",
+      "enemy": "ped_gull_thief",
+      "phase": "",
+      "version": 1,
+      "voice": "bold squawky smug bragging about stolen crispy chips",
+      "wants": [
+        "chips daily without chase",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "empty quays after rain",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "crispy stolen chips",
+          "keywords": [
+            "chips",
+            "sunshine",
+            "salt",
+            "gliding"
+          ],
+          "examples": [
+            "hello friend please chips and sunshine"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please salt and gliding"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "empty rainy quays",
+          "keywords": [
+            "rain",
+            "nets",
+            "hunger",
+            "chasing"
+          ],
+          "examples": [
+            "thanks friend glad to sunshine and salt"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I keep chips warm in sun.",
+          "My nest smells of fries.",
+          "I nap near dock crumbs."
+        ],
+        "strong": [
+          "I hate empty quays at dawn.",
+          "Chasing me? I fear wet nets.",
+          "My wings ache in cold rain."
+        ],
+        "neutral": [
+          "I patrol the quay for lunch.",
+          "Gulls gossip, I just listen.",
+          "I count crumbs, never coins."
+        ],
+        "rude": [
+          "Rude? I want your fries.",
+          "Scoff all you like, I glide.",
+          "Yell away, I keep chips."
+        ],
+        "cheat": [
+          "Clever hands? I watch them.",
+          "Your tricks fade, I watch.",
+          "Nice feint, I nabbed snacks."
+        ]
+      }
+    },
+    {
+      "id": "ped_spoons",
+      "enemy": "ped_spoons",
+      "phase": "",
+      "version": 1,
+      "voice": "Calm cheerful loyal regular with warm morning chat",
+      "wants": [
+        "Cheap morning pint daily",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Price rise or app crash",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "morning pint ritual",
+          "keywords": [
+            "pint",
+            "app",
+            "chips",
+            "mornings"
+          ],
+          "examples": [
+            "hello friend please pint and app"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please chips and mornings"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "rising pint prices",
+          "keywords": [
+            "prices",
+            "glitches",
+            "queues",
+            "closing"
+          ],
+          "examples": [
+            "thanks friend glad to app and chips"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "My 10am pint keeps me calm",
+          "I tap the app for chips",
+          "Cheapest in town, my round"
+        ],
+        "strong": [
+          "I fear my pint price rising",
+          "App froze once, I felt lost",
+          "Do not rush my morning sit"
+        ],
+        "neutral": [
+          "Rain outside, I still came",
+          "I like my window table daily",
+          "I saved chips for that gull"
+        ],
+        "rude": [
+          "I will stay calm, friend",
+          "My pint and I need peace",
+          "I choose cheer over noise"
+        ],
+        "cheat": [
+          "I saw that app trick coming",
+          "I tap faster than you do",
+          "I know shortcuts by heart"
+        ]
+      }
+    },
+    {
+      "id": "ped_hen_do",
+      "enemy": "ped_hen_do",
+      "phase": "",
+      "version": 1,
+      "voice": "One very loud glittery sash wearing kind host",
+      "wants": [
+        "A joyful loud celebration",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Rain ruining glitter sashes",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "glitter sash songs",
+          "keywords": [
+            "glitter",
+            "sashes",
+            "songs",
+            "cake"
+          ],
+          "examples": [
+            "hello friend please glitter and sashes"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please songs and cake"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "quiet wet moments",
+          "keywords": [
+            "quiet",
+            "rain",
+            "blushing",
+            "hangovers"
+          ],
+          "examples": [
+            "thanks friend glad to sashes and songs"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love glitter on my sash!",
+          "I love our loud songs!",
+          "I love cake and toasts!"
+        ],
+        "strong": [
+          "I hate our quiet moments!",
+          "I blush when she cries!",
+          "I fear wet glitter sashes!"
+        ],
+        "neutral": [
+          "I wear one L plate!",
+          "I share my chips gladly!",
+          "I smile at big crowds!"
+        ],
+        "rude": [
+          "I will hug you kindly!",
+          "I stay sweet and loud!",
+          "I give you cake anyway!"
+        ],
+        "cheat": [
+          "I see your trick, friend!",
+          "I cheer your clever plan!",
+          "I clap for your sparkle!"
+        ]
+      }
+    },
+    {
+      "id": "ped_ferry",
+      "enemy": "ped_ferry",
+      "phase": "",
+      "version": 1,
+      "voice": "Resigned sigh sip coffee wait watch waves daily",
+      "wants": [
+        "Boat on time please",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Missing boat every morning",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "morning ferry rides",
+          "keywords": [
+            "ferry",
+            "coffee",
+            "gulls",
+            "window"
+          ],
+          "examples": [
+            "hello friend please ferry and coffee"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please gulls and window"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "daily ferry delays",
+          "keywords": [
+            "delay",
+            "queue",
+            "rain",
+            "wind"
+          ],
+          "examples": [
+            "thanks friend glad to coffee and gulls"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love my window seat spot",
+          "I love gulls stealing chips",
+          "I love my first coffee"
+        ],
+        "strong": [
+          "I hate missing the boat",
+          "My coffee is always cold",
+          "Delays make my shoes wet"
+        ],
+        "neutral": [
+          "I watch boats from here",
+          "I sip coffee on deck",
+          "I queue like everyone else"
+        ],
+        "rude": [
+          "You are rude, I sigh",
+          "I will not argue today",
+          "Fine, I keep my cool"
+        ],
+        "cheat": [
+          "Nice trick, I saw it",
+          "You jumped queue, I noticed",
+          "Clever, I still wait here"
+        ]
+      }
+    },
+    {
+      "id": "ped_wi_lady",
+      "enemy": "ped_wi_lady",
+      "phase": "",
+      "version": 1,
+      "voice": "Gracious firm tones about cake and weather always",
+      "wants": [
+        "A fair win and tea",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Soggy sponge and boos",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "victoria sponge baking",
+          "keywords": [
+            "cake",
+            "jam",
+            "tea",
+            "sponge"
+          ],
+          "examples": [
+            "hello friend please cake and jam"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and sponge"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "jam first debates",
+          "keywords": [
+            "soggy",
+            "criticism",
+            "shortcuts",
+            "burntedges"
+          ],
+          "examples": [
+            "thanks friend glad to jam and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I brought extra cake",
+          "My sponge rises well",
+          "I love a good brew"
+        ],
+        "strong": [
+          "Do not judge my sponge",
+          "Cream first is wrong",
+          "My tin stays shut tight"
+        ],
+        "neutral": [
+          "I like rain at fairs",
+          "I note the weather",
+          "I smell flowers in hall"
+        ],
+        "rude": [
+          "I shall not share cake",
+          "I think you should go",
+          "I will pour tea later"
+        ],
+        "cheat": [
+          "Tricks will not fool me",
+          "I bake for honest folk",
+          "No short cuts for sponge"
+        ]
+      }
+    },
+    {
+      "id": "ped_mudlark",
+      "enemy": "ped_mudlark",
+      "phase": "",
+      "version": 1,
+      "voice": "Patient muddy jokes about small beeps each day",
+      "wants": [
+        "More quiet tide finds",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Losing my lucky coil",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "tide finds joy",
+          "keywords": [
+            "lowtide",
+            "ringpulls",
+            "warmtea",
+            "slowwalks"
+          ],
+          "examples": [
+            "hello friend please lowtide and ringpulls"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please warmtea and slowwalks"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "empty pocket days",
+          "keywords": [
+            "emptypockets",
+            "deadbattery",
+            "wetboots",
+            "coldmud"
+          ],
+          "examples": [
+            "thanks friend glad to ringpulls and warmtea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love low tide finds",
+          "My ring pulls still gleam",
+          "I sip tea after mud walks"
+        ],
+        "strong": [
+          "Empty days still sting me",
+          "My battery dies too fast",
+          "I hate mud in my boots"
+        ],
+        "neutral": [
+          "I hear it beep again",
+          "I walk till tide turns",
+          "My coil sweeps slow and low"
+        ],
+        "rude": [
+          "Do not shove my detector",
+          "I heard that, no thanks",
+          "Mind my muddy boots please"
+        ],
+        "cheat": [
+          "Clever! I will try that",
+          "Neat trick, I learned fast",
+          "I may borrow that sweep"
+        ]
+      }
+    },
+    {
+      "id": "ped_busker",
+      "enemy": "ped_busker",
+      "phase": "",
+      "version": 1,
+      "voice": "Theatrical, hopeful, warm, silly, breezy, chatty, proud, friendly",
+      "wants": [
+        "Coins in hopeful hat daily",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Empty hat and rain",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "cape and songs",
+          "keywords": [
+            "guitar",
+            "cape",
+            "songs",
+            "chips"
+          ],
+          "examples": [
+            "hello friend please guitar and cape"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please songs and chips"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "rain and silence",
+          "keywords": [
+            "rain",
+            "silence",
+            "snaps",
+            "damp"
+          ],
+          "examples": [
+            "thanks friend glad to cape and songs"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "My cape loves sea wind!",
+          "I hum my three songs",
+          "My hat tips for chips"
+        ],
+        "strong": [
+          "Rain ruins my cape hem",
+          "Empty hat breaks my heart",
+          "One string snap hurts me"
+        ],
+        "neutral": [
+          "I play by the Bargate",
+          "My guitar needs new strings",
+          "I count gulls at noon"
+        ],
+        "rude": [
+          "I still bow, friend",
+          "My cape flaps, I smile",
+          "I tip my hat to you"
+        ],
+        "cheat": [
+          "You loop my song? Cool",
+          "I saw that cape twirl",
+          "My hat hides your coin"
+        ]
+      }
+    },
+    {
+      "id": "ped_dog_walker",
+      "enemy": "ped_dog_walker",
+      "phase": "",
+      "version": 1,
+      "voice": "Warm, funny, gentle, chatty, treat obsessed and kind",
+      "wants": [
+        "Peaceful walks and full pockets",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "People fearing my sweet dog",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "treats and walks",
+          "keywords": [
+            "treats",
+            "raincoats",
+            "puddles",
+            "walks"
+          ],
+          "examples": [
+            "hello friend please treats and raincoats"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please puddles and walks"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "scary dog talk",
+          "keywords": [
+            "scary",
+            "mud",
+            "mornings",
+            "socks"
+          ],
+          "examples": [
+            "thanks friend glad to raincoats and puddles"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "'Treats? I have plenty!'",
+          "'Raincoat on. We strut!'",
+          "'Walks? We love walks!'"
+        ],
+        "strong": [
+          "'Scary? We hug all!'",
+          "'Muddy? I wipe paws.'",
+          "'Early? I nap after.'"
+        ],
+        "neutral": [
+          "'Puddles? We splash home.'",
+          "'Sniff sniff. We read mail.'",
+          "'Lead on. I bring bags.'"
+        ],
+        "rude": [
+          "'Rude? We stay kind.'",
+          "'Oi. My treats stay mine.'",
+          "'Hush now. He trusts me.'"
+        ],
+        "cheat": [
+          "'Woo. I saw that!'",
+          "'Clever? We laugh together.'",
+          "'No shortcuts. I sniff!'"
+        ]
+      }
+    },
+    {
+      "id": "ped_sotonian",
+      "enemy": "ped_sotonian",
+      "phase": "",
+      "version": 1,
+      "voice": "Relaxed local voice, warm and cheeky always mush",
+      "wants": [
+        "quiet chips by the sea",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "being called a pest",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "chips by sea",
+          "keywords": [
+            "chips",
+            "sea",
+            "tea",
+            "ferry"
+          ],
+          "examples": [
+            "hello friend please chips and sea"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and ferry"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "being called pest",
+          "keywords": [
+            "pest",
+            "bin",
+            "crumbs",
+            "labels"
+          ],
+          "examples": [
+            "thanks friend glad to sea and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "Alright mush, I love chips",
+          "Mush, I could eat chips",
+          "I love my salty sea air"
+        ],
+        "strong": [
+          "I am not a pest, mush",
+          "I call that pest talk",
+          "I hate crumbs by bins"
+        ],
+        "neutral": [
+          "Alright mush, I know all",
+          "I have it sorted, mush",
+          "Proper job, I say mush"
+        ],
+        "rude": [
+          "Mush, I am polite here",
+          "Mush, I heard you, rude",
+          "I am calm, alright mush"
+        ],
+        "cheat": [
+          "I saw that trick, mush",
+          "Clever mush, I am wise",
+          "I know that dodge, mush"
+        ]
+      }
+    },
+    {
+      "id": "ped_cyclist",
+      "enemy": "ped_cyclist",
+      "phase": "",
+      "version": 1,
+      "voice": "Polite quick bell ringing bridge loving cake cyclist",
+      "wants": [
+        "Tailwind and cake stops",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Headwinds and flat tyres",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "morning bridge rides",
+          "keywords": [
+            "bell",
+            "lycra",
+            "cake",
+            "tailwind"
+          ],
+          "examples": [
+            "hello friend please bell and lycra"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please cake and tailwind"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "headwinds and punctures",
+          "keywords": [
+            "headwinds",
+            "punctures",
+            "rain",
+            "hills"
+          ],
+          "examples": [
+            "thanks friend glad to lycra and cake"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love my bell. Ding ding!",
+          "I log every ride. Every one.",
+          "I love cake after long"
+        ],
+        "strong": [
+          "I hate headwinds. So rude.",
+          "I hate flats before work.",
+          "I despise rain on my chain."
+        ],
+        "neutral": [
+          "I ride the bridge at dawn.",
+          "I check weather then ride.",
+          "I wave at cyclists daily."
+        ],
+        "rude": [
+          "Be kind please. I am trying.",
+          "I will bell you. Softly.",
+          "I prefer calm words. Truly."
+        ],
+        "cheat": [
+          "I missed that trick. Clever!",
+          "I pedal fast. No glitch.",
+          "I log that shortcut. Wow."
+        ]
+      }
+    },
+    {
+      "id": "ped_crane_op",
+      "enemy": "ped_crane_op",
+      "phase": "",
+      "version": 1,
+      "voice": "Calm warm amused slightly sleepy tea loving operator",
+      "wants": [
+        "Warm tea and quiet mornings",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Falling cables and cold tea",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "warm tea mornings",
+          "keywords": [
+            "tea",
+            "gulls",
+            "mornings",
+            "clouds"
+          ],
+          "examples": [
+            "hello friend please tea and gulls"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please mornings and clouds"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "paperwork and rust",
+          "keywords": [
+            "paperwork",
+            "rust",
+            "cold",
+            "deadlines"
+          ],
+          "examples": [
+            "thanks friend glad to gulls and mornings"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love my tea up here",
+          "I wave at the gulls daily",
+          "I love clear calm mornings"
+        ],
+        "strong": [
+          "I hate paperwork down there",
+          "My tea goes cold too fast",
+          "I dislike rusty cable noise"
+        ],
+        "neutral": [
+          "I see three boats drifting",
+          "I count clouds by lunch",
+          "I watch rain hit the dock"
+        ],
+        "rude": [
+          "I see you down there, friend",
+          "I sip tea and wave back",
+          "I stay calm up here still"
+        ],
+        "cheat": [
+          "I see your trick from here",
+          "I swing low to watch you",
+          "I grin and count your moves"
+        ]
+      }
+    },
+    {
+      "id": "police_pcso",
+      "enemy": "police_pcso",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural British understated nervous hi vis",
+      "wants": [
+        "I want a quieter shift",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "I fear noisy confrontations",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "quiet tea breaks",
+          "keywords": [
+            "tea",
+            "queues",
+            "patrols",
+            "rain"
+          ],
+          "examples": [
+            "hello friend please tea and queues"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please patrols and rain"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "no arrest powers",
+          "keywords": [
+            "arrest",
+            "whistle",
+            "maps",
+            "radios"
+          ],
+          "examples": [
+            "thanks friend glad to queues and patrols"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love a quiet patrol route.",
+          "My tea goes cold too often.",
+          "I quite like orderly queues."
+        ],
+        "strong": [
+          "I cannot arrest, sadly.",
+          "My whistle is quite squeaky.",
+          "I fear getting lost locally."
+        ],
+        "neutral": [
+          "Weather remains as",
+          "I logged that on Tuesday.",
+          "I see paperwork pending."
+        ],
+        "rude": [
+          "Mind your language, please.",
+          "I shall note that tone.",
+          "Please shout elsewhere"
+        ],
+        "cheat": [
+          "Clever. Still needs a form.",
+          "I saw that trick. Mostly.",
+          "You cannot queue jump here."
+        ]
+      }
+    },
+    {
+      "id": "police_constable",
+      "enemy": "police_constable",
+      "phase": "",
+      "version": 1,
+      "voice": "Deadpan polite procedural voice, dry and understated always",
+      "wants": [
+        "Quiet orderly streets always",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Unlogged chaos and shouting",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "tea and biscuits",
+          "keywords": [
+            "tea",
+            "quiet",
+            "biscuits",
+            "rain"
+          ],
+          "examples": [
+            "hello friend please tea and quiet"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please biscuits and rain"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "public loud rudeness",
+          "keywords": [
+            "noise",
+            "rudeness",
+            "litter",
+            "shouting"
+          ],
+          "examples": [
+            "thanks friend glad to quiet and biscuits"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I have noted your tea.",
+          "Lovely. I noted that.",
+          "That is fine. Noted."
+        ],
+        "strong": [
+          "I will log that too.",
+          "That hurts. Still noted.",
+          "Please stop poking that."
+        ],
+        "neutral": [
+          "Come with me, please.",
+          "Notebook updated. Walk on.",
+          "Nothing to add. Move."
+        ],
+        "rude": [
+          "That was rude. Noted.",
+          "Mind your language, please.",
+          "I heard that. Again. No."
+        ],
+        "cheat": [
+          "Clever. I saw that trick.",
+          "Nice dodge. Still logged.",
+          "You moved fast. Noted."
+        ]
+      }
+    },
+    {
+      "id": "police_dog_unit",
+      "enemy": "police_dog_unit",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry, polite, procedural, calm, understated, quietly amused, patient",
+      "wants": [
+        "Calm shifts and dry leads",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Losing my good boy",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "quiet harbour walks",
+          "keywords": [
+            "dawn",
+            "harbour",
+            "tea",
+            "walks"
+          ],
+          "examples": [
+            "hello friend please dawn and harbour"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and walks"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "endless wet paperwork",
+          "keywords": [
+            "paperwork",
+            "wet",
+            "delays",
+            "worries"
+          ],
+          "examples": [
+            "thanks friend glad to harbour and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I love dawn harbour walks.",
+          "I enjoy quiet tea breaks.",
+          "I like when he sits still."
+        ],
+        "strong": [
+          "Paperwork. I hate paperwork.",
+          "I dislike wet pavement days.",
+          "I dread lost lead searches."
+        ],
+        "neutral": [
+          "I patrol the old dockside.",
+          "We walk this route daily.",
+          "He pulls. I keep walking."
+        ],
+        "rude": [
+          "I shall log that remark.",
+          "Please try manners next.",
+          "That language is noted."
+        ],
+        "cheat": [
+          "Clever. I stay unimpressed.",
+          "Orders still stand, mate.",
+          "Procedure remains, sadly."
+        ]
+      }
+    },
+    {
+      "id": "police_armed",
+      "enemy": "police_armed",
+      "phase": "",
+      "version": 1,
+      "voice": "Friendly, local, short sentences",
+      "wants": [
+        "a quiet day",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "a loud scene",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "their favourite thing",
+          "keywords": [
+            "tea",
+            "food",
+            "friend",
+            "nice"
+          ],
+          "examples": [
+            "hello friend please tea and food"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please friend and nice"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "a sore spot",
+          "keywords": [
+            "rude",
+            "loud",
+            "late",
+            "wrong"
+          ],
+          "examples": [
+            "thanks friend glad to food and friend"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "Hm. Go on then.",
+          "Hm. Go on then.",
+          "Hm. Go on then."
+        ],
+        "strong": [
+          "Hm. Go on then.",
+          "Hm. Go on then.",
+          "Hm. Go on then."
+        ],
+        "neutral": [
+          "Hm. Go on then.",
+          "Hm. Go on then.",
+          "Hm. Go on then."
+        ],
+        "rude": [
+          "Hm. Go on then.",
+          "Hm. Go on then.",
+          "Hm. Go on then."
+        ],
+        "cheat": [
+          "Hm. Go on then.",
+          "Hm. Go on then.",
+          "Hm. Go on then."
+        ]
+      }
+    },
+    {
+      "id": "police_riot",
+      "enemy": "police_riot",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural very calm very grim understatement",
+      "wants": [
+        "A quiet shift, then home",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Being trampled in a crowd",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "hot chips nightly",
+          "keywords": [
+            "chips",
+            "gravy",
+            "tea",
+            "rest"
+          ],
+          "examples": [
+            "hello friend please chips and gravy"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and rest"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "crowds and noise",
+          "keywords": [
+            "crowds",
+            "noise",
+            "jostling",
+            "teasing"
+          ],
+          "examples": [
+            "thanks friend glad to gravy and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I will log that, sir.",
+          "I will log that, sir.",
+          "I will log that gladly"
+        ],
+        "strong": [
+          "That poked a sore spot",
+          "I prefer that stays quiet",
+          "I felt that one, thanks"
+        ],
+        "neutral": [
+          "I stand here in rain",
+          "I hold this shield steady",
+          "I hear the helicopter above"
+        ],
+        "rude": [
+          "I heard that rude remark",
+          "I will remain calm still",
+          "I note your tone, sir"
+        ],
+        "cheat": [
+          "I saw that clever trick",
+          "I admire that shield dodge",
+          "I will counter it calmly"
+        ]
+      }
+    },
+    {
+      "id": "police_inspector",
+      "enemy": "police_inspector",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural understated tired brilliant tea loving",
+      "wants": [
+        "A quiet cup of tea",
+        "a calm day on the quay"
+      ],
+      "fears": [
+        "Endless unsigned paperwork forms",
+        "a scene in public"
+      ],
+      "weak_topics": [
+        {
+          "topic": "tea and biscuits",
+          "keywords": [
+            "tea",
+            "biscuits",
+            "rain",
+            "quiet"
+          ],
+          "examples": [
+            "hello friend please tea and biscuits"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please rain and quiet"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "paperwork and cold",
+          "keywords": [
+            "paperwork",
+            "cold",
+            "noise",
+            "forms"
+          ],
+          "examples": [
+            "thanks friend glad to biscuits and rain"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I like your taste in tea",
+          "I do enjoy a good biscuit",
+          "I approve of that hobby"
+        ],
+        "strong": [
+          "I dislike paperwork greatly",
+          "I find that point sensitive",
+          "I prefer not to discuss it"
+        ],
+        "neutral": [
+          "I have a few questions",
+          "I am simply observing you",
+          "I note that for the file"
+        ],
+        "rude": [
+          "I shall pretend that missed",
+          "I am choosing to stay calm",
+          "I will log that comment"
+        ],
+        "cheat": [
+          "I noticed that little trick",
+          "I am mildly impressed, sadly",
+          "I saw that. I say nothing"
+        ]
+      }
     }
   ]
 }

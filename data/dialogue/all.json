@@ -6,9 +6,9 @@
       "id": "ship_rail_note",
       "speaker": "narrator",
       "lines": [
-        "* The deck tilts. The mop does not.",
-        "* A sailor blocks the hatch.",
-        "* He checks his parking ticket."
+        "* The deck heaves and rolls.",
+        "* A sailor guards the hatch.",
+        "* He wants to see your pass."
       ]
     },
     {
@@ -20,7 +20,7 @@
           "lines": [
             "* The horn shakes the deck.",
             "* Salt, rope and wet paint.",
-            "* The mop has seen worse."
+            "* You grip the rail."
           ]
         }
       ]
@@ -33,16 +33,16 @@
           "speaker": "narrator",
           "lines": [
             "* A log book, chained down.",
-            "* The last entry: no cargo.",
-            "* One pen. Also chained."
+            "* Last entry: no cargo.",
+            "* A pen hangs on a chain."
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* You sign below that.",
-            "* The pen works. Suspicious.",
-            "* Then the book is shut."
+            "* You sign below it.",
+            "* The pen works fine.",
+            "* Then you close the book."
           ]
         }
       ]
@@ -55,8 +55,8 @@
           "speaker": "narrator",
           "lines": [
             "* A plank, then a rail.",
-            "* The pier is behind you.",
-            "* Your welcome: a wet sock."
+            "* The pier falls behind you.",
+            "* The deck is wet underfoot."
           ]
         }
       ]
@@ -66,16 +66,16 @@
       "speaker": "narrator",
       "lines": [
         "* A sailor holds the hatch.",
-        "* \"Deck is closed. Orders.\"",
-        "* Talk him down, or fight."
+        "* \"Deck's closed. Orders.\"",
+        "* Talk to him, or fight."
       ]
     },
     {
       "id": "talk_navy_sailor",
       "speaker": "sailor",
       "lines": [
-        "* \"Not on the watch list.\"",
-        "* \"Bridge camera sees all.\"",
+        "* \"You're not on the list.\"",
+        "* \"The bridge has cameras.\"",
         "* \"Go. My watch ends soon.\""
       ]
     },
@@ -85,7 +85,7 @@
       "lines": [
         "* The sailor drops his mop.",
         "* The hatch is unguarded.",
-        "* The deck is very quiet."
+        "* The deck falls quiet."
       ]
     },
     {
@@ -93,7 +93,7 @@
       "speaker": "narrator",
       "lines": [
         "* He lowers the mop.",
-        "* \"Hatch is open. Move.\"",
+        "* \"Hatch is open. Go on.\"",
         "* His eyes stay on the sea."
       ]
     },
@@ -102,7 +102,7 @@
       "speaker": "narrator",
       "lines": [
         "* You lower your hands.",
-        "* The sailor keeps his mop up.",
+        "* He keeps the mop raised.",
         "* \"Not before my relief.\""
       ]
     },
@@ -111,8 +111,8 @@
       "speaker": "narrator",
       "lines": [
         "* He keeps the watch alone.",
-        "* The hatch stays open behind him.",
-        "* He writes one name in the book."
+        "* The hatch stays open.",
+        "* He writes your name down."
       ]
     },
     {
@@ -120,8 +120,8 @@
       "speaker": "narrator",
       "lines": [
         "* The watch is over.",
-        "* The hatch is open to anyone.",
-        "* The sea does not turn round."
+        "* Anyone can go below now.",
+        "* The sea rolls on."
       ]
     },
     {
@@ -129,10 +129,10 @@
       "speaker": "narrator",
       "lines": [
         "* An officer's cabin.",
-        "* Brass lamp. Charts. A log.",
+        "* Brass lamp, charts, a log.",
         "* Lt. Percy Skye, aged 23.",
-        "* \"NAME. BUSINESS. VEIL.\"",
-        "* \"IN THAT ORDER.\""
+        "* \"NAME. YOUR BUSINESS.\"",
+        "* \"ANSWER ME PLAINLY.\""
       ]
     },
     {
@@ -140,7 +140,7 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"Aboard. In my office.\"",
+        "* \"YOU'RE ABOARD MY SHIP.\"",
         "* \"STATE YOUR BUSINESS.\"",
         "* Percy lifts the trident."
       ]
@@ -150,9 +150,9 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"STILL TALKING. NOTED.\"",
-        "* \"THE VEIL. YOUR QUESTION.\"",
-        "* \"PLAINLY.\""
+        "* \"I HEAR YOU. CONTINUE.\"",
+        "* \"ASK ME ABOUT THE VEIL.\"",
+        "* \"AND DO IT PLAINLY.\""
       ]
     },
     {
@@ -160,9 +160,9 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"THE TIDE TURNS. LOG IT.\"",
-        "* \"THE VEIL. AGAIN.\"",
-        "* \"THAT IS THE VEIL.\""
+        "* \"THE TIDE HAS TURNED.\"",
+        "* \"THE VEIL IS THIN NOW.\"",
+        "* \"I'LL ANSWER IF I CAN.\""
       ]
     },
     {
@@ -171,8 +171,8 @@
       "portrait": "percy",
       "lines": [
         "* Percy plants the trident.",
-        "* \"INJURY. NOT SURRENDER.\"",
-        "* The water answers him."
+        "* \"A WOUND. NOT DEFEAT.\"",
+        "* The water rises to him."
       ]
     },
     {
@@ -180,9 +180,9 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"RAIN. WALL. FAN.\"",
-        "* \"FINAL DRILL.\"",
-        "* \"NAME ME, OR DROWN.\""
+        "* \"I CAN'T HOLD IT BACK.\"",
+        "* \"NAME ME, OR DROWN.\"",
+        "* \"SAY IT. QUICKLY.\""
       ]
     },
     {
@@ -191,8 +191,8 @@
       "portrait": "percy",
       "lines": [
         "* Percy opens the sea wide.",
-        "* \"FULL FLOOD. AUTHORISED.\"",
-        "* The whole sea comes with it."
+        "* \"ALL OF IT. NOW.\"",
+        "* The whole sea follows."
       ]
     },
     {
@@ -200,7 +200,7 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"Wait. Who says my name?\"",
+        "* \"Wait. Who are you?\"",
         "* The trident dips an inch."
       ]
     },
@@ -209,13 +209,13 @@
       "speaker": "prometheus",
       "portrait": "prometheus",
       "lines": [
-        "* \"Peace, tide-bitten.\"",
-        "* \"I am the fire's name.\"",
-        "* \"Mortals walk behind a veil\"",
-        "* \"It hides gods, not knives.\"",
-        "* \"End this here.\"",
+        "* \"Peace, son of the sea.\"",
+        "* \"I carried fire to men.\"",
+        "* \"The veil hides the gods.\"",
+        "* \"It cannot hide a blade.\"",
+        "* \"Stop this, here and now.\"",
         "* \"The dead rise in London.\"",
-        "* \"They rise for its sleep.\""
+        "* \"The veil is failing.\""
       ]
     },
     {
@@ -223,7 +223,7 @@
       "speaker": "narrator",
       "lines": [
         "* Percy sits at his desk.",
-        "* \"The fire-carrier took you.\"",
+        "* \"You were sent. I see.\"",
         "* \"The hatch is yours.\""
       ]
     },
@@ -241,7 +241,7 @@
       "speaker": "narrator",
       "lines": [
         "* The trident falls first.",
-        "* Then the man.",
+        "* Percy follows it down.",
         "* The sea goes flat."
       ]
     },
@@ -250,8 +250,8 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"Keep your fire, then.\"",
-        "* \"Do not ask me for water.\""
+        "* \"All right. You win.\"",
+        "* \"I'm done fighting.\""
       ]
     },
     {
@@ -259,32 +259,32 @@
       "speaker": "narrator",
       "lines": [
         "* The wind knocks you flat.",
-        "* Your last save still stands."
+        "* Your last save is safe."
       ]
     },
     {
       "id": "battle_intro_hound",
       "speaker": "narrator",
       "lines": [
-        "* Something moves by the rope.",
-        "* A thin hound guards one knot.",
-        "* FIGHT ends this in one blow."
+        "* Something moves by a rope.",
+        "* A thin hound guards it.",
+        "* One blow would end it."
       ]
     },
     {
       "id": "talk_deck_hound",
       "speaker": "hound",
       "lines": [
-        "* A low growl. Then a thump.",
-        "* It sniffs salt on hands.",
-        "* It settles, eyes on knife."
+        "* A low growl, then a thump.",
+        "* It sniffs the salt on you.",
+        "* It settles, watching you."
       ]
     },
     {
       "id": "hound_win_kill",
       "speaker": "narrator",
       "lines": [
-        "* One blow. The hound is still.",
+        "* One blow. It lies still.",
         "* You step over the rope."
       ]
     },
@@ -293,8 +293,8 @@
       "speaker": "narrator",
       "lines": [
         "* The hound rolls over.",
-        "* It lets you pass the rope.",
-        "* It keeps the knot."
+        "* It lets you past the rope.",
+        "* It stays by its knot."
       ]
     },
     {
@@ -303,8 +303,8 @@
       "pages": [
         {
           "lines": [
-            "* Registry shut. No queue.",
-            "* Your number is up. Later."
+            "* The registry is shut.",
+            "* Nobody inside. It's late."
           ]
         }
       ]
@@ -315,8 +315,8 @@
       "pages": [
         {
           "lines": [
-            "* A pub. Warm. Loud. Dry.",
-            "* Rain files a complaint."
+            "* A pub, loud and warm.",
+            "* Tempting, but not tonight."
           ]
         }
       ]
@@ -327,8 +327,8 @@
       "pages": [
         {
           "lines": [
-            "* Flats. The bells quit.",
-            "* Everyone waits for a text."
+            "* Flats. Lights on upstairs.",
+            "* Nobody comes down to look."
           ]
         }
       ]
@@ -339,8 +339,8 @@
       "pages": [
         {
           "lines": [
-            "* Telephone House. No call.",
-            "* The receiver is off duty."
+            "* Telephone House. Dark.",
+            "* Nobody's picking up."
           ]
         }
       ]
@@ -352,7 +352,7 @@
         {
           "lines": [
             "* A kitchen, still open.",
-            "* Vinegar. Hot oil. Salt."
+            "* Vinegar, hot oil and salt."
           ]
         }
       ]
@@ -364,7 +364,7 @@
         {
           "lines": [
             "* Ferries. Not your ship.",
-            "* Yours has worse snacks."
+            "* Yours is further along."
           ]
         }
       ]
@@ -375,8 +375,8 @@
       "pages": [
         {
           "lines": [
-            "* Dark door. Tonight: SHUT.",
-            "* The poster looks relieved."
+            "* Dark door. Closed tonight.",
+            "* A poster curls in the wet."
           ]
         }
       ]
@@ -387,7 +387,7 @@
       "lines": [
         "* SOUTHAMPTON 55.",
         "* BASINGSTOKE 20.",
-        "* The countdown starts."
+        "* Konrad drives in silence."
       ]
     },
     {
@@ -396,7 +396,7 @@
       "lines": [
         "* SOUTHAMPTON 43.",
         "* BASINGSTOKE 8.",
-        "* Twelve miles gone. No crisps."
+        "* Twelve miles, no talk."
       ]
     },
     {
@@ -405,7 +405,7 @@
       "lines": [
         "* SOUTHAMPTON 30.",
         "* WINCHESTER 12.",
-        "* The sea is on the radio."
+        "* The radio mentions waves."
       ]
     },
     {
@@ -414,7 +414,7 @@
       "lines": [
         "* SOUTHAMPTON 20.",
         "* WINCHESTER 2.",
-        "* One lane now. Snack wrapper."
+        "* Down to one lane."
       ]
     },
     {
@@ -422,8 +422,8 @@
       "speaker": "narrator",
       "lines": [
         "* The radio finds a station.",
-        "* Rain from the west.",
-        "* It sends its regards."
+        "* Rain, heavy from the west.",
+        "* Then a weather warning."
       ]
     },
     {
@@ -431,53 +431,53 @@
       "speaker": "narrator",
       "lines": [
         "* Winchester loses a lane.",
-        "* The car does not slow.",
-        "* Dad calls it momentum."
+        "* Konrad doesn't slow down.",
+        "* Zander grips his seat."
       ]
     },
     {
       "id": "drive_radio_3",
       "speaker": "narrator",
       "lines": [
-        "* A phone in, on the storm.",
-        "* He says it is not natural.",
-        "* His bins are still outside."
+        "* A caller rings the show.",
+        "* He says this isn't normal.",
+        "* His bins blew off at six."
       ]
     },
     {
       "id": "drive_radio_4",
       "speaker": "narrator",
       "lines": [
-        "* The news. A power cut.",
-        "* Two streets, dark.",
-        "* The fridge goes on strike."
+        "* Next, a power cut.",
+        "* Two streets are dark.",
+        "* The reader sounds worried."
       ]
     },
     {
       "id": "drive_radio_5",
       "speaker": "narrator",
       "lines": [
-        "* Wight. Portland. Force 8.",
-        "* The reader says it twice.",
-        "* The sea was not listening."
+        "* Force 8 off Wight.",
+        "* Force 8 off Portland.",
+        "* The reader says it twice."
       ]
     },
     {
       "id": "drive_radio_6",
       "speaker": "narrator",
       "lines": [
-        "* Portsmouth. Sailings held.",
+        "* Portsmouth ferries held.",
         "* Nothing sails before dawn.",
-        "* The car is not a boat."
+        "* The roads are no better."
       ]
     },
     {
       "id": "drive_radio_7",
       "speaker": "narrator",
       "lines": [
-        "* Static. Then a voice.",
+        "* Static, then a calm voice.",
         "* It says the road is clear.",
-        "* The car keeps its speed."
+        "* Konrad keeps his speed."
       ]
     },
     {
@@ -485,8 +485,8 @@
       "speaker": "narrator",
       "lines": [
         "* A long nave on the hill.",
-        "* A square tower. No lights.",
-        "* Winchester is asleep."
+        "* A square tower, no lights.",
+        "* Winchester sleeps."
       ]
     },
     {
@@ -503,8 +503,8 @@
       "speaker": "guard",
       "lines": [
         "* \"Form MN-9, please.\"",
-        "* \"Lovely handwriting.\"",
-        "* \"Captain is coming!\""
+        "* \"Nice handwriting.\"",
+        "* \"The captain's coming!\""
       ],
       "portrait": "morgan"
     },
@@ -542,25 +542,25 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* Rain walks sideways here.",
-            "* Captain Morgan waits,",
-            "* clipboard bone dry."
+            "* Rain blows in sideways.",
+            "* A captain blocks the gate.",
+            "* His clipboard is bone dry."
           ]
         },
         {
           "speaker": "morgan",
-          "portrait": "guard",
+          "portrait": "morgan",
           "lines": [
-            "* \"Name. Business. STORM.\"",
-            "* His eyes are all cloud.",
-            "* The pen crackles."
+            "* \"HALT. NO ONE PASSES.\"",
+            "* \"THE STORM FORBIDS IT.\"",
+            "* \"TURN BACK. NOW.\""
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* The storm is wearing him.",
-            "* Free him, somehow."
+            "* His eyes are grey cloud.",
+            "* The storm is wearing him."
           ]
         }
       ]
@@ -572,8 +572,8 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* Captain Morgan salutes.",
-            "* Thunder salutes back.",
+            "* Morgan salutes stiffly.",
+            "* Thunder answers overhead.",
             "* Talk him round, or fight."
           ]
         }
@@ -588,7 +588,7 @@
           "lines": [
             "* The cloud leaves his eyes.",
             "* \"Was I shouting? Sorry.\"",
-            "* He puts the pen away."
+            "* He tucks his pen away."
           ]
         }
       ]
@@ -601,8 +601,8 @@
           "speaker": "narrator",
           "lines": [
             "* Captain Morgan sits down.",
-            "* The clipboard floats off.",
-            "* The rain does not stop."
+            "* The clipboard slips away.",
+            "* The rain doesn't ease."
           ]
         }
       ]
@@ -614,18 +614,18 @@
       "pages": [
         {
           "speaker": "morgan",
-          "portrait": "guard",
+          "portrait": "morgan",
           "lines": [
-            "* \"Where did my cap go?\"",
+            "* \"Where's my cap gone?\"",
             "* \"Never mind. Thank you.\"",
-            "* \"Go. Percy is worse.\""
+            "* \"Go on. Percy's worse.\""
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* The wind sulks south.",
-            "* The bridge is calling."
+            "* The wind drops, a little.",
+            "* The bridge is ahead."
           ]
         }
       ]
@@ -637,15 +637,15 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* Morgan does not get up.",
-            "* The wind keeps his cap.",
-            "* Nobody says anything."
+            "* Morgan doesn't get up.",
+            "* The wind takes his cap.",
+            "* Nobody says a word."
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* The bridge is calling."
+            "* The bridge is ahead."
           ]
         }
       ]
@@ -657,11 +657,11 @@
       "pages": [
         {
           "speaker": "morgan",
-          "portrait": "guard",
+          "portrait": "morgan",
           "lines": [
             "* \"Thank you. Truly.\"",
-            "* \"The clipboard says go.\"",
-            "* \"I never did read it.\""
+            "* \"I couldn't stop myself.\"",
+            "* \"Percy's still up there.\""
           ]
         }
       ]
@@ -674,8 +674,8 @@
           "speaker": "narrator",
           "lines": [
             "* The wind shoves you back.",
-            "* The bridge is not for you.",
-            "* Not while Morgan rages."
+            "* You can't cross yet.",
+            "* Deal with Morgan first."
           ]
         }
       ]
@@ -688,8 +688,8 @@
           "speaker": "narrator",
           "lines": [
             "* The bridge groans.",
-            "* Percy stands at its end,",
-            "* trident up, hair wild."
+            "* Percy stands at the end.",
+            "* Trident raised, hair wild."
           ]
         },
         {
@@ -697,14 +697,14 @@
           "portrait": "percy",
           "lines": [
             "* \"I CALLED THE STORM.\"",
-            "* \"No. It called ME.\"",
-            "* \"STAND BACK. I CANNOT.\""
+            "* \"NO. IT CALLED ME.\"",
+            "* \"STAND BACK. I CAN'T.\""
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* This hurricane is his.",
+            "* The hurricane is his.",
             "* Stop him. Bring him back."
           ]
         }
@@ -718,7 +718,7 @@
           "speaker": "narrator",
           "lines": [
             "* Percy raises the trident.",
-            "* The sea stands behind him.",
+            "* The sea rises behind him.",
             "* Talk him down, or fight."
           ]
         }
@@ -733,15 +733,15 @@
           "speaker": "percy",
           "portrait": "percy",
           "lines": [
-            "* \"Wait. Who says my name?\"",
-            "* The trident dips an inch."
+            "* \"Wait. Who are you?\"",
+            "* \"Somebody knows my name.\""
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* Then the storm yanks him",
-            "* back. Again!"
+            "* The trident dips an inch.",
+            "* The storm drags him back."
           ]
         }
       ]
@@ -755,7 +755,7 @@
           "speaker": "percy",
           "portrait": "percy",
           "lines": [
-            "* \"The sea... is quiet?\"",
+            "* \"The sea's gone quiet.\"",
             "* \"Did I do all this?\""
           ]
         }
@@ -769,7 +769,7 @@
           "speaker": "narrator",
           "lines": [
             "* The trident falls first.",
-            "* Then the man.",
+            "* Percy follows it down.",
             "* The sea goes flat."
           ]
         }
@@ -784,7 +784,7 @@
           "speaker": "percy",
           "portrait": "percy",
           "lines": [
-            "* \"I remember. All of it.\"",
+            "* \"I remember everything.\"",
             "* \"Sorry about the roofs.\"",
             "* \"And the weather.\""
           ]
@@ -824,15 +824,15 @@
           "speaker": "narrator",
           "lines": [
             "* The wind drops at once.",
-            "* One gull complains.",
-            "* It is very quiet."
+            "* One gull cries out.",
+            "* Then it's very quiet."
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* The sea is a mirror.",
-            "* You did this too."
+            "* The sea lies like glass.",
+            "* You did this."
           ]
         }
       ]
@@ -844,25 +844,25 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* Counter. A lamp. A ledger.",
-            "* Two men. One is Navy.",
-            "* The other owns the kettle."
+            "* Counter, lamp and ledger.",
+            "* One man in Navy blue.",
+            "* The other watches the tea."
           ]
         },
         {
           "speaker": "clerk",
           "lines": [
-            "* \"You are the last one.\"",
+            "* \"You're the last one in.\"",
             "* \"Name, then. Slowly.\"",
-            "* The pen is already wet."
+            "* \"Sign here when I'm done.\""
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* A line left in the ledger.",
-            "* The ink on it is dry.",
-            "* Beside it: a tea ring."
+            "* One line left in the book.",
+            "* Its ink is long dry.",
+            "* Beside it, a tea ring."
           ]
         }
       ]
@@ -874,24 +874,24 @@
         {
           "speaker": "clerk",
           "lines": [
-            "* \"Berth nine. Deck two.\"",
-            "* \"Do not leave the cabin.\"",
-            "* He tears a pink slip."
+            "* \"Berth nine, deck two.\"",
+            "* \"Keep to your cabin.\"",
+            "* \"Sign this pink slip.\""
           ]
         },
         {
           "speaker": "sailor",
           "lines": [
             "* \"Sign it and come on.\"",
-            "* \"I have a ladder to hold.\"",
-            "* \"It is holding my tea.\""
+            "* \"I've a ladder to hold.\"",
+            "* \"Mind the rail, it's wet.\""
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
             "* The slip changes hands.",
-            "* It is warm from a pocket.",
+            "* It's warm from a pocket.",
             "* The gate shuts behind you."
           ]
         }
@@ -907,17 +907,17 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* Wessex Lane. Two wings of",
-            "red brick, a lawn, a bike",
-            "rack with one bike missing a"
+            "* Wessex Lane halls. Two red",
+            "brick wings round a lawn,",
+            "and a bike rack, one bike"
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "wheel.",
-            "* A man is standing at the",
-            "gate with a box he has not"
+            "short a wheel.",
+            "* A man waits at the gate",
+            "holding a box he hasn't"
           ]
         },
         {
@@ -930,27 +930,27 @@
     },
     {
       "id": "s1_approach_lines_2",
-      "speaker": "kronos",
+      "speaker": "konrad",
       "pages": [
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"Montefiore. Fourth block.",
-            "You are in the small room.\""
+            "Montefiore, fourth block.",
+            "You're in the small room."
           ]
         },
         {
-          "speaker": "zeus",
+          "speaker": "zander",
           "lines": [
-            "The letter said this room.",
-            "Desk under the window."
+            "The letter said more room.",
+            "With a desk by the window."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"I wrote the letter. I asked",
-            "for the small one.\""
+            "I wrote the letter, Zander.",
+            "I asked for the small one."
           ]
         }
       ]
@@ -962,24 +962,24 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* He lifts the second box",
-            "without being asked, and",
-            "does not hand it over."
+            "* He takes the second box",
+            "without asking and doesn't",
+            "hand it back."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"Your brother had a first",
-            "from Cambridge by your age.\"",
-            "\"You will not be the second"
+            "Your brother had a first",
+            "from Cambridge at your age.",
+            "So don't be the second"
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "disappointment in this",
-            "family.\""
+            "disappointment. Once is",
+            "quite enough."
           ]
         }
       ]
@@ -991,9 +991,9 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* He walks in without",
-            "looking back to see whether",
-            "you follow."
+            "* He walks in without a look",
+            "to see if you're following.",
+            "You are."
           ]
         }
       ]
@@ -1006,50 +1006,48 @@
           "speaker": "narrator",
           "lines": [
             "* A square of lawn between",
-            "two wings. Bins. A door",
+            "two wings. Bins, and a door",
             "marked LAUNDRY."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"Eight hours a day. I will",
-            "know the hours you keep.\""
+            "Eight hours a day, minimum.",
+            "I will be checking."
           ]
         },
         {
-          "speaker": "zeus",
+          "speaker": "zander",
           "lines": [
-            "\"I have a timetable, mate.\""
+            "I've got a timetable, mate."
           ]
         }
       ]
     },
     {
       "id": "s1_courtyard_lines_2",
-      "speaker": "kronos",
+      "speaker": "konrad",
       "pages": [
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"You have a timetable I have",
-            "seen.\""
+            "You have a timetable.",
+            "I have seen it."
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* He does not raise his",
-            "voice. That is the part that",
-            "lands."
+            "* He never raises his voice.",
+            "That is what makes it land."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"Second year you will have a",
-            "paper. Not a hope of one. A",
-            "paper.\""
+            "By second year, a published",
+            "paper. Not hopes. A paper."
           ]
         }
       ]
@@ -1074,41 +1072,40 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* Room 4.12. A bed, a desk",
-            "under the window, a chair, a",
-            "wardrobe with a swollen"
+            "* Room 4.12. A bed, a desk,",
+            "a chair, and a wardrobe",
+            "with a swollen door."
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "door."
+            "The window is behind it."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"The desk faces the wall so",
-            "the window cannot distract",
-            "you.\""
+            "The desk faces the wall,",
+            "away from the distraction."
           ]
         }
       ]
     },
     {
       "id": "s1_room_lines_2",
-      "speaker": "zeus",
+      "speaker": "zander",
       "pages": [
         {
-          "speaker": "zeus",
+          "speaker": "zander",
           "lines": [
-            "\"I can turn it. Try me.\""
+            "I can turn it round."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"You can. You will not.\""
+            "You can. You won't."
           ]
         },
         {
@@ -1122,28 +1119,27 @@
     },
     {
       "id": "s1_room_lines_3",
-      "speaker": "kronos",
+      "speaker": "konrad",
       "pages": [
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"I built this. Every door",
-            "you walk through, I paid for",
-            "it.\""
+            "I paid for every door",
+            "you walk through here."
           ]
         },
         {
           "speaker": "narrator",
           "lines": [
-            "* The radiator ticks. It",
-            "stops while he is speaking."
+            "* The radiator ticks, then",
+            "stops while he speaks."
           ]
         },
         {
-          "speaker": "kronos",
+          "speaker": "konrad",
           "lines": [
-            "\"Do not embarrass me in",
-            "front of people who matter.\""
+            "Don't embarrass me in front",
+            "of people who matter."
           ]
         }
       ]
@@ -1155,8 +1151,8 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* He leaves. The door does",
-            "not quite close.",
+            "* He leaves. The door won't",
+            "quite close.",
             "* On the desk, a card in his"
           ]
         },
@@ -1167,9 +1163,9 @@
           ]
         },
         {
-          "speaker": "zeus",
+          "speaker": "zander",
           "lines": [
-            "\"Right.\""
+            "Right."
           ]
         }
       ]
@@ -1181,8 +1177,8 @@
         {
           "speaker": "narrator",
           "lines": [
-            "* An engine ticks, cooling.",
-            "* Two men, third floor."
+            "* The engine ticks, cooling.",
+            "* Top deck. Wind howling."
           ]
         }
       ]
@@ -1195,8 +1191,8 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Third floor. Naturally.",
-            "Carry the bags up."
+            "Top deck, of course.",
+            "Bags up. I'll lock the car."
           ]
         }
       ]
@@ -1209,8 +1205,8 @@
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "Car park, Konrad.",
-            "Door's two minutes away."
+            "Konrad, it's a car park.",
+            "The door's right there."
           ]
         }
       ]
@@ -1223,9 +1219,9 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Two minutes. In this.",
-            "With the bags.",
-            "And now wind."
+            "Two minutes, in this wind?",
+            "With all these bags?",
+            "It's getting worse."
           ]
         }
       ]
@@ -1237,8 +1233,8 @@
         {
           "speaker": "urien",
           "lines": [
-            "Please. You two. Please.",
-            "Don't go. I can't do stairs."
+            "Excuse me! Could you wait?",
+            "I can't manage the stairs."
           ]
         }
       ],
@@ -1252,7 +1248,7 @@
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "Sir? Earbuds out."
+            "Sorry. Earbuds out. Yes?"
           ]
         }
       ]
@@ -1264,9 +1260,9 @@
         {
           "speaker": "urien",
           "lines": [
-            "Third floor. Like yours.",
-            "Lift broke on Tuesday.",
-            "Can't manage the stairs."
+            "The lift broke on Tuesday.",
+            "I'm on the third floor.",
+            "And I've a bag to carry."
           ]
         }
       ],
@@ -1280,7 +1276,7 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "And? Bags first."
+            "We have our own bags."
           ]
         }
       ]
@@ -1292,9 +1288,9 @@
         {
           "speaker": "urien",
           "lines": [
-            "Just the one bag.",
-            "Her things. I can't",
-            "carry it alone."
+            "Just one bag, that's all.",
+            "It's my wife's things.",
+            "I can't manage it alone."
           ]
         }
       ],
@@ -1308,8 +1304,8 @@
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "Hand it over.",
-            "I'm going up too."
+            "Give it here. I'll take it.",
+            "Two minutes. I'll be quick."
           ]
         }
       ]
@@ -1322,8 +1318,9 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Get in. We'll drive round.",
-            "It's blowing a gale."
+            "Zander. Get in the car.",
+            "We're driving south. Now.",
+            "I'll explain on the road."
           ]
         }
       ]
@@ -1337,7 +1334,7 @@
           "portrait": "konrad",
           "lines": [
             "Southampton. Ten past four.",
-            "Told you it'd be wet."
+            "I told you it'd be wet."
           ]
         }
       ]
@@ -1350,8 +1347,8 @@
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "Storm's on us.",
-            "Stay behind me."
+            "The storm's right on us.",
+            "Stay close, Konrad."
           ]
         }
       ]
@@ -1364,7 +1361,7 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Tuesday. Explains the rain."
+            "A hurricane. In Hampshire."
           ]
         }
       ]
@@ -1405,24 +1402,24 @@
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* Wessex Lane. Two wings of",
-            "red brick, a lawn, a bike",
-            "rack with one bike missing"
+            "* Wessex Lane halls. Two red",
+            "brick wings round a lawn,",
+            "and a bike rack, one bike"
           ]
         },
         {
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "a wheel."
+            "short a wheel."
           ]
         },
         {
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* A man is standing at the",
-            "gate with a box he has not",
+            "* A man waits at the gate",
+            "holding a box he hasn't",
             "put down."
           ]
         }
@@ -1436,24 +1433,24 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Montefiore. Fourth block.",
-            "You are in the small room."
+            "Montefiore, fourth block.",
+            "You're in the small room."
           ]
         },
         {
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "The letter said small room.",
-            "Desk under the window."
+            "The letter said more room.",
+            "With a desk by the window."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "I wrote the letter. I asked",
-            "for the small one."
+            "I wrote the letter, Zander.",
+            "I asked for the small one."
           ]
         }
       ]
@@ -1466,26 +1463,26 @@
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* He lifts the second box",
-            "without being asked, and",
-            "does not hand it over."
+            "* He takes the second box",
+            "without asking and doesn't",
+            "hand it back."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Your brother earned a first",
-            "from Cambridge by now."
+            "Your brother had a first",
+            "from Cambridge at your age."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "You won't be the second",
-            "disappointment here.",
-            "Not in this hall."
+            "So don't be the second",
+            "disappointment. Once is",
+            "quite enough."
           ]
         }
       ]
@@ -1498,9 +1495,9 @@
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* He walks in without",
-            "looking back to see whether",
-            "you follow."
+            "* He walks in without a look",
+            "to see if you're following.",
+            "You are."
           ]
         }
       ]
@@ -1514,7 +1511,7 @@
           "portrait": "",
           "lines": [
             "* A square of lawn between",
-            "two blocks. Bins. A door",
+            "two wings. Bins, and a door",
             "marked LAUNDRY."
           ]
         },
@@ -1522,15 +1519,15 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Eight hours a day. I will",
-            "be checking that watch."
+            "Eight hours a day, minimum.",
+            "I will be checking."
           ]
         },
         {
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "I have a timetable."
+            "I've got a timetable, mate."
           ]
         }
       ]
@@ -1551,17 +1548,16 @@
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* He does not raise his",
-            "voice. That is the part that",
-            "lands."
+            "* He never raises his voice.",
+            "That is what makes it land."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Second year, you will have a",
-            "paper. Not a hope. A paper."
+            "By second year, a published",
+            "paper. Not hopes. A paper."
           ]
         }
       ]
@@ -1588,24 +1584,24 @@
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* Room 4.12. A bed, a desk",
-            "under the window, a chair,",
-            "a wardrobe with a"
+            "* Room 4.12. A bed, a desk,",
+            "a chair, and a wardrobe",
+            "with a swollen door."
           ]
         },
         {
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "swollen door."
+            "The window is behind it."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "The desk faces the wall.",
-            "It will not tempt you."
+            "The desk faces the wall,",
+            "away from the distraction."
           ]
         }
       ]
@@ -1618,15 +1614,15 @@
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "I can turn it."
+            "I can turn it round."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "You can. You will not.",
-            "Not in my hall."
+            "You can. You won't.",
+            "Not under my roof."
           ]
         },
         {
@@ -1647,23 +1643,23 @@
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Every door in this place",
-            "opens to my key."
+            "I paid for every door",
+            "you walk through here."
           ]
         },
         {
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* The radiator ticks. It",
-            "stops while he is speaking."
+            "* The radiator ticks, then",
+            "stops while he speaks."
           ]
         },
         {
           "speaker": "konrad",
           "portrait": "konrad",
           "lines": [
-            "Do not embarrass me in front",
+            "Don't embarrass me in front",
             "of people who matter."
           ]
         }
@@ -1677,8 +1673,8 @@
           "speaker": "narrator",
           "portrait": "",
           "lines": [
-            "* He leaves. The door does",
-            "not quite close.",
+            "* He leaves. The door won't",
+            "quite close.",
             "* On the desk, a card in his"
           ]
         },
@@ -1696,6 +1692,3544 @@
             "Right."
           ]
         }
+      ]
+    },
+    {
+      "id": "battle_intro_deck_rat",
+      "speaker": "narrator",
+      "lines": [
+        "* A rat eyes your biscuits.",
+        "* It wants the hatch open.",
+        "* It fears the ship's cat."
+      ]
+    },
+    {
+      "id": "talk_deck_rat",
+      "speaker": "deck_rat",
+      "lines": [
+        "* You try some small talk.",
+        "* It sniffs for biscuits.",
+        "* It sighs and squeaks."
+      ]
+    },
+    {
+      "id": "deck_rat_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The rat scurries off.",
+        "* Your biscuits are safe."
+      ]
+    },
+    {
+      "id": "deck_rat_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You share a biscuit.",
+        "* It leaves you a crumb.",
+        "* It scurries off happy."
+      ]
+    },
+    {
+      "id": "battle_intro_gull",
+      "speaker": "narrator",
+      "lines": [
+        "* A gull eyes your chips.",
+        "* It thinks this is a cafe.",
+        "* It fears a closed lid."
+      ]
+    },
+    {
+      "id": "talk_gull",
+      "speaker": "gull",
+      "lines": [
+        "* You mention the weather.",
+        "* It screeches for chips.",
+        "* It steals a crumb."
+      ]
+    },
+    {
+      "id": "gull_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The gull flaps off, loud.",
+        "* Feathers drift down."
+      ]
+    },
+    {
+      "id": "gull_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You toss chips in the air.",
+        "* It catches one cleanly.",
+        "* It leaves you a shiny bit."
+      ]
+    },
+    {
+      "id": "battle_intro_bilge_slime",
+      "speaker": "narrator",
+      "lines": [
+        "* A slime sits by a pipe.",
+        "* It wants warm company.",
+        "* It fears the loud pumps."
+      ]
+    },
+    {
+      "id": "talk_bilge_slime",
+      "speaker": "bilge_slime",
+      "lines": [
+        "* You chat beside the pipe.",
+        "* The slime jiggles softly.",
+        "* It looks less lonely."
+      ]
+    },
+    {
+      "id": "bilge_slime_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The slime sinks away.",
+        "* A puddle marks the spot."
+      ]
+    },
+    {
+      "id": "bilge_slime_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You stay for a warm chat.",
+        "* The slime glows softly.",
+        "* It's here tomorrow too."
+      ]
+    },
+    {
+      "id": "battle_intro_rope_knot",
+      "speaker": "narrator",
+      "lines": [
+        "* A knot blocks the rope.",
+        "* It won't budge for anyone.",
+        "* It dreads a sharp knife."
+      ]
+    },
+    {
+      "id": "talk_rope_knot",
+      "speaker": "rope_knot",
+      "lines": [
+        "* You try to untie it.",
+        "* It pulls tighter.",
+        "* You step back, for now."
+      ]
+    },
+    {
+      "id": "rope_knot_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You cut the knot through.",
+        "* The rope hangs free."
+      ]
+    },
+    {
+      "id": "rope_knot_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You work at the knot.",
+        "* It loosens, then gives.",
+        "* The way is clear now."
+      ]
+    },
+    {
+      "id": "battle_intro_petty_officer",
+      "speaker": "narrator",
+      "lines": [
+        "* An officer holds a board.",
+        "* He wants the forms right.",
+        "* He fears the captain."
+      ]
+    },
+    {
+      "id": "talk_petty_officer",
+      "speaker": "petty_officer",
+      "lines": [
+        "* You ask about his board.",
+        "* He stamps the page twice.",
+        "* He seems quietly pleased."
+      ]
+    },
+    {
+      "id": "petty_officer_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* He starts a report on you.",
+        "* He marches off, furious."
+      ]
+    },
+    {
+      "id": "petty_officer_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You sign the forms neatly.",
+        "* He gives a small nod.",
+        "* The papers are in order."
+      ]
+    },
+    {
+      "id": "battle_intro_rogue_wave",
+      "speaker": "narrator",
+      "lines": [
+        "* A huge wave rears up.",
+        "* It wants onto the deck.",
+        "* It fears the wind dying."
+      ]
+    },
+    {
+      "id": "talk_rogue_wave",
+      "speaker": "rogue_wave",
+      "lines": [
+        "* You hear a low moan.",
+        "* It wants the deck.",
+        "* It swells with hope."
+      ]
+    },
+    {
+      "id": "rogue_wave_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The wave sighs and falls.",
+        "* The deck stays dry."
+      ]
+    },
+    {
+      "id": "rogue_wave_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You let it touch the deck.",
+        "* The wave splashes gently.",
+        "* Then it rolls back out."
+      ]
+    },
+    {
+      "id": "quay_percy_intro__k0",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Percy lowers the trident.",
+            "* His hands shake.",
+            "* Talk him down. Gently."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_percy_intro__k1",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Percy raises the trident.",
+            "* He has heard about you.",
+            "* Talk him down, or fight."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_percy_intro__k2",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Percy smiles, wrongly.",
+            "* \"I COUNT YOUR KILLS.\"",
+            "* Talk him down, or fight."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_percy_intro__k3",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Percy does not raise it.",
+            "* \"I TASTE YOUR VICTORIES.\"",
+            "* Talk, or fight. Fight."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talk_percy__k0",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"PLEASE BE GENTLE.\"",
+        "* \"I AM SCARED INSIDE.\"",
+        "* \"STAY. ASK PLAINLY.\""
+      ]
+    },
+    {
+      "id": "talk_percy__k1",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"I HEAR YOU. BARELY.\"",
+        "* \"THE SEA HEARD YOU TOO.\"",
+        "* \"ASK. DO IT PLAINLY.\""
+      ]
+    },
+    {
+      "id": "talk_percy__k2",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"A HERO WITH WET SHOES.\"",
+        "* \"I COUNT YOUR KILLS.\"",
+        "* \"ASK. I MAY ANSWER.\""
+      ]
+    },
+    {
+      "id": "talk_percy__k3",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"I TASTE YOUR VICTORIES.\"",
+        "* \"FEED ME ONE MORE.\"",
+        "* \"ASK. THEN DROWN.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase2__k0",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"DO NOT LEAVE ME.\"",
+        "* \"IT IS TAKING ME.\"",
+        "* \"I'LL ANSWER IF I CAN.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase2__k1",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"THE TIDE HAS TURNED.\"",
+        "* \"I KNOW WHAT YOU DID.\"",
+        "* \"I ANSWER. UNKINDLY.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase2__k2",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"BRAVE. LOUD. COOKED.\"",
+        "* \"THE VEIL IS THIN NOW.\"",
+        "* \"ASK. I ENJOY THIS.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase2__k3",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"MORE. I AM HUNGRY.\"",
+        "* \"THE VEIL IS GONE NOW.\"",
+        "* \"ASK. THEN BE EATEN.\""
+      ]
+    },
+    {
+      "id": "percy_phase2_line__k0",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy plants the trident.",
+        "* \"I AM SO ASHAMED.\"",
+        "* Water rises. He winces."
+      ]
+    },
+    {
+      "id": "percy_phase2_line__k1",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy plants the trident.",
+        "* \"A WOUND. YOU DID THIS.\"",
+        "* The water rises to him."
+      ]
+    },
+    {
+      "id": "percy_phase2_line__k2",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy plants the trident.",
+        "* \"THAT WAS YOUR BEST?\"",
+        "* The water rises, pleased."
+      ]
+    },
+    {
+      "id": "percy_phase2_line__k3",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy grins at the wound.",
+        "* \"GOOD. FEED ME MORE.\"",
+        "* The water rises, hungry."
+      ]
+    },
+    {
+      "id": "talk_percy_phase3__k0",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"I CAN'T HOLD IT BACK.\"",
+        "* \"TAKE THE SEA. NOT ME.\"",
+        "* \"SAY IT. SOFTLY.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase3__k1",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"I WON'T HOLD IT BACK.\"",
+        "* \"NAME ME, OR DROWN.\"",
+        "* \"SAY IT. QUICKLY.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase3__k2",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"I STOP HUMORING YOU.\"",
+        "* \"NAME ME. OR DROWN.\"",
+        "* \"SAY IT. I DARE YOU.\""
+      ]
+    },
+    {
+      "id": "talk_percy_phase3__k3",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* \"NO MORE WORDS. DROWN.\"",
+        "* \"NAME ME. IF YOU CAN.\"",
+        "* \"SAY IT. I WILL LAUGH.\""
+      ]
+    },
+    {
+      "id": "percy_phase3_line__k0",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy opens the sea wide.",
+        "* \"STAY NEAR. PLEASE.\"",
+        "* The whole sea shakes."
+      ]
+    },
+    {
+      "id": "percy_phase3_line__k1",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy opens the sea wide.",
+        "* \"ALL OF IT. FOR YOU.\"",
+        "* The sea follows, cold."
+      ]
+    },
+    {
+      "id": "percy_phase3_line__k2",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy opens the sea wide.",
+        "* \"ALL OF IT. ON YOU.\"",
+        "* The sea leans in, smiling."
+      ]
+    },
+    {
+      "id": "percy_phase3_line__k3",
+      "speaker": "percy",
+      "portrait": "percy",
+      "lines": [
+        "* Percy opens the deep.",
+        "* \"STILL WATERS CUT DEEP.\"",
+        "* The sea comes to eat."
+      ]
+    },
+    {
+      "id": "battle_intro_sailors__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A sailor holds the hatch.",
+        "* His hands shake a little.",
+        "* Talk to him, or fight."
+      ]
+    },
+    {
+      "id": "battle_intro_sailors__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A sailor ducks the hatch.",
+        "* \"I am a crate. A crate.\"",
+        "* He means it."
+      ]
+    },
+    {
+      "id": "battle_intro_sailors__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The sailor drops his mop.",
+        "* \"Take the deck. Not me!\"",
+        "* He is backing off."
+      ]
+    },
+    {
+      "id": "talk_navy_sailor__k1",
+      "speaker": "sailor",
+      "lines": [
+        "* \"You're not on the list.\"",
+        "* \"Please do not read it.\"",
+        "* \"Go. My watch ends soon.\""
+      ]
+    },
+    {
+      "id": "talk_navy_sailor__k2",
+      "speaker": "sailor",
+      "lines": [
+        "* \"I heard about the rest.\"",
+        "* \"I am only a sailor.\"",
+        "* \"Please. My watch ends.\""
+      ]
+    },
+    {
+      "id": "talk_navy_sailor__k3",
+      "speaker": "sailor",
+      "lines": [
+        "* \"Take lunch. Not me!\"",
+        "* \"I have a cat. Small.\"",
+        "* \"Do it. I am so tired.\""
+      ]
+    },
+    {
+      "id": "battle_intro_hound__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Something moves by a rope.",
+        "* A thin hound watches you.",
+        "* Its tail is tucked in."
+      ]
+    },
+    {
+      "id": "battle_intro_hound__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A thin hound by a rope.",
+        "* It flattens to the deck.",
+        "* It will not meet your eye."
+      ]
+    },
+    {
+      "id": "battle_intro_hound__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* A hound lies on its back.",
+        "* Belly up. Eyes shut.",
+        "* It has already given up."
+      ]
+    },
+    {
+      "id": "talk_deck_hound__k1",
+      "speaker": "hound",
+      "lines": [
+        "* A low whine, no growl.",
+        "* It sniffs the salt, wary.",
+        "* It does not settle."
+      ]
+    },
+    {
+      "id": "talk_deck_hound__k2",
+      "speaker": "hound",
+      "lines": [
+        "* It whimpers and shakes.",
+        "* It sniffs, then flinches.",
+        "* It hides behind the rope."
+      ]
+    },
+    {
+      "id": "talk_deck_hound__k3",
+      "speaker": "hound",
+      "lines": [
+        "* It rolls onto its back.",
+        "* A tiny, hopeful whine.",
+        "* It begs with its eyes."
+      ]
+    },
+    {
+      "id": "battle_intro_gull__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A gull eyes your chips.",
+        "* It watches your hands.",
+        "* One wing stays ready."
+      ]
+    },
+    {
+      "id": "battle_intro_gull__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A gull clutches the rail.",
+        "* It is looking at the sky.",
+        "* It forgot the chips."
+      ]
+    },
+    {
+      "id": "battle_intro_gull__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* A gull sits in a crate.",
+        "* It offers you a chip.",
+        "* It plans to leave."
+      ]
+    },
+    {
+      "id": "talk_gull__k1",
+      "speaker": "gull",
+      "lines": [
+        "* You mention the weather.",
+        "* It screeches, then stops.",
+        "* It keeps its distance."
+      ]
+    },
+    {
+      "id": "talk_gull__k2",
+      "speaker": "gull",
+      "lines": [
+        "* You mention the weather.",
+        "* It shrieks and hops back.",
+        "* It drops a chip. Politely."
+      ]
+    },
+    {
+      "id": "talk_gull__k3",
+      "speaker": "gull",
+      "lines": [
+        "* You say hello. It begs.",
+        "* It drops every chip.",
+        "* It bows, wings low."
+      ]
+    },
+    {
+      "id": "battle_intro_deck_rat__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A rat eyes your biscuits.",
+        "* It is nowhere near them.",
+        "* It watches your boots."
+      ]
+    },
+    {
+      "id": "battle_intro_deck_rat__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A rat shakes by the hatch.",
+        "* The biscuits are yours.",
+        "* It would like to go."
+      ]
+    },
+    {
+      "id": "battle_intro_deck_rat__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* A rat holds up a biscuit.",
+        "* A gift. For your mercy.",
+        "* Its legs are ready."
+      ]
+    },
+    {
+      "id": "talk_deck_rat__k1",
+      "speaker": "deck_rat",
+      "lines": [
+        "* You try some small talk.",
+        "* It squeaks, very softly.",
+        "* It stays near a hole."
+      ]
+    },
+    {
+      "id": "talk_deck_rat__k2",
+      "speaker": "deck_rat",
+      "lines": [
+        "* You try some small talk.",
+        "* It trembles mid squeak.",
+        "* It offers a crumb."
+      ]
+    },
+    {
+      "id": "talk_deck_rat__k3",
+      "speaker": "deck_rat",
+      "lines": [
+        "* It folds its paws. Begs.",
+        "* A squeak meaning please.",
+        "* It points at the hole."
+      ]
+    },
+    {
+      "id": "battle_intro_rope_knot__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A knot blocks the rope.",
+        "* It tightens a little.",
+        "* It dreads a sharp knife."
+      ]
+    },
+    {
+      "id": "battle_intro_rope_knot__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A knot pulls itself tight.",
+        "* It is trying to be small.",
+        "* It has heard of knives."
+      ]
+    },
+    {
+      "id": "battle_intro_rope_knot__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* A knot quietly unties.",
+        "* It would rather be rope.",
+        "* It loosens. Begging."
+      ]
+    },
+    {
+      "id": "talk_rope_knot__k1",
+      "speaker": "rope_knot",
+      "lines": [
+        "* You reach to untie it.",
+        "* It pulls tighter, shaking.",
+        "* You step back, for now."
+      ]
+    },
+    {
+      "id": "talk_rope_knot__k2",
+      "speaker": "rope_knot",
+      "lines": [
+        "* It clenches into a ball.",
+        "* No knot ever said please.",
+        "* It says please anyway."
+      ]
+    },
+    {
+      "id": "talk_rope_knot__k3",
+      "speaker": "rope_knot",
+      "lines": [
+        "* It loosens by itself.",
+        "* It lies limp. No fight.",
+        "* It has stopped pulling."
+      ]
+    },
+    {
+      "id": "battle_intro_petty_officer__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* An officer holds a board.",
+        "* His pen shakes a little.",
+        "* He fears you, and him."
+      ]
+    },
+    {
+      "id": "battle_intro_petty_officer__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* An officer hugs his board.",
+        "* \"The forms are fine!\"",
+        "* He is edging away."
+      ]
+    },
+    {
+      "id": "battle_intro_petty_officer__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* An officer stamps a form.",
+        "* \"Pardon. Granted. Please.\"",
+        "* He is already saluting."
+      ]
+    },
+    {
+      "id": "talk_petty_officer__k1",
+      "speaker": "petty_officer",
+      "lines": [
+        "* You ask about his board.",
+        "* He stamps once. Slowly.",
+        "* He keeps the desk between."
+      ]
+    },
+    {
+      "id": "talk_petty_officer__k2",
+      "speaker": "petty_officer",
+      "lines": [
+        "* You ask about his board.",
+        "* \"I am only paperwork!\"",
+        "* He stamps. Too fast."
+      ]
+    },
+    {
+      "id": "talk_petty_officer__k3",
+      "speaker": "petty_officer",
+      "lines": [
+        "* He hands you the stamp.",
+        "* \"Pass. Any pass. Go.\"",
+        "* He weeps, politely."
+      ]
+    },
+    {
+      "id": "battle_intro_rogue_wave__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A big wave rears up.",
+        "* It wants onto the deck.",
+        "* It leans back, unsure."
+      ]
+    },
+    {
+      "id": "battle_intro_rogue_wave__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A wave curls in on itself.",
+        "* It tries to look flat.",
+        "* It is a puddle. Honest."
+      ]
+    },
+    {
+      "id": "battle_intro_rogue_wave__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* A wave goes flat.",
+        "* It lies on the deck.",
+        "* It begs the wind to stay."
+      ]
+    },
+    {
+      "id": "talk_rogue_wave__k1",
+      "speaker": "rogue_wave",
+      "lines": [
+        "* You hear a low moan.",
+        "* It wants the deck.",
+        "* It does not swell."
+      ]
+    },
+    {
+      "id": "talk_rogue_wave__k2",
+      "speaker": "rogue_wave",
+      "lines": [
+        "* The moan turns to a hiss.",
+        "* It shrinks from boots.",
+        "* It trembles, foam and all."
+      ]
+    },
+    {
+      "id": "talk_rogue_wave__k3",
+      "speaker": "rogue_wave",
+      "lines": [
+        "* It sinks onto the deck.",
+        "* A faint, wet sob.",
+        "* It has stopped swelling."
+      ]
+    },
+    {
+      "id": "battle_intro_bilge_slime__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A slime sits by a pipe.",
+        "* It wants warm company.",
+        "* It quivers at your steps."
+      ]
+    },
+    {
+      "id": "battle_intro_bilge_slime__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* A slime hides in a pipe.",
+        "* Only its eyes show.",
+        "* It quivers. A lot."
+      ]
+    },
+    {
+      "id": "battle_intro_bilge_slime__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* A slime pools on the deck.",
+        "* It looks very beaten.",
+        "* It whispers: please."
+      ]
+    },
+    {
+      "id": "talk_bilge_slime__k1",
+      "speaker": "bilge_slime",
+      "lines": [
+        "* You chat beside the pipe.",
+        "* The slime jiggles, uneasy.",
+        "* It leans away."
+      ]
+    },
+    {
+      "id": "talk_bilge_slime__k2",
+      "speaker": "bilge_slime",
+      "lines": [
+        "* The slime shivers hard.",
+        "* It slides behind the pipe.",
+        "* It says nothing. Loudly."
+      ]
+    },
+    {
+      "id": "talk_bilge_slime__k3",
+      "speaker": "bilge_slime",
+      "lines": [
+        "* The slime goes flat.",
+        "* It tries to be a stain.",
+        "* It begs. In slime."
+      ]
+    },
+    {
+      "id": "percy_gun_get",
+      "speaker": "narrator",
+      "lines": [
+        "* You take the Flintlock.",
+        "* It was not yours.",
+        "* It is now."
+      ]
+    },
+    {
+      "id": "calm_begins",
+      "speaker": "narrator",
+      "lines": [
+        "* The storm is over.",
+        "* Nothing here hunts you.",
+        "* Strangers are only people."
+      ]
+    },
+    {
+      "id": "corrupt_rise_1",
+      "speaker": "narrator",
+      "lines": [
+        "* Something in you hums.",
+        "* The magic is not yours.",
+        "* It is not asking."
+      ]
+    },
+    {
+      "id": "corrupt_rise_2",
+      "speaker": "narrator",
+      "lines": [
+        "* A second voice stirs.",
+        "* It sounds like you.",
+        "* It knows your name."
+      ]
+    },
+    {
+      "id": "corrupt_rise_3",
+      "speaker": "narrator",
+      "lines": [
+        "* You are stronger now.",
+        "* Do not get used to it.",
+        "* It is getting used to you."
+      ]
+    },
+    {
+      "id": "save_point_ask",
+      "speaker": "narrator",
+      "lines": [
+        "* A star hums on the floor.",
+        "* It offers to remember you.",
+        "* Let it?"
+      ],
+      "choices": [
+        {
+          "label": "YES",
+          "sets": [
+            "save_point_yes"
+          ],
+          "goto": "save_point_done"
+        },
+        {
+          "label": "NO",
+          "sets": [
+            "save_point_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "save_point_done",
+      "speaker": "narrator",
+      "lines": [
+        "* Saved. HP restored.",
+        "* You are now adequate.",
+        "* The star remains glowing."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_soton_student",
+      "speaker": "narrator",
+      "lines": [
+        "* A posh student guards",
+        "* Wants Highfield glory",
+        "* Fears missing brunch"
+      ]
+    },
+    {
+      "id": "talk_ped_soton_student",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about lectures.",
+        "* He sighs at attendance.",
+        "* Mum pays for oat lattes."
+      ]
+    },
+    {
+      "id": "ped_soton_student_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Your tap was too hard.",
+        "* Tote spills posh pens."
+      ]
+    },
+    {
+      "id": "ped_soton_student_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You let the student go.",
+        "* He shares a saved seat.",
+        "* Dad funds his escape."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_soton_student__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The student stays wary.",
+        "* Hands hover near bag.",
+        "* Eyes check for help."
+      ]
+    },
+    {
+      "id": "talk_ped_soton_student__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about Solent.",
+        "* He sniffs at the quote.",
+        "* Offers a thin smile."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_soton_student__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The student looks pale.",
+        "* Voice goes all squeaky.",
+        "* Tote acts as shield."
+      ]
+    },
+    {
+      "id": "talk_ped_soton_student__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper your name.",
+        "* He hides behind tote.",
+        "* He squeaks of brunch."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_soton_student__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He shakes quite hard.",
+        "* He wants the bus home.",
+        "* He pines for Highfield."
+      ]
+    },
+    {
+      "id": "talk_ped_soton_student__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for a lift.",
+        "* He points past you.",
+        "* He drops his knit hat."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_solent_student",
+      "speaker": "narrator",
+      "lines": [
+        "* Solent student, cheerful",
+        "* Wants pound meal deal",
+        "* Fears Soton union talk"
+      ]
+    },
+    {
+      "id": "talk_ped_solent_student",
+      "speaker": "narrator",
+      "lines": [
+        "* Student loves meal deal",
+        "* Often jokes about Soton",
+        "* Union is better, honest"
+      ]
+    },
+    {
+      "id": "ped_solent_student_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Your hit steals chips",
+        "* Student counts chips"
+      ]
+    },
+    {
+      "id": "ped_solent_student_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You step back calmly",
+        "* Student offers one chip",
+        "* A truce over meal deal"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_solent_student__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Student steps back wary",
+        "* Holds chips extra tight",
+        "* Mentions Soton very fast"
+      ]
+    },
+    {
+      "id": "talk_ped_solent_student__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Asks if you ate already",
+        "* Guards the last sandwich",
+        "* Says Soton can wait"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_solent_student__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Student hides behind bin",
+        "* Deal bag shakes loudly",
+        "* Voice squeaks re Soton"
+      ]
+    },
+    {
+      "id": "talk_ped_solent_student__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Whispers please no lunch",
+        "* Clutches deal proudly",
+        "* Still rates union higher"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_solent_student__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Student bolts to exit",
+        "* Meal deal flies behind",
+        "* They want bus back home"
+      ]
+    },
+    {
+      "id": "talk_ped_solent_student__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Begs you to share crisps",
+        "* Drops crumbs pleading",
+        "* Wants Soton taxi now"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_chip_shop",
+      "speaker": "narrator",
+      "lines": [
+        "* He fries chips daily.",
+        "* He wants quick queues.",
+        "* He fears soggy chips."
+      ]
+    },
+    {
+      "id": "talk_ped_chip_shop",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for chips.",
+        "* He hypes extra salt.",
+        "* Radio cheers a six."
+      ]
+    },
+    {
+      "id": "ped_chip_shop_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Chips fly everywhere.",
+        "* He guards his fryer."
+      ]
+    },
+    {
+      "id": "ped_chip_shop_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You leave his till shut.",
+        "* He sighs at the rain.",
+        "* Gull steals one chip."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_chip_shop__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes your boots wary.",
+        "* Salt stays in fist.",
+        "* Radio hums far away."
+      ]
+    },
+    {
+      "id": "talk_ped_chip_shop__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You chat, he nods low.",
+        "* Extra salt meets pause.",
+        "* Cricket crackles on."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_chip_shop__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He ducks behind fryer.",
+        "* Till bell rings scared.",
+        "* Chicken cools unseen."
+      ]
+    },
+    {
+      "id": "talk_ped_chip_shop__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You speak, he flinches.",
+        "* He offers cold gravy.",
+        "* Radio still plays tunes."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_chip_shop__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He packs bags to flee.",
+        "* Door bell begs mercy.",
+        "* Bus idles near shop."
+      ]
+    },
+    {
+      "id": "talk_ped_chip_shop__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk, he shakes.",
+        "* He hides the hot oil.",
+        "* Gull waits for scraps."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_landlord",
+      "speaker": "narrator",
+      "lines": [
+        "* He guards quiz night.",
+        "* He wants calm last call.",
+        "* He fears darts in bowls."
+      ]
+    },
+    {
+      "id": "talk_ped_landlord",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for a quiz hint.",
+        "* He slides crisps closer.",
+        "* He asks which pub quiz."
+      ]
+    },
+    {
+      "id": "ped_landlord_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* His mop becomes a sword.",
+        "* Sticky floor aids him."
+      ]
+    },
+    {
+      "id": "ped_landlord_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the landlord.",
+        "* He soothes the old till.",
+        "* He offers you oatcake."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_landlord__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Landlord eyes you wary.",
+        "* He locks good glasses.",
+        "* He counts bar snacks."
+      ]
+    },
+    {
+      "id": "talk_ped_landlord__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about toilet.",
+        "* He says customers only.",
+        "* He folds arms firmly."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_landlord__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hides behind pumps.",
+        "* His smile left early.",
+        "* He grips an empty crate."
+      ]
+    },
+    {
+      "id": "talk_ped_landlord__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper about quiz.",
+        "* He answers from doorway.",
+        "* His voice shakes softly."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_landlord__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He packs to leave town.",
+        "* His keys rattle loudly.",
+        "* He points at exit sign."
+      ]
+    },
+    {
+      "id": "talk_ped_landlord__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for water.",
+        "* He grabs his coat first.",
+        "* He waves at the door."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_foreman",
+      "speaker": "narrator",
+      "lines": [
+        "* He likes tea and tiles.",
+        "* He wants 6am sharp.",
+        "* He fears wonky grout."
+      ]
+    },
+    {
+      "id": "talk_ped_foreman",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the tiles.",
+        "* He says is no problem.",
+        "* He offers tea. Still hot."
+      ]
+    },
+    {
+      "id": "ped_foreman_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Tiles crack. Tea slops.",
+        "* He sighs. Grout survives."
+      ]
+    },
+    {
+      "id": "ped_foreman_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You leave his tiles be.",
+        "* He nods. Is no problem.",
+        "* He pours you hot tea."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_foreman__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes your boots. Wary.",
+        "* He guards the tea tin.",
+        "* His grout line is perfect."
+      ]
+    },
+    {
+      "id": "talk_ped_foreman__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask. He stalls.",
+        "* He hugs the level tool.",
+        "* He checks grout twice."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_foreman__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hides behind tiles.",
+        "* His tea shakes. Tiles",
+        "* He fears the grout dust."
+      ]
+    },
+    {
+      "id": "talk_ped_foreman__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask. He trembles.",
+        "* He hides the tea tin.",
+        "* His level drips sweat."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_foreman__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He packs tea. Fast.",
+        "* He wants his van now.",
+        "* His tiles beg you leave."
+      ]
+    },
+    {
+      "id": "talk_ped_foreman__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask. He runs laps.",
+        "* He drops the tea. Gone.",
+        "* His van door screams shut."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ladder",
+      "speaker": "narrator",
+      "lines": [
+        "* A tradesman on a ladder.",
+        "* He wants a level shelf.",
+        "* He fears wobbly rain."
+      ]
+    },
+    {
+      "id": "talk_ped_ladder",
+      "speaker": "narrator",
+      "lines": [
+        "* You say one minute?",
+        "* He nods, eyes on shelf.",
+        "* He taps spirit level."
+      ]
+    },
+    {
+      "id": "ped_ladder_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You shake his ladder.",
+        "* Paint taps out a beat."
+      ]
+    },
+    {
+      "id": "ped_ladder_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You do not shake it.",
+        "* He resumes level chat.",
+        "* One minute means five."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ladder__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He grips ladder rails.",
+        "* Bubble hides in level.",
+        "* He measures your pace."
+      ]
+    },
+    {
+      "id": "talk_ped_ladder__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes shelf, not you.",
+        "* You get a long pause.",
+        "* He whispers one minute."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ladder__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He clutches one rung.",
+        "* His ladder feels tall.",
+        "* He mouths one minute."
+      ]
+    },
+    {
+      "id": "talk_ped_ladder__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He peeks past level.",
+        "* Voice shakes on screws.",
+        "* He counts bolts twice."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ladder__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He spots his van gap.",
+        "* His boots seek ground.",
+        "* He folds tape measure."
+      ]
+    },
+    {
+      "id": "talk_ped_ladder__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He points at his van.",
+        "* Ladder legs squeak too.",
+        "* He mouths bye softly."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_saints_fan",
+      "speaker": "narrator",
+      "lines": [
+        "* Scarfed Saints pensioner",
+        "* He wants chips, calm hope",
+        "* He fears weather and VAR"
+      ]
+    },
+    {
+      "id": "talk_ped_saints_fan",
+      "speaker": "narrator",
+      "lines": [
+        "* He raises his flask",
+        "* He sighs about August",
+        "* His scarf flutters"
+      ]
+    },
+    {
+      "id": "ped_saints_fan_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* He drops his chips",
+        "* He yells we were robbed"
+      ]
+    },
+    {
+      "id": "ped_saints_fan_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You let him keep seat",
+        "* He offers one chip back",
+        "* He smiles past his scarf"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_saints_fan__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Wary eyes check boots",
+        "* He holds flask as shield",
+        "* He counts your steps"
+      ]
+    },
+    {
+      "id": "talk_ped_saints_fan__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Easy now, soft boots",
+        "* He guards his chips flat",
+        "* His flask taps his scarf"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_saints_fan__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hugs his scarf tight",
+        "* His flask rattles loudly",
+        "* He steps behind a bin"
+      ]
+    },
+    {
+      "id": "talk_ped_saints_fan__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He trades space for calm",
+        "* His voice squeaks shyly",
+        "* He clutches flask tight"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_saints_fan__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Terrified he scans gates",
+        "* He grips scarf to run",
+        "* He whispers of leaving"
+      ]
+    },
+    {
+      "id": "talk_ped_saints_fan__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He begs the bus comes",
+        "* His shoes squeak wetly",
+        "* He mouths ticket, home"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_pompey_fan",
+      "speaker": "narrator",
+      "lines": [
+        "* A lost away fan blinks.",
+        "* He seeks the ferry home.",
+        "* He fears missed sailing."
+      ]
+    },
+    {
+      "id": "talk_ped_pompey_fan",
+      "speaker": "narrator",
+      "lines": [
+        "* You offer dock help.",
+        "* He hides his blue scarf.",
+        "* He sighs play up Pompey."
+      ]
+    },
+    {
+      "id": "ped_pompey_fan_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* His chips land seaward.",
+        "* Scarf flaps like flag."
+      ]
+    },
+    {
+      "id": "ped_pompey_fan_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the stray fan.",
+        "* He shares one chip.",
+        "* Ferry talk lifts him."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_pompey_fan__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He steps back warily.",
+        "* He clutches his scarf.",
+        "* He eyes the ferry gate."
+      ]
+    },
+    {
+      "id": "talk_ped_pompey_fan__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He asks the ferry way.",
+        "* You note polite rivalry.",
+        "* He nods but stays wary."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_pompey_fan__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He trembles by gulls.",
+        "* His scarf ducks down.",
+        "* He points to ferry boat."
+      ]
+    },
+    {
+      "id": "talk_ped_pompey_fan__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He whispers soft Pompey.",
+        "* You point to ferry.",
+        "* He hides scarf again."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_pompey_fan__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He wants the ferry now.",
+        "* His knees wobble badly.",
+        "* He hugs the lost scarf."
+      ]
+    },
+    {
+      "id": "talk_ped_pompey_fan__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He begs for ferry help.",
+        "* You wave toward dock.",
+        "* He scurries ferryward."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cruise_tourist",
+      "speaker": "narrator",
+      "lines": [
+        "* A tourist in sun hat",
+        "* They crave proper tea",
+        "* They fear missing ship"
+      ]
+    },
+    {
+      "id": "talk_ped_cruise_tourist",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask of tea shops",
+        "* They point past pier",
+        "* They flash the lanyard"
+      ]
+    },
+    {
+      "id": "ped_cruise_tourist_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You bonk the sun hat",
+        "* Their camera wobbles low"
+      ]
+    },
+    {
+      "id": "ped_cruise_tourist_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You step back kindly",
+        "* They offer you chips",
+        "* They smile past gulls"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cruise_tourist__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A wary tourist grips hat",
+        "* They keep tea unsipped",
+        "* Their lanyard hides low"
+      ]
+    },
+    {
+      "id": "talk_ped_cruise_tourist__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You murmur of warm tea",
+        "* They nod but step back",
+        "* They guard their chips"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cruise_tourist__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Tourist shakes in fright",
+        "* They clutch their camera",
+        "* Their tea cools untouched"
+      ]
+    },
+    {
+      "id": "talk_ped_cruise_tourist__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You say tea shops nearby",
+        "* They hug camera tight",
+        "* Their hat dips so low"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cruise_tourist__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Terrified tourist points",
+        "* They eye the big ship",
+        "* Two hours feel too short"
+      ]
+    },
+    {
+      "id": "talk_ped_cruise_tourist__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper of the ship",
+        "* They count gangway steps",
+        "* Their tea is forgotten"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_greggs",
+      "speaker": "narrator",
+      "lines": [
+        "* Queue veteran on guard.",
+        "* Wants warm sausage roll.",
+        "* Fears bare warm trays."
+      ]
+    },
+    {
+      "id": "talk_ped_greggs",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the queue.",
+        "* He names each pastry.",
+        "* He praises vegan rolls."
+      ]
+    },
+    {
+      "id": "ped_greggs_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* He drops his roll.",
+        "* Flakes land on shoes."
+      ]
+    },
+    {
+      "id": "ped_greggs_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare him kindly.",
+        "* He offers warm crumbs.",
+        "* Both cheer for sausage."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_greggs__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He steps back from you.",
+        "* He guards his roll.",
+        "* His queue shuffle slows."
+      ]
+    },
+    {
+      "id": "talk_ped_greggs__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes you warily still.",
+        "* He counts rolls aloud.",
+        "* He saves one for later."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_greggs__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hides by the till.",
+        "* His roll shakes too.",
+        "* He whispers no lunch."
+      ]
+    },
+    {
+      "id": "talk_ped_greggs__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He talks, lips flaky.",
+        "* He offers crumbs only.",
+        "* He begs eat elsewhere."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_greggs__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He backs to the door.",
+        "* He begs to leave queue.",
+        "* He clutches roll tight."
+      ]
+    },
+    {
+      "id": "talk_ped_greggs__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He squeaks of pastries.",
+        "* He points to the exit.",
+        "* He waves you off."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_warden",
+      "speaker": "narrator",
+      "lines": [
+        "* The quay warden waits.",
+        "* Wants fair tickets only.",
+        "* Fears late gulls."
+      ]
+    },
+    {
+      "id": "talk_ped_warden",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask of grace.",
+        "* He notes two minutes.",
+        "* He smiles. Barely."
+      ]
+    },
+    {
+      "id": "ped_warden_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* A ticket flutters down.",
+        "* He writes it anyway."
+      ]
+    },
+    {
+      "id": "ped_warden_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the warden.",
+        "* He gives two minutes.",
+        "* Tablet stays shut."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_warden__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He steps back. Wary.",
+        "* Tablet held like shield.",
+        "* New gulls gossip loud."
+      ]
+    },
+    {
+      "id": "talk_ped_warden__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk. He frowns.",
+        "* He timed that frown.",
+        "* It took two minutes."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_warden__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hides by bollard.",
+        "* Tablet shakes in rain.",
+        "* He begs the fog help."
+      ]
+    },
+    {
+      "id": "talk_ped_warden__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk. He ducks.",
+        "* He offers the tablet.",
+        "* Please take it. Take it."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_warden__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes the path home.",
+        "* Tablet clutched tight.",
+        "* He plots a quick exit."
+      ]
+    },
+    {
+      "id": "talk_ped_warden__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk. He bolts.",
+        "* Tablet flies to gulls.",
+        "* He yells, ticketed."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_gull_thief",
+      "speaker": "narrator",
+      "lines": [
+        "* A gull guards chip bags.",
+        "* He wants your hot chips.",
+        "* He fears an empty plate."
+      ]
+    },
+    {
+      "id": "talk_ped_gull_thief",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the chips.",
+        "* He heard the bag rustle.",
+        "* He likes sea salt best."
+      ]
+    },
+    {
+      "id": "ped_gull_thief_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You swat the chip thief.",
+        "* He drops one crumb only."
+      ]
+    },
+    {
+      "id": "ped_gull_thief_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare a crisp fry.",
+        "* He snatches it midair.",
+        "* The quay becomes a cafe."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_gull_thief__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* A gull eyes your feet.",
+        "* He hugs his chip stash.",
+        "* He watches your hands."
+      ]
+    },
+    {
+      "id": "talk_ped_gull_thief__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You greet the gull.",
+        "* He guards his salt pile.",
+        "* He tracks your pockets."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_gull_thief__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The gull puffs up big.",
+        "* He hides behind a bin.",
+        "* He begs for calm crumbs."
+      ]
+    },
+    {
+      "id": "talk_ped_gull_thief__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for chip news.",
+        "* He crouches by cold fry.",
+        "* He fears your menu chat."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_gull_thief__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He shakes his tail hard.",
+        "* He eyes the ferry home.",
+        "* He wants this quay gone."
+      ]
+    },
+    {
+      "id": "talk_ped_gull_thief__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You call out crumbs.",
+        "* He packs to fly away.",
+        "* He waves one grey wing."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_spoons",
+      "speaker": "narrator",
+      "lines": [
+        "* Ten am. Pint. App open.",
+        "* Loves cheapest deal here",
+        "* Fears cheap pints ending"
+      ]
+    },
+    {
+      "id": "talk_ped_spoons",
+      "speaker": "narrator",
+      "lines": [
+        "* He taps app. Pint found.",
+        "* Saved points. He smiles.",
+        "* Loves rain. Cosy seats."
+      ]
+    },
+    {
+      "id": "ped_spoons_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Foam flies. App survives",
+        "* Keeps pint. Stays loyal."
+      ]
+    },
+    {
+      "id": "ped_spoons_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* Shares chips. Easy smile",
+        "* Toasts your old boots.",
+        "* App gives free pie slice"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_spoons__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Wary. Pint held tight.",
+        "* He checks app. Less calm",
+        "* Rain felt safer than you"
+      ]
+    },
+    {
+      "id": "talk_ped_spoons__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Low chat. Pint held near",
+        "* App points feel far away",
+        "* Saves spare chips now."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_spoons__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Grips pint. Table shakes",
+        "* Saved no chips for you.",
+        "* Cheap deal feels far."
+      ]
+    },
+    {
+      "id": "talk_ped_spoons__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Hushed. Pint held close.",
+        "* Counts exits. Not points",
+        "* Forgets cheap deal. Sigh"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_spoons__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Eyes door. Pint stays.",
+        "* Packs app. No more pints",
+        "* Rain outside looks safer"
+      ]
+    },
+    {
+      "id": "talk_ped_spoons__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He begs. App falls down.",
+        "* Wants leave. Pint left.",
+        "* Hoards spare chair seats"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_hen_do",
+      "speaker": "narrator",
+      "lines": [
+        "* Sash squad hits pier",
+        "* They want cake snaps",
+        "* Bride fears rain"
+      ]
+    },
+    {
+      "id": "talk_ped_hen_do",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for photos",
+        "* Bride dies inside",
+        "* Still she poses"
+      ]
+    },
+    {
+      "id": "ped_hen_do_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Glitter flies up",
+        "* L plate wobbles off"
+      ]
+    },
+    {
+      "id": "ped_hen_do_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the squad",
+        "* Bride breathes out",
+        "* Confetti lends mercy"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_hen_do__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Sashes spot bruises",
+        "* They go quiet",
+        "* Glitter stays alert"
+      ]
+    },
+    {
+      "id": "talk_ped_hen_do__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for pics",
+        "* Bride answers short",
+        "* L plate blocks lens"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_hen_do__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Veils tremble hard",
+        "* L plate hides bride",
+        "* Sashes step back"
+      ]
+    },
+    {
+      "id": "talk_ped_hen_do__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for snacks",
+        "* Sashes say no food",
+        "* Bride hides behind"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_hen_do__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Squad wants the bus",
+        "* Glitter packs fast",
+        "* Bride grabs L plate"
+      ]
+    },
+    {
+      "id": "talk_ped_hen_do__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You shout hello",
+        "* Squad runs for bus",
+        "* Glitter drops behind"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ferry",
+      "speaker": "narrator",
+      "lines": [
+        "* Red Funnel commuter.",
+        "* They want the 7.45 boat.",
+        "* They fear more delays."
+      ]
+    },
+    {
+      "id": "talk_ped_ferry",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the 7.45.",
+        "* They sigh. Cold coffee.",
+        "* Lanyard swings. Late."
+      ]
+    },
+    {
+      "id": "ped_ferry_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You whack their coffee.",
+        "* Lukewarm coffee spills."
+      ]
+    },
+    {
+      "id": "ped_ferry_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the commuter.",
+        "* They hug their thermos.",
+        "* The 7.45 says soon."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ferry__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Wary eyes. Lanyard up.",
+        "* They clutch cold coffee.",
+        "* The 7.45 is late again."
+      ]
+    },
+    {
+      "id": "talk_ped_ferry__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask. They step back.",
+        "* Lukewarm coffee sloshes.",
+        "* They mutter of delays."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ferry__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Frightened. Lanyard up.",
+        "* They hide behind coffee.",
+        "* The ferry feels far."
+      ]
+    },
+    {
+      "id": "talk_ped_ferry__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You speak. They flinch.",
+        "* Thermos is their shield.",
+        "* Lanyard swings wild."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_ferry__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Terrified. Lanyard flaps",
+        "* They want the next boat.",
+        "* The 7.45 can wait."
+      ]
+    },
+    {
+      "id": "talk_ped_ferry__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk. They shake.",
+        "* Cold coffee quivers.",
+        "* They eye the gangway."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_wi_lady",
+      "speaker": "narrator",
+      "lines": [
+        "* A WI lady holds her tin.",
+        "* She wants fair tea chat.",
+        "* Dreads a dropped sponge."
+      ]
+    },
+    {
+      "id": "talk_ped_wi_lady",
+      "speaker": "narrator",
+      "lines": [
+        "* Jam first or cream?",
+        "* She sips, eyes sponge.",
+        "* You praise her Victoria."
+      ]
+    },
+    {
+      "id": "ped_wi_lady_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You whack her cake tin.",
+        "* Cake tin rings loudly."
+      ]
+    },
+    {
+      "id": "ped_wi_lady_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the WI lady.",
+        "* She shares one bun.",
+        "* She calls you dear."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_wi_lady__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* She steps back, wary.",
+        "* Tin guards her still.",
+        "* Sponge hides under lid."
+      ]
+    },
+    {
+      "id": "talk_ped_wi_lady__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about jam first.",
+        "* She answers, guarded.",
+        "* Tin stays between you."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_wi_lady__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* She clutches tin.",
+        "* Voice shakes like jelly.",
+        "* She eyes the door."
+      ]
+    },
+    {
+      "id": "talk_ped_wi_lady__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You speak soft and slow.",
+        "* She nods, eyes the cake.",
+        "* She whispers, jam first."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_wi_lady__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* She backs to exit, fast.",
+        "* Tin raised as shield.",
+        "* She plans escape now."
+      ]
+    },
+    {
+      "id": "talk_ped_wi_lady__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper, no fear.",
+        "* She squeaks, cream first",
+        "* She edges to the door."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_mudlark",
+      "speaker": "narrator",
+      "lines": [
+        "* He hunts low tide mud.",
+        "* He wants old coins.",
+        "* He fears warm dry mud."
+      ]
+    },
+    {
+      "id": "talk_ped_mudlark",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask of his finds.",
+        "* He smiles, beep proud.",
+        "* He shows one bent fork."
+      ]
+    },
+    {
+      "id": "ped_mudlark_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* His detector drops down.",
+        "* It still beeps, sadly."
+      ]
+    },
+    {
+      "id": "ped_mudlark_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the mudlarker.",
+        "* He offers a wet sock.",
+        "* It adds to the stink."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_mudlark__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He steps back a bit.",
+        "* Detector swings wide.",
+        "* He counts your boots."
+      ]
+    },
+    {
+      "id": "talk_ped_mudlark__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask, he hears less.",
+        "* Detector wobbles low.",
+        "* He notes your wet shoes."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_mudlark__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hides past a bucket.",
+        "* His pouch shrinks too.",
+        "* Gull shields his knees."
+      ]
+    },
+    {
+      "id": "talk_ped_mudlark__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You speak, he ducks low.",
+        "* His pouch jumps shut.",
+        "* Coins hide in his sock."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_mudlark__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He packs up the mud.",
+        "* He waves at the sea.",
+        "* He wants the tide back."
+      ]
+    },
+    {
+      "id": "talk_ped_mudlark__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk, he backs away.",
+        "* Detector waves goodbye.",
+        "* He mouths, no more."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_busker",
+      "speaker": "narrator",
+      "lines": [
+        "* Cape busker tunes guitar",
+        "* He wants encore coins",
+        "* He fears rain and gulls"
+      ]
+    },
+    {
+      "id": "talk_ped_busker",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about song three",
+        "* He plays all three again",
+        "* Hat tips, cape flaps"
+      ]
+    },
+    {
+      "id": "ped_busker_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Guitar twangs, hat flies",
+        "* Cape tangles in chords"
+      ]
+    },
+    {
+      "id": "ped_busker_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare him, he bows",
+        "* He strums thanks, badly",
+        "* His hat stays on, mostly"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_busker__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* New scars? He steps back",
+        "* Cape pulls over his hat",
+        "* Guitar hugs his chest"
+      ]
+    },
+    {
+      "id": "talk_ped_busker__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk, guitar squeaks",
+        "* He answers in song two",
+        "* Cape stays between you"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_busker__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hides by his guitar",
+        "* Song three stops midnote",
+        "* Hat brim shakes badly"
+      ]
+    },
+    {
+      "id": "talk_ped_busker__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You talk, he flinches",
+        "* Hat shields his chin",
+        "* Guitar hums, no songs"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_busker__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He packs cape and guitar",
+        "* Encore dreams flee pier",
+        "* He tiptoes, cape drags"
+      ]
+    },
+    {
+      "id": "talk_ped_busker__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper, he retreats",
+        "* Cape startles a gull",
+        "* His three songs merge"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_dog_walker",
+      "speaker": "narrator",
+      "lines": [
+        "* Dog walker, raincoat on.",
+        "* Wants treats to share.",
+        "* Fears baths and puddles."
+      ]
+    },
+    {
+      "id": "talk_ped_dog_walker",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about his coat.",
+        "* He shows off treat bags.",
+        "* He says he is all talk."
+      ]
+    },
+    {
+      "id": "ped_dog_walker_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You thump his treat bag.",
+        "* The Staffie still wags."
+      ]
+    },
+    {
+      "id": "ped_dog_walker_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the walker.",
+        "* He shares one biscuit.",
+        "* Staffie naps in puddle."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_dog_walker__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Walker steps sideways.",
+        "* Treat bag clicks shut.",
+        "* Staffie peeks out shyly."
+      ]
+    },
+    {
+      "id": "talk_ped_dog_walker__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He offers one biscuit.",
+        "* Staffie snorts and wags.",
+        "* He counts treat bags."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_dog_walker__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Walker hugs the Staffie.",
+        "* Hood flies up in fright.",
+        "* Treats spill in the mud."
+      ]
+    },
+    {
+      "id": "talk_ped_dog_walker__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hugs bags very tight.",
+        "* Staffie whimpers softly.",
+        "* He offers crumbs only."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_dog_walker__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Walker backs to gate.",
+        "* Staffie shakes in coat.",
+        "* He mouths walkies, go."
+      ]
+    },
+    {
+      "id": "talk_ped_dog_walker__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He drops a treat bag.",
+        "* Staffie bolts to gate.",
+        "* He yells, walkies, go."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_sotonian",
+      "speaker": "narrator",
+      "lines": [
+        "* A kind local waves hi.",
+        "* He wants chip shop news.",
+        "* He fears quiet buses."
+      ]
+    },
+    {
+      "id": "talk_ped_sotonian",
+      "speaker": "narrator",
+      "lines": [
+        "* He offers you a napkin.",
+        "* He shares ferry tales.",
+        "* His tea goes cold oddly."
+      ]
+    },
+    {
+      "id": "ped_sotonian_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* He drops his knit hat.",
+        "* His chips flee nowhere."
+      ]
+    },
+    {
+      "id": "ped_sotonian_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* He beams and shares bun.",
+        "* He knows the bus driver.",
+        "* He calls that proper job."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_sotonian__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He steps behind a bin.",
+        "* His smile checks the door.",
+        "* He counts your wet shoes."
+      ]
+    },
+    {
+      "id": "talk_ped_sotonian__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He asks why folks ran.",
+        "* He guards his last chip.",
+        "* He offers rain as gossip."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_sotonian__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He hugs the brick wall.",
+        "* His tea shakes in a mug.",
+        "* He whispers to a gull."
+      ]
+    },
+    {
+      "id": "talk_ped_sotonian__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He talks to the lamppost.",
+        "* He says your shoes creak.",
+        "* He begs his hat to help."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_sotonian__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He backs toward the ferry.",
+        "* He packs his wool scarf.",
+        "* He begs the tide to hurry."
+      ]
+    },
+    {
+      "id": "talk_ped_sotonian__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He waves at empty boats.",
+        "* He sings to stop shaking.",
+        "* He counts gulls then runs."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cyclist",
+      "speaker": "narrator",
+      "lines": [
+        "* Cyclist in tight lycra.",
+        "* Strava wants that loop.",
+        "* Pigeons near cafe lanes."
+      ]
+    },
+    {
+      "id": "talk_ped_cyclist",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the bell.",
+        "* They ring it twice.",
+        "* Maps beep a tiny route."
+      ]
+    },
+    {
+      "id": "ped_cyclist_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The bell flies, ringing.",
+        "* Lycra meets wet tarmac."
+      ]
+    },
+    {
+      "id": "ped_cyclist_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You wave them through.",
+        "* They nod and pedal off.",
+        "* Bell says close thanks."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cyclist__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* They eye your fists.",
+        "* Lycra stays ready to bolt.",
+        "* Bell stays silent this"
+      ]
+    },
+    {
+      "id": "talk_ped_cyclist__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about lycra rips.",
+        "* They guard the fresh seam.",
+        "* One eye stays on exit."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cyclist__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* They shuffle behind a bin.",
+        "* Strava app is not opened.",
+        "* Even the bell hides away."
+      ]
+    },
+    {
+      "id": "talk_ped_cyclist__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You mention their bell.",
+        "* They flinch at the ring.",
+        "* Lycra clings to bin shade."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_cyclist__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* They back toward",
+        "* Hands shake on bars.",
+        "* They want the lane to end."
+      ]
+    },
+    {
+      "id": "talk_ped_cyclist__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper about lanes.",
+        "* They point to the bridge.",
+        "* Feet already find pedals."
+      ]
+    },
+    {
+      "id": "battle_intro_ped_crane_op",
+      "speaker": "narrator",
+      "lines": [
+        "* Crane man sips tea aloft",
+        "* He wants lunch at noon",
+        "* He fears gull feasts"
+      ]
+    },
+    {
+      "id": "talk_ped_crane_op",
+      "speaker": "narrator",
+      "lines": [
+        "* You shout up to the cab",
+        "* He cups ear by flask",
+        "* Soup fogs the glass"
+      ]
+    },
+    {
+      "id": "ped_crane_op_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You bonk his sandwich",
+        "* Tea sails toward harbour"
+      ]
+    },
+    {
+      "id": "ped_crane_op_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You lift your hands high",
+        "* He nods down from cab",
+        "* Flask stays safe aloft"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_crane_op__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes you past flask",
+        "* Cab door stays shut",
+        "* He wants harbour weather"
+      ]
+    },
+    {
+      "id": "talk_ped_crane_op__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You call up very softly",
+        "* He lifts one wary brow",
+        "* Cable creaks overhead"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_crane_op__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* He clutches flask tight",
+        "* Gull hides by his hat",
+        "* He wants to finish tea"
+      ]
+    },
+    {
+      "id": "talk_ped_crane_op__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You wave small and slow",
+        "* He ducks by flask top",
+        "* He whispers to his tea"
+      ]
+    },
+    {
+      "id": "battle_intro_ped_crane_op__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* He begs to climb down",
+        "* Flask sways in his hand",
+        "* He wants shore leave now"
+      ]
+    },
+    {
+      "id": "talk_ped_crane_op__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You shout stay still",
+        "* He covers ears with hat",
+        "* Cab ladder looks so far"
+      ]
+    },
+    {
+      "id": "quay_bloke_idle",
+      "speaker": "narrator",
+      "lines": [
+        "* Psst. Nice coat, eh?",
+        "* Rain again, innit?",
+        "* Chips smell lovely"
+      ]
+    },
+    {
+      "id": "quay_bloke_leave",
+      "speaker": "narrator",
+      "lines": [
+        "* He knows too much"
+      ]
+    },
+    {
+      "id": "battle_intro_police_pcso",
+      "speaker": "narrator",
+      "lines": [
+        "* A PCSO blinks at you.",
+        "* \"Evening, sir. Have you",
+        "* been killing anyone?\""
+      ]
+    },
+    {
+      "id": "talk_police_pcso",
+      "speaker": "narrator",
+      "lines": [
+        "* You speak to him.",
+        "* He said morning, sir.",
+        "* His radio crackles."
+      ]
+    },
+    {
+      "id": "police_pcso_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You swing your fist.",
+        "* His whistle drops."
+      ]
+    },
+    {
+      "id": "police_pcso_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You lower your hands.",
+        "* He nods, quite relieved.",
+        "* He keeps big distance."
+      ]
+    },
+    {
+      "id": "battle_intro_police_pcso__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The PCSO checks his notes.",
+        "* \"That is several, sir.\"",
+        "* His whistle shakes."
+      ]
+    },
+    {
+      "id": "talk_police_pcso__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The PCSO watches your hand",
+        "* \"Slowly, sir.\"",
+        "* It stays civil."
+      ]
+    },
+    {
+      "id": "battle_intro_police_pcso__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The PCSO has gone pale.",
+        "* \"I only do bike marking.\"",
+        "* He is not leaving."
+      ]
+    },
+    {
+      "id": "talk_police_pcso__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The PCSO does not blink.",
+        "* The radio hisses numbers.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_pcso__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The PCSO radios in.",
+        "* \"It is him. Send anyone.\"",
+        "* He stays anyway."
+      ]
+    },
+    {
+      "id": "talk_police_pcso__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The PCSO has stopped talki",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_constable",
+      "speaker": "narrator",
+      "lines": [
+        "* A Constable steps forward.",
+        "* \"Evening, sir. A word.\"",
+        "* He taps the truncheon."
+      ]
+    },
+    {
+      "id": "talk_police_constable",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the pier.",
+        "* He opens the notebook.",
+        "* He writes in triplicate."
+      ]
+    },
+    {
+      "id": "police_constable_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You grab his truncheon.",
+        "* He logs it as hostile."
+      ]
+    },
+    {
+      "id": "police_constable_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare the constable.",
+        "* He looks quite grateful.",
+        "* He still writes it down."
+      ]
+    },
+    {
+      "id": "battle_intro_police_constable__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The Constable gets a book.",
+        "* \"I have a list of names.\"",
+        "* \"You are on it, sir.\""
+      ]
+    },
+    {
+      "id": "talk_police_constable__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The Constable watches your",
+        "* \"Slowly, sir.\"",
+        "* It stays civil."
+      ]
+    },
+    {
+      "id": "battle_intro_police_constable__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The Constable frowns.",
+        "* \"Hands where I see them.\"",
+        "* Several of him arrive."
+      ]
+    },
+    {
+      "id": "talk_police_constable__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The Constable does not bli",
+        "* The radio hisses numbers.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_constable__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The Constable looks tired.",
+        "* \"This ends tonight, sir.\"",
+        "* The truncheon is out."
+      ]
+    },
+    {
+      "id": "talk_police_constable__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The Constable has stopped ",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_dog_unit",
+      "speaker": "narrator",
+      "lines": [
+        "* A dog and handler appear.",
+        "* \"Evening. He likes you.\"",
+        "* The dog does not."
+      ]
+    },
+    {
+      "id": "talk_police_dog_unit",
+      "speaker": "narrator",
+      "lines": [
+        "* You mutter about leads.",
+        "* The dog yanks, thrilled.",
+        "* He says, stay behind."
+      ]
+    },
+    {
+      "id": "police_dog_unit_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You trip the lead loop.",
+        "* The dog loves the chaos."
+      ]
+    },
+    {
+      "id": "police_dog_unit_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You step back slowly.",
+        "* He nods, quite relieved.",
+        "* The dog sits, briefly."
+      ]
+    },
+    {
+      "id": "battle_intro_police_dog_unit__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The dog strains the lead.",
+        "* \"He smells the quay, sir.\"",
+        "* \"And what you did.\""
+      ]
+    },
+    {
+      "id": "talk_police_dog_unit__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The handler watches your h",
+        "* \"Slowly, sir.\"",
+        "* It stays civil."
+      ]
+    },
+    {
+      "id": "battle_intro_police_dog_unit__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The handler gives slack.",
+        "* \"I would run, sir.\"",
+        "* The dog has opinions."
+      ]
+    },
+    {
+      "id": "talk_police_dog_unit__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The handler does not blink",
+        "* The radio hisses numbers.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_dog_unit__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The handler drops lead.",
+        "* \"Sorry about this, sir.\"",
+        "* He is not sorry."
+      ]
+    },
+    {
+      "id": "talk_police_dog_unit__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The handler has stopped ta",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_armed",
+      "speaker": "narrator",
+      "lines": [
+        "* An armed officer arrives.",
+        "* \"Evening, sir. Stay put.\"",
+        "* A red dot finds you."
+      ]
+    },
+    {
+      "id": "talk_police_armed",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask about the laser.",
+        "* He logs it. No comment.",
+        "* He says stay where you"
+      ]
+    },
+    {
+      "id": "police_armed_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You tap his visor. It",
+        "* Laser wobbles. Still grim."
+      ]
+    },
+    {
+      "id": "police_armed_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You lower your hands. He",
+        "* The radio crackles.",
+        "* It stays procedural."
+      ]
+    },
+    {
+      "id": "battle_intro_police_armed__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The visor tilts at you.",
+        "* \"We have had calls, sir.\"",
+        "* \"Rather a lot of them.\""
+      ]
+    },
+    {
+      "id": "talk_police_armed__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The officer watches your h",
+        "* \"Slowly, sir.\"",
+        "* It stays civil."
+      ]
+    },
+    {
+      "id": "battle_intro_police_armed__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The red dot is steady.",
+        "* \"Do not do anything fun.\"",
+        "* It is not a joke."
+      ]
+    },
+    {
+      "id": "talk_police_armed__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The officer does not blink",
+        "* The radio hisses numbers.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_armed__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The officer radios in.",
+        "* \"Target is the one.\"",
+        "* No warning shot."
+      ]
+    },
+    {
+      "id": "talk_police_armed__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The officer has stopped ta",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_riot",
+      "speaker": "narrator",
+      "lines": [
+        "* A line of shields forms.",
+        "* \"Evening, sir. Please",
+        "* step back. All of you.\""
+      ]
+    },
+    {
+      "id": "talk_police_riot",
+      "speaker": "narrator",
+      "lines": [
+        "* He notes your shoes.",
+        "* He taps shield twice.",
+        "* He says move back."
+      ]
+    },
+    {
+      "id": "police_riot_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* Shields stack. You stop.",
+        "* He holds. No applause."
+      ]
+    },
+    {
+      "id": "police_riot_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You walk off slowly.",
+        "* He lowers shield slightly.",
+        "* He nods. Very grateful."
+      ]
+    },
+    {
+      "id": "battle_intro_police_riot__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The shields lock together.",
+        "* \"Sir, this is not a game.\"",
+        "* A spotlight swings in."
+      ]
+    },
+    {
+      "id": "talk_police_riot__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The shield line watches yo",
+        "* \"Slowly, sir.\"",
+        "* It stays civil."
+      ]
+    },
+    {
+      "id": "battle_intro_police_riot__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad stands still.",
+        "* \"We have the whole quay.\"",
+        "* It is quiet. Too quiet."
+      ]
+    },
+    {
+      "id": "talk_police_riot__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The shield line does not b",
+        "* The radio hisses numbers.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_riot__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The shields do not rattle.",
+        "* \"This is the last word.\"",
+        "* They mean it."
+      ]
+    },
+    {
+      "id": "talk_police_riot__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The shield line has stoppe",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_inspector",
+      "speaker": "narrator",
+      "lines": [
+        "* A man in a mac waits.",
+        "* \"Ah. There you are.\"",
+        "* \"A few questions.\""
+      ]
+    },
+    {
+      "id": "talk_police_inspector",
+      "speaker": "narrator",
+      "lines": [
+        "* You say hello. He sighs.",
+        "* He notes your accent.",
+        "* I have a few questions."
+      ]
+    },
+    {
+      "id": "police_inspector_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* You thump him. He wobbles.",
+        "* Mac flaps. Tea spills"
+      ]
+    },
+    {
+      "id": "police_inspector_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You spare him. He blinks.",
+        "* He files that under odd.",
+        "* He offers you a seat."
+      ]
+    },
+    {
+      "id": "battle_intro_police_inspector__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector has a file.",
+        "* \"Quite a thick one now.\"",
+        "* He pours a tea."
+      ]
+    },
+    {
+      "id": "talk_police_inspector__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector watches your",
+        "* \"Slowly, sir.\"",
+        "* It stays civil."
+      ]
+    },
+    {
+      "id": "battle_intro_police_inspector__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector sighs.",
+        "* \"I wanted a quiet life.\"",
+        "* \"You did not.\""
+      ]
+    },
+    {
+      "id": "talk_police_inspector__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector does not bli",
+        "* The radio hisses numbers.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_inspector__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector sips tea.",
+        "* \"Shall we finish this?\"",
+        "* The tea goes cold."
+      ]
+    },
+    {
+      "id": "talk_police_inspector__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector has stopped ",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "talk_police_inspector_phase1",
+      "speaker": "narrator",
+      "lines": [
+        "* \"One question at a time.\"",
+        "* \"Where were you, sir?\"",
+        "* He clicks his pen."
+      ]
+    },
+    {
+      "id": "police_inspector_phase1_line",
+      "speaker": "narrator",
+      "lines": [
+        "* The Inspector sighs.",
+        "* \"Armed unit, then.\"",
+        "* A red dot appears."
+      ]
+    },
+    {
+      "id": "talk_police_inspector_phase2",
+      "speaker": "narrator",
+      "lines": [
+        "* \"I have a file on you.\"",
+        "* \"It is quite thick.\"",
+        "* He sips his tea."
+      ]
+    },
+    {
+      "id": "police_inspector_phase2_line",
+      "speaker": "narrator",
+      "lines": [
+        "* He raises a hand.",
+        "* \"Shields, please.\"",
+        "* A line forms behind."
+      ]
+    },
+    {
+      "id": "talk_police_inspector_phase3",
+      "speaker": "narrator",
+      "lines": [
+        "* \"Nearly done, sir.\"",
+        "* \"Just the paperwork.\"",
+        "* He yawns."
+      ]
+    },
+    {
+      "id": "police_inspector_phase3_line",
+      "speaker": "narrator",
+      "lines": [
+        "* The tea goes cold.",
+        "* \"Let us close this.\"",
+        "* The file is open."
       ]
     }
   ]
