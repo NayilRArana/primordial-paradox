@@ -3,23 +3,57 @@
   "kind": "powers",
   "powers": [
     {
+      "id": "static_jab",
+      "name": "Static Jab",
+      "wielder": "zander",
+      "cost": 1,
+      "power": 8,
+      "effect": "attack",
+      "element": "storm",
+      "anim": "spark_small",
+      "sfx": "zap",
+      "note": "CORRUPT 2026-11-30: Zander's base lightning power (his god is Zeus). Small and deadpan; Sky Splitter outranks it once unlocked (the strongest unlocked power of a wielder is used)."
+    },
+    {
       "id": "tide_step",
       "name": "Tide Step",
       "cost": 1,
       "power": 6,
       "effect": "attack",
-      "element": "sea"
+      "element": "sea",
+      "anim": "tide",
+      "sfx": "splash",
+      "wielder": "percy",
+      "note": "CORRUPT 2026-11-30: Percy's own power; he uses it once recruited. It is never a fallback for another member (a power with a wielder only goes to that wielder)."
     },
     {
       "id": "sky_splitter",
       "name": "Sky Splitter",
       "wielder": "zander",
       "cost": 1,
-      "power": 18,
+      "power": 20,
       "effect": "attack",
       "element": "storm",
       "anim": "bolt_sky",
-      "note": "FINAL-SCOPE 2026-11-03: a heavier Master Bolt strike, a big bolt from above."
+      "sfx": "thunder_crack",
+      "note": "FINAL-SCOPE 2026-11-03: a heavier Master Bolt strike, a big bolt from above. MORAL 2026-11-30: locked until pp_all_encounters_killed(); 20 of 40 is half of Percy.",
+      "unlock_flag": "all_encounters_killed",
+      "unlock_weapon": "master_bolt",
+      "unlock_line": "* Sky Splitter is yours."
+    },
+    {
+      "id": "sky_splitter_kirin",
+      "name": "Sky Splitter",
+      "wielder": "zander",
+      "cost": 1,
+      "power": 22,
+      "cap_kind": "kirin",
+      "effect": "attack",
+      "element": "storm",
+      "anim": "kirin",
+      "sfx": "kirin_gather",
+      "unlock_weapon": "master_bolt",
+      "note": "KIRIN 2026-11-30: Sky Splitter with the Master Bolt equipped; outranks the plain row by power. Capped by project.json corruption kirin_cap (30), under Percy's 40 hp."
     },
     {
       "id": "entropy",
@@ -30,6 +64,7 @@
       "effect": "attack",
       "element": "time",
       "anim": "age",
+      "sfx": "entropy",
       "note": "FINAL-SCOPE 2026-11-03: time runs fast on the enemy; it ages, cracks and crumbles under an hourglass."
     },
     {
@@ -41,6 +76,7 @@
       "effect": "attack",
       "element": "earth",
       "anim": "quake",
+      "sfx": "rumble",
       "note": "FINAL-SCOPE 2026-11-03: an earthquake, gemstones rising out of the ground under the enemy."
     }
   ]

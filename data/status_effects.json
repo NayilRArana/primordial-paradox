@@ -5,7 +5,7 @@
     {
       "id": "tipsy",
       "name": "Tipsy",
-      "description": "Speed halved. Slow on the dodge arena, last in turn order.",
+      "description": "Speed halved. The SOUL moves at half speed; a tipsy enemy hits at half damage.",
       "duration_turns": 3,
       "stacking": "refresh",
       "tick_effect": "none",
@@ -13,23 +13,50 @@
       "speed_multiplier_percent": 50,
       "arena_move_multiplier_percent": 50,
       "turn_order_penalty": true,
-      "applied_by": ["warm_lager", "enemy_attack"],
+      "applied_by": [
+        "warm_lager",
+        "enemy_attack"
+      ],
       "inflict_line": "* {target} is Tipsy.",
-      "expire_line": "* {target} sobers up."
+      "expire_line": "* {target} sobers up.",
+      "enemy_attack_multiplier_percent": 75,
+      "hint_actor": "Your SOUL wobbles at half speed.",
+      "hint_enemy": "Its hits land softer.",
+      "indicator": {
+        "glyph": "cup",
+        "colour": "gold"
+      },
+      "short": "TIPSY"
     },
     {
       "id": "high",
       "name": "High",
-      "description": "Commands get swapped at random. FIGHT may become TALK.",
+      "description": "Commands get swapped at random; a high enemy may whiff its attack.",
       "duration_turns": 3,
       "stacking": "refresh",
       "tick_effect": "none",
       "tick_amount": 0,
-      "command_swap_chance_percent": 50,
-      "swap_pool": ["FIGHT", "POWER", "TALK", "SPARE", "ITEM"],
-      "applied_by": ["dodgy_brownie", "enemy_attack"],
+      "command_swap_chance_percent": 35,
+      "swap_pool": [
+        "FIGHT",
+        "POWER",
+        "TALK",
+        "SPARE",
+        "ITEM"
+      ],
+      "applied_by": [
+        "dodgy_brownie",
+        "enemy_attack"
+      ],
       "inflict_line": "* {target} is High.",
-      "expire_line": "* {target} comes down."
+      "expire_line": "* {target} comes down.",
+      "hint_actor": "Commands may swap for another.",
+      "hint_enemy": "It may whiff its attack.",
+      "indicator": {
+        "glyph": "leaf",
+        "colour": "mercy_hi"
+      },
+      "short": "HIGH"
     },
     {
       "id": "hungover",
@@ -41,38 +68,69 @@
       "tick_amount": 2,
       "tick_timing": "end_of_turn",
       "can_kill": false,
-      "cured_by": ["builders_tea"],
-      "applied_by": ["cold_kebab", "enemy_attack"],
+      "cured_by": [
+        "builders_tea"
+      ],
+      "applied_by": [
+        "cold_kebab",
+        "enemy_attack"
+      ],
       "inflict_line": "* {target} is Hungover.",
       "tick_line": "* {target} feels dreadful.",
-      "expire_line": "* The hangover lifts."
+      "expire_line": "* The hangover lifts.",
+      "aliases": [
+        "hangover"
+      ],
+      "hint_actor": "You lose HP every turn.",
+      "hint_enemy": "It loses HP every turn.",
+      "indicator": {
+        "glyph": "zzz",
+        "colour": "grey"
+      },
+      "short": "HUNGOV"
     },
     {
       "id": "snow",
       "name": "Snow",
-      "description": "Wired. Act twice per turn.",
-      "duration_turns": 2,
+      "description": "Wired. The party acts twice this turn.",
+      "duration_turns": 1,
       "stacking": "refresh",
       "tick_effect": "none",
       "tick_amount": 0,
       "actions_per_turn": 2,
       "self_only": true,
-      "applied_by": ["triple_espresso"],
+      "applied_by": [
+        "triple_espresso"
+      ],
       "inflict_line": "* You are wired.",
-      "expire_line": "* The shakes wear off."
+      "expire_line": "* The shakes wear off.",
+      "hint_actor": "You get a second round before it acts.",
+      "indicator": {
+        "glyph": "flake",
+        "colour": "white"
+      },
+      "short": "SNOW"
     },
     {
       "id": "charm",
       "name": "Charm",
-      "description": "Target skips its next attack.",
+      "description": "Target skips its next attacks (one per turn left).",
       "duration_turns": 2,
       "stacking": "refresh",
       "tick_effect": "none",
       "tick_amount": 0,
       "skip_attack": true,
-      "applied_by": ["lynx_africa"],
+      "applied_by": [
+        "lynx_africa"
+      ],
       "inflict_line": "* {target} is overwhelmed.",
-      "expire_line": "* {target} recovers."
+      "expire_line": "* {target} recovers.",
+      "hint_enemy": "It will skip its attack.",
+      "indicator": {
+        "glyph": "heart",
+        "colour": "hp_hi"
+      },
+      "short": "CHARM"
     },
     {
       "id": "blind",
@@ -83,9 +141,395 @@
       "tick_effect": "none",
       "tick_amount": 0,
       "skip_attack": true,
-      "applied_by": ["bear_spray"],
+      "applied_by": [
+        "bear_spray"
+      ],
       "inflict_line": "* {target} cannot see.",
-      "expire_line": "* {target} blinks it clear."
+      "expire_line": "* {target} blinks it clear.",
+      "hint_enemy": "It will miss its attack.",
+      "indicator": {
+        "glyph": "eye",
+        "colour": "will"
+      },
+      "short": "BLIND"
+    },
+    {
+      "id": "drunk",
+      "name": "Drunk",
+      "description": "Tipsy plus stumbling: SOUL at half speed, commands may swap; a drunk enemy hits weaker and may whiff.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "arena_move_multiplier_percent": 50,
+      "command_swap_chance_percent": 25,
+      "enemy_attack_multiplier_percent": 70,
+      "applied_by": [
+        "pint_of_regret"
+      ],
+      "cured_by": [
+        "builders_tea"
+      ],
+      "inflict_line": "* {target} is Drunk.",
+      "expire_line": "* {target} sobers up. Mostly.",
+      "hint_actor": "Your SOUL wobbles and commands may swap.",
+      "hint_enemy": "It stumbles: weaker hits, sometimes none.",
+      "indicator": {
+        "glyph": "bottle",
+        "colour": "low_hi"
+      },
+      "short": "DRUNK"
+    },
+    {
+      "id": "poison",
+      "name": "Poison",
+      "description": "Lose 2 HP at the end of every turn (never the last HP). Builders Tea cures it.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "hp_loss",
+      "tick_amount": 2,
+      "tick_timing": "end_of_turn",
+      "can_kill": false,
+      "applied_by": [
+        "enemy_attack"
+      ],
+      "cured_by": [
+        "builders_tea"
+      ],
+      "inflict_line": "* {target} is Poisoned.",
+      "tick_line": "* {target} feels the poison.",
+      "expire_line": "* The poison fades.",
+      "hint_actor": "You lose HP every turn.",
+      "hint_enemy": "It loses HP every turn.",
+      "indicator": {
+        "glyph": "skull",
+        "colour": "mercy"
+      },
+      "short": "POISON"
+    },
+    {
+      "id": "regen",
+      "name": "Regen",
+      "description": "Recover 2 HP at the end of every turn. Party only.",
+      "duration_turns": 2,
+      "stacking": "refresh",
+      "tick_effect": "hp_gain",
+      "tick_amount": 2,
+      "tick_timing": "end_of_turn",
+      "self_only": true,
+      "applied_by": [],
+      "inflict_line": "* {target} feels better by the minute.",
+      "tick_line": "* {target} recovers a little.",
+      "expire_line": "* The glow fades.",
+      "hint_actor": "You recover HP every turn.",
+      "indicator": {
+        "glyph": "plus",
+        "colour": "will_hi"
+      },
+      "short": "REGEN"
+    },
+    {
+      "id": "frightened",
+      "name": "Frightened",
+      "description": "The enemy has heard what you do. It cowers and hits at 70 percent.",
+      "duration_turns": 99,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "enemy_attack_multiplier_percent": 70,
+      "applied_by": [
+        "world_kills"
+      ],
+      "inflict_line": "* {target} cowers.",
+      "expire_line": "* {target} steadies.",
+      "hint_enemy": "It is afraid. Its hits land softer.",
+      "indicator": {
+        "glyph": "drop",
+        "colour": "grey"
+      },
+      "short": "AFRAID"
+    },
+    {
+      "id": "terrified",
+      "name": "Terrified",
+      "description": "The enemy is too scared to attack on its first turn.",
+      "duration_turns": 1,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "skip_attack": true,
+      "applied_by": [
+        "world_kills"
+      ],
+      "inflict_line": "* {target} freezes.",
+      "expire_line": "* {target} bolts up again.",
+      "hint_enemy": "It is too scared to attack.",
+      "indicator": {
+        "glyph": "shiver",
+        "colour": "white"
+      },
+      "short": "FROZEN"
+    },
+    {
+      "id": "seasick",
+      "name": "Seasick",
+      "description": "Wobbly: the SOUL moves at 60 percent speed and commands may swap; a seasick enemy hits softer.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "arena_move_multiplier_percent": 60,
+      "command_swap_chance_percent": 20,
+      "enemy_attack_multiplier_percent": 80,
+      "hint_actor": "The deck will not hold still.",
+      "hint_enemy": "Its hits land softer.",
+      "applied_by": [
+        "red_funnel_ticket",
+        "enemy_attack"
+      ],
+      "inflict_line": "* {target} is Seasick.",
+      "expire_line": "* The seasick passes.",
+      "indicator": {
+        "glyph": "wave",
+        "colour": "grey"
+      },
+      "short": "SEASIK"
+    },
+    {
+      "id": "full",
+      "name": "Full",
+      "description": "Slow but mending: SOUL at 70 percent speed, regain 2 HP at the end of every turn.",
+      "duration_turns": 2,
+      "stacking": "refresh",
+      "tick_effect": "hp_gain",
+      "tick_amount": 2,
+      "arena_move_multiplier_percent": 70,
+      "tick_timing": "end_of_turn",
+      "tick_line": "* {target} digests happily.",
+      "self_only": true,
+      "hint_actor": "You are slow, and healing.",
+      "applied_by": [
+        "greggs_sausage_roll",
+        "enemy_attack"
+      ],
+      "inflict_line": "* {target} is Full.",
+      "expire_line": "* The full passes.",
+      "indicator": {
+        "glyph": "bowl",
+        "colour": "will_hi"
+      },
+      "short": "FULL"
+    },
+    {
+      "id": "saucy",
+      "name": "Saucy",
+      "description": "Slippery: the SOUL slides at 130 percent speed and commands may swap.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "arena_move_multiplier_percent": 130,
+      "command_swap_chance_percent": 15,
+      "self_only": true,
+      "hint_actor": "You slide further than you meant.",
+      "applied_by": [
+        "curry_sauce_sachet"
+      ],
+      "inflict_line": "* {target} is Saucy.",
+      "expire_line": "* The saucy passes.",
+      "indicator": {
+        "glyph": "blob",
+        "colour": "gold"
+      },
+      "short": "SAUCY"
+    },
+    {
+      "id": "smug",
+      "name": "Smug",
+      "description": "The target rolls its eyes: it hits at 85 percent damage.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "enemy_attack_multiplier_percent": 85,
+      "hint_enemy": "It is distracted by its own smirk.",
+      "applied_by": [
+        "tote_bag"
+      ],
+      "inflict_line": "* {target} is Smug.",
+      "expire_line": "* The smug passes.",
+      "indicator": {
+        "glyph": "smirk",
+        "colour": "white"
+      },
+      "short": "SMUG"
+    },
+    {
+      "id": "pride",
+      "name": "Pride",
+      "description": "Scarf up: regain 1 HP at the end of every turn.",
+      "duration_turns": 4,
+      "stacking": "refresh",
+      "tick_effect": "hp_gain",
+      "tick_amount": 1,
+      "tick_timing": "end_of_turn",
+      "tick_line": "* {target} sings quietly.",
+      "self_only": true,
+      "hint_actor": "You hum the Saints song.",
+      "applied_by": [
+        "saints_scarf"
+      ],
+      "inflict_line": "* {target} is Pride.",
+      "expire_line": "* The pride passes.",
+      "indicator": {
+        "glyph": "flag",
+        "colour": "hp_hi"
+      },
+      "short": "PRIDE"
+    },
+    {
+      "id": "puffed",
+      "name": "Puffed",
+      "description": "Cloud cover: the SOUL moves at 115 percent speed, but commands may swap.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "arena_move_multiplier_percent": 115,
+      "command_swap_chance_percent": 10,
+      "self_only": true,
+      "hint_actor": "You float, slightly.",
+      "applied_by": [
+        "fruity_disposable",
+        "nicotine_pouch"
+      ],
+      "inflict_line": "* {target} is Puffed.",
+      "expire_line": "* The puffed wears off.",
+      "indicator": {
+        "glyph": "cloud",
+        "colour": "white"
+      },
+      "short": "PUFFED"
+    },
+    {
+      "id": "wheezy",
+      "name": "Wheezy",
+      "description": "A noir cough: lose 1 HP at the end of every turn.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "hp_loss",
+      "tick_amount": 1,
+      "tick_timing": "end_of_turn",
+      "can_kill": false,
+      "tick_line": "* {target} coughs, nobly.",
+      "self_only": true,
+      "hint_actor": "You cough, with style.",
+      "applied_by": [
+        "roll_up"
+      ],
+      "inflict_line": "* {target} is Wheezy.",
+      "expire_line": "* The wheezy wears off.",
+      "indicator": {
+        "glyph": "smoke",
+        "colour": "grey"
+      },
+      "short": "WHEEZE"
+    },
+    {
+      "id": "mellow",
+      "name": "Mellow",
+      "description": "Slow and easily amused: SOUL at 60 percent speed, commands may swap, regain 1 HP a turn.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "hp_gain",
+      "tick_amount": 1,
+      "arena_move_multiplier_percent": 60,
+      "command_swap_chance_percent": 20,
+      "tick_timing": "end_of_turn",
+      "tick_line": "* {target} giggles at nothing.",
+      "self_only": true,
+      "hint_actor": "Everything is mildly hilarious.",
+      "applied_by": [
+        "suspicious_roll"
+      ],
+      "inflict_line": "* {target} is Mellow.",
+      "expire_line": "* The mellow wears off.",
+      "indicator": {
+        "glyph": "moon",
+        "colour": "mercy_hi"
+      },
+      "short": "MELLOW"
+    },
+    {
+      "id": "jittery",
+      "name": "Jittery",
+      "description": "Wired: act twice, then pay for it. Lose 2 HP at the end of every turn.",
+      "duration_turns": 2,
+      "stacking": "refresh",
+      "tick_effect": "hp_loss",
+      "tick_amount": 2,
+      "actions_per_turn": 2,
+      "tick_timing": "end_of_turn",
+      "can_kill": false,
+      "tick_line": "* {target} twitches, then dips.",
+      "self_only": true,
+      "hint_actor": "Two rounds, then the crash.",
+      "applied_by": [
+        "snow_day_powder"
+      ],
+      "inflict_line": "* {target} is Jittery.",
+      "expire_line": "* The jittery wears off.",
+      "indicator": {
+        "glyph": "bolt",
+        "colour": "white"
+      },
+      "short": "JITTER"
+    },
+    {
+      "id": "tripping",
+      "name": "Technicolour",
+      "description": "The quay looks like a screensaver: commands swap 40 percent of the time, SOUL at 90 percent speed.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "command_swap_chance_percent": 40,
+      "arena_move_multiplier_percent": 90,
+      "self_only": true,
+      "hint_actor": "The seagulls are in colour.",
+      "applied_by": [
+        "technicolour_blotter"
+      ],
+      "inflict_line": "* {target} is Technicolour.",
+      "expire_line": "* The technicolour wears off.",
+      "indicator": {
+        "glyph": "spiral",
+        "colour": "will"
+      },
+      "short": "TECHNI"
+    },
+    {
+      "id": "shroomed",
+      "name": "Shroomed",
+      "description": "The carpet breathes: commands swap 30 percent of the time, SOUL at 80 percent speed.",
+      "duration_turns": 3,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "command_swap_chance_percent": 30,
+      "arena_move_multiplier_percent": 80,
+      "self_only": true,
+      "hint_actor": "Chance of anything.",
+      "applied_by": [
+        "mystery_mushrooms"
+      ],
+      "inflict_line": "* {target} is Shroomed.",
+      "expire_line": "* The shroomed wears off.",
+      "indicator": {
+        "glyph": "shroom",
+        "colour": "low_hi"
+      },
+      "short": "SHROOM"
     }
   ]
 }

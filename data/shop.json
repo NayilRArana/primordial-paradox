@@ -9,17 +9,202 @@
       "npc_line": "Cash or card. No returns. No judgment.",
       "currency": "gold",
       "inventory": [
-        {"item": "pot_noodle", "price": 2},
-        {"item": "chip_butty", "price": 4},
-        {"item": "cold_kebab", "price": 5},
-        {"item": "irn_bru", "price": 5},
-        {"item": "cornish_pasty", "price": 8},
-        {"item": "lynx_africa", "price": 10},
-        {"item": "bear_spray", "price": 12},
-        {"item": "full_english", "price": 15}
+        {
+          "item": "pot_noodle",
+          "price": 2
+        },
+        {
+          "item": "curry_sauce_sachet",
+          "price": 2
+        },
+        {
+          "item": "black_coffee",
+          "price": 3
+        },
+        {
+          "item": "cheap_lager",
+          "price": 3
+        },
+        {
+          "item": "bag_of_chips",
+          "price": 3
+        },
+        {
+          "item": "hot_cross_bun",
+          "price": 3
+        },
+        {
+          "item": "chip_butty",
+          "price": 4
+        },
+        {
+          "item": "cold_flannel",
+          "price": 4
+        },
+        {
+          "item": "pickled_egg",
+          "price": 4
+        },
+        {
+          "item": "greggs_sausage_roll",
+          "price": 4
+        },
+        {
+          "item": "meal_deal",
+          "price": 4
+        },
+        {
+          "item": "cold_kebab",
+          "price": 5
+        },
+        {
+          "item": "irn_bru",
+          "price": 5
+        },
+        {
+          "item": "spoons_pint",
+          "price": 5
+        },
+        {
+          "item": "staffie_treat",
+          "price": 5
+        },
+        {
+          "item": "kebab_wrap",
+          "price": 6
+        },
+        {
+          "item": "brickies_flask",
+          "price": 6
+        },
+        {
+          "item": "ferry_ticket",
+          "price": 6
+        },
+        {
+          "item": "cough_syrup",
+          "price": 7
+        },
+        {
+          "item": "farmhouse_scrumpy",
+          "price": 7
+        },
+        {
+          "item": "spiced_rum",
+          "price": 7
+        },
+        {
+          "item": "victoria_sponge",
+          "price": 7
+        },
+        {
+          "item": "parking_ticket",
+          "price": 7
+        },
+        {
+          "item": "cornish_pasty",
+          "price": 8
+        },
+        {
+          "item": "tote_bag",
+          "price": 8
+        },
+        {
+          "item": "prosecco_bottle",
+          "price": 8
+        },
+        {
+          "item": "saints_scarf",
+          "price": 9
+        },
+        {
+          "item": "commentary_radio",
+          "price": 9
+        },
+        {
+          "item": "energy_drink",
+          "price": 10
+        },
+        {
+          "item": "flaming_shot",
+          "price": 10
+        },
+        {
+          "item": "lynx_africa",
+          "price": 10
+        },
+        {
+          "item": "mystery_pill",
+          "price": 10
+        },
+        {
+          "item": "sea_shanty_cd",
+          "price": 10
+        },
+        {
+          "item": "navy_grog",
+          "price": 11
+        },
+        {
+          "item": "bear_spray",
+          "price": 12
+        },
+        {
+          "item": "pint_glass",
+          "price": 13
+        },
+        {
+          "item": "full_english",
+          "price": 15
+        }
       ],
-      "not_sold": ["brick"],
+      "not_sold": [
+        "brick"
+      ],
       "not_sold_note": "The brick is found in Wessex Lane, never bought."
+    },
+    {
+      "id": "bloke_by_the_bins",
+      "name": "Quay Side Oddities",
+      "location": "",
+      "npc_line": "One novelty, no receipt, no questions.",
+      "currency": "gold",
+      "inventory": [
+        {
+          "item": "special_brew",
+          "price": 4
+        },
+        {
+          "item": "roll_up",
+          "price": 5
+        },
+        {
+          "item": "nicotine_pouch",
+          "price": 6
+        },
+        {
+          "item": "fruity_disposable",
+          "price": 8
+        },
+        {
+          "item": "suspicious_roll",
+          "price": 9
+        },
+        {
+          "item": "mystery_mushrooms",
+          "price": 10
+        },
+        {
+          "item": "technicolour_blotter",
+          "price": 11
+        },
+        {
+          "item": "snow_day_powder",
+          "price": 12
+        }
+      ],
+      "not_sold": [],
+      "not_sold_note": "Calm map only: the Bloke By The Bins stands on the quay after all_encounters_killed and only while project.json substances_enabled is true."
     }
   ],
   "starting_gold": 0,
@@ -28,7 +213,13 @@
     "deck_hound": 5,
     "morgan": 15,
     "percy": 20,
-    "default_new_enemy_range": [5, 15],
-    "default_boss_range": [25, 50]
+    "default_new_enemy_range": [
+      5,
+      15
+    ],
+    "default_boss_range": [
+      25,
+      50
+    ]
   }
 }

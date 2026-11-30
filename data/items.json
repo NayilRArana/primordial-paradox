@@ -21,92 +21,142 @@
         3
       ],
       "balance_note": "Card PP-KNIFE: the numbers the FIGHT bar already gave, 2 to 12 scaled by the 60 step sweep and the actor's multiplier, one hit at 100 percent (JRPG-MECHANICS decision 4). The knife replaced the wording, not the arithmetic: tests/test_knife.py holds these two numbers equal to PP_FIGHT_DAMAGE_MIN and PP_FIGHT_DAMAGE_MAX, so editing one without the other fails.",
-      "name_note": "Card PP-KNIFE: this is the ONE field the name lives in. The battle attack line, the damage line, the menu row and the sprite's own sidecar all read it, so Nayil renames the knife here and nothing else moves. Working name; the final one comes from PP-SCENES-1."
+      "name_note": "Card PP-KNIFE: this is the ONE field the name lives in. The battle attack line, the damage line, the menu row and the sprite's own sidecar all read it, so Nayil renames the knife here and nothing else moves. Working name; the final one comes from PP-SCENES-1.",
+      "wielder": "zander",
+      "attack_line_by_tier": [
+        "* You brandish {name}. It feels lighter.",
+        "* The knife is warm in your hand. It likes this.",
+        "* {name} hums. It is pleased with you."
+      ],
+      "damage_line_by_tier": [
+        "* It lands for {damage}. It was easy.",
+        "* It lands for {damage}. The knife is warm.",
+        "* It lands for {damage}. It wants more."
+      ],
+      "description_by_tier": [
+        "Steel, wood, and thirty years of being the good one.",
+        "A little lighter than you remember.",
+        "Warm. It hums when you hold it.",
+        "It is not yours. It is not asking."
+      ]
     },
     {
-        "id": "master_bolt",
-        "kind": "weapon",
-        "name": "Master Bolt",
-        "wielder": "zander",
-        "description": "The lightning bolt that ends arguments.",
-        "attack_line": "* ZANDER hurls the {name}.",
-        "damage_line": "* It lands for {damage}. Thunder follows.",
-        "damage_min": 2,
-        "damage_max": 12,
-        "hits": 1,
-        "hit_chance": 100,
-        "sprite": "spr_pp_master_bolt",
-        "icon_frame": 0,
-        "slash_frames": [
-          1,
-          2,
-          3
-        ],
-        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
-      },
-      {
-        "id": "adamantine_scythe",
-        "kind": "weapon",
-        "name": "Adamantine Scythe",
-        "wielder": "konrad",
-        "description": "An unbreakable blade, grey as old weather.",
-        "attack_line": "* KONRAD swings the {name}.",
-        "damage_line": "* It lands for {damage}. Time bends.",
-        "damage_min": 2,
-        "damage_max": 12,
-        "hits": 1,
-        "hit_chance": 100,
-        "sprite": "spr_pp_adamantine_scythe",
-        "icon_frame": 0,
-        "slash_frames": [
-          1,
-          2,
-          3
-        ],
-        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
-      },
-      {
-        "id": "bident",
-        "kind": "weapon",
-        "name": "Bident",
-        "wielder": "hadrian",
-        "description": "Two prongs and a helm nobody can see.",
-        "attack_line": "* HADRIAN thrusts the {name}.",
-        "damage_line": "* It lands for {damage}. Quietly.",
-        "damage_min": 2,
-        "damage_max": 12,
-        "hits": 1,
-        "hit_chance": 100,
-        "sprite": "spr_pp_bident",
-        "icon_frame": 0,
-        "slash_frames": [
-          1,
-          2,
-          3
-        ],
-        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
-      },
-      {
-        "id": "trident",
-        "kind": "weapon",
-        "name": "Trident",
-        "wielder": "percy",
-        "description": "The sea's own fork.",
-        "attack_line": "* PERCY raises the {name}.",
-        "damage_line": "* It lands for {damage}. Spray everywhere.",
-        "damage_min": 2,
-        "damage_max": 12,
-        "hits": 1,
-        "hit_chance": 100,
-        "sprite": "spr_pp_trident",
-        "icon_frame": 0,
-        "slash_frames": [
-          1,
-          2,
-          3
-        ],
-        "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
-      },
+      "id": "master_bolt",
+      "kind": "weapon",
+      "name": "Master Bolt",
+      "wielder": "zander",
+      "description": "The lightning bolt that ends arguments.",
+      "attack_line": "* ZANDER hurls the {name}.",
+      "damage_line": "* It lands for {damage}. Thunder follows.",
+      "damage_min": 2,
+      "damage_max": 12,
+      "hits": 1,
+      "hit_chance": 100,
+      "sprite": "spr_pp_master_bolt",
+      "icon_frame": 0,
+      "slash_frames": [
+        1,
+        2,
+        3
+      ],
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ.",
+      "own_kill_tier": 2,
+      "equip_flag": "equip_master_bolt",
+      "description_by_tier": [
+        "The lightning bolt that ends arguments.",
+        "The lightning bolt that ends arguments.",
+        "It answers you now. You were crueler.",
+        "It answers you now. It is not asking."
+      ]
+    },
+    {
+      "id": "percys_flintlock",
+      "kind": "weapon",
+      "name": "Percy's Flintlock",
+      "wielder": "zander",
+      "description": "A naval officer's sidearm. Wait for the ring, three times.",
+      "action": "reticle",
+      "action_name": "AIM",
+      "shots": 3,
+      "attack_line": "* ZANDER levels {name}. It was not his to keep.",
+      "damage_line": "* Three shots for {damage}. Somebody will want the brass back.",
+      "crit_line": "* A perfect shot. CRIT!",
+      "damage_min": 1,
+      "damage_max": 6,
+      "crit_damage": 9,
+      "hits": 3,
+      "hit_chance": 100,
+      "own_flag": "own_percys_flintlock",
+      "equip_flag": "equip_percys_flintlock",
+      "sprite": "spr_pp_percys_flintlock",
+      "icon_frame": 0,
+      "muzzle_frame": 1,
+      "slash_frames": [],
+      "balance_note": "Gun card 2026-11-30, ring 2026-12-01: three shrinking ring shots per FIGHT; press as the outer ring meets the centre ring (within 2 px) for a CRIT worth 9, otherwise 1 to 6 by closeness (early = graze), no press = MISS (0). Best case 27 against the knife's 12, about 9 to 10 with fair timing; each ring is faster and the target drifts. Constants PP_RET_* in pp_battle_director.gml. Bar weapons crit at power 94 or more."
+    },
+    {
+      "id": "adamantine_scythe",
+      "kind": "weapon",
+      "name": "Adamantine Scythe",
+      "wielder": "konrad",
+      "description": "An unbreakable blade, grey as old weather.",
+      "attack_line": "* KONRAD swings the {name}.",
+      "damage_line": "* It lands for {damage}. Time bends.",
+      "damage_min": 2,
+      "damage_max": 12,
+      "hits": 1,
+      "hit_chance": 100,
+      "sprite": "spr_pp_adamantine_scythe",
+      "icon_frame": 0,
+      "slash_frames": [
+        1,
+        2,
+        3
+      ],
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+    },
+    {
+      "id": "bident",
+      "kind": "weapon",
+      "name": "Bident",
+      "wielder": "hadrian",
+      "description": "Two prongs and a helm nobody can see.",
+      "attack_line": "* HADRIAN thrusts the {name}.",
+      "damage_line": "* It lands for {damage}. Quietly.",
+      "damage_min": 2,
+      "damage_max": 12,
+      "hits": 1,
+      "hit_chance": 100,
+      "sprite": "spr_pp_bident",
+      "icon_frame": 0,
+      "slash_frames": [
+        1,
+        2,
+        3
+      ],
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+    },
+    {
+      "id": "trident",
+      "kind": "weapon",
+      "name": "Trident",
+      "wielder": "percy",
+      "description": "The sea's own fork.",
+      "attack_line": "* PERCY raises the {name}.",
+      "damage_line": "* It lands for {damage}. Spray everywhere.",
+      "damage_min": 2,
+      "damage_max": 12,
+      "hits": 1,
+      "hit_chance": 100,
+      "sprite": "spr_pp_trident",
+      "icon_frame": 0,
+      "slash_frames": [
+        1,
+        2,
+        3
+      ],
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+    },
     {
       "id": "salve",
       "name": "Salt Salve",
@@ -284,6 +334,540 @@
         "* You throw the brick.",
         "* It is very effective."
       ]
+    },
+    {
+      "id": "spiced_rum",
+      "kind": "heal",
+      "name": "Spiced Rum",
+      "description": "Warm, piratey, and legally a beverage.",
+      "heal": 8,
+      "also_inflicts": "tipsy",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 5,
+      "use_lines": [
+        "* You sip the spiced rum.",
+        "* Brave. Then wobbly."
+      ]
+    },
+    {
+      "id": "cheap_lager",
+      "kind": "heal",
+      "name": "Cheap Lager",
+      "description": "Tastes like a pub carpet. Works fast.",
+      "heal": 5,
+      "also_inflicts": "tipsy",
+      "also_target": "self",
+      "also_duration_turns": 1,
+      "max_carry": 8,
+      "use_lines": [
+        "* You open the cheap lager.",
+        "* It fizzes. So do you."
+      ]
+    },
+    {
+      "id": "navy_grog",
+      "kind": "heal",
+      "name": "Navy Grog",
+      "description": "Rum, water, lime, and centuries of regret.",
+      "heal": 16,
+      "also_inflicts": "hungover",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 3,
+      "use_lines": [
+        "* You knock back the grog.",
+        "* The deck starts to sway."
+      ]
+    },
+    {
+      "id": "energy_drink",
+      "kind": "will_heal",
+      "name": "Energy Drink",
+      "description": "Glows faintly. Do not shake.",
+      "will_heal": 6,
+      "also_inflicts": "hungover",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 5,
+      "use_lines": [
+        "* You chug the energy drink.",
+        "* Buzzing. Crash looms."
+      ]
+    },
+    {
+      "id": "cough_syrup",
+      "kind": "heal",
+      "name": "Cough Syrup",
+      "description": "For coughs, colds, and questionable choices.",
+      "heal": 10,
+      "also_inflicts": "high",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 5,
+      "use_lines": [
+        "* You glug the cough syrup.",
+        "* The room does a slow spin."
+      ]
+    },
+    {
+      "id": "mystery_pill",
+      "kind": "heal",
+      "name": "Mystery Pill",
+      "description": "Found under a sofa. Says vitamin.",
+      "heal": 14,
+      "also_inflicts": "high",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You swallow the pill.",
+        "* Shapes look funnier."
+      ]
+    },
+    {
+      "id": "kebab_wrap",
+      "kind": "heal",
+      "name": "Kebab Wrap",
+      "description": "Garlic sauce. Regret sold separately.",
+      "heal": 9,
+      "also_inflicts": "hungover",
+      "also_target": "self",
+      "also_duration_turns": 1,
+      "max_carry": 6,
+      "use_lines": [
+        "* You unwrap the kebab.",
+        "* Lovely. Dread follows."
+      ]
+    },
+    {
+      "id": "farmhouse_scrumpy",
+      "kind": "inflict",
+      "name": "Farmhouse Scrumpy",
+      "description": "Orchard fresh. Thermometer optional.",
+      "inflicts": "tipsy",
+      "target": "enemy",
+      "duration_turns": 4,
+      "max_carry": 3,
+      "use_lines": [
+        "* You pour out the scrumpy.",
+        "* {enemy} is Tipsy."
+      ]
+    },
+    {
+      "id": "sea_shanty_cd",
+      "kind": "inflict",
+      "name": "Sea Shanty CD",
+      "description": "Volume 3. Instant earworm.",
+      "inflicts": "charm",
+      "target": "enemy",
+      "duration_turns": 2,
+      "max_carry": 3,
+      "use_lines": [
+        "* You press play. Loudly.",
+        "* {enemy} joins the chorus."
+      ]
+    },
+    {
+      "id": "pickled_egg",
+      "kind": "inflict",
+      "name": "Pickled Egg",
+      "description": "From the jar on the bar. Age unknown.",
+      "inflicts": "hungover",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 4,
+      "use_lines": [
+        "* You offer the pickled egg.",
+        "* {enemy} is Hungover."
+      ]
+    },
+    {
+      "id": "pint_glass",
+      "kind": "attack",
+      "name": "Pint Glass",
+      "description": "Throw it. Duck. Or do not duck.",
+      "damage": 9,
+      "target": "enemy",
+      "inflicts": "blind",
+      "duration_turns": 1,
+      "max_carry": 3,
+      "use_lines": [
+        "* You hurl the pint glass.",
+        "* {enemy} cannot see."
+      ]
+    },
+    {
+      "id": "flaming_shot",
+      "kind": "attack",
+      "name": "Flaming Shot",
+      "description": "Flammable. Technically a drink.",
+      "damage": 12,
+      "target": "enemy",
+      "also_inflicts": "tipsy",
+      "also_target": "self",
+      "also_duration_turns": 1,
+      "max_carry": 3,
+      "use_lines": [
+        "* You down the flaming shot.",
+        "* It bites you back too."
+      ]
+    },
+    {
+      "id": "black_coffee",
+      "kind": "cure",
+      "name": "Black Coffee",
+      "description": "No milk. No sugar. No mercy.",
+      "cures": "tipsy",
+      "max_carry": 6,
+      "use_lines": [
+        "* You gulp black coffee.",
+        "* The wobble clears."
+      ]
+    },
+    {
+      "id": "cold_flannel",
+      "kind": "cure",
+      "name": "Cold Flannel",
+      "description": "Damp, grey, and weirdly effective.",
+      "cures": "high",
+      "max_carry": 6,
+      "use_lines": [
+        "* You press the flannel on.",
+        "* Your head clears."
+      ]
+    },
+    {
+      "id": "greggs_sausage_roll",
+      "kind": "heal",
+      "name": "Sausage Roll",
+      "description": "Flaky, warm, gone in four bites.",
+      "heal": 8,
+      "also_inflicts": "full",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You eat it over the bin.",
+        "* Full, and mending."
+      ]
+    },
+    {
+      "id": "meal_deal",
+      "kind": "heal",
+      "name": "Meal Deal",
+      "description": "Sandwich, crisps, drink. Three pounds something.",
+      "heal": 7,
+      "also_inflicts": "regen",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You eat the whole deal.",
+        "* Value for money."
+      ]
+    },
+    {
+      "id": "brickies_flask",
+      "kind": "inflict",
+      "name": "Brickie's Flask",
+      "description": "Stewed to the colour of a pavement.",
+      "inflicts": "charm",
+      "target": "enemy",
+      "duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You offer the flask.",
+        "* {enemy} takes a break."
+      ]
+    },
+    {
+      "id": "spoons_pint",
+      "kind": "will_heal",
+      "name": "Spoons Pint",
+      "description": "Cheapest in town, apparently. Ten in the morning.",
+      "will_heal": 8,
+      "also_inflicts": "hungover",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You raise the pint.",
+        "* Lucky now, sorry later."
+      ]
+    },
+    {
+      "id": "curry_sauce_sachet",
+      "kind": "inflict",
+      "name": "Curry Sauce Sachet",
+      "description": "Free with chips. Gets everywhere.",
+      "inflicts": "saucy",
+      "target": "self",
+      "duration_turns": 3,
+      "max_carry": 4,
+      "use_lines": [
+        "* You squeeze the sachet.",
+        "* You are Saucy."
+      ]
+    },
+    {
+      "id": "ferry_ticket",
+      "kind": "inflict",
+      "name": "Red Funnel Ticket",
+      "description": "Return to Cowes. The sea has opinions.",
+      "inflicts": "seasick",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 4,
+      "use_lines": [
+        "* You wave the ticket.",
+        "* {enemy} is Seasick."
+      ]
+    },
+    {
+      "id": "victoria_sponge",
+      "kind": "heal",
+      "name": "Victoria Sponge",
+      "description": "Jam first. Do not discuss it.",
+      "heal": 12,
+      "max_carry": 3,
+      "use_lines": [
+        "* You take a thick slice.",
+        "* HP restored."
+      ]
+    },
+    {
+      "id": "staffie_treat",
+      "kind": "inflict",
+      "name": "Staffie Treat",
+      "description": "The dog is all talk. The treat is real.",
+      "inflicts": "charm",
+      "target": "enemy",
+      "duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You rattle the treat bag.",
+        "* {enemy} melts."
+      ]
+    },
+    {
+      "id": "saints_scarf",
+      "kind": "inflict",
+      "name": "Saints Scarf",
+      "description": "Red and white and hopeful every August.",
+      "inflicts": "pride",
+      "target": "self",
+      "duration_turns": 4,
+      "max_carry": 4,
+      "use_lines": [
+        "* You tie on the scarf.",
+        "* You feel Pride."
+      ]
+    },
+    {
+      "id": "tote_bag",
+      "kind": "inflict",
+      "name": "Tote Bag",
+      "description": "Canvas. Smug. Holds one book you did not read.",
+      "inflicts": "smug",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 4,
+      "use_lines": [
+        "* You swing the tote bag.",
+        "* {enemy} is Smug."
+      ]
+    },
+    {
+      "id": "bag_of_chips",
+      "kind": "heal",
+      "name": "Bag of Chips",
+      "description": "Salt, vinegar, and one eye on the sky.",
+      "heal": 5,
+      "max_carry": 6,
+      "use_lines": [
+        "* You eat fast.",
+        "* HP restored."
+      ]
+    },
+    {
+      "id": "parking_ticket",
+      "kind": "inflict",
+      "name": "Parking Ticket",
+      "description": "Two minutes late. Fine in the small print.",
+      "inflicts": "blind",
+      "target": "enemy",
+      "duration_turns": 1,
+      "max_carry": 4,
+      "use_lines": [
+        "* You hand over the ticket.",
+        "* {enemy} cannot see."
+      ]
+    },
+    {
+      "id": "prosecco_bottle",
+      "kind": "inflict",
+      "name": "Prosecco Bottle",
+      "description": "Left by a hen do. Fizzing already.",
+      "inflicts": "tipsy",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 4,
+      "use_lines": [
+        "* You pop the cork.",
+        "* {enemy} is Tipsy."
+      ]
+    },
+    {
+      "id": "commentary_radio",
+      "kind": "inflict",
+      "name": "Commentary Radio",
+      "description": "Test match. Nobody scores. Everyone calm.",
+      "inflicts": "charm",
+      "target": "enemy",
+      "duration_turns": 2,
+      "max_carry": 4,
+      "use_lines": [
+        "* You switch on the cricket.",
+        "* {enemy} joins the lull."
+      ]
+    },
+    {
+      "id": "hot_cross_bun",
+      "kind": "cure",
+      "name": "Hot Cross Bun",
+      "description": "Toasted. Butter to the edges.",
+      "cures": "hungover",
+      "max_carry": 6,
+      "use_lines": [
+        "* You nibble the bun.",
+        "* The hangover lifts."
+      ]
+    },
+    {
+      "id": "fruity_disposable",
+      "kind": "heal",
+      "name": "Fruity Disposable",
+      "description": "Neon fruit vape. Smells like a sweet shop.",
+      "heal": 3,
+      "also_inflicts": "puffed",
+      "also_target": "self",
+      "also_duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* You feel puffed up.",
+        "* A bit floaty now."
+      ],
+      "substance": true
+    },
+    {
+      "id": "roll_up",
+      "kind": "will_heal",
+      "name": "Wonky Roll Up",
+      "description": "From a pouch. Rolled thin. You wheeze, then investigate.",
+      "will_heal": 6,
+      "also_inflicts": "wheezy",
+      "also_target": "self",
+      "also_duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* You wheeze dramatically.",
+        "* You pose by rain."
+      ],
+      "substance": true
+    },
+    {
+      "id": "suspicious_roll",
+      "kind": "heal",
+      "name": "Suspicious Roll",
+      "description": "Herbal joke cigarette. Smells faintly of soup.",
+      "heal": 5,
+      "also_inflicts": "mellow",
+      "also_target": "self",
+      "also_duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* Slow. Snacks ace.",
+        "* Mildly hilarious."
+      ],
+      "substance": true
+    },
+    {
+      "id": "snow_day_powder",
+      "kind": "inflict",
+      "name": "Snow Day Powder",
+      "description": "Fizzy white parody sachet. Fast, then flat.",
+      "inflicts": "jittery",
+      "target": "self",
+      "duration_turns": 2,
+      "max_carry": 3,
+      "use_lines": [
+        "* You fizz upward.",
+        "* Everything is quick."
+      ],
+      "substance": true
+    },
+    {
+      "id": "technicolour_blotter",
+      "kind": "inflict",
+      "name": "Technicolour Blotter",
+      "description": "A tiny paper stamp. The quay now scrolls itself.",
+      "inflicts": "tripping",
+      "target": "self",
+      "duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* The quay scrolls alone.",
+        "* Orders take a tea break."
+      ],
+      "substance": true
+    },
+    {
+      "id": "mystery_mushrooms",
+      "kind": "heal",
+      "name": "Mystery Mushrooms",
+      "description": "Common mushrooms. Carpet breathes. Seagulls meet.",
+      "heal": 9,
+      "also_inflicts": "shroomed",
+      "also_target": "self",
+      "also_duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* You eat them anyway.",
+        "* The room wobbles."
+      ],
+      "substance": true
+    },
+    {
+      "id": "special_brew",
+      "kind": "inflict",
+      "name": "Special Brew Can",
+      "description": "Huge cheap can. The bloke swears by it.",
+      "inflicts": "drunk",
+      "target": "enemy",
+      "duration_turns": 3,
+      "max_carry": 3,
+      "use_lines": [
+        "* You crack the huge can.",
+        "* {enemy} is Drunk."
+      ],
+      "substance": true
+    },
+    {
+      "id": "nicotine_pouch",
+      "kind": "will_heal",
+      "name": "Mint Pouch",
+      "description": "Tiny mint pouch, cheek stored. Buzzing. Wheezing softly.",
+      "will_heal": 4,
+      "also_inflicts": "puffed",
+      "also_target": "self",
+      "also_duration_turns": 2,
+      "max_carry": 3,
+      "use_lines": [
+        "* You use the mint pouch.",
+        "* You hear steady buzzing."
+      ],
+      "substance": true
     }
   ]
 }
