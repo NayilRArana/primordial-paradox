@@ -490,6 +490,20 @@ which a pressed SPARE summons Prometheus instead of sparing.
   against a SPARE trigger). The encounter block comes out. A `met_prometheus` guard is still wanted, so the enemy level
   keeps an optional `unless_flag` and the encounter copy is refused by section 7 refusal 10.
 
+## 10. Mercy intensity and spectacle (2026-11-30, card POLISH GODLY)
+
+Nayil: the attacks looked like water drops; a boss fight should look godly and get harder as the mercy meter fills.
+
+**Mercy bands.** The enemy row may carry `mercy_bands`, three rows `{min, speed_mult, fx_power}` with ascending `min` (percent of the MERCY meter, the first is 0). Percy: 0 to 33 steady (x1.0, power 1), 34 to 66 (x1.15, power 2), 67 to 100 desperate (x1.3, power 3). `pp_battle_mercy_intensity` in the director reads the meter through `pp_battle_hud_state` when a dodge phase starts and hands `{band, speed_mult, fx_power}` to `pp_arena_new`. The band sits on top of the hp phase and never replaces it. An enemy with no `mercy_bands` is band 0 at x1.0, the old behaviour.
+
+What a band changes, all from data: (1) `speed_mult` scales every hazard speed at spawn, clamped to the 4.0 ceiling (`MERCY_SPEED_MAX` 1.3 in `tools\check_data.py`, which refuses more); (2) a pattern frame with `min_band` N spawns only from band N up, which is the extra hazards (one added thrust lane, one added strike, one added whirl, a third great wave at band 2); (3) `fx_power` adds to every effect's power: harder shake, longer flash, a solid white first frames at power 3; (4) the pattern's `name` fx carries two `alt` texts, read at band 1 and 2.
+
+**Spectacle fields.** Sizes 8, 16 and 32 (the 32 is the tidal wall tile; its hit box is 28 px, a 2 px inset per side as ever). A frame may name its own `sprite`. A pattern may carry `fx`: `lane` and `column` (a drawn flashing telegraph, 30 steps, ending when the hazard it announces spawns), `ring` (turning dashes, radius from `w` to `h`), `flash` (white dither), `shake` (frame and boss only; hazards and the marker never move), `name` (plated text, 16 letters at most), `tint` (0 none, 1 storm: rain streaks outside the box and a scanlined field, 2 near black), `raise` and `plant` (the boss lifts, then drops and shakes). All of it is drawn by `pp_dodge_arena` from the 4 roles ink, paper, dim and text, so spec 13 holds.
+
+**Fairness.** Every big attack is announced: a hazard with a tsunami, bolt or trident sprite needs a lane, column or ring telegraph that ends within 2 steps of its spawn (tests	est_percy_godly.py). `tools\check_data.py` simulates each pattern at band 0, band 1 (x1.15) and band 2 (x1.3) and refuses a peak above 4, a spawn inside the 24 px exclusion or a missing end. `tools\sim_percy_robust.py` proves a zero-hit marker path at every band with hit boxes grown 0 and 2 px, 12 seeds.
+
+Not verifiable without a build: how the effects look and feel (flash density, shake size, tint readability, the name's position above the box, the boss pose offsets).
+
 ## Acceptance (Nayil)
 
 1. Fight Percy: at 84 hp the box narrows to 128x100, `BOX NARROWED` is on screen for 24 steps, the wall pattern is the
@@ -509,5 +523,5 @@ which a pressed SPARE summons Prometheus instead of sparing.
    down.
 
 Out of scope: more than four phases, a phase that changes the enemy's sprite, element or rewards, a phase that heals,
-resuming a fight after an interruption, player side phases, hazard shapes beyond 8x8 and 16x16, true layered music, a
+resuming a fight after an interruption, player side phases, hazard shapes beyond 8x8, 16x16 and the 32x32 tidal wall tile, true layered music, a
 second marker on the undecided or mercy route, and any rule change that needs a new field.

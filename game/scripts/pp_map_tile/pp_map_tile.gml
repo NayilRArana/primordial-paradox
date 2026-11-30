@@ -326,7 +326,37 @@ function pp_map_tile_rows_wessex_court() {
         { ch: "v", gid: 31, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // bay_line_0
         { ch: "w", gid: 32, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tarmac_2
         { ch: "x", gid: 33, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tarmac_1
-        { ch: "y", gid: 34, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // tarmac_0
+        { ch: "y", gid: 34, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tarmac_0
+        { ch: "z", gid: 35, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // bay_divider_0
+        { ch: "A", gid: 36, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // gate_post_0
+        { ch: "B", gid: 37, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // gate_leaf_0
+        { ch: "C", gid: 38, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // bollard_0
+        { ch: "D", gid: 39, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // permit_sign_0
+        { ch: "E", gid: 40, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tactile_0
+        { ch: "F", gid: 41, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_0_0_0
+        { ch: "G", gid: 42, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_1_0_0
+        { ch: "H", gid: 43, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_0_1_0
+        { ch: "I", gid: 44, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_1_1_0
+        { ch: "J", gid: 45, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_0_2_0
+        { ch: "K", gid: 46, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_1_2_0
+        { ch: "L", gid: 47, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_0_0_0
+        { ch: "M", gid: 48, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_1_0_0
+        { ch: "N", gid: 49, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_0_1_0
+        { ch: "O", gid: 50, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_1_1_0
+        { ch: "P", gid: 51, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_0_2_0
+        { ch: "Q", gid: 52, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_1_2_0
+        { ch: "R", gid: 53, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_0_0_0
+        { ch: "S", gid: 54, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_1_0_0
+        { ch: "T", gid: 55, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_0_1_0
+        { ch: "U", gid: 56, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_1_1_0
+        { ch: "V", gid: 57, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_0_2_0
+        { ch: "W", gid: 58, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_1_2_0
+        { ch: "X", gid: 59, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_0_0_0
+        { ch: "Y", gid: 60, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_1_0_0
+        { ch: "Z", gid: 61, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_0_1_0
+        { ch: ".", gid: 62, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_1_1_0
+        { ch: ",", gid: 63, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_0_2_0
+        { ch: ":", gid: 64, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // car_silver_saloon_1_2_0
     ];
 }
 // WESSEX-COURT-ROWS END

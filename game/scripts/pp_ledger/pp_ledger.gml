@@ -209,3 +209,251 @@ function pp_ledger_debug_lines(_ledger) {
     if (pp_ledger_flag_text(_ledger) != "") _n += 1;
     return _n;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Morality consequences (Nayil 2026-11-30): what the kill count unlocks and how the world reacts to it. All of it is
+// derived on read from the counters and the per-encounter kill flags; nothing here is stored twice.
+
+/// The ledger flag a kill of this encounter sets (written by pp_battle_record, listed in data\flags.json).
+function pp_encounter_kill_flag(_encounter_id) {
+    return "kill_" + string(_encounter_id);
+}
+
+/// Does this encounter row count towards the unlock? Every fight does except a forced defeat and a row that says
+/// unlock_exempt (Percy: the unlock exists to help beat him, so it cannot wait for him to die).
+function pp_encounter_counts_for_unlock(_enc) {
+    if (variable_struct_exists(_enc, "forced_defeat") && _enc.forced_defeat) return false;
+    if (variable_struct_exists(_enc, "unlock_exempt") && _enc.unlock_exempt) return false;
+    return true;
+}
+
+/// GATE FIX 2026-11-30: the Sky Splitter set. True when nobody was ever spared and every counted encounter (all.json rows
+/// that are not unlock_exempt and not forced_defeat; Percy is exempt so it can help against him) has its kill_<id> flag.
+/// Flags only: the kill counter is NEVER used to credit a missing flag (it hid a real save that could not finish).
+function pp_all_encounters_killed() {
+    return pp_calm_first_missing() == "";
+}
+
+/// The id of the first counted encounter whose kill flag is missing, "" when none is (and nobody was spared).
+/// A spare returns "spared". Percy is not part of this set (see pp_calm_condition).
+function pp_calm_first_missing() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return "ledger";
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return "data";
+    var _c = global.pp_ledger.counters;
+    if (_c.bosses_spared + _c.regulars_spared > 0) return "spared";
+    var _list = global.pp_data.encounters.encounters;
+    var _counted = 0;
+    for (var i = 0; i < array_length(_list); i++) {
+        if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+        _counted += 1;
+        if (!pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_list[i].id))) return string(_list[i].id);
+    }
+    if (_counted <= 0) return "data";
+    return "";
+}
+
+/// GATE FIX 2026-11-30: the calm rule. The Sky Splitter set is complete AND Percy is dead (percy_killed or kill_percy).
+function pp_calm_condition() {
+    if (!pp_all_encounters_killed()) return false;
+    return pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "kill_percy");
+}
+
+/// The name of what is still missing for the calm, with its tile: "RATS AT 23,33", "PERCY", "SPARED", "" when nothing.
+function pp_calm_missing_text() {
+    var _id = pp_calm_first_missing();
+    if (_id == "") {
+        if (pp_calm_condition()) return "";
+        return "PERCY";
+    }
+    if (_id == "spared") return "SPARED";
+    var _maps = global.pp_data.maps.maps;
+    for (var m = 0; m < array_length(_maps); m++) {
+        var _trs = _maps[m].triggers;
+        for (var t = 0; t < array_length(_trs); t++) {
+            if (_trs[t].kind == "marker" && string(_trs[t].id) == _id) return string_upper(string_replace(_id, "quay_", "")) + " AT " + string(_trs[t].x) + "," + string(_trs[t].y);
+        }
+        if (_id == "morgan_gate") {
+            var _as = _maps[m].actors;
+            for (var k = 0; k < array_length(_as); k++) if (string(_as[k].id) == "morgan") return "MORGAN AT " + string(_as[k].x) + "," + string(_as[k].y);
+        }
+    }
+    return string_upper(_id);
+}
+
+/// CALM FIX 2026-11-30: the scenes set morgan_killed and sailor_killed when those fights end in a kill. Credit the matching
+/// kill_<id> flag, so a kill that only reached the story flag (an older save, a scene path) still counts. Percy stays exempt.
+function pp_calm_credit_story_kills() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return;
+    var _pairs = [["morgan_killed", "kill_morgan_gate"], ["sailor_killed", "kill_tutorial_sailors"]];
+    for (var i = 0; i < array_length(_pairs); i++) {
+        if (pp_ledger_flag(global.pp_ledger, _pairs[i][0]) && !pp_ledger_flag(global.pp_ledger, _pairs[i][1])) {
+            pp_ledger_set_flag(global.pp_ledger, _pairs[i][1], true);
+        }
+    }
+}
+
+/// CALM FIX 2026-11-30: one cheap check that can run anywhere (save load, map load, return from a fight, a slow poll while
+/// walking). Credits story kills, latches all_encounters_killed (Sky Splitter) when its set holds, then latches world_calm
+/// when Percy is dead too. True only the first time the calm latches.
+function pp_calm_evaluate() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return false;
+    pp_calm_credit_story_kills();
+    pp_all_encounters_killed_latch();
+    if (pp_ledger_flag(global.pp_ledger, "world_calm")) return false;
+    if (!pp_calm_condition()) return false;
+    pp_ledger_set_flag(global.pp_ledger, "world_calm", true);
+    return true;
+}
+
+/// Debug text for the unlock progress, "KILLS 7/8 RATS AT 23,33", with the first missing thing named. Shown while K is held on the pause menu.
+function pp_calm_progress_text() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return "";
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return "";
+    var _list = global.pp_data.encounters.encounters;
+    var _counted = 0;
+    var _have = 0;
+    for (var i = 0; i < array_length(_list); i++) {
+        if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+        _counted += 1;
+        if (pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_list[i].id))) _have += 1;
+    }
+    var _t = "KILLS " + string(_have) + "/" + string(_counted);
+    if (pp_world_calm()) return "CALM " + _t;
+    var _m = pp_calm_missing_text();
+    if (_m != "") _t += " " + _m;
+    return _t;
+}
+
+/// Latch the all_encounters_killed flag the first time the rule holds. Returns true only on that first time, so the
+/// caller shows the unlock line once.
+function pp_all_encounters_killed_latch() {
+    if (pp_ledger_flag(global.pp_ledger, "all_encounters_killed")) return false;
+    if (!pp_all_encounters_killed()) return false;
+    pp_ledger_set_flag(global.pp_ledger, "all_encounters_killed", true);
+    return true;
+}
+
+/// The calm quay (Nayil 2026-11-30): true once the calm rule latched (flag world_calm: every counted encounter killed, Percy
+/// killed, nobody spared). No storm, no navy hurricane dressing; random pedestrians become the encounters.
+function pp_world_calm() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+    return pp_ledger_flag(global.pp_ledger, "world_calm");
+}
+
+/// Content switch (data\project.json substances_enabled, default true): false hides the substance items and the dealer.
+function pp_substances_enabled() {
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "project")) return true;
+    var _p = global.pp_data.project;
+    if (is_struct(_p) && variable_struct_exists(_p, "substances_enabled")) return _p.substances_enabled == true;
+    return true;
+}
+
+/// The pedestrian a calm marker starts: a stable pick from the encounter rows flagged pedestrian, stepped by the world's
+/// step count, the tile and a running count, so no seeded game stream is read.
+function pp_pedestrian_pick(_world, _tr) {
+    var _list = global.pp_data.encounters.encounters;
+    var _ids = [];
+    for (var i = 0; i < array_length(_list); i++) {
+        if (variable_struct_exists(_list[i], "pedestrian") && _list[i].pedestrian) array_push(_ids, _list[i].id);
+    }
+    if (array_length(_ids) == 0) return _tr.id;
+    if (!variable_global_exists("pp_ped_count")) global.pp_ped_count = 0;
+    global.pp_ped_count += 1;
+    var _k = (_world.steps * 31 + _tr.x * 7 + _tr.y * 13 + global.pp_ped_count * 17) mod array_length(_ids);
+    return _ids[_k];
+}
+
+/// A power row is usable when it names no unlock_flag, or the flag is set.
+function pp_power_unlocked(_power) {
+    if (!is_struct(_power)) return true;
+    // KIRIN 2026-11-30: unlock_weapon unlocks the power while that weapon is the wielder's equipped one (either condition).
+    if (variable_struct_exists(_power, "unlock_weapon") && variable_struct_exists(_power, "wielder")) {
+        var _cw = pp_equip_current(string(_power.wielder));
+        if (!is_undefined(_cw) && string(_cw.id) == string(_power.unlock_weapon)) return true;
+        if (!variable_struct_exists(_power, "unlock_flag")) return false;
+    }
+    if (!variable_struct_exists(_power, "unlock_flag")) return true;
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+    return pp_ledger_flag(global.pp_ledger, string(_power.unlock_flag));
+}
+
+/// The kill tier, 0 to 3, from the run's kill count and data\project.json kill_tiers (default 1, 3, 6).
+/// 0 none, 1 a few, 2 many, 3 a great many (or all).
+function pp_kill_tier() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return 0;
+    var _kills = pp_ledger_kills(global.pp_ledger);
+    var _t = [1, 3, 6];
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && is_struct(global.pp_data.project)
+        && variable_struct_exists(global.pp_data.project, "kill_tiers")) _t = global.pp_data.project.kill_tiers;
+    var _tier = 0;
+    for (var i = 0; i < array_length(_t); i++) {
+        if (_kills >= _t[i]) _tier = i + 1;
+    }
+    return _tier;
+}
+
+/// CORRUPT 2026-11-30: the gods' magic leaks into the one who kills. One table in data\project.json (corruption) holds a
+/// weapon and a power multiplier per kill tier 0 to 3, and a cap for each. Tier 0 (every spare route) is always 1.0.
+function pp_corruption_value(_key, _tier, _default) {
+    var _t = clamp(_tier, 0, 3);
+    var _arr = _default;
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && is_struct(global.pp_data.project)
+        && variable_struct_exists(global.pp_data.project, "corruption") && is_struct(global.pp_data.project.corruption)
+        && variable_struct_exists(global.pp_data.project.corruption, _key)) _arr = global.pp_data.project.corruption[$ _key];
+    if (!is_array(_arr) || array_length(_arr) == 0) _arr = _default;
+    return _arr[min(_t, array_length(_arr) - 1)];
+}
+
+/// The weapon multiplier at the current kill tier. Never below 1.0.
+function pp_corruption_weapon_mult() {
+    if (pp_kill_tier() <= 0) return 1.0;
+    return max(1.0, pp_corruption_value("weapon_mult", pp_kill_tier(), [1.0, 1.15, 1.3, 1.5]));
+}
+
+/// The power multiplier at the current kill tier. Never below 1.0.
+function pp_corruption_power_mult() {
+    if (pp_kill_tier() <= 0) return 1.0;
+    return max(1.0, pp_corruption_value("power_mult", pp_kill_tier(), [1.0, 1.2, 1.4, 1.7]));
+}
+
+/// A damage number after corruption. kind is "weapon" or "power". Tier 0 returns it untouched; a raised number is capped
+/// (project.json corruption weapon_cap / power_cap) but never below the base, so the table cannot weaken a hit.
+function pp_corrupt_damage(_base, _kind) {
+    var _m = (_kind == "power" || _kind == "kirin") ? pp_corruption_power_mult() : pp_corruption_weapon_mult();
+    if (_m <= 1.0) return _base;
+    var _cap = 99;
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && is_struct(global.pp_data.project)
+        && variable_struct_exists(global.pp_data.project, "corruption")) {
+        var _c = global.pp_data.project.corruption;
+        var _k = (_kind == "kirin") ? "kirin_cap" : ((_kind == "power") ? "power_cap" : "weapon_cap");
+        if (is_struct(_c) && variable_struct_exists(_c, _k)) _cap = _c[$ _k];
+    }
+    return max(_base, min(round(_base * _m), _cap));
+}
+
+/// The corruption flavor index for a by_tier list: the kill tier clamped to the list length.
+function pp_corruption_pick(_list) {
+    if (!is_array(_list) || array_length(_list) == 0) return undefined;
+    var _t = pp_kill_tier();
+    if (_t <= 0) return undefined;
+    return _list[min(_t - 1, array_length(_list) - 1)];
+}
+
+/// The dialogue id suffix for the player's record: "" when nothing has been decided, "__k0" for a player who has spared
+/// and never killed (Percy pleads), "__k1" to "__k3" by kill tier.
+function pp_morality_suffix() {
+    var _tier = pp_kill_tier();
+    if (_tier > 0) return "__k" + string(_tier);
+    if (variable_global_exists("pp_ledger") && is_struct(global.pp_ledger) && pp_ledger_spares(global.pp_ledger) > 0) return "__k0";
+    return "";
+}
+
+/// A dialogue id with the morality variant if data\dialogue\all.json has one, else the id itself. Data driven: a new
+/// variant is a new dialogue row named <id>__k1 .. __k3 (and __k0), no code change.
+function pp_morality_dialogue_id(_id) {
+    var _suffix = pp_morality_suffix();
+    if (_suffix == "" || !is_string(_id) || _id == "") return _id;
+    if (!is_undefined(pp_data_find(global.pp_data.dialogue.dialogue, _id + _suffix))) return _id + _suffix;
+    return _id;
+}

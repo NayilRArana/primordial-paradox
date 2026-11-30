@@ -90,6 +90,9 @@ function pp_audio_cues() {
         "text_blip_a", "text_blip_b", "text_blip_c",
         "footstep", "door_hatch", "encounter_swoosh", "thunder_soft",
         "item_get", "heal", "hit_light", "hit_heavy", "miss", "crit", "level_up",
+        "gun_shot", "crit_star",
+        "knife_slash",
+        "zap", "thunder_crack", "kirin_gather", "kirin_strike", "splash", "entropy", "rumble", "trident_thrust", "tidal_whoosh", "whirlpool_swirl", "finale_crash",
         "alarm", "wave_wash", "save_jingle", "game_over",
         // Card t_321826d8: the quay's hurricane. It is asked for by name, but it is held rather than fired:
         // pp_audio_wind_step starts it looping while the storm is up and follows the storm's own wind number.

@@ -37,6 +37,13 @@ function pp_scene_commands() {
 /// out from under the player, and the drive is the only row that asks today.
 #macro PP_SCENE_SKIP_HOLD 30
 
+/// Card INTRO-SKIP (2026-11-29). A scene whose row says `"intro": true` is part of the opening chain (car park, then
+/// quay). A single press of the menu action (TAB, the pad's START) or the cancel action (X, ESC, BACKSPACE) skips the
+/// scene AND every intro scene after it, to the first playable moment. The first PP_SCENE_INTRO_SKIP_GRACE steps of a
+/// scene ignore the key, so the press that carried the player past the title or the previous scene cannot skip this one
+/// by accident (a tap of 20 steps is a third of a second at 60).
+#macro PP_SCENE_INTRO_SKIP_GRACE 20
+
 /// A new runner for a scene id. Returns undefined when the id or its commands are missing.
 function pp_scene_new(_scene_id, _world) {
     var _row = pp_data_find(global.pp_data.scenes.scenes, _scene_id);
@@ -69,7 +76,13 @@ function pp_scene_new(_scene_id, _world) {
         // the exchange is a scene command and not a second state machine in the overworld.
         talk: undefined,
         skippable: false,
-        skip_hold: 0
+        skip_hold: 0,
+        // Card INTRO-SKIP: an opening scene can be skipped with one press, and the skip fast forwards the commands left
+        // instead of dropping them, so every flag, actor, tile and sound bed the scene sets is set exactly as if it had
+        // played. `alive` counts steps for the grace above; `ff` is true only while the fast forward runs.
+        intro: false,
+        alive: 0,
+        ff: false
     };
     // Card R23: a scene owns the room it plays in. The map and the start tile are the scene's own data, so the runner
     // asks for them here and the caller never has to know which map a scene happens on.
@@ -98,6 +111,10 @@ function pp_scene_take_scene(_sc, _world, _row) {
     // starts its hold from zero rather than inheriting the scene it came from.
     _sc.skippable = (variable_struct_exists(_row, "skippable") && _row.skippable == true);
     _sc.skip_hold = 0;
+    _sc.intro = (variable_struct_exists(_row, "intro") && _row.intro == true);
+    _sc.alive = 0;
+    // A scene that is not part of the opening ends the chain: a skip carried over from the opening must not reach it.
+    if (!_sc.intro) pp_intro_skip_set(false);
     // Card PP-CUTSCENE-REAL (t_83c3840b): a say page's hold belongs to the row that set it, so a scene adopted by
     // `branch` starts with no hold and no count rather than inheriting the one the scene it came from was using.
     _sc.say_hold = 0;
@@ -298,7 +315,8 @@ function pp_scene_command_start(_sc, _world) {
                 return;
             }
             _world.sfx = _cmd.id;
-            pp_audio_sfx("sfx", _cmd.id);
+            // A fast forward is silent: forty effects in one frame is a burst, not a scene.
+            if (!_sc.ff) pp_audio_sfx("sfx", _cmd.id);
             show_debug_message("PP: sfx " + string(_cmd.id) + " requested");
             pp_scene_advance(_sc, _world);
             return;
@@ -352,8 +370,10 @@ function pp_scene_command_start(_sc, _world) {
             if (variable_struct_exists(_cmd, "steps")) _shake_steps = _cmd.steps;
             var _shake_strength = 1;
             if (variable_struct_exists(_cmd, "strength")) _shake_strength = _cmd.strength;
-            _world.shake_steps = min(_shake_steps, PP_SHAKE_MAX_STEPS);
-            _world.shake_strength = _shake_strength;
+            if (!_sc.ff) {
+                _world.shake_steps = min(_shake_steps, PP_SHAKE_MAX_STEPS);
+                _world.shake_strength = _shake_strength;
+            }
             pp_scene_advance(_sc, _world);
             return;
 
@@ -366,7 +386,7 @@ function pp_scene_command_start(_sc, _world) {
             if (variable_struct_exists(_cmd, "steps")) _flash_steps = _cmd.steps;
             var _flash_role = "paper";
             if (variable_struct_exists(_cmd, "role")) _flash_role = _cmd.role;
-            pp_world_flash(_world, _flash_steps, _flash_role);
+            if (!_sc.ff) pp_world_flash(_world, _flash_steps, _flash_role);
             show_debug_message("PP scene: flash " + string(_flash_role) + " for " + string(_flash_steps)
                 + " frames at " + string(_sc.id) + "[" + string(_sc.index) + "]");
             pp_scene_advance(_sc, _world);
@@ -542,6 +562,19 @@ function pp_scene_step(_sc, _world) {
     // F2 stepping (spec 06 rule 7): once the debug step key has been used, the scene only moves on a press.
     if (_sc.debug_step) return;
 
+    // Card INTRO-SKIP: the opening's one-press skip. A skip already taken earlier in the chain (the crawl, or the scene
+    // before this one) is carried here, so this scene fast forwards on its first step and the player lands on the first
+    // playable moment without a second press.
+    if (_sc.intro && !_sc.ff) {
+        _sc.alive += 1;
+        var _carried = pp_intro_skip_active();
+        if (_carried || (_sc.alive > PP_SCENE_INTRO_SKIP_GRACE && (pp_pressed("menu") || pp_pressed("cancel")))) {
+            pp_intro_skip_set(true);
+            pp_scene_fastforward(_sc, _world, _carried ? "carried from earlier in the opening" : "pressed");
+            return;
+        }
+    }
+
     // Card t_009836b9: the skip a player can press on a long scene. A HOLD of cancel for PP_SCENE_SKIP_HOLD steps
     // ends the scene where it stands, through the same door a written `end` uses, so the route hands on to the next
     // step exactly as it would if the scene had played out. Cancel is the action the table gives X, Escape and
@@ -554,7 +587,8 @@ function pp_scene_step(_sc, _world) {
             if (_sc.skip_hold < PP_SCENE_SKIP_HOLD) return;
             show_debug_message("PP scene: " + string(_sc.id) + " skipped by the player after "
                 + string(_sc.skip_hold) + " steps of holding cancel");
-            pp_scene_end(_sc, _world);
+            // Fast forward, not a bare end: the flags and the tile the rest of the scene sets are still set.
+            pp_scene_fastforward(_sc, _world, "held cancel");
             return;
         }
         _sc.skip_hold = 0;
@@ -670,6 +704,65 @@ function pp_scene_step(_sc, _world) {
 
 // ---------------------------------------------------------------------------------------------------------------
 // The overlay (card t_1163ca72)
+
+/// Card INTRO-SKIP: run what is left of a scene without its waits. The command in flight is landed (a move reaches its
+/// tile, a fade is dropped, a box closes with its flags applied by pp_dialogue_leave), then every later command runs
+/// through the same command_start the scene normally uses, so setflag, spawn, destroy, branch, ambience and music all
+/// happen in order. Fights, scene chats and credits are the only things it does not run through: it stops at one and
+/// leaves it to play, which no opening scene contains (the test pins that). Nothing here is a second implementation of a
+/// command, which is what keeps a skipped scene and a played scene in the same state.
+function pp_scene_fastforward(_sc, _world, _why) {
+    if (is_undefined(_sc) || _sc.finished) return false;
+    show_debug_message("PP scene: " + string(_sc.id) + " fast forward from index " + string(_sc.index)
+        + " (" + string(_why) + ")");
+    _sc.ff = true;
+    var _guard = 0;
+    while (!_sc.finished && _guard < PP_SCENE_RUN_CAP) {
+        _guard += 1;
+        if (_sc.state == "battle" || _sc.state == "talk" || _sc.state == "credits") break;
+        pp_scene_ff_land(_sc, _world);
+        pp_scene_advance(_sc, _world);
+    }
+    _sc.ff = false;
+    if (is_struct(_world)) {
+        _world.fade = undefined;
+        _world.cam_pan = undefined;
+        _world.flash_steps = 0;
+        _world.shake_steps = 0;
+    }
+    return true;
+}
+
+/// Land the command in flight for a fast forward.
+function pp_scene_ff_land(_sc, _world) {
+    switch (_sc.state) {
+        case "dialogue":
+            if (is_struct(_sc.dialogue)) pp_dialogue_leave(_sc.dialogue);
+            _sc.dialogue = undefined;
+            return;
+        case "move":
+            if (is_struct(_world) && is_struct(_world.hero)) {
+                _world.hero.px = _world.hero.tx * PP_TILE;
+                _world.hero.py = _world.hero.ty * PP_TILE;
+                _world.hero.moving = false;
+                _world.hero.steps = _world.hero.total;
+                if (variable_struct_exists(_world.hero, "walking")) _world.hero.walking = false;
+            }
+            pp_scene_actors_land(_world);
+            return;
+        case "wait":
+            _sc.timer = 0;
+            return;
+        case "fade":
+            if (is_struct(_world)) _world.fade = undefined;
+            return;
+        case "camera":
+            if (is_struct(_world)) _world.cam_pan = undefined;
+            return;
+        default:
+            return;
+    }
+}
 
 /// The running scene's own text box, drawn over the map the scene plays on. Today that is the scene chat's box and
 /// nothing else; a scene without one draws nothing, so this call costs an idle step nothing.

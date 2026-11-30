@@ -154,6 +154,17 @@ function pp_credits_roll_data() {
     return _d;
 }
 
+/// A row may carry only_variant ("spare" or "kill") and requires_flag (a story flag in the ledger, for example
+/// hadrian_recruited or konrad_recruited). A row with neither is always drawn; a flag nobody has set draws nothing.
+function pp_credits_row_shown(_row, _variant) {
+    if (variable_struct_exists(_row, "only_variant") && is_string(_row.only_variant) && _row.only_variant != _variant) return false;
+    if (variable_struct_exists(_row, "requires_flag") && is_string(_row.requires_flag)) {
+        if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+        return pp_ledger_flag(global.pp_ledger, _row.requires_flag);
+    }
+    return true;
+}
+
 /// The row list: every section then the variant's closing block, top to bottom in roll space. Returns the rows, each with
 /// its y, text and style, and the height. A gap row only advances; a heading or title advances head_h, the rest line_h.
 function pp_credits_build_rows(_roll, _variant) {
@@ -178,6 +189,7 @@ function pp_credits_build_rows(_roll, _variant) {
                 _y += _roll.line_h;
                 continue;
             }
+            if (!pp_credits_row_shown(_row, _variant)) continue;
             var _text = "";
             if (variable_struct_exists(_row, "text") && is_string(_row.text)) _text = _row.text;
             array_push(_list, { y: _y, text: _text, style: _style });

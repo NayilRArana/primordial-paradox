@@ -18,54 +18,56 @@
   ],
   "bake": {
     "created_at": "2026-11-03T09:33:41Z",
-    "mode": "replay",
-    "offline": true,
+    "mode": "live",
+    "offline": false,
     "backend": "meta",
-    "network": false,
+    "network": true,
     "model": "muse-spark-1.3",
     "system_chars": 2408,
-    "calls_attempted": 21,
-    "rows": 21,
-    "live": 11,
+    "calls_attempted": 39,
+    "rows": 39,
+    "live": 29,
     "fallback": 10,
     "fallback_reasons": {
       "no live answer": 10
     },
-    "note": "cached: 11 of 21 rows are answers read back from the recorded cache, so no request left this machine; the other 10 are the hand written fallback",
+    "note": "live: 29 of 39 rows are answers from the Meta client, each one schema validated before it was written; 11 of those were read back from the recorded cache and 18 crossed the wire in the six card top up of 2026-11-28; the other 10 are the hand written fallback",
     "counts": {
       "model": "muse-spark-1.3",
       "note": "the three numbers the S5 verdict window prints, each with the label tools/receipts.py gives it and the id of its receipt in data/receipts/meta_receipts.jsonl",
       "model_calls": {
         "name": "meta.model_calls",
-        "value": 21,
+        "value": 39,
         "label": "measured",
         "source": "data/meta_bake.json",
         "locator": "bake.calls_attempted",
         "why": "read straight out of the bake's own header, which tools/bake_meta.py writes",
-        "receipt": "rcpt-a505930564032c7c"
+        "receipt": "rcpt-251b374f891a4346"
       },
       "live_rows": {
         "name": "meta.live_rows",
-        "value": 11,
+        "value": 29,
         "label": "measured",
         "source": "data/meta_bake.json",
         "locator": "bake.live",
         "why": "the rows the bake records as answered from the recorded cache",
-        "receipt": "rcpt-d207989303deff10"
+        "receipt": "rcpt-d1db708a974773f3"
       },
       "live_share_pct": {
         "name": "meta.live_share_pct",
-        "value": 52.4,
+        "value": 74.4,
         "label": "computed",
         "source": "data/meta_bake.json",
         "locator": "bake.live / bake.calls_attempted",
         "why": "the share of the build's Meta answers that came back from a recorded call, as a percentage",
-        "receipt": "rcpt-d5160e529fdadb8f"
+        "receipt": "rcpt-4bc41a3d6ef0324b"
       }
-    }
+    },
+    "latency_ms": 1255,
+    "latency_calls": 18
   },
   "coverage": {
-    "talk_cards_in_data": 10,
+    "talk_cards_in_data": 11,
     "fight_phases": [
       {
         "card": "deck_hound",
@@ -96,6 +98,42 @@
         "enemy": "percy",
         "phase": "percy_phase2",
         "options_dialogue": "talk_percy_phase2"
+      },
+      {
+        "card": "bilge_slime",
+        "enemy": "bilge_slime",
+        "phase": "",
+        "options_dialogue": "talk_bilge_slime"
+      },
+      {
+        "card": "deck_rat",
+        "enemy": "deck_rat",
+        "phase": "",
+        "options_dialogue": "talk_deck_rat"
+      },
+      {
+        "card": "gull",
+        "enemy": "gull",
+        "phase": "",
+        "options_dialogue": "talk_gull"
+      },
+      {
+        "card": "petty_officer",
+        "enemy": "petty_officer",
+        "phase": "",
+        "options_dialogue": "talk_petty_officer"
+      },
+      {
+        "card": "rogue_wave",
+        "enemy": "rogue_wave",
+        "phase": "",
+        "options_dialogue": "talk_rogue_wave"
+      },
+      {
+        "card": "rope_knot",
+        "enemy": "rope_knot",
+        "phase": "",
+        "options_dialogue": "talk_rope_knot"
       }
     ],
     "npc": [
@@ -2200,6 +2238,1658 @@
         "effect": "setback",
         "hint": ""
       }
+    },
+    {
+      "id": "fight/bilge_slime/1",
+      "scene": "fight",
+      "text": [
+        "YOU CAME TO TALK TO ME?"
+      ],
+      "mood": "warm",
+      "effect": "soften",
+      "hint": "WARM PIPE",
+      "model": "muse-ember-1.0",
+      "request_hash": "ac3c771a465d5ac55bb0acf6ee9a373954fd614498149c374e8440304be1854b",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "bilge_slime",
+          "name": "Bilge Slime",
+          "voice": "Slow, bubbling, friendly, slightly sad; asks small questions.",
+          "wants": [
+            "a warm pipe",
+            "someone to talk to down here"
+          ],
+          "fears": [
+            "the pumps",
+            "being pumped overboard"
+          ],
+          "weak_topics": [
+            {
+              "topic": "loneliness"
+            },
+            {
+              "topic": "warmth"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "the pumps"
+            },
+            {
+              "topic": "being called filth"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 1,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 0,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "",
+          "required_effect": "soften",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You chat near the pipe"
+      },
+      "npc": "",
+      "card": "bilge_slime",
+      "enemy": "bilge_slime",
+      "phase": "",
+      "option": 1,
+      "turn": 1,
+      "options_dialogue": "talk_bilge_slime",
+      "player_line": "You chat near the pipe",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "bilge_slime:weak:0",
+        "card": "bilge_slime",
+        "pool": "weak",
+        "index": 0,
+        "source_text": "You stayed. You stayed.",
+        "text": [
+          "YOU STAYED. YOU STAYED."
+        ],
+        "mood": "warm",
+        "effect": "soften",
+        "hint": "LONELINESS."
+      },
+      "latency_ms": 1691
+    },
+    {
+      "id": "fight/bilge_slime/2",
+      "scene": "fight",
+      "text": [
+        "I DO, EVERY DAY.",
+        "DO YOU LIKE THE WARM PIPE?"
+      ],
+      "mood": "guarded",
+      "effect": "nudge",
+      "hint": "ASK ABOUT THE WARM PIPE",
+      "model": "muse-ember-1.0",
+      "request_hash": "37ed353d8913d0e35fe7bc8300d50fb655265e3e9d1a4c389cef05f10dfd6a43",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "bilge_slime",
+          "name": "Bilge Slime",
+          "voice": "Slow, bubbling, friendly, slightly sad; asks small questions.",
+          "wants": [
+            "a warm pipe",
+            "someone to talk to down here"
+          ],
+          "fears": [
+            "the pumps",
+            "being pumped overboard"
+          ],
+          "weak_topics": [
+            {
+              "topic": "loneliness"
+            },
+            {
+              "topic": "warmth"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "the pumps"
+            },
+            {
+              "topic": "being called filth"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 2,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 20,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "YOU CAME TO TALK TO ME?",
+          "required_effect": "nudge",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "The slime jiggles"
+      },
+      "npc": "",
+      "card": "bilge_slime",
+      "enemy": "bilge_slime",
+      "phase": "",
+      "option": 2,
+      "turn": 2,
+      "options_dialogue": "talk_bilge_slime",
+      "player_line": "The slime jiggles",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "bilge_slime:neutral:1",
+        "card": "bilge_slime",
+        "pool": "neutral",
+        "index": 1,
+        "source_text": "You came down. Why.",
+        "text": [
+          "YOU CAME DOWN. WHY."
+        ],
+        "mood": "calm",
+        "effect": "nudge",
+        "hint": ""
+      },
+      "latency_ms": 1256
+    },
+    {
+      "id": "fight/bilge_slime/3",
+      "scene": "fight",
+      "text": [
+        "YOU SAY THAT SO BLUNTLY?",
+        "DO YOU MEAN IT?"
+      ],
+      "mood": "guarded",
+      "effect": "setback",
+      "hint": "ASK OF WARM PIPE",
+      "model": "muse-ember-1.0",
+      "request_hash": "0cc5bf916d88c4fe8d72da8da2d4914ea77f9caacb936eeb6f229d9ffe42262f",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "bilge_slime",
+          "name": "Bilge Slime",
+          "voice": "Slow, bubbling, friendly, slightly sad; asks small questions.",
+          "wants": [
+            "a warm pipe",
+            "someone to talk to down here"
+          ],
+          "fears": [
+            "the pumps",
+            "being pumped overboard"
+          ],
+          "weak_topics": [
+            {
+              "topic": "loneliness"
+            },
+            {
+              "topic": "warmth"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "the pumps"
+            },
+            {
+              "topic": "being called filth"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 3,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 40,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "I DO, EVERY DAY. DO YOU LIKE THE WARM PIPE?",
+          "required_effect": "setback",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It looks less lonely"
+      },
+      "npc": "",
+      "card": "bilge_slime",
+      "enemy": "bilge_slime",
+      "phase": "",
+      "option": 3,
+      "turn": 3,
+      "options_dialogue": "talk_bilge_slime",
+      "player_line": "It looks less lonely",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "bilge_slime:strong:2",
+        "card": "bilge_slime",
+        "pool": "strong",
+        "index": 2,
+        "source_text": "Empty. You would empty me.",
+        "text": [
+          "EMPTY. YOU WOULD EMPTY ME."
+        ],
+        "mood": "angry",
+        "effect": "setback",
+        "hint": ""
+      },
+      "latency_ms": 1338
+    },
+    {
+      "id": "fight/deck_rat/1",
+      "scene": "fight",
+      "text": [
+        "SMALL TALK, EH?",
+        "I DO LIKE BISCUITS."
+      ],
+      "mood": "warm",
+      "effect": "soften",
+      "hint": "BISCUITS. WARM ONES.",
+      "model": "muse-ember-1.0",
+      "request_hash": "8140ea95068069faed5e0a25a7a1b9a10622f8ba7bc7a7798df4339f8ed6ff0c",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "deck_rat",
+          "name": "Deck Rat",
+          "voice": "Fast, greedy, unbothered; talks about food and escape routes.",
+          "wants": [
+            "biscuits",
+            "the loose hatch left open"
+          ],
+          "fears": [
+            "the ship's cat",
+            "traps"
+          ],
+          "weak_topics": [
+            {
+              "topic": "food"
+            },
+            {
+              "topic": "escape routes"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "cats"
+            },
+            {
+              "topic": "traps and poison"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 1,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 0,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "",
+          "required_effect": "soften",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You offer small talk"
+      },
+      "npc": "",
+      "card": "deck_rat",
+      "enemy": "deck_rat",
+      "phase": "",
+      "option": 1,
+      "turn": 1,
+      "options_dialogue": "talk_deck_rat",
+      "player_line": "You offer small talk",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "deck_rat:weak:0",
+        "card": "deck_rat",
+        "pool": "weak",
+        "index": 0,
+        "source_text": "Biscuit? Say more.",
+        "text": [
+          "BISCUIT? SAY MORE."
+        ],
+        "mood": "warm",
+        "effect": "soften",
+        "hint": "FOOD."
+      },
+      "latency_ms": 1072
+    },
+    {
+      "id": "fight/deck_rat/2",
+      "scene": "fight",
+      "text": [
+        "AH, YOU KNOW MY WEAKNESS."
+      ],
+      "mood": "guarded",
+      "effect": "nudge",
+      "hint": "BISCUITS AND LOOSE HATCHES.",
+      "model": "muse-ember-1.0",
+      "request_hash": "04a0453bd840ff7f589f116b4e8797c6be799625edbfc9e3347385d2731a6284",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "deck_rat",
+          "name": "Deck Rat",
+          "voice": "Fast, greedy, unbothered; talks about food and escape routes.",
+          "wants": [
+            "biscuits",
+            "the loose hatch left open"
+          ],
+          "fears": [
+            "the ship's cat",
+            "traps"
+          ],
+          "weak_topics": [
+            {
+              "topic": "food"
+            },
+            {
+              "topic": "escape routes"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "cats"
+            },
+            {
+              "topic": "traps and poison"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 2,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 20,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "SMALL TALK, EH? I DO LIKE BISCUITS.",
+          "required_effect": "nudge",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It sniffs for biscuits"
+      },
+      "npc": "",
+      "card": "deck_rat",
+      "enemy": "deck_rat",
+      "phase": "",
+      "option": 2,
+      "turn": 2,
+      "options_dialogue": "talk_deck_rat",
+      "player_line": "It sniffs for biscuits",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "deck_rat:neutral:1",
+        "card": "deck_rat",
+        "pool": "neutral",
+        "index": 1,
+        "source_text": "I am listening. Mostly.",
+        "text": [
+          "I AM LISTENING. MOSTLY."
+        ],
+        "mood": "calm",
+        "effect": "nudge",
+        "hint": ""
+      },
+      "latency_ms": 1514
+    },
+    {
+      "id": "fight/deck_rat/3",
+      "scene": "fight",
+      "text": [
+        "QUIT SQUEAKING AT ME.",
+        "I KNOW THAT SOUND."
+      ],
+      "mood": "guarded",
+      "effect": "setback",
+      "hint": "BRING BISCUITS, SPEAK SOFT",
+      "model": "muse-ember-1.0",
+      "request_hash": "9296967b0857e34578aa1713ba84033d702764ba32942567839baeb0b009180e",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "deck_rat",
+          "name": "Deck Rat",
+          "voice": "Fast, greedy, unbothered; talks about food and escape routes.",
+          "wants": [
+            "biscuits",
+            "the loose hatch left open"
+          ],
+          "fears": [
+            "the ship's cat",
+            "traps"
+          ],
+          "weak_topics": [
+            {
+              "topic": "food"
+            },
+            {
+              "topic": "escape routes"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "cats"
+            },
+            {
+              "topic": "traps and poison"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 3,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 40,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "AH, YOU KNOW MY WEAKNESS.",
+          "required_effect": "setback",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It sighs and squeaks"
+      },
+      "npc": "",
+      "card": "deck_rat",
+      "enemy": "deck_rat",
+      "phase": "",
+      "option": 3,
+      "turn": 3,
+      "options_dialogue": "talk_deck_rat",
+      "player_line": "It sighs and squeaks",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "deck_rat:strong:2",
+        "card": "deck_rat",
+        "pool": "strong",
+        "index": 2,
+        "source_text": "Snap. I heard that snap.",
+        "text": [
+          "SNAP. I HEARD THAT SNAP."
+        ],
+        "mood": "angry",
+        "effect": "setback",
+        "hint": ""
+      },
+      "latency_ms": 1356
+    },
+    {
+      "id": "fight/gull/1",
+      "scene": "fight",
+      "text": [
+        "WIND UNDER MY WINGS!",
+        "CHIPS, THEN WE FLY!"
+      ],
+      "mood": "warm",
+      "effect": "soften",
+      "hint": "CHIPS AND WIND",
+      "model": "muse-ember-1.0",
+      "request_hash": "13fb62ec3e2ede9cb6d6ffde12a0e3b58a02e52b1310cdaba361c8bf7bfda40c",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "gull",
+          "name": "Gull",
+          "voice": "Loud, rude, gleeful; short bursts, food obsessed.",
+          "wants": [
+            "chips",
+            "the bin bag on the aft deck"
+          ],
+          "fears": [
+            "a closed bin lid",
+            "the ship's cat"
+          ],
+          "weak_topics": [
+            {
+              "topic": "chips and scraps"
+            },
+            {
+              "topic": "flying and the wind"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "being shooed"
+            },
+            {
+              "topic": "the cat"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 1,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 0,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "",
+          "required_effect": "soften",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You mention the weather"
+      },
+      "npc": "",
+      "card": "gull",
+      "enemy": "gull",
+      "phase": "",
+      "option": 1,
+      "turn": 1,
+      "options_dialogue": "talk_gull",
+      "player_line": "You mention the weather",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "gull:weak:0",
+        "card": "gull",
+        "pool": "weak",
+        "index": 0,
+        "source_text": "Chip! You said chip!",
+        "text": [
+          "CHIP! YOU SAID CHIP!"
+        ],
+        "mood": "warm",
+        "effect": "soften",
+        "hint": "CHIPS AND SCRAPS."
+      },
+      "latency_ms": 1970
+    },
+    {
+      "id": "fight/gull/2",
+      "scene": "fight",
+      "text": [
+        "CHIPS! MINE! BACK OFF!"
+      ],
+      "mood": "guarded",
+      "effect": "nudge",
+      "hint": "BRING CHIPS. MIND THE CAT.",
+      "model": "muse-ember-1.0",
+      "request_hash": "2290836f6658d181ce4cedc66e9f6887686a2a135365c005429e48f0e6e8c546",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "gull",
+          "name": "Gull",
+          "voice": "Loud, rude, gleeful; short bursts, food obsessed.",
+          "wants": [
+            "chips",
+            "the bin bag on the aft deck"
+          ],
+          "fears": [
+            "a closed bin lid",
+            "the ship's cat"
+          ],
+          "weak_topics": [
+            {
+              "topic": "chips and scraps"
+            },
+            {
+              "topic": "flying and the wind"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "being shooed"
+            },
+            {
+              "topic": "the cat"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 2,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 20,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "WIND UNDER MY WINGS! CHIPS, THEN WE FLY!",
+          "required_effect": "nudge",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It screeches for chips"
+      },
+      "npc": "",
+      "card": "gull",
+      "enemy": "gull",
+      "phase": "",
+      "option": 2,
+      "turn": 2,
+      "options_dialogue": "talk_gull",
+      "player_line": "It screeches for chips",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "gull:neutral:1",
+        "card": "gull",
+        "pool": "neutral",
+        "index": 1,
+        "source_text": "Say it in chips.",
+        "text": [
+          "SAY IT IN CHIPS."
+        ],
+        "mood": "calm",
+        "effect": "nudge",
+        "hint": ""
+      },
+      "latency_ms": 1247
+    },
+    {
+      "id": "fight/gull/3",
+      "scene": "fight",
+      "text": [
+        "CRUMB? THAT WAS MINE!"
+      ],
+      "mood": "angry",
+      "effect": "setback",
+      "hint": "TRY OFFERING CHIPS",
+      "model": "muse-ember-1.0",
+      "request_hash": "e562bbe3dd68c2ec4f85d7cd4434a67015df47fcbdfd0bc9c8b7feb9915a2705",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "gull",
+          "name": "Gull",
+          "voice": "Loud, rude, gleeful; short bursts, food obsessed.",
+          "wants": [
+            "chips",
+            "the bin bag on the aft deck"
+          ],
+          "fears": [
+            "a closed bin lid",
+            "the ship's cat"
+          ],
+          "weak_topics": [
+            {
+              "topic": "chips and scraps"
+            },
+            {
+              "topic": "flying and the wind"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "being shooed"
+            },
+            {
+              "topic": "the cat"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 3,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 40,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "CHIPS! MINE! BACK OFF!",
+          "required_effect": "setback",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It steals one crumb"
+      },
+      "npc": "",
+      "card": "gull",
+      "enemy": "gull",
+      "phase": "",
+      "option": 3,
+      "turn": 3,
+      "options_dialogue": "talk_gull",
+      "player_line": "It steals one crumb",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "gull:strong:2",
+        "card": "gull",
+        "pool": "strong",
+        "index": 2,
+        "source_text": "Pest? I am a gull.",
+        "text": [
+          "PEST? I AM A GULL."
+        ],
+        "mood": "angry",
+        "effect": "setback",
+        "hint": ""
+      },
+      "latency_ms": 1109
+    },
+    {
+      "id": "fight/petty_officer/1",
+      "scene": "fight",
+      "text": [
+        "PAPERWORK, DONE RIGHT.",
+        "FIRST TIME."
+      ],
+      "mood": "warm",
+      "effect": "soften",
+      "hint": "THE LEDGER, KEPT NEAT.",
+      "model": "muse-ember-1.0",
+      "request_hash": "917ee5ecc1a4916a6baeb1bbcf6d731fafcfb7ed1da642a81de1e34301025e65",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "petty_officer",
+          "name": "Petty Officer",
+          "voice": "Brisk, clipped, faintly bored authority; short sentences.",
+          "wants": [
+            "a deck that passes inspection",
+            "the paperwork to be correct the first time"
+          ],
+          "fears": [
+            "the captain walking past during an inspection",
+            "an untidy ledger"
+          ],
+          "weak_topics": [
+            {
+              "topic": "the paperwork"
+            },
+            {
+              "topic": "the young crew"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "rank and respect"
+            },
+            {
+              "topic": "shirking"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 1,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 0,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "",
+          "required_effect": "soften",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You file a small chat"
+      },
+      "npc": "",
+      "card": "petty_officer",
+      "enemy": "petty_officer",
+      "phase": "",
+      "option": 1,
+      "turn": 1,
+      "options_dialogue": "talk_petty_officer",
+      "player_line": "You file a small chat",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "petty_officer:weak:0",
+        "card": "petty_officer",
+        "pool": "weak",
+        "index": 0,
+        "source_text": "Hm. The form. Go on.",
+        "text": [
+          "HM. THE FORM. GO ON."
+        ],
+        "mood": "warm",
+        "effect": "soften",
+        "hint": "THE PAPERWORK."
+      },
+      "latency_ms": 1192
+    },
+    {
+      "id": "fight/petty_officer/2",
+      "scene": "fight",
+      "text": [
+        "TWICE IS WASTE. ONCE."
+      ],
+      "mood": "guarded",
+      "effect": "nudge",
+      "hint": "ASK ABOUT THE LEDGER.",
+      "model": "muse-ember-1.0",
+      "request_hash": "e0808d0a68c2cf2d151fdfd5fe81efabe6e7f577a23ef00a47d2dbb13820f223",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "petty_officer",
+          "name": "Petty Officer",
+          "voice": "Brisk, clipped, faintly bored authority; short sentences.",
+          "wants": [
+            "a deck that passes inspection",
+            "the paperwork to be correct the first time"
+          ],
+          "fears": [
+            "the captain walking past during an inspection",
+            "an untidy ledger"
+          ],
+          "weak_topics": [
+            {
+              "topic": "the paperwork"
+            },
+            {
+              "topic": "the young crew"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "rank and respect"
+            },
+            {
+              "topic": "shirking"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 2,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 20,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "PAPERWORK, DONE RIGHT. FIRST TIME.",
+          "required_effect": "nudge",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "He stamps it twice"
+      },
+      "npc": "",
+      "card": "petty_officer",
+      "enemy": "petty_officer",
+      "phase": "",
+      "option": 2,
+      "turn": 2,
+      "options_dialogue": "talk_petty_officer",
+      "player_line": "He stamps it twice",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "petty_officer:neutral:1",
+        "card": "petty_officer",
+        "pool": "neutral",
+        "index": 1,
+        "source_text": "Your handwriting, though.",
+        "text": [
+          "YOUR HANDWRITING, THOUGH."
+        ],
+        "mood": "calm",
+        "effect": "nudge",
+        "hint": ""
+      },
+      "latency_ms": 1014
+    },
+    {
+      "id": "fight/petty_officer/3",
+      "scene": "fight",
+      "text": [
+        "DROP THAT BLUSH. EYES UP."
+      ],
+      "mood": "guarded",
+      "effect": "setback",
+      "hint": "ASK OF THE LEDGER.",
+      "model": "muse-ember-1.0",
+      "request_hash": "7678d78959d7c495f49e1c5767aa7a9c601bab249b5bf7eb3cb9f979d9b4720c",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "petty_officer",
+          "name": "Petty Officer",
+          "voice": "Brisk, clipped, faintly bored authority; short sentences.",
+          "wants": [
+            "a deck that passes inspection",
+            "the paperwork to be correct the first time"
+          ],
+          "fears": [
+            "the captain walking past during an inspection",
+            "an untidy ledger"
+          ],
+          "weak_topics": [
+            {
+              "topic": "the paperwork"
+            },
+            {
+              "topic": "the young crew"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "rank and respect"
+            },
+            {
+              "topic": "shirking"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 3,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 40,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "TWICE IS WASTE. ONCE.",
+          "required_effect": "setback",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "He blushes with pride"
+      },
+      "npc": "",
+      "card": "petty_officer",
+      "enemy": "petty_officer",
+      "phase": "",
+      "option": 3,
+      "turn": 3,
+      "options_dialogue": "talk_petty_officer",
+      "player_line": "He blushes with pride",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "petty_officer:strong:2",
+        "card": "petty_officer",
+        "pool": "strong",
+        "index": 2,
+        "source_text": "That goes in my report.",
+        "text": [
+          "THAT GOES IN MY REPORT."
+        ],
+        "mood": "angry",
+        "effect": "setback",
+        "hint": ""
+      },
+      "latency_ms": 1254
+    },
+    {
+      "id": "fight/rogue_wave/1",
+      "scene": "fight",
+      "text": [
+        "THE MOON PULLS.",
+        "I RISE IN SOFT WATER."
+      ],
+      "mood": "warm",
+      "effect": "soften",
+      "hint": "OPEN WATER CALLS.",
+      "model": "muse-ember-1.0",
+      "request_hash": "2a06a5839fb665864e498d642563a336bfa65d6def1edc632a2938ee2c5bfb31",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "rogue_wave",
+          "name": "Rogue Wave",
+          "voice": "Slow, swelling, ancient; speaks in tide and weather, never in names.",
+          "wants": [
+            "to reach the deck",
+            "to be left to rise"
+          ],
+          "fears": [
+            "the wind dropping",
+            "being named and bounded"
+          ],
+          "weak_topics": [
+            {
+              "topic": "the tide and the moon"
+            },
+            {
+              "topic": "open water"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "being named and bound"
+            },
+            {
+              "topic": "the ship and its steel"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 1,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 0,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "",
+          "required_effect": "soften",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You hear ancient moans"
+      },
+      "npc": "",
+      "card": "rogue_wave",
+      "enemy": "rogue_wave",
+      "phase": "",
+      "option": 1,
+      "turn": 1,
+      "options_dialogue": "talk_rogue_wave",
+      "player_line": "You hear ancient moans",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "rogue_wave:weak:0",
+        "card": "rogue_wave",
+        "pool": "weak",
+        "index": 0,
+        "source_text": "The moon pulls. I answer.",
+        "text": [
+          "THE MOON PULLS. I ANSWER."
+        ],
+        "mood": "warm",
+        "effect": "soften",
+        "hint": "THE TIDE AND THE MOON."
+      },
+      "latency_ms": 1445
+    },
+    {
+      "id": "fight/rogue_wave/2",
+      "scene": "fight",
+      "text": [
+        "THE DECK WAITS.",
+        "I RISE IN OPEN WATER."
+      ],
+      "mood": "guarded",
+      "effect": "nudge",
+      "hint": "SPEAK OF TIDE AND MOON.",
+      "model": "muse-ember-1.0",
+      "request_hash": "99fff4335e1e8887af8ba2eb48b71cf16b67f5e96bd8a9ef88c12d50d2f36372",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "rogue_wave",
+          "name": "Rogue Wave",
+          "voice": "Slow, swelling, ancient; speaks in tide and weather, never in names.",
+          "wants": [
+            "to reach the deck",
+            "to be left to rise"
+          ],
+          "fears": [
+            "the wind dropping",
+            "being named and bounded"
+          ],
+          "weak_topics": [
+            {
+              "topic": "the tide and the moon"
+            },
+            {
+              "topic": "open water"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "being named and bound"
+            },
+            {
+              "topic": "the ship and its steel"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 2,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 20,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "THE MOON PULLS. I RISE IN SOFT WATER.",
+          "required_effect": "nudge",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It wants the deck"
+      },
+      "npc": "",
+      "card": "rogue_wave",
+      "enemy": "rogue_wave",
+      "phase": "",
+      "option": 2,
+      "turn": 2,
+      "options_dialogue": "talk_rogue_wave",
+      "player_line": "It wants the deck",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "rogue_wave:neutral:1",
+        "card": "rogue_wave",
+        "pool": "neutral",
+        "index": 1,
+        "source_text": "The sea is patient. I am the sea.",
+        "text": [
+          "THE SEA IS PATIENT. I AM THE",
+          "SEA."
+        ],
+        "mood": "calm",
+        "effect": "nudge",
+        "hint": ""
+      },
+      "latency_ms": 956
+    },
+    {
+      "id": "fight/rogue_wave/3",
+      "scene": "fight",
+      "text": [
+        "I RISE. NOT FOR HOPE."
+      ],
+      "mood": "guarded",
+      "effect": "setback",
+      "hint": "OPEN WATER",
+      "model": "muse-ember-1.0",
+      "request_hash": "99b9f7f1b3441a679b3a067e0c3cafc0bee8aea5202f1cf8dc163e3155d15cf8",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "rogue_wave",
+          "name": "Rogue Wave",
+          "voice": "Slow, swelling, ancient; speaks in tide and weather, never in names.",
+          "wants": [
+            "to reach the deck",
+            "to be left to rise"
+          ],
+          "fears": [
+            "the wind dropping",
+            "being named and bounded"
+          ],
+          "weak_topics": [
+            {
+              "topic": "the tide and the moon"
+            },
+            {
+              "topic": "open water"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "being named and bound"
+            },
+            {
+              "topic": "the ship and its steel"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 3,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 40,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "THE DECK WAITS. I RISE IN OPEN WATER.",
+          "required_effect": "setback",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It swells with hope"
+      },
+      "npc": "",
+      "card": "rogue_wave",
+      "enemy": "rogue_wave",
+      "phase": "",
+      "option": 3,
+      "turn": 3,
+      "options_dialogue": "talk_rogue_wave",
+      "player_line": "It swells with hope",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "rogue_wave:strong:2",
+        "card": "rogue_wave",
+        "pool": "strong",
+        "index": 2,
+        "source_text": "You order the sea. You.",
+        "text": [
+          "YOU ORDER THE SEA. YOU."
+        ],
+        "mood": "angry",
+        "effect": "setback",
+        "hint": ""
+      },
+      "latency_ms": 1498
+    },
+    {
+      "id": "fight/rope_knot/1",
+      "scene": "fight",
+      "text": [
+        "NO, NO, NOT THAT WAY.",
+        "OH. THAT PULLS LESS."
+      ],
+      "mood": "warm",
+      "effect": "soften",
+      "hint": "THE LOOSE END",
+      "model": "muse-ember-1.0",
+      "request_hash": "232824b337f546495557c198503e4ff0b79866f104e88f474adea990b9533a64",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "rope_knot",
+          "name": "Rope Knot",
+          "voice": "Tight, tangled, grumbling; repeats itself, corrects itself.",
+          "wants": [
+            "to be left alone",
+            "someone to try and fail to untie it"
+          ],
+          "fears": [
+            "a sharp knife",
+            "being pulled apart"
+          ],
+          "weak_topics": [
+            {
+              "topic": "untangling"
+            },
+            {
+              "topic": "being useful"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "cutting"
+            },
+            {
+              "topic": "who tied it"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 1,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 0,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "",
+          "required_effect": "soften",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You try to untie it"
+      },
+      "npc": "",
+      "card": "rope_knot",
+      "enemy": "rope_knot",
+      "phase": "",
+      "option": 1,
+      "turn": 1,
+      "options_dialogue": "talk_rope_knot",
+      "player_line": "You try to untie it",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "rope_knot:weak:0",
+        "card": "rope_knot",
+        "pool": "weak",
+        "index": 0,
+        "source_text": "No. Not that end. The other.",
+        "text": [
+          "NO. NOT THAT END. THE OTHER."
+        ],
+        "mood": "warm",
+        "effect": "soften",
+        "hint": "UNTANGLING."
+      },
+      "latency_ms": 923
+    },
+    {
+      "id": "fight/rope_knot/2",
+      "scene": "fight",
+      "text": [
+        "NO, NO. NOT A GRIN.",
+        "THAT IS JUST THE KNOT.",
+        "IT TIGHTENS. IT HOLDS."
+      ],
+      "mood": "guarded",
+      "effect": "nudge",
+      "hint": "TRY UNTANGLING, NOT PULLING.",
+      "model": "muse-ember-1.0",
+      "request_hash": "1889e5a958b6bccbbcecd7a61c9d2533759543c7f66dd59307151e5459b08010",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "rope_knot",
+          "name": "Rope Knot",
+          "voice": "Tight, tangled, grumbling; repeats itself, corrects itself.",
+          "wants": [
+            "to be left alone",
+            "someone to try and fail to untie it"
+          ],
+          "fears": [
+            "a sharp knife",
+            "being pulled apart"
+          ],
+          "weak_topics": [
+            {
+              "topic": "untangling"
+            },
+            {
+              "topic": "being useful"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "cutting"
+            },
+            {
+              "topic": "who tied it"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 2,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 20,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "NO, NO, NOT THAT WAY. OH. THAT PULLS LESS.",
+          "required_effect": "nudge",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "It tightens and grins"
+      },
+      "npc": "",
+      "card": "rope_knot",
+      "enemy": "rope_knot",
+      "phase": "",
+      "option": 2,
+      "turn": 2,
+      "options_dialogue": "talk_rope_knot",
+      "player_line": "It tightens and grins",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "rope_knot:neutral:1",
+        "card": "rope_knot",
+        "pool": "neutral",
+        "index": 1,
+        "source_text": "Say it once. I heard it.",
+        "text": [
+          "SAY IT ONCE. I HEARD IT."
+        ],
+        "mood": "calm",
+        "effect": "nudge",
+        "hint": ""
+      },
+      "latency_ms": 1284
+    },
+    {
+      "id": "fight/rope_knot/3",
+      "scene": "fight",
+      "text": [
+        "YES. YES, THAT IS THE POINT.",
+        "IT HOLDS. IT HOLDS ME."
+      ],
+      "mood": "guarded",
+      "effect": "setback",
+      "hint": "TRY TO UNTIE ME, GENTLY",
+      "model": "muse-ember-1.0",
+      "request_hash": "059820ebe0d75fe11f9cd343da35c40d27c89766789bbb36111b50825e5135e0",
+      "created_at": "2026-11-29T07:09:35Z",
+      "source": "live",
+      "network": true,
+      "reason": "",
+      "request": {
+        "system_sha256": "19f3f3071fa099523267c42a16f2ba90bcca82d907af66af09558faa8b3d8eeb",
+        "system_chars": 3056,
+        "character": {
+          "id": "rope_knot",
+          "name": "Rope Knot",
+          "voice": "Tight, tangled, grumbling; repeats itself, corrects itself.",
+          "wants": [
+            "to be left alone",
+            "someone to try and fail to untie it"
+          ],
+          "fears": [
+            "a sharp knife",
+            "being pulled apart"
+          ],
+          "weak_topics": [
+            {
+              "topic": "untangling"
+            },
+            {
+              "topic": "being useful"
+            }
+          ],
+          "strong_topics": [
+            {
+              "topic": "cutting"
+            },
+            {
+              "topic": "who tied it"
+            }
+          ],
+          "phase_note": ""
+        },
+        "scene": {
+          "scene": "fight",
+          "turn": 3,
+          "enemy_hp_band": "unhurt",
+          "player_hp_band": "steady",
+          "mercy": 40,
+          "mood": "guarded",
+          "last_effect": "none",
+          "last_reply": "NO, NO. NOT A GRIN. THAT IS JUST THE KNOT. IT TIGHTENS. IT HOLDS.",
+          "required_effect": "setback",
+          "allowed": [
+            "none",
+            "nudge",
+            "soften",
+            "setback"
+          ]
+        },
+        "player_line": "You fail, as it hoped"
+      },
+      "npc": "",
+      "card": "rope_knot",
+      "enemy": "rope_knot",
+      "phase": "",
+      "option": 3,
+      "turn": 3,
+      "options_dialogue": "talk_rope_knot",
+      "player_line": "You fail, as it hoped",
+      "fallback": {
+        "source": "talk_cards",
+        "id": "rope_knot:strong:2",
+        "card": "rope_knot",
+        "pool": "strong",
+        "index": 2,
+        "source_text": "Pull again. See what happens.",
+        "text": [
+          "PULL AGAIN. SEE WHAT",
+          "HAPPENS."
+        ],
+        "mood": "angry",
+        "effect": "setback",
+        "hint": ""
+      },
+      "latency_ms": 1044
     }
   ]
 }

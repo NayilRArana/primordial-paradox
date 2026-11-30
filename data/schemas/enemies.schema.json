@@ -268,6 +268,16 @@
           "minLength": 1,
           "description": "Free form damage element tag, sea, fire, veil and so on."
         },
+        "inflicts_on_hit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Status effect id the first dodge hit puts on the party (calm quay pedestrians, 2026-11-30)."
+        },
+        "immune_to": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "Status effect ids this enemy shrugs off (frightened and terrified for Morgan, MORAL 2026-11-30)."
+        },
         "route_kind": {
           "enum": [
             "regular",
@@ -381,6 +391,38 @@
           "minLength": 1,
           "maxLength": 40,
           "description": "Card THREE-BATTLES: the stated spare condition shown in the TALK text, or the SPARE refusal reason."
+        },
+        "mercy_bands": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Mercy intensity bands, ascending min (percent of the meter). speed_mult scales hazard speed at spawn, fx_power scales shake and flash, extra frames and fx appear through min_band.",
+          "items": {
+            "type": "object",
+            "required": [
+              "min",
+              "speed_mult",
+              "fx_power"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "speed_mult": {
+                "type": "number",
+                "minimum": 1.0,
+                "maximum": 1.3
+              },
+              "fx_power": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            }
+          }
         }
       }
     }

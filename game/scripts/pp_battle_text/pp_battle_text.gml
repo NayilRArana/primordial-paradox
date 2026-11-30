@@ -21,6 +21,38 @@ function pp_text_board(_lines) {
     };
 }
 
+/// FX2 2026-11-30: the board's room. The window is 256 x 56 with an 8 px border, the text starts at y 16 and a row is
+/// 10 px, so 3 rows fit above the bottom border (16, 26, 36; the fourth would end at 54). A row is 28 glyphs of 8 px
+/// (224 px, PP_FRAME_W - 32). tests	est_result_fit.py measures every result string against these two numbers.
+function pp_text_board_rows_max() { return 3; }
+function pp_text_board_cols() { return pp_font_cols(PP_FRAME_W - 32); }
+
+/// How many rows one line takes on the board (the same wrap pp_text_board_draw uses).
+function pp_text_board_line_rows(_line) {
+    return array_length(pp_font_wrap(string(_line), pp_text_board_cols()));
+}
+
+/// Split lines into pages that each fit pp_text_board_rows_max rows, in order, never splitting a line. A line that
+/// alone is taller than a page gets a page of its own. Lines that already fit come back as one page, unchanged.
+function pp_text_board_pages(_lines) {
+    var _pages = [];
+    var _page = [];
+    var _rows = 0;
+    for (var i = 0; i < array_length(_lines); i++) {
+        var _r = pp_text_board_line_rows(_lines[i]);
+        if (array_length(_page) > 0 && _rows + _r > pp_text_board_rows_max()) {
+            array_push(_pages, _page);
+            _page = [];
+            _rows = 0;
+        }
+        array_push(_page, _lines[i]);
+        _rows += _r;
+    }
+    if (array_length(_page) > 0) array_push(_pages, _page);
+    if (array_length(_pages) == 0) array_push(_pages, []);
+    return _pages;
+}
+
 /// One step of typing. Stops at the end of the last line and stays there until the caller reads done.
 function pp_text_board_step(_board, _fast) {
     if (is_undefined(_board)) return _board;

@@ -137,6 +137,186 @@
       "solid": true,
       "legend": "wall",
       "plane": "ground"
+    },
+    "d": {
+      "name": "bay_divider",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    "G": {
+      "name": "gate_post",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "I": {
+      "name": "gate_leaf",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "B": {
+      "name": "bollard",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "P": {
+      "name": "permit_sign",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "+": {
+      "name": "tactile",
+      "solid": false,
+      "legend": "floor",
+      "plane": "ground"
+    },
+    "g": {
+      "name": "car_green_estate_0_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "h": {
+      "name": "car_green_estate_1_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "i": {
+      "name": "car_green_estate_0_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "j": {
+      "name": "car_green_estate_1_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "k": {
+      "name": "car_green_estate_0_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "l": {
+      "name": "car_green_estate_1_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "m": {
+      "name": "car_white_hatch_0_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "p": {
+      "name": "car_white_hatch_1_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "q": {
+      "name": "car_white_hatch_0_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "r": {
+      "name": "car_white_hatch_1_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "t": {
+      "name": "car_white_hatch_0_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "u": {
+      "name": "car_white_hatch_1_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "v": {
+      "name": "car_red_hatch_0_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "y": {
+      "name": "car_red_hatch_1_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "z": {
+      "name": "car_red_hatch_0_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "J": {
+      "name": "car_red_hatch_1_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "K": {
+      "name": "car_red_hatch_0_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "N": {
+      "name": "car_red_hatch_1_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "O": {
+      "name": "car_silver_saloon_0_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "Q": {
+      "name": "car_silver_saloon_1_0",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "U": {
+      "name": "car_silver_saloon_0_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "V": {
+      "name": "car_silver_saloon_1_1",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "W": {
+      "name": "car_silver_saloon_0_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
+    },
+    "X": {
+      "name": "car_silver_saloon_1_2",
+      "solid": true,
+      "legend": "wall",
+      "plane": "ground"
     }
   },
   "classes": {
@@ -485,6 +665,306 @@
       "name": "tarmac_0",
       "solid": false,
       "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "z": {
+      "index": 35,
+      "name": "bay_divider_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "A": {
+      "index": 36,
+      "name": "gate_post_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "B": {
+      "index": 37,
+      "name": "gate_leaf_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "C": {
+      "index": 38,
+      "name": "bollard_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "D": {
+      "index": 39,
+      "name": "permit_sign_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "E": {
+      "index": 40,
+      "name": "tactile_0",
+      "solid": false,
+      "walkable": true,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "F": {
+      "index": 41,
+      "name": "car_green_estate_0_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "G": {
+      "index": 42,
+      "name": "car_green_estate_1_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "H": {
+      "index": 43,
+      "name": "car_green_estate_0_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "I": {
+      "index": 44,
+      "name": "car_green_estate_1_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "J": {
+      "index": 45,
+      "name": "car_green_estate_0_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "K": {
+      "index": 46,
+      "name": "car_green_estate_1_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "L": {
+      "index": 47,
+      "name": "car_white_hatch_0_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "M": {
+      "index": 48,
+      "name": "car_white_hatch_1_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "N": {
+      "index": 49,
+      "name": "car_white_hatch_0_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "O": {
+      "index": 50,
+      "name": "car_white_hatch_1_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "P": {
+      "index": 51,
+      "name": "car_white_hatch_0_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "Q": {
+      "index": 52,
+      "name": "car_white_hatch_1_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "R": {
+      "index": 53,
+      "name": "car_red_hatch_0_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "S": {
+      "index": 54,
+      "name": "car_red_hatch_1_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "T": {
+      "index": 55,
+      "name": "car_red_hatch_0_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "U": {
+      "index": 56,
+      "name": "car_red_hatch_1_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "V": {
+      "index": 57,
+      "name": "car_red_hatch_0_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "W": {
+      "index": 58,
+      "name": "car_red_hatch_1_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "X": {
+      "index": 59,
+      "name": "car_silver_saloon_0_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "Y": {
+      "index": 60,
+      "name": "car_silver_saloon_1_0_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    "Z": {
+      "index": 61,
+      "name": "car_silver_saloon_0_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    ".": {
+      "index": 62,
+      "name": "car_silver_saloon_1_1_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    ",": {
+      "index": 63,
+      "name": "car_silver_saloon_0_2_0",
+      "solid": true,
+      "walkable": false,
+      "trigger": false,
+      "plane": "ground",
+      "under": -1,
+      "base": ""
+    },
+    ":": {
+      "index": 64,
+      "name": "car_silver_saloon_1_2_0",
+      "solid": true,
+      "walkable": false,
       "trigger": false,
       "plane": "ground",
       "under": -1,

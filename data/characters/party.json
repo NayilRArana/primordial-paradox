@@ -17,8 +17,38 @@
         }
       ],
       "starting_powers": [
-        "tide_step"
+        "static_jab"
       ]
+    }
+  ],
+  "roster": [
+    {
+      "member": "zander",
+      "name": "ZANDER",
+      "joined": "start",
+      "note": "Zander is the player's character (SOUL doc: the hero is Zander, Zeus); he is the sole starting member."
+    },
+    {
+      "member": "konrad",
+      "name": "KONRAD",
+      "recruit_flag": "konrad_recruited",
+      "story_point": "later: Konrad (Kronos) joins after the Wessex arc; not playable in the current slice, hook only",
+      "scene": ""
+    },
+    {
+      "member": "hadrian",
+      "name": "HADRIAN",
+      "recruit_flag": "hadrian_recruited",
+      "story_point": "later: Hadrian (Hades) joins after the prison arc; not playable in the current slice, hook only",
+      "scene": ""
+    },
+    {
+      "member": "percy",
+      "name": "PERCY",
+      "recruit_flag": "percy_recruited",
+      "story_point": "quay_percy_spare scene (spare outcome of the Percy fight at the bridge) sets percy_recruited",
+      "scene": "quay_percy_spare",
+      "actor": "percy"
     }
   ]
 }

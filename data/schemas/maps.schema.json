@@ -37,7 +37,9 @@
         "condition": { "type": "string", "description": "A flag name that must be set, or the empty string for no condition. A leading ! means the flag must NOT be set." },
         "touch": { "type": "boolean", "description": "True: the trigger fires when the feet enter its tile, never on confirm (the bridge wind)." },
         "spawn": { "type": "string", "minLength": 1, "description": "Required when kind is map: the spawn point on the destination map." },
-        "marker_kind": { "enum": ["story", "wild"], "description": "Only on a marker trigger. A story marker is authored in the row and its count wins; a wild marker is drawn from the random table and obeys the 40 to 60 tile density (D1 of knowledge/GAMEDEV-DECISIONS-2026-10-22.md). The trigger kind stays marker, because that word is the table selector. Read this field for the marker kind." }
+        "calm": { "enum": ["only", "off"], "description": "Calm quay (2026-11-30): only means the trigger exists only once the all_encounters_killed flag is set; off means it is switched off once that flag is set (the bridge wind)." },
+        "look": { "type": "integer", "minimum": 0, "maximum": 31, "description": "Pedestrian marker: the frame of the ped_ow_v1 sheet it is drawn with. 0 to 6 are the generic crowd, 7 the dealer, 8 and up one frame per pedestrian type (art/make_pedestrians.py look_index)." },
+        "marker_kind": { "enum": ["story", "wild", "pedestrian"], "description": "Only on a marker trigger. A story marker is authored in the row and its count wins; a wild marker is drawn from the random table and obeys the 40 to 60 tile density (D1 of knowledge/GAMEDEV-DECISIONS-2026-10-22.md). The trigger kind stays marker, because that word is the table selector. Read this field for the marker kind." }
       },
       "allOf": [
         {
@@ -144,6 +146,9 @@
         "dialogue": { "type": "string", "minLength": 1, "description": "A dialogue id in data/dialogue/all.json." },
         "scene": { "type": "string", "minLength": 1, "description": "A scene id a confirm starts while done_flag is not set." },
         "done_flag": { "type": "string", "minLength": 1, "description": "Once this flag is set the actor speaks dialogue instead of starting scene." },
+        "calm_only": { "type": "boolean", "description": "True: the actor is placed only once all_encounters_killed is set (the dealer)." },
+        "shop": { "type": "string", "minLength": 1, "description": "A shop id in data/shop.json this actor opens on confirm (location may be empty)." },
+        "calm_hide": { "type": "boolean", "description": "True: the actor is not placed once the all_encounters_killed flag is set (the navy of the storm, 2026-11-30)." },
         "gone_flag": { "type": "string", "minLength": 1, "description": "While this flag is set the actor is not placed on the map (killed)." }
       }
     }

@@ -94,6 +94,10 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         item_cursor: 0,
         actor_effects: [],
         enemy_effects: [],
+        // STATUS lane 2026-11-28: snow_used marks the party's bonus round as taken; effect_log holds lines an effect
+        // earned mid-round (an enemy hit that inflicted something) until the round closes and prints them.
+        snow_used: false,
+        effect_log: [],
         power_anim: "",
         mercy_popup: 0,
         popup_enemy: false,
@@ -106,6 +110,15 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         // the marker is hit; skip_enemy_turn is set by a TALK option whose enemy row says skip_turn (act_responses).
         hurt_flash: 0,
         shake: 0,
+        // Gun card 2026-11-30: crit feedback (freeze frame, screen flash, sparkle, big number) and the reticle command.
+        // ret is the live reticle sequence while a gun FIGHT runs, undefined for the timing bar.
+        freeze: 0,
+        crit_fx: 0,
+        crit_flash: 0,
+        popup_crit: false,
+        last_crit: false,
+        crit_pending: false,
+        ret: undefined,
         skip_enemy_turn: false,
         // Card R27 (spec 07 acceptance 4, spec 11 rule 5): the game over. A defeat never becomes PPBattlePhase.ended
         // by itself. The result phase holds the fade to black, then the game over frame, then the two ways out.
@@ -128,7 +141,8 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
     };
 
     _battle.bg_name = pp_battle_bg_name(_battle);
-    if (variable_struct_exists(_enemy, "talk_dialogue")) _battle.talk_set = _enemy.talk_dialogue;
+    if (variable_struct_exists(_enemy, "talk_dialogue")) _battle.talk_set = pp_morality_dialogue_id(_enemy.talk_dialogue);
+    pp_battle_apply_fear(_battle);
     pp_talk_live_state_init(_battle);
     pp_battle_strike_ready(_battle);
 
@@ -173,8 +187,8 @@ function pp_battle_enemy_phase_sync(_battle) {
         _battle.enemy_phase += 1;
         array_push(_battle.pattern_pool, _row.pattern_id);
         if (variable_struct_exists(_row, "attack")) _battle.attack_range = _row.attack;
-        if (variable_struct_exists(_row, "talk_set")) _battle.talk_set = _row.talk_set;
-        if (variable_struct_exists(_row, "line_id")) _battle.phase_line = _row.line_id;
+        if (variable_struct_exists(_row, "talk_set")) _battle.talk_set = pp_morality_dialogue_id(_row.talk_set);
+        if (variable_struct_exists(_row, "line_id")) _battle.phase_line = pp_morality_dialogue_id(_row.line_id);
     }
     return _battle;
 }
@@ -243,6 +257,9 @@ function pp_battle_weapon(_party) {
 
 /// The weapon row whose wielder is this member id, or undefined.
 function pp_battle_member_weapon(_member) {
+    // Gun card: the equipped weapon (or the member's default) comes first; the scan below is the old fallback.
+    var _eq = pp_equip_current(_member);
+    if (!is_undefined(_eq)) return _eq;
     if (!variable_global_exists("pp") || !is_struct(global.pp)) return undefined;
     if (!variable_struct_exists(global.pp, "data") || !is_struct(global.pp.data)) return undefined;
     if (!variable_struct_exists(global.pp.data, "item_by_id") || !is_struct(global.pp.data.item_by_id)) return undefined;
@@ -255,6 +272,195 @@ function pp_battle_member_weapon(_member) {
         if (string(_row.wielder) == string(_member)) return _row;
     }
     return undefined;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Gun card (2026-11-30): the equipment system. Weapons are rows of data/items.json (kind weapon, wielder = member id).
+// A row with an `own_flag` is owned once that story flag is set; a row without one is always owned (the default).
+// A row with an `equip_flag` is the equipped one while that flag is set. Both flags live in the ledger, so the save
+// already carries them and a save from before the gun loads with neither set: the default stays in hand.
+
+/// Every weapon row, in data order.
+function pp_equip_rows() {
+    var _out = [];
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return _out;
+    if (!variable_struct_exists(global.pp_data, "items") || !is_struct(global.pp_data.items)) return _out;
+    var _all = global.pp_data.items.items;
+    if (!is_array(_all)) return _out;
+    for (var i = 0; i < array_length(_all); i++) {
+        var _row = _all[i];
+        if (!is_struct(_row) || !variable_struct_exists(_row, "kind") || string(_row.kind) != "weapon") continue;
+        array_push(_out, _row);
+    }
+    return _out;
+}
+
+function pp_equip_flag_set(_name) {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+    return pp_ledger_flag(global.pp_ledger, string(_name)) ? true : false;
+}
+
+/// True when the player holds this weapon: no own_flag means always, otherwise the flag.
+function pp_equip_owned(_row) {
+    // CORRUPT 2026-11-30: own_kill_tier (Master Bolt answers a crueler player) is owned from that kill tier up.
+    if (variable_struct_exists(_row, "own_kill_tier") && pp_kill_tier() >= _row.own_kill_tier) return true;
+    if (!variable_struct_exists(_row, "own_flag")) return !variable_struct_exists(_row, "own_kill_tier");
+    return pp_equip_flag_set(_row.own_flag);
+}
+
+/// The owned weapon rows one member can hold, default first (data order).
+function pp_equip_list(_member) {
+    var _out = [];
+    var _rows = pp_equip_rows();
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (!variable_struct_exists(_rows[i], "wielder") || string(_rows[i].wielder) != string(_member)) continue;
+        if (pp_equip_owned(_rows[i])) array_push(_out, _rows[i]);
+    }
+    return _out;
+}
+
+/// The weapon this member swings: the owned row whose equip flag is set, else the member's default (the first
+/// wielder row), else undefined.
+function pp_equip_current(_member) {
+    var _list = pp_equip_list(_member);
+    for (var i = 0; i < array_length(_list); i++) {
+        if (variable_struct_exists(_list[i], "equip_flag") && pp_equip_flag_set(_list[i].equip_flag)) return _list[i];
+    }
+    if (array_length(_list) > 0) return _list[0];
+    return undefined;
+}
+
+/// Equip a weapon: its flag on, every other equip flag of the same wielder off. A default row (no equip flag) just
+/// clears the others, which hands the member back the default.
+function pp_equip_set(_row) {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+    if (!pp_equip_owned(_row)) return false;
+    var _rows = pp_equip_rows();
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (!variable_struct_exists(_rows[i], "wielder") || !variable_struct_exists(_rows[i], "equip_flag")) continue;
+        if (string(_rows[i].wielder) != string(_row.wielder)) continue;
+        pp_ledger_set_flag(global.pp_ledger, string(_rows[i].equip_flag), false);
+    }
+    if (variable_struct_exists(_row, "equip_flag")) pp_ledger_set_flag(global.pp_ledger, string(_row.equip_flag), true);
+    return true;
+}
+
+/// The attack stat line for a menu: "ATK 1 to 6x3 AIM" (damage band, hits, action command name).
+function pp_equip_stat_text(_row) {
+    var _t = "ATK " + string(_row.damage_min) + " to " + string(_row.damage_max);
+    if (variable_struct_exists(_row, "hits") && _row.hits > 1) _t += "x" + string(_row.hits);
+    _t += " " + (variable_struct_exists(_row, "action_name") ? string(_row.action_name) : "TIMING");
+    return _t;
+}
+
+// The crit rule for the timing bar: power is 100 at the exact centre; 94 or more is a CRIT (a 6 wide band).
+#macro PP_CRIT_POWER 94
+// Reticle (shrinking ring, Undertale Yellow style). Radii are screen pixels. The outer ring shrinks onto the centre
+// ring (radius PP_RET_CENTER_R); a press within PP_RET_PERFECT px of it is a CRIT; a ring that shrinks to PP_RET_MISS_R
+// without a press fires itself as a MISS (0 damage). PP_RET_HOLD is the steps a result stays up; PP_RET_TIMEOUT a
+// safety cap on steps per shot.
+#macro PP_RET_HOLD 16
+#macro PP_RET_PERFECT 2
+#macro PP_RET_TIMEOUT 200
+#macro PP_RET_CENTER_R 6
+#macro PP_RET_MISS_R 2
+// Per shot (index = shot number, last value repeats): start radius, shrink speed in px per step, and the drift of the
+// target from the enemy's centre in px, so no two shots are the same.
+#macro PP_RET_START_R [30, 36, 26]
+#macro PP_RET_SPEED [0.5, 0.62, 0.78]
+#macro PP_RET_DRIFT_X [0, -14, 13]
+#macro PP_RET_DRIFT_Y [0, 5, -7]
+
+/// The held weapon's action command: "bar" (the timing bar, the default) or "reticle".
+function pp_battle_weapon_action(_battle) {
+    var _w = pp_battle_weapon_row(_battle);
+    if (is_undefined(_w) || !variable_struct_exists(_w, "action")) return "bar";
+    return string(_w.action);
+}
+
+/// Pick the shot's value from a per-shot array (the last entry repeats).
+function pp_battle_reticle_pick(_arr, _shot) {
+    return _arr[min(_shot, array_length(_arr) - 1)];
+}
+
+/// Open the reticle sequence: `shots` rings in all, each shrinking onto a target that drifts a little per shot.
+/// pos is the live outer ring radius; r0 its start radius this shot.
+function pp_battle_reticle_begin(_battle) {
+    var _w = pp_battle_weapon_row(_battle);
+    var _shots = variable_struct_exists(_w, "shots") ? clamp(round(_w.shots), 1, 6) : 3;
+    var _r0 = pp_battle_reticle_pick(PP_RET_START_R, 0);
+    _battle.ret = { shots: _shots, shot: 0, pos: _r0, r0: _r0, steps: 0, hold: 0, results: [], total: 0, flash: 0, hx: 0, hy: 0, dead: false, miss: false };
+    if (!variable_global_exists("pp_ret_howto_seen")) global.pp_ret_howto_seen = false;
+    return _battle.ret;
+}
+
+/// Shrink speed in px per step: each shot is quicker than the last (0.5, 0.62, 0.78).
+function pp_battle_reticle_speed(_shot) {
+    return pp_battle_reticle_pick(PP_RET_SPEED, _shot);
+}
+
+/// Damage of one shot with the outer ring at radius _pos: within PP_RET_PERFECT of the centre ring is the weapon's
+/// crit_damage; farther out scales damage_min to damage_max by closeness (an early press is a graze, 1); a ring
+/// already inside the centre ring counts double its distance; a ring at PP_RET_MISS_R or less is a MISS (0).
+/// Multiplier and corruption apply as before; any real hit is at least 1.
+function pp_battle_reticle_damage(_battle, _pos) {
+    var _w = pp_battle_weapon_row(_battle);
+    if (_pos <= PP_RET_MISS_R) return { dmg: 0, crit: false, miss: true };
+    var _off = abs(_pos - PP_RET_CENTER_R);
+    if (_pos < PP_RET_CENTER_R) _off *= 2;
+    var _mult = _battle.actor.power_multiplier;
+    if (_off <= PP_RET_PERFECT) {
+        var _crit = variable_struct_exists(_w, "crit_damage") ? _w.crit_damage : _w.damage_max;
+        return { dmg: pp_corrupt_damage(max(1, round(_crit * _mult)), "weapon"), crit: true, miss: false };
+    }
+    var _span = max(1, _battle.ret.r0 - PP_RET_CENTER_R);
+    var _c = clamp(1 - _off / _span, 0, 1);
+    var _raw = _w.damage_min + (_w.damage_max - _w.damage_min) * _c;
+    return { dmg: pp_corrupt_damage(max(1, round(_raw * _mult)), "weapon"), crit: false, miss: false };
+}
+
+/// One step of the reticle command (the resolve phase while a gun FIGHT runs).
+function pp_battle_step_reticle(_battle) {
+    var _r = _battle.ret;
+    if (_r.flash > 0) _r.flash -= 1;
+    if (_r.hold > 0) {
+        _r.hold -= 1;
+        if (_r.hold <= 0) {
+            if (_r.dead || _r.shot >= _r.shots) {
+                pp_battle_reticle_finish(_battle);
+            } else {
+                _r.r0 = pp_battle_reticle_pick(PP_RET_START_R, _r.shot);
+                _r.pos = _r.r0;
+                _r.steps = 0;
+            }
+        }
+        return;
+    }
+    _r.steps += 1;
+    _r.pos -= pp_battle_reticle_speed(_r.shot);
+    if (pp_pressed("confirm") || _r.pos <= PP_RET_MISS_R || _r.steps >= PP_RET_TIMEOUT) {
+        var _shot = pp_battle_reticle_damage(_battle, _r.pos);
+        if (_r.shot == 0) pp_battle_strike_begin(_battle);
+        _r.hx = pp_battle_reticle_pick(PP_RET_DRIFT_X, _r.shot);
+        _r.hy = pp_battle_reticle_pick(PP_RET_DRIFT_Y, _r.shot);
+        _r.shot += 1;
+        _r.total += _shot.dmg;
+        _r.flash = 8;
+        global.pp_ret_howto_seen = true;
+        array_push(_r.results, _shot);
+        pp_audio_play("gun_shot");
+        _battle.crit_pending = _shot.crit;
+        if (_shot.dmg > 0) pp_battle_hurt_enemy(_battle, _shot.dmg);
+        if (_battle.enemy_hp <= 0) _r.dead = true;
+        _r.hold = PP_RET_HOLD;
+    }
+}
+
+/// The last shot's hold is over: close the board with the weapon's lines over the total.
+function pp_battle_reticle_finish(_battle) {
+    var _total = _battle.ret.total;
+    _battle.ret = undefined;
+    pp_battle_say(_battle, pp_battle_fight_lines(_battle, _total), "enemy_turn");
 }
 
 /// The party slot that swings on the next FIGHT, or -1 when the party column has no members.
@@ -348,9 +554,20 @@ function pp_battle_fight_lines(_battle, _damage) {
     if (!variable_struct_exists(_w, "attack_line")) return [_plain];
     if (!is_string(_w.attack_line) || _w.attack_line == "") return [_plain];
 
-    var _lines = [pp_battle_line_fill(_w.attack_line, _battle, _damage)];
-    if (variable_struct_exists(_w, "damage_line") && is_string(_w.damage_line) && _w.damage_line != "") {
-        array_push(_lines, pp_battle_line_fill(_w.damage_line, _battle, _damage));
+    // CORRUPT 2026-11-30: a weapon may carry attack_line_by_tier / damage_line_by_tier (index = kill tier 1 to 3).
+    var _atk = _w.attack_line;
+    var _dmg = variable_struct_exists(_w, "damage_line") ? _w.damage_line : "";
+    if (variable_struct_exists(_w, "attack_line_by_tier")) { var _ta = pp_corruption_pick(_w.attack_line_by_tier); if (is_string(_ta)) _atk = _ta; }
+    if (variable_struct_exists(_w, "damage_line_by_tier")) { var _td = pp_corruption_pick(_w.damage_line_by_tier); if (is_string(_td)) _dmg = _td; }
+    var _lines = [pp_battle_line_fill(_atk, _battle, _damage)];
+    if (is_string(_dmg) && _dmg != "") {
+        array_push(_lines, pp_battle_line_fill(_dmg, _battle, _damage));
+    }
+    // Gun card: a crit says so in the box, in the weapon's own words when the row has them.
+    if (variable_struct_exists(_battle, "last_crit") && _battle.last_crit) {
+        var _crit_line = "* CRITICAL HIT!";
+        if (variable_struct_exists(_w, "crit_line") && is_string(_w.crit_line) && _w.crit_line != "") _crit_line = _w.crit_line;
+        array_insert(_lines, 1, _crit_line);
     }
     return _lines;
 }
@@ -405,7 +622,18 @@ function pp_battle_phase_set(_battle, _phase) {
 
 /// One step of the fight. Called from obj_pp_game's Step event through pp_app.
 function pp_battle_step(_battle) {
+    // Gun card: the freeze frame of a crit holds the whole fight still for a few steps.
+    if (_battle.freeze > 0) {
+        _battle.freeze -= 1;
+        return _battle;
+    }
+    if (_battle.crit_flash > 0) _battle.crit_flash -= 1;
+    if (_battle.crit_fx > 0) _battle.crit_fx -= 1;
     _battle.phase_steps += 1;
+    if (_battle.power_anim == "kirin" && _battle.phase == PPBattlePhase.message && _battle.phase_steps == PP_KIRIN_STRIKE) {
+        pp_audio_play("kirin_strike");   // KIRIN: the strike cue and the heavy shake land with the bolt
+        _battle.shake = 40;
+    }
     if (_battle.popup_steps > 0) _battle.popup_steps -= 1;
     if (_battle.mercy_popup_steps > 0) _battle.mercy_popup_steps -= 1;
     if (_battle.cursor_note_steps > 0) _battle.cursor_note_steps -= 1;
@@ -442,7 +670,7 @@ function pp_battle_step_intro(_battle) {
         return;
     }
     if (_battle.phase_steps == PP_INTRO_FLASH_STEPS + PP_FRAME_SLIDE_STEPS) {
-        var _intro = pp_battle_dialogue(_battle.encounter.intro_dialogue);
+        var _intro = pp_battle_dialogue(pp_morality_dialogue_id(_battle.encounter.intro_dialogue));
         if (is_array(_intro)) pp_battle_say(_battle, _intro, "menu");
         else pp_battle_phase_set(_battle, PPBattlePhase.menu);
     }
@@ -501,7 +729,7 @@ function pp_battle_step_menu(_battle) {
         }
         _battle.action = _entry.id;
         _battle.turn += 1;
-        pp_battle_begin_action(_battle);
+        pp_battle_commit_action(_battle);
     }
     // X in the command menu: a member who already acted cannot be taken back (their turn has been played), so it only
     // says so; for the first member there is nothing to go back to.
@@ -540,7 +768,44 @@ function pp_battle_sub_step(_battle) {
     _battle.sub_stage = "";
     _battle.action = (_which == "power") ? PPCommand.power : PPCommand.item;
     _battle.turn += 1;
+    pp_battle_commit_action(_battle);
+}
+
+/// Start the chosen command, unless a High party swaps it first (data: command_swap_chance_percent, swap_pool). A swap
+/// says so on a board and the swapped command starts when the board closes (after_message "do_action").
+function pp_battle_commit_action(_battle) {
+    var _swap = pp_battle_high_swap(_battle);
+    if (_swap.swapped) {
+        var _from = "";
+        var _to = "";
+        var _table = pp_command_table();
+        for (var i = 0; i < array_length(_table); i++) {
+            if (_table[i].id == _swap.from) _from = _table[i].label;
+            if (_table[i].id == _swap.to) _to = _table[i].label;
+        }
+        _battle.action = _swap.to;
+        pp_battle_say(_battle, ["* Too high to focus. " + _from + " turns into " + _to + "."], "do_action");
+        return;
+    }
     pp_battle_begin_action(_battle);
+}
+
+/// Roll the party's command swap. Returns { swapped, from, to }. Only commands that are live right now can be drawn,
+/// so a swap never lands on a refused entry, and a roll that picks nothing else leaves the command alone.
+function pp_battle_high_swap(_battle) {
+    var _none = { swapped: false, from: _battle.action, to: _battle.action };
+    var _chance = pp_battle_effect_max(_battle, "actor", "command_swap_chance_percent");
+    if (_chance <= 0 || pp_rng_int(_battle.rng, 0, 99) >= _chance) return _none;
+    var _pool = [];
+    var _table = pp_command_table();
+    for (var i = 0; i < array_length(_table); i++) {
+        if (_table[i].id == _battle.action) continue;
+        if (!pp_command_state(_battle, _table[i].id).enabled) continue;
+        array_push(_pool, _table[i].id);
+    }
+    if (array_length(_pool) == 0) return _none;
+    var _to = _pool[pp_rng_int(_battle.rng, 0, array_length(_pool) - 1)];
+    return { swapped: true, from: _battle.action, to: _to };
 }
 
 /// The power this member uses: the power row whose wielder is the active member, else the actor's first power.
@@ -550,19 +815,66 @@ function pp_battle_member_power(_battle) {
         && variable_struct_exists(global.pp_data, "power_by_id") && is_struct(global.pp_data.power_by_id)) {
         var _by = global.pp_data.power_by_id;
         var _names = variable_struct_get_names(_by);
+        // CORRUPT 2026-11-30: the strongest unlocked power this wielder has (Sky Splitter outranks Static Jab once unlocked;
+        // a power with an unlock_flag is skipped until the flag is set).
+        var _best = undefined;
         for (var i = 0; i < array_length(_names); i++) {
             var _row = _by[$ _names[i]];
-            if (is_struct(_row) && variable_struct_exists(_row, "wielder") && string(_row.wielder) == string(_slot.id)) return _row;
+            if (is_struct(_row) && variable_struct_exists(_row, "wielder") && string(_row.wielder) == string(_slot.id)
+                && pp_power_unlocked(_row)) {
+                if (is_undefined(_best) || _row.power > _best.power) _best = _row;
+            }
         }
+        if (!is_undefined(_best)) return _best;
     }
-    if (array_length(_battle.actor.powers) > 0) return _battle.actor.powers[0];
+    // Fallback: the actor's own list, but never another member's power (a power row with another wielder is skipped).
+    for (var j = 0; j < array_length(_battle.actor.powers); j++) {
+        var _p = _battle.actor.powers[j];
+        if (!is_struct(_p)) continue;
+        if (!variable_struct_exists(_p, "wielder") || (is_struct(_slot) && string(_p.wielder) == string(_slot.id))) return _p;
+    }
     return undefined;
+}
+
+/// MORAL 2026-11-30: enemies grow afraid as the run's kill tier rises (data\project.json kill_tiers). Tier 2 and up: the
+/// regular enemy starts Frightened (hits at 70 percent); tier 3: it is also Terrified and loses its first attack.
+/// An enemy row may list both ids in immune_to, and every boss is skipped by its route kind.
+function pp_battle_apply_fear(_battle) {
+    var _kind = variable_struct_exists(_battle.enemy, "route_kind") ? _battle.enemy.route_kind : "regular";
+    if (_kind != "regular") return;
+    var _tier = pp_kill_tier();
+    if (_tier >= 2) pp_battle_apply_effect(_battle, "enemy", "frightened");
+    if (_tier >= 3) pp_battle_apply_effect(_battle, "enemy", "terrified");
 }
 
 /// True while a POWER animation is still playing in the message phase (the board waits for it).
 function pp_battle_fx_running(_battle) {
     return (_battle.power_anim != "" && _battle.action == PPCommand.power && _battle.phase == PPBattlePhase.message
-            && _battle.phase_steps < PP_POWER_FX_STEPS);
+            && _battle.phase_steps < ((_battle.power_anim == "kirin") ? PP_KIRIN_FX_STEPS : min(PP_POWER_FX_STEPS, pp_battle_fx_steps(_battle.power_anim))));
+}
+
+/// FX2 2026-11-30: how long one POWER animation holds the board. Static Jab's spark is short; the rest use the full clock.
+// KIRIN 2026-11-30: the Master Bolt Sky Splitter holds the board 110 steps; the strike lands at PP_KIRIN_STRIKE.
+#macro PP_KIRIN_FX_STEPS 110
+#macro PP_KIRIN_STRIKE 76
+function pp_battle_fx_steps(_anim) {
+    if (_anim == "kirin") return PP_KIRIN_FX_STEPS;
+    if (_anim == "spark_small") return 24;
+    return PP_POWER_FX_STEPS;
+}
+
+/// FX2 2026-11-30: the attack cue an enemy pattern plays when its dodge phase starts, chosen from the pattern id.
+function pp_battle_pattern_cue(_pattern_id) {
+    var _id = string(_pattern_id);
+    if (_id == "percy_fan") return "trident_thrust";
+    if (_id == "percy_wall") return "tidal_whoosh";
+    if (_id == "percy_rain") return "splash";
+    if (_id == "wave_crest") return "tidal_whoosh";
+    if (_id == "cutlass_sweep") return "knife_slash";
+    if (string_pos("whirl", _id) > 0) return "whirlpool_swirl";
+    if (string_pos("lightning", _id) > 0 || string_pos("storm", _id) > 0) return "thunder_crack";
+    if (string_pos("finale", _id) > 0) return "finale_crash";
+    return "";
 }
 
 /// Start the chosen command. FIGHT opens the timing bar, the rest resolve at once.
@@ -591,6 +903,10 @@ function pp_battle_begin_action(_battle) {
             _battle.bar_pos = 0;
             _battle.bar_dir = 1;
             _battle.bar_steps = 0;
+            _battle.last_crit = false;
+            _battle.popup_crit = false;
+            _battle.ret = undefined;
+            if (pp_battle_weapon_action(_battle) == "reticle") pp_battle_reticle_begin(_battle);
             pp_battle_phase_set(_battle, PPBattlePhase.resolve);
             break;
 
@@ -604,10 +920,13 @@ function pp_battle_begin_action(_battle) {
             pp_battle_strike_begin(_battle);
             _battle.power_anim = variable_struct_exists(_power, "anim") ? string(_power.anim) : "";
             if (_battle.power_anim == "quake") _battle.shake = 36;
-            pp_battle_hurt_enemy(_battle, _power.power);
+            // FX2 2026-11-30: the power's own cue (data\powers.json sfx) plays once, as the animation starts.
+            if (variable_struct_exists(_power, "sfx") && string(_power.sfx) != "") pp_audio_play(string(_power.sfx));
+            var _pdmg = pp_corrupt_damage(_power.power, variable_struct_exists(_power, "cap_kind") ? string(_power.cap_kind) : "power");
+            pp_battle_hurt_enemy(_battle, _pdmg);
             var _who = pp_battle_active_slot(_battle);
             var _label = is_struct(_who) ? string(_who.name) : "";
-            pp_battle_say(_battle, ["* " + _label + " uses " + _power.name + ".", "* It lands for " + string(_power.power) + "."], "enemy_turn");
+            pp_battle_say(_battle, ["* " + _label + " uses " + _power.name + ".", "* It lands for " + string(_pdmg) + "."], "enemy_turn");
             break;
 
         case PPCommand.talk:
@@ -651,6 +970,9 @@ function pp_battle_begin_action(_battle) {
                     array_push(_lines, string_replace(_item.use_lines[_u], "{enemy}", _battle.enemy.name));
                 }
             }
+            var _has_use_lines = array_length(_lines) > 0;
+            // The item names how long its own dose lasts (duration_turns); -1 falls back to the status row's.
+            var _item_turns = variable_struct_exists(_item, "duration_turns") ? _item.duration_turns : -1;
             var _kind = variable_struct_exists(_item, "kind") ? _item.kind : "heal";
             switch (_kind) {
                 case "heal":
@@ -661,7 +983,8 @@ function pp_battle_begin_action(_battle) {
                     break;
                 case "cure":
                     var _cures = variable_struct_exists(_item, "cures") ? _item.cures : "";
-                    if (_cures != "") pp_battle_remove_effect(_battle, "actor", _cures);
+                    var _was_cured = (_cures != "") && pp_battle_remove_effect(_battle, "actor", _cures);
+                    if (_was_cured && !_has_use_lines) array_push(_lines, pp_battle_effect_line(_cures, "expire_line", _battle.actor.name));
                     break;
                 case "will_heal":
                     var _wh = variable_struct_exists(_item, "will_heal") ? _item.will_heal : 0;
@@ -671,14 +994,43 @@ function pp_battle_begin_action(_battle) {
                 case "inflict":
                     var _inflicts = variable_struct_exists(_item, "inflicts") ? _item.inflicts : "";
                     var _target = variable_struct_exists(_item, "target") ? _item.target : "enemy";
-                    if (_inflicts != "") pp_battle_apply_effect(_battle, (_target == "self") ? "actor" : "enemy", _inflicts);
+                    if (_inflicts != "") {
+                        var _who_side = (_target == "self") ? "actor" : "enemy";
+                        var _applied = pp_battle_apply_effect(_battle, _who_side, _inflicts, _item_turns);
+                        var _who_name = (_who_side == "actor") ? _battle.actor.name : _battle.enemy.name;
+                        if (_applied > 0 && !_has_use_lines) array_push(_lines, pp_battle_effect_line(_inflicts, "inflict_line", _who_name));
+                        else if (_applied == 0) array_push(_lines, "* It has no effect.");
+                        // The first time it lands, say what it does so the tag on the plate makes sense.
+                        if (_applied == 2) {
+                            var _hint = pp_battle_effect_hint(_inflicts, _who_side);
+                            if (_hint != "") array_push(_lines, "* " + _hint);
+                        }
+                    }
                     break;
                 case "attack":
                     var _dmg = variable_struct_exists(_item, "damage") ? _item.damage : 0;
                     pp_battle_hurt_enemy(_battle, _dmg);
                     var _inflicts2 = variable_struct_exists(_item, "inflicts") ? _item.inflicts : "";
-                    if (_inflicts2 != "") pp_battle_apply_effect(_battle, "enemy", _inflicts2);
+                    if (_inflicts2 != "") {
+                        var _applied2 = pp_battle_apply_effect(_battle, "enemy", _inflicts2, _item_turns);
+                        if (_applied2 > 0 && !_has_use_lines && _battle.enemy_hp > 0) array_push(_lines, pp_battle_effect_line(_inflicts2, "inflict_line", _battle.enemy.name));
+                        if (_applied2 == 2 && _battle.enemy_hp > 0) {
+                            var _hint2 = pp_battle_effect_hint(_inflicts2, "enemy");
+                            if (_hint2 != "") array_push(_lines, "* " + _hint2);
+                        }
+                    }
                     break;
+            }
+            // The drawback (items.json also_inflicts, also_target, also_duration_turns): a second status the item puts on
+            // itself or the enemy after its main effect, so a strong item can cost something (a hangover, a wobble).
+            if (variable_struct_exists(_item, "also_inflicts") && _item.also_inflicts != "") {
+                var _also_side = (variable_struct_exists(_item, "also_target") && _item.also_target == "enemy") ? "enemy" : "actor";
+                var _also_turns = variable_struct_exists(_item, "also_duration_turns") ? _item.also_duration_turns : -1;
+                var _also_applied = pp_battle_apply_effect(_battle, _also_side, _item.also_inflicts, _also_turns);
+                if (_also_applied == 2) {
+                    var _also_hint = pp_battle_effect_hint(_item.also_inflicts, _also_side);
+                    if (_also_hint != "") array_push(_lines, "* " + _also_hint);
+                }
             }
             if (array_length(_lines) == 0) array_push(_lines, "* Used " + _item.name + ".");
             pp_battle_say(_battle, _lines, "enemy_turn");
@@ -689,6 +1041,10 @@ function pp_battle_begin_action(_battle) {
 
 /// The timing bar: 0 to 100 then back, 100/60 per step. Confirm anywhere; power is best at the middle.
 function pp_battle_step_resolve(_battle) {
+    if (!is_undefined(_battle.ret)) {
+        pp_battle_step_reticle(_battle);
+        return;
+    }
     _battle.bar_steps += 1;
     _battle.bar_pos += _battle.bar_dir * (100 / PP_FIGHT_SWEEP_STEPS);
     if (_battle.bar_pos >= 100) {
@@ -703,6 +1059,8 @@ function pp_battle_step_resolve(_battle) {
         _battle.power = round(100 - abs(_battle.bar_pos - 50) * 2);
         var _damage = pp_battle_fight_damage(_battle, _battle.power);
         pp_battle_strike_begin(_battle);
+        _battle.crit_pending = (_battle.power >= PP_CRIT_POWER);
+        pp_audio_play("knife_slash");   // FX2 2026-11-30: the timing bar swing is the blade
         pp_battle_hurt_enemy(_battle, _damage);
         pp_battle_say(_battle, pp_battle_fight_lines(_battle, _damage), "enemy_turn");
     }
@@ -712,16 +1070,31 @@ function pp_battle_step_resolve(_battle) {
 function pp_battle_fight_damage(_battle, _power) {
     var _p = clamp(_power, 0, 100);
     var _raw = PP_FIGHT_DAMAGE_MIN + (PP_FIGHT_DAMAGE_MAX - PP_FIGHT_DAMAGE_MIN) * (_p / 100);
-    return max(1, round(_raw * _battle.actor.power_multiplier));
+    // CORRUPT 2026-11-30: the kill tier raises the weapon's hit (crit included, it is the same number); spares never do.
+    return pp_corrupt_damage(max(1, round(_raw * _battle.actor.power_multiplier)), "weapon");
 }
 
 function pp_battle_hurt_enemy(_battle, _damage) {
     _battle.enemy_hp = max(0, _battle.enemy_hp - _damage);
+    if (_damage > 0) pp_audio_play("hit_light");   // FX2 2026-11-30: the enemy takes the blow
     // Card t_8dcd842f: the hook, called by the damage path itself.
     pp_battle_hud_refresh(_battle, "enemy damage");
     _battle.popup_value = _damage;
     _battle.popup_steps = PP_DAMAGE_POPUP_STEPS + 20;
     _battle.popup_enemy = true;
+    // Gun card 2026-11-30: a crit (set by the command that landed it) is louder: freeze frame, a screen flash, a
+    // shake, a sparkle on the enemy, its own cue and a bigger, longer number with a CRIT! tag.
+    _battle.popup_crit = _battle.crit_pending;
+    if (_battle.crit_pending) {
+        _battle.last_crit = true;
+        _battle.freeze = 5;
+        _battle.crit_flash = 14;
+        _battle.crit_fx = 50;
+        _battle.shake = 24;
+        _battle.popup_steps = PP_DAMAGE_POPUP_STEPS + 44;
+        pp_audio_play("crit_star");
+        _battle.crit_pending = false;
+    }
     if (_battle.enemy_hp <= 0 && _battle.result == PPResult.none) _battle.result = PPResult.kill;
     // Spec 18 section 1: rule 3 (the kill) beats rule 5 (a crossing), so a blow that ends the fight crosses nothing.
     if (_battle.enemy_hp > 0) pp_battle_enemy_phase_sync(_battle);
@@ -730,6 +1103,14 @@ function pp_battle_hurt_enemy(_battle, _damage) {
 
 /// Open a message board and remember what to do when it closes.
 function pp_battle_say(_battle, _lines, _after) {
+    // FX2 2026-11-30: lines that do not fit the window are split into pages; a confirm turns to the next one.
+    // A talk reply draws four rows at an 8 px pitch (pp_talk_board_draw), so it is one page by design.
+    var _pages = [_lines];
+    if (!(variable_struct_exists(_battle, "talk_reply") && _battle.talk_reply)) _pages = pp_text_board_pages(_lines);
+    _battle.msg_pages = [];
+    for (var _pi = 1; _pi < array_length(_pages); _pi++) array_push(_battle.msg_pages, _pages[_pi]);
+    _battle.msg_after = _after;
+    _lines = _pages[0];
     _battle.messages = pp_text_board(_lines);
     _battle.after_message = _after;
     pp_battle_phase_set(_battle, PPBattlePhase.message);
@@ -748,6 +1129,23 @@ function pp_battle_step_message(_battle) {
     if (pp_pressed("confirm") && !pp_text_board_done(_battle.messages)) {
         pp_text_board_skip_line(_battle.messages);
     } else if (pp_text_board_done(_battle.messages) && !pp_battle_fx_running(_battle)) {
+        // FX2 2026-11-30: a page with more behind it waits for a confirm press, then the next page types in.
+        if (variable_struct_exists(_battle, "msg_pages") && array_length(_battle.msg_pages) > 0) {
+            if (pp_pressed("confirm")) {
+                var _next = _battle.msg_pages[0];
+                array_delete(_battle.msg_pages, 0, 1);
+                _battle.messages = pp_text_board(_next);
+                pp_audio_play("menu_select");
+            }
+            return;
+        }
+        // MERCY v2: a talk reply stays up for 2.5 seconds, or until Z, so the enemy's words can be read.
+        if (_battle.talk_reply) {
+            if (!variable_struct_exists(_battle, "reply_hold")) _battle.reply_hold = 0;
+            _battle.reply_hold += 1;
+            if (_battle.reply_hold < 150 && !pp_pressed("confirm")) return;
+        }
+        _battle.reply_hold = 0;
         pp_battle_after_message(_battle);
     }
 }
@@ -771,6 +1169,11 @@ function pp_battle_after_message(_battle) {
         pp_battle_enter_result(_battle);
         return;
     }
+    // STATUS lane: a High swap announced the new command; it starts now that the board has closed.
+    if (_after == "do_action") {
+        pp_battle_begin_action(_battle);
+        return;
+    }
     if (_after == "enemy_turn") {
         // Spec 18 section 1: a crossing says its line once, before the enemy's turn. The id is taken and cleared
         // before the board opens, so a skipped or fast read of the board cannot play it twice.
@@ -786,6 +1189,12 @@ function pp_battle_after_message(_battle) {
             pp_battle_phase_set(_battle, PPBattlePhase.menu);
             return;
         }
+        // Snow (data: actions_per_turn 2): the party has acted once this round, so it acts once more before the enemy answers.
+        if (!_battle.snow_used && pp_battle_has_effect(_battle, "actor", "snow")) {
+            _battle.snow_used = true;
+            pp_battle_say(_battle, ["* Wired! Act again."], "menu");
+            return;
+        }
         // An ACT that made the enemy lose its turn (enemy row act_responses, skip_turn) spends it here, once.
         if (_battle.skip_enemy_turn) {
             _battle.skip_enemy_turn = false;
@@ -793,11 +1202,19 @@ function pp_battle_after_message(_battle) {
             return;
         }
         // Charm (data\status_effects.json, skip_attack): a charmed enemy loses its attack, then the round closes as usual.
-        if (pp_battle_enemy_skips_attack(_battle)) {
-            pp_battle_end_round(_battle, ["* " + string(_battle.enemy.name) + " is too charmed to attack."]);
+        var _skip_name = pp_battle_enemy_skip_name(_battle);
+        if (_skip_name != "") {
+            pp_battle_end_round(_battle, ["* " + string(_battle.enemy.name) + " cannot attack (" + _skip_name + ")."]);
             return;
         }
-        _battle.attack_value = pp_battle_roll_attack(_battle);
+        // High or Drunk enemies may whiff the whole attack (command_swap_chance_percent read as a whiff chance).
+        var _whiff = pp_battle_effect_max(_battle, "enemy", "command_swap_chance_percent");
+        if (_whiff > 0 && pp_rng_int(_battle.rng, 0, 99) < _whiff) {
+            pp_battle_end_round(_battle, ["* " + string(_battle.enemy.name) + " is too out of it to attack."]);
+            return;
+        }
+        // Tipsy and Drunk enemies hit weaker (enemy_attack_multiplier_percent); with none it is the plain roll.
+        _battle.attack_value = max(1, round(pp_battle_roll_attack(_battle) * pp_battle_effect_mult(_battle, "enemy", "enemy_attack_multiplier_percent")));
         pp_battle_phase_set(_battle, PPBattlePhase.telegraph);
         return;
     }
@@ -816,9 +1233,32 @@ function pp_battle_step_telegraph(_battle) {
             pp_battle_end_round(_battle, []);
             return;
         }
-        _battle.arena = pp_arena_new(_pattern, floor(_battle.rng.state), _battle.attack_value);
+        _battle.arena = pp_arena_new(_pattern, floor(_battle.rng.state), _battle.attack_value, pp_battle_mercy_intensity(_battle));
+        _battle.arena.soul_id = string(_battle.actor.id);   // card BULLETS-AND-SOUL: which SOUL sheet to draw
         pp_battle_phase_set(_battle, PPBattlePhase.dodge);
+        // FX2 2026-11-30: the attack's own cue as the pattern starts (Percy: trident, tidal wall, whirlpool, finale).
+        var _pcue = "";
+        if (is_struct(_pattern) && variable_struct_exists(_pattern, "id")) _pcue = pp_battle_pattern_cue(_pattern.id);
+        if (_pcue != "") pp_audio_play(_pcue);
     }
+}
+
+/// POLISH GODLY (spec 18 section 10): the mercy meter's share, 0 to 100, picks one of the enemy row's three mercy_bands
+/// (the last band whose min is at or below it). The band rides on top of the hp phase: the data row gives a speed
+/// multiplier (at most 1.3, checked by tools\check_data.py) and an fx power; the pattern's own min_band groups and
+/// effects add the extra hazards, the harder shake and flash, and the second attack name. No enemy row, or one with no
+/// mercy_bands, is band 0 at speed 1.0, which is exactly the old behaviour.
+function pp_battle_mercy_intensity(_battle) {
+    var _base = { band: 0, speed_mult: 1, fx_power: 1 };
+    var _enemy = _battle.enemy;
+    if (!variable_struct_exists(_enemy, "mercy_bands") || !is_array(_enemy.mercy_bands)) return pp_police_intensity(_enemy, _base);
+    var _pct = pp_battle_hud_state(_battle).mercy_frac * 100;
+    var _out = _base;
+    for (var i = 0; i < array_length(_enemy.mercy_bands); i++) {
+        var _b = _enemy.mercy_bands[i];
+        if (_pct >= _b.min) _out = { band: i, speed_mult: clamp(_b.speed_mult, 1, 1.3), fx_power: clamp(_b.fx_power, 1, 3) };
+    }
+    return pp_police_intensity(_enemy, _out);
 }
 
 function pp_battle_pick_pattern(_battle) {
@@ -863,8 +1303,18 @@ function pp_battle_roll_attack(_battle) {
 
 function pp_battle_step_dodge(_battle) {
     var _in = global.pp_input;
-    var _ev = pp_arena_step(_battle.arena, _in.vec_x, _in.vec_y);
+    // Tipsy and Drunk (data: arena_move_multiplier_percent) slow the SOUL by scaling the stick before the arena reads it.
+    var _mv = pp_battle_effect_mult(_battle, "actor", "arena_move_multiplier_percent");
+    var _ev = pp_arena_step(_battle.arena, _in.vec_x * _mv, _in.vec_y * _mv);
     if (_ev.hit) {
+        // An enemy row may carry inflicts_on_hit (a status id): the first hit that lands puts it on the party.
+        if (variable_struct_exists(_battle.enemy, "inflicts_on_hit")) {
+            if (pp_battle_apply_effect(_battle, "actor", _battle.enemy.inflicts_on_hit) == 2) {
+                array_push(_battle.effect_log, pp_battle_effect_line(_battle.enemy.inflicts_on_hit, "inflict_line", _battle.actor.name));
+                var _hint3 = pp_battle_effect_hint(_battle.enemy.inflicts_on_hit, "actor");
+                if (_hint3 != "") array_push(_battle.effect_log, "* " + _hint3);
+            }
+        }
         _battle.actor.hp = max(0, _battle.actor.hp - _battle.arena.attack);
         // Card t_8dcd842f: the party's hp moved, which is the one number this hud exists to show while dodging.
         pp_battle_hud_refresh(_battle, "party hit");
@@ -891,78 +1341,176 @@ function pp_battle_step_dodge(_battle) {
 /// has a line to say, show it on a board that returns to the menu. _prefix is any lines that go first.
 function pp_battle_end_round(_battle, _prefix) {
     var _lines = _prefix;
+    // Lines an effect earned during the enemy's attack (a hit that inflicted something) come before the ticks.
+    for (var k = 0; k < array_length(_battle.effect_log); k++) array_push(_lines, _battle.effect_log[k]);
+    _battle.effect_log = [];
     var _a = pp_battle_tick_effects(_battle, "actor");
     var _e = pp_battle_tick_effects(_battle, "enemy");
     for (var i = 0; i < array_length(_a); i++) array_push(_lines, _a[i]);
     for (var j = 0; j < array_length(_e); j++) array_push(_lines, _e[j]);
+    // A new round: the party's Snow bonus is available again.
+    _battle.snow_used = false;
     if (array_length(_lines) > 0) pp_battle_say(_battle, _lines, "menu");
     else pp_battle_phase_set(_battle, PPBattlePhase.menu);
 }
 
+/// The status row for an id or one of its aliases (data: aliases), or undefined.
+function pp_battle_status_def(_effect_id) {
+    var _rows = global.pp_data.status_effects.status_effects;
+    var _row = pp_data_find(_rows, _effect_id);
+    if (!is_undefined(_row)) return _row;
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (!variable_struct_exists(_rows[i], "aliases")) continue;
+        for (var a = 0; a < array_length(_rows[i].aliases); a++) {
+            if (_rows[i].aliases[a] == _effect_id) return _rows[i];
+        }
+    }
+    return undefined;
+}
+
+/// A status row's line (inflict_line, tick_line, expire_line) with {target} filled in, or "" when the row has none.
+function pp_battle_effect_line(_effect_id, _field, _target_name) {
+    var _def = pp_battle_status_def(_effect_id);
+    if (is_undefined(_def) || !variable_struct_exists(_def, _field)) return "";
+    return string_replace(string(_def[$ _field]), "{target}", string(_target_name));
+}
+
+/// What a status does, in one plain line for the side it landed on (data: hint_actor, hint_enemy), or "" when it has none.
+function pp_battle_effect_hint(_effect_id, _target) {
+    var _def = pp_battle_status_def(_effect_id);
+    var _field = (_target == "actor") ? "hint_actor" : "hint_enemy";
+    if (is_undefined(_def) || !variable_struct_exists(_def, _field)) return "";
+    return string(_def[$ _field]);
+}
+
+/// The list one side's effects live in.
+function pp_battle_effect_list(_battle, _target) {
+    return (_target == "actor") ? _battle.actor_effects : _battle.enemy_effects;
+}
+
+/// Product of a percent field over one side's effects, as a plain multiplier (50 and 60 give 0.3). 1 when none has it.
+function pp_battle_effect_mult(_battle, _target, _field) {
+    var _list = pp_battle_effect_list(_battle, _target);
+    var _m = 1;
+    for (var i = 0; i < array_length(_list); i++) {
+        var _def = pp_battle_status_def(_list[i].id);
+        if (!is_undefined(_def) && variable_struct_exists(_def, _field)) _m *= _def[$ _field] / 100;
+    }
+    return _m;
+}
+
+/// Largest value of a field over one side's effects, 0 when none has it.
+function pp_battle_effect_max(_battle, _target, _field) {
+    var _list = pp_battle_effect_list(_battle, _target);
+    var _v = 0;
+    for (var i = 0; i < array_length(_list); i++) {
+        var _def = pp_battle_status_def(_list[i].id);
+        if (!is_undefined(_def) && variable_struct_exists(_def, _field)) _v = max(_v, _def[$ _field]);
+    }
+    return _v;
+}
+
+/// The name of the first enemy effect whose data row says skip_attack, or "" when the enemy can attack.
+function pp_battle_enemy_skip_name(_battle) {
+    for (var i = 0; i < array_length(_battle.enemy_effects); i++) {
+        var _def = pp_battle_status_def(_battle.enemy_effects[i].id);
+        if (!is_undefined(_def) && variable_struct_exists(_def, "skip_attack") && _def.skip_attack) return string(_def.name);
+    }
+    return "";
+}
+
 /// True while the enemy carries an effect whose data row says skip_attack.
 function pp_battle_enemy_skips_attack(_battle) {
-    for (var i = 0; i < array_length(_battle.enemy_effects); i++) {
-        var _def = pp_data_find(global.pp_data.status_effects.status_effects, _battle.enemy_effects[i].id);
-        if (!is_undefined(_def) && variable_struct_exists(_def, "skip_attack") && _def.skip_attack) return true;
-    }
-    return false;
+    return pp_battle_enemy_skip_name(_battle) != "";
 }
 
 /// Apply a status effect to a target ("actor" or "enemy"). Stacking is "refresh": reset duration if already present.
-function pp_battle_apply_effect(_battle, _target, _effect_id) {
-    var _effect = pp_data_find(global.pp_data.status_effects.status_effects, _effect_id);
-    if (is_undefined(_effect)) return;
-    var _list = (_target == "actor") ? _battle.actor_effects : _battle.enemy_effects;
-    for (var i = 0; i < array_length(_list); i++) {
-        if (_list[i].id == _effect_id) {
-            _list[i].turns_left = _effect.duration_turns;
-            return;
+/// Returns 0 when nothing was applied (unknown id, or a self_only effect aimed at the enemy), 1 when an existing effect
+/// was refreshed, 2 when it is new. The id may be an alias. _turns above 0 overrides the row's duration_turns (an item
+/// names how long its own dose lasts).
+function pp_battle_apply_effect(_battle, _target, _effect_id, _turns = -1) {
+    var _effect = pp_battle_status_def(_effect_id);
+    if (is_undefined(_effect)) {
+        show_debug_message("PP: unknown status id " + string(_effect_id));
+        return 0;
+    }
+    if (_target == "enemy" && variable_struct_exists(_effect, "self_only") && _effect.self_only) return 0;
+    // An enemy row may list immune_to (status ids), so a boss can shrug a status off instead of being locked by it.
+    if (_target == "enemy" && variable_struct_exists(_battle.enemy, "immune_to") && is_array(_battle.enemy.immune_to)) {
+        for (var m = 0; m < array_length(_battle.enemy.immune_to); m++) {
+            if (_battle.enemy.immune_to[m] == _effect.id) return 0;
         }
     }
-    array_push(_list, { id: _effect.id, name: _effect.name, turns_left: _effect.duration_turns });
+    var _list = pp_battle_effect_list(_battle, _target);
+    for (var i = 0; i < array_length(_list); i++) {
+        if (_list[i].id == _effect.id) {
+            _list[i].turns_left = (_turns > 0) ? _turns : _effect.duration_turns;
+            _list[i].flash = PP_STATUS_FLASH_STEPS;
+            return 1;
+        }
+    }
+    array_push(_list, { id: _effect.id, name: _effect.name, turns_left: (_turns > 0) ? _turns : _effect.duration_turns, flash: PP_STATUS_FLASH_STEPS });
+    return 2;
 }
 
-/// Remove a status effect by id.
+/// Remove a status effect by id (or alias). Returns true when something was removed.
 function pp_battle_remove_effect(_battle, _target, _effect_id) {
-    var _list = (_target == "actor") ? _battle.actor_effects : _battle.enemy_effects;
+    var _def = pp_battle_status_def(_effect_id);
+    var _id = is_undefined(_def) ? _effect_id : _def.id;
+    var _list = pp_battle_effect_list(_battle, _target);
     for (var i = array_length(_list) - 1; i >= 0; i--) {
-        if (_list[i].id == _effect_id) {
+        if (_list[i].id == _id) {
             array_delete(_list, i, 1);
-            return;
+            return true;
         }
     }
+    return false;
 }
 
 /// True when the target carries the effect.
 function pp_battle_has_effect(_battle, _target, _effect_id) {
-    var _list = (_target == "actor") ? _battle.actor_effects : _battle.enemy_effects;
+    var _def = pp_battle_status_def(_effect_id);
+    var _id = is_undefined(_def) ? _effect_id : _def.id;
+    var _list = pp_battle_effect_list(_battle, _target);
     for (var i = 0; i < array_length(_list); i++) {
-        if (_list[i].id == _effect_id) return true;
+        if (_list[i].id == _id) return true;
     }
     return false;
 }
 
-/// Tick every effect on one side: per-turn hp loss (never below 1), then count down and expire. Returns message lines.
+/// The short tag a side shows: each effect's first three letters in capitals with its turns left, for example "TIP3 HIG1"
+/// (at most 15 characters, which is what fits from x 136 to the edge). "" when none.
+function pp_battle_effect_tag(_battle, _target) {
+    var _list = pp_battle_effect_list(_battle, _target);
+    var _text = "";
+    for (var i = 0; i < array_length(_list); i++) {
+        _text += (_text == "" ? "" : " ") + string_upper(string_copy(string(_list[i].name), 1, 3)) + string(_list[i].turns_left);
+    }
+    return string_copy(_text, 1, 15);
+}
+
+/// Tick every effect on one side: per-turn hp loss (never below 1) or gain, then count down and expire. Returns message lines.
 function pp_battle_tick_effects(_battle, _target) {
     var _lines = [];
-    var _list = (_target == "actor") ? _battle.actor_effects : _battle.enemy_effects;
+    var _list = pp_battle_effect_list(_battle, _target);
     var _target_name = (_target == "actor") ? _battle.actor.name : _battle.enemy.name;
     for (var i = array_length(_list) - 1; i >= 0; i--) {
         var _inst = _list[i];
-        var _def = pp_data_find(global.pp_data.status_effects.status_effects, _inst.id);
+        var _def = pp_battle_status_def(_inst.id);
         if (is_undefined(_def)) {
             array_delete(_list, i, 1);
             continue;
         }
-        if (variable_struct_exists(_def, "tick_effect") && _def.tick_effect == "hp_loss") {
-            var _amt = variable_struct_exists(_def, "tick_amount") ? _def.tick_amount : 1;
+        var _tick = variable_struct_exists(_def, "tick_effect") ? _def.tick_effect : "none";
+        var _amt = variable_struct_exists(_def, "tick_amount") ? _def.tick_amount : 1;
+        if (_tick == "hp_loss" || _tick == "hp_gain") {
+            var _sign = (_tick == "hp_loss") ? -1 : 1;
             if (_target == "actor") {
-                _battle.actor.hp = max(1, _battle.actor.hp - _amt);
-                pp_battle_hud_refresh(_battle, "effect tick");
+                _battle.actor.hp = clamp(_battle.actor.hp + _sign * _amt, 1, _battle.actor.max_hp);
             } else {
-                _battle.enemy_hp = max(1, _battle.enemy_hp - _amt);
-                pp_battle_hud_refresh(_battle, "effect tick");
+                _battle.enemy_hp = clamp(_battle.enemy_hp + _sign * _amt, 1, _battle.enemy.max_hp);
             }
+            pp_battle_hud_refresh(_battle, "effect tick");
             var _tick_line = variable_struct_exists(_def, "tick_line") ? _def.tick_line : "";
             if (_tick_line != "") array_push(_lines, string_replace(_tick_line, "{target}", _target_name));
         }
@@ -999,6 +1547,14 @@ function pp_battle_enter_result(_battle) {
     else if (_battle.result == PPResult.kill) _lines = pp_battle_dialogue_lines(_battle.encounter.win_dialogue_kill);
     else _lines = ["* The fight ends."];
 
+    // MORAL 2026-11-30: the one deadpan line when the last counted kill unlocks a power.
+    if (!_battle.defeated && variable_struct_exists(_battle, "unlock_line") && _battle.unlock_line != "") {
+        array_push(_lines, _battle.unlock_line);
+    }
+    if (!_battle.defeated && variable_struct_exists(_battle, "rise_id") && _battle.rise_id != "") {
+        var _rise = pp_battle_dialogue_lines(_battle.rise_id);
+        for (var _ri = 0; _ri < array_length(_rise); _ri++) array_push(_lines, _rise[_ri]);
+    }
     // The gold line closes a win or a spare (pp_battle_record set gold_earned).
     if (!_battle.defeated && variable_struct_exists(_battle, "gold_earned") && _battle.gold_earned > 0) {
         array_push(_lines, "* Got " + string(_battle.gold_earned) + " gold.");
@@ -1093,6 +1649,17 @@ function pp_battle_gold_drop(_battle) {
     return 5;
 }
 
+/// The unlock line of the first locked power whose flag is now set, or "".
+function pp_battle_unlock_line() {
+    var _names = variable_struct_get_names(global.pp_data.power_by_id);
+    for (var i = 0; i < array_length(_names); i++) {
+        var _row = global.pp_data.power_by_id[$ _names[i]];
+        if (variable_struct_exists(_row, "unlock_flag") && variable_struct_exists(_row, "unlock_line")
+            && string(_row.unlock_flag) == "all_encounters_killed") return string(_row.unlock_line);
+    }
+    return "";
+}
+
 function pp_battle_record(_battle) {
     var _kind = "regular";
     if (variable_struct_exists(_battle.enemy, "route_kind")) _kind = _battle.enemy.route_kind;
@@ -1100,6 +1667,20 @@ function pp_battle_record(_battle) {
     // moves the counter itself. Nothing here reads or writes a counter, so the row and the counter cannot disagree.
     if (!_battle.defeated) {
         pp_ledger_record_exit(_battle.ledger, _battle.enemy.id, _kind, _battle.result, _battle.turn);
+        // MORAL 2026-11-30: a kill is remembered per encounter, and the last kill that completes the set unlocks Sky Splitter.
+        _battle.unlock_line = "";
+        if (_battle.result == PPResult.kill) {
+            // Only a counted encounter is flagged: a flag not in datalags.json (Percy) would make the save refuse the file.
+            if (pp_encounter_counts_for_unlock(_battle.encounter)) pp_ledger_set_flag(_battle.ledger, pp_encounter_kill_flag(_battle.encounter.id), true);
+            if (pp_all_encounters_killed_latch()) _battle.unlock_line = pp_battle_unlock_line();
+            // CORRUPT 2026-11-30: the first time the kill tier rises, the magic speaks once (corrupt_seen_N marks it done).
+            _battle.rise_id = "";
+            var _rt = pp_kill_tier();
+            if (_rt > 0 && !pp_ledger_flag(_battle.ledger, "corrupt_seen_" + string(_rt))) {
+                pp_ledger_set_flag(_battle.ledger, "corrupt_seen_" + string(_rt), true);
+                _battle.rise_id = "corrupt_rise_" + string(_rt);
+            }
+        }
         // Gold (shop.json gold_drops): a kill or a spare pays once, here, because pp_battle_record runs once per fight.
         if (_battle.result == PPResult.kill || _battle.result == PPResult.spare) {
             var _gold = pp_battle_gold_drop(_battle);
@@ -1636,6 +2217,23 @@ function pp_battle_enemy_slot() {
 
 /// The party column: one slot per member the layout names, in the file's own order, top slot first. The id is the
 /// member name lowered, because the sheets are named after the hero (game\sprites_src\chars\<id>_battle.png).
+/// PARTY lane 2026-11-28: the roster in data\characters\party.json says who is in the party and when. A member with
+/// joined "start" is always in; one with a recruit_flag is in once that story flag is set in the ledger (so the flag
+/// is in the save and Continue brings the member back). A sheet the roster does not list stays in, as before.
+function pp_party_member_joined(_id) {
+    if (!is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "party")) return true;
+    var _party = global.pp_data.party;
+    if (!is_struct(_party) || !variable_struct_exists(_party, "roster") || !is_array(_party.roster)) return true;
+    for (var i = 0; i < array_length(_party.roster); i++) {
+        var _row = _party.roster[i];
+        if (string(_row.member) != string(_id)) continue;
+        if (!variable_struct_exists(_row, "recruit_flag")) return true;
+        if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
+        return pp_ledger_flag(global.pp_ledger, string(_row.recruit_flag));
+    }
+    return true;
+}
+
 function pp_battle_party_slots() {
     var _out = [];
     var _screen = pp_battle_layout();
@@ -1643,6 +2241,7 @@ function pp_battle_party_slots() {
     if (!is_array(_screen.party)) return _out;
     for (var i = 0; i < array_length(_screen.party); i++) {
         var _row = _screen.party[i];
+        if (!pp_party_member_joined(string_lower(string(_row.member)))) continue;
         var _size = pp_battle_pixels(_row.pixels);
         // 2026-11-02: three party members. `member` stays the sheet id; the row's `name` in the layout file is
         // the word the party panel prints under the portrait.
@@ -1682,6 +2281,21 @@ function pp_battle_actor_frame(_battle, _name) {
 /// call makes: the sheet is drawn exactly as authored, in the three colours its sidecar names ($0F $02 $30), so no
 /// sprite palette is spent on it and the strip keeps its four for the party.
 function pp_battle_draw_enemy(_battle, _slot) {
+    var _ok = pp_battle_draw_enemy_base(_battle, _slot);
+    // Status marks ride on top of the enemy (big sheet's rect, or the slot for the small fallback).
+    if (_battle.enemy_hp > 0 && !_battle.dissolve_active && array_length(_battle.enemy_effects) > 0) {
+        var _lb = pp_battle_layout_b();
+        if (!is_undefined(_lb) && pp_battle_enemy_big_name(_battle) != "") {
+            var _e = _lb.enemy;
+            pp_battle_draw_status_fx(_battle, "enemy", _e.cx - _e.frame_w div 2, _e.feet - _e.frame_h + 1, _e.frame_w, _e.frame_h, 4);
+        } else if (!is_undefined(_slot)) {
+            pp_battle_draw_status_fx(_battle, "enemy", _slot.x, _slot.y, _slot.w, _slot.h, 4);
+        }
+    }
+    return _ok;
+}
+
+function pp_battle_draw_enemy_base(_battle, _slot) {
     // 2026-11-01: the big battle sheet at the battle_b anchor comes first; the legacy slot is the fallback.
     if (pp_battle_draw_enemy_big(_battle)) return true;
     if (is_undefined(_slot)) return false;
@@ -1930,7 +2544,17 @@ function pp_battle_draw(_battle) {
         draw_set_colour(pp_role_colour("dim"));
         draw_rectangle(_will_x, _will_y, _will_x + _will_w - 1, _will_y + 3, false);
         draw_set_colour(pp_role_colour("text"));
-        draw_rectangle(_will_x, _will_y, _will_x + floor(_will_w * _legacy_hud.mercy_frac), _will_y + 3, false);
+        // MERCY v2: the fill eases toward the real value (live_mercy_shown) so a gain is seen moving, and the number sits
+        // at the right end of the label row (the share is still floor(_will_w * _legacy_hud.mercy_frac) once eased).
+        var _spare_mercy = 100;
+        if (is_struct(_battle.enemy) && variable_struct_exists(_battle.enemy, "trust_to_spare")) _spare_mercy = max(20, _battle.enemy.trust_to_spare * 20);
+        var _mercy_raw = floor(clamp(_legacy_hud.mercy_frac, 0, 1) * 100);
+        var _mercy_target = clamp(_mercy_raw / _spare_mercy, 0, 1) * 100;
+        if (!variable_struct_exists(_battle, "live_mercy_shown") || _battle.live_mercy_shown < 0) _battle.live_mercy_shown = _mercy_target;
+        _battle.live_mercy_shown += clamp(_mercy_target - _battle.live_mercy_shown, -0.8, 0.8);
+        draw_rectangle(_will_x, _will_y, _will_x + floor(_will_w * (_battle.live_mercy_shown / 100)), _will_y + 3, false);
+        var _mercy_num = string(min(_spare_mercy, floor(_battle.live_mercy_shown * _spare_mercy / 100))) + "/" + string(_spare_mercy);
+        pp_font_draw(_mercy_num, _will_x + _will_w - pp_font_width(_mercy_num), _bar_y + 12, 1);
     }
 
     // Player health and will. Card BATTLE-FONT-WIRE wrote this as `HP 12 OF 12` because the sheet had no slash;
@@ -2015,15 +2639,29 @@ function pp_battle_draw(_battle) {
         // The font has no plus glyph, so the sign is two bars drawn into the two leading spaces of the line.
         var _mercy_text = "  " + string(_battle.mercy_popup) + " " + string(pp_talk_live_data().will_label);
         var _mercy_cx = _enemy_slot.x + _enemy_slot.w * 0.5;
-        pp_font_draw_plated_centre(_mercy_text, _mercy_cx, 62, 1);
-        pp_battle_draw_plus(floor(_mercy_cx - pp_font_width(_mercy_text) * 0.5) + 4, 62 + 4);
+        // MERCY v2: the pop sits just under the enemy's plate, beside the meter it describes, not on the enemy's face.
+        _mercy_cx = PP_FRAME_W - 68;
+        pp_font_draw_plated_centre(_mercy_text, _mercy_cx, 92, 1);
+        pp_battle_draw_plus(floor(_mercy_cx - pp_font_width(_mercy_text) * 0.5) + 4, 92 + 4);
     }
     if (_battle.popup_steps > 0 && _battle.popup_enemy && !is_undefined(_enemy_slot)) {
         // Card BATTLE-FONT-WIRE: the number is the sheet's glyphs on a plate of the room's ink, because it rises over
         // the enemy's sheet, and white on a light body is not a number a player can read. Card t_4275136f moves it
         // from x 200 to the enemy's own slot centre with the enemy it belongs to.
-        pp_font_draw_plated_centre("-" + string(_battle.popup_value), _enemy_slot.x + _enemy_slot.w * 0.5,
-                                   (is_undefined(_layout_b) ? 120 : 84) - clamp(PP_DAMAGE_POPUP_STEPS + 20 - _battle.popup_steps, 0, PP_DAMAGE_POPUP_STEPS), 1);
+        var _pop_y = (is_undefined(_layout_b) ? 120 : 84) - clamp(PP_DAMAGE_POPUP_STEPS + 20 - _battle.popup_steps, 0, PP_DAMAGE_POPUP_STEPS);
+        if (_battle.popup_crit) {
+            // Gun card: a crit number sits on a gold plate, struck twice a pixel apart (heavier), under a CRIT! tag.
+            var _ctext = "-" + string(_battle.popup_value);
+            var _cpx = _enemy_slot.x + _enemy_slot.w * 0.5;
+            var _cw = pp_font_width(_ctext);
+            pp_battle_ret_rect("ink", _cpx - _cw div 2 - 5, _pop_y - 4, _cw + 11, 14);
+            pp_battle_ret_rect("gold", _cpx - _cw div 2 - 3, _pop_y - 2, _cw + 7, 10);
+            pp_font_draw(_ctext, _cpx - _cw div 2, _pop_y, 1);
+            pp_font_draw(_ctext, _cpx - _cw div 2 + 1, _pop_y, 1);
+            pp_font_draw_plated_centre("CRIT!", _cpx, _pop_y - 14, 1);
+        } else {
+            pp_font_draw_plated_centre("-" + string(_battle.popup_value), _enemy_slot.x + _enemy_slot.w * 0.5, _pop_y, 1);
+        }
     }
 
     if (_battle.phase == PPBattlePhase.telegraph) {
@@ -2032,6 +2670,15 @@ function pp_battle_draw(_battle) {
         if (is_undefined(_layout_b)) pp_font_draw_centre(_warn, PP_FRAME_W * 0.5, 96, 1);
         else pp_battle_draw_telegraph_b(_warn);
     }
+
+    // Gun card: the crit flash. Solid for its first steps, then flickering, in the text role like the hit flash.
+    if (_battle.crit_flash > 0 && (_battle.crit_flash > 9 || (_battle.crit_flash div 2) mod 2 == 1)) {
+        draw_set_alpha(_battle.crit_flash > 9 ? 0.9 : 0.6);
+        draw_set_colour(pp_role_colour("text"));
+        draw_rectangle(0, 0, PP_FRAME_W, PP_FRAME_H, false);
+        draw_set_alpha(1);
+    }
+    pp_battle_draw_crit_fx(_battle, _enemy_slot);
 
     // Hit flash: two flickers of the text role over the whole frame, no new colour.
     if (_battle.hurt_flash > 0 && (_battle.hurt_flash div 2) mod 2 == 1) {
@@ -2189,6 +2836,10 @@ function pp_battle_draw_menu(_battle) {
 }
 
 function pp_battle_draw_bar(_battle) {
+    if (!is_undefined(_battle.ret)) {
+        pp_battle_draw_reticle(_battle);
+        return;
+    }
     var _lb = pp_battle_layout_b();
     if (!is_undefined(_lb) && pp_art_has("spr_pp_window")) {
         pp_battle_draw_timing_b(_battle, _lb);
@@ -2320,6 +2971,18 @@ function pp_battle_draw_enemy_big(_battle) {
     var _shake = 0;
     if (_hit) _shake = ((_battle.phase_steps div 2) mod 2 == 0) ? 2 : -2;
     if (pp_battle_fx_running(_battle) && _battle.power_anim == "quake") _shake = ((_battle.phase_steps div 2) mod 2 == 0) ? 3 : -3;
+    if (pp_battle_fx_running(_battle) && _battle.power_anim == "tide" && _battle.phase_steps >= 26 && _battle.phase_steps < 40) {
+        _shake = ((_battle.phase_steps div 2) mod 2 == 0) ? 2 : -2;
+    }
+    // POLISH GODLY: while the dodge phase runs the boss follows the arena's effects: it shakes with the frame, raises
+    // when a strike builds, plants when it lands, breathes a pixel, and shows its hit frame during a white flash.
+    var _dy = 0;
+    var _glow = false;
+    if (_battle.phase == PPBattlePhase.dodge && !is_undefined(_battle.arena)) {
+        _shake += pp_arena_shake_x(_battle.arena);
+        _dy = pp_arena_pose_dy(_battle.arena) + round(sin(_battle.phase_steps * 6));
+        _glow = (_battle.arena.flash_steps > 0);
+    }
     var _name = pp_battle_enemy_big_name(_battle);
     if (_name != "" && pp_battle_fx_running(_battle) && _battle.power_anim == "age") {
         return pp_battle_draw_aged(_battle, _name, _e.cx - _e.frame_w div 2, _e.feet - _e.frame_h + 1, _e.frame_w, _e.frame_h);
@@ -2333,8 +2996,8 @@ function pp_battle_draw_enemy_big(_battle) {
     }
     if (_name != "") {
         var _f = (_battle.phase_steps div 30) mod 2;
-        if (_hit && pp_art_frames(_name) > 2) _f = 2;
-        pp_art_draw(_name, _f, _e.cx - _e.frame_w div 2 + _shake, _e.feet - _e.frame_h + 1, PP_UNTINTED, 1);
+        if ((_hit || _glow) && pp_art_frames(_name) > 2) _f = 2;
+        pp_art_draw(_name, _f, _e.cx - _e.frame_w div 2 + _shake, _e.feet - _e.frame_h + 1 + _dy, PP_UNTINTED, 1);
         return true;
     }
     // An enemy with no big sheet keeps its small one, at the same anchor and the same scale.
@@ -2385,8 +3048,138 @@ function pp_battle_draw_power_fx(_battle, _slot) {
                 if (_s >= 16 && (_s div 3) mod 2 == 0) pp_battle_swatch("white", _slot.x - 8, _slot.y + 8, _slot.w + 16, 2);
             }
             break;
+        case "kirin":
+            // KIRIN 2026-11-30: thunderheads darken the field, forks crack down for 60 steps, a serpent bolt strikes at
+            // PP_KIRIN_STRIKE with a white flash, shake, freeze frames, afterimage sparks and a scorch on the enemy.
+            var _fy0 = 48;
+            var _fy1 = _feet + 12;
+            var _hold = (_s >= PP_KIRIN_STRIKE + 4 && _s < PP_KIRIN_STRIKE + 8);   // freeze frames: the picture stops
+            var _t = _hold ? PP_KIRIN_STRIKE + 4 : _s;
+            var _dark = clamp(_s / 18, 0, 1) * ((_s > 96) ? clamp((110 - _s) / 14, 0, 1) : 1);
+            var _gap = (_dark < 0.5) ? 4 : 2;
+            for (var _dy = _fy0; _dy < _fy1; _dy += 4) {
+                if (_dark > 0.1) pp_battle_swatch("k", 0, _dy, PP_FRAME_W, (_dark < 0.5) ? 1 : 2);
+                if (_dark >= 1 && (_dy div 4) mod 2 == 0) pp_battle_swatch("k", 0, _dy + 2, PP_FRAME_W, 2);
+            }
+            for (var _cb = 0; _cb < 8; _cb++) {
+                var _bx = _cb * 34 + (pp_battle_fx_hash(_cb, 5) mod 9) - 6 + ((_t div 6 + _cb) mod 2);
+                pp_battle_swatch("will", _bx, _fy0, 36, 6 + (pp_battle_fx_hash(_cb, 2) mod 10) * clamp(_t / 20, 0, 1));
+            }
+            if (_t >= 16 && _t < PP_KIRIN_STRIKE) {
+                var _grow = (_t - 16) * 1.8;
+                for (var _f = 0; _f < 3; _f++) {
+                    var _fx = _cx + (_f - 1) * 52 + (pp_battle_fx_hash(_f, 7) mod 11) - 5;
+                    for (var _fyy = _fy0 + 6; _fyy < min(_fy0 + 6 + _grow, _fy1 - 30); _fyy += 6) {
+                        var _jx = _fx + ((pp_battle_fx_hash(_fyy div 6, _f + 3) mod 3) - 1) * 6;
+                        pp_battle_swatch("will_hi", _jx - 1, _fyy, 5, 6);
+                        pp_battle_swatch("white", _jx, _fyy, 2, 6);
+                    }
+                }
+                if (_t > 40 && (_t div 3) mod 2 == 0) pp_battle_swatch("will_hi", 0, _fy0 + 6, PP_FRAME_W, 1);
+            }
+            if (_t >= PP_KIRIN_STRIKE - 6 && _t < PP_KIRIN_STRIKE + 12) {
+                var _head = _slot.y + _slot.h div 2;
+                var _rr = clamp((_t - (PP_KIRIN_STRIKE - 6)) * 22, 0, _head - _fy0);
+                for (var _sy = _fy0; _sy < _fy0 + _rr; _sy += 4) {
+                    var _sx = _cx + round(sin(_sy * 0.11 + _t * 0.5) * 16);
+                    pp_battle_swatch("will", _sx - 7, _sy, 14, 4);
+                    pp_battle_swatch("will_hi", _sx - 5, _sy, 10, 4);
+                    pp_battle_swatch("white", _sx - 2, _sy, 4, 4);
+                }
+                var _hx = _cx + round(sin((_fy0 + _rr) * 0.11 + _t * 0.5) * 16);
+                pp_battle_swatch("white", _hx - 8, _fy0 + _rr - 4, 16, 10);
+                pp_battle_swatch("k", _hx - 5, _fy0 + _rr - 1, 3, 3);
+                pp_battle_swatch("k", _hx + 2, _fy0 + _rr - 1, 3, 3);
+            }
+            if (_s >= PP_KIRIN_STRIKE && _s < PP_KIRIN_STRIKE + 3) pp_battle_swatch("white", 0, 0, PP_FRAME_W, 240);
+            else if (_s >= PP_KIRIN_STRIKE + 3 && _s < PP_KIRIN_STRIKE + 6 && (_s mod 2 == 0)) pp_battle_swatch("will_hi", 0, _fy0, PP_FRAME_W, _fy1 - _fy0);
+            if (_s >= PP_KIRIN_STRIKE + 8 && _s < 104) {
+                for (var _k2 = 0; _k2 < 12; _k2++) {
+                    var _kx = _cx + (pp_battle_fx_hash(_k2, 4) mod 61) - 30;
+                    var _ky = _slot.y + _slot.h div 2 + (pp_battle_fx_hash(_k2, 8) mod 29) - 20 - ((_s - PP_KIRIN_STRIKE) mod 9);
+                    if (((_s + _k2) div 2) mod 2 == 0) pp_battle_swatch((_k2 mod 2 == 0) ? "white" : "will_hi", _kx, _ky, 2, 2);
+                }
+            }
+            if (_s >= PP_KIRIN_STRIKE + 6) {
+                pp_battle_swatch("k", _cx - 14, _slot.y + _slot.h div 2 - 2, 28, 4);
+                pp_battle_swatch("will", _cx - 9, _slot.y + _slot.h div 2 - 1, 18, 2);
+            }
+            break;
+        case "spark_small":
+            // FX2 2026-11-30: Static Jab, a third of Sky Splitter's scale and about a third of its length: a short 4 px
+            // bolt drops onto the enemy's head from a hand's height above it, then a few sparks and a tiny ring.
+            if (_s < 18) {
+                var _sy = _slot.y + _slot.h div 2 - 22;
+                var _ey = min(_slot.y + _slot.h div 2, _sy + 4 + _s * 2);
+                for (var _zy = _sy; _zy < _ey; _zy += 3) {
+                    var _zo = ((_zy div 3) mod 2 == 0) ? -2 : 2;
+                    pp_battle_swatch("will_hi", _cx + _zo - 1, _zy, 4, 3);
+                    pp_battle_swatch("white", _cx + _zo, _zy, 2, 3);
+                }
+            }
+            if (_s >= 8 && _s < 20) {
+                for (var _k = 0; _k < 4; _k++) {
+                    var _kx = _cx + (pp_battle_fx_hash(_k, 3) mod 17) - 8;
+                    var _ky = _slot.y + _slot.h div 2 - 4 + (pp_battle_fx_hash(_k, 9) mod 9) - 4;
+                    if (((_s + _k) div 2) mod 2 == 0) pp_battle_swatch("white", _kx, _ky, 2, 2);
+                }
+            }
+            break;
+        case "tide":
+            // A wave sweeps in from the left and rises over the enemy: foam crest, bright water, deep water, spray.
+            // It hits at step 26 (white flash), then drains back out.
+            // Ember fx3: wave with a curled crest on the leading columns, three foam layers, spray in two sizes, banded
+            // impact, a foam collar at the feet, and a drain that runs from the right edge back out with a puddle.
+            var _cols = 22;
+            var _x0 = _cx - 44;
+            for (var c = 0; c < _cols; c++) {
+                var _cap = 34 + (pp_battle_fx_hash(c, 4) mod 8) + ((c mod 6) < 3 ? 3 : -2);
+                var _hc = clamp(_s * 2 - c * 2, 0, _cap);
+                if (_s >= 36) _hc = max(0, _hc - max(0, (_s - 36) * 4 - (_cols - 1 - c) * 2));
+                if (_hc <= 0) continue;
+                var _cxx = _x0 + c * 4;
+                var _bot = _feet + (_s >= 36 ? 1 : 3);
+                pp_battle_swatch("will", _cxx, _bot - _hc + 6, 4, max(0, _hc - 6));
+                pp_battle_swatch("will_hi", _cxx, _bot - _hc + 2, 4, min(4, _hc - 2));
+                pp_battle_swatch("white", _cxx, _bot - _hc, 4, 2);
+                if (_hc > 10 && ((c + (_s div 3)) mod 5) == 0) pp_battle_swatch("white", _cxx + 1, _bot - _hc div 2, 2, 1);
+                // the curl: while the front is still climbing the leading columns hook forward over the top
+                if (_s >= 8 && _s < 30 && _hc >= _cap - 2 && c > 0 && (c mod 3) == 1 && _s * 2 - (c + 3) * 2 < _cap) {
+                    pp_battle_swatch("will_hi", _cxx + 2, _bot - _hc - 3, 4, 3);
+                    pp_battle_swatch("white", _cxx + 3, _bot - _hc - 5, 3, 2);
+                }
+            }
+            // spray: 2x2 white drops and larger 3x3 light blue drops thrown off the crest, a second burst on impact
+            if (_s >= 12 && _s < 48) {
+                for (var d = 0; d < 18; d++) {
+                    var _t = _s - 12 - (d mod 6) * 3;
+                    if (_t < 0) continue;
+                    var _dx = _x0 + 6 + (pp_battle_fx_hash(d, 6) * 76) div 97 + ((d >= 12) ? ((_s - 26) * (d mod 3 - 1)) : 0);
+                    var _dy = _feet - 30 - (pp_battle_fx_hash(d, 8) mod 12) - (_t * 2 - (_t * _t) div 10);
+                    if (_dy < 58 || _dy > _feet) continue;
+                    var _big = (d mod 3 == 0);
+                    pp_battle_swatch(_big ? "will_hi" : "white", _dx, _dy, _big ? 3 : 2, _big ? 3 : 2);
+                }
+            }
+            // the impact: banded flashes (white then light blue) across the enemy and a foam collar at its feet
+            if (_s >= 26 && _s < 32) {
+                if (_s mod 2 == 0) pp_battle_swatch("white", _slot.x - 4, _slot.y + _slot.h div 3, _slot.w + 8, 4);
+                else pp_battle_swatch("will_hi", _slot.x - 4, _slot.y + _slot.h div 3 + 4, _slot.w + 8, 2);
+            }
+            if (_s >= 26 && _s < 32 && (_s mod 3 == 0)) pp_battle_swatch("white", _slot.x - 4, _slot.y, _slot.w + 8, _slot.h);
+            if (_s >= 26 && _s < 34) pp_battle_swatch("white", _x0, _feet + 1, _cols * 4, 3);
+            if (_s >= 28 && _s < 36) pp_battle_swatch("will_hi", _x0, _feet + 3, _cols * 4, 2);
+            // the puddle left behind as the wave retreats
+            if (_s >= 46 && _s < 50) pp_battle_swatch("will_hi", _x0 + 4, _feet + 2, _cols * 4 - 8, 2);
+            break;
         case "age":
-            pp_battle_draw_hourglass(_cx + _slot.w div 2 + 8, _slot.y + 14, _s);
+            pp_battle_draw_hourglass(_cx - 14, _slot.y + 6, _s);
+            pp_battle_draw_clock_ring(_cx, _slot.y + _slot.h div 2, _s);
+            // the screen dims in pulses (every other scanline over the field), brightest early
+            if ((_s mod 18) < 4) {
+                for (var _ly = 48; _ly < 112; _ly += 2) pp_battle_swatch("k", 0, _ly, PP_FRAME_W, 1);
+            }
+            if (_s < 2) pp_battle_swatch("white", 0, 56, PP_FRAME_W, 56);
             break;
         case "quake":
             // Gem shards rise out of the ground in a row under the enemy, each a pointed prism.
@@ -2415,25 +3208,59 @@ function pp_battle_draw_power_fx(_battle, _slot) {
     return true;
 }
 
-/// A clock motif: an hourglass whose sand runs from the top bulb to the bottom while the enemy ages.
+/// A clock motif: a large (scale 2) hourglass whose sand runs from the top bulb to the bottom while the enemy ages,
+/// with a thin stream of falling grains from the neck down to the enemy's feet.
 function pp_battle_draw_hourglass(_x, _y, _s) {
     var _p = clamp(_s / (PP_POWER_FX_STEPS - 6), 0, 1);
     for (var r = 0; r < 8; r++) {
-        var _w = 14 - r * 2;
-        pp_battle_swatch("white", _x + (14 - _w) div 2, _y + r, _w, 1);
-        pp_battle_swatch("white", _x + (14 - _w) div 2, _y + 15 - r, _w, 1);
+        var _w = (14 - r * 2) * 2;
+        pp_battle_swatch("white", _x + (28 - _w) div 2, _y + r * 2, _w, 2);
+        pp_battle_swatch("white", _x + (28 - _w) div 2, _y + 30 - r * 2, _w, 2);
     }
-    pp_battle_swatch("white", _x - 2, _y - 2, 18, 2);
-    pp_battle_swatch("white", _x - 2, _y + 16, 18, 2);
-    // sand: the top bulb drains, the bottom pile grows, one falling grain between
+    pp_battle_swatch("white", _x - 4, _y - 4, 36, 4);
+    pp_battle_swatch("white", _x - 4, _y + 32, 36, 4);
+    // glass interior: black behind the sand so it reads against any enemy
+    for (var r = 1; r < 8; r++) {
+        var _w = (14 - r * 2) * 2 - 4;
+        if (_w > 0) {
+            pp_battle_swatch("k", _x + (28 - _w) div 2, _y + r * 2, _w, 2);
+            pp_battle_swatch("k", _x + (28 - _w) div 2, _y + 30 - r * 2, _w, 2);
+        }
+    }
+    if (_s >= 36 && ((_s - 36) div 4) mod 2 == 0) pp_battle_swatch("grey", _x + 6, _y + 2, 16, 12);
     var _top = floor(6 * (1 - _p));
-    for (var s = 0; s < _top; s++) pp_battle_swatch("gold", _x + 3 + s div 2, _y + 1 + (6 - s), 8 - s, 1);
+    for (var s = 0; s < _top; s++) pp_battle_swatch("gold", _x + 6 + s, _y + 14 - s * 2, 16 - s * 2, 2);
     var _bot = floor(6 * _p);
-    for (var s = 0; s < _bot; s++) pp_battle_swatch("gold", _x + 3 + s div 2, _y + 14 - s, 8 - s, 1);
-    if (_p < 1) pp_battle_swatch("gold", _x + 6, _y + 7 + (_s mod 4), 2, 2);
-    // clock ticks beside it, one more lit every few steps
-    var _ticks = floor(_s / 5) mod 8;
-    for (var t = 0; t <= _ticks; t++) pp_battle_swatch("grey", _x - 8 + (t mod 2) * 30, _y + t * 3, 2, 2);
+    for (var s = 0; s < _bot; s++) pp_battle_swatch("gold", _x + 6 + s, _y + 28 - s * 2, 16 - s * 2, 2);
+    if (_p < 1) {
+        for (var g = 0; g < 6; g++) {
+            var _gy = _y + 15 + ((_s * 3 + g * 9) mod 40);
+            pp_battle_swatch("gold", _x + 13 + (g mod 2), _gy, 2, 2);
+        }
+    }
+}
+
+/// A clock face drawn as a ring of 12 tick marks round the enemy. Tick i lights gold at step i * 3 and stays lit, so the
+/// ring reads as progress; once all are lit the centre dot pulses.
+function pp_battle_draw_clock_ring(_cx, _cy, _s) {
+    for (var t = 0; t < 12; t++) {
+        var _a = t * 30 - 90;
+        var _tx = _cx + round(lengthdir_x(44, _a));
+        var _ty = _cy + round(lengthdir_y(36, _a));
+        var _big = (t mod 3 == 0);
+        var _on = (_s >= t * 3);
+        var _z = _big ? 4 : 2;
+        pp_battle_swatch(_on ? "gold" : "grey", _tx - _z div 2, _ty - _z div 2, _z, _z);
+    }
+    // the hand, shorter and only while the ring is still filling
+    if (_s < 36) {
+        var _ha = _s * 10 - 90;
+        for (var h = 1; h <= 4; h++) {
+            pp_battle_swatch("white", _cx + round(lengthdir_x(h * 6, _ha)) - 1, _cy + round(lengthdir_y(h * 5, _ha)) - 1, 2, 2);
+        }
+    } else if (((_s - 36) div 6) mod 2 == 0) {
+        pp_battle_swatch("white", _cx - 2, _cy - 2, 4, 4);
+    }
 }
 
 /// The enemy growing old: bands of its sheet fade to a scanline dither one after another, black cracks spread over it,
@@ -2447,7 +3274,7 @@ function pp_battle_draw_aged(_battle, _name, _x, _y, _w, _h) {
     var _bands = _h div _band;
     for (var b = 0; b < _bands; b++) {
         var _sag = floor(_p * 3 * (1 - b / _bands));
-        var _old = (pp_battle_fx_hash(b, 3) < _p * 97);
+        var _old = (pp_battle_fx_hash(b, 3) < (0.3 + _p * 0.9) * 97);
         var _drop = (_s > PP_POWER_FX_STEPS - 22 && b > _bands - 7
                      && pp_battle_fx_hash(b, 9) < (_s - (PP_POWER_FX_STEPS - 22)) * 5);
         if (_drop) continue;
@@ -2466,7 +3293,8 @@ function pp_battle_draw_aged(_battle, _name, _x, _y, _w, _h) {
             if (_gy < _y + _h + 24) pp_battle_swatch("grey", _gx, _gy, 3, 3);
         }
     }
-    var _cracks = floor(_p * 7);
+    if (_s >= 44) pp_battle_swatch("grey", _x + 6, _y + _h - 2, _w - 12, min(4, 1 + (_s - 44) div 2));
+    var _cracks = floor(2 + _p * 8);
     for (var k = 0; k < _cracks; k++) {
         var _kx = _x + 8 + (pp_battle_fx_hash(k, 11) * (_w - 16)) div 97;
         var _ky = _y + 10 + (pp_battle_fx_hash(k, 17) * (_h - 30)) div 97;
@@ -2551,6 +3379,7 @@ function pp_battle_draw_party_b(_battle, _lb) {
                 pp_battle_swatch("gold", _px + 12 - (11 - _r * 2) div 2, _q.party_y - 14 + _r + _bob, 11 - _r * 2, 1);
             }
         }
+        pp_battle_draw_status_fx(_battle, "actor", _px, _q.party_y, 24, 32, 2);
         // The member's name under the portrait (the layout's own `name`), centred on the 24 px sheet.
         pp_font_draw_centre(_slots[i].name, _px + _q.name_dx, _q.name_y, 1);
         _drawn += 1;
@@ -2564,7 +3393,208 @@ function pp_battle_draw_party_b(_battle, _lb) {
                     _hud.hp_low ? "low" : "hp", _hud.hp_low ? "low_hi" : "hp_hi");
     pp_font_draw(_hud.will_text, _q.stat_x + _shake_x, _q.will_y, 1);
     pp_battle_bar_b(_q.stat_x + _shake_x, _q.will_bar_y, _q.bar_w, _q.bar_h, _hud.will_frac, "will", "will_hi");
+    // STATUS lane: the party's active effects and turns left, on the ground just above the panel.
+    pp_battle_draw_status_row(_battle, "actor", 136, _q.y - 11);
     return _drawn;
+}
+
+/// 8x8 glyph bitmaps for the status badges (rows of 8, # set), keyed by the `indicator.glyph` field in
+/// data\status_effects.json. Drawn with swatches only.
+function pp_battle_status_glyph(_key) {
+    switch (_key) {
+        case "cup": return ["........", ".##.....", ".##.##..", ".####.#.", ".####.#.", "..###...", "..##....", "........"];
+        case "leaf": return ["......##", ".....###", "...#####", "..######", ".######.", "######..", "#####...", "#......."];
+        case "zzz": return ["#######.", "#######.", "....##..", "...##...", "..##....", "##......", "########", "########"];
+        case "flake": return ["...##...", "#..##..#", ".#.##.#.", "..####..", "########", "..####..", ".#.##.#.", "#..##..#"];
+        case "heart": return [".##..##.", "########", "########", "########", ".######.", "..####..", "...##...", "........"];
+        case "eye": return ["..####..", ".######.", "##.##.##", "##.##.##", "##....##", ".##..##.", "..####..", "........"];
+        case "bottle": return ["...##...", "...##...", "...##...", "..####..", "..####..", "..####..", ".######.", ".######."];
+        case "skull": return [".######.", "##....##", "#.#..#.#", "#......#", ".######.", "..####..", "..####..", "..#..#.."];
+        case "plus": return ["...##...", "...##...", "...##...", "########", "########", "...##...", "...##...", "...##..."];
+        case "drop": return ["...##...", "...##...", "..####..", ".######.", ".######.", ".######.", "..####..", "........"];
+        case "wave": return ["........", "..##....", ".####.##", "######.#", "########", "........", "########", "........"];
+        case "bowl": return ["........", "........", "########", "########", ".######.", ".######.", "..####..", "........"];
+        case "blob": return ["........", "...##...", "..####..", ".######.", "########", "########", ".######.", "..####.."];
+        case "smirk": return ["........", ".##..##.", ".##..##.", "........", "#......#", ".#....#.", "..####..", "........"];
+        case "flag": return ["#######.", "#######.", "#######.", "#######.", "#.......", "#.......", "#.......", "#......."];
+        case "cloud": return ["........", "..###...", ".#####.#", "########", "########", ".######.", "........", "........"];
+        case "smoke": return ["...#....", "..#.....", "...#....", "..#.....", "########", "########", "........", "........"];
+        case "moon": return ["..####..", ".###....", "###.....", "###.....", "###.....", ".###....", "..####..", "........"];
+        case "bolt": return ["....###.", "...###..", "..###...", ".#####..", "...###..", "..##....", ".##.....", "##......"];
+        case "spiral": return ["########", "#......#", "#.####.#", "#.#..#.#", "#.#.##.#", "#.#....#", "#.######", "#......."];
+        case "shroom": return ["..####..", ".######.", "########", "#.####.#", "...##...", "...##...", "...##...", "..####.."];
+        case "shiver": return ["#..#..#.", ".#..#..#", "#..#..#.", ".#..#..#", "#..#..#.", ".#..#..#", "#..#..#.", "........"];
+    }
+    return ["########", "#......#", "#......#", "#......#", "#......#", "#......#", "#......#", "########"];
+}
+
+/// One badge: a 10x10 boxed glyph in the status's own colour, then the turns left. While the effect is new, refreshed
+/// or on its last turn the badge flashes (colours swap every 4 steps).
+function pp_battle_draw_status_badge(_inst, _x, _y) {
+    var _def = pp_battle_status_def(_inst.id);
+    var _glyph = "";
+    var _col = "white";
+    if (!is_undefined(_def) && variable_struct_exists(_def, "indicator")) {
+        _glyph = string(_def.indicator.glyph);
+        _col = string(_def.indicator.colour);
+    }
+    var _flash = (_inst.flash > 0 || _inst.turns_left <= 1) && ((current_time div 130) mod 2 == 0);
+    pp_battle_swatch("grey", _x, _y, 10, 10);
+    pp_battle_swatch(_flash ? _col : "k", _x + 1, _y + 1, 8, 8);
+    var _bits = pp_battle_status_glyph(_glyph);
+    for (var r = 0; r < 8; r++) {
+        for (var c = 0; c < 8; c++) {
+            if (string_char_at(_bits[r], c + 1) == "#") pp_battle_swatch(_flash ? "k" : _col, _x + 1 + c, _y + 1 + r, 1, 1);
+        }
+    }
+    pp_font_draw(string(min(9, _inst.turns_left)), _x + 11, _y + 1, 1);
+}
+
+/// A side's active effects as a row of badges (glyph and turns left), the newest status's name after them when there
+/// is room. 6 badges of 20 px fit the 120 px lane from x 136 to the frame's right edge.
+function pp_battle_draw_status_row(_battle, _target, _x, _y) {
+    var _list = pp_battle_effect_list(_battle, _target);
+    var _n = min(array_length(_list), 5);
+    for (var i = 0; i < _n; i++) {
+        if (_list[i].flash > 0) _list[i].flash -= 1;
+        pp_battle_draw_status_badge(_list[i], _x + i * 21, _y);
+    }
+    if (_n > 0 && _n <= 2) {
+        var _last = _list[_n - 1];
+        var _lab = string_upper(string(_last.name));
+        var _ldef = pp_battle_status_def(_last.id);
+        if (!is_undefined(_ldef) && variable_struct_exists(_ldef, "short")) _lab = string(_ldef.short);
+        // never wider than the columns left before the frame's right edge (8 px glyph cells)
+        _lab = string_copy(_lab, 1, min(6, pp_font_cols(PP_FRAME_W - 8 - (_x + _n * 21 + 2))));
+        pp_font_draw(_lab, _x + _n * 21 + 2, _y + 1, 1);
+    }
+    return _n;
+}
+
+/// Small flat-rectangle marks over a body rect (x, y, w, h) for each active effect on a side, cycling with the clock.
+/// _n is how many marks per effect (4 on the enemy, 2 on a party portrait). Swatches only; a few pixels each.
+function pp_battle_draw_status_fx(_battle, _target, _x, _y, _w, _h, _n) {
+    var _list = pp_battle_effect_list(_battle, _target);
+    var _t = current_time div 50;
+    for (var e = 0; e < array_length(_list); e++) {
+        var _id = _list[e].id;
+        for (var i = 0; i < _n; i++) {
+            var _hx = pp_battle_fx_hash(i + e * 5, 21);
+            var _bx = _x + 3 + (_hx * (_w - 8)) div 97;
+            var _per = 40 + pp_battle_fx_hash(i, 33) mod 20;
+            var _ph = (_t + i * 13 + e * 7) mod _per;
+            var _fr = _ph / _per;
+            var _rise = _y + _h - 4 - floor(_fr * (_h - 8));
+            var _fall = _y + 2 + floor(_fr * (_h - 8));
+            switch (_id) {
+                case "tipsy":
+                    pp_battle_swatch((i mod 2 == 0) ? "white" : "will_hi", _bx + (((_t div 3) + i) mod 2) * 2, _rise, 3, 3);
+                    break;
+                case "drunk":
+                    pp_battle_swatch((i mod 2 == 0) ? "low_hi" : "gold", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    pp_battle_swatch("white", _bx + 3 + (((_t div 4) + i) mod 2) * 2, _rise - 3, 1, 1);
+                    break;
+                case "high":
+                    var _sk = ["mercy_hi", "will_hi", "gold", "hp_hi"];
+                    var _sp = ((_t div 6) + i) mod 4;
+                    var _sx = _x + 3 + (pp_battle_fx_hash(i + (_t div 8), 5) * (_w - 8)) div 97;
+                    var _sy = _y + 4 + (pp_battle_fx_hash(i + (_t div 8), 9) * (_h - 12)) div 97;
+                    pp_battle_swatch(_sk[_sp], _sx, _sy + 1, 3, 1);
+                    pp_battle_swatch(_sk[_sp], _sx + 1, _sy, 1, 3);
+                    break;
+                case "hungover":
+                    // a dark cloud over the head and grey z's drifting up from it
+                    if (i == 0) {
+                        pp_battle_swatch("grey", _x + _w div 2 - 8, _y - 2, 16, 4);
+                        pp_battle_swatch("k", _x + _w div 2 - 6, _y, 12, 3);
+                        pp_battle_swatch("grey", _x + _w div 2 - 4, _y - 4, 8, 2);
+                    } else if (i < 3) {
+                        var _zx = _x + _w div 2 + 4 + i * 5 + floor(_fr * 6);
+                        var _zy = _y - 6 - floor(_fr * 8) - i * 3;
+                        pp_battle_swatch("grey", _zx, _zy, 4, 1);
+                        pp_battle_swatch("grey", _zx + 2, _zy + 1, 1, 1);
+                        pp_battle_swatch("grey", _zx + 1, _zy + 2, 1, 1);
+                        pp_battle_swatch("grey", _zx, _zy + 3, 4, 1);
+                    }
+                    break;
+                case "snow":
+                    if (((_t div 4) + i) mod 3 != 0) {
+                        var _gy = _y + 4 + (pp_battle_fx_hash(i, 14) * (_h - 12)) div 97;
+                        pp_battle_swatch("white", _bx, _gy + 1, 3, 1);
+                        pp_battle_swatch("white", _bx + 1, _gy, 1, 3);
+                        pp_battle_swatch("will_hi", _bx + 1, _gy + 1, 1, 1);
+                    }
+                    break;
+                case "charm":
+                    var _hy = _rise;
+                    pp_battle_swatch("hp_hi", _bx, _hy, 2, 2);
+                    pp_battle_swatch("hp_hi", _bx + 3, _hy, 2, 2);
+                    pp_battle_swatch("hp_hi", _bx, _hy + 2, 5, 1);
+                    pp_battle_swatch("hp_hi", _bx + 1, _hy + 3, 3, 1);
+                    pp_battle_swatch("hp_hi", _bx + 2, _hy + 4, 1, 1);
+                    break;
+                case "blind":
+                    // a dark bar across the eyes with a pale glint that blinks
+                    if (i == 0) {
+                        pp_battle_swatch("grey", _x + _w div 2 - 12, _y + _h div 4 - 1, 24, 6);
+                        pp_battle_swatch("k", _x + _w div 2 - 11, _y + _h div 4, 22, 4);
+                        if ((_t mod 30) < 6) pp_battle_swatch("white", _x + _w div 2 - 8 + ((_t div 3) mod 16), _y + _h div 4 + 1, 2, 1);
+                    }
+                    break;
+                case "poison":
+                    pp_battle_swatch("mercy", _bx, _fall, 2, 3);
+                    pp_battle_swatch("mercy_hi", _bx, _fall, 1, 1);
+                    if (_ph < 3) pp_battle_swatch("mercy", _bx - 1, _y + _h - 3, 4, 1);
+                    break;
+                case "regen":
+                    pp_battle_swatch("will_hi", _bx + 1, _rise, 1, 3);
+                    pp_battle_swatch("will_hi", _bx, _rise + 1, 3, 1);
+                    break;
+                case "frightened":
+                    // two sweat drops that slide down the side of the head
+                    pp_battle_swatch("white", _bx, _fall, 1, 2);
+                    pp_battle_swatch("white", _bx + 3, _fall + 3, 1, 2);
+                    break;
+                case "seasick":
+                    pp_battle_swatch("sea_hi", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "full":
+                    pp_battle_swatch("gold", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "saucy":
+                    pp_battle_swatch("gold", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "smug":
+                    pp_battle_swatch("white", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "pride":
+                    pp_battle_swatch("hp_hi", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "puffed":
+                    pp_battle_swatch("white", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "wheezy":
+                    pp_battle_swatch("grey", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "mellow":
+                    pp_battle_swatch("mercy_hi", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "jittery":
+                    pp_battle_swatch("white", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "tripping":
+                    pp_battle_swatch("will_hi", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "shroomed":
+                    pp_battle_swatch("low_hi", _bx + (((_t div 4) + i) mod 2) * 2, _rise, 2, 2);
+                    break;
+                case "terrified":
+                    // a pale shiver bar over the head that jumps a pixel each beat
+                    pp_battle_swatch("white", _x + _w div 2 - 6 + ((_t div 4) mod 2), _y + 2, 12, 1);
+                    break;
+            }
+        }
+    }
 }
 
 /// The enemy's plate: its name, its health and its MERCY meter (the same meter the TALK options move).
@@ -2578,8 +3608,19 @@ function pp_battle_draw_plate_b(_battle, _lb) {
     pp_font_draw("HP " + string(_hud.enemy_hp) + "/" + string(_hud.enemy_max), _p.label_x, _p.hp_y, 1);
     pp_battle_bar_b(_p.bar_x, _p.hp_y + 1, _p.bar_w, _p.bar_h, _hud.enemy_frac,
                     _hud.enemy_low ? "low" : "hp", _hud.enemy_low ? "low_hi" : "hp_hi");
-    pp_font_draw(_hud.mercy_label, _p.label_x, _p.mercy_y, 1);
-    pp_battle_bar_b(_p.bar_x, _p.mercy_y + 1, _p.bar_w, _p.bar_h, _hud.mercy_frac, "mercy", "mercy_hi");
+    // MERCY v2: the fill is the share of the way to the spare gate (trust_to_spare x 20), eased so a gain is seen moving,
+    // and the label carries the number. Both are display only; the meter itself is untouched.
+    var _spare_m = 100;
+    if (is_struct(_battle.enemy) && variable_struct_exists(_battle.enemy, "trust_to_spare")) _spare_m = max(20, _battle.enemy.trust_to_spare * 20);
+    var _raw_m = floor(clamp(_hud.mercy_frac, 0, 1) * 100);
+    var _tgt_m = clamp(_raw_m / _spare_m, 0, 1);
+    if (!variable_struct_exists(_battle, "live_mercy_shown") || _battle.live_mercy_shown < 0) _battle.live_mercy_shown = _tgt_m * 100;
+    _battle.live_mercy_shown += clamp(_tgt_m * 100 - _battle.live_mercy_shown, -0.8, 0.8);
+    var _lab_m = string(_hud.mercy_label) + " " + string(min(99, floor(_battle.live_mercy_shown * _spare_m / 100)));
+    pp_font_draw(_lab_m, _p.label_x, _p.mercy_y, 1);
+    pp_battle_bar_b(_p.bar_x, _p.mercy_y + 1, _p.bar_w, _p.bar_h, _battle.live_mercy_shown / 100, "mercy", "mercy_hi");
+    // STATUS lane: the enemy's active effects and turns left, on the ground just under the plate.
+    pp_battle_draw_status_row(_battle, "enemy", _p.label_x, _p.y + _p.h * 8 + 2);
 }
 
 /// The enemy's telegraph line, in a window at the top of the field instead of text laid over the picture.
@@ -2588,6 +3629,98 @@ function pp_battle_draw_telegraph_b(_text) {
     var _x = (PP_FRAME_W - _tiles * 8) div 2;
     pp_battle_window_b(_x, 8, _tiles, 3);
     pp_font_draw(_text, _x + 8, 12, 1);
+}
+
+/// A filled rectangle in a battle role: the swatch atlas on screen B, the text/ink role otherwise.
+function pp_battle_ret_rect(_key, _x, _y, _w, _h) {
+    if (pp_battle_swatch(_key, _x, _y, _w, _h)) return;
+    draw_set_colour(pp_role_colour(_key == "white" ? "text" : (_key == "gold" ? "text" : "ink")));
+    draw_rectangle(_x, _y, _x + _w - 1, _y + _h - 1, false);
+}
+
+/// A ring of 2x2 swatch dots (NES style, no draw_circle) of radius _rad around (_cx, _cy).
+function pp_battle_ret_ring(_key, _cx, _cy, _rad) {
+    var _n = max(12, round(_rad * 1.6));
+    for (var k = 0; k < _n; k++) {
+        var _a = k * 2 * pi / _n;
+        pp_battle_ret_rect(_key, round(_cx + cos(_a) * _rad) - 1, round(_cy + sin(_a) * _rad) - 1, 2, 2);
+    }
+}
+
+/// The reticle command (gun, shrinking ring): over the enemy a gold centre ring with crosshair ticks and a white outer
+/// ring that shrinks onto it (the ring turns gold inside the perfect zone). The target drifts a little each shot. The
+/// timing window holds a closeness meter (gold at the centre), the shot count, the per shot list (number, ! = CRIT,
+/// x = miss) and, until the first shot of the session, a one line how-to. Only swatch colours and the weapon sheet.
+function pp_battle_draw_reticle(_battle) {
+    var _r = _battle.ret;
+    var _lb = pp_battle_layout_b();
+    var _slot = is_undefined(_lb) ? pp_battle_enemy_slot() : pp_battle_enemy_rect_b(_lb);
+    var _bx = 48;
+    var _by = 120;
+    var _bw = 160;
+    if (!is_undefined(_lb)) {
+        var _t = _lb.timing;
+        pp_battle_window_b(_t.x, _t.y, _t.w, _t.h);
+        pp_battle_bar_b(_t.bar_x, _t.bar_y, _t.bar_w, _t.bar_h, 0, "hp", "hp_hi");
+        _bx = _t.bar_x;
+        _by = _t.bar_y;
+        _bw = _t.bar_w;
+    } else {
+        pp_battle_ret_rect("ink", _bx, _by, _bw, 6);
+    }
+    var _centre = _bx + _bw div 2;
+    pp_battle_ret_rect("gold", _centre - 6, _by + 1, 12, 5);
+    var _span = max(1, _r.r0 - PP_RET_CENTER_R);
+    var _frac = clamp((_r.pos - PP_RET_CENTER_R) / _span, 0, 1);
+    var _mx = _centre + floor((_bw div 2) * _frac);
+    pp_battle_ret_rect("white", _mx - 1, _by - 3, 3, 13);
+    var _text = "SHOT " + string(min(_r.shot + 1, _r.shots)) + "/" + string(_r.shots) + "  Z FIRE";
+    var _list = "";
+    for (var i = 0; i < array_length(_r.results); i++) _list += " " + (_r.results[i].miss ? "x" : string(_r.results[i].dmg) + (_r.results[i].crit ? "!" : ""));
+    if (!global.pp_ret_howto_seen) _text = "Z when the ring hits the gold";
+    pp_font_draw(_text, _bx, _by + 11, 1);
+    if (_list != "") pp_font_draw(_list, _bx + 112, _by + 11, 1);
+
+    if (is_undefined(_slot)) return;
+    var _idx = min(_r.shot, _r.shots - 1);
+    var _dx = (_r.hold > 0) ? _r.hx : pp_battle_reticle_pick(PP_RET_DRIFT_X, _idx);
+    var _dy = (_r.hold > 0) ? _r.hy : pp_battle_reticle_pick(PP_RET_DRIFT_Y, _idx);
+    var _cx = _slot.x + _slot.w div 2 + _dx;
+    var _cy = _slot.y + _slot.h div 2 + _dy;
+    if (_r.hold <= 0) {
+        var _perfect = (_r.pos >= PP_RET_CENTER_R - PP_RET_PERFECT / 2 and _r.pos <= PP_RET_CENTER_R + PP_RET_PERFECT);
+        pp_battle_ret_ring("gold", _cx, _cy, PP_RET_CENTER_R);
+        pp_battle_ret_ring(_perfect ? "gold" : "white", _cx, _cy, _r.pos);
+        var _key = "white";
+        pp_battle_ret_rect(_key, _cx - 11, _cy, 4, 1);
+        pp_battle_ret_rect(_key, _cx + 8, _cy, 4, 1);
+        pp_battle_ret_rect(_key, _cx, _cy - 11, 1, 4);
+        pp_battle_ret_rect(_key, _cx, _cy + 8, 1, 4);
+        pp_battle_ret_rect("gold", _cx, _cy, 1, 1);
+    }
+    var _wrow = pp_battle_weapon_row(_battle);
+    var _fx_sprite = (!is_undefined(_wrow) and variable_struct_exists(_wrow, "sprite")) ? string(_wrow.sprite) : "";
+    if (_r.flash > 0 and _fx_sprite != "" and pp_art_has(_fx_sprite)) {
+        pp_art_draw(_fx_sprite, 1, _cx - 8, _cy - 8, PP_UNTINTED, 1);
+    }
+}
+
+/// The crit sparkle: six plus shaped glints that spread out from the enemy's centre and wink, gold then white.
+function pp_battle_draw_crit_fx(_battle, _slot) {
+    if (_battle.crit_fx <= 0 || is_undefined(_slot)) return;
+    var _age = 50 - _battle.crit_fx;
+    var _cx = _slot.x + _slot.w div 2;
+    var _cy = _slot.y + _slot.h div 2;
+    var _rad = 6 + min(_age, 24);
+    for (var k = 0; k < 6; k++) {
+        var _a = (k * 60 + _age * 6) * pi / 180;
+        var _x = round(_cx + cos(_a) * _rad * 1.3);
+        var _y = round(_cy + sin(_a) * _rad * 0.9);
+        if (((_age div 3) + k) mod 3 == 2) continue;
+        var _key = (k mod 2 == 0) ? "gold" : "white";
+        pp_battle_ret_rect(_key, _x - 1, _y, 3, 1);
+        pp_battle_ret_rect(_key, _x, _y - 1, 1, 3);
+    }
 }
 
 /// The FIGHT timing bar in a window at the top of the field: track, gold sweet spot, white marker, the Z hint.

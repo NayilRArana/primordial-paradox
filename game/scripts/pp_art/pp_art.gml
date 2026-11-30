@@ -101,6 +101,21 @@ function pp_art_draw(_name, _frame, _x, _y, _colour, _alpha) {
     return true;
 }
 
+/// Draw one frame exactly as authored (no tint), the call the dodge arena's bullet and SOUL sprites use.
+function pp_art_draw_plain(_name, _frame, _x, _y) {
+    return pp_art_draw(_name, _frame, _x, _y, PP_UNTINTED, 1);
+}
+
+/// The same, mirrored left to right (a sheet drawn facing left, travelling right).
+function pp_art_draw_flipped(_name, _frame, _x, _y) {
+    var _info = pp_art_info(_name);
+    if (is_undefined(_info)) return false;
+    var _f = clamp(_frame, 0, _info.frames - 1);
+    draw_sprite_part_ext(_info.sprite, 0, _f * _info.frame_w, 0, _info.frame_w, _info.frame_h,
+                         _x + _info.frame_w, _y, -floor(1), floor(1), PP_UNTINTED, 1);
+    return true;
+}
+
 /// Draw a seamless layer, scrolled by a number of pixels, filling a view width. The layer is one image wider
 /// than the view, so the wrap is drawn as two parts: the tail of the strip and then its head.
 function pp_art_layer(_name, _frame, _y, _offset, _view_w, _view_h) {

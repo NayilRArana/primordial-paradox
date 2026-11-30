@@ -14,7 +14,11 @@ function pp_pause_menu_new() {
         cursor: 0,
         top: 0,
         ledger: undefined,
-        party: undefined
+        party: undefined,
+        // Gun card: 0 is the item list, 1 is the EQUIP view (confirm opens it, cancel steps back).
+        mode: 0,
+        eq_member: 0,
+        eq_cursor: 0
     };
 }
 
@@ -23,6 +27,9 @@ function pp_pause_menu_open(_menu, _ledger, _party) {
     _menu.is_open = true;
     _menu.cursor = 0;
     _menu.top = 0;
+    _menu.mode = 0;
+    _menu.eq_member = 0;
+    _menu.eq_cursor = 0;
     _menu.ledger = _ledger;
     _menu.party = _party;
     show_debug_message("PP: pause menu open");
@@ -69,9 +76,169 @@ function pp_pause_menu_status_text(_menu) {
     return (_text == "") ? "none" : _text;
 }
 
+/// The members the EQUIP view can page through: every joined member that has at least one weapon row.
+function pp_pause_menu_equip_members() {
+    var _out = [];
+    var _rows = pp_equip_rows();
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (!variable_struct_exists(_rows[i], "wielder")) continue;
+        var _id = string(_rows[i].wielder);
+        var _seen = false;
+        for (var j = 0; j < array_length(_out); j++) if (_out[j] == _id) _seen = true;
+        if (!_seen && pp_party_member_joined(_id)) array_push(_out, _id);
+    }
+    return _out;
+}
+
+/// One step of the EQUIP view: left and right change member, up and down the weapon, confirm equips, cancel goes back.
+function pp_pause_menu_equip_step(_menu) {
+    if (pp_pressed("cancel") || pp_pressed("menu")) {
+        _menu.mode = 0;
+        return true;
+    }
+    var _members = pp_pause_menu_equip_members();
+    if (array_length(_members) == 0) return true;
+    var _m = array_length(_members);
+    if (pp_pressed("right")) { _menu.eq_member = (_menu.eq_member + 1) mod _m; _menu.eq_cursor = 0; }
+    if (pp_pressed("left")) { _menu.eq_member = (_menu.eq_member - 1 + _m) mod _m; _menu.eq_cursor = 0; }
+    _menu.eq_member = clamp(_menu.eq_member, 0, _m - 1);
+    var _list = pp_equip_list(_members[_menu.eq_member]);
+    var _n = array_length(_list);
+    if (_n > 0) {
+        if (pp_pressed("up")) _menu.eq_cursor = (_menu.eq_cursor - 1 + _n) mod _n;
+        if (pp_pressed("down")) _menu.eq_cursor = (_menu.eq_cursor + 1) mod _n;
+        _menu.eq_cursor = clamp(_menu.eq_cursor, 0, _n - 1);
+        if (pp_pressed("confirm")) {
+            pp_equip_set(_list[_menu.eq_cursor]);
+            pp_audio_play("menu_select");
+            show_debug_message("PP: equipped " + string(_list[_menu.eq_cursor].id) + " on " + string(_members[_menu.eq_member]));
+        }
+    }
+    return true;
+}
+
+// EQUIP REDESIGN 2026-11-30 (Nayil: unclear which item is selected, stray glyphs, no stat compare). The sheet has no `>`, `<`
+// or `^` glyph (pp_font_glyphs), so the old ">" cursor and "< NAME >" brackets drew as blanks and the "-" in "ATK 2-12" was
+// the only mark left. The cursor and the up/down marks are now drawn as triangles in the ink role; every text string is
+// measured against the 28 column frame (PP_EQUIP_COLS) and trimmed by pp_pause_equip_fit.
+#macro PP_EQUIP_COLS 28
+#macro PP_EQUIP_LIST_ROWS 4
+#macro PP_EQUIP_NOW_X 64
+#macro PP_EQUIP_SEL_X 160
+#macro PP_EQUIP_VAL_COLS 10
+
+/// A string trimmed to at most _cols glyphs (the font has one fixed 8 px cell, so columns are the measure).
+function pp_pause_equip_fit(_text, _cols) {
+    return string_copy(string(_text), 1, _cols);
+}
+
+/// Mean damage of one use of a weapon: the band's middle times its hits. The compare arrow reads this.
+function pp_equip_mean_damage(_w) {
+    var _h = variable_struct_exists(_w, "hits") ? max(1, _w.hits) : 1;
+    return (_w.damage_min + _w.damage_max) * 0.5 * _h;
+}
+
+/// The compare rows for two weapons: label, NOW text, SELECTED text and cmp (1 selected is better, -1 worse, 0 same or not
+/// comparable). Pure data in, so the test can run it over every weapon row.
+function pp_equip_compare_rows(_now, _sel) {
+    var _rows = [];
+    var _nc = variable_struct_exists(_now, "crit_damage") ? _now.crit_damage : _now.damage_max;
+    var _sc = variable_struct_exists(_sel, "crit_damage") ? _sel.crit_damage : _sel.damage_max;
+    var _nh = variable_struct_exists(_now, "hits") ? _now.hits : 1;
+    var _sh = variable_struct_exists(_sel, "hits") ? _sel.hits : 1;
+    var _na = variable_struct_exists(_now, "action_name") ? string(_now.action_name) : "TIMING";
+    var _sa = variable_struct_exists(_sel, "action_name") ? string(_sel.action_name) : "TIMING";
+    array_push(_rows, { label: "ATK", now: string(_now.damage_min) + " to " + string(_now.damage_max), sel: string(_sel.damage_min) + " to " + string(_sel.damage_max), cmp: sign(pp_equip_mean_damage(_sel) - pp_equip_mean_damage(_now)) });
+    array_push(_rows, { label: "CRIT", now: string(_nc), sel: string(_sc), cmp: sign(_sc - _nc) });
+    array_push(_rows, { label: "SHOTS", now: string(_nh), sel: string(_sh), cmp: sign(_sh - _nh) });
+    array_push(_rows, { label: "CMD", now: _na, sel: _sa, cmp: 0 });
+    return _rows;
+}
+
+/// A small filled triangle in the ink role. dir 0 right, 1 up, 2 down, 3 left. The font has no arrow glyphs, so this is how
+/// the cursor and the up/down marks are drawn.
+function pp_pause_equip_tri(_x, _y, _dir) {
+    draw_set_colour(pp_role_colour("ink"));
+    if (_dir == 0) draw_triangle(_x, _y, _x, _y + 6, _x + 5, _y + 3, false);
+    else if (_dir == 1) draw_triangle(_x, _y + 5, _x + 6, _y + 5, _x + 3, _y, false);
+    else if (_dir == 2) draw_triangle(_x, _y, _x + 6, _y, _x + 3, _y + 5, false);
+    else draw_triangle(_x + 5, _y, _x + 5, _y + 6, _x, _y + 3, false);
+}
+
+/// Draw the EQUIP screen (its own full panel, nothing of the item view under it): member header, the owned weapon list with
+/// a triangle cursor, a boxed selected row and an E on the equipped one, then NOW against SELECTED with the arrow for better
+/// or worse, then the selected weapon's description (wrapped, at most 4 rows).
+function pp_pause_menu_equip_draw(_menu) {
+    var _members = pp_pause_menu_equip_members();
+    pp_font_draw("EQUIP", 16, 16, 1);
+    if (array_length(_members) == 0) {
+        pp_font_draw("(no weapons)", 24, 112, 1);
+        pp_font_draw("ESC back", 16, 192, 1);
+        return;
+    }
+    var _id = _members[clamp(_menu.eq_member, 0, array_length(_members) - 1)];
+    var _name = pp_pause_equip_fit(string_upper(_id), 10);
+    pp_pause_equip_tri(112, 17, 3);
+    pp_font_draw(_name, 124, 16, 1);
+    pp_pause_equip_tri(124 + string_length(_name) * 8 + 4, 17, 0);
+
+    var _list = pp_equip_list(_id);
+    var _cur = pp_equip_current(_id);
+    var _n = array_length(_list);
+    _menu.eq_cursor = clamp(_menu.eq_cursor, 0, max(0, _n - 1));
+    var _top = clamp(_menu.eq_cursor - (PP_EQUIP_LIST_ROWS - 1), 0, max(0, _n - PP_EQUIP_LIST_ROWS));
+    for (var i = 0; i < PP_EQUIP_LIST_ROWS && _top + i < _n; i++) {
+        var _w = _list[_top + i];
+        var _y = 32 + i * 10;
+        var _isel = (_top + i == _menu.eq_cursor);
+        var _on = (!is_undefined(_cur) && string(_cur.id) == string(_w.id));
+        if (_isel) {
+            draw_set_colour(pp_role_colour("ink"));
+            draw_rectangle(16, _y - 1, 239, _y + 8, true);
+            pp_pause_equip_tri(20, _y + 1, 0);
+        }
+        if (_on) pp_font_draw("E", 30, _y, 1);
+        pp_font_draw(pp_pause_equip_fit(_w.name, 24), 40, _y, 1);
+    }
+    if (_top > 0) pp_pause_equip_tri(228, 24, 1);
+    if (_top + PP_EQUIP_LIST_ROWS < _n) pp_pause_equip_tri(228, 72, 2);
+
+    draw_set_colour(pp_role_colour("ink"));
+    draw_line(16, 80, 239, 80);
+    if (_n <= 0 || is_undefined(_cur)) { pp_font_draw("(none held)", 16, 100, 1); return; }
+    var _sel = _list[_menu.eq_cursor];
+    pp_font_draw("NOW", PP_EQUIP_NOW_X, 84, 1);
+    pp_font_draw("SELECTED", PP_EQUIP_SEL_X, 84, 1);
+    var _rows = pp_equip_compare_rows(_cur, _sel);
+    for (var r = 0; r < array_length(_rows); r++) {
+        var _ry = 96 + r * 10;
+        pp_font_draw(_rows[r].label, 16, _ry, 1);
+        pp_font_draw(pp_pause_equip_fit(_rows[r].now, PP_EQUIP_VAL_COLS - 2), PP_EQUIP_NOW_X, _ry, 1);
+        if (_rows[r].cmp > 0) pp_pause_equip_tri(PP_EQUIP_SEL_X - 12, _ry + 1, 1);
+        else if (_rows[r].cmp < 0) pp_pause_equip_tri(PP_EQUIP_SEL_X - 12, _ry + 1, 2);
+        else { draw_set_colour(pp_role_colour("ink")); draw_rectangle(PP_EQUIP_SEL_X - 12, _ry + 3, PP_EQUIP_SEL_X - 7, _ry + 4, false); }
+        pp_font_draw(pp_pause_equip_fit(_rows[r].sel, PP_EQUIP_VAL_COLS), PP_EQUIP_SEL_X, _ry, 1);
+    }
+    // CORRUPT 2026-11-30: a hidden indicator, no bar. The selected weapon's description changes with the kill tier.
+    var _d = variable_struct_exists(_sel, "description") ? string(_sel.description) : "";
+    if (variable_struct_exists(_sel, "description_by_tier") && is_array(_sel.description_by_tier) && array_length(_sel.description_by_tier) > 0) {
+        _d = string(_sel.description_by_tier[clamp(pp_kill_tier(), 0, array_length(_sel.description_by_tier) - 1)]);
+    }
+    var _lines = pp_font_wrap(_d, PP_EQUIP_COLS - 4);
+    for (var k = 0; k < min(4, array_length(_lines)); k++) pp_font_draw(pp_pause_equip_fit(_lines[k], PP_EQUIP_COLS - 4), 16, 142 + k * 8, 1);
+    pp_font_draw(pp_pause_equip_fit(pp_equip_stat_text(_sel), PP_EQUIP_COLS - 4), 16, 180, 1);
+    pp_font_draw("Z EQUIP  L/R WHO  ESC BACK", 16, 196, 1);
+}
+
 /// One step of the open menu. Returns true while it owns the screen, false once it has closed itself.
 function pp_pause_menu_step(_menu) {
     if (!_menu.is_open) return false;
+    if (_menu.mode == 1) return pp_pause_menu_equip_step(_menu);
+    if (pp_pressed("confirm") && array_length(pp_pause_menu_equip_members()) > 0) {
+        _menu.mode = 1;
+        _menu.eq_cursor = 0;
+        return true;
+    }
     if (pp_pressed("cancel") || pp_pressed("menu")) {
         pp_pause_menu_close(_menu);
         return false;
@@ -98,6 +265,11 @@ function pp_pause_menu_draw(_menu) {
         draw_set_colour(pp_role_colour("ink"));
         draw_rectangle(8, 8, 247, 215, true);
     }
+    if (_menu.mode == 1) {
+        pp_pause_menu_equip_draw(_menu);
+        draw_set_halign(fa_left);
+        return;
+    }
     var _hp = variable_struct_exists(_ledger, "hp") ? clamp(_ledger.hp, 0, _party.max_hp) : _party.max_hp;
     var _will = variable_struct_exists(_ledger, "will") ? _ledger.will : _party.will_max;
 
@@ -121,6 +293,8 @@ function pp_pause_menu_draw(_menu) {
     if (_menu.top > 0) pp_font_draw("^", 232, 104, 1);
     if (_last < array_length(_rows)) pp_font_draw("v", 232, 112 + (PP_PAUSE_ROWS - 1) * 8, 1);
 
-    pp_font_draw("ESC to close", 16, 192, 1);
+    // CALM FIX 2026-11-30: hold K for the calm unlock progress ("KILLS 7/8"); a debug aid, nothing is drawn otherwise.
+    if (keyboard_check(ord("K"))) pp_font_draw(pp_pause_equip_fit(pp_calm_progress_text(), PP_EQUIP_COLS), 16, 176, 1);
+    pp_font_draw("Z EQUIP  ESC to close", 16, 192, 1);
     draw_set_halign(fa_left);
 }

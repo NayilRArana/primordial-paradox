@@ -40,6 +40,14 @@
 #macro PP_TITLE_INTRO_SKY_FADE 252
 #macro PP_TITLE_INTRO_TEXT 540
 #macro PP_TITLE_INTRO_HOLD 60
+// Card INTRO-SKIP (2026-11-29). The intro ignores the skip keys for this many steps, so the press that chose NEW GAME
+// (and a second tap from a player who mashes) cannot cut the pan and the crawl before they have been seen: the crawl
+// is what Nayil reported never seeing. After it, ONE press of the menu action (TAB, pad START) or the cancel action
+// (X, ESC, BACKSPACE) skips the crawl and the whole opening chain after it. Confirm (Z, Space, Enter) no longer skips:
+// it is the key a player taps most, and it was the key that threw the crawl away.
+#macro PP_TITLE_INTRO_SKIP_GRACE 30
+#macro PP_TITLE_SKIP_HINT "START (TAB) OR ESC: SKIP"
+#macro PP_TITLE_SKIP_HINT_Y 218
 // The intro step the self check's mid crawl frame is written on (card TEXT-REVEAL-2): 360 steps into the crawl, which
 // is six seconds of typing, so the frame shows rows filling rather than a finished or an empty screen.
 #macro PP_TITLE_CRAWL_CAPTURE_MID 900
@@ -240,6 +248,12 @@ function pp_title_state_new(_phase) {
         steps: 0,
         phase: _phase,
         menu_index: 0,
+        // The slot picker (2026-11-30): slot_mode is "new" or "continue", slot_index the row, slot_confirm 1 while the
+        // overwrite question is up (0 YES, 1 NO in slot_yes).
+        slot_mode: "continue",
+        slot_index: 0,
+        slot_confirm: false,
+        slot_yes: false,
         scroll: 0,
         logo_alpha: 0,
         open: 0,
@@ -288,6 +302,22 @@ function pp_title_step(_params) {
     if (is_undefined(_s)) return;
     _s.steps += 1;
     _s.scroll += PP_TITLE_SCROLL_PX_PER_STEP;
+    // Capture door (2026-12-01): PP_LOAD_SLOT=<1..3> continues that slot once, 90 steps after the title appears, so a scripted
+    // playtest needs no menu keys. Unset in every real launch: one environment read per title step until it has fired.
+    if (!variable_struct_exists(_s, "load_slot_done")) _s.load_slot_done = false;
+    if (!_s.load_slot_done && _s.steps == 90) {
+        _s.load_slot_done = true;
+        var _lss = environment_get_variable("PP_LOAD_" + "SLOT");
+        var _ls = (_lss == "") ? 0 : real(_lss);
+        if (_ls >= 1 && _ls <= PP_SAVE_SLOTS && pp_save_slot_used(_ls)) {
+            pp_save_slot_select(_ls);
+            if (pp_save_apply()) {
+                _s.phase = "leaving";
+                pp_title_goto_run_room();
+                show_debug_message("PP: PP_LOAD_SLOT continued slot " + string(_ls));
+            }
+        }
+    }
     if (_s.logo_alpha < 1) {
         _s.logo_alpha = min(1, _s.logo_alpha + (1 / PP_TITLE_FADE_STEPS));
     }
@@ -334,6 +364,11 @@ function pp_title_step(_params) {
         if (pp_pressed("confirm")) {
             pp_title_select(_s);
         }
+        return;
+    }
+
+    if (_s.phase == "slots") {
+        pp_title_step_slots(_s);
         return;
     }
 
@@ -454,34 +489,24 @@ function pp_title_select(_s) {
     if (_row >= 0 && _row < array_length(_s.data.menu)) _name = _s.data.menu[_row];
     if (_name == "NEW GAME") {
         pp_audio_play("menu_select");
-        // The intro runs before the run starts (card INTRO-1): pan up, fade, stars, crawl. The run itself, its
-        // ledger and rm_pp_ship are only entered when the crawl ends.
-        _s.phase = "intro";
-        _s.intro = 0;
-        _s.intro_pan = 0;
-        _s.intro_world = 0;
-        _s.intro_sky = 0;
-        _s.intro_hold = 0;
-        _s.crawl = pp_title_crawl_new(_s);
-        show_debug_message("PP title: intro started, pan " + string(PP_TITLE_INTRO_PAN_STEPS) + " steps, "
-            + string(array_length(_s.stars)) + " stars, " + string(array_length(_s.text_beats)) + " crawl lines");
+        // Choose a slot first; the intro starts once a slot is chosen (pp_title_start_intro).
+        _s.phase = "slots";
+        _s.slot_mode = "new";
+        _s.slot_index = global.pp.save.slot - 1;
+        _s.slot_confirm = false;
         return;
     }
     if (_name == "CONTINUE") {
-        // The row is greyed when there is no save, so choosing it does nothing but make a noise (spec 11: CONTINUE
-        // is only offered while the slot holds a run that was read and validated).
-        if (!pp_save_ready()) {
+        // Greyed when no slot holds a run (spec 11); a press then only makes the move cue.
+        if (!pp_save_any_ready()) {
             pp_audio_play("menu_move");
             return;
         }
         pp_audio_play("menu_select");
-        // Applying the save puts the ledger, the map and the saved tile back and asks the app for the overworld, but
-        // it does not move the room: pp_save is card R26's file and this card may not edit it, so the one line the
-        // load needs is taken here, on the same room a new run is played in.
-        if (pp_save_apply()) {
-            _s.phase = "leaving";
-            pp_title_goto_run_room();
-        }
+        _s.phase = "slots";
+        _s.slot_mode = "continue";
+        _s.slot_index = global.pp.save.slot - 1;
+        _s.slot_confirm = false;
         return;
     }
     if (_name == "SETTINGS") {
@@ -495,9 +520,120 @@ function pp_title_select(_s) {
     }
 }
 
+/// The intro after NEW GAME on the chosen slot (card INTRO-1).
+function pp_title_start_intro(_s) {
+    if (true) {
+        // The intro runs before the run starts (card INTRO-1): pan up, fade, stars, crawl. The run itself, its
+        // ledger and rm_pp_ship are only entered when the crawl ends.
+        _s.phase = "intro";
+        _s.intro = 0;
+        _s.intro_pan = 0;
+        _s.intro_world = 0;
+        _s.intro_sky = 0;
+        _s.intro_hold = 0;
+        // A new run: no skip carried over from an earlier opening.
+        pp_intro_skip_set(false);
+        _s.crawl = pp_title_crawl_new(_s);
+        show_debug_message("PP title: intro started, pan " + string(PP_TITLE_INTRO_PAN_STEPS) + " steps, "
+            + string(array_length(_s.stars)) + " stars, " + string(array_length(_s.text_beats)) + " crawl lines");
+    }
+}
+
+/// One step of the slot picker: up and down choose a slot, confirm takes it, cancel goes back to the menu. NEW GAME on
+/// a used slot asks once (YES or NO) before it overwrites; CONTINUE on an empty or damaged slot only makes the move cue.
+function pp_title_step_slots(_s) {
+    if (pp_save_busy()) return;
+    if (_s.slot_confirm) {
+        if (pp_pressed("left") || pp_pressed("right") || pp_pressed("up") || pp_pressed("down")) {
+            _s.slot_yes = !_s.slot_yes;
+            pp_audio_play("menu_move");
+        }
+        if (pp_pressed("cancel")) {
+            _s.slot_confirm = false;
+            pp_audio_play("menu_cancel");
+        } else if (pp_pressed("confirm")) {
+            if (_s.slot_yes) {
+                pp_save_slot_select(_s.slot_index + 1);
+                pp_title_start_intro(_s);
+            } else {
+                _s.slot_confirm = false;
+                pp_audio_play("menu_cancel");
+            }
+        }
+        return;
+    }
+    var _dir = pp_menu_axis("up", "down");
+    if (_dir != 0) {
+        _s.slot_index = (_s.slot_index + _dir + PP_SAVE_SLOTS) mod PP_SAVE_SLOTS;
+        pp_audio_play("menu_move");
+    }
+    if (pp_pressed("cancel")) {
+        _s.phase = "menu";
+        pp_audio_play("menu_cancel");
+        return;
+    }
+    if (!pp_pressed("confirm")) return;
+    var _slot = _s.slot_index + 1;
+    if (_s.slot_mode == "new") {
+        pp_audio_play("menu_select");
+        if (pp_save_slot_used(_slot)) {
+            _s.slot_confirm = true;
+            _s.slot_yes = false;
+        } else {
+            pp_save_slot_select(_slot);
+            pp_title_start_intro(_s);
+        }
+        return;
+    }
+    if (!pp_save_slot_used(_slot)) {
+        pp_audio_play("menu_move");
+        return;
+    }
+    pp_audio_play("menu_select");
+    pp_save_slot_select(_slot);
+    // Applying the save puts the ledger, the map and the saved tile back and asks the app for the overworld; the room
+    // is moved here, on the same room a new run is played in.
+    if (pp_save_apply()) {
+        _s.phase = "leaving";
+        pp_title_goto_run_room();
+    }
+}
+
+/// The slot picker: a window with one summary line per slot, or the overwrite question. 28 columns, 8 px font.
+function pp_title_draw_slots(_s) {
+    if (!pp_window_draw(8, 56, 30, 17, 1)) pp_title_draw_window_plain(8, 56, 240, 136);
+    if (_s.slot_confirm) {
+        pp_font_draw_centre("OVERWRITE SLOT " + string(_s.slot_index + 1) + "?", PP_FRAME_W / 2, 84, 1);
+        pp_font_draw_centre("THE OLD RUN IS KEPT AS A BACKUP", PP_FRAME_W / 2, 100, 1);
+        pp_font_draw_centre("YES", PP_FRAME_W / 2 - 32, 128, 1);
+        pp_font_draw_centre("NO", PP_FRAME_W / 2 + 32, 128, 1);
+        if (pp_art_has("spr_pp_menu_cursor")) {
+            var _cx = _s.slot_yes ? PP_FRAME_W / 2 - 56 : PP_FRAME_W / 2 + 12;
+            pp_art_draw("spr_pp_menu_cursor", floor(_s.steps / PP_TITLE_CURSOR_PERIOD) mod 2, _cx, 128, PP_UNTINTED, 1);
+        }
+        pp_title_draw_copy();
+        return;
+    }
+    pp_font_draw_centre(_s.slot_mode == "new" ? "NEW GAME: CHOOSE A SLOT" : "CONTINUE: CHOOSE A SLOT", PP_FRAME_W / 2, 66, 1);
+    for (var i = 1; i <= PP_SAVE_SLOTS; i += 1) {
+        var _y = 88 + (i - 1) * 24;
+        var _line = pp_save_slot_summary(i);
+        if (_s.slot_mode == "continue" && !pp_save_slot_used(i)) {
+            pp_title_draw_disabled(_line, PP_FRAME_W / 2, _y);
+        } else {
+            pp_font_draw(_line, 16, _y, 1);
+        }
+    }
+    if (pp_art_has("spr_pp_menu_cursor")) {
+        pp_art_draw("spr_pp_menu_cursor", floor(_s.steps / PP_TITLE_CURSOR_PERIOD) mod 2, 4, 88 + _s.slot_index * 24, PP_UNTINTED, 1);
+    }
+    pp_font_draw_centre("Z CHOOSE   X BACK", PP_FRAME_W / 2, 168, 1);
+    pp_title_draw_copy();
+}
+
 /// True when the save slot holds a run that CONTINUE could load.
 function pp_title_has_save() {
-    return pp_save_ready();
+    return pp_save_any_ready();
 }
 
 /// The scene, back to front, and then the logo and the words on top of it. During the opening the Big Ben frame
@@ -674,6 +810,10 @@ function pp_title_draw_controls() {
 
 /// The words: the prompt, the menu in its window, the settings placeholder, or the intro crawl.
 function pp_title_draw_words(_s, _d) {
+    if (_s.phase == "slots") {
+        pp_title_draw_slots(_s);
+        return;
+    }
     if (_s.phase == "settings") {
         pp_title_draw_settings(_s);
         return;
@@ -907,7 +1047,8 @@ function pp_title_crawl_new(_s) {
 /// own fields are the truth, and the duck under the words happens on the first step.
 function pp_title_crawl_step(_s) {
     if (!is_struct(_s.crawl)) return;
-    pp_text_reveal_step(_s.crawl.reveal, false);
+    // Hold confirm (Z, Enter, Space) to read faster: the reveal's own fast speed, no beat skipped (spec 05 rule 3).
+    pp_text_reveal_step(_s.crawl.reveal, pp_action("confirm"));
 }
 
 /// True when the last beat has been typed out, or the player skipped to it.
@@ -947,13 +1088,15 @@ function pp_title_step_intro(_s) {
         pp_title_crawl_step(_s);
     }
 
-    // The start key skips to the end of the crawl. The pad's start is the menu action, and Z or X work too, which is
-    // how a cutscene of this kind is skipped on the hardware this game is written for.
-    if (pp_pressed("menu") || pp_pressed("cancel") || pp_pressed("confirm")) {
-        if (!pp_title_crawl_done(_s)) {
-            pp_title_crawl_finish(_s);
-            show_debug_message("PP title: intro skipped, the crawl jumped to its end");
-        }
+    // The skip key. One press, after the grace, ends the crawl and the opening chain: the crawl jumps to its end, the
+    // hold is paid at once, and the skip is carried (pp_intro_skip_set) to the car park and quay scenes, which fast
+    // forward their commands on their first step. Confirm is deliberately not a skip key (see the grace above).
+    if (_s.intro > PP_TITLE_INTRO_SKIP_GRACE && (pp_pressed("menu") || pp_pressed("cancel"))) {
+        // Nayil 2026-11-30: skipping the crawl skips the crawl only. The car park and quay scenes still play.
+        pp_intro_skip_set(false);
+        if (!pp_title_crawl_done(_s)) pp_title_crawl_finish(_s);
+        _s.intro_hold = PP_TITLE_INTRO_HOLD;
+        show_debug_message("PP title: crawl skipped at step " + string(_s.intro));
     }
 
     if (pp_title_crawl_done(_s)) {
@@ -1028,6 +1171,11 @@ function pp_title_draw_intro_scene(_s, _d) {
     pp_title_draw_stars(_s);
 
     if (_s.intro >= PP_TITLE_INTRO_TEXT) pp_title_draw_crawl(_s);
+
+    // The skip hint, from the first step the key works to the end of the crawl: one quiet row at the bottom.
+    if (_s.intro > PP_TITLE_INTRO_SKIP_GRACE && _s.phase == "intro") {
+        pp_font_draw_centre(PP_TITLE_SKIP_HINT, PP_FRAME_W / 2, PP_TITLE_SKIP_HINT_Y, 1);
+    }
 }
 
 /// The twenty four stars, each on its own beat of the theme: a star is spread a slot apart, so neighbours light on

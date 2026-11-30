@@ -1,0 +1,13 @@
+time_utc,backend,model,role,status,prompt_tokens,output_tokens,images,minute_count,estimated_cost_usd,cost_basis,tokens_source,latency_ms,note
+2026-11-30T11:55:24Z,gemini,gemini-3.8-flash,chat,error,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"
+2026-11-30T11:56:12Z,gemini,gemini-3.8-flash,chat,error,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"
+2026-11-30T12:23:15Z,gemini,gemini-3.8-flash,chat,error,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"

@@ -1,0 +1,28 @@
+{
+  "name": "ped_saints_fan_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    0,
+    6,
+    8,
+    16,
+    22,
+    24,
+    45,
+    48,
+    54,
+    61
+  ],
+  "sprite": "ped_saints_fan",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
+}

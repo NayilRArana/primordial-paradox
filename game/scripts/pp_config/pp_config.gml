@@ -197,6 +197,9 @@ enum PPElement {
 #macro PP_WALK_STEPS_RAIL 8
 #macro PP_TRIGGER_LOCK_STEPS 20
 #macro PP_MARKER_RESPAWN_STEPS 30
+// Calm quay: a pedestrian marker comes back after this many steps (about 15 seconds).
+#macro PP_PED_RESPAWN_STEPS 900
+#macro PP_PED_SHEET "ped_ow_v1"
 // The feet (card PP-FREE-MOVE rule 2): a 10x8 hitbox at the bottom middle of the 16x16 figure is what collides, what
 // fires a trigger and what a confirm reaches from. PP_CORNER_NUDGE is how far round a corner he slides when a push is
 // blocked by that much or less, and PP_REACH is how far in front of the feet a person or a door is still reachable.
@@ -296,6 +299,11 @@ enum PPElement {
 #macro PP_SAVE_GAME_VERSION "0.1.0-slice"
 #macro PP_SAVE_SLOT "pp_save_01.json"
 #macro PP_SAVE_BACKUP "pp_save_01.json.bak"
+// Three slots (2026-11-30). Slot 1 is the original file above, so an old save is never moved or lost; slots 2 and 3 are
+// pp_save_02.json and pp_save_03.json with their own .bak. The summary line must fit the 28 column text area of a
+// 30 tile window (8 px font, 256 px frame).
+#macro PP_SAVE_SLOTS 3
+#macro PP_SAVE_SUMMARY_COLS 28
 #macro PP_SAVE_BUFFER 65536
 #macro PP_SAVE_PANEL_STEPS 20
 #macro PP_SAVE_ERROR_STEPS 150

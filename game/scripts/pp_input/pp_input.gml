@@ -67,6 +67,7 @@ function pp_input_init() {
         text_send: false,
         text_back: false,
         text_del: false,
+        text_tab: false,
         // The left stick's dominant direction as one of the four walk names, or "" when the stick is inside the
         // deadzone (card t_771e78ef). Declared here because the overworld reads it every step it walks, and a key a
         // struct does not carry is a crash on the first frame that reads it.
@@ -318,6 +319,7 @@ function pp_input_text_begin() {
     _in.text_send = false;
     _in.text_back = false;
     _in.text_del = false;
+    _in.text_tab = false;
     return true;
 }
 
@@ -329,6 +331,7 @@ function pp_input_text_end() {
     _in.text_send = false;
     _in.text_back = false;
     _in.text_del = false;
+    _in.text_tab = false;
     return true;
 }
 
@@ -366,12 +369,14 @@ function pp_input_text_step() {
     _in.text_send = false;
     _in.text_back = false;
     _in.text_del = false;
+    _in.text_tab = false;
     if (_in.text_mode != true) return;
     if (_in.lock_steps > 0) return;
 
     _in.text_send = keyboard_check_pressed(vk_enter);
     _in.text_back = keyboard_check_pressed(vk_escape);
     _in.text_del  = keyboard_check_pressed(vk_backspace);
+    _in.text_tab  = keyboard_check_pressed(vk_tab);
 
     var _shift = keyboard_check(vk_shift);
 

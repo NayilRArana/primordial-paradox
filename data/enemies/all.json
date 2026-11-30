@@ -45,6 +45,23 @@
       "patterns": [
         "percy_rain"
       ],
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.15,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.3,
+          "fx_power": 3
+        }
+      ],
       "talk_dialogue": "talk_percy",
       "trust_to_spare": 3,
       "spare_hp_percent": 25,
@@ -116,6 +133,10 @@
     },
     {
       "id": "morgan",
+      "immune_to": [
+        "frightened",
+        "terrified"
+      ],
       "name": "CAPTAIN MORGAN",
       "max_hp": 28,
       "attack": {
@@ -127,7 +148,10 @@
       "route_kind": "regular",
       "patterns": [
         "officer_stamp",
-        "officer_clipboard"
+        "officer_clipboard",
+        "rum_bottle_lob",
+        "cutlass_sweep",
+        "officer_stamp_grid"
       ],
       "talk_dialogue": "talk_morgan",
       "trust_to_spare": 3,
@@ -163,6 +187,1054 @@
       "spare_hint": "HEAR HIM OUT: {n} MORE TALKS.",
       "spare_ready_hint": "HE HAS HAD HIS SAY. SPARE.",
       "spare_refusal": "he is still writing"
+    },
+    {
+      "id": "deck_rat",
+      "name": "Deck Rat",
+      "max_hp": 12,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_deck_rat",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "deck_rat_scurry"
+      ],
+      "talk_dialogue": "talk_deck_rat",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "RATS SCURRY NEAR FEET",
+      "spare_hint": "{n} MORE TALKS FOR A TRUCE",
+      "spare_ready_hint": "IT WILL ACCEPT MERCY",
+      "spare_refusal": "still wants biscuits"
+    },
+    {
+      "id": "gull",
+      "name": "Gull",
+      "max_hp": 10,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_gull",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "gull_dive"
+      ],
+      "talk_dialogue": "talk_gull",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "GULL DIVES IN ARCS",
+      "spare_hint": "{n} MORE TALKS TO CALM IT",
+      "spare_ready_hint": "IT WILL ACCEPT MERCY",
+      "spare_refusal": "still wants warm chips"
+    },
+    {
+      "id": "bilge_slime",
+      "name": "Bilge Slime",
+      "max_hp": 18,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_bilge_slime",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "slime_splat"
+      ],
+      "talk_dialogue": "talk_bilge_slime",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "GLOBS LOBBED SLOWLY",
+      "spare_hint": "{n} MORE TALKS FOR COMPANY",
+      "spare_ready_hint": "IT WILL ACCEPT MERCY",
+      "spare_refusal": "still wants warm pals"
+    },
+    {
+      "id": "rope_knot",
+      "name": "Rope Knot",
+      "max_hp": 18,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_rope_knot",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "rope_knot_tighten"
+      ],
+      "talk_dialogue": "talk_rope_knot",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "ROPE LOOPS TIGHTEN",
+      "spare_hint": "{n} MORE TRIES TO UNTIE IT",
+      "spare_ready_hint": "IT WILL ACCEPT MERCY",
+      "spare_refusal": "not tangled enough yet"
+    },
+    {
+      "id": "petty_officer",
+      "name": "Petty Officer",
+      "max_hp": 28,
+      "attack": {
+        "min": 2,
+        "max": 3
+      },
+      "sprite": "spr_pp_petty_officer",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "whistle_rings"
+      ],
+      "talk_dialogue": "talk_petty_officer",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "item",
+          "id": "salve",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "WHISTLE RINGS EXPAND",
+      "spare_hint": "{n} MORE TALKS TO PASS HIM",
+      "spare_ready_hint": "THE FORMS ARE IN ORDER",
+      "spare_refusal": "forms still need checks"
+    },
+    {
+      "id": "rogue_wave",
+      "name": "Rogue Wave",
+      "max_hp": 24,
+      "attack": {
+        "min": 2,
+        "max": 3
+      },
+      "sprite": "spr_pp_rogue_wave",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "wave_crest"
+      ],
+      "talk_dialogue": "talk_rogue_wave",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "item",
+          "id": "salve",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "A WALL OF CRESTS RISES",
+      "spare_hint": "{n} MORE TALKS TO CALM IT",
+      "spare_ready_hint": "IT WILL ACCEPT MERCY",
+      "spare_refusal": "still wants the deck"
+    },
+    {
+      "id": "ped_soton_student",
+      "name": "Soton Student",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_soton_student",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "officer_clipboard"
+      ],
+      "talk_dialogue": "talk_ped_soton_student",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "TOTE SWINGS WITH PRIDE",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more posh bun",
+      "inflicts_on_hit": "smug"
+    },
+    {
+      "id": "ped_solent_student",
+      "name": "Solent Student",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_solent_student",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "slime_splat"
+      ],
+      "talk_dialogue": "talk_ped_solent_student",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "MEAL DEAL FLYING AT YOU",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "keeps last chicken roll"
+    },
+    {
+      "id": "ped_chip_shop",
+      "name": "Chip Shop Owner",
+      "max_hp": 18,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_chip_shop",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "slime_splat"
+      ],
+      "talk_dialogue": "talk_ped_chip_shop",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "FRYER LID FLIES UP",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants extra gravy",
+      "inflicts_on_hit": "saucy"
+    },
+    {
+      "id": "ped_landlord",
+      "name": "Pub Landlord",
+      "max_hp": 20,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_landlord",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "rum_bottle_lob"
+      ],
+      "talk_dialogue": "talk_ped_landlord",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "CRATE ROLLS FORWARD",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants extra quiz hint",
+      "inflicts_on_hit": "tipsy"
+    },
+    {
+      "id": "ped_foreman",
+      "name": "Crew Foreman",
+      "max_hp": 22,
+      "attack": {
+        "min": 2,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_foreman",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "cutlass_sweep"
+      ],
+      "talk_dialogue": "talk_ped_foreman",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "LEVEL SWINGS SIDEWAYS",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants more grout lines"
+    },
+    {
+      "id": "ped_ladder",
+      "name": "Man on Ladder",
+      "max_hp": 16,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_ladder",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "rope_knot_tighten"
+      ],
+      "talk_dialogue": "talk_ped_ladder",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "LADDER RUNG RATTLES HARD",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "stays up one more minute"
+    },
+    {
+      "id": "ped_saints_fan",
+      "name": "Saints Pensioner",
+      "max_hp": 16,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_saints_fan",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "tutorial_slow_rain"
+      ],
+      "talk_dialogue": "talk_ped_saints_fan",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "SCARF SNAPS LIKE FLAG",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants last warm pie"
+    },
+    {
+      "id": "ped_pompey_fan",
+      "name": "Lost Pompey Fan",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_pompey_fan",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "gull_dive"
+      ],
+      "talk_dialogue": "talk_ped_pompey_fan",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "GULLS DIVE FOR CHIPS",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more bun"
+    },
+    {
+      "id": "ped_cruise_tourist",
+      "name": "Cruise Tourist",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_cruise_tourist",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "wave_crest"
+      ],
+      "talk_dialogue": "talk_ped_cruise_tourist",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "GULLS SWARM YOUR CHIPS",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants tea first please",
+      "inflicts_on_hit": "seasick"
+    },
+    {
+      "id": "ped_greggs",
+      "name": "Greggs Veteran",
+      "max_hp": 16,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_greggs",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "tutorial_slow_rain"
+      ],
+      "talk_dialogue": "talk_ped_greggs",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "QUEUE JUMPS IN FURY",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more warm bun",
+      "inflicts_on_hit": "full"
+    },
+    {
+      "id": "ped_warden",
+      "name": "Parking Warden",
+      "max_hp": 20,
+      "attack": {
+        "min": 2,
+        "max": 3
+      },
+      "sprite": "spr_pp_ped_warden",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "officer_stamp"
+      ],
+      "talk_dialogue": "talk_ped_warden",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "TABLET SLAMS DOWN HARD",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "stays stoic by bollard"
+    },
+    {
+      "id": "ped_gull_thief",
+      "name": "Chip Thief Gull",
+      "max_hp": 10,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_gull_thief",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "gull_dive"
+      ],
+      "talk_dialogue": "talk_ped_gull_thief",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "WINGS WHACK THE TRAY",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more fry chip"
+    },
+    {
+      "id": "ped_spoons",
+      "name": "Spoons Regular",
+      "max_hp": 18,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_spoons",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "rum_bottle_lob"
+      ],
+      "talk_dialogue": "talk_ped_spoons",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "CHIPS BOWL SLAM DOWN",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "keeps last chip hidden",
+      "inflicts_on_hit": "tipsy"
+    },
+    {
+      "id": "ped_hen_do",
+      "name": "Hen Do",
+      "max_hp": 20,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_hen_do",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "whistle_rings"
+      ],
+      "talk_dialogue": "talk_ped_hen_do",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "CONFETTI CANNON FIRES",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more photo",
+      "inflicts_on_hit": "high"
+    },
+    {
+      "id": "ped_ferry",
+      "name": "Ferry Commuter",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_ferry",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "wave_crest"
+      ],
+      "talk_dialogue": "talk_ped_ferry",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "THERMOS SWINGS WILDLY",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants the 7.45 first",
+      "inflicts_on_hit": "seasick"
+    },
+    {
+      "id": "ped_wi_lady",
+      "name": "WI Lady",
+      "max_hp": 16,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_wi_lady",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "officer_paperwork"
+      ],
+      "talk_dialogue": "talk_ped_wi_lady",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "SPONGE RAISED TO STRIKE",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more bun"
+    },
+    {
+      "id": "ped_mudlark",
+      "name": "Mudlarker",
+      "max_hp": 16,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_mudlark",
+      "element": "sea",
+      "route_kind": "regular",
+      "patterns": [
+        "slime_splat"
+      ],
+      "talk_dialogue": "talk_ped_mudlark",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "BUCKET SWINGS SIDEWAYS",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants to hide his coins"
+    },
+    {
+      "id": "ped_busker",
+      "name": "Bargate Busker",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_busker",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "whistle_rings"
+      ],
+      "talk_dialogue": "talk_ped_busker",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "CAPE SWEEPS THE PIER",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more bun",
+      "inflicts_on_hit": "charm"
+    },
+    {
+      "id": "ped_dog_walker",
+      "name": "Dog Walker",
+      "max_hp": 16,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_dog_walker",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "deck_rat_scurry"
+      ],
+      "talk_dialogue": "talk_ped_dog_walker",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "TREAT BAG SWINGS WIDE",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "hugs treat bag tight"
+    },
+    {
+      "id": "ped_sotonian",
+      "name": "Local Sotonian",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_sotonian",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "tutorial_slow_rain"
+      ],
+      "talk_dialogue": "talk_ped_sotonian",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "GULLS RISE FOR CHIPS",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "saves last chip for gull"
+    },
+    {
+      "id": "ped_cyclist",
+      "name": "Itchen Cyclist",
+      "max_hp": 12,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_cyclist",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "deck_rat_scurry"
+      ],
+      "talk_dialogue": "talk_ped_cyclist",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "BOTTLE FLYING AT YOU",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants a fresh cheese bun"
+    },
+    {
+      "id": "ped_crane_op",
+      "name": "Crane Operator",
+      "max_hp": 24,
+      "attack": {
+        "min": 2,
+        "max": 3
+      },
+      "sprite": "spr_pp_ped_crane_op",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "cutlass_sweep"
+      ],
+      "talk_dialogue": "talk_ped_crane_op",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "HOOK SWINGS PAST NOSE",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "wants one more bun"
+    },
+    {
+      "id": "police_pcso",
+      "name": "PCSO",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "police_siren_sweep"
+      ],
+      "talk_dialogue": "talk_police_pcso",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "WHISTLE PEERS FROM",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "says he must file it"
+    },
+    {
+      "id": "police_constable",
+      "name": "Constable",
+      "max_hp": 24,
+      "attack": {
+        "min": 2,
+        "max": 3
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "police_truncheon_sweep"
+      ],
+      "talk_dialogue": "talk_police_constable",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "telegraph_line": "TRUNCHEON RAISES SLOWLY",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants to note it first"
+    },
+    {
+      "id": "police_dog_unit",
+      "name": "Dog Unit",
+      "max_hp": 30,
+      "attack": {
+        "min": 2,
+        "max": 3
+      },
+      "sprite": "spr_pp_hound",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "police_dog_charge"
+      ],
+      "talk_dialogue": "talk_police_dog_unit",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "STRAP COMES LOOSE",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants one more walk"
+    },
+    {
+      "id": "police_armed",
+      "name": "Armed Response",
+      "max_hp": 36,
+      "attack": {
+        "min": 3,
+        "max": 4
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "air",
+      "route_kind": "regular",
+      "patterns": [
+        "police_laser_lanes",
+        "police_aimed_volley"
+      ],
+      "talk_dialogue": "talk_police_armed",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "LASER SWEEPS THE GULL",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants one more bun",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ]
+    },
+    {
+      "id": "police_riot",
+      "name": "Riot Squad",
+      "max_hp": 48,
+      "attack": {
+        "min": 3,
+        "max": 5
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "police_shield_wall",
+        "police_spotlight"
+      ],
+      "talk_dialogue": "talk_police_riot",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 2
+        }
+      ],
+      "telegraph_line": "SHIELDS MAKE A WALL",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants three feet",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ]
+    },
+    {
+      "id": "police_inspector",
+      "name": "Detective Inspector",
+      "max_hp": 60,
+      "attack": {
+        "min": 4,
+        "max": 5
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "air",
+      "route_kind": "boss",
+      "patterns": [
+        "officer_paperwork"
+      ],
+      "talk_dialogue": "talk_police_inspector",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 3
+        }
+      ],
+      "telegraph_line": "MAC COAT SWINGS WIDE",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "he wants one more sip",
+      "phases": [
+        {
+          "hp_at_or_below": 70,
+          "pattern_id": "police_aimed_volley",
+          "attack": {
+            "min": 4,
+            "max": 5
+          },
+          "talk_set": "talk_police_inspector_phase1",
+          "line_id": "police_inspector_phase1_line"
+        },
+        {
+          "hp_at_or_below": 40,
+          "pattern_id": "police_shield_wall",
+          "attack": {
+            "min": 4,
+            "max": 6
+          },
+          "talk_set": "talk_police_inspector_phase2",
+          "line_id": "police_inspector_phase2_line"
+        },
+        {
+          "hp_at_or_below": 20,
+          "pattern_id": "police_inspector_finale",
+          "attack": {
+            "min": 5,
+            "max": 6
+          },
+          "talk_set": "talk_police_inspector_phase3",
+          "line_id": "police_inspector_phase3_line"
+        }
+      ],
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ]
     }
   ]
 }

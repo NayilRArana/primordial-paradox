@@ -133,6 +133,36 @@
       "alias": "urien",
       "speaker": "old_man",
       "why": "The same card: the old man at the reception door. The voice table already carries an old_man row built for exactly this speaker, so the intro's string maps to it instead of leaving the card's question open."
+    },
+    {
+      "alias": "deck_rat",
+      "speaker": "zeus",
+      "why": "Encounter lane 2026-11-28: a mid square for the quick scurrying rat."
+    },
+    {
+      "alias": "gull",
+      "speaker": "old_man",
+      "why": "Encounter lane 2026-11-28: the soft high square, the highest voice, for a gull."
+    },
+    {
+      "alias": "bilge_slime",
+      "speaker": "kronos",
+      "why": "Encounter lane 2026-11-28: the low triangle with delay, for a wet slow voice."
+    },
+    {
+      "alias": "rope_knot",
+      "speaker": "narrator",
+      "why": "Encounter lane 2026-11-28: the neutral tick, dry like a knot."
+    },
+    {
+      "alias": "petty_officer",
+      "speaker": "percy",
+      "why": "Encounter lane 2026-11-28: the noise burst, a Navy rank that barks like Percy."
+    },
+    {
+      "alias": "rogue_wave",
+      "speaker": "kronos",
+      "why": "Encounter lane 2026-11-28: the low triangle again, a sea voice; only five voices exist, so the lowest pitch is shared by the slime and the wave."
     }
   ],
   "feel_sounds": [
