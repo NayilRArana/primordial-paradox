@@ -70,3 +70,16 @@ Data: `tools\gen_attack_patterns.py` upserts eight recipes into data\patterns\al
 Wiring: Morgan's pool gained rum_bottle_lob and cutlass_sweep. The other six patterns are in the data and the art but their enemies (rat, gull, wave, knot, slime, petty_officer) exist only in roster.json, with no enemy row in enemies\all.json, so no fight picks them yet.
 Sprites: 8 new sheets (rat, gull, knot, slime, whistle, rum, cutlass at 8x8; wave 16x16). A 4 frame sheet's frames 2 and 3 draw while a hazard is still or fluttering (feather, puddle, shards). Rats are mirrored when they run right. Arena code: `pp_arena_bullet_sprite`, `pp_arena_bullet_flip`, draw uses the sheet's frame width.
 Verification: `python tools\check_data.py` passes (schema, exclusion radius, peak at most 4, ends inside the cap). `python tools\sim_attack_fairness.py` proves a zero hit marker path exists for every pattern over 8 seeds and reports how much of the box each threatens (new 0.22 to 0.91, existing 0.21 to 0.41; the wave wall is the deliberate outlier). Ember and Gemini reviews: knowledge\polish_ember_log_patterns.md.
+
+## 7. Lane PATTERNS 2 addendum (2026-11-30): Percy rebuilt, Morgan stamp grid
+
+Data: `tools\gen_percy_patterns.py` rewrites `percy_rain`, `percy_wall`, `percy_fan` (ids unchanged, because tests pin the phase rows and the pool order) and adds `officer_stamp_grid` to Morgan's pool; mirror with `tools\sync_data.py`. Each Percy pattern is 3 to 4 stages that mix two primitives. Telegraph: a GLINT, a slow 8 px hazard parked on the lane edge or top rim for the 30 step minimum life, then the fast hazard leaves the same lane or column. The pool is cumulative, so phase 3 draws from all three. Fairness: `tools\sim_percy_robust.py` runs the reachability sim with hit boxes grown by 0 and 2 px extra on 12 seeds; peak at most 4 (check_data). Art: no new sprites (ids keep their sprite; `officer_stamp_grid` reuses the stamp). Ember log: knowledge\polish_ember_log_patterns2.md. Backups: `.bak-20261130-patterns`.
+
+| Pattern | Phase | Stages |
+|---|---|---|
+| percy_rain "Calm Tide" | 1 | tide rain pair; three glint-marked trident thrusts (top, bottom lane, then from the left); two wobbling wave snakes, the last under rain |
+| percy_wall "Turning Tide" | 2 | rising crest pass (gap low), receding pass (gap high); crossing currents that swap lanes; two whirlpools (arms shrink inward, second turns the other way) |
+| percy_fan "Whole Sea" | 3 | four glint-marked lightning columns; two rotating spoke bursts (opposite curl); closing circle of four 16 px bullets that close in sequence so the gap rotates; tsunami of three crests with two 26 px gaps, then shifted |
+| officer_stamp_grid | Morgan | stamps thump down and stop, lingering as pressed marks; the 40 px lane shifts left then right |
+
+Not built: a per-frame aim (aim is per pattern), so Percy's phase 3 no longer aims; box_scale phase 2 is not implemented in the arena.

@@ -1,0 +1,13 @@
+{
+  "name": "spr_pp_soul_hero",
+  "file": "spr_pp_soul_hero.png",
+  "fps": 4.0,
+  "frame_w": 8,
+  "frame_h": 8,
+  "frames": 4,
+  "format": 1,
+  "kind": "dodge_sprite",
+  "title": "spr_pp_soul_hero",
+  "transparent": true,
+  "colour_count": 3
+}

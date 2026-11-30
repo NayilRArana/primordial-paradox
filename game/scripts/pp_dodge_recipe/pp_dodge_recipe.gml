@@ -11,8 +11,13 @@
 /// project mirrors an angle. Speed is pixels per step. Times are steps.
 
 /// Compile a recipe into an emitter bound to one rng stream.
-function pp_recipe_begin(_recipe, _seed) {
+/// POLISH GODLY (2026-11-30): _band (0 to 2) is the mercy intensity band and _speed_mult its speed multiplier. Groups
+/// with a min_band above the band are left out, and every speed is scaled at spawn and clamped to 4.0 (PP_HAZARD_SPEED_MAX);
+/// tools\check_data.py apply_band does the same two things, so the simulation and the game agree.
+function pp_recipe_begin(_recipe, _seed, _band = 0, _speed_mult = 1) {
     return {
+        band: _band,
+        speed_mult: _speed_mult,
         recipe: _recipe,
         rng: pp_rng_new(_seed),
         pending: [],
@@ -82,6 +87,7 @@ function pp_recipe_event(_frame, _member, _pattern_aim) {
         wobble_amp: _frame.wobble.amp,
         wobble_period: _frame.wobble.period,
         aim: _aims,
+        sprite: variable_struct_exists(_frame, "sprite") ? _frame.sprite : "",
         index: _member
     };
 }
@@ -92,6 +98,7 @@ function pp_recipe_compile(_emitter) {
     var _frames = _emitter.recipe.frames;
     for (var f = 0; f < array_length(_frames); f++) {
         var _frame = _frames[f];
+        if (variable_struct_exists(_frame, "min_band") && _frame.min_band > _emitter.band) continue;
         for (var m = 0; m < _frame.count; m++) {
             array_push(_emitter.pending, pp_recipe_event(_frame, m, _emitter.recipe.aim));
         }
@@ -161,7 +168,8 @@ function pp_recipe_spawn(_emitter, _arena, _ev) {
         y: _pt.y,
         dir: _dir,
         curve: -_ev.curve,
-        speed: _ev.speed,
+        speed: min(4.0, _ev.speed * _emitter.speed_mult),
+        sprite: _ev.sprite,
         accel: _ev.accel,
         life: _ev.life,
         age: 0,

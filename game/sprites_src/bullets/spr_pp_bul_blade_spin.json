@@ -1,0 +1,13 @@
+{
+  "name": "spr_pp_bul_blade_spin",
+  "file": "spr_pp_bul_blade_spin.png",
+  "fps": 12.0,
+  "frame_w": 16,
+  "frame_h": 16,
+  "frames": 4,
+  "format": 1,
+  "kind": "dodge_sprite",
+  "title": "spr_pp_bul_blade_spin",
+  "transparent": true,
+  "colour_count": 3
+}
