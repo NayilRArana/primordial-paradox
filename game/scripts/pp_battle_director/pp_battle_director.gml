@@ -355,7 +355,7 @@ function pp_equip_stat_text(_row) {
 
 // The crit rule for the timing bar: power is 100 at the exact centre; 94 or more is a CRIT (a 6 wide band).
 #macro PP_CRIT_POWER 94
-// Reticle (shrinking ring, Undertale Yellow style). Radii are screen pixels. The outer ring shrinks onto the centre
+// Reticle (shrinking ring, a common bullet-hell timing device). Radii are screen pixels. The outer ring shrinks onto the centre
 // ring (radius PP_RET_CENTER_R); a press within PP_RET_PERFECT px of it is a CRIT; a ring that shrinks to PP_RET_MISS_R
 // without a press fires itself as a MISS (0 damage). PP_RET_HOLD is the steps a result stays up; PP_RET_TIMEOUT a
 // safety cap on steps per shot.

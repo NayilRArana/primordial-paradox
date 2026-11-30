@@ -186,7 +186,16 @@
       ],
       "spare_hint": "HEAR HIM OUT: {n} MORE TALKS.",
       "spare_ready_hint": "HE HAS HAD HIS SAY. SPARE.",
-      "spare_refusal": "he is still writing"
+      "spare_refusal": "he is still writing",
+      "phases": [
+        {
+          "hp_at_or_below": 60,
+          "pattern_id": "morgan_cutlass_lanes",
+          "talk_set": "talk_morgan_phase2",
+          "talk_phase": "morgan_phase2",
+          "line_id": "morgan_phase2_line"
+        }
+      ]
     },
     {
       "id": "deck_rat",

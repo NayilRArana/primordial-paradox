@@ -5299,6 +5299,774 @@
           "w": 32
         }
       ]
+    },
+    {
+      "id": "morgan_cutlass_lanes",
+      "name": "CUTLASS LANES",
+      "shape": "wall",
+      "length": 506,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 10,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 92.0
+          },
+          "speed": 2.0,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 85,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 148.0
+          },
+          "speed": 2.0,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 85,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 70,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 96.0
+          },
+          "speed": 2.0,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 85,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 100,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 144.0
+          },
+          "speed": 2.0,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 85,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 130,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 92.0
+          },
+          "speed": 2.0,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 85,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 160,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 148.0
+          },
+          "speed": 2.7,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 65,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 188,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 96.0
+          },
+          "speed": 2.7,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 65,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 216,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 144.0
+          },
+          "speed": 2.7,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 65,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 241,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 92.0
+          },
+          "speed": 2.7,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 65,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 266,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 148.0
+          },
+          "speed": 2.7,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 65,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 296,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 96.0
+          },
+          "speed": 3.4,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 50,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 316,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 144.0
+          },
+          "speed": 3.4,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 50,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 336,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 92.0
+          },
+          "speed": 3.4,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 50,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 356,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 216.0,
+            "y": 148.0
+          },
+          "speed": 3.4,
+          "angle": 180.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 50,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 376,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 40.0,
+            "y": 96.0
+          },
+          "speed": 3.4,
+          "angle": 0.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 50,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        },
+        {
+          "at": 436,
+          "count": 2,
+          "spread": 20.0,
+          "origin": {
+            "x": 128.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blade_spin"
+        }
+      ]
+    },
+    {
+      "id": "kronos_hourglass",
+      "name": "HOURGLASS",
+      "shape": "wall",
+      "length": 496,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 4,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 76.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 26,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 180.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 48,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 106.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 70,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 150.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 92,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 76.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 114,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 180.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 136,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 106.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 158,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 150.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 180,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 76.0,
+            "y": 62.0
+          },
+          "speed": 2.0,
+          "angle": 90.0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 240,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 180.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 262,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 76.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 284,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 150.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 306,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 106.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 328,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 180.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 350,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 76.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 372,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 150.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 394,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 106.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        },
+        {
+          "at": 416,
+          "count": 1,
+          "spread": 0.0,
+          "origin": {
+            "x": 180.0,
+            "y": 62.0
+          },
+          "speed": 1.5,
+          "angle": 90.0,
+          "accel": 0.03,
+          "curve": 0,
+          "life": 80,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_tsunami"
+        }
+      ]
     }
   ]
 }
