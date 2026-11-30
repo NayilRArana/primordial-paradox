@@ -767,7 +767,7 @@ def build_block(results, root=ROOT):
         "check. The tracked answer in it, `%s`, says network true and was recorded %s."
         % (REFERENCE_DIR, RUN_DIR, REFERENCE_ANSWER, reference_recorded_at(root)),
         "",
-        "The prose on this page is written by `muse-spark-1.3` through `tools/readme_meta.py`; the "
+        "The prose on this page is written by `muse-ember-1.0` through `tools/readme_meta.py`; the "
         "table above, the pass lines under it, the limits section, the bridge section, the receipts "
         "section, the receipts picture and the badges are written by "
         "`python tools/readme_badges.py --write`. Each tool keeps out of the other's region of the file.",

@@ -112,6 +112,19 @@ def check_file(path):
 
 
 def call(text, extra=""):
+    # 2026-12-01: go through tools/meta_client.py, which reads the key itself, records the call and appends its token
+    # usage to knowledge/ember_usage.jsonl (the hackathon trace). The urllib path below is the fallback.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import meta_client
+        os.environ.setdefault("PP_TRACE_PURPOSE", "readme rewrite")
+        out = meta_client.chat([{"role": "system", "content": SYSTEM + extra}, {"role": "user", "content": text}],
+                               model=MODEL)
+        return out.strip()
+    except SystemExit:
+        raise
+    except Exception:  # noqa: BLE001 - fall back to the direct call
+        pass
     key = os.environ.get("META_API_KEY", "")
     if not key:
         raise SystemExit("META_API_KEY is not set in this environment")
