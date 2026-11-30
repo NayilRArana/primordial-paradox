@@ -53,17 +53,34 @@ function pp_save_init() {
         // The entry autosave (spec 11 rule 4). autosave_map is the map a fresh entry armed and "" when nothing is
         // armed; silent marks a save the player did not ask for, so the panel stays off the screen.
         autosave_map: "",
-        silent: false
+        silent: false,
+        // Three slots (2026-11-30). slot is the one the run plays on (CONTINUE and NEW GAME choose it, the pause point
+        // and the autosave write to it); io_slot is the slot the transfer in flight belongs to. cache holds what the
+        // title scan read from each file (a struct with state, data, error and note, or undefined before the scan),
+        // slot_present says whether this session read slot N as a good save, which is what lets the next write rotate
+        // it to a backup. scan is 0 when idle and the slot being read while the title scan runs.
+        slot: 1,
+        io_slot: 1,
+        scan: 0,
+        cache: array_create(PP_SAVE_SLOTS, undefined),
+        slot_present: array_create(PP_SAVE_SLOTS, false),
+        pending_doc: undefined
     };
     return global.pp.save;
 }
 
+/// The file of one slot. Slot 1 is the original file, so a save written before the slots existed is slot 1 untouched.
+function pp_save_slot_file(_slot) {
+    if (_slot <= 1) return PP_SAVE_SLOT;
+    return "pp_save_0" + string(min(_slot, PP_SAVE_SLOTS)) + ".json";
+}
+
 function pp_save_name_main() {
-    return PP_SAVE_SLOT;
+    return pp_save_slot_file(global.pp.save.io_slot);
 }
 
 function pp_save_name_backup() {
-    return PP_SAVE_BACKUP;
+    return pp_save_name_main() + ".bak";
 }
 
 /// Every key of the document, in the order spec 11 lists them. A save with a key outside this list, or without one of
@@ -213,13 +230,124 @@ function pp_save_title_note() {
     return "";
 }
 
-/// Ask the slot what it holds, once, when the title appears. The answer arrives through pp_save_async_event. A slot
-/// that was just written is asked again too, because nothing has read that file back yet.
+/// Ask the slots what they hold, once, when the title appears: a scan reads slot 1, then 2, then 3, each through the
+/// same asynchronous read (and the same backup fallback) the single slot always used, and keeps what each one held in
+/// _s.cache. The answer arrives through pp_save_async_event. A slot that was just written is asked again too.
 function pp_save_title_start() {
     var _s = global.pp.save;
     if (is_undefined(_s)) return false;
     if (_s.state != PPSaveState.idle && _s.state != PPSaveState.saved) return false;
-    return pp_save_read("title");
+    _s.scan = 1;
+    _s.cache = array_create(PP_SAVE_SLOTS, undefined);
+    if (!pp_save_read("title", 1)) {
+        _s.scan = 0;
+        return false;
+    }
+    pp_save_scan_after();
+    return true;
+}
+
+/// Called every step (pp_save_panel_step) and after a read that was refused at once. When a scan read has reached an end
+/// state, it files the answer under its slot and starts the next slot; after the last one it makes the player's slot
+/// the current state again (the slot in use if it holds a save, otherwise the first one that does).
+function pp_save_scan_after() {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || _s.scan <= 0) return false;
+    if (pp_save_busy()) return false;
+    var _st = _s.state;
+    if (_st != PPSaveState.ready && _st != PPSaveState.absent && _st != PPSaveState.failed) return false;
+    var _entry = { state: _st, data: undefined, error: _s.error, note: _s.note };
+    if (_st == PPSaveState.ready) _entry.data = _s.data;
+    _s.cache[_s.scan - 1] = _entry;
+    if (_s.scan < PP_SAVE_SLOTS) {
+        _s.scan += 1;
+        pp_save_read("title", _s.scan);
+        return pp_save_scan_after();
+    }
+    _s.scan = 0;
+    var _pick = _s.slot;
+    if (!pp_save_slot_used(_pick)) {
+        for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
+            if (pp_save_slot_used(i)) { _pick = i; break; }
+        }
+    }
+    pp_save_slot_select(_pick);
+    return true;
+}
+
+/// True when the scan found a save that was read and validated in this slot.
+function pp_save_slot_used(_slot) {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || _slot < 1 || _slot > PP_SAVE_SLOTS) return false;
+    var _e = _s.cache[_slot - 1];
+    return is_struct(_e) && _e.state == PPSaveState.ready && is_struct(_e.data);
+}
+
+/// True when any slot holds a save CONTINUE could load.
+function pp_save_any_ready() {
+    for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
+        if (pp_save_slot_used(i)) return true;
+    }
+    return pp_save_ready();
+}
+
+/// Make one slot the current one: the state and data the rest of the module reads are what the scan found there.
+function pp_save_slot_select(_slot) {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || _slot < 1 || _slot > PP_SAVE_SLOTS) return false;
+    if (pp_save_busy()) return false;
+    _s.slot = _slot;
+    var _e = _s.cache[_slot - 1];
+    _s.data = undefined;
+    _s.error = "";
+    _s.note = "";
+    if (!is_struct(_e) || _e.state == PPSaveState.absent) {
+        _s.state = PPSaveState.absent;
+    } else if (_e.state == PPSaveState.ready) {
+        _s.state = PPSaveState.ready;
+        _s.data = _e.data;
+        _s.note = _e.note;
+    } else {
+        _s.state = PPSaveState.failed;
+        _s.error = _e.error;
+    }
+    return true;
+}
+
+/// The party size a save document stands for: the hero plus every roster member whose recruit flag is set in the file.
+function pp_save_party_size(_d) {
+    var _n = 1;
+    if (!is_struct(_d) || !is_struct(_d.flags)) return _n;
+    var _roster = [];
+    if (is_struct(global.pp_data.party) && variable_struct_exists(global.pp_data.party, "roster")
+        && is_array(global.pp_data.party.roster)) _roster = global.pp_data.party.roster;
+    for (var i = 0; i < array_length(_roster); i++) {
+        var _row = _roster[i];
+        if (!is_struct(_row) || !variable_struct_exists(_row, "recruit_flag")) continue;
+        var _f = string(_row.recruit_flag);
+        if (variable_struct_exists(_d.flags, _f) && _d.flags[$ _f]) _n += 1;
+    }
+    return _n;
+}
+
+/// The one line a slot shows in the picker: its number, where the run stands, the play time, the party size and the
+/// kills. At most PP_SAVE_SUMMARY_COLS characters, the 8 px font's 28 columns, so it always fits the frame. An empty
+/// slot says EMPTY and a slot whose file was refused says DAMAGED.
+function pp_save_slot_summary(_slot) {
+    var _s = global.pp.save;
+    var _head = string(_slot) + " ";
+    if (is_undefined(_s) || !is_struct(_s) || _slot < 1 || _slot > PP_SAVE_SLOTS) return _head + "EMPTY";
+    var _e = _s.cache[_slot - 1];
+    if (!is_struct(_e) || _e.state == PPSaveState.absent) return _head + "EMPTY";
+    if (_e.state != PPSaveState.ready || !is_struct(_e.data)) return _head + "DAMAGED";
+    var _d = _e.data;
+    var _name = string(_d.map);
+    var _map = pp_data_find(global.pp_data.maps.maps, _d.map);
+    if (!is_undefined(_map)) _name = string(_map.name);
+    var _kills = min(99, _d.counters.bosses_killed + _d.counters.regulars_killed);
+    var _tail = " " + pp_save_clock_text(_d.play_seconds) + " P" + string(pp_save_party_size(_d)) + " K" + string(_kills);
+    var _room = PP_SAVE_SUMMARY_COLS - string_length(_head) - string_length(_tail);
+    return _head + string_copy(string_upper(_name), 1, max(1, _room)) + _tail;
 }
 
 /// Start a new run: a fresh ledger, the clock at zero, and the slice's first map. The save file is not touched; it is
@@ -259,15 +387,20 @@ function pp_save_new_game() {
 /// _purpose names the point for the player's sake (a save row's id is a label, not a row in a table), and _silent
 /// marks the entry autosave, whose panel never appears. A scene plays over the overworld, so the mode check alone
 /// does not keep a save out of one; pp_save_screen_free is the check that does, and the refusal is printed by name.
-function pp_save_write(_purpose, _silent) {
+function pp_save_write(_purpose, _silent, _from_scene = false) {
     var _s = global.pp.save;
     if (is_undefined(_s) || !is_struct(_s)) return false;
     if (pp_save_busy()) return false;
+    // The write belongs to the slot the run is played on.
+    _s.io_slot = _s.slot;
+    _s.present = _s.slot_present[_s.slot - 1];
     if (pp_app_mode() != PPMode.overworld) {
         show_debug_message("PP: save refused, the game is not on a map");
         return false;
     }
-    if (!pp_save_screen_free()) {
+    // PARTY lane: the spare scene hands over to the credits with a story flag just set; _from_scene lets that one
+    // call write it, so Continue after the title brings the recruit back.
+    if (!_from_scene && !pp_save_screen_free()) {
         show_debug_message("PP: save refused, a scene or a dialogue is running");
         return false;
     }
@@ -300,6 +433,7 @@ function pp_save_write(_purpose, _silent) {
     _s.note = "";
     _s.panel = 0;
     _s.silent = (_silent == true);
+    _s.pending_doc = _snapshot;
 
     // Rotate the file only when this session read it as a good save. A corrupt file is never copied over the last
     // good backup, which is the one property spec 11 rule 2 exists for.
@@ -350,11 +484,13 @@ function pp_save_start_write() {
 /// file_exists check cannot see the slot this module writes (measured 2026-10-20: file_exists("pp_save_01.json")
 /// was false while file_exists("default/pp_save_01.json") was true, and the slot lived in the latter). The async
 /// load's own "status" is the honest existence test, which is also what the manual describes.
-function pp_save_read(_from) {
+function pp_save_read(_from, _slot = -1) {
     var _s = global.pp.save;
     if (is_undefined(_s) || !is_struct(_s)) return false;
     if (pp_save_busy()) return false;
     pp_save_free();
+    _s.io_slot = (_slot >= 1 && _slot <= PP_SAVE_SLOTS) ? _slot : _s.slot;
+    _s.data = undefined;
     _s.source = "main";
     _s.purpose = _from;
     _s.error = "";
@@ -505,6 +641,10 @@ function pp_save_async_event() {
             if (_ok) {
                 _s.state = PPSaveState.saved;
                 _s.present = true;
+                _s.slot_present[_s.io_slot - 1] = true;
+                // What was just written is what the slot holds now, so the picker shows it without a re-read.
+                _s.cache[_s.io_slot - 1] = { state: PPSaveState.ready, data: _s.pending_doc, error: "", note: "" };
+                _s.pending_doc = undefined;
                 return true;
             }
             pp_save_fail("the save could not be written");
@@ -519,6 +659,7 @@ function pp_save_async_event() {
                 }
                 _s.state = PPSaveState.ready;
                 _s.present = true;
+                _s.slot_present[_s.io_slot - 1] = true;
                 _s.request = -1;
                 _s.panel = 0;
                 return true;
@@ -534,6 +675,7 @@ function pp_save_async_event() {
                 _s.state = PPSaveState.ready;
                 // The main file is the damaged one here, so present stays false: the next write must not rotate that
                 // file over the backup that just proved itself.
+                _s.slot_present[_s.io_slot - 1] = false;
                 _s.request = -1;
                 _s.panel = 0;
                 _s.note = "the save was damaged, so the backup was loaded";
@@ -1046,6 +1188,8 @@ function pp_save_panel_step() {
     var _s = global.pp.save;
     if (is_undefined(_s)) return false;
     if (_s.panel < 100000) _s.panel += 1;
+    // A title scan moves to its next slot (or finishes) on the step after an event put the state at an end.
+    pp_save_scan_after();
     return true;
 }
 
