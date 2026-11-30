@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "88e0fe30b0520a06d67dba76ee57b0c48fbf631a9a540a9c2eb0ff01718502d6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1cc17e196a75f0f7:1029 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. 'I grant two minutes grace'\n2. 'I logged it. Fair enough.'\n3. 'I like tidy parking spots'\n4. 'I walk alone each quay day'\n5. 'I patrol while gulls mock'\n6. 'My tablet stays cold now'\n7. 'I checked the bays at dawn'\n8. 'I note rain, then move on'\n9. 'I chalk tyres, no hard feel'\n10. 'I will still be fair here'\n11. 'Point that tone. I log it.'\n12. 'I timed you. Grace holds'\n13. 'I saw that chalk trick'\n14. 'Clever boots. I admire it'\n15. 'I clock hacks. Nice try'\n16. grace, gulls, tea, sunshine\n17. loneliness, mocking, rain, silence\n18. A quiet friend on quay\n19. Being unseen by other people\n20. Calm, exact, wry, fair, notes small quay habits\n21. Two minutes grace\n22. Lonely quay job",
+    "usage": {
+      "completion_tokens": 2858,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2631
+      },
+      "prompt_tokens": 268,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3126
+    }
+  }
+}

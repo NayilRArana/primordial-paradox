@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8d438a263ba6f1e873ff6fa2334ba0224ef0805175087b880cec082d53b812e0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:23:01Z",
+  "request": {
+    "image_bytes": 7144,
+    "image_sha256": "ee94990d6d5f358e28e26af7ee14f02a5b6306c59fc615bf455ae12dc7edc034",
+    "model": "muse-ember-1.0",
+    "prompt": "Left three images are the style references (Percy, Konrad, Zander). The fourth image on the right is the candidate Morgan, a Royal Navy Captain, 48x48 pixels shown at 6x. Score the candidate only. Reply with JSON only: {\"beard_visible\":0-10,\"cap_readable\":0-10,\"face_contrast\":0-10,\"style_match\":0-10,\"fixes\":\"concrete fixes\"}."
+  },
+  "response": {
+    "text": "{\"beard_visible\":4,\"cap_readable\":4,\"face_contrast\":5,\"style_match\":5,\"fixes\":\"Add a 2-3px dark brown/grey beard block along jaw and chin, not just grey dither on neck; add solid black horizontal cap brim/visor line across forehead to separate cap from hair; darken eye/nose pixels and add 1px dark outline between pale face and pale hair; replace scattered grey/black dither with larger clean clustered blocks matching Percy/Konrad/Zander palette; make cap crown solid dark with white highlight stripe so it reads as Royal Navy peaked cap at 48px\"}",
+    "usage": {
+      "completion_tokens": 325,
+      "completion_tokens_details": {
+        "reasoning_tokens": 185
+      },
+      "prompt_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 847
+    }
+  }
+}

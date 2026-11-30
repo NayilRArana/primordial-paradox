@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "62826cbebe447856c320fb281573f89aca25ae1424fb21d0663ef5a40bceb3f3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:21:50Z",
+  "request": {
+    "image_bytes": 847,
+    "image_sha256": "407b5af2118db3f5818ac78aa6aa66736031634de0c29fd25de419bfafd8ab3e",
+    "model": "muse-ember-1.0",
+    "prompt": "This is a 4 frame 16x16 NES sprite sheet of a glowing crystal star save point, 8x zoom. Critique in 5 short numbered points: does it read as a star or crystal, is it too small, is the animation visible, what to fix."
+  },
+  "response": {
+    "text": "1.  **Reads as crystal/diamond, not star:** The fat, rounded 4-pointed blob silhouette is identical to a gem - a star needs longer, sharper, concave points.\n2.  **Too small for a save point:** At ~8-10px in a 16x16 cell there's too much empty padding and no room for glow/outer sparkle to sell it at 1x NES scale.\n3.  **Animation is barely visible:** Only 1-2 white pixels orbit, and the black outline + core never change - at speed it will look like a static blue diamond with flicker.\n4.  **Fix the silhouette:** Stretch the vertical/horizontal tips by 1-2px, pinch the waist, add white specular in the core - keep the cyan fill, lose the flat diamond.\n5.  **Fix the animation:** Make the sparkle 2-3px, pulse the core size/brightness per frame, and make a sparkle loop around a tip - not just slide around the edge.",
+    "usage": {
+      "completion_tokens": 360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 136
+      },
+      "prompt_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 523
+    }
+  }
+}

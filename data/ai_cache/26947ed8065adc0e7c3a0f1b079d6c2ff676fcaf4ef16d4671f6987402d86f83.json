@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "26947ed8065adc0e7c3a0f1b079d6c2ff676fcaf4ef16d4671f6987402d86f83",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:18Z",
+  "request": {
+    "image_bytes": 24797,
+    "image_sha256": "6163b3ca79a394b43fa7a7236331970ef8f3ae990e199bfd912729aca996666a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:8a141ed586f56032:1294 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_L1_sky.png\",\"technical\":7,\"readability\":4,\"style\":6,\"character\":null,\"rec\":\"Replace the abrupt flat blue bands and random speckles with a muted dusk palette using only the approved dither patterns for the horizon transition and add soft distant cloud silhouettes in a single darker tone so the sky reads as atmosphere rather than a cartoon backdrop\"},{\"file\":\"title_L1_sky_fade1.png\",\"technical\":7,\"readability\":3,\"style\":5,\"character\":null,\"rec\":\"Shade the upper sky toward deep indigo while keeping a faint warm glow at the horizon using palette steps only and remove the solid black lower band so the fade reads as twilight deepening instead of a hard cut to darkness\"},{\"file\":\"title_L1_sky_fade2.png\",\"technical\":9,\"readability\":1,\"style\":2,\"character\":null,\"rec\":\"Restore a faint navy to near black dusk gradient with sparse single pixel stars placed in small clusters so this step is visibly darker than fade1 but still an actual sky and not a blank black layer\"},{\"file\":\"title_L1_sky_fade3.png\",\"technical\":9,\"readability\":1,\"style\":2,\"character\":null,\"rec\":\"Add a distinct intermediate nightfall step between fade2 and fade4 by holding a very dark blue upper sky and a barely visible horizon dither while keeping the total palette unchanged\"},{\"file\":\"title_L1_sky_fade4.png\",\"technical\":9,\"readability\":1,\"style\":2,\"character\":null,\"rec\":\"Keep only a near black sky with a few dim stars and a trace of horizon glow so the final fade still suggests a real night sky over London instead of disappearing completely\"},{\"file\":\"title_L1_sky_flash.png\",\"technical\":6,\"readability\":2,\"style\":4,\"character\":null,\"rec\":\"Replace the flat grey wash with a white palette dither overlay that preserves the original sky bands and horizon line and limit the yellow and white speckles to clustered lightning lit cloud edges for a more photographic flash effect\"}]",
+    "usage": {
+      "completion_tokens": 1239,
+      "completion_tokens_details": {
+        "reasoning_tokens": 798
+      },
+      "prompt_tokens": 1520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2759
+    }
+  }
+}

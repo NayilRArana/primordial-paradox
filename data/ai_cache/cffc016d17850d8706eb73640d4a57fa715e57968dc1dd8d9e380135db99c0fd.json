@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cffc016d17850d8706eb73640d4a57fa715e57968dc1dd8d9e380135db99c0fd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e5d3bcbcdba77027:1506 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Greggs queue veteran.\n2. * Wants a sausage roll.\n3. * Fears cold chips.\n4. * You ask about lunch.\n5. * He knows pastry stock.\n6. * He likes warm rolls.\n7. * You win somehow.\n8. * He drops his change.\n9. * You spare him.\n10. * He smiles in relief.\n11. * He shares his seat.\n12. * He eyes you warily.\n13. * He holds roll tight.\n14. * His queue moves away.\n15. * He looks quite scared.\n16. * He clutches his bag.\n17. * He backs toward door.\n18. * He wants to flee now.\n19. * He grips his coat.\n20. * He shouts for staff.\n21. * You ask, warily.\n22. * He gives short reply.\n23. * He guards his snack.\n24. * You ask, softly.\n25. * He trembles a bit.\n26. * He hides his chips.\n27. * You ask, trembling.\n28. * He looks for exit.\n29. * He says not today.\n30. WARM CHIPS BEST FRIEND\n31. PLEASANT MORNING MATE\n32. HAVE A NIBBLE THEN\n33. THEY DO VEGAN ONES\n34. I SEE. OK THEN\n35. FINE. FINE. FINE\n36. NOT MY ROLL MATE\n37. BACK OFF PLEASE\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. hi friend thanks for waiting\n43. hey friend thanks for the chat",
+    "usage": {
+      "completion_tokens": 1059,
+      "completion_tokens_details": {
+        "reasoning_tokens": 685
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1469
+    }
+  }
+}

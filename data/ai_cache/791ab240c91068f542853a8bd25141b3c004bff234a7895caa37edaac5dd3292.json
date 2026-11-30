@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "791ab240c91068f542853a8bd25141b3c004bff234a7895caa37edaac5dd3292",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:23Z",
+  "request": {
+    "image_bytes": 3698,
+    "image_sha256": "4234449d06019377cd36b98a579921123dee21399bcd8d21387e5a0c1df45237",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a2564dbe044acd23:1255 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"spr_pp_portrait_zander.png\", \"technical\": 6, \"readability\": 7, \"style\": 6, \"character\": 3, \"rec\": \"Recolour hair from white to pale blond with darker blond shadow clusters and add small black earbuds with a single pixel cable line plus change jacket grey to flat light blue with a darker blue collar shadow for grounded volume.\"}]",
+    "usage": {
+      "completion_tokens": 834,
+      "completion_tokens_details": {
+        "reasoning_tokens": 739
+      },
+      "prompt_tokens": 437,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1271
+    }
+  }
+}

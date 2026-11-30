@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4e65bbba584111039186d73f6b7e5307ee935d5525bcc2fc4dc9d68cb9575724",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:22:28Z",
+  "request": {
+    "image_bytes": 92394,
+    "image_sha256": "422990616ef022ceb2126a764891aba208034309c6f3902f43ea33e608299228",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7b79bf9d4987c568:771 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"stocky_navy_lieutenant\":4,\"trident_readable\":7,\"proportions\":4,\"palette_roles\":3,\"sea_aura\":2,\"ff_quality\":3},\"fixes\":[\"Head rows 1-8: replace solid beard rectangle with 1px skin chin/mouth row in middle, 2px ginger-brown side hair at columns left/right of cap, navy cap brim row under badge; current tile has 4+ colours and masked portrait identity\",\"Body rows 9-20: add gold rank stripes as 2 horizontal 1px rows on both sleeves, keep white shirt as 3px V only and dark tie as 1px navy column centre; merge tie into jacket colour to free a palette slot\",\"Palette: enforce exactly 5 per frame - navy, gold, skin, ginger-brown, sea-teal - recolour boots from red slab to ginger-brown merged with beard, remove white/light-blue confetti colours that break 3-per-8x8-tile limit\",\"Sea aura: delete scattered dots across whole black field, replace with two compact teal spray clusters - left of trident hand and bottom-right behind legs - 3-4px curls only, no dots in head/negative space\",\"Trident/hand rows 6-20: move shaft 1px right so it passes through centre of fist block, add 1px gold overlap over fist row, keep 3 prongs 2px wide with 1px gaps; currently shaft is offset and hand reads as detached skin block\",\"Hit frame: stop global brightness remap that turns face white/beard orange/blue jacket to sky-blue; use hand-tuned hit palette swapping only skin->light skin and navy->mid navy, keep gold and teal unchanged, and remove oversized red boot slabs by shortening legs 2px and adding 1px navy trouser gap between jacket hem and boots\"]}",
+    "usage": {
+      "completion_tokens": 1284,
+      "completion_tokens_details": {
+        "reasoning_tokens": 881
+      },
+      "prompt_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1985
+    }
+  }
+}

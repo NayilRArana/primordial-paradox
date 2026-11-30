@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4016982be05acfbad3068753a5a575cedd96a081311c9288c2d6a1bc950ff453",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fce77f7109ffbd87:702 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"You can. You won't.\", \"Not in my hall, ever.\"]",
+    "usage": {
+      "completion_tokens": 1170,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1145
+      },
+      "prompt_tokens": 167,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1337
+    }
+  }
+}

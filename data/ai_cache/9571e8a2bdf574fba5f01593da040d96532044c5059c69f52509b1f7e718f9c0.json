@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9571e8a2bdf574fba5f01593da040d96532044c5059c69f52509b1f7e718f9c0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ab55e6aed76a16f1:1503 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A hen do groups up.\n2. * They want loud fun.\n3. * They fear chip loss.\n4. * You nod at sashes.\n5. * Bride blushes bright.\n6. * Glitter sticks to air.\n7. * You flick one wing.\n8. * She drops her cup.\n9. * You spare the lot.\n10. * They cheer too loud.\n11. * Bride laughs loud.\n12. * Wary eyes track you.\n13. * They keep chip bags.\n14. * They fear loud jokes.\n15. * Frightened hands shake.\n16. * They hug chip bags.\n17. * They fear quick wings.\n18. * They want the bus.\n19. * They cling to sashes.\n20. * One L plate rattles.\n21. * You speak. They pause.\n22. * Talk stays low.\n23. * They answer with care.\n24. * You speak. They tremble.\n25. * Words come in whispers.\n26. * They share just crumbs.\n27. * You speak. They shake.\n28. * Talk is tiny and quick.\n29. * They stare at the door.\n30. GULL LOOKS PLEASED\n31. BRIDE SMILES WIDE\n32. GULL NUDGES A CHIP\n33. BRIDE COUNTS SASHES\n34. GULL STARES FLAT\n35. BRIDE SIPS TEA\n36. GULL SQUAWKS LOUD\n37. BRIDE HIDES GLITTER\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. hi friend thanks for glitter\n43. dear friend please keep smiling",
+    "usage": {
+      "completion_tokens": 1455,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1072
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1867
+    }
+  }
+}

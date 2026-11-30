@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b8db367ba67c819a3d1e76734eb1b3f6c44b6aa6816f9ef6b5e4b9618f1c2c31",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:39:50Z",
+  "request": {
+    "image_bytes": 13226,
+    "image_sha256": "798e926b7b4279c914748d1b15f9bce2a31b312403a4a754cc062a7cc0d1f6f1",
+    "model": "muse-ember-1.0",
+    "prompt": "Enlarged crops: top-left the west vehicle entrance (hedge opening, swing gate with red and white bars, permit sign, kerb), bottom the lowered kerb with yellow tactile paving between two bollards. Does each object read clearly at NES scale? Give flaws and fixes in under 120 words."
+  },
+  "response": {
+    "text": "**No - ambiguous at NES scale.**\n\n**West entrance (left):** Hedge opening reads. Swing gate reads as a striped pole between two black squares, not a vehicle barrier: it's vertical, orange not red/white, no hinge arc, width, or swing direction. Permit sign (top, duplicated bottom-right) is too small - yellow/black lines don't read as text/ permit, post merges with paving.\n\n**Lowered kerb (bottom centre):** Yellow tactile reads, but too large, uniform, and isolated. No dropped kerb/slope, kerb line, or road ramp visible. Flanking bollards read as small floor markers, not bollards: white/black/yellow, flat top-down, set well away from tactile edges, their yellow bands confuse with tactile.\n\n**Fixes:** Gate: horizontal, 2-3 tiles, red/white, clear hinge pivot, slightly ajar. Sign: 2x larger, white face, bold yellow header, black border, legible post. Kerb: narrow tactile strip aligned to a grey dropped-kerb ramp cutting the kerb. Bollards: larger, dark, shaded 3D tops, placed immediately either side of tactile.",
+    "usage": {
+      "completion_tokens": 570,
+      "completion_tokens_details": {
+        "reasoning_tokens": 315
+      },
+      "prompt_tokens": 1333,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1903
+    }
+  }
+}

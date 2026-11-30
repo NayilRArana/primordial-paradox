@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "af7740b08be8df7824126e62a1ae96c0fb24b9eb353eb5290ef899ce509e7cf4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:17:10Z",
+  "request": {
+    "image_bytes": 14937,
+    "image_sha256": "ef2203c66ee2797bd320e52eb1a5395400d284f9ca91b4cf94a87d677ac3cebf",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cb6367e69a198f19:1248 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_title_sign.png\",\"technical\":8,\"readability\":7,\"style\":8,\"character\":null,\"rec\":\"Desaturate the green toward real UK motorway green and add small chipped paint wear along the white border using single pixel gaps, plus tighten letter spacing to match real sign proportions.\"},{\"file\":\"spr_title_sign_fade1.png\",\"technical\":8,\"readability\":6,\"style\":8,\"character\":null,\"rec\":\"Lift the text grey one shade brighter so small numerals stay readable at 256x240, and add a faint reflective sheen across the top border pixels only.\"},{\"file\":\"spr_title_sign_fade2.png\",\"technical\":7,\"readability\":4,\"style\":8,\"character\":null,\"rec\":\"Hold the sign outline at dark grey instead of black and keep town names at mid grey to preserve silhouette, plus add two pixel dither texture to the green to suggest weathered paint.\"},{\"file\":\"spr_title_sign_fade3.png\",\"technical\":3,\"readability\":1,\"style\":3,\"character\":null,\"rec\":\"Stop the fade before the sign becomes solid black by restoring text and border in very dark grey, and add subtle dither variation across the panel to suggest a dim lit sign rather than an empty rectangle.\"},{\"file\":\"spr_title_sign_fade4.png\",\"technical\":3,\"readability\":1,\"style\":3,\"character\":null,\"rec\":\"Restore a faint sign silhouette in dark grey so the fade step still reads as a sign, and use the proposed flash frame timing instead of a second identical black frame.\"},{\"file\":\"spr_title_sign_flash.png\",\"technical\":8,\"readability\":7,\"style\":8,\"character\":null,\"rec\":\"Replace pure white flash text with pale yellow white to suggest headlight glare and add sparse dither speckles on the green field only, keeping town names in the authentic lighter tone.\"}]",
+    "usage": {
+      "completion_tokens": 1288,
+      "completion_tokens_details": {
+        "reasoning_tokens": 887
+      },
+      "prompt_tokens": 455,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1743
+    }
+  }
+}

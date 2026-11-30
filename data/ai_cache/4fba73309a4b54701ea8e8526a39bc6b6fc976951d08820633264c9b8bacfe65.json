@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "4fba73309a4b54701ea8e8526a39bc6b6fc976951d08820633264c9b8bacfe65",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:32Z",
+  "request": {
+    "image_bytes": 16412,
+    "image_sha256": "91ce0f8e8cb16c3166654a015638c1530d53e6399619f80e7ee30eb9b1481472",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:64838837b0de22d1:1312 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_L4_fields.png\",\"technical\":4,\"readability\":3,\"style\":5,\"character\":null,\"rec\":\"Replace the flat solid foreground band and uniform tree silhouettes with irregular hedge rows and distant rooflines built from varied 1px windows and the two permitted dither patterns so the fields read as lived in land at dusk\"},{\"file\":\"title_L4_fields_fade1.png\",\"technical\":2,\"readability\":1,\"style\":2,\"character\":null,\"rec\":\"Restore a visible dusk silhouette in this dimming step so the fade reads as darkening not as an empty frame, keeping hard outlines and using the darkest palette greens instead of solid black\"},{\"file\":\"title_L4_fields_fade2.png\",\"technical\":2,\"readability\":1,\"style\":2,\"character\":null,\"rec\":\"Differentiate this step from fade1 with a second readable palette level that still shows rooftops and treelines, avoiding a fully black frame before the final fade\"},{\"file\":\"title_L4_fields_fade3.png\",\"technical\":1,\"readability\":1,\"style\":1,\"character\":null,\"rec\":\"Keep faint but legible building and field shapes using only the darkest legal colours and outline pixels, rather than a blank black strip identical to the other fades\"},{\"file\":\"title_L4_fields_fade4.png\",\"technical\":1,\"readability\":1,\"style\":1,\"character\":null,\"rec\":\"Reserve near black for the final step only and add back a very low contrast horizon line so the endpoint is intentional while earlier steps remain a smooth sequence\"},{\"file\":\"title_L4_fields_flash.png\",\"technical\":3,\"readability\":2,\"style\":3,\"character\":null,\"rec\":\"Replace the full inversion and dense checker moire with a bright palette swap that preserves the original roof and tree shapes and limits dithering to sky and field texture for a realistic flash\"}]",
+    "usage": {
+      "completion_tokens": 1273,
+      "completion_tokens_details": {
+        "reasoning_tokens": 871
+      },
+      "prompt_tokens": 659,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1932
+    }
+  }
+}

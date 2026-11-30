@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "45cad031f1ec71c3708c87f04249e05d799f8caaa364c37c96ef4563cc2d91dd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:79216287bc915452:940 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. My soup keeps me warm.\n2. One minute, perfect bread.\n3. Tea time, ladder stays.\n4. Deadline? I measure first.\n5. My level is never wrong.\n6. One minute, then I descend.\n7. Wall is straight today.\n8. Mind the plank, friend.\n9. Weather suits fine work.\n10. Steady hands, please now.\n11. No shouting at ladders.\n12. Rude gets no discount.\n13. Clever trick? Nice try.\n14. I saw that shimmy.\n15. Spirit says try again.\n16. soup, bread, tea, rain\n17. deadline, rush, crooked, hurry\n18. One quiet perfect wall\n19. Falling from high ladders\n20. Calm hands measure twice cut once ever\n21. Warm soup breaks\n22. Hurried crooked deadlines",
+    "usage": {
+      "completion_tokens": 420,
+      "completion_tokens_details": {
+        "reasoning_tokens": 232
+      },
+      "prompt_tokens": 246,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 666
+    }
+  }
+}

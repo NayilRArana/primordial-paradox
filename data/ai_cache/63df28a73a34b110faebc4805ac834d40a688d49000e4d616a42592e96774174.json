@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "63df28a73a34b110faebc4805ac834d40a688d49000e4d616a42592e96774174",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a0fb66bdea1c9527:1518 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Saints fan with flask.\n2. * Wants chips and quiet.\n3. * Fears rain and losing.\n4. * You ask for a chip.\n5. * He sighs at your boots.\n6. * He offers the flask.\n7. * Your loaf swats his pie.\n8. * Chips scatter in wind.\n9. * You lift your hands up.\n10. * He nods with relief.\n11. * He keeps his scarf tight.\n12. * He steps back wary.\n13. * He guards his thermos.\n14. * He counts your visits.\n15. * He hides behind rail.\n16. * He clutches his scarf.\n17. * He edges to the gate.\n18. * He begs to go home.\n19. * He drops his programme.\n20. * He wants out now.\n21. * You speak soft and slow.\n22. * He stares at your loaf.\n23. * He keeps his flask shut.\n24. * You hum a home tune.\n25. * He shivers near fence.\n26. * He checks the gate.\n27. * You plead please calm.\n28. * He stumbles to bus.\n29. * He still clutches scarf.\n30. CHIPS AND TEA TASTE GREAT\n31. YOU ARE KIND TO US\n32. ONE CHIP WILL DO FINE\n33. SAVE SOME FOR GULLS\n34. STEADY ON THERE MATE\n35. LINE UP NEATLY NOW\n36. WE WERE ROBBED AGAIN\n37. PUT THE LOAF DOWN\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend take my chips\n43. dear friend please take tea",
+    "usage": {
+      "completion_tokens": 1059,
+      "completion_tokens_details": {
+        "reasoning_tokens": 663
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1474
+    }
+  }
+}

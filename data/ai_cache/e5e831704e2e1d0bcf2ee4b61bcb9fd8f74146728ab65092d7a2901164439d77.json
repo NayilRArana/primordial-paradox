@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e5e831704e2e1d0bcf2ee4b61bcb9fd8f74146728ab65092d7a2901164439d77",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T21:21:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e9a24160f2b25931:8128 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "- **Do not make sense:**\n  - `ship_log_open`: signing a log stating no cargo, then closing\u2014what is signed/why?\n  - `navy_epilogue_spare`: hatch stays open but he writes your name down\u2014where/for what?\n  - `percy_epilogue_kill`: dead Percy speaks: \u201cThe veil thins tonight.\u201d\n  - `c_quay_tuesday`: Konrad \u201cTuesday. Figures.\u201d\u2014no antecedent except unrelated `c_urien_plea` lift.\n  - `c_quay_look`/`c_quay_alone`: \u201cLook at me\u201d for a lift-stairs scene, then instantly missing.\n  - `quay_dock_office`: last line, ink long dry, pen nearly dry, tea ring\u2014pick one gag.\n  - `quay_morgan_pre`: clipboard bone-dry in sideways rain, unexplained.\n\n- **Continuity / who knows what:**\n  - `percy_interrupt_line`/`quay_percy_flicker`: identical \u201cWho said my name?\u201d\u2014Zander never says it in either scene.\n  - `quay_morgan_after_spare`/`quay_morgan_thanks`: Morgan knows \u201cPercy\u2019s worse/still up there\u201d while possessed, and who Zander is.\n  - `percy_lore_stop`/`percy_entry`: Percy demands name/business before Zander speaks.\n  - `ship_aboard`/`quay_dock_office_pass`/`ship_rail_note`: pass, list, cameras, pink slip, berth 9/deck 2 never reconciled; sailor guards hatch then admits multiple routes.\n  - `c_urien_one_bag`: \u201cher things\u201d misdirects\u2014whose/her never explained. `s1_room_lines_1` desk under window vs `s1_room_lines_2` faces wall\u2014Konrad moved it off-page.\n\n- **Repeated jokes/lines:**\n  - \u201cSTATE YOUR NAME/NAME ME, OR DROWN/SAY IT\u201d \u2014 `quay_morgan_pre`, `percy_entry`, `talk_percy_phase3`\n  - \u201cAsk about the Veil\u201d \u2014 `talk_percy`, `talk_percy_phase2`\n  - \u201cTrident falls first. Percy follows\u2026sea flat/glass\u201d \u2014 `percy_win_kill`, `quay_percy_win_kill`, `quay_percy_after_kill`\n  - \u201cHatch is open\u201d \u2014 `navy_win_kill`, `navy_win_spare`, `navy_epilogue_kill`, `navy_epilogue_spare`\n  - Cap/clipboard/pen-dry \u2014 `quay_morgan_pre`, `quay_morgan_win_kill`, `quay_morgan_after_kill`, `quay_dock_office`\n\n- **Voices not human:**\n  - `percy_*`: all-caps military barking every phase, even freed in `percy_win_spare`/`quay_percy_win_spare`\u2014no 23-year-old register.\n  - `morgan`: \u201cSTATE YOUR NAME/NO ONE PASSES\u201d identical robotic command voice, not a possessed captain.\n  - `konrad`: `s1_courtyard_lines_2` narrator announces he never raises voice instead of showing it.\n  - `clerk`/`sailor`: `quay_dock_office_pass`\u2014two staff complete each other\u2019s sentences in alternating quips.",
+    "usage": {
+      "completion_tokens": 954,
+      "completion_tokens_details": {
+        "reasoning_tokens": 214
+      },
+      "prompt_tokens": 2365,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3319
+    }
+  }
+}

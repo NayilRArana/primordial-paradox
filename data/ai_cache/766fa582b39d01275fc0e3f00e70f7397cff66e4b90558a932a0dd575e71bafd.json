@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "766fa582b39d01275fc0e3f00e70f7397cff66e4b90558a932a0dd575e71bafd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T07:01:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e260f7706a8a9b58:5112 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**Heals with self inflicts**\n\n* **Spiced Rum:** Keep. 8 HP for 7g saves 1g versus Cornish Pasty but Tipsy speed loss blocks strict dominance.\n* **Cheap Lager:** Change price to 3g. At 4g it is strictly worse than Chip Butty, which heals 6 HP with no drawback.\n* **Navy Grog:** Change also_duration_turns to 1. Hungover 2 turns costs 4 HP, leaving net 10 HP for 11g, worse than Pasty.\n* **Energy Drink:** Change price to 13g. 6 WILL for 9g is triple Irn Bru value, and WILL overheal at max 10 makes it riskier than it looks.\n* **Cough Syrup:** Change heal to 12. At heal 6 and 8g it is strictly worse than Chip Butty, and High command swapping is far too punishing for that price.\n* **Mystery Pill:** Change also_duration_turns to 1. High for 3 turns at 10g is strictly worse than Pasty, which is cheaper with no drawback.\n* **Kebab Wrap:** Change price to 6g. At 9g it is strictly worse than Pasty, even though Hungover 1 turn only costs 2 HP.\n\n**Enemy inflicts and attacks**\n\n* **Farmhouse Scrumpy:** Change price to 7g. Warm Lager already gives Tipsy 3 turns for 6g, so 4 turns for 9g is poor value.\n* **Sea Shanty CD:** Change price to 10g. It is currently strictly better than Lynx Africa, same Charm 2 turns but 1g cheaper.\n* **Pickled Egg:** Keep. Hungover 3 turns for 4g is fairly priced versus Cold Kebab at 5 turns for 5g.\n* **Pint Glass:** Change price to 13g. It is currently strictly better than Bear Spray, dealing 9 damage instead of 8 for 1g less with same Blind.\n* **Flaming Shot:** Keep. 12 damage for 10g is fair, and Tipsy 1 turn is a weak drawback but acceptable for the damage.\n\n**Cures**\n\n* **Black Coffee:** Keep. Curing Tipsy for 3g matches Builders Tea pricing and is balanced by Tipsy being a mild status.\n* **Cold Flannel:** Keep. Curing High for 4g is strong since High is the most disruptive status, but High cures need to stay accessible.",
+    "usage": {
+      "completion_tokens": 1543,
+      "completion_tokens_details": {
+        "reasoning_tokens": 999
+      },
+      "prompt_tokens": 1717,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3260
+    }
+  }
+}

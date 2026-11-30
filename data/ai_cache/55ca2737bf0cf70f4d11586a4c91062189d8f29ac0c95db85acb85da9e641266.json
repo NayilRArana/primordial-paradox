@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "55ca2737bf0cf70f4d11586a4c91062189d8f29ac0c95db85acb85da9e641266",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:46Z",
+  "request": {
+    "image_bytes": 15900,
+    "image_sha256": "eab9e2bf8771050086d451389d5f27cc519b9903015c2d40b546236230b8ed4c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:06a7b2a6fcb4bbae:1288 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_L7_fg.png\",\"technical\":9,\"readability\":4,\"style\":9,\"character\":null,\"rec\":\"Replace the four identical grass tufts with irregular clumps varied in height and width and add a thin horizontal fence rail between posts so the strip reads as a real verge instead of a repeating pattern\"},{\"file\":\"title_L7_fg_fade1.png\",\"technical\":9,\"readability\":4,\"style\":9,\"character\":null,\"rec\":\"Vary tuft spacing more randomly and add small stone pixels on the ground line to break the neat baseline and keep the darker fade tone within the palette limit\"},{\"file\":\"title_L7_fg_fade2.png\",\"technical\":8,\"readability\":3,\"style\":9,\"character\":null,\"rec\":\"Make one or two tufts taller and asymmetrical and give each post a slightly different lamp head shape to suggest real street furniture while keeping a single silhouette colour\"},{\"file\":\"title_L7_fg_fade3.png\",\"technical\":8,\"readability\":3,\"style\":8,\"character\":null,\"rec\":\"Break up the perfectly straight ground line with low weed clusters and tiny pavement cracks in the same colour and increase variation between the repeated post silhouettes\"},{\"file\":\"title_L7_fg_fade4.png\",\"technical\":8,\"readability\":3,\"style\":8,\"character\":null,\"rec\":\"Add sparse fallen leaves as single pixel clusters and uneven grass heights so the foreground feels like an unkempt real roadside rather than a tidy cartoon border\"},{\"file\":\"title_L7_fg_flash.png\",\"technical\":8,\"readability\":5,\"style\":7,\"character\":null,\"rec\":\"Keep the white flash but carve a small dark lamp head shape on each post and add irregular grass clumps so the flash reads as a bright silhouette of real objects not a plain white stripe\"}]",
+    "usage": {
+      "completion_tokens": 1374,
+      "completion_tokens_details": {
+        "reasoning_tokens": 986
+      },
+      "prompt_tokens": 621,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1995
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0e0d5293726301c9093c2a6ccffda3506c98d0516fd00f72d572da0c4183ec55",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:51:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:04648cc3e297c35e:724 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Herbal joke cigarette. Smells faintly of soup.\n2. * Slow. Snacks ace.\n3. * Mildly hilarious.\n4. Snacked",
+    "usage": {
+      "completion_tokens": 1730,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1687
+      },
+      "prompt_tokens": 182,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1912
+    }
+  }
+}

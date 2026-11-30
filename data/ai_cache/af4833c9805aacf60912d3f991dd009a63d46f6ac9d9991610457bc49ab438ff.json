@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "af4833c9805aacf60912d3f991dd009a63d46f6ac9d9991610457bc49ab438ff",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:82aedc081916dca7:1492 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A Spoon regular at ten.\n2. * Wants one calm pint.\n3. * Fears a closed till.\n4. * You greet the regular.\n5. * The app stays open.\n6. * Chips stay warm.\n7. * You splash the pint.\n8. * The app resists.\n9. * You spare the regular.\n10. * The pint stays safe.\n11. * The app stays kind.\n12. * A few were hurt.\n13. * The regular is wary.\n14. * The app is watched.\n15. * Many were hurt.\n16. * The regular is scared.\n17. * The pint is guarded.\n18. * You are a menace.\n19. * The regular is terrified.\n20. * The reg wants to leave.\n21. * You speak very softly.\n22. * The regular says hello.\n23. * The app stays close.\n24. * You speak very softly.\n25. * The regular stays back.\n26. * The pint stays hidden.\n27. * You speak very softly.\n28. * The reg wants to leave.\n29. * The app stays shaking.\n30. CHEERS MATE YOU ARE KIND\n31. NICE ONE FRIEND TILL LATE\n32. GIVE US A NUDGE FRIEND\n33. ORDER MORE CHIPS PLEASE\n34. THE APP IS VERY SLOW\n35. THE PINT IS FLAT TODAY\n36. PUT THAT BACK RIGHT NOW\n37. DO NOT TOUCH THE TILL\n38. GULL YELLS OFF TOP\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend please top up pint\n43. good friend please keep calm",
+    "usage": {
+      "completion_tokens": 545,
+      "completion_tokens_details": {
+        "reasoning_tokens": 172
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 957
+    }
+  }
+}

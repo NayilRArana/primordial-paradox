@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ac760a590c9c3f980dbb63b773112527250661ccda10035e1d08d30892777512",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T09:00:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2dfbb2f38c348515:521 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "(a) **Stale/rolled-back flag:** spare \u2192 save \u2192 load pre-fight save leaves `percy_recruited` set without the spare, or vice-versa \u2014 test: spare Percy, save, load the pre-fight save and assert flag + roster match that save exactly.\n\n(b) **Duplicate/ghost actor:** a cutscene later forces the bridge Percy actor visible/movable after map-load skipped it, creating a second Percy alongside the party member \u2014 test: recruit Percy, leave/re-enter map, play that cutscene and assert exactly one visible Percy actor.\n\n(c) **Positional index drift:** filtering unrecruited/dead members shifts array positions, so turn-order indexing by slot picks the wrong actor or an empty slot (panel's 3 slots mask the offset) \u2014 test: run a battle with Percy unrecruited/dead and assert each turn-order entry resolves to the correct member, not `party[index]`.",
+    "usage": {
+      "completion_tokens": 447,
+      "completion_tokens_details": {
+        "reasoning_tokens": 246
+      },
+      "prompt_tokens": 126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 573
+    }
+  }
+}

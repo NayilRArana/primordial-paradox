@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "82e3bbb5820f1aa2a4ee6c25482a7feb66834a2292fe0cd72123ff85125a0e8c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6c490ac6fb817fab:1046 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Tea? My whole soul perks up!\n2. Photos! I take ten of gulls.\n3. Sun hat! My best travel pal.\n4. Two hours? I cannot run fast\n5. Battery low? My camera fades\n6. Sunburn? My hat blew to sea!\n7. I have two hours ashore now.\n8. My lanyard swings as I walk.\n9. Queen Mary looms past my hat\n10. Rude? I will sip tea anyway.\n11. Ouch! I heard that. My hat!\n12. Be kind! I want my ship tea.\n13. Clever! I will snap a photo.\n14. Nice trick! I tip my sun hat\n15. Wow! I will film that trick.\n16. tea, photos, gulls, sunshine\n17. hurry, battery, sunburn, queues\n18. Proper cup of tea\n19. Missing ship departure time\n20. Cheerful tourist speaks in short excited bursts always\n21. Tea and photos\n22. Short shore time",
+    "usage": {
+      "completion_tokens": 3220,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2992
+      },
+      "prompt_tokens": 271,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3491
+    }
+  }
+}

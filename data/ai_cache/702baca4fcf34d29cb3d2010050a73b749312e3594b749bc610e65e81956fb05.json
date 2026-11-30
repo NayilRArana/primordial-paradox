@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "702baca4fcf34d29cb3d2010050a73b749312e3594b749bc610e65e81956fb05",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:56:21Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:32d851ffcaaca269:5862 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "PEDESTRIANS\nped_busker: OK\nped_chip_shop: OK\nped_crane_op: OK\nped_cruise_tourist: OK\nped_cyclist: OK\nped_dog_walker: OK\nped_ferry: OK\nped_foreman: OK\nped_greggs: OK\nped_gull_thief: OK\nped_hen_do: OK\nped_ladder: OK\nped_landlord: OK\nped_mudlark: OK\nped_pompey_fan: OK\nped_saints_fan: OK\nped_solent_student: OK\nped_soton_student: OK\nped_sotonian: OK\nped_spoons: OK\nped_warden: OK\nped_wi_lady: OK\n\nITEMS\nFruity Disposable: Fix \u2014 remove vape reference, rename to a fruit sweet.\nWonky Roll Up: Fix \u2014 remove rolled/smoked drug reference, rename to a non-drug roll.\nSuspicious Roll: Fix \u2014 remove joke cigarette, rename to a non-drug herbal item.\nSnow Day Powder: Fix \u2014 remove white powder drug reference, rename to a fizzy drink sachet.\nTechnicolour Blotter: Fix \u2014 remove LSD blotter reference, rename to a non-hallucinogenic stamp.\nMystery Mushrooms: Fix \u2014 remove psilocybin implication, make clearly culinary mushrooms.\nTramp Juice Can: Fix \u2014 remove cheap-alcohol/intoxicant reference, rename to a soft drink.\nMint Pouch: Fix \u2014 remove cheek-storage drug use, rename to a regular mint tin.",
+    "usage": {
+      "completion_tokens": 1948,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1608
+      },
+      "prompt_tokens": 1646,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3594
+    }
+  }
+}

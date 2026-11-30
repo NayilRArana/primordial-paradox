@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5f0bd78e112240c60e70c23ec749ddebd08940a345c7b8c3a52769c74a9dccf3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:11740e4fd241a7e0:1502 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Sam digs in soft mud.\n2. * Sam wants a gold ring.\n3. * Sam fears deep water.\n4. * You greet Sam politely.\n5. * Sam shows sandy pockets.\n6. * You ask for a kind hint.\n7. * You find a ring pull.\n8. * Sam laughs, not at you.\n9. * You spare poor Sam.\n10. * Sam keeps his sandwich.\n11. * You share chips, warm.\n12. * Sam steps back warily.\n13. * Sam notes your face.\n14. * Sam grips his spade.\n15. * Sam hides behind a post.\n16. * Sam whispers to a gull.\n17. * Sam drops his lunch.\n18. * Sam wants to flee now.\n19. * Sam shouts for help.\n20. * Sam runs toward the pier.\n21. * Sam mutters, go away.\n22. * You try a soft hello.\n23. * Sam answers, wary.\n24. * Sam trembles badly.\n25. * You speak very softly.\n26. * Sam hides his ring pull.\n27. * Sam screams for the gull.\n28. * You raise both hands.\n29. * Sam begs you to leave.\n30. SQUAWK. ALMOST POLITE.\n31. NICE CHIPS. NICE FRIEND.\n32. THE GULL WATCHES HOPEFULLY\n33. IT HOPES FOR A CRUMB\n34. FLAT. VERY FLAT INDEED.\n35. IT BLINKS. UNIMPRESSED.\n36. SQUAWK. BACK OFF NOW.\n37. LEAVE MY CHIPS ALONE.\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend nice day to you\n43. please friend tell me a joke",
+    "usage": {
+      "completion_tokens": 1584,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1171
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1996
+    }
+  }
+}

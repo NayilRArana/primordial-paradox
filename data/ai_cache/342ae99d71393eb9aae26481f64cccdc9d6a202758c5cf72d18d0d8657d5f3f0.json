@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "342ae99d71393eb9aae26481f64cccdc9d6a202758c5cf72d18d0d8657d5f3f0",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:47Z",
+  "request": {
+    "image_bytes": 8583,
+    "image_sha256": "d0d8da9e8791e03fea777f5407cf310aa8f91a4ed9900c3c477f3770cfd9e08e",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6dc2fabc10d9991d:1174 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"bg_battle_quay_town.png\", \"technical\": 4, \"readability\": 5, \"style\": 3, \"character\": null, \"rec\": \"Replace the purple to pink sky gradient with two flat dithered bands using only NES palette colours and simplify the red and blue roofs to muted slate tiles with a darker ridge line. Add irregular shoreline clutter, bollards, crates and varied cobble shading in grey tones so the quay reads as worn stone rather than a flat grid.\"}]",
+    "usage": {
+      "completion_tokens": 760,
+      "completion_tokens_details": {
+        "reasoning_tokens": 643
+      },
+      "prompt_tokens": 545,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1305
+    }
+  }
+}

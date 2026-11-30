@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "99e6a52db023971531c976321736ee5fef8c86cbca7a03733b4391e2be9c8435",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2cd1a9619e649b1f:946 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I log chips with a smile\n2. I note gull cheers kindly\n3. I time tea breaks fairly\n4. I ignore soggy shoe stories\n5. I log wet ticket tales\n6. I mark rainy patrols calmly\n7. I walk the quay slowly\n8. I check my tablet hourly\n9. I count two minutes now\n10. I stay calm and fair\n11. I note rudeness calmly\n12. I keep my voice level\n13. I spot loop holes quickly\n14. I trace sneaky routes daily\n15. I read tablet clues well\n16. chips, gulls, tea, calm\n17. rain, lateness, complaints, mud\n18. Quiet quay and warm tea\n19. Lonely shifts without name\n20. Stoic fair exact tablet keeper of the quay\n21. Chips and gulls\n22. Rainy ticket complaints",
+    "usage": {
+      "completion_tokens": 903,
+      "completion_tokens_details": {
+        "reasoning_tokens": 702
+      },
+      "prompt_tokens": 250,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1153
+    }
+  }
+}

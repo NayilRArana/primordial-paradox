@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c95cead9c379d70e29f79db32e0a566c08fa6ce095399c1cff06716e87892d68",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:54Z",
+  "request": {
+    "image_bytes": 10117,
+    "image_sha256": "2195f7f770f2741b0326d5a96fe87a9f7a7a53f36bb330e5db2b3f2cdfb9e8f4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e2a7e0e02e206c7d:1202 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"ts_ship.png\", \"technical\": 7, \"readability\": 7, \"style\": 7, \"character\": null, \"rec\": \"Replace the flat bright yellow hazard stripes and saturated orange accents with muted desaturated tones and dithered wear, and add subtle two pattern dither shading on the metal panels to suggest brushed steel, rust and grime within the NES palette limits.\"}, {\"file\": \"wessex_court_tiles.png\", \"technical\": 6, \"readability\": 6, \"style\": 6, \"character\": null, \"rec\": \"Mute the oversaturated flat green and blue areas to natural weathered stone and foliage tones and add irregular dithered texture and edge variation to the trees, brickwork and pavement so forms read as aged materials rather than clean cartoony blocks.\"}]",
+    "usage": {
+      "completion_tokens": 876,
+      "completion_tokens_details": {
+        "reasoning_tokens": 691
+      },
+      "prompt_tokens": 478,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1354
+    }
+  }
+}

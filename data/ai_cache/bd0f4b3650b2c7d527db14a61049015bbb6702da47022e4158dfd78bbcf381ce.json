@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bd0f4b3650b2c7d527db14a61049015bbb6702da47022e4158dfd78bbcf381ce",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8e80c3ffe9bab742:1679 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * He guards quiz night.\n2. * He wants calm last call.\n3. * He fears darts in bowls.\n4. * You ask for a quiz hint.\n5. * He slides crisps closer.\n6. * He asks which pub quiz.\n7. * His mop becomes a sword.\n8. * Sticky floor aids him.\n9. * You spare the landlord.\n10. * He soothes the old till.\n11. * He offers you oatcake.\n12. * Landlord eyes you wary.\n13. * He locks good glasses.\n14. * He counts bar snacks.\n15. * He hides behind pumps.\n16. * His smile left early.\n17. * He grips an empty crate.\n18. * He packs to leave town.\n19. * His keys rattle loudly.\n20. * He points at exit sign.\n21. * You ask about toilet.\n22. * He says customers only.\n23. * He folds arms firmly.\n24. * You whisper about quiz.\n25. * He answers from doorway.\n26. * His voice shakes softly.\n27. * You ask for water.\n28. * He grabs his coat first.\n29. * He waves at the door.\n30. ONE MORE QUIZ ROUND PLEASE\n31. CHIPS ARE ON THE HOUSE\n32. TOILET RULES STILL STAND\n33. PLEASE DO NOT CHARGE DARTS\n34. SNACKS ARE NOT ANSWERS\n35. LAST ORDERS MEANS LAST\n36. HANDS OFF THE QUIZ SHEETS\n37. STEP AWAY FROM THE BAR\n38. CRATE ROLLS FORWARD\n39. THE LANDLORD POLISHES GLASSES\n40. wants extra quiz hint\n41. hello friend please share chips\n42. thanks friend please top up tea\n43. good evening friend please may i help",
+    "usage": {
+      "completion_tokens": 4959,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4566
+      },
+      "prompt_tokens": 451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5410
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9a8aa691b921ad50ecccc6ab4aee5fd662efb737df616037001975c8d6ba3b13",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fc91a4ef56812dde:1083 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 I love quiet docks at dawn\n2 My tea stays warm on patrol\n3 I enjoy still nights here\n4 I hate that paperwork bit\n5 I was not lost in Shirley\n6 My visor is not fogging up\n7 Stay where you are please\n8 Radio check. All quiet here\n9 I am watching the ferry now\n10 Mind your language please\n11 I am ignoring that remark\n12 That was noted for the log\n13 I saw that trick coming\n14 I saw that dodge, thanks\n15 You moved. I stayed put\n16 quiet, docks, tea, dawn\n17 paperwork, fog, shirley, waiting\n18 One quiet shift without paperwork\n19 Running out of radio battery\n20 Clipped radio speech, deadpan, grim, always polite tonight\n21 Quiet dock patrols\n22 Endless council paperwork",
+    "usage": {
+      "completion_tokens": 1151,
+      "completion_tokens_details": {
+        "reasoning_tokens": 965
+      },
+      "prompt_tokens": 274,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1425
+    }
+  }
+}

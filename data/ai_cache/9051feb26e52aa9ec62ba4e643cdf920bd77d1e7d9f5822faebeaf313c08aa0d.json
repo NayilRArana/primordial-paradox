@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9051feb26e52aa9ec62ba4e643cdf920bd77d1e7d9f5822faebeaf313c08aa0d",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T11:03:22Z",
+  "request": {
+    "image_bytes": 4630,
+    "image_sha256": "309f3ed708a3288cfdb916982ddb002a4df5682496d9089fbc4c9dc68fce3b62",
+    "model": "muse-ember-1.0",
+    "prompt": "Image: four NES-style 24x32 party battle sprites, each shown in 4 walk frames, left to right: Percy (navy officer, gold trident, ginger beard), Zander, Konrad, Hadrian. Does Percy match the other three in art style (silhouette family, head size, outline colour and thickness, shading, palette, facing, pose, weapon)? Reply ONLY JSON {\"match_score\":0-10,\"differences\":[...],\"fixes\":[max 5 concrete pixel-level fixes with rows or regions]}"
+  },
+  "response": {
+    "text": "{\"match_score\":3,\"differences\":[\"Silhouette/pose: Percy is upright, broad, vertical torso and wide planted stride in all 4 frames, Zander/Konrad/Hadrian share a forward-leaning, narrow, dynamic walking silhouette with alternating leg positions per frame\",\"Weapon: Percy alone has a full-height vertical gold trident at his right side, rows 0-31, held straight and stationary across frames; the other three are unarmed with both arms bent forward in a fighting/walking pose\",\"Head size/proportion: Percy's head/cap/beard block rows 2-9 is larger and squarer, making head:body ratio larger than the smaller hooded/helmet heads of the other three\",\"Outline colour/thickness: Percy uses a thick teal/dark-blue outer outline and internal colour separation, the others use a thin black 1px outline around a 2-tone body\",\"Palette/shading: Percy uses 5+ colours - navy, teal, bright blue, gold, orange beard/skin, white eye - with flat dark fill; the others use a 3-colour scheme of dark outline, mid body, light highlight/shadow of one hue plus one eye accent\",\"Facing/face detail: all face right in profile, but Percy's white eye, orange ginger beard and cap details rows 3-8 are high-contrast and absent in the others' single-pixel eye and hood/helmet forms\",\"Animation: Percy's legs/weapon do not change between frames 1-4 except minor head pixels, while the other three have a 4-frame leg/arm walk cycle\"],\"fixes\":[\"Rows 0-31, weapon column: delete the vertical trident or redraw it at the same diagonal angle/size/position as any held object, attached to the hand at row 15-17 and bobbing with the walk frame\",\"Rows 2-9, head region: shrink head by 1-2px on all sides to match the other three's head width/height, reduce beard/cap to a 1px eye + hood/helmet shape\",\"Rows 0-31, outer perimeter: replace all teal/dark-blue outline pixels with 1px black outline, remove thick internal teal separation lines\",\"Rows 9-28, torso/legs: redraw silhouette to the shared forward-leaning pose - torso slanted right, arms bent forward rows 12-18, legs in the same A-stride positions as frames 1-4 of Zander/Konrad/Hadrian\",\"Rows 9-28, palette: remap Percy to 3 colours only - black outline, one mid navy, one light highlight - reserving gold/orange for a single 1-2px accent pixel, and add light highlight on the top-right edge of torso/legs as in the others\"]}",
+    "usage": {
+      "completion_tokens": 1533,
+      "completion_tokens_details": {
+        "reasoning_tokens": 941
+      },
+      "prompt_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1931
+    }
+  }
+}

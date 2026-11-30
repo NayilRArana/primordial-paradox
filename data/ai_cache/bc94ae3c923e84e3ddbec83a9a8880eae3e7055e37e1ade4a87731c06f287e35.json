@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bc94ae3c923e84e3ddbec83a9a8880eae3e7055e37e1ade4a87731c06f287e35",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T10:57:37Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7690455bd070ce26:716 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Spark. Small. Polite.\n2. Static Jab. Rather feeble.\n3. Faint Zap. Apologetic.\n4. Mild Buzz. Slightly damp.\n5. Tiny Tingle. Very weak.",
+    "usage": {
+      "completion_tokens": 553,
+      "completion_tokens_details": {
+        "reasoning_tokens": 498
+      },
+      "prompt_tokens": 191,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 744
+    }
+  }
+}

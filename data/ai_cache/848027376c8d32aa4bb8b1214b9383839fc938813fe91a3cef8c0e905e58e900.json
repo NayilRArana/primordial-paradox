@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "848027376c8d32aa4bb8b1214b9383839fc938813fe91a3cef8c0e905e58e900",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cb3fddb0af0fba84:986 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I adore chips with vinegar\n2. My tote bag holds snacks\n3. I love sunny campus walks\n4. My dad is a consultant\n5. I skip lectures for naps\n6. I miss early lectures often\n7. I like quiet library days\n8. My scarf suits this wind\n9. I enjoy warm soup daily\n10. I will stay kind here\n11. My manners stay posh still\n12. I prefer gentle friendly chat\n13. I saw that clever trick\n14. My mind loves sneaky puzzles\n15. I enjoy your smart moves\n16. chips, totebags, sunshine, gulls\n17. lectures, solent, essays, rain\n18. A quiet library corner seat\n19. Missing morning lectures completely\n20. Posh but warm and gently teasing always\n21. Chips And Quiet\n22. Solent Lecture Jokes",
+    "usage": {
+      "completion_tokens": 687,
+      "completion_tokens_details": {
+        "reasoning_tokens": 491
+      },
+      "prompt_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 941
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "be65590ed8876ab0fffc82de6c321b2124dc50fa3003fbc32efe6861c9f7a3c7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:156c0c129298ef79:1046 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love a good final over.\n2. My chips sing in rain.\n3. I cheer when gravy flows.\n4. Rain kills my Friday rush?\n5. Quiet nights bite my heart.\n6. I hate slow cold tea.\n7. I heard that near counter.\n8. My radio hums through lunch.\n9. I salt while clouds gather.\n10. I will still add salt.\n11. You bite? I smile anyway.\n12. My chicken stays hot friend.\n13. I ask salt vinegar boss?\n14. Clever you? I add gravy.\n15. My till laughs at magic.\n16. cricket, chips, gravy, radio\n17. rain, quiet, cold, empty\n18. More locals ordering extra salt\n19. Empty fryer on weekends\n20. Warm fast upsell chatty cheerful salt vinegar always\n21. cricket and chips\n22. slow rainy nights",
+    "usage": {
+      "completion_tokens": 2115,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1918
+      },
+      "prompt_tokens": 269,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2384
+    }
+  }
+}

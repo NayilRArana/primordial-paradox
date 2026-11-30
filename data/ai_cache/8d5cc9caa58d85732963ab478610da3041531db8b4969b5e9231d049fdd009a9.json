@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8d5cc9caa58d85732963ab478610da3041531db8b4969b5e9231d049fdd009a9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T07:03:32Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0a934cb5096ba8da:1646 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"deck_rat\": {\"intro\": [\"* A rat eyes your biscuits\", \"* It wants hatch open\", \"* It fears the ship cat\"], \"talk\": [\"* You offer small talk\", \"* It sniffs for biscuits\", \"* It sighs and squeaks\"], \"kill\": [\"* The rat hurries away\", \"* No biscuits were lost\"], \"spare\": [\"* You share a biscuit\", \"* The rat shares a crumb\", \"* It scurries off happy\"], \"telegraph\": \"RATS SCURRY NEAR FEET\", \"spare_hint\": \"TALK {n} MORE TIMES\", \"ready\": \"IT WILL ACCEPT MERCY\", \"refusal\": \"still wants biscuits\"}, \"gull\": {\"intro\": [\"* A gull eyes fry chips\", \"* It rates ship as cafe\", \"* It fears a closed lid\"], \"talk\": [\"* You mention mild weather\", \"* Gull screeches for chips\", \"* It steals one crumb\"], \"kill\": [\"* Gull flaps off loudly\", \"* Feathers drift behind\"], \"spare\": [\"* You toss chips skyward\", \"* Gull thanks slow cafe\", \"* It shares a shiny bit\"], \"telegraph\": \"GULL DIVES IN ARCS\", \"spare_hint\": \"TALK {n} MORE TIMES\", \"ready\": \"IT WILL ACCEPT MERCY\", \"refusal\": \"still wants warm chips\"}, \"bilge_slime\": {\"intro\": [\"* A slime sits by a pipe\", \"* It wants warm company\", \"* It fears the loud pumps\"], \"talk\": [\"* You chat near the pipe\", \"* Slime jiggles with joy\", \"* It looks less lonely now\"], \"kill\": [\"* Slime oozes to rest\", \"* A puddle says goodbye\"], \"spare\": [\"* You stay for warm chat\", \"* Slime glows softly\", \"* Pals again tomorrow\"], \"telegraph\": \"GLOBS LOBBED SLOWLY\", \"spare_hint\": \"TALK {n} MORE TIMES\", \"ready\": \"IT WILL ACCEPT MERCY\", \"refusal\": \"still wants warm pals\"}, \"rope_knot\": {\"intro\": [\"* A knot blocks the rope\", \"* It applied for staying\", \"* It fears a sharp knife\"], \"talk\": [\"* You try to untie it\", \"* It tightens and grins\", \"* You fail just as hoped\"], \"kill\": [\"* The knot stays smug\", \"* Rope wins this round\"], \"spare\": [\"* You dress it in ribbons\", \"* It feels quite fancy\", \"* It allows passing now\"], \"telegraph\": \"ROPE LOOPS TIGHTEN\", \"spare_hint\": \"TALK {n} MORE TIMES\", \"ready\": \"IT WILL ACCEPT MERCY\", \"refusal\": \"not tangled enough yet\"}, \"petty_officer\": {\"intro\": [\"* Officer holds clipboard\", \"* He wants forms perfect\", \"* He fears captain nearby\"], \"talk\": [\"* You file a small chat\", \"* Officer stamps it twice\", \"* He blushes with pride\"], \"kill\": [\"* Officer writes a report\", \"* He marches off fuming\"], \"spare\": [\"* You sign forms neatly\", \"* Officer whistles a tune\", \"* Papers are finally right\"], \"telegraph\": \"WHISTLE RINGS EXPAND\", \"spare_hint\": \"TALK {n} MORE TIMES\", \"ready\": \"IT WILL ACCEPT MERCY\", \"refusal\": \"forms still need checks\"}, \"rogue_wave\": {\"intro\": [\"* A wave grew two eyes\", \"* It files loud complaints\", \"* It fears still wind\"], \"talk\": [\"* You hear ancient moans\", \"* Wave wants deck access\", \"* It swells with hope\"], \"kill\": [\"* Wave sighs and recedes\", \"* Complaint stays unfiled\"], \"spare\": [\"* You let it reach deck\", \"* Wave splashes with glee\", \"* Eyes blink and go home\"], \"telegraph\": \"WALL OF CRESTS RISES\", \"spare_hint\": \"TALK {n} MORE TIMES\", \"ready\": \"IT WILL ACCEPT MERCY\", \"refusal\": \"still wants the deck\"}}",
+    "usage": {
+      "completion_tokens": 2858,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1972
+      },
+      "prompt_tokens": 424,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3282
+    }
+  }
+}

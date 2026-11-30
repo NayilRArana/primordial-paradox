@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dc90f2b3ca7ccd98f5b4ac8bc095ad3ea9410bf1576110aafb9fc4401d26c152",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:66a0e9e9541da8fa:714 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Your brother earned a First\", \"from Cambridge by now.\"]",
+    "usage": {
+      "completion_tokens": 862,
+      "completion_tokens_details": {
+        "reasoning_tokens": 839
+      },
+      "prompt_tokens": 166,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1028
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "451bef06aef8318993f66929b53a71379208b8a3a30aa573fdf4ff5fb2ca579d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2670af57c07a683c:1681 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * He fries chips daily.\n2. * He wants quick queues.\n3. * He fears soggy chips.\n4. * You ask for chips.\n5. * He hypes extra salt.\n6. * Radio cheers a six.\n7. * Chips fly everywhere.\n8. * He guards his fryer.\n9. * You leave his till shut.\n10. * He sighs at the rain.\n11. * Gull steals one chip.\n12. * He eyes your boots wary.\n13. * Salt stays in fist.\n14. * Radio hums far away.\n15. * He ducks behind fryer.\n16. * Till bell rings scared.\n17. * Chicken cools unseen.\n18. * He packs bags to flee.\n19. * Door bell begs mercy.\n20. * Bus idles near shop.\n21. * You chat, he nods low.\n22. * Extra salt meets pause.\n23. * Cricket crackles on.\n24. * You speak, he flinches.\n25. * He offers cold gravy.\n26. * Radio still plays tunes.\n27. * You talk, he shakes.\n28. * He hides the hot oil.\n29. * Gull waits for scraps.\n30. SALT AND VINEGAR BOSS\n31. EXTRA CHIPS FOR YOU\n32. ONE MORE BUN EH\n33. GRAVY ON TOP YES\n34. SHOP CLOSES AT NINE\n35. CHIPS COST WHAT COSTS\n36. HANDS OFF MY FRYER\n37. NO SOUP FOR YOU\n38. FRYER LID FLIES UP\n39. THE MAN SQUINTS AT YOU\n40. wants extra gravy\n41. hello friend please share chips\n42. thanks friend for hot tasty chips\n43. good evening friend please take care",
+    "usage": {
+      "completion_tokens": 2658,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2273
+      },
+      "prompt_tokens": 451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3109
+    }
+  }
+}

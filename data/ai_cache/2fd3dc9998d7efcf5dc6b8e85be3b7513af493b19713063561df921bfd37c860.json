@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2fd3dc9998d7efcf5dc6b8e85be3b7513af493b19713063561df921bfd37c860",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b579402368855b89:952 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I save my roll for Fridays\n2. I love that warm bean bake\n3. I know the vegan roll too\n4. I hate the empty tray bit\n5. I sigh at cold pasties still\n6. I grumble at rain a lot\n7. I saw the queue grow today\n8. I count the baps every day\n9. I like my tea quite warm\n10. I will still share my seat\n11. I keep my cool for you\n12. I wave and move along now\n13. I saw that trick last week\n14. I grin at your sneaky plan\n15. I nod I know that one\n16. sausage, vegan, warm, friday\n17. empty, cold, rain, queue\n18. I want warm sausage rolls\n19. I fear empty trays daily\n20. I queue calmly daily I love warm pastry\n21. Warm Sausage Roll\n22. Cold Empty Tray",
+    "usage": {
+      "completion_tokens": 1165,
+      "completion_tokens_details": {
+        "reasoning_tokens": 955
+      },
+      "prompt_tokens": 248,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1413
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8920bd03feaadfa2b82f8e430686db113baf8cf8fdfa4e8b1ab10a118a1b4d7c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:53726d230532767b:1728 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A dog handler patrols.\n2. * He wants quiet streets.\n3. * He fears loud ballparks.\n4. * You mutter about leads.\n5. * The dog yanks, thrilled.\n6. * He says, stay behind.\n7. * You trip the lead loop.\n8. * The dog loves the chaos.\n9. * You step back slowly.\n10. * He nods, quite relieved.\n11. * The dog sits, briefly.\n12. * He watches you sideways.\n13. * The dog stops barking.\n14. * Silence feels official.\n15. * He checks his whistle.\n16. * The dog hides behind him.\n17. * His voice goes wobbly.\n18. * He wants the next van.\n19. * The dog tugs toward it.\n20. * He will not run, much.\n21. * You mention parked cars.\n22. * He says, noted, sir.\n23. * The dog sneezes at seagulls.\n24. * You mention your shoes.\n25. * He asks you to retreat.\n26. * The dog bars its teeth.\n27. * You mention the whistle.\n28. * He drops the lead, oops.\n29. * The dog charges the bin.\n30. BITES YOUR SHOE POLITELY\n31. BARKS AT YOUR SHOES\n32. NUDGES THE LEAD FORWARD\n33. DROOLS ON YOUR ANKLE\n34. BARKS AT A LEAF, FLAT\n35. SITS, STILL NOT PLEASED\n36. BARKS LOUDER AT YOU\n37. TUG HARDER THAN EVER\n38. STRAP COMES LOOSE\n39. THE DOG GOES OVERMAD\n40. wants one more walk\n41. hello friend please walk us home\n42. thanks friend please share your chips\n43. hello friend please tell your dog thanks",
+    "usage": {
+      "completion_tokens": 701,
+      "completion_tokens_details": {
+        "reasoning_tokens": 292
+      },
+      "prompt_tokens": 457,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1158
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6208a9e04eb245fe763a7e8f787376ee3dc6bfce36611545686fe2e6d65c738b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:51:33Z",
+  "request": {
+    "image_bytes": 51719,
+    "image_sha256": "d175f05ac94cf5e0b664539c0e956757350b3ca66dc920c678355461ea363404",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5745ed39d9a67965:668 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":3,\"realism_not_cartoony\":2,\"readability\":7,\"style_match\":3},\"fixes\":[\"Rows 1-6 cap: replace white/yellow flat block with dark navy peaked cap, add 2x2 gold badge centre-front, remove yellow top row pixels\",\"Rows 5-12 head/beard: shrink head width by 2px each side, replace solid orange face with 3 skin/beard tones, shape ginger-brown beard rows 9-12 and add 1px dark tie below white shirt V at rows 13-16\",\"Rows 13-24 torso: replace bright royal blue with dark navy, delete oversized yellow/orange epaulette blocks rows 13-15, reduce buttons to 2 columns of 1px gold at rows 18,20,22\",\"Rows 25-38 legs: lengthen legs by 6 rows and narrow torso by 2px to remove chibi/stocky boss proportions, match reference trouser split and black shoes rows 37-38\",\"Full frame trident left columns 1-4: replace orange with muted gold, thin shaft to 1px, limit palette to 5 colours total and <=3 colours per 8x8 tile, remove black outline by shading against background\"]}",
+    "usage": {
+      "completion_tokens": 991,
+      "completion_tokens_details": {
+        "reasoning_tokens": 713
+      },
+      "prompt_tokens": 656,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1647
+    }
+  }
+}

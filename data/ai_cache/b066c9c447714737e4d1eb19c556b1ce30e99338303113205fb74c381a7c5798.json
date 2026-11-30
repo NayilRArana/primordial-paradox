@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b066c9c447714737e4d1eb19c556b1ce30e99338303113205fb74c381a7c5798",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:52:53Z",
+  "request": {
+    "image_bytes": 4049,
+    "image_sha256": "d5be79400c119a1bb74025bb367ea40fdccde61fd7c769a26739b58ff9ef863d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c681909207a4164d:703 chars>"
+  },
+  "response": {
+    "text": "At 1x, on black, 3-colour:\n\n1. **Mop drip:** No - reads as white icicle / stalactite. No handle, head or strands.\n2. **Tide drop:** Yes - clean blue teardrop, bright highlight reads at 8x8.\n3. **Wave crest:** Yes - cyan/white foam curve is instantly water.\n4. **Trident prong:** Weak - reads as horizontal fork / arrow, not a prong. Centre shaft is lost.\n5. **Rubber stamp:** No - reads as red ship / factory with 2 chimneys. No handle or stamping face.\n6. **Clipboard:** Yes - orange board, white sheet, clip reads clearly.\n7. **Loose paper:** Yes - white sheet with grey curl reads as paper, if plain.\n8. **Deck rat:** Weak - grey blob with pink ear; no snout, tail, legs at 8x8.\n9. **Gull - wing frames:** Yes - white V-wing reads as gull in flight.\n10. **Gull - feather frames:** No - reads as white slash / boomerang, not a feather.\n11. **Rope knot loop:** Weak - reads as orange glasses / binoculars. Loop centre is too open.\n12. **Bilge slime - glob frames:** Yes - green blobby mass reads as slime.\n13. **Bilge slime - puddle frames:** Yes - flat green smear reads as puddle, distinct from glob.\n14. **Whistle ring:** No - identical to knot: blue glasses. No mouthpiece, ring thickness inconsistent.\n15. **Rum bottle - bottle frames:** Yes - green bottle, neck/cork reads.\n16. **Rum bottle - shards:** Yes - green dots/shards read as broken bottle if animated from bottle.\n17. **Cutlass crescent:** Yes - pale blue crescent blade reads, though more like claw.\n18. **Wave crest wall 16x16:** Yes - large cyan double-crest reads strongly, best sprite here.\n\n**Fixes for 3 weakest:**\n\n1. **Mop drip:** Replace top 2 rows with a 2px brown diagonal handle, and make bottom 3 rows 3 separate 1px white strands with 1px gaps, not a solid block.\n2. **Rubber stamp:** Delete the 2 chimney pixels, add a centred 3px black T-handle on top row and a flat 4px base row in dark grey - silhouette becomes a stamp.\n3. **Whistle ring:** Close the left ring to 6x6, add a solid 2x2 mouthpiece block protruding left centre, and delete the right lens - one ring + mouthpiece reads as whistle, not glasses.",
+    "usage": {
+      "completion_tokens": 1077,
+      "completion_tokens_details": {
+        "reasoning_tokens": 488
+      },
+      "prompt_tokens": 340,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1417
+    }
+  }
+}

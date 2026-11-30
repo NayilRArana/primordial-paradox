@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a628788b2b2f46c4d647c686198d7f69b09f2950422f4dcbeff8419a3c77f42c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bac68111c0ff8a92:1517 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Tourist lifts a camera.\n2. * She wants proper tea.\n3. * She fears missing ship.\n4. * You step close and wave.\n5. * Lanyard swings softly.\n6. * She smiles politely.\n7. * You beat her to chips.\n8. * She laughs in surprise.\n9. * You spare her last chip.\n10. * She shares it gladly.\n11. * Gull approves quietly.\n12. * She steps back warily.\n13. * Camera hangs low now.\n14. * She guards her chip.\n15. * She eyes the gangway.\n16. * Hat shadows her face.\n17. * Tea plans feel distant.\n18. * She grips her camera.\n19. * She scans for the ship.\n20. * Two hours feel too long.\n21. * You speak in low tones.\n22. * She listens, still wary.\n23. * Lanyard twists slowly.\n24. * You speak most gently.\n25. * She nods but steps back.\n26. * Her voice stays soft.\n27. * You whisper softly now.\n28. * She pleads to return.\n29. * Camera trembles now.\n30. NICE CHAT FRIEND\n31. TEA SOUNDS LOVELY\n32. ONE CHIP PLEASE\n33. MIND THE LANYARD\n34. RIGHT THEN\n35. VERY SUNNY TODAY\n36. BACK OFF NOW\n37. HANDS OFF MY CHIPS\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. good day friend thanks for tea\n43. take care friend please rest well",
+    "usage": {
+      "completion_tokens": 1900,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1529
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2315
+    }
+  }
+}

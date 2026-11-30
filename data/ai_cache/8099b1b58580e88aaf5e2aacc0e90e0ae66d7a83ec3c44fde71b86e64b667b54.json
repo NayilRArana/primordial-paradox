@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8099b1b58580e88aaf5e2aacc0e90e0ae66d7a83ec3c44fde71b86e64b667b54",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:19Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:93607fc108bd9a72:688 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Tuesday. Hence the rain.\"]",
+    "usage": {
+      "completion_tokens": 773,
+      "completion_tokens_details": {
+        "reasoning_tokens": 756
+      },
+      "prompt_tokens": 161,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 934
+    }
+  }
+}

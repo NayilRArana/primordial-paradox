@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "545f366ef4eb8557e27fa32c8aa63ed0a0cead38b738bb47ce94ea3f5ebdf071",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3d0babea7ce95546:1656 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Ten am. Pint. App open.\n2. * Loves cheapest deal here\n3. * Fears cheap pints ending\n4. * He taps app. Pint found.\n5. * Saved points. He smiles.\n6. * Loves rain. Cosy seats.\n7. * Foam flies. App survives\n8. * Keeps pint. Stays loyal.\n9. * Shares chips. Easy smile\n10. * Toasts your old boots.\n11. * App gives free pie slice\n12. * Wary. Pint held tight.\n13. * He checks app. Less calm\n14. * Rain felt safer than you\n15. * Grips pint. Table shakes\n16. * Saved no chips for you.\n17. * Cheap deal feels far.\n18. * Eyes door. Pint stays.\n19. * Packs app. No more pints\n20. * Rain outside looks safer\n21. * Low chat. Pint held near\n22. * App points feel far away\n23. * Saves spare chips now.\n24. * Hushed. Pint held close.\n25. * Counts exits. Not points\n26. * Forgets cheap deal. Sigh\n27. * He begs. App falls down.\n28. * Wants leave. Pint left.\n29. * Hoards spare chair seats\n30. HE TOASTS YOUR CHEAP PINT\n31. APP POINTS FILL WITH PRIDE\n32. HE SLIDES ONE CHIP OVER\n33. HE OFFERS THE WARM CORNER\n34. HE SIPS. RAIN SOUNDS DULL\n35. HE CHECKS APP. NOTHING NEW\n36. HE GUARDS CHIPS LIKE GOLD\n37. NO MORE SHARING THAT PINT\n38. CHIPS BOWL SLAM DOWN\n39. THE REGULAR SIPS VERY SLOWLY\n40. keeps last chip hidden\n41. hello friend please share chips\n42. thanks friend please save a seat\n43. good morning friend thanks for pint",
+    "usage": {
+      "completion_tokens": 6832,
+      "completion_tokens_details": {
+        "reasoning_tokens": 6403
+      },
+      "prompt_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 7282
+    }
+  }
+}

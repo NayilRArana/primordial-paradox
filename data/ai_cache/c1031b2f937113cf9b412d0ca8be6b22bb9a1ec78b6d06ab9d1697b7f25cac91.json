@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c1031b2f937113cf9b412d0ca8be6b22bb9a1ec78b6d06ab9d1697b7f25cac91",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:13:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:87e48d22d76a4b2e:687 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"* Grrr thump nose salt hands\", \"* Sits, eyes on the knife.\"]",
+    "usage": {
+      "completion_tokens": 6134,
+      "completion_tokens_details": {
+        "reasoning_tokens": 6105
+      },
+      "prompt_tokens": 169,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 6303
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "190da1e0e0a518e1348eea290ee9500f53b26bf897c5b0c862a76b0d15b702ec",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:36Z",
+  "request": {
+    "image_bytes": 5258,
+    "image_sha256": "0b05f7273fe375d224b463609ce3121e22b7485590b41416e24d252a1ba19b04",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3f886fefb397f5ec:1173 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bg_battle_corridor.png\",\"technical\":8,\"readability\":6,\"style\":6,\"character\":null,\"rec\":\"Replace the flat saturated blue and grey tile grid with muted steel navy and grey, adding a one pixel lighter top edge on each panel plus sparse rivets, scuffs and one dither pattern for grime. Replace the cartoon white ceiling blobs and solid black rectangle with small dark housed lamps and a shadowed open doorway with a thin outline and faint floor reflection, and tone the red door to dark maroon with simple panel moulding.\"}]",
+    "usage": {
+      "completion_tokens": 855,
+      "completion_tokens_details": {
+        "reasoning_tokens": 728
+      },
+      "prompt_tokens": 467,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1322
+    }
+  }
+}

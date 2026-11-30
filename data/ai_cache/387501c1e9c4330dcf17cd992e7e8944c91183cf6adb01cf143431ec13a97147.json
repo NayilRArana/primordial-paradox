@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "387501c1e9c4330dcf17cd992e7e8944c91183cf6adb01cf143431ec13a97147",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:44Z",
+  "request": {
+    "image_bytes": 9966,
+    "image_sha256": "c0cdc5ea3b67ec02a8ef1d44c0a7dc00efd1c3b64c9a2940bb039a294d80463b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:a3aca39d2f538c11:1203 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"quay_storm_tiles.png\", \"technical\": 8, \"readability\": 7, \"style\": 7, \"character\": null, \"rec\": \"Replace the flat cyan rain marks and saturated yellow windows with muted blue grey dither for wet stone and weathered wood tones and add uneven moss and salt staining along brick bases and door thresholds to ground the quay in a real British harbour at night\"}, {\"file\": \"quay_tiles.png\", \"technical\": 8, \"readability\": 8, \"style\": 7, \"character\": null, \"rec\": \"Swap the uniform grey block stones and bright red brick for varied desaturated stone sizes with chipped edges and damp stains and use dull glass reflections instead of flat yellow panes so doors crates and lamps read as stored harbour equipment rather than cartoon props\"}]",
+    "usage": {
+      "completion_tokens": 1062,
+      "completion_tokens_details": {
+        "reasoning_tokens": 879
+      },
+      "prompt_tokens": 609,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1671
+    }
+  }
+}

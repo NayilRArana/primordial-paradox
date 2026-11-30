@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fb51c76bca3e9b3b62b21d77400c9bfb1416cc536666d55d110de4b711287fa5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:14Z",
+  "request": {
+    "image_bytes": 7935,
+    "image_sha256": "8ce5bf2a30f5dacc0d7854f2aa112b524e3df888f87cb6b4a063c990e18c3f93",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:185a825d3d8bcc3e:1204 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_BG_bigben.png\",\"technical\":7,\"readability\":5,\"style\":6,\"character\":null,\"rec\":\"Add stone brick texture to tower and rooftops with sparse dark pixels and one approved dither pattern plus small lit windows and chimneys to break flat grey blocks and improve depth at dusk\"},{\"file\":\"title_BG_bigben_flash.png\",\"technical\":6,\"readability\":6,\"style\":5,\"character\":null,\"rec\":\"Replace solid yellow and white sky bands with dithered dusk tones from NES palette and add lit windows street lamps and clock tick marks so tower reads as weathered stone rather than flat icon\"}]",
+    "usage": {
+      "completion_tokens": 1106,
+      "completion_tokens_details": {
+        "reasoning_tokens": 963
+      },
+      "prompt_tokens": 490,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1596
+    }
+  }
+}

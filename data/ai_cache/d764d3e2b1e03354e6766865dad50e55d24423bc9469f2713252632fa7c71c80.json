@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d764d3e2b1e03354e6766865dad50e55d24423bc9469f2713252632fa7c71c80",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5684bb93ccc24c92:1540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1 * Sunny Solent student.\n2 * Wants pound shop lunch.\n3 * Fears her chips go cold.\n4 * She waves with cheese.\n5 * She chats about Soton.\n6 * She shares warm chips.\n7 * She trips over a gull.\n8 * She giggles at the fall.\n9 * You lift her lunch box.\n10 * She thanks you warmly.\n11 * She offers you chips.\n12 * She steps back warily.\n13 * She hugs her meal deal.\n14 * She watches your hands.\n15 * She holds her bag tight.\n16 * She keeps quite still.\n17 * She backs toward the bus.\n18 * She wants to go home.\n19 * She grabs her warm food.\n20 * She runs to the union.\n21 * She asks why you came.\n22 * She talks of rain today.\n23 * She saves her last sip.\n24 * She hides her chips away.\n25 * She begs you to stop.\n26 * She hopes for sunshine.\n27 * She pleads for a break.\n28 * She points to the door.\n29 * She cries near the union.\n30 * SUNNY DAY FOR CHIPS\n31 * GLAD YOU SHARED LUNCH\n32 * NUDGE THE BOX NEARER\n33 * PASS HER A WARM CHIP\n34 * SO FLAT EVEN THE GULL\n35 * COLD CHIPS FOR LUNCH\n36 * GULLS BORROW TOO MUCH\n37 * SOTON TEA IS STONE COLD\n38 * GULL DIVES IN ARCS\n39 * THE GULL TILTS ITS HEAD\n40 * still wants warm chips\n41 * hello friend please share chips\n42 * hi friend thanks for lunch\n43 * dear friend please try warm chips",
+    "usage": {
+      "completion_tokens": 743,
+      "completion_tokens_details": {
+        "reasoning_tokens": 363
+      },
+      "prompt_tokens": 417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1160
+    }
+  }
+}

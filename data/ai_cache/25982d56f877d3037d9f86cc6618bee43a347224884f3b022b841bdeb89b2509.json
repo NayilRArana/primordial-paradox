@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "25982d56f877d3037d9f86cc6618bee43a347224884f3b022b841bdeb89b2509",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a95467506f6bf24d:718 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Do not embarrass me\\\"\", \"\\\"before folk who count.\\\"\"]",
+    "usage": {
+      "completion_tokens": 969,
+      "completion_tokens_details": {
+        "reasoning_tokens": 945
+      },
+      "prompt_tokens": 169,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1138
+    }
+  }
+}

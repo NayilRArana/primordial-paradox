@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c53e1bf1fa01318e76ea040f52563ffe0e07a746bcc7a23f410d198d4b6180a7",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:39:47Z",
+  "request": {
+    "image_bytes": 18351,
+    "image_sha256": "daaa7ce68ed7435edc89af6c103895a6c034160a58f5fb8cdd234afb82ff415e",
+    "model": "muse-ember-1.0",
+    "prompt": "Enlarged crop of the parked cars in bays (top down, nose to the north, pixel art, 2 tiles by 3 tiles each). Do the four car designs (green estate, white hatchback, red hatchback with sunroof, silver saloon) read as distinct, plausible UK cars? Is the bay marking plausible? Give flaws and concrete pixel level fixes in under 150 words."
+  },
+  "response": {
+    "text": "Cars: No - all 4 are the same 2x3-tile rectangle, only paint/windows change.\n\n- **Green estate:** Should be longest, roof to rear. Currently identical to hatchbacks: shorten others 2-3px. Extend green roof window 4px south, square rear window.\n- **White hatchback:** Should be shortest, sloped tail. Cut 3px from rear corners (chamfer 2x2), move rear window 2px north, widen it to near body width.\n- **Red hatchback (shown orange):** Same hatch fix + sunroof: add 6x4px dark rectangle centred on roof, 4px south of windscreen - currently rear-window-sized block reads as second window.\n- **Silver saloon:** Needs boot: add 1px horizontal seam 5px from rear, rear window narrower/shorter, roof 3px shorter than estate.\n\nAll lack UK cues: add 4x2px white front plate (north end) and 4x2px yellow rear plate, 2x1px head/taillights, 1px wing mirrors.\n\nBays: Plausible open bays, but lines run into kerb and cars are centred on lines. Shorten lines 1px at kerb, add 2px gap each side, add back line 100mm white across bay rear, widen bay 1px either side.",
+    "usage": {
+      "completion_tokens": 611,
+      "completion_tokens_details": {
+        "reasoning_tokens": 308
+      },
+      "prompt_tokens": 1139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1750
+    }
+  }
+}

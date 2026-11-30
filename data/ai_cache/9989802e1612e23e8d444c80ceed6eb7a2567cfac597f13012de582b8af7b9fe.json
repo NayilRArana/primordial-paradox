@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9989802e1612e23e8d444c80ceed6eb7a2567cfac597f13012de582b8af7b9fe",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a20e27fed3cf5824:1022 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love my window seat spot\n2. I love gulls stealing chips\n3. I love my first coffee\n4. I hate missing the boat\n5. My coffee is always cold\n6. Delays make my shoes wet\n7. I watch boats from here\n8. I sip coffee on deck\n9. I queue like everyone else\n10. You are rude, I sigh\n11. I will not argue today\n12. Fine, I keep my cool\n13. Nice trick, I saw it\n14. You jumped queue, I noticed\n15. Clever, I still wait here\n16. ferry, coffee, gulls, window\n17. delay, queue, rain, wind\n18. Boat on time please\n19. Missing boat every morning\n20. Resigned sigh sip coffee wait watch waves daily\n21. Morning ferry rides\n22. Daily ferry delays",
+    "usage": {
+      "completion_tokens": 2205,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2009
+      },
+      "prompt_tokens": 269,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2474
+    }
+  }
+}

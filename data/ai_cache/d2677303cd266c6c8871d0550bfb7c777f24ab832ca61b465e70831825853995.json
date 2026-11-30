@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "d2677303cd266c6c8871d0550bfb7c777f24ab832ca61b465e70831825853995",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:58Z",
+  "request": {
+    "image_bytes": 12950,
+    "image_sha256": "4437da564b873c2e622ace9d66ca9e96926a17473de47b4f0c0ef0e253fb1bb3",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4ff52c4639ac4991:1115 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"ui_battle.png\",\"technical\":4,\"readability\":8,\"style\":3,\"character\":null,\"rec\":\"Replace the two yellow squares and stacked grey blocks with a dithered storm cloud and a weathered stone roadside rendered in four flat palette colours with a one pixel dark outline and the two permitted dither patterns. Add subtle tonal variation and textured ground shading instead of flat grey so the scene reads as a grounded British lane under mythic weather rather than abstract blocks.\"},{\"file\":\"ui_dialogue.png\",\"technical\":3,\"readability\":8,\"style\":2,\"character\":null,\"rec\":\"Replace the empty black field and single grey rectangle with a detailed coastal horizon and a larger Konrad sprite using flat muted tones, hard pixel shading and dithered water and sky. Give the dialogue panel a thin one pixel border and a parchment like dither texture so it feels like a physical object in a realistic scene and not a flat blue slab.\"},{\"file\":\"ui_menu.png\",\"technical\":4,\"readability\":7,\"style\":3,\"character\":null,\"rec\":\"Replace the large flat saturated blue panels with muted stone or parchment tones in a limited NES palette and add one pixel borders with dithered texture. Use smaller well spaced typography with stronger alignment and varied panel shading to suggest aged material and depth while keeping every element within four colours per area.\"}]",
+    "usage": {
+      "completion_tokens": 1195,
+      "completion_tokens_details": {
+        "reasoning_tokens": 905
+      },
+      "prompt_tokens": 575,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1770
+    }
+  }
+}

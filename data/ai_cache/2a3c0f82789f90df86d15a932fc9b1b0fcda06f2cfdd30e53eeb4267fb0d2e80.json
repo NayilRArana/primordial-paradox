@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2a3c0f82789f90df86d15a932fc9b1b0fcda06f2cfdd30e53eeb4267fb0d2e80",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:21:17Z",
+  "request": {
+    "image_bytes": 90503,
+    "image_sha256": "5985d131345f5f697a3ce76d7e0ae0b88637564fee8e0d313c8af261b5486fbe",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:152f2c1bcb52ee7f:753 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"stocky_navy_lieutenant\":3,\"trident_readable\":3,\"proportions\":4,\"palette_roles\":4,\"sea_aura\":3,\"ff_quality\":5},\"fixes\":[\"Rows 2-7, head top: add navy peaked cap with 1px gold brim/anchor, currently bare orange hair blob contradicting portrait/lieutenant rank.\",\"Rows 5-15, face right half: split ginger-brown beard (lower rows 11-15) from hair (rows 5-10), add 2px skin face + 1px dark eye at row 9-10; currently face/beard/hair merge into single orange mass with no profile features.\",\"Rows 15-21, chest centre: restore white shirt V (2px wide) and dark tie (1px column rows 16-20); currently blue with tiny cyan/white specks that read as palette noise, not shirt/tie.\",\"Rows 17-22, sleeves/arms: add 2 horizontal 2-3px gold rank stripes per sleeve and gold cuff pixel, plus gold shoulder/epaulette pixel rows 15-16; currently only isolated yellow dots, rank unreadable.\",\"Trident shaft x=~20-22 full height: move shaft to touch/overlap front hand at rows 18-22 (2px glove pixels over shaft) and enlarge prongs rows 0-6 to 3px tall, 5px wide forks; currently detached vertical pole floating right of body, not held.\",\"Sea aura + palette: delete scattered 1px teal singletons across top/right and teal shoe row 29-31; replace with clustered 2x2/3px spray arc behind back rows 8-26 left side, consolidating to 5 colours/frame and 3 per 8x8 tile (separate gold trident tiles from teal aura tiles).\"]}",
+    "usage": {
+      "completion_tokens": 1215,
+      "completion_tokens_details": {
+        "reasoning_tokens": 810
+      },
+      "prompt_tokens": 688,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1903
+    }
+  }
+}

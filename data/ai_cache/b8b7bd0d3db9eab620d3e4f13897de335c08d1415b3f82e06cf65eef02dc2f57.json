@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b8b7bd0d3db9eab620d3e4f13897de335c08d1415b3f82e06cf65eef02dc2f57",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:21:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Give a numbered list of 5 short NES menu labels (max 12 characters each) for choosing one of three save files, an empty file, a damaged file, and an overwrite warning. Plain text.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. F1 OK\n2. F2 EMPTY\n3. F3 DAMAGED\n4. NEW FILE\n5. OVERWRITE!",
+    "usage": {
+      "completion_tokens": 482,
+      "completion_tokens_details": {
+        "reasoning_tokens": 444
+      },
+      "prompt_tokens": 50,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 532
+    }
+  }
+}

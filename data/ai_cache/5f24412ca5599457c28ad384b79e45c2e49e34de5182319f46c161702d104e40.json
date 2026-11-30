@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5f24412ca5599457c28ad384b79e45c2e49e34de5182319f46c161702d104e40",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ce3078f8df6fefd7:1093 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love dawn harbour walks.\n2. I enjoy quiet tea breaks.\n3. I like when he sits still.\n4. Paperwork. I hate paperwork.\n5. I dislike wet pavement days.\n6. I dread lost lead searches.\n7. I patrol the old dockside.\n8. We walk this route daily.\n9. He pulls. I keep walking.\n10. I shall log that remark.\n11. Please try manners next.\n12. That language is noted.\n13. Clever. I stay unimpressed.\n14. Orders still stand, mate.\n15. Procedure remains, sadly.\n16. dawn, harbour, tea, walks\n17. paperwork, wet, delays, worries\n18. Calm shifts and dry leads\n19. Losing my good boy\n20. Dry, polite, procedural, calm, understated, quietly amused, patient\n21. Quiet harbour walks\n22. Endless wet paperwork",
+    "usage": {
+      "completion_tokens": 1182,
+      "completion_tokens_details": {
+        "reasoning_tokens": 981
+      },
+      "prompt_tokens": 275,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1457
+    }
+  }
+}

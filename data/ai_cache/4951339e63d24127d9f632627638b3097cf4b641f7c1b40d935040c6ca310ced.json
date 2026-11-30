@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4951339e63d24127d9f632627638b3097cf4b641f7c1b40d935040c6ca310ced",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T10:12:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:420fa592b9fefe64:1086 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. TIDE BREAKER: Player SEES a 16px teal wave crest sprite raising at the arena edge with a flashing horizontal telegraph lane for 30 steps; it then rolls across one fixed row at steady speed with no vertical drift, so the 30-step flash shows exactly which row is safe to leave.\n2. TRIDENT PLANT: Player SEES the boss sprite planting its trident and a thin flashing vertical column at a fixed x for 30 steps; a 32px lightning column strikes only that column under the telegraph, so the player can step clear before the white flash and shake.\n3. PEARL SPIRAL TWIN: Player SEES two 8px pale pearls spawning and a short 30-step telegraph ring shrinking around the boss; they spiral outward slowly from the center, shrinking range, so their expanding path is visible before contact every rotation.\n4. THE DEEP CALLS: Player SEES two 16px jellyfish-like hazards on fixed aimed lanes with flashing telegraph lanes for 30 steps; they drift in straight lines toward the player's position at telegraph end, then continue straight, so dodging is a simple perpendicular move.\n5. REEF EDGE: Player SEES a 32px coral-colored wall row forming at the top with a flashing horizontal telegraph for 30 steps; it pushes downward one row at a time with a pause per step, so the player can see which side remains open before it advances.\n6. ABYSSAL CROWN: Player SEES a delayed burst telegraph: a flashing 16px crown sprite appears for 30 steps, then splits into three 8px sparks firing in fixed lanes; all three follow the initial telegraphed directions with no mid-flight turning.",
+    "usage": {
+      "completion_tokens": 422,
+      "completion_tokens_details": {
+        "reasoning_tokens": 50
+      },
+      "prompt_tokens": 285,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 707
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "27675b66d7b5eae7c32fc9bccb1e108987178b577c517821a13da838040fcfc6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a238e67795ee0858:717 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Two minutes. Get in this.\", \"Take bags. Now wind.\"]",
+    "usage": {
+      "completion_tokens": 985,
+      "completion_tokens_details": {
+        "reasoning_tokens": 960
+      },
+      "prompt_tokens": 170,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1155
+    }
+  }
+}

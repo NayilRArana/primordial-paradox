@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7109ec979d76b25689ca2d2646d97eb1be80032dec858592c9bcd0eda36b2a35",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:21:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Give a numbered list of 4 short deadpan lines (max 27 characters each) shown after the player saves and is healed at a glowing star.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Saved. HP restored.\n2. You are now adequate.\n3. Progress noted. Continue.\n4. The star remains glowing.",
+    "usage": {
+      "completion_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 254
+      },
+      "prompt_tokens": 39,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 330
+    }
+  }
+}

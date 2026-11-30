@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "970b7c511bea8c6da0671bbbca1d80c214f6d73f33f5fec6e2d4c6910a947fbc",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6e89b3ec2abbe7f6:714 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Do not shame me before\", \"those who count.\"]",
+    "usage": {
+      "completion_tokens": 462,
+      "completion_tokens_details": {
+        "reasoning_tokens": 440
+      },
+      "prompt_tokens": 167,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 629
+    }
+  }
+}

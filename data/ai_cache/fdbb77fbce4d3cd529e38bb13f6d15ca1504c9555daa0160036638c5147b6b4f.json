@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fdbb77fbce4d3cd529e38bb13f6d15ca1504c9555daa0160036638c5147b6b4f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:18Z",
+  "request": {
+    "image_bytes": 13282,
+    "image_sha256": "5ef8f78243ccf8651c5c26beeb4c4429985ef14e0683b8752772a5927a9294a2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:23e63c7aab860330:1317 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"hadrian_battle.png\",\"technical\":4,\"readability\":4,\"style\":5,\"character\":2,\"rec\":\"Replace the solid purple fill with the black tailored suit and pale skin used in the other sheets, keeping three suit tones plus a 1px dark outline. Reduce head size and add a single dither shaded lapel and a small blue gem tie pin pixel to remove the chibi blob look.\"},{\"file\":\"hadrian_god_battle.png\",\"technical\":7,\"readability\":7,\"style\":7,\"character\":6,\"rec\":\"Keep the muted black and pale palette but add cold blue rim pixels on one shoulder and the bident shaft and helm shadow to signal god form without new colours. Slim the hair silhouette and add sharp lapel pixels so the suit reads as tailored cloth rather than a flat black mass.\"},{\"file\":\"hadrian_ow.png\",\"technical\":6,\"readability\":6,\"style\":8,\"character\":7,\"rec\":\"Add a one pixel dark circle under each eye and a pale skin tone separated from the white shirt by a dark tie pixel to ground the features at small scale. Use a two tone dither on the trousers and a slightly longer torso to reduce chibi proportions.\"},{\"file\":\"hadrian_ow_v2.png\",\"technical\":5,\"readability\":5,\"style\":6,\"character\":5,\"rec\":\"Shrink the oversized white head and torso and restore the dark suit as the dominant tone, keeping the shirt to one or two pixels. Add asymmetrical fringe pixels and cufflink glints at the wrists for a more natural human silhouette within the four colour sprite limit.\"}]",
+    "usage": {
+      "completion_tokens": 1241,
+      "completion_tokens_details": {
+        "reasoning_tokens": 892
+      },
+      "prompt_tokens": 625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1866
+    }
+  }
+}

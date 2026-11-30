@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4df8c3a11f1355384d677dfeac98e6933a9e153de2999be36fce2c3ba3ac86ea",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d3ad7777e4148c62:729 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"You will not be second\", \"failure in this hall.\"]",
+    "usage": {
+      "completion_tokens": 556,
+      "completion_tokens_details": {
+        "reasoning_tokens": 533
+      },
+      "prompt_tokens": 171,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 727
+    }
+  }
+}

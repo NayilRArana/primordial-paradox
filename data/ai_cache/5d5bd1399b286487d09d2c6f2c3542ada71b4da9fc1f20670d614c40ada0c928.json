@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5d5bd1399b286487d09d2c6f2c3542ada71b4da9fc1f20670d614c40ada0c928",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:22:55Z",
+  "request": {
+    "image_bytes": 7105,
+    "image_sha256": "88516aa6b824d65f6e39515b6da536bae852ee23e4652912c9ad309cd20efc0e",
+    "model": "muse-ember-1.0",
+    "prompt": "Left three images are the style references (Percy, Konrad, Zander). The fourth image on the right is the candidate Morgan, a Royal Navy Captain, 48x48 pixels shown at 6x. Score the candidate only. Reply with JSON only: {\"beard_visible\":0-10,\"cap_readable\":0-10,\"face_contrast\":0-10,\"style_match\":0-10,\"fixes\":\"concrete fixes\"}."
+  },
+  "response": {
+    "text": "{\"beard_visible\":3,\"cap_readable\":3,\"face_contrast\":6,\"style_match\":3,\"fixes\":\"Head is too small, off-center and fragmented - crop/rescale to fill frame like references, center face in upper 2/3. Rebuild cap as solid black crown with white band and clear horizontal peak silhouette in solid black/white, remove stray black pixels on right. Add solid dark-brown/grey beard as continuous jaw/chin/chinstrap block under face, not scattered dots. Consolidate to 4-5 flat colors, remove light-grey noise on shoulders/hat, separate face (pale) from dark background with 1px dark outline, enlarge eyes/brow line for face readability.\"}",
+    "usage": {
+      "completion_tokens": 472,
+      "completion_tokens_details": {
+        "reasoning_tokens": 312
+      },
+      "prompt_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 994
+    }
+  }
+}

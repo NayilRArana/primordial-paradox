@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "264cd979f1de8c51ad841e172c69674614abedfc8e8c15896e5b5fc9eec59330",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b6c8b77c24254119:963 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Chip! You said chip!\n2. Hot chips make me smile\n3. Salt and vinegar, boss?\n4. I hate wet rainy days\n5. My fryer hates cold rain\n6. Please leave my fryer be\n7. I hear cricket on radio\n8. Want chicken with chips?\n9. Shop stays warm and kind\n10. Mate, be kind please\n11. No need for rude talk\n12. Friendly words work better\n13. Clever tricks earn chips\n14. Nice trick, well played\n15. You can haggle with respect\n16. chips, chicken, cricket, salt\n17. rain, cold, damp, rust\n18. Warm shops full of regulars\n19. Empty shop on cold days\n20. Warm cheerful upsell with cricket and chips always\n21. Hot chips daily\n22. Cold rainy weather",
+    "usage": {
+      "completion_tokens": 956,
+      "completion_tokens_details": {
+        "reasoning_tokens": 767
+      },
+      "prompt_tokens": 251,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1207
+    }
+  }
+}

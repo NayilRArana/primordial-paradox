@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c1be549e7a14b8da58a640fe385b6c7a551c1442310e68fa4a5aa196ffab9814",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1de2a6c585500846:713 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Southampton. 10 past 4.\", \"Told you this would be wet.\"]",
+    "usage": {
+      "completion_tokens": 1065,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1036
+      },
+      "prompt_tokens": 170,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1235
+    }
+  }
+}

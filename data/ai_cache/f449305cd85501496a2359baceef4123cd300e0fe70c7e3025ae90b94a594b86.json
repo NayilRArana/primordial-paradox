@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f449305cd85501496a2359baceef4123cd300e0fe70c7e3025ae90b94a594b86",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:48Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:89ffbe859b67e833:948 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love a warm cuppa too\n2. My chips stay warm somehow\n3. I guard my dry socks\n4. My wet boots ruin days\n5. Rust eats my best finds\n6. Gulls watch my lunch box\n7. Low tide smells of rain\n8. I walk slow on mud\n9. My detector hums soft today\n10. I keep my cool friend\n11. Please mind your tone mate\n12. We can start again now\n13. Clever trick that was friend\n14. I saw that coming too\n15. Nice move I like it\n16. cuppa, chips, dry, socks\n17. wet, boots, rust, gulls\n18. warm cuppa and dry socks\n19. rust and wet boots\n20. It beeps it always beeps I stay patient\n21. warm cuppa chips\n22. wet boots rust",
+    "usage": {
+      "completion_tokens": 917,
+      "completion_tokens_details": {
+        "reasoning_tokens": 720
+      },
+      "prompt_tokens": 250,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1167
+    }
+  }
+}

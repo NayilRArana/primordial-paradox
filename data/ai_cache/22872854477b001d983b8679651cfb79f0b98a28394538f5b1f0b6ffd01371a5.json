@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "22872854477b001d983b8679651cfb79f0b98a28394538f5b1f0b6ffd01371a5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:799c7b33584af24b:1069 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. My meal deal rules this term\n2. I love my chips by the dock\n3. Our union snacks beat Soton\n4. Hey I beat Soton at pong\n5. I am not small campus vibes\n6. My union is still better fun\n7. I check weather then eat\n8. I queue for pasties at noon\n9. My hobbies cost one pound\n10. Rude? I will share my chips\n11. I am calm with my tea\n12. Hey less bite my sandwich\n13. I spot your tricks at once\n14. My brain beats most puzzles\n15. I learn quick then I laugh\n16. chips, mealdeals, union, dock\n17. rivalry, rain, queues, smallness\n18. Warm chips and Soton banter\n19. Cold chips and losing union\n20. Cheerful practical teasing about food weather and rivalry\n21. Pound shop meals\n22. Soton rivalry banter",
+    "usage": {
+      "completion_tokens": 1899,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1685
+      },
+      "prompt_tokens": 273,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2172
+    }
+  }
+}

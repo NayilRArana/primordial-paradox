@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "94b3658a291f0c2add981c10028746c10fcf66901e3208180f2c5e637d24ea04",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:65ec4816e100b6bf:1011 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I keep chips warm in sun.\n2. My nest smells of fries.\n3. I nap near dock crumbs.\n4. I hate empty quays at dawn.\n5. Chasing me? I fear wet nets.\n6. My wings ache in cold rain.\n7. I patrol the quay for lunch.\n8. Gulls gossip, I just listen.\n9. I count crumbs, never coins.\n10. Rude? I want your fries.\n11. Scoff all you like, I glide.\n12. Yell away, I keep chips.\n13. Clever hands? I watch them.\n14. Your tricks fade, I watch.\n15. Nice feint, I nabbed snacks.\n16. chips, sunshine, salt, gliding\n17. rain, nets, hunger, chasing\n18. chips daily without chase\n19. empty quays after rain\n20. bold squawky smug bragging about stolen crispy chips\n21. Crispy stolen chips\n22. Empty rainy quays",
+    "usage": {
+      "completion_tokens": 2155,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1938
+      },
+      "prompt_tokens": 262,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2417
+    }
+  }
+}

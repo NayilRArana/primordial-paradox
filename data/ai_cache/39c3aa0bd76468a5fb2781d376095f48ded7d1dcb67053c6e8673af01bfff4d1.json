@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "39c3aa0bd76468a5fb2781d376095f48ded7d1dcb67053c6e8673af01bfff4d1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:22Z",
+  "request": {
+    "image_bytes": 18224,
+    "image_sha256": "2427781c19f71ebfc026c1a5e9022a17fa73b13368c0c981e45dcf0eb065f213",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:f16540f5ec76d318:1312 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_L2_clouds.png\",\"technical\":7,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Thicken each strand into uneven overlapping cloud masses with lumpy broken lower edges and vary width from 3 to 7 pixels. Replace flat black fill with dusk slate and mauve tones plus one approved dither pattern for shaded undersides.\"},{\"file\":\"title_L2_clouds_fade1.png\",\"technical\":7,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Break the uniform dashes into clusters of small billows with tapered ends and add darker dithered cores beneath lighter tops. Shift blue fringe to a restrained dusk palette colour and keep each sprite to four colours maximum.\"},{\"file\":\"title_L2_clouds_fade2.png\",\"technical\":8,\"readability\":3,\"style\":3,\"character\":null,\"rec\":\"Merge isolated strokes into wider cloud banks with irregular silhouettes and subtle internal shadow clusters. Use two quiet dither tones instead of solid black to suggest volume at dusk.\"},{\"file\":\"title_L2_clouds_fade3.png\",\"technical\":8,\"readability\":4,\"style\":3,\"character\":null,\"rec\":\"Give clouds layered depth with a bright upper rim, a mid grey body, and a dithered under shadow, all from the master palette. Make shapes lopsided and weathered rather than identical floating lines.\"},{\"file\":\"title_L2_clouds_fade4.png\",\"technical\":8,\"readability\":4,\"style\":3,\"character\":null,\"rec\":\"Restore readable cloud volume lost in fade by adding soft pixel clusters along the top edge and broken shadow patches below. Keep silhouette irregular and avoid repeating the same strand length across the layer.\"},{\"file\":\"title_L2_clouds_flash.png\",\"technical\":7,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Make flash read as illuminated cloud tops with pale grey upper pixels and cooler shadow below, not as thin dark lines. Add puffy uneven masses and use the approved dither pattern sparingly for highlight falloff.\"}]",
+    "usage": {
+      "completion_tokens": 1449,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1003
+      },
+      "prompt_tokens": 931,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2380
+    }
+  }
+}

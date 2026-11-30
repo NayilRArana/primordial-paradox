@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "0f8c10c59ff42252f101571ae05408108e02fd677301754cb84253124f9de329",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:39:45Z",
+  "request": {
+    "image_bytes": 49985,
+    "image_sha256": "01c8a308e93b116da5dbae2b9b566658bf470964dabaef566a72a47d49d19a9a",
+    "model": "muse-ember-1.0",
+    "prompt": "This is a 32x24 tile NES style top down room render for a game intro: a UK university halls car park (Montefiore halls, Southampton). Does it read as a proper, legitimate UK halls car park? Check: perpendicular parking bays on one side of an aisle, white bay dividers, parked cars, a swing gate at the entrance, bollards, a permit sign, a lowered kerb with yellow tactile paving, a halls building and lawn beyond. Give a verdict and the 3 most important visual fixes, in under 150 words."
+  },
+  "response": {
+    "text": "**Verdict: Almost \u2014 it reads as a UK halls car park, but layout errors stop it being convincing.**\n\nYou have the right ingredients in the right places: perpendicular bays at the bottom with white dividers, varied parked cars, an orange-and-white swing gate on the left, small bollards, permit-style signs, a yellow tactile strip at a lowered kerb, and beyond the aisle a brick halls block, pavement, and lawns.\n\n**3 most important fixes:**\n\n1. **Finish the bays.** White lines are missing/intermittent and cars sit in double-width spaces. Draw continuous lines at regular UK bay spacing, one centred car per bay, with a few clearly empty bays.\n2. **Clarify the entrance.** The gate is on the side with no entry road aligned to it, so it reads as fencing. Put the gate/aisle entrance on a clear access road, with the gate spanning that opening.\n3. **Fix scale of details.** The tactile strip is far too wide/long for a crossing \u2014 make it a narrow band at the kerb only. Similarly, enlarge the permit sign\u2019s text/contrast and make bollards unmistakable, or they vanish at NES scale.",
+    "usage": {
+      "completion_tokens": 440,
+      "completion_tokens_details": {
+        "reasoning_tokens": 183
+      },
+      "prompt_tokens": 4140,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4580
+    }
+  }
+}

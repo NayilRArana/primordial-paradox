@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c46ed3c83fb05fda54ed22c85fb10d4247aac6bcb06d95340570d65213462b1d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:52Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d0356d3b0d37e832:1667 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Sash squad hits pier\n2. * They want cake snaps\n3. * Bride fears rain\n4. * You ask for photos\n5. * Bride dies inside\n6. * Still she poses\n7. * Glitter flies up\n8. * L plate wobbles off\n9. * You spare the squad\n10. * Bride breathes out\n11. * Confetti lends mercy\n12. * Sashes spot bruises\n13. * They go quiet\n14. * Glitter stays alert\n15. * Veils tremble hard\n16. * L plate hides bride\n17. * Sashes step back\n18. * Squad wants the bus\n19. * Glitter packs fast\n20. * Bride grabs L plate\n21. * You ask for pics\n22. * Bride answers short\n23. * L plate blocks lens\n24. * You ask for snacks\n25. * Sashes say no food\n26. * Bride hides behind\n27. * You shout hello\n28. * Squad runs for bus\n29. * Glitter drops behind\n30. SHE BEAMS AT YOUR KINDNESS\n31. SASHES CHEER FOR YOU\n32. BRIDE NUDGES THE L PLATE\n33. ONE SASH WIGGLES AT YOU\n34. SQUAD GOES FLAT AND DRY\n35. GLITTER LIES STILL NOW\n36. BRIDE STAMPS HER HEEL\n37. SASHES BOO IN ONE VOICE\n38. CONFETTI CANNON FIRES\n39. THE BRIDE CHECKS HER MAKEUP\n40. wants one more photo\n41. hello friend please share cake\n42. hi friend thanks for glitter\n43. hey friend please join snacks",
+    "usage": {
+      "completion_tokens": 4467,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4086
+      },
+      "prompt_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4917
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "00652f55de62e86b1eff2f7485ca3a60f073d2899caa771a8cb554c5d0131cfb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:22:34Z",
+  "request": {
+    "image_bytes": 90424,
+    "image_sha256": "46319594614580e758216ff70fabca91b5de64f1a898af5fbec48fc42b2a83aa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:aed0daa79cfcb73e:730 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"stocky_navy_lieutenant\":4,\"trident_readable\":4,\"proportions\":5,\"palette_roles\":3,\"sea_aura\":2,\"ff_quality\":3},\"fixes\":[\"Head rows 0-7 all 7 frames: shave 2px off beard block, insert 2x2 skin + 1px eye row and cap brim shadow; make cap navy not blue, keep only ginger hair at sides/back and beard on chin/jaw, not full face mask.\",\"Torso rows 8-15: replace solid royal-blue chest with navy jacket, cut 3px white V at centre neckline with 1px dark tie down middle, add 2 gold buttons and 1 gold rank-stripe pixel on each sleeve cuff on the arm-side only.\",\"Trident column right of body: move shaft 2px left so right hand (row 10-11) grips it in every frame, shorten prong crown to 5px wide with centre prong 2px longer, shade shaft gold-dark on right edge instead of flat yellow mast.\",\"Palette/tiles: cut to 5 colours/frame - navy, gold, skin/ginger (merge beard+shoes to same ginger-brown), white, sea-teal - recolour shoes to brown-black and delete teal torso stripes, ensuring no 8x8 tile exceeds 3 colours.\",\"Sea aura: delete isolated 2px teal squares floating rows 2-6 at frame edges; add 3 attached spray pixels at boots and left shoulder per frame, alternating 1px positions across frames 1-7 for animation.\",\"Walk cycle bottom rows 16-21: alternate legs - frames 1/3/5 left foot forward 2px, right foot back, frames 2/4/6/7 opposite, move arms 1px opposite to legs; currently legs are static variants and trident does not bob with step.\"]}",
+    "usage": {
+      "completion_tokens": 1124,
+      "completion_tokens_details": {
+        "reasoning_tokens": 714
+      },
+      "prompt_tokens": 683,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1807
+    }
+  }
+}

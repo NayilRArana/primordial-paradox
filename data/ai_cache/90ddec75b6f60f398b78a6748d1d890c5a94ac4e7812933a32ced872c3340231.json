@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "90ddec75b6f60f398b78a6748d1d890c5a94ac4e7812933a32ced872c3340231",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:51:08Z",
+  "request": {
+    "image_bytes": 52523,
+    "image_sha256": "68d71841428a79b9a0c7bf502602180bb24a35327dc22f21ce18e9dc88fb01b9",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:51c916d3ea9c0c0e:727 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":4,\"realism_not_cartoony\":3,\"readability\":7,\"style_match\":4},\"fixes\":[\"Rows 8-14 cap region: replace flat teal/red cap with dark navy peaked cap, add 2px black-navy brim row across eyes, center gold badge at x30-34 instead of flat top\",\"Rows 15-27 face region: reduce red beard to ginger-brown, carve 2x3px skin nose bridge and 1px eye slits open instead of closed red bars, cut beard below chin to show skin neck rows 24-27\",\"Rows 28-52 jacket region: recolor teal to navy, keep gold as only accent; shrink white shirt to central 6px V rows 30-40 and narrow red tie to 2px wide, add gold rank stripes only on sleeves rows 44-48\",\"Rows 55-72 hands region: shrink 12-14px fist blobs to 6-7px, add 1px finger notch/indentation, align hands under cuffs - currently oversized cartoony mitts read as chibi\",\"Cols 8-15 rows 0-80 trident: move shaft grip into right/left hand at row 62-70 instead of floating beside leg rows 0-55, align prongs x10-16 vertically above hand\"]}",
+    "usage": {
+      "completion_tokens": 930,
+      "completion_tokens_details": {
+        "reasoning_tokens": 635
+      },
+      "prompt_tokens": 669,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1599
+    }
+  }
+}

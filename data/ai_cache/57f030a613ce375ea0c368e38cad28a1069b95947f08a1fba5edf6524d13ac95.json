@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "57f030a613ce375ea0c368e38cad28a1069b95947f08a1fba5edf6524d13ac95",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T09:49:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0a8a4e489efcb83f:1370 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Turning Tide (wall + fan): At step 30 a 1-step telegraph flashes the right edge, then 3 8px bullets enter from the right at speed 1.5 heading left at y=20,50,80 with a 36px gap at the middle, repeat at 190 with gap at top and 320 with gap at bottom; safe path is guaranteed because only 3 hazards are alive, the 36px gap is wider than the 8px marker, and it moves only on the next pass, giving 150+ steps to cross at speed 2.\n2. Crossing Currents (wall + lob): At step 40 a telegraph flashes top and bottom, then 2 16px bullets enter from the right at speed 1.6 heading left at y=25 and y=75 while a 8px bottle arcs in from the top at speed 1.8 with curve 2.0 deg/step for 40 steps toward the center and lands, no burst; safe path is guaranteed because the two walls leave a 34px middle gap, the lob never overlaps it in y during its arc, and total alive is 3.\n3. Whirlpool Spiral (spiral + wall): At step 30 a telegraph circles the center, then 4 8px bullets spawn 60px from center every 18 steps at speed 2.2, curve 6 deg/step inward for 90 steps (life 90, delay 0 between spawns), tightening to a 28px radius then despawn, repeat once; safe path is guaranteed because spaced 18 steps apart at 2.2 px/step the spiral arms are 39.6px apart along the path, never closing the center, and the marker can orbit outside the 28px core at speed 2.\n4. Breakwater Sieve (wall + fan): At step 40 telegraph flashes right, then 2 16px bullets enter from the right at speed 1.7 heading left at y=30 and y=70, followed 10 steps later by 2 8px bullets from the right aimed at the marker with spread 20 deg at speed 2.0; safe path is guaranteed because the walls leave a 24px gap at y=50, the fan bullets are aimed at the marker's telegraphed position 12 steps prior and cannot reach the gap before passing, and only 4 hazards are alive.\n5. Crest Lob (lob + fan): At step 30 telegraph marks a landing point 50px ahead of the marker, then a 16px bottle enters from the left at speed 2.0 with curve -2.4 deg/step for 50 steps to that point, then bursts into 3 shards fanning upward at speed 1.5 spread 40 deg with life 40; safe path is guaranteed because the bottle is a single hazard until burst, shards move only upward away from the lower 60px of the box, and the marker has 50 steps at speed 2 to exit the 24px exclusion zone.\n6. Receding Reef (wall + spiral): At step 40 telegraph flashes left, then 3 8px bullets enter from the left at speed 1.4 heading right at y=25,55,85, while 1 8px bullet spawns at the top center at speed 1.2 curving 3 deg/step rightward for 120 steps in a shallow spiral ending at the right edge; safe path is guaranteed because the wall gap is 30px at y=40-70, the spiral crosses that gap only after step 100 when the wall has cleared, and max alive is 4.",
+    "usage": {
+      "completion_tokens": 958,
+      "completion_tokens_details": {
+        "reasoning_tokens": 176
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1360
+    }
+  }
+}

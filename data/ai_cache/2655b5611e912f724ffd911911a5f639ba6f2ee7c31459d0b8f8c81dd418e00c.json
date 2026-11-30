@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "2655b5611e912f724ffd911911a5f639ba6f2ee7c31459d0b8f8c81dd418e00c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:26Z",
+  "request": {
+    "image_bytes": 17133,
+    "image_sha256": "0101e8fe2022f09176648fe44b811932b8d096e8fe664bc92ab74fb7776faece",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ecc574b8d70d7aa4:1149 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bilge_slime.png\",\"technical\":8,\"readability\":9,\"style\":5,\"character\":8,\"rec\":\"Remove the smiling face and replace it with dull bilge highlights and a murky green brown palette. Shape the silhouette as an irregular pooling mass with a flat base and uneven drips for a grounded sea slime look.\"},{\"file\":\"deck_rat.png\",\"technical\":7,\"readability\":7,\"style\":5,\"character\":6,\"rec\":\"Use grey brown fur tones and a longer snout with a thin pink tail instead of bright yellow and stubby legs. Add a torn ear notch and darker shading under the belly using only the allowed dither pattern.\"},{\"file\":\"gull.png\",\"technical\":4,\"readability\":3,\"style\":4,\"character\":4,\"rec\":\"Redraw as a side profile gull with white body grey wings and a yellow beak in one connected silhouette. Remove the separate floating blue fragments and align the three frames to a clear flapping cycle.\"},{\"file\":\"rogue_wave.png\",\"technical\":7,\"readability\":6,\"style\":6,\"character\":5,\"rec\":\"Replace the round blob and dot eyes with a cresting wave silhouette with a curling foam tip and darker blue shadow mass. Add wind streak foam pixels at the crest and remove the cute mouth line.\"},{\"file\":\"rope_knot.png\",\"technical\":6,\"readability\":4,\"style\":4,\"character\":null,\"rec\":\"Recolour the yellow black mass to weathered tarred rope browns and sandy grey with visible twisted strand lines. Keep the knot silhouette but remove the face like details and show hanging frayed ends and barnacle specks.\"}]",
+    "usage": {
+      "completion_tokens": 1564,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1204
+      },
+      "prompt_tokens": 887,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2451
+    }
+  }
+}

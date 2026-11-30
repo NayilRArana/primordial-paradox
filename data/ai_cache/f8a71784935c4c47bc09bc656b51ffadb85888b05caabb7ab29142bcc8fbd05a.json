@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f8a71784935c4c47bc09bc656b51ffadb85888b05caabb7ab29142bcc8fbd05a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:51:44Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6b224bef488f59e1:717 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. From a pouch. Rolled thin. You wheeze, then investigate.\n2. * You wheeze dramatically.\n3. * You pose by rain.\n4. Wheezed",
+    "usage": {
+      "completion_tokens": 1438,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1391
+      },
+      "prompt_tokens": 184,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1622
+    }
+  }
+}

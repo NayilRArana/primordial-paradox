@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5de992d51251148eefaa091d37d1e7027511ad6670b13aca602981796f5a207d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3cb09cb351b5fd2d:1021 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. My 10am pint keeps me calm\n2. I tap the app for chips\n3. Cheapest in town, my round\n4. I fear my pint price rising\n5. App froze once, I felt lost\n6. Do not rush my morning sit\n7. Rain outside, I still came in\n8. I like my window table daily\n9. I saved chips for that gull\n10. I will stay calm, friend\n11. My pint and I need peace\n12. I choose cheer over noise\n13. I saw that app trick coming\n14. I tap faster than you do\n15. I know shortcuts by heart\n16. pint, app, chips, mornings\n17. prices, glitches, queues, closing\n18. Cheap morning pint daily\n19. Price rise or app crash\n20. Calm cheerful loyal regular with warm morning chat\n21. Morning pint ritual\n22. Rising pint prices",
+    "usage": {
+      "completion_tokens": 2380,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2171
+      },
+      "prompt_tokens": 268,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2648
+    }
+  }
+}

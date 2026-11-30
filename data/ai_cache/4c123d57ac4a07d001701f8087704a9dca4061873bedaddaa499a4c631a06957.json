@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4c123d57ac4a07d001701f8087704a9dca4061873bedaddaa499a4c631a06957",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:52:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:bfbbfa89de3b64ad:5769 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**Box rules used:** 160\u00d7100, speed 1.2\u20132.4 px/step, \u22644 hazards alive, no spawn within 24px, hitbox inset 2px.\n\n1. **deck_rat_scurry:** `count:2, spread:0` spawns two perfectly overlapping bullets \u2014 no readability gain, wastes the 4-hazard budget. Change `count 2 \u2192 1`.\n\n2. **gull_dive:** The paired slow bullets `speed:0.8` violate the 1.2 minimum and break speed readability vs. the 2.4 divers. Change `speed 0.8 \u2192 1.2`.\n\n3. **wave_crest:** Four wall bullets all at `at:30`, plus presumably more in rest of wall, immediately exceed \u22644 alive and form an unreadable solid wall with 16px spacing. Change the 4th frame `at:30 \u2192 48` to stagger the wall.\n\n4. **rope_knot_tighten:** `curve:\u00b12.5\u00b0/step` with `speed:2.4` is near-maximum speed plus extreme homing curve \u2014 impossible to predict/dodge. Change `curve 2.5 \u2192 1.0`.\n\n5. **slime_splat:** `accel:-0.03` over `life:120` reverses velocity (-2.0 px/step) \u2014 bullets come back at player unfairly. Change `accel -0.03 \u2192 -0.005`.\n\n6. **whistle_rings:** `speed:0.8` below minimum, and `spread:270, count:4` with `curve:1` creates a sweeping arc that fills the box. Change `speed 0.8 \u2192 1.2`.\n\n7. **rum_bottle_lob:** `curve:-2.4` with `life:56, delay:0` \u2014 a max-speed arcing shot with no telegraph and too short to read. Change `life 56 \u2192 90`.\n\n8. **cutlass_sweep:** `delay:3` at `speed:2.4` gives only 3 steps (~0.05s) warning before a 4-bullet spread \u2014 no time to react given hitbox inset. Change `delay 3 \u2192 18`.",
+    "usage": {
+      "completion_tokens": 1091,
+      "completion_tokens_details": {
+        "reasoning_tokens": 599
+      },
+      "prompt_tokens": 2688,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3779
+    }
+  }
+}

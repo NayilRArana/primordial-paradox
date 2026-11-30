@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c94f2afbaac2868b9c042a59e0eb28eecb1e6c46c7c2e1474e92638fa9c744b9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:46b3d07d8f07e21b:718 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Eight hours. Daily. I will\", \"know your hours exactly.\\\"\"]",
+    "usage": {
+      "completion_tokens": 918,
+      "completion_tokens_details": {
+        "reasoning_tokens": 891
+      },
+      "prompt_tokens": 171,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1089
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "04222ad599cc2c4572e2baf5307fc767ea927d183b8f37d1f20cdbc63abb5689",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:952bd00bbfd53fa1:986 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love pound shop meal deals\n2. Chips on the pier are best\n3. Sunny bus rides make my day\n4. At least our union is better\n5. Soton banter is all in fun\n6. We beat them at netball\n7. Lovely weather for a gull\n8. I got lunch from the shop\n9. The bus was late again today\n10. No need to be rude to me\n11. I am still cheerful thanks\n12. Keep it kind please friend\n13. Clever tricks cannot fool me\n14. Nice try I see through it\n15. That trick costs some coins\n16. chips, sunshine, buses, deals\n17. soton, banter, losing, rain\n18. A warm sunny day out\n19. Empty pockets and rain\n20. Cheerful practical warm funny gull loving chip fan\n21. Pound shop deals\n22. Soton student banter",
+    "usage": {
+      "completion_tokens": 1347,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1137
+      },
+      "prompt_tokens": 255,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1602
+    }
+  }
+}

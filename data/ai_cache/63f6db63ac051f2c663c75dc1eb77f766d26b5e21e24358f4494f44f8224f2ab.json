@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "63f6db63ac051f2c663c75dc1eb77f766d26b5e21e24358f4494f44f8224f2ab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:42Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0e558ad2abd417ad:938 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love chips and gravy\n2. I love sunny pub mornings\n3. I love my loyal crew\n4. I hate cold chips sadly\n5. I hate rushed mornings I do\n6. I hate empty pints too\n7. I like quiet morning pints\n8. I check the app daily\n9. I smile at the rain\n10. I will stay calm friend\n11. I still pour you one\n12. I choose kind words always\n13. I saw that trick mate\n14. I like clever play friend\n15. I clap for smart tricks\n16. pint, chips, app, sunshine\n17. rain, rush, cold, crowds\n18. Quiet pint every morning\n19. Rude crowds and rush\n20. Calm cheerful loyal regular who loves quiet mornings\n21. Morning pint sunshine\n22. Rainy rushed crowds",
+    "usage": {
+      "completion_tokens": 1115,
+      "completion_tokens_details": {
+        "reasoning_tokens": 923
+      },
+      "prompt_tokens": 250,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1365
+    }
+  }
+}

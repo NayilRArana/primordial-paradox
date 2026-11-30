@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "30c26f03076befaf8bcbf6cc60202ebd286e1a6f51bbdbc3ad1e069a86da9013",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f03d6010d25fa24d:681 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Please, you two, please.\", \"Please stay. I can't climb.\"]",
+    "usage": {
+      "completion_tokens": 703,
+      "completion_tokens_details": {
+        "reasoning_tokens": 677
+      },
+      "prompt_tokens": 160,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 863
+    }
+  }
+}

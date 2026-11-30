@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ebcf532adcfcf09539dee23dcd047f34227519db892707d3dba57868b89850e7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:20:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ab10b7d3ff6b0056:596 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "**Replace white `#f8f8f8` with sea-teal `#00e8d8`.** Palette stays at 5: navy, ginger-brown, skin, gold, teal. Redraw the white shirt using skin tones/navy shadow, and convert white glints to teal water-sparkles. Teal contrasts well with warm skin/gold/hair and remains distinct from the dark navy jacket.\n\nAura pattern:\n\n- **Shoulder halo:** 2\u20133 px dashed teal arc, 4\u20138 px behind each shoulder, using 1 px dashes separated by 1 px black; alternate dash alignment each frame.\n- **Mid-halo dither:** scattered single teal pixels in a checker pattern, forming a faint 8\u201312 px halo that fades outward rather than forming a solid outline.\n- **Feet water-ring:** horizontal dashed teal ellipse beneath the boots, 1 px thick, 2 px dashes with 2 px gaps; shift the dashes left/right on alternate frames.\n- **Spray dots:** small asymmetric clusters of 1\u20132 px teal near forearms, hands, and trident, 3\u20136 px from the sprite edge.\n- **Water glints:** recolor the former white sparkle pixels to teal and blink them on alternating frames near the trident and chest.\n- **Tile safety:** place teal only in tiles containing at most two existing colours, preserving the 3-colour-per-tile limit; omit or move teal pixels in tiles already containing navy, ginger, and skin/gold.",
+    "usage": {
+      "completion_tokens": 1447,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1113
+      },
+      "prompt_tokens": 197,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1644
+    }
+  }
+}

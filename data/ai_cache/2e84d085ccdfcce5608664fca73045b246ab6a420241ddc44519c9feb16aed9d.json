@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2e84d085ccdfcce5608664fca73045b246ab6a420241ddc44519c9feb16aed9d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:705b235adda2ede2:1745 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * DI in mac. Tea cold.\n2. * He wants your statement.\n3. * He fears vague answers.\n4. * You say hello. He sighs.\n5. * He notes your accent.\n6. * I have a few questions.\n7. * You thump him. He wobbles.\n8. * Mac flaps. Tea spills sadly.\n9. * You spare him. He blinks.\n10. * He files that under odd.\n11. * He offers you a seat.\n12. * He sees your file. Wary.\n13. * Mac collar up. Step back.\n14. * He asks slowly this time.\n15. * He sees your file. Nope.\n16. * His tea shakes. A lot.\n17. * Backup looks quite appealing.\n18. * He sees your file. Run?\n19. * He clutches his empty mug.\n20. * He wants an early night.\n21. * He stares. Tea untouched.\n22. * He asks about the bruises.\n23. * I have a few questions.\n24. * He hides behind the bin.\n25. * His voice goes very quiet.\n26. * He asks. He does not blink.\n27. * He drops his notebook. Twice.\n28. * He whispers. Please go now.\n29. * He backs to the station.\n30. MOSTLY HARMLESS, YOU.\n31. THAT IS A SURPRISE.\n32. NOTED. COME SIT DOWN.\n33. HMM. TEA MIGHT HELP.\n34. RIGHT. STATEMENT TIME.\n35. I HAVE A FEW QUESTIONS.\n36. THAT WAS UNWISE.\n37. FILE UPDATED. OBVIOUSLY.\n38. MAC COAT SWINGS WIDE\n39. THE DI SIGHS AT YOU\n40. he wants one more sip\n41. hello friend please sit\n42. thanks friend lets talk\n43. friend please have some tea",
+    "usage": {
+      "completion_tokens": 754,
+      "completion_tokens_details": {
+        "reasoning_tokens": 341
+      },
+      "prompt_tokens": 463,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1217
+    }
+  }
+}

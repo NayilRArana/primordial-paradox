@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "963804389cf62294ff20b2123e22492c84aa2af5ea20d3d89e2255e52c403da5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:33:29Z",
+  "request": {
+    "image_bytes": 9600,
+    "image_sha256": "64cfadab63b37da4fcba22e4bf0db48b5ef9464db0df99e1171888f05a91d65b",
+    "model": "muse-ember-1.0",
+    "prompt": "Critique this NES RPG TALK entry screen for clarity in under 80 words: can a new player tell what to type and how to send?"
+  },
+  "response": {
+    "text": "Partly clear, but not sendable for a new player. \"TYPE YOUR OWN LINE\" and the \"hello friend\" text show what to type, and TAB/ESC explain cycling ideas and leaving. But nowhere says press ENTER (or START) to send, nor where the cursor is. \"ALREADY SAID THAT\" and counters are unexplained. Add: \"ENTER:SEND\" beside TAB/ESC.",
+    "usage": {
+      "completion_tokens": 446,
+      "completion_tokens_details": {
+        "reasoning_tokens": 353
+      },
+      "prompt_tokens": 768,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1214
+    }
+  }
+}

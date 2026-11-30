@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d8c7dbcc03246d5cb625d884ec5536116a3a4b53e72cf5071ab682884c2d4dd0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:106d42a3cb5a2d71:1682 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Scarfed Saints pensioner\n2. * He wants chips, calm hope\n3. * He fears weather and VAR\n4. * He raises his flask\n5. * He sighs about August\n6. * His scarf flutters\n7. * He drops his chips\n8. * He yells we were robbed\n9. * You let him keep seat\n10. * He offers one chip back\n11. * He smiles past his scarf\n12. * Wary eyes check boots\n13. * He holds flask as shield\n14. * He counts your steps\n15. * He hugs his scarf tight\n16. * His flask rattles loudly\n17. * He steps behind a bin\n18. * Terrified he scans gates\n19. * He grips scarf to run\n20. * He whispers of leaving\n21. * Easy now, soft boots\n22. * He guards his chips flat\n23. * His flask taps his scarf\n24. * He trades space for calm\n25. * His voice squeaks shyly\n26. * He clutches flask tight\n27. * He begs the bus comes\n28. * His shoes squeak wetly\n29. * He mouths ticket, home\n30. YOU SHARE CHIPS KINDLY\n31. ONE CHIP FOR HIS FLASK\n32. SCOOT A BIT FOR LEGROOM\n33. SHIFT YOUR SCARF MY WAY\n34. RAIN AGAIN OF COURSE\n35. HE SIGHS AT THE SKY\n36. WE WERE ROBBED AGAIN\n37. THAT CHIP WAS MINE\n38. SCARF SNAPS LIKE FLAG\n39. HE WAITS FOR CHIPS AGAIN\n40. wants last warm pie\n41. hello friend please share chips\n42. thanks friend please pass flask\n43. dear friend thanks for waiting",
+    "usage": {
+      "completion_tokens": 4011,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3601
+      },
+      "prompt_tokens": 453,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4464
+    }
+  }
+}

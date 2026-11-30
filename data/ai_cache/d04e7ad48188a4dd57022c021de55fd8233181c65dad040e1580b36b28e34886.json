@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d04e7ad48188a4dd57022c021de55fd8233181c65dad040e1580b36b28e34886",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d3e42ffd277fe9f5:728 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"I built this. Each door\", \"you use, I funded it.\\\"\"]",
+    "usage": {
+      "completion_tokens": 540,
+      "completion_tokens_details": {
+        "reasoning_tokens": 512
+      },
+      "prompt_tokens": 175,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 715
+    }
+  }
+}

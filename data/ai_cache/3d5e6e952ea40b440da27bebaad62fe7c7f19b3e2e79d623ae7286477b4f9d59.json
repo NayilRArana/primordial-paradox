@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3d5e6e952ea40b440da27bebaad62fe7c7f19b3e2e79d623ae7286477b4f9d59",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:23:04Z",
+  "request": {
+    "image_bytes": 7082,
+    "image_sha256": "265048c98271477c6b36748968e3e68aef0b895df4a203cef21242c81dde3134",
+    "model": "muse-ember-1.0",
+    "prompt": "Left three images are the style references (Percy, Konrad, Zander). The fourth image on the right is the candidate Morgan, a Royal Navy Captain, 48x48 pixels shown at 6x. Score the candidate only. Reply with JSON only: {\"beard_visible\":0-10,\"cap_readable\":0-10,\"face_contrast\":0-10,\"style_match\":0-10,\"fixes\":\"concrete fixes\"}."
+  },
+  "response": {
+    "text": "{\"beard_visible\":3,\"cap_readable\":4,\"face_contrast\":5,\"style_match\":4,\"fixes\":\"Darken beard 2-3 shades below skin tone and add dark outline on at least one side to separate beard from face; add 2-3px dark mouth/nose shadow in beard center; separate cap with solid black visor band across forehead and add white/light badge pixel cluster to read as Royal Navy cap; sharpen face edge with dark side-shadow pixels like Percy/Konrad instead of pale-to-pale blending.\"}",
+    "usage": {
+      "completion_tokens": 413,
+      "completion_tokens_details": {
+        "reasoning_tokens": 291
+      },
+      "prompt_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 935
+    }
+  }
+}

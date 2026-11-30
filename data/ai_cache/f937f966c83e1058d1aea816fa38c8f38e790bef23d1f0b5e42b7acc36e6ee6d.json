@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f937f966c83e1058d1aea816fa38c8f38e790bef23d1f0b5e42b7acc36e6ee6d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5a11cd0e226b5f93:968 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I adore my sponge cake\n2. My jam goes first always\n3. I brought cake for all\n4. I mind crumbs on chairs\n5. I dislike cream first talk\n6. I tire of soggy bottoms\n7. I see you found my tin\n8. I packed tea for later\n9. I keep spare napkins handy\n10. I will ignore that rudeness\n11. I expect manners please\n12. I shall not share cake\n13. I spot your clever trick\n14. I saw that sleight dear\n15. I still judge fairly friend\n16. sponge, jam, crafts, tea\n17. crumbs, soggy, rudeness, heresy\n18. I want fair judging today\n19. I fear soggy crumbs always\n20. Gracious but firm about cake and table manners\n21. Victoria sponge cake\n22. Soggy sponge cake",
+    "usage": {
+      "completion_tokens": 1069,
+      "completion_tokens_details": {
+        "reasoning_tokens": 866
+      },
+      "prompt_tokens": 248,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1317
+    }
+  }
+}

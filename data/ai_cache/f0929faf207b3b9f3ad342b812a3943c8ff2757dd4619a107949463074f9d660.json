@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f0929faf207b3b9f3ad342b812a3943c8ff2757dd4619a107949463074f9d660",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3f7c708b8e7d010f:1527 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Pompey fan, lost, cold.\n2. * Wants ferry, home tea.\n3. * Fears gulls, wrong bus.\n4. * You ask for directions.\n5. * He hides scarf shyly.\n6. * He whispers play Pompey.\n7. * You beat him in chat.\n8. * He laughs, shares chip.\n9. * You spare him, smile.\n10. * He gives you warm chips.\n11. * He says thanks, mate.\n12. * You hurt folk. He waits.\n13. * He hides scarf, is wary.\n14. * He asks, near the ferry.\n15. * You hurt many. He fears.\n16. * He hides scarf, shakes.\n17. * He wants the ferry now.\n18. * Menace. He wants to go.\n19. * He waves at the ferry.\n20. * He whispers, voice low.\n21. * You talk. He stays wary.\n22. * He hides scarf, nods.\n23. * He asks ferry, low tone.\n24. * You talk. He feels fear.\n25. * He hides scarf, still.\n26. * He wants ferry, now.\n27. * You talk. He steps back.\n28. * He sees door, wants out.\n29. * He still wants ferry.\n30. PLAY UP POMPEY, SOFTLY\n31. WARM CHIPS FOR A PAL\n32. A GULL EYES YOUR CHIPS\n33. IT THINKS THIS IS A CAFE\n34. RIGHT. FERRY IS THAT WAY\n35. MIND THE GULL, MATE\n36. STOP NUDGING THE GULL\n37. LEAVE MY CHIPS ALONE\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend here is warm chips\n43. hello friend thanks for chatting",
+    "usage": {
+      "completion_tokens": 3887,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3458
+      },
+      "prompt_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4303
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ed8bb3afe1511fadc9bf6b47947804d21fcdfb8f8fd8550a15459bb0a8c6bab1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4c718977cc0c0785:703 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Third floor, like yours.\", \"Lift broke Tue. Can't climb\"]",
+    "usage": {
+      "completion_tokens": 2133,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2109
+      },
+      "prompt_tokens": 162,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2295
+    }
+  }
+}

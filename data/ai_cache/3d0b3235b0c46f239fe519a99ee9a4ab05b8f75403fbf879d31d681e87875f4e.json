@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3d0b3235b0c46f239fe519a99ee9a4ab05b8f75403fbf879d31d681e87875f4e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ab68edfdee7e6698:1726 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A PCSO stands here.\n2. * He wants quiet streets.\n3. * He fears loud bikes.\n4. * You speak to him.\n5. * He said morning, sir.\n6. * His radio crackles.\n7. * You swing your fist.\n8. * His whistle drops.\n9. * You lower your hands.\n10. * He nods, quite relieved.\n11. * He keeps big distance.\n12. * After hurt folk, wary.\n13. * One step back, please.\n14. * He grips radio tight.\n15. * Much hurt. He shakes.\n16. * His hi vis trembles too.\n17. * He edges near a bin.\n18. * A menace. He must go.\n19. * He waves toward buses.\n20. * He backs up fast.\n21. * Wary talk. He asks why.\n22. * He says, \"Behave.\"\n23. * He notes your shoes.\n24. * Frightened talk starts.\n25. * He asks, \"All well?\"\n26. * He checks his whistle.\n27. * Terrified. He squeaks.\n28. * He says, \"Bus now.\"\n29. * He points at the stop.\n30. THANKS SIR. THAT IS KIND.\n31. THAT CHEERS ME RIGHT UP.\n32. A QUICK WORD THEN, FRIEND.\n33. MIND YOUR STEP BY THE KERB.\n34. NOTED. I SHALL MENTION IT.\n35. VERY WELL. ON YOUR WAY.\n36. THAT WAS NOT VERY NICE.\n37. I SHALL FILE THAT TONIGHT.\n38. WHISTLE PEERS FROM POCKET\n39. HE CHECKS THE BUS TIMES\n40. says he must file it\n41. hello friend please help\n42. thanks friend for chatting\n43. please friend, share crisps",
+    "usage": {
+      "completion_tokens": 2590,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2194
+      },
+      "prompt_tokens": 455,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3045
+    }
+  }
+}

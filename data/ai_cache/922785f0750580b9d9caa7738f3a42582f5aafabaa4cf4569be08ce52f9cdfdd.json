@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "922785f0750580b9d9caa7738f3a42582f5aafabaa4cf4569be08ce52f9cdfdd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T10:12:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ba0ed3f34d0db974:1239 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. 0-33 TEAL CALM: slow trident raise, teal background, white flash only on plant, 1 hazard at 1x speed, name flash \"GENTLE SURGE\" - teaches lanes on 160x100 box.\n2. 0-33: fixed wall row with 1 gap, 30-step telegraph lane lit teal, no shake, 8px marker, mercy text \"HE DROWNS\" - slow, readable, dodgeable while talking.\n3. 34-66 STORMY RAIN: rain streaks background, camera shake 2px on trident slam, 2 hazards at 1.25x, brighter flash, name flash \"THE VEIL TIGHTENS\" - added aimed lane, still 30-step telegraph.\n4. 34-66: spiral shrinks to box edge, 16px hazards, delayed burst after telegraph, tint pulses dark teal, boss thrashes side-to-side - more pressure but same telegraph warning.\n5. 34-66: lightning column telegraph for 30 steps then 1-frame bolt, max 3 hazards alive, shake 4px, name flash \"STORM ANSWERS\" - fairness kept by no overlap on telegraph frame.\n6. 67-100 NEAR BLACK: background near black, white screen flash full, shake 6px, 4 hazards at 1.5x, name flash \"THE DEEP CALLS\" - desperation peak, all lanes signaled before damage.\n7. 67-100: trident planted center, rotating spiral + fixed outer walls, 32px hazards capped at 4 total, telegraph ring before each shrink - fast but box remains escapable.\n8. 67-100: delayed double bursts in sequence, 30-step flashing telegraph per burst, boss sprite flickers 3 NES colours, name flash \"LEVIATHAN'S WRATH\" - intensity rises, fairness via staggered timing.\n9. All bands fairness rule: never >4 hazards alive, never overlap player spawn, telegraph always precedes damage, speed increase only +0.25x per band, shake scales 0/2/6px.\n10. 67-100 mercy climax: shake and flash peak, then 1-second calm teal before final TALK window, name flash \"ABYSSAL CROWN\" - boss desperate fighting veil, player rewarded with safe mercy chance.",
+    "usage": {
+      "completion_tokens": 599,
+      "completion_tokens_details": {
+        "reasoning_tokens": 81
+      },
+      "prompt_tokens": 320,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 919
+    }
+  }
+}

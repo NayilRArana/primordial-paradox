@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f68c4f251693bed6c0a7d389a54a06202802ff87303f91828a6d169875d39e02",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T21:14:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d834f7cc510a5088:12510 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"A\": {\"battle_intro_morgan\": [[\"Morgan drops the barrier.\", \"\\\"Bag check. Rules.\\\"\", \"Talk him round, or fight.\"]], \"talk_morgan\": [[\"\\\"Form MN-9, please.\\\"\", \"He waits with a pen.\", \"\\\"He is on his way.\\\"\"]], \"morgan_win_kill\": [[\"Morgan's pen rolls away.\", \"The barrier arm stays up.\", \"Nobody checks your bag.\"]], \"morgan_win_spare\": [[\"Morgan stamps your hand.\", \"It reads APPROVED.\", \"\\\"Go on. Mind the tea.\\\"\"]], \"quay_morgan_pre\": [[\"Rain blows sideways here.\", \"Captain Morgan waits.\", \"His clipboard is dry.\"], [\"\\\"Name. Business. STORM.\\\"\", \"Cloud fills his eyes.\", \"His pen sparks a little.\"], [\"The storm is using him.\", \"You must free him.\"]], \"quay_morgan_intro\": [[\"Captain Morgan salutes.\", \"Thunder answers him.\", \"Talk him round, or fight.\"]], \"quay_morgan_win_spare\": [[\"The cloud leaves his eyes.\", \"\\\"Was I shouting? Sorry.\\\"\", \"He puts his pen away.\"]], \"quay_morgan_win_kill\": [[\"Captain Morgan sits down.\", \"His clipboard drifts away.\", \"The rain keeps falling.\"]], \"quay_morgan_after_spare\": [[\"\\\"Where is my cap?\\\"\", \"\\\"Never mind. Thank you.\\\"\", \"\\\"Go. Percy is worse.\\\"\"], [\"The wind moves south.\", \"The bridge is calling.\"]], \"quay_morgan_after_kill\": [[\"Morgan does not get up.\", \"The wind keeps his cap.\", \"Nobody speaks.\"], [\"The bridge is calling.\"]], \"quay_morgan_thanks\": [[\"\\\"Thank you. Truly.\\\"\", \"\\\"The board says go.\\\"\", \"\\\"I never did read it.\\\"\"]], \"quay_bridge_wind\": [[\"The wind pushes you back.\", \"The bridge is barred.\", \"While Morgan is possessed.\"]], \"quay_shopkeeper_idle\": [[\"\\\"Cash or card. No fuss.\\\"\"]], \"quay_dock_office\": [[\"A counter, a lamp, a book.\", \"Two men stand there.\", \"One owns the kettle.\"], [\"\\\"You are the last one.\\\"\", \"\\\"Your name, then. Slowly.\\\"\", \"His pen is ready.\"], [\"A line fills the book.\", \"The ink is already dry.\", \"A tea ring sits beside.\"]], \"quay_dock_office_pass\": [[\"\\\"Berth nine. Deck two.\\\"\", \"\\\"Stay in your cabin.\\\"\", \"He tears a pink slip.\"], [\"\\\"Sign it and come on.\\\"\", \"\\\"I must hold this ladder.\\\"\", \"\\\"It is holding my tea.\\\"\"], [\"The slip changes hands.\", \"It is warm from a pocket.\", \"The gate shuts behind.\"]]",
+    "usage": {
+      "completion_tokens": 742,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      },
+      "prompt_tokens": 3490,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4232
+    }
+  }
+}

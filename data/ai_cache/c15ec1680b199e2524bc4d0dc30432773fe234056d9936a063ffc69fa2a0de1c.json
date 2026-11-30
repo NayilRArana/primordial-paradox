@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c15ec1680b199e2524bc4d0dc30432773fe234056d9936a063ffc69fa2a0de1c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:29Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:221d4b1426e809d7:1515 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Raj runs The Bitterne.\n2. * He wants a calm quiz.\n3. * He fears chaos and mess.\n4. * You greet Raj at bar.\n5. * You ask of quiz teams.\n6. * You offer help with ale.\n7. * You beat Raj in quiz.\n8. * You win warm chips too.\n9. * You spare Raj the loss.\n10. * You buy his folks tea.\n11. * Raj smiles with thanks.\n12. * Raj steps back wary now.\n13. * He watches your hands.\n14. * Quiz hall goes quiet.\n15. * Raj hides the good mugs.\n16. * He keeps quiz short.\n17. * Regulars whisper at bar.\n18. * Raj eyes side door fast.\n19. * He packs quiz cards up.\n20. * He wants to close early.\n21. * You ask Raj softly why.\n22. * He says you scare folk.\n23. * You nod and step back.\n24. * You speak slow and low.\n25. * Raj holds his coat tight.\n26. * He fears a loud row.\n27. * You whisper please go.\n28. * Raj shakes, eyes door.\n29. * He begs for quiet night.\n30. WARM. CHIPS ARE NICE.\n31. THANKS FOR KIND WORDS\n32. PLEASE KEEP QUIZ CALM\n33. A NUDGE AND A SMILE\n34. FLAT ALE ALL ROUND\n35. QUIZ POSTPONED FOR NOW\n36. NO ROWS IN THIS LOCAL\n37. QUIET VOICES PLEASE\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. dear friend thanks for tea\n43. kind friend please keep calm",
+    "usage": {
+      "completion_tokens": 1458,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1063
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1871
+    }
+  }
+}

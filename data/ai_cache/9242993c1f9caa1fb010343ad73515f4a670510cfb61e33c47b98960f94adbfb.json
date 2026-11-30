@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "9242993c1f9caa1fb010343ad73515f4a670510cfb61e33c47b98960f94adbfb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:23:07Z",
+  "request": {
+    "image_bytes": 7120,
+    "image_sha256": "0b930c0e72b239b127df5d79c25cfae3665e4cbff4ec5c66fd5b21e5c9c572e8",
+    "model": "muse-ember-1.0",
+    "prompt": "Left three images are the style references (Percy, Konrad, Zander). The fourth image on the right is the candidate Morgan, a Royal Navy Captain, 48x48 pixels shown at 6x. Score the candidate only. Reply with JSON only: {\"beard_visible\":0-10,\"cap_readable\":0-10,\"face_contrast\":0-10,\"style_match\":0-10,\"fixes\":\"concrete fixes\"}."
+  },
+  "response": {
+    "text": "{\"beard_visible\":5,\"cap_readable\":6,\"face_contrast\":7,\"style_match\":5,\"fixes\":\"Darken beard 2-3 shades vs skin and hair with solid chunky pixels to separate from cap/hair, remove grey dither/noise in hair and beard for flat Percy-style color blocks; simplify cap to solid black silhouette with 1 white badge highlight and crisp brim line against skin; add dark outline between face shadow and shoulder/background, reduce light grey hair pixels on face side, make eye/nose/mouth single-pixel dark accents like references.\"}",
+    "usage": {
+      "completion_tokens": 352,
+      "completion_tokens_details": {
+        "reasoning_tokens": 223
+      },
+      "prompt_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 874
+    }
+  }
+}

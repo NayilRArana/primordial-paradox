@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "00362e5ded20bbd69de752077015b0829e0bc16c67f6f9467fcfa2f1a74117ff",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2cd039b336b7d69f:1493 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Red has lukewarm coffee.\n2. * Wants the 7.45 ferry.\n3. * Fears more delays daily.\n4. * You ask about the ferry.\n5. * He sighs at the pier.\n6. * Coffee sloshes in cup.\n7. * You bump his coffee.\n8. * It spills near gulls.\n9. * You step back kindly.\n10. * He nods with thanks.\n11. * The gull keeps watch.\n12. * Red steps back from you.\n13. * His lanyard swings fast.\n14. * He guards his coffee.\n15. * Red clutches his coffee.\n16. * He eyes the pier gate.\n17. * His voice shakes softly.\n18. * Red wants to leave now.\n19. * He backs toward gate.\n20. * He clutches his lanyard.\n21. * You speak with care.\n22. * He listens, still wary.\n23. * He nods from afar.\n24. * You speak very softly.\n25. * He trembles at your words.\n26. * He hugs his coffee cup.\n27. * You whisper your name.\n28. * He shakes his head.\n29. * He looks for the gate.\n30. THANKS FRIEND THAT HELPS\n31. WARM CHIPS AND CALM SEA\n32. A GENTLE NUDGE FROM GULL\n33. THE GULL BUMPS YOUR HAND\n34. THE 7.45 IS DELAYED AGAIN\n35. COFFEE IS STILL LUKEWARM\n36. DO NOT TOUCH MY LANYARD\n37. MY CHIPS ARE NOT YOURS\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend for waiting with me\n43. please friend enjoy your coffee",
+    "usage": {
+      "completion_tokens": 2094,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1674
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2507
+    }
+  }
+}

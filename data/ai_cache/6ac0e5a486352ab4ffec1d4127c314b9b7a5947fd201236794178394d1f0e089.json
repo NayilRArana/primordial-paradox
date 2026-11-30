@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6ac0e5a486352ab4ffec1d4127c314b9b7a5947fd201236794178394d1f0e089",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:28:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d1b9e2b01f9140aa:1175 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. a) It's just the one bag.\n My wife's things in it.\n I'm sorry to ask.\n\n2. a) One bag, that's all.\n Her things. She kept them.\n Sorry. I hate asking.\n\n3. a) Not much weight now.\n That's why just one bag.\n I can't do the stairs.\n\n4. b) I'll take it up.\n Two minutes, that's all.\n No trouble at all.\n\n5. b) Leave it with me.\n I'll take it up there.\n Back in two minutes.\n\n6. b) I'll do it for you.\n It's just up the stairs.\n Won't be a minute.\n\n7. c) Get in the car.\n We're off to the south.\n I'll explain on the road.\n\n8. c) In now, Zander.\n We're driving south.\n I'll tell you later.\n\n9. c) We're leaving now.\n Just get in the car.\n Reason on the road.\n\n10. d) Ten past four.\n I said it'd be wet.\n You didn't listen.\n\n11. d) It's ten past four.\n Told you it'd be wet.\n Look. There's the quay.\n\n12. d) Ten past four.\n I did say it'd be wet.\n Storm, as promised.",
+    "usage": {
+      "completion_tokens": 416,
+      "completion_tokens_details": {
+        "reasoning_tokens": 157
+      },
+      "prompt_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 730
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5124ae931a9d9db7e0a45e9e52cd53b025931174ece369d98eff0a903e9eebab",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:56Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1ecc563acfbb139e:1051 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I brought extra cake\n2. My sponge rises well\n3. I love a good brew\n4. Do not judge my sponge\n5. Cream first is wrong\n6. My tin stays shut tight\n7. I like rain at fairs\n8. I note the weather\n9. I smell flowers in hall\n10. I shall not share cake\n11. I think you should go\n12. I will pour tea later\n13. Tricks will not fool me\n14. I bake for honest folk\n15. No short cuts for sponge\n16. cake, jam, tea, sponge\n17. soggy, criticism, shortcuts, burntedges\n18. A fair win and tea\n19. Soggy sponge and boos\n20. Gracious firm tones about cake and weather always\n21. Victoria sponge baking\n22. Jam first debates",
+    "usage": {
+      "completion_tokens": 1667,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1478
+      },
+      "prompt_tokens": 266,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1933
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "30ea6229c8bebf72bc550728e86e3b83343862856ab8b0e02aa36d3d7627acd3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:27:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:07a0011154aeb411:1964 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. B1 THE GODS NEVER DIED.\nTHEY WERE PUT IN STORAGE.\nTHEY WERE FORGOTTEN.\nB2 THE VEIL IS COMING APART.\nIT HAS NOT BEEN PATCHED.\n1. B3 A SCIENTIST. A STUDENT.\nA SAILOR. A CEO.\nTHEY HAVE FORGOTTEN WHO THEY ARE.\nB4 A MAN DRIVES SOUTH.\nTHE BOY HE RAISED SITS BESIDE HIM.\nTHE RADIO IS STILL ON.\nB5 ENTROPY IS SPEEDING UP.\nTHE QUEUE IS NOT.\nB6 SOUTHAMPTON. OCTOBER.\nRAIN, OBVIOUSLY.\n\n2. B1 THE GODS WERE STORED.\nNO ONE CAME TO COLLECT THEM.\nSO NO ONE DID.\nB2 THE VEIL IS COMING APART.\nNO ONE LOGGED THE DAMAGE.\n2. B3 KONRAD. THE SCIENTIST.\nZANDER. THE STUDENT.\nA SAILOR. A CEO. NONE REMEMBER.\nB4 A MAN DRIVES THE BOY SOUTH.\nHE RAISED HIM. THE BOY TOOK THE MAP.\nTHE SNACKS ARE NOT FOR YOU.\nB5 PAPERWORK IS ALSO SPEEDING UP.\nIT IS JUST NOT HELPING.\nB6 SOUTHAMPTON. OCTOBER.\nRAIN, OBVIOUSLY.\n\n3. B1 STORAGE WAS CHEAPER.\nTHE GODS WAITED IN BOXES.\nTHEY HAVE BEEN FORGOTTEN.\nB2 THE VEIL IS COMING APART.\nTHE SEAMS ARE SHOWING.\nB3 FOUR PEOPLE WE DO NOT KNOW.\nTHEY HAVE FORGOTTEN WHO THEY ARE.\n3. B4 A MAN DRIVES SOUTH TO THE SEA.\nTHE YOUNG MAN HE RAISED IS WITH HIM.\nHE SAYS HE KNOWS THE WAY.\nB5 ENTROPY MOVES FAST.\nTHE FORMS MOVE SLOWER.\nB6 SOUTHAMPTON. OCTOBER.\nRAIN, OBVIOUSLY.",
+    "usage": {
+      "completion_tokens": 771,
+      "completion_tokens_details": {
+        "reasoning_tokens": 340
+      },
+      "prompt_tokens": 491,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1262
+    }
+  }
+}

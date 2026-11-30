@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "58b66ffec03e6e1d6acb7c021f603d51f30fd28e7fe2765e4a9188cc1429d37a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:40:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Write 3 short NES RPG intro lines (max 26 chars each, start with '* ', plain ASCII, no dashes) for a friendly Indian chip shop owner who upsells ('salt and vinegar, boss?'). Warm, funny, observational. Examples: '* A gull eyes the chips', '* It fears a closed lid'. Reply as a numbered list 1 to 3, nothing else.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Patel: salt and vinegar?\n2. * He calls you boss again\n3. * He adds salt, no charge",
+    "usage": {
+      "completion_tokens": 657,
+      "completion_tokens_details": {
+        "reasoning_tokens": 621
+      },
+      "prompt_tokens": 88,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 745
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9330a8b878dc68d207dc24a7d40e1241244ccb80329298690f06aed73e4534e5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T21:13:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7aa6fd8900d2748b:12517 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"A\": {\"s1_approach_lines_1\": [[\"Wessex Lane. Two wings\", \"of red brick. A lawn.\", \"A bike rack near the gate.\"], [\"A man stands by the gate\", \"holding a box he has not\", \"put down yet.\"], [\"He is waiting for you.\"]], \"s1_approach_lines_2\": [[\"\\\"Montefiore. Fourth block.\", \"You are in the small room.\\\"\"], [\"\\\"The letter said this room.\\\"\", \"Desk is under the window.\"], [\"\\\"I wrote the letter. I asked\", \"for the small room.\\\"\"]], \"s1_approach_lines_3\": [[\"He picks up the second box\", \"without being asked.\", \"He does not hand it over.\"], [\"\\\"Your brother had a first\", \"by your age.\\\"\", \"\\\"You will not be the second\"], [\"disappointment in this\", \"family.\\\"\"]], \"s1_approach_lines_4\": [[\"He walks in without\", \"looking back to see\", \"if you follow you.\"]], \"s1_courtyard_lines_1\": [[\"A square of lawn between\", \"the two wings. Bins.\", \"A door marked LAUNDRY.\"], [\"\\\"Eight hours a day. I will\", \"know the hours you keep.\\\"\"], [\"\\\"I have a timetable, Dad.\\\"\"]], \"s1_courtyard_lines_2\": [[\"\\\"You have a timetable I\", \"have already seen.\\\"\"], [\"He does not raise his\", \"voice. That is what\", \"makes it land.\"], [\"\\\"In second year you will\", \"have a paper. Not a hope\", \"of one. A paper.\\\"\"]], \"s1_courtyard_lines_3\": [[\"Somewhere above, a window\", \"slams shut.\"]], \"s1_room_lines_1\": [[\"Room 4.12. A bed, a desk\", \"under the window, a chair,\", \"and a wardrobe.\"], [\"The wardrobe door\", \"is swollen shut.\"], [\"\\\"The desk faces the wall so\", \"the window cannot\", \"distract you.\\\"\"]], \"s1_room_lines_2\": [[\"\\\"I can turn it. Try me.\\\"\"], [\"\\\"You can. You will not.\\\"\"], [\"He squares the last box\", \"against the wall\", \"with his foot.\"]], \"s1_room_lines_3\": [[\"\\\"I built this. Every door\", \"you walk through,\", \"I paid for it.\\\"\"], [\"The radiator ticks as\", \"he speaks, then stops.\"], [\"\\\"Do not embarrass me in\", \"front of people\", \"who matter.\\\"\"]], \"s1_room_lines_4\": [[\"He leaves. The door does\", \"not quite close.\", \"On the desk is a card\"], [\"in his hand: MONTEFIORE,\", \"4.12.\"], [\"\\\"Right.\\\"\"]]}, \"B\": {\"s1_approach_lines_1\": [[\"Wessex Lane. Two red brick\", \"wings, a lawn, and a\", \"bike rack by the gate.\"], [\"A man waits there with\", \"a box in his arms.\", \"He has not put it down.\"], [\"He looks at you.\"]], \"s1_approach_lines_2\": [[\"\\\"Montefiore Hall. Fourth block.\\\"\", \"You will have the small room.\\\"\"], [\"\\\"That matches the letter.\\\"\", \"The desk is by the window.\"], [\"\\\"I wrote that letter.\\\"\", \"\\\"I asked for the small room.\\\"\"]], \"s1_approach_lines_3\": [[\"He lifts the second box\", \"himself, without asking.\", \"He keeps hold of it.\"], [\"\\\"Your brother had a first\", \"at your age.\\\"\", \"\\\"You will not be the second\"], [\"letdown in this family.\\\"\"]], \"s1_approach_lines_4\": [[\"He goes in first.\", \"He does not look back\", \"to check you are there.\"]], \"s1_courtyard_lines_1\": [[\"A lawn sits between the\", \"two wings. There are bins.\", \"A door says LAUNDRY.\"], [\"\\\"Eight hours a day. I will\", \"know the hours you keep.\\\"\"], [\"\\\"I have a timetable.\\\"\"]], \"s1_courtyard_lines_2\": [[\"\\\"I have seen that\", \"timetable already.\\\"\"], [\"He keeps his voice low.\", \"That is the worrying part.\"], [\"\\\"Next year you will have a\", \"paper. Not hope of one.\", \"A paper.\\\"\"]], \"s1_courtyard_lines_3\": [[\"Above you, a window\", \"shuts with a bang.\"]], \"s1_room_lines_1\": [[\"Room 4.12. There is a bed,\", \"a desk by the window,\", \"a chair and a wardrobe.\"], [\"The wardrobe door\", \"will not shut properly.\"], [\"\\\"The desk faces the wall.\", \"The window will not\", \"distract you then.\\\"\"]], \"s1_room_lines_2\": [[\"\\\"I can turn the desk round.\\\"\"], [\"\\\"You can. But you will not.\\\"\"], [\"He nudges the last box\", \"straight against the wall\", \"with his foot.\"]], \"s1_room_lines_3\": [[\"\\\"I paid for all of this.\\\"\", \"Every door you walk\", \"through was paid for by me.\\\"\"], [\"The radiator ticks, then\", \"goes quiet while he talks.\"], [\"\\\"Do not embarrass me in\", \"front of people\", \"who matter.\\\"\"]], \"s1_room_lines_4\": [[\"He goes. The door stays\", \"slightly open.\", \"A card is left on the desk,\"], [\"in his writing: MONTEFIORE,\", \"4.12.\"], [\"\\\"Right.\\\"\"]]]}",
+    "usage": {
+      "completion_tokens": 1351,
+      "completion_tokens_details": {
+        "reasoning_tokens": 84
+      },
+      "prompt_tokens": 3563,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4914
+    }
+  }
+}

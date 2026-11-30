@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "eb6f1c6d9fe7f9e3264afddfee0f8393d8de34dcec9346cad925ac7fdad3ca4a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c24ef63623a79400:1658 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A tradesman on a ladder.\n2. * He wants a level shelf.\n3. * He fears wobbly rain.\n4. * You say one minute?\n5. * He nods, eyes on shelf.\n6. * He taps spirit level.\n7. * You shake his ladder.\n8. * Paint taps out a beat.\n9. * You do not shake it.\n10. * He resumes level chat.\n11. * One minute means five.\n12. * He grips ladder rails.\n13. * Bubble hides in level.\n14. * He measures your pace.\n15. * He clutches one rung.\n16. * His ladder feels tall.\n17. * He mouths one minute.\n18. * He spots his van gap.\n19. * His boots seek ground.\n20. * He folds tape measure.\n21. * He eyes shelf, not you.\n22. * You get a long pause.\n23. * He whispers one minute.\n24. * He peeks past level.\n25. * Voice shakes on screws.\n26. * He counts bolts twice.\n27. * He points at his van.\n28. * Ladder legs squeak too.\n29. * He mouths bye softly.\n30. ONE MINUTE FRIEND NICE DAY\n31. LEVEL SHELF LOOKS LOVELY\n32. ONE MINUTE ABOUT WOBBLE\n33. TAP LEVEL THEN WE TALK\n34. SHELF IS SHELF THEN\n35. RAIN STAYS RAIN TODAY\n36. DO NOT SHAKE MY LADDER\n37. STEP BACK FROM MY RUNG\n38. LADDER RUNG RATTLES HARD\n39. THE TRADESMAN CHECKS LEVEL\n40. stays up one more minute\n41. hello friend please check level\n42. hello friend thanks for patience\n43. hello friend please mind rain",
+    "usage": {
+      "completion_tokens": 4764,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4368
+      },
+      "prompt_tokens": 446,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5210
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f172a5db5f204f455e68709d0322dcbedf76bb31890f2b9875fbe775fc0e4300",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:33Z",
+  "request": {
+    "image_bytes": 8588,
+    "image_sha256": "f7d96fbd28c790fd5be2d6625da04adfae27074d64c8959ac0e64077c71d5d7f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c1d7e61fb89d3a06:1345 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"morgan_big.png\", \"technical\": 7, \"readability\": 6, \"style\": 6, \"character\": null, \"rec\": \"Reduce the oversized head and enlarge the torso and legs for more natural proportions, and add subtle fabric folds and facial shading in the existing blue and skin tones with a single darker outline colour.\"}, {\"file\": \"percy_big.png\", \"technical\": 7, \"readability\": 8, \"style\": 6, \"character\": 4, \"rec\": \"Replace the small black mouth patch with a fuller ginger brown beard across the jaw and cheeks, and add a teal water aura behind the figure using one of the two permitted dither patterns while converting the gold chest dots into navy sleeve rank stripes.\"}]",
+    "usage": {
+      "completion_tokens": 988,
+      "completion_tokens_details": {
+        "reasoning_tokens": 815
+      },
+      "prompt_tokens": 520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1508
+    }
+  }
+}

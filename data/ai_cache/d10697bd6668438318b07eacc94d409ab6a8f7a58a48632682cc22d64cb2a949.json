@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d10697bd6668438318b07eacc94d409ab6a8f7a58a48632682cc22d64cb2a949",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T07:01:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a28f61ab3dc4e84f:5273 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**Verdict: strong set. Dry, piratey, British, no mean jokes. Most copy fits a family competition.**\n\nBest: Navy Grog, Farmhouse Scrumpy, Pickled Egg, Cold Flannel. All read instantly, understate the damage, suit Southampton pubs and ghost pirates.\n\nSolid but flat: Spiced Rum, Cheap Lager, Kebab Wrap, Black Coffee, Pint Glass. Funny enough, just less specific. Energy Drink and Pickled Egg descriptions are slightly generic.\n\nWeakest jokes, with replacements:\n\n1. **Cheap Lager** - desc is 38 chars, fine, but lines are bland.\nName: Cheap Lager\nDesc: Tastes like a pub carpet. Works fast. (38)\nLines: * You crack the cheap lager. (27 - trim to fit) \nBetter lines: * You crack the cheap lager. / * It fizzes. So do you.\nKeep, but shorten line 1 to: * You open the cheap lager. (25)\n\n2. **Spiced Rum** - \"legally a beverage\" is the joke, but second line is weak.\nReplacement lines: * You sip the spiced rum. (24) / * Brave. Then wobbly. (20)\n\n3. **Sea Shanty CD** - \"Everyone ends up singing\" is lazy.\nReplacement desc: Volume 3. Instant earworm. (24)\nReplacement lines: * You press play. Loudly. (23) / * {enemy} joins the chorus. (24)\n\n4. **Flaming Shot** - \"Both ways\" is confusing.\nReplacement lines: * You down the flaming shot. (26) / * It bites you back too. (22)\n\n5. **Energy Drink** - \"Do not trust\" is filler.\nReplacement desc: Glows faintly. Do not shake. (27)\nReplacement lines: * You chug the energy drink. (26) / * Buzzing. Crash looms. (21)\n\nMy picks counted: all above are within 56 chars for desc and 26 for lines.\n\n**Content flags**\n\nWatch: `mystery_pill` + `cough_syrup` + status `high`. The pill desc \"Found under a sofa\" plus Hallucinating lines could read as endorsing real drug use and trip a filter. Safer: rename to Vitamin Pill, desc: Found under a sofa. Says vitamin. Lines about shapes having opinions pushes it. Change to: Shapes look funnier. (19)\n\nEnergy Drink + hungover crash is fine, it frames the downside. Alcohol items are fine because every one penalises the player with tipsy or hungover, and cures exist at 3g and 4g. No item encourages real use without a cartoon cost.\n\nFix that one pill, keep the rest.",
+    "usage": {
+      "completion_tokens": 736,
+      "completion_tokens_details": {
+        "reasoning_tokens": 148
+      },
+      "prompt_tokens": 1751,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2487
+    }
+  }
+}

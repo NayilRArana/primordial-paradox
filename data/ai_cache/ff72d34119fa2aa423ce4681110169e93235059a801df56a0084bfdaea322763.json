@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ff72d34119fa2aa423ce4681110169e93235059a801df56a0084bfdaea322763",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:eb47bcba40e0d576:696 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"What a disappointment\", \"this family is.\\\"\"]",
+    "usage": {
+      "completion_tokens": 924,
+      "completion_tokens_details": {
+        "reasoning_tokens": 903
+      },
+      "prompt_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1087
+    }
+  }
+}

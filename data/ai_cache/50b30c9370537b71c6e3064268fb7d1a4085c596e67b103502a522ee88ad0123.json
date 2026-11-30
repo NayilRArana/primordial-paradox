@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "50b30c9370537b71c6e3064268fb7d1a4085c596e67b103502a522ee88ad0123",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:77c1c6fac8e103ae:1670 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Queue veteran on guard.\n2. * Wants warm sausage roll.\n3. * Fears bare warm trays.\n4. * You ask about the queue.\n5. * He names each pastry.\n6. * He praises vegan rolls.\n7. * He drops his roll.\n8. * Flakes land on shoes.\n9. * You spare him kindly.\n10. * He offers warm crumbs.\n11. * Both cheer for sausage.\n12. * He steps back from you.\n13. * He guards his roll.\n14. * His queue shuffle slows.\n15. * He hides by the till.\n16. * His roll shakes too.\n17. * He whispers no lunch.\n18. * He backs to the door.\n19. * He begs to leave queue.\n20. * He clutches roll tight.\n21. * He eyes you warily still.\n22. * He counts rolls aloud.\n23. * He saves one for later.\n24. * He talks, lips flaky.\n25. * He offers crumbs only.\n26. * He begs eat elsewhere.\n27. * He squeaks of pastries.\n28. * He points to the exit.\n29. * He waves you off.\n30. HERE HAVE MY SAUSAGE ROLL\n31. WARM FLAKY AND KIND TO YOU\n32. TRY THE VEGAN ONE NOW\n33. SAVOUR CRUMBS WITH CARE\n34. ROLL IS WARM. TRAY IS FULL\n35. QUEUE MOVES AT ITS PACE\n36. HANDS OFF MY SAUSAGE ROLL\n37. DO NOT CRUMBLE MY LUNCH\n38. QUEUE JUMPS IN FURY\n39. THE VETERAN SQUINTS AT YOU\n40. wants one more warm bun\n41. hello friend please share chips\n42. hi friend thanks for warm rolls\n43. dear friend please try vegan roll",
+    "usage": {
+      "completion_tokens": 3287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2878
+      },
+      "prompt_tokens": 448,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3735
+    }
+  }
+}

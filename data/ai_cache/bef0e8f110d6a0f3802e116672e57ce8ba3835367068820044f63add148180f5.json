@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bef0e8f110d6a0f3802e116672e57ce8ba3835367068820044f63add148180f5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:51:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6ad329da2f34719d:725 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Neon fruit vape. Smells like a sweet shop.\n2. * You feel puffed up.\n3. * A bit floaty now.\n4. Floated",
+    "usage": {
+      "completion_tokens": 1839,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1795
+      },
+      "prompt_tokens": 187,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2026
+    }
+  }
+}

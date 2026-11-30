@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1af3793b9fea2e2fe61fbad1bc73e5020373ad5d60d8bed579fa57c5753240a3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d52eda46be497adc:684 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Just the one bag, please.\", \"Her things. Can't carry it.\"]",
+    "usage": {
+      "completion_tokens": 2220,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2194
+      },
+      "prompt_tokens": 161,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2381
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c52f31545a1e9b549e87b80807026e60e3f810de4e2cc45da33f52a6d1133e0d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:83d51cedc73fa1a9:1019 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love my bell. Ding ding!\n2. I log every ride. Every one.\n3. I love cake after long hills.\n4. I hate headwinds. So rude.\n5. I hate flats before work.\n6. I despise rain on my chain.\n7. I ride the bridge at dawn.\n8. I check weather then ride.\n9. I wave at cyclists daily.\n10. Be kind please. I am trying.\n11. I will bell you. Softly.\n12. I prefer calm words. Truly.\n13. I missed that trick. Clever!\n14. I pedal fast. No glitch.\n15. I log that shortcut. Wow.\n16. bell, lycra, cake, tailwind\n17. headwinds, punctures, rain, hills\n18. Tailwind and cake stops\n19. Headwinds and flat tyres\n20. Polite quick bell ringing bridge loving cake cyclist\n21. Morning bridge rides\n22. Headwinds and punctures",
+    "usage": {
+      "completion_tokens": 2646,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2428
+      },
+      "prompt_tokens": 264,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2910
+    }
+  }
+}

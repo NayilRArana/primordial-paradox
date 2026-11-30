@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b1700535e5f40428c029df26e977abd1cdee73a03c5a5f1a8a29e49d1d64b2fb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:51:13Z",
+  "request": {
+    "image_bytes": 50241,
+    "image_sha256": "fff4a6d4d89f5411e76d24e55a446023b4e4b6a230ee55c0bafad293a02493f6",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:888c0ddb640c9eda:722 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":4,\"realism_not_cartoony\":2,\"readability\":6,\"style_match\":2},\"fixes\":[\"Rows 0-4 cap region: add 1px dark-navy/black peaked brim across front and 2x2 gold badge centered; cap currently plain teal block with no badge/brim distinction.\",\"Rows 3-10 head/beard region: remove dark-red outline around face/body, reshape beard to ginger-brown below mouth only, add eye/skin shading pixels; head is oversized chibi block with red border.\",\"Rows 11-20 torso region: change teal jacket to dark navy, add white shirt+dark tie triangle at center rows 11-14 and 2 vertical gold button columns rows 15-20; currently teal with only small white collar and gold belt line.\",\"Rows 5-31 trident region at right edge: narrow solid yellow column, split top into 3 distinct prongs with dark-gold 1px side shading and central shaft highlight; currently oversized flat yellow bar obscuring silhouette.\",\"Rows 21-31 legs/walk frames 1-7: lengthen legs 3-4px, reduce head width 2px for stocky adult proportions, replace red leg outlines with navy trousers and black shoes, vary leg pixels per frame for walk instead of mostly identical block legs.\"]}",
+    "usage": {
+      "completion_tokens": 1072,
+      "completion_tokens_details": {
+        "reasoning_tokens": 778
+      },
+      "prompt_tokens": 662,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1734
+    }
+  }
+}

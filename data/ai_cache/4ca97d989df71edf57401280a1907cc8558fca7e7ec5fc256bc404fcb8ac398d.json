@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4ca97d989df71edf57401280a1907cc8558fca7e7ec5fc256bc404fcb8ac398d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:24Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1e81940656ff8a00:1657 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * He likes tea and tiles.\n2. * He wants 6am sharp.\n3. * He fears wonky grout.\n4. * You ask about the tiles.\n5. * He says is no problem.\n6. * He offers tea. Still hot.\n7. * Tiles crack. Tea slops.\n8. * He sighs. Grout survives.\n9. * You leave his tiles be.\n10. * He nods. Is no problem.\n11. * He pours you hot tea.\n12. * He eyes your boots. Wary.\n13. * He guards the tea tin.\n14. * His grout line is perfect.\n15. * He hides behind tiles.\n16. * His tea shakes. Tiles wait.\n17. * He fears the grout dust.\n18. * He packs tea. Fast. Scared.\n19. * He wants his van now.\n20. * His tiles beg you leave.\n21. * You ask. He stalls.\n22. * He hugs the level tool.\n23. * He checks grout twice.\n24. * You ask. He trembles.\n25. * He hides the tea tin.\n26. * His level drips sweat.\n27. * You ask. He runs laps.\n28. * He drops the tea. Gone.\n29. * His van door screams shut.\n30. TEA IS HOT. TILES SHINE.\n31. SIX AM STARTS. NO PROBLEM.\n32. PLEASE MIND THE GROUT.\n33. WATCH THE WET TILE EDGE\n34. IS NO PROBLEM.\n35. TEA FIRST. THEN TILES.\n36. DO NOT SCRATCH MY TILE.\n37. THAT GROUT WAS PERFECT.\n38. LEVEL SWINGS SIDEWAYS\n39. THE FOREMAN SIPS TEA SLOWLY\n40. wants more grout lines\n41. hello friend please share tea\n42. thanks friend your tiles shine\n43. friend please keep six sharp",
+    "usage": {
+      "completion_tokens": 3256,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2835
+      },
+      "prompt_tokens": 447,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3703
+    }
+  }
+}

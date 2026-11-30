@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3cd68742be79682bad87564a73702aa91480fd85d573b7cfe0fbc61e089301c5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f192df7b1fa5f1e4:681 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Got my timetable, mate.\\\"\"]",
+    "usage": {
+      "completion_tokens": 806,
+      "completion_tokens_details": {
+        "reasoning_tokens": 787
+      },
+      "prompt_tokens": 168,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 974
+    }
+  }
+}

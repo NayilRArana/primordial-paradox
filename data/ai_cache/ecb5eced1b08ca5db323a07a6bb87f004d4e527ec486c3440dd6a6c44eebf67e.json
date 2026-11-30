@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "ecb5eced1b08ca5db323a07a6bb87f004d4e527ec486c3440dd6a6c44eebf67e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:650580f69d362ac5:699 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"* \\\"Form MN-9. Nice writing.\\\"\", \"* \\\"Captain's coming!\\\"\"]",
+    "usage": {
+      "completion_tokens": 2630,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2601
+      },
+      "prompt_tokens": 169,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2799
+    }
+  }
+}

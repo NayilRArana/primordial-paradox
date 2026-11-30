@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "46970967c4003c960d2c1a70664f3a6226770f0e834ebd2c297a3c83d7fa5e29",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:17Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9895caa4c11d5696:714 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"I wrote the letter. Asked\", \"for the small one.\\\"\"]",
+    "usage": {
+      "completion_tokens": 1401,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1375
+      },
+      "prompt_tokens": 170,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1571
+    }
+  }
+}

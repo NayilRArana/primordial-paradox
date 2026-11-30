@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6b62a82f7e4ac2edebf677b345e03b357850b37bd743de68bc739c7f08ce46a5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:51:28Z",
+  "request": {
+    "image_bytes": 52581,
+    "image_sha256": "d3a26cd56a9215e24c042028c835ea0431ec57e391f32880fdf8932a4cd973fe",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e53597509c926add:696 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":4,\"realism_not_cartoony\":2,\"readability\":6,\"style_match\":2},\"fixes\":[\"Head rows 1-10: shrink cap/beard block from ~40% height to ~18%, shift eyes/mouth down 2 rows - current chibi head breaks stocky realistic anatomy\",\"Rows 28-32 fists: replace 4x3 white blobs with 2x2 skin pixels, remove red centre dot and dark outline - 'big_hand' reads as gloves, not hands\",\"Eye row ~8: replace closed red slits/blank white face with 2 open 1x2 dark pupils either side of nose, 2px apart\",\"Torso centre rows 14-20: narrow tie from 3px red to 1px dark centre column, widen white shirt triangle to 3px each side of tie\",\"Palette whole sprite: lock to 5 colours navy/gold/skin/ginger/white, remove teal, orange, red shading exceeding 3 colours per 8x8 tile and black outline, match middle reference navy jacket/gold rank stripes on sleeves not shoulders\"]}",
+    "usage": {
+      "completion_tokens": 879,
+      "completion_tokens_details": {
+        "reasoning_tokens": 634
+      },
+      "prompt_tokens": 663,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1542
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a6d398b282369d7a726a025852505aab00e349ce6a94bf1700d651b83b8e051d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5f19a20854580f01:1069 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. \"I love my tote bag\"\n2. \"Brunch beats nine o clock\"\n3. \"Russell Group pride, mine\"\n4. \"Solent chat upsets me\"\n5. \"I did attend one lecture\"\n6. \"My dad funds my lifestyle\"\n7. \"I brought my coat again\"\n8. \"I nap under a warm tree\"\n9. \"My bus was late today\"\n10. \"Rude? I shall sip tea\"\n11. \"Ouch. I forgive you fully\"\n12. \"My tote cannot take this\"\n13. \"Clever trick. I saw it\"\n14. \"My notes saw that coming\"\n15. \"I would try that twist\"\n16. brunch, totebag, russell, highfield\n17. solent, lectures, attendance, mockery\n18. Quiet library seat near window\n19. Solent students laughing at me\n20. Posh, breezy, proud, tote swinging, tea sipping, unbothered\n21. Brunch and totebags\n22. Solent and lectures",
+    "usage": {
+      "completion_tokens": 2470,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2239
+      },
+      "prompt_tokens": 272,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2742
+    }
+  }
+}

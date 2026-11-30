@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fbf9726d4fb1fc9b63307911c556255de473dad8a8f7296b8bf9498c6c4c8f05",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:50Z",
+  "request": {
+    "image_bytes": 7247,
+    "image_sha256": "cabe4932516a8c98b2b0ac6394a79f84752e45ad08c6fa2ce3a4fe88cfcbdada",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:2994642c90cb7b2a:1174 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bg_battle_ship_deck.png\",\"technical\":8,\"readability\":6,\"style\":8,\"character\":null,\"rec\":\"Mute the primary red lifebuoys and yellow porthole rings to desaturated rust and dull brass, and add a one pixel dark shadow line under the rail and cabin edge plus sparse dark speckles on the grey deck panels to suggest scuffed steel instead of flat cartoon fill\"}]",
+    "usage": {
+      "completion_tokens": 782,
+      "completion_tokens_details": {
+        "reasoning_tokens": 685
+      },
+      "prompt_tokens": 544,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1326
+    }
+  }
+}

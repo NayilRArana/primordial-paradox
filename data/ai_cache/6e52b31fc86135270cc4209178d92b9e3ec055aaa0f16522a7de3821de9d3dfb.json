@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6e52b31fc86135270cc4209178d92b9e3ec055aaa0f16522a7de3821de9d3dfb",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T12:28:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Menu wording for a retro RPG equip screen, 28 column 8px font, deadpan tone, no dashes. Give a PLAIN TEXT numbered list of 8 short items: labels for compare rows NOW and SELECTED (ATK, CRIT, SHOTS, CMD), a one line deadpan box when a calm world begins after the hero killed every encounter (max 28 chars per line, 3 lines), and tags for an equipped item. No JSON.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. ATK NOW 12 SELECTED 14\n2. CRIT NOW 5 SELECTED 9\n3. SHOTS NOW 2 SELECTED 1\n4. CMD NOW 8 SELECTED 8\n5. The world is quiet now.\nNothing left to fight.\nPlease enjoy the silence.\n6. EQUIPPED\n7. CURSED\n8. RETURN TO SHOP",
+    "usage": {
+      "completion_tokens": 627,
+      "completion_tokens_details": {
+        "reasoning_tokens": 536
+      },
+      "prompt_tokens": 104,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 731
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9d9f976e3f6329f6aadb8984608cc88c65254f2dc0ea1e212f22147321975196",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:949bf9d5d9f64d7f:1022 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love tea at six sharp\n2. My tiles line up perfect\n3. I start work at six\n4. My grout is never messy\n5. I do not do crooked\n6. Late starts hurt my pride\n7. Oh, rain delays my pour\n8. I check my level twice\n9. My tea fixes my morning\n10. Is no problem, I say\n11. I drink tea, not insults\n12. My crew starts at six\n13. I saw that trick coming\n14. My level caught that trick\n15. Clever, but I pour concrete\n16. tea, tiling, dawn, grout\n17. crooked, messy, late, cracked\n18. Tea at six sharp daily\n19. Crooked tiles and late starts\n20. Deadpan calm precise dry witty tea loving foreman\n21. Perfect tile work\n22. Sloppy crooked work",
+    "usage": {
+      "completion_tokens": 2201,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1997
+      },
+      "prompt_tokens": 265,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2466
+    }
+  }
+}

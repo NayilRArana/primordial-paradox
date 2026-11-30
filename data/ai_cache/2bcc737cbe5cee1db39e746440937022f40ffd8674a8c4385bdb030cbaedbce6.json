@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2bcc737cbe5cee1db39e746440937022f40ffd8674a8c4385bdb030cbaedbce6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T21:13:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:75b2743540dd3f5f:12398 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"A\": {\"battle_intro_morgan\": [[\"Captain Morgan stops you.\", \"\\\"Bag check, please.\\\"\", \"Talk to him, or fight him.\"]], \"talk_morgan\": [[\"\\\"Form MN-9, please.\\\"\", \"\\\"Nice handwriting.\\\"\", \"\\\"The captain is coming.\\\"\"]], \"morgan_win_kill\": [[\"His pen rolls away.\", \"The barrier stays up.\", \"No one checks your bag.\"]], \"morgan_win_spare\": [[\"He stamps your hand.\", \"It says APPROVED.\", \"\\\"Go on. Mind the kettle.\\\"\"]], \"quay_morgan_pre\": [[\"The rain blows sideways.\", \"Captain Morgan is waiting.\", \"His clipboard is dry.\"], [\"\\\"Name. Business. STORM.\\\"\", \"Cloud has filled his eyes.\", \"The pen crackles in his hand.\"], [\"The storm is using him.\", \"You must free him somehow.\"]], \"quay_morgan_intro\": [[\"Captain Morgan salutes you.\", \"Thunder answers him.\", \"Talk to him, or fight him.\"]], \"quay_morgan_win_spare\": [[\"The cloud leaves his eyes.\", \"\\\"Was I shouting? Sorry.\\\"\", \"He puts his pen away.\"]], \"quay_morgan_win_kill\": [[\"Captain Morgan sits down.\", \"His clipboard floats away.\", \"The rain carries on falling.\"]], \"quay_morgan_after_spare\": [[\"\\\"Where has my cap gone?\\\"\", \"\\\"Never mind. Thank you.\\\"\", \"\\\"Go. Percy is worse.\\\"\"], [\"The wind moves south.\", \"The bridge is calling you.\"]], \"quay_morgan_after_kill\": [[\"Morgan does not get up.\", \"The wind keeps his cap.\", \"No one says a word.\"], [\"The bridge is calling you.\"]], \"quay_morgan_thanks\": [[\"\\\"Thank you. Truly.\\\"\", \"\\\"The clipboard says go.\\\"\", \"\\\"I never did read it.\\\"\"]], \"quay_bridge_wind\": [[\"The wind pushes you back.\", \"The bridge is closed to you.\", \"Not while Morgan is raging.\"]], \"quay_shopkeeper_idle\": [[\"\\\"Cash or card. No fuss.\\\"\"]], \"quay_dock_office\": [[\"A counter, a lamp, a ledger.\", \"Two men stand behind it.\", \"One is Navy. One brews tea.\"], [\"\\\"You are the last one.\\\"\", \"\\\"Your name, then. Slowly.\\\"\", \"His pen is already wet.\"], [\"A line fills the ledger.\", \"The ink is already dry.\", \"Beside it sits a tea ring.\"]], \"quay_dock_office_pass\": [[\"\\\"Berth nine. Deck two.\\\"\", \"\\\"Do not leave the cabin.\\\"\", \"He tears off a pink slip.\"], [\"\\\"Sign it and come on.\\\"\", \"\\\"I must hold this ladder.\\\"\", \"\\\"It is holding my tea.\\\"\"], [\"The slip changes hands.\", \"It is warm from a pocket.\", \"The gate shuts behind you.\"]]}, \"B\": {\"battle_intro_morgan\": [[\"Captain Morgan blocks the way.\", \"\\\"I must check your bag.\\\"\", \"You can reason or fight.\"], \"talk_morgan\": [[\"\\\"May I see form MN-9?\\\"\", \"\\\"Your writing is tidy.\\\"\", \"\\\"The captain is on his way.\\\"\"]], \"morgan_win_kill\": [[\"His pen rolls off.\", \"The barrier arm stays raised.\", \"Your bag goes unchecked.\"]], \"morgan_win_spare\": [[\"He stamps your hand clean.\", \"The stamp reads APPROVED.\", \"\\\"Go on. Mind the kettle.\\\"\"]], \"quay_morgan_pre\": [[\"Rain is blown sideways.\", \"Captain Morgan stands waiting.\", \"His clipboard stays dry.\"], [\"\\\"Name. Business. STORM.\\\"\", \"Cloud has filled his eyes.\", \"His pen sparks in his hand.\"], [\"The storm has taken him.\", \"You need to free him.\"]], \"quay_morgan_intro\": [[\"Captain Morgan salutes you.\", \"Thunder answers at once.\", \"You can talk, or fight.\"]], \"quay_morgan_win_spare\": [[\"The cloud clears from his eyes.\", \"\\\"Was I shouting? Sorry.\\\"\", \"He puts his pen away.\"]], \"quay_morgan_win_kill\": [[\"Captain Morgan sits down.\", \"His clipboard drifts away.\", \"The rain does not stop.\"]], \"quay_morgan_after_spare\": [[\"\\\"Where did my cap go?\\\"\", \"\\\"Never mind. Thank you.\\\"\", \"\\\"Go. Percy is worse.\\\"\"], [\"The wind heads south.\", \"The bridge still calls you.\"]], \"quay_morgan_after_kill\": [[\"Morgan stays where he sat.\", \"The wind still has his cap.\", \"Silence follows you on.\"] , [\"The bridge is calling you.\"]], \"quay_morgan_thanks\": [[\"\\\"Thank you. I mean it.\\\"\", \"\\\"The clipboard says go.\\\"\", \"\\\"I never did read it.\\\"\"]], \"quay_bridge_wind\": [[\"The wind forces you back.\", \"You cannot cross the bridge.\", \"Not while Morgan rages on.\"]], \"quay_shopkeeper_idle\": [[\"\\\"Cash or card. No fuss.\\\"\"]], \"quay_dock_office\": [[\"A counter, a lamp, a book.\", \"Two men wait behind it.\", \"One is Navy. One makes tea.\"], [\"\\\"You are the last one.\\\"\", \"\\\"Name, please. Slowly.\\\"\", \"His pen is already wet.\"], [\"A new line fills the book.\", \"Its ink is already dry.\", \"A tea ring marks the page.\"]], \"quay_dock_office_pass\": [[\"\\\"Berth nine. Deck two.\\\"\", \"\\\"Stay in your cabin.\\\"\", \"He tears off a pink slip.\"], [\"\\\"Sign it and come on.\\\"\", \"\\\"I must hold this ladder.\\\"\", \"\\\"It is holding my tea.\\\"\"], [\"The slip is passed over.\", \"It is warm from a pocket.\", \"The gate closes behind you.\"]]}",
+    "usage": {
+      "completion_tokens": 1360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 83
+      },
+      "prompt_tokens": 3467,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4827
+    }
+  }
+}

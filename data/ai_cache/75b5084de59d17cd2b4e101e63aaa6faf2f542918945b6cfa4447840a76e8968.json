@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "75b5084de59d17cd2b4e101e63aaa6faf2f542918945b6cfa4447840a76e8968",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:15Z",
+  "request": {
+    "image_bytes": 3589,
+    "image_sha256": "8ce74f9f7e6ff2d4dbc3b88d46db0c2c223511bedd564215ac36c77def834f1f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:861baf3ce6a57d5a:1273 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_portrait_konrad.png\",\"technical\":7,\"readability\":6,\"style\":5,\"character\":4,\"rec\":\"Replace the solid black block nose and oversized square eyes with smaller 2px eyes using dark brown plus a single skin highlight pixel and a shaded nose formed from skin tone and outline only. Add longer hair with grey streak pixels and a trimmed beard made from a dark blond dither along the jaw and remove the extra tie colour by rendering the knitted tie in charcoal with a dither texture so the sprite uses only four colours.\"}]",
+    "usage": {
+      "completion_tokens": 995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 868
+      },
+      "prompt_tokens": 444,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1439
+    }
+  }
+}

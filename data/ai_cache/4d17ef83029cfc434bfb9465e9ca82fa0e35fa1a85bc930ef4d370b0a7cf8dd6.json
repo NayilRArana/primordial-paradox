@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4d17ef83029cfc434bfb9465e9ca82fa0e35fa1a85bc930ef4d370b0a7cf8dd6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:47Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5580e57388d3a56e:1504 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A busker in a red cape.\n2. * He wants chips and applause.\n3. * He fears cold rain and quiet.\n4. * You ask for a song.\n5. * He plays song one again.\n6. * The gull taps time nearby.\n7. * You bonk the cape loudly.\n8. * His hat flies to the pier.\n9. * You step back and bow.\n10. * He sighs and tunes again.\n11. * The gull eats fallen chips.\n12. * He sees your bruised fists.\n13. * He hugs his guitar tight.\n14. * He asks what you want.\n15. * He backs to a lamp post.\n16. * His songs shake and wobble.\n17. * He begs for seaside calm.\n18. * He grabs his hat and yells.\n19. * He wants the pier bus home.\n20. * He points to your long shadow.\n21. * You shout and he winces.\n22. * He guards his hopeful hat.\n23. * He asks why you loom.\n24. * You boom and he cowers.\n25. * His cape wraps his shoes.\n26. * He whispers please stop.\n27. * You howl and he flees.\n28. * He drops his hat in fear.\n29. * He runs for the old bus.\n30. CHIPS ARE FRIENDSHIP TODAY\n31. YOU PLAY A SWEET TUNE\n32. THE GULL BOBS FOR MORE\n33. THE CAPE STAYS FOR TEA\n34. SAME SONG FOR THE FOG\n35. THE HAT HOLDS ONE CHIP\n36. SQUAWK. ALMOST POLITE.\n37. THE WIND TOOK MY SONG\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend for the warm song\n43. friend please take these chips",
+    "usage": {
+      "completion_tokens": 565,
+      "completion_tokens_details": {
+        "reasoning_tokens": 131
+      },
+      "prompt_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 974
+    }
+  }
+}

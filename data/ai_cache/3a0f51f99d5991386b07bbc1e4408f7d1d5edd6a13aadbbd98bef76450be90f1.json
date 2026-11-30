@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3a0f51f99d5991386b07bbc1e4408f7d1d5edd6a13aadbbd98bef76450be90f1",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fa81183cdd585b27:677 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"And?\", \"Bags first.\"]",
+    "usage": {
+      "completion_tokens": 510,
+      "completion_tokens_details": {
+        "reasoning_tokens": 492
+      },
+      "prompt_tokens": 159,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 669
+    }
+  }
+}

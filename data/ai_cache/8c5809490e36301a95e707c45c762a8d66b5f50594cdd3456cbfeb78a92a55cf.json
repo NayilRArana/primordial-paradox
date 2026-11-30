@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8c5809490e36301a95e707c45c762a8d66b5f50594cdd3456cbfeb78a92a55cf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:56:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dfa625caf3074d4d:760 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "- **Save during battle:** Saving mid-fight then Continuing to map with `percy_recruited` unset duplicates / loses boss loot and triggers spare-scene again \u2014 **Fix:** Disable save/Continue in battle, or serialize battle state separately and never persist map flags from mid-battle.\n- **Loading save made before fight:** `percy_killed`/`percy_recruited` both unset on load, so boss actor respawns and can be re-spared/re-killed for double loot \u2014 **Fix:** Treat boss-defeated as a persistent ledger flag synced at battle exit, not just recruit/kill branches.\n- **Double recruit:** Replaying spare scene / scene restart re-sets `percy_recruited` and re-runs join dialog/stat grants \u2014 **Fix:** Guard scene entry with `if recruited exit`, and make join grants idempotent.\n- **Flag set but actor mid-scene:** Setting recruit flag before scene ends removes boss map actor on room change/reload while cutscene still references it, causing null actor crash \u2014 **Fix:** Set flag only on scene's final room-change callback, after actor cleanup.\n- **HP/Will carry-over:** Recruited member joins at full HP/Will from roster template, bypassing post-boss attrition \u2014 **Fix:** Initialize joiner to story-specified HP/Will (e.g. 1 HP / 0 Will) or to party average, explicitly in join script.\n- **Panel width with 4 members:** Party panel laid out for 3 slots overflows/clips 4th member after Percy joins \u2014 **Fix:** Compute panel width/slot positions from `ds_list_size(party)` dynamically, test at 4.\n- **Old saves:** Pre-Percy saves lack `percy_recruited`/`percy_killed` keys, nil flag evaluates as joined or crashes on load \u2014 **Fix:** Version save file and default-migrate missing flags to `false` on load.",
+    "usage": {
+      "completion_tokens": 527,
+      "completion_tokens_details": {
+        "reasoning_tokens": 112
+      },
+      "prompt_tokens": 189,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 716
+    }
+  }
+}

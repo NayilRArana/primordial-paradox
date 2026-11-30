@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "71e4dcd9218b13e5ef67ea5c3ef5f9daa4b9c908c9e1306ba9830bf4c194b226",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:7c9c08f69249d84a:1056 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love chips by the sea here\n2. I sing loud at Fratton Park\n3. I love ferry rides at dusk\n4. I lose late most Saturdays\n5. Blue shirt? I hid my scarf\n6. I miss home on rainy nights\n7. Help, I need the ferry\n8. I took the wrong train again\n9. I whisper, Play up Pompey\n10. Be kind, I am lost here\n11. I will not swear at you\n12. I forgive you, be polite now\n13. Clever! I missed that trick\n14. Wow, I want that move too\n15. Teach me, I love new tricks\n16. chips, ferry, fratton, songs\n17. losing, rain, homesick, awaydays\n18. I want ferry directions home\n19. I fear missing the ferry\n20. I am so up glad and kind too\n21. Chips and ferry\n22. Losing late games",
+    "usage": {
+      "completion_tokens": 3902,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3685
+      },
+      "prompt_tokens": 272,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4174
+    }
+  }
+}

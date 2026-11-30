@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a45ea061b9bd338eab7c8dd23efe04da1ba20280d25df60ca512f0f543490597",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d3566481a8887718:1666 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Crane man sips tea aloft\n2. * He wants lunch at noon\n3. * He fears gull feasts\n4. * You shout up to the cab\n5. * He cups ear by flask\n6. * Soup fogs the glass\n7. * You bonk his sandwich\n8. * Tea sails toward harbour\n9. * You lift your hands high\n10. * He nods down from cab\n11. * Flask stays safe aloft\n12. * He eyes you past flask\n13. * Cab door stays shut\n14. * He wants harbour weather\n15. * He clutches flask tight\n16. * Gull hides by his hat\n17. * He wants to finish tea\n18. * He begs to climb down\n19. * Flask sways in his hand\n20. * He wants shore leave now\n21. * You call up very softly\n22. * He lifts one wary brow\n23. * Cable creaks overhead\n24. * You wave small and slow\n25. * He ducks by flask top\n26. * He whispers to his tea\n27. * You shout stay still\n28. * He covers ears with hat\n29. * Cab ladder looks so far\n30. I SEE YOU FROM UP THERE\n31. NICE VIEW DOWN HERE FRIEND\n32. HOOK NUDGES YOUR HAT\n33. CAB SWINGS EVER SO NEAR\n34. DATA IN TEA STILL WARM\n35. SAME CLOUDS SAME CHIPS\n36. STOP DRIPPING ON MY CAB\n37. THAT CHIP LANDED IN MY TEA\n38. HOOK SWINGS PAST NOSE\n39. THE CRANE MAN GUARDS HIS TEA\n40. wants one more bun\n41. hello friend please share chips\n42. thanks friend please pass tea\n43. hello friend thanks for tea",
+    "usage": {
+      "completion_tokens": 4320,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3911
+      },
+      "prompt_tokens": 448,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4768
+    }
+  }
+}

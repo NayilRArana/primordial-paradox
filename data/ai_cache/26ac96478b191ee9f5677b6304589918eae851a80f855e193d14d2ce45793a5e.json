@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "26ac96478b191ee9f5677b6304589918eae851a80f855e193d14d2ce45793a5e",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:47Z",
+  "request": {
+    "image_bytes": 12271,
+    "image_sha256": "ff2ba75ce9e3c32ca6d8f2c5363a36f6f9f2b8faa2b75cd3c2474a46f4ce75f4",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:ca6a5d4eb41c8970:1209 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"quay_v2_tiles.png\",\"technical\":8,\"readability\":6,\"style\":5,\"character\":null,\"rec\":\"Mute the bright primary brick and blue tiles toward weathered stone grey and brick red, add irregular dark wear pixels and thin shadow lines at tile bases, and break up flat saturated walls with the two legal dither patterns to suggest grime and age instead of clean cartoon blocks.\"},{\"file\":\"ship_interior_tiles.png\",\"technical\":7,\"readability\":7,\"style\":6,\"character\":null,\"rec\":\"Desaturate the flat red carpet and bright porthole and clock colours toward worn wood browns and muted interior reds, and model depth with darker underside pixels and the two legal dither patterns for scuffs and shadows instead of solid bright fills and high contrast outlines.\"}]",
+    "usage": {
+      "completion_tokens": 1033,
+      "completion_tokens_details": {
+        "reasoning_tokens": 855
+      },
+      "prompt_tokens": 497,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1530
+    }
+  }
+}

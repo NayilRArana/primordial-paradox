@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bd9de511434be277d764fbc16831f819e85ed5976292a07b6d7ec79757f48505",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:52:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ec018f0894ddf870:784 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Seagull Steve\n2. * Psst. Nice coat, eh?\n3. * Rain again, innit?\n4. * Chips smell lovely\n5. One novelty, no receipt, no questions.\n6. Bargate Seagull Steve\n7. * He knows too much\n8. Quay Side Oddities",
+    "usage": {
+      "completion_tokens": 1058,
+      "completion_tokens_details": {
+        "reasoning_tokens": 980
+      },
+      "prompt_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1258
+    }
+  }
+}

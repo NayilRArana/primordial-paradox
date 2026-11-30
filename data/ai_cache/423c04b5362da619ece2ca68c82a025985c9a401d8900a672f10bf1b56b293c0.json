@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "423c04b5362da619ece2ca68c82a025985c9a401d8900a672f10bf1b56b293c0",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:edd51bce414b9a4d:1042 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. 'Treats? I have plenty!'\n2. 'Raincoat on. We strut!'\n3. 'Walks? We love walks!'\n4. 'Scary? We hug all!'\n5. 'Muddy? I wipe paws.'\n6. 'Early? I nap after.'\n7. 'Puddles? We splash home.'\n8. 'Sniff sniff. We read mail.'\n9. 'Lead on. I bring bags.'\n10. 'Rude? We stay kind.'\n11. 'Oi. My treats stay mine.'\n12. 'Hush now. He trusts me.'\n13. 'Woo. I saw that!'\n14. 'Clever? We laugh together.'\n15. 'No shortcuts. I sniff!'\n16. treats, raincoats, puddles, walks\n17. scary, mud, mornings, socks\n18. Peaceful walks and full pockets\n19. People fearing my sweet dog\n20. Warm, funny, gentle, chatty, treat obsessed and kind\n21. Treats and walks\n22. Scary dog talk",
+    "usage": {
+      "completion_tokens": 2599,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2367
+      },
+      "prompt_tokens": 271,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2870
+    }
+  }
+}

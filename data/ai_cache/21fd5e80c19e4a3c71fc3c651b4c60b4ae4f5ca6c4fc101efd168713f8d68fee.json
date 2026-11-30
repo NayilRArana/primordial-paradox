@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "21fd5e80c19e4a3c71fc3c651b4c60b4ae4f5ca6c4fc101efd168713f8d68fee",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T21:13:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:62ac9db83a94584c:13218 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"A\": {\"percy_lore_stop\": [[\"An officer's cabin.\", \"Lamp. Charts. A log.\", \"Lt Percy Skye, 23.\"]], \"percy_entry\": [[\"\\\"Aboard. In my office.\\\"\", \"\\\"STATE YOUR BUSINESS.\\\"\", \"Percy lifts the trident.\"]], \"talk_percy\": [[\"\\\"STILL TALKING. NOTED.\\\"\", \"\\\"ASK OF THE VEIL.\\\"\", \"\\\"PLAINLY, PLEASE.\\\"\"]], \"talk_percy_phase2\": [[\"\\\"THE TIDE TURNS. LOG IT.\\\"\", \"\\\"THE VEIL. AGAIN.\\\"\", \"\\\"THAT IS THE VEIL.\\\"\"]], \"percy_phase2_line\": [[\"Percy plants the trident.\", \"\\\"INJURY. NOT SURRENDER.\\\"\", \"The wateranswers him.\"]], \"talk_percy_phase3\": [[\"\\\"RAIN. WALL. FAN.\\\"\", \"\\\"FINAL DRILL.\\\"\", \"\\\"NAME ME, OR DROWN.\\\"\"]], \"percy_phase3_line\": [[\"Percy opens the sea wide.\", \"\\\"FULL FLOOD. AUTHORISED.\\\"\", \"The whole sea comes with it.\"]], \"percy_interrupt_line\": [[\"\\\"Wait. Who says my name?\\\"\", \"The trident dips an inch.\"]], \"prometheus_veil_line\": [[\"\\\"Peace, tide-bitten.\\\"\", \"\\\"I am the fire's name.\\\"\", \"\\\"Mortals walk behind a veil\\\"\"], [\"\\\"It hides gods, not knives.\\\"\", \"\\\"End this here.\\\"\", \"\\\"The dead rise in London.\\\"\"], [\"\\\"They rise for its sleep.\\\"\"]], \"percy_epilogue_spare\": [[\"Percy sits at his desk.\", \"\\\"The fire-carrier took you.\\\"\", \"\\\"The hatch is yours.\\\"\"]], \"percy_epilogue_kill\": [[\"The trident lies in two.\", \"Percy does not move.\", \"\\\"The veil thins tonight.\\\"\"]], \"percy_win_kill\": [[\"The trident falls first.\", \"Then the man.\", \"The sea goes flat.\"]], \"percy_win_spare\": [[\"\\\"Keep your fire, then.\\\"\", \"\\\"Do not ask me for water.\\\"\"]], \"battle_lose\": [[\"The wind knocks you flat.\", \"Your last save still stands.\"]], \"quay_percy_pre\": [[\"The bridge groans.\", \"Percy stands at its end,\", \"trident up, hair wild.\"], [\"\\\"I CALLED THE STORM.\\\"\", \"\\\"No. It called ME.\\\"\", \"\\\"STAND BACK. I CANNOT.\\\"\"], [\"This hurricane is his.\", \"Stop him. Bring him back.\"]], \"quay_percy_intro\": [[\"Percy raises the trident.\", \"The sea stands behind him.\", \"Talk him down, or fight.\"]], \"quay_percy_flicker\": [[\"\\\"Wait. Who says my name?\\\"\", \"The trident dips an inch.\"], [\"Then the storm yanks him\", \"back. Again!\"]], \"quay_percy_win_spare\": [[\"\\\"The sea... is quiet?\\\"\", \"\\\"Did I do all this?\\\"\"]], \"quay_percy_win_kill\": [[\"The trident falls first.\", \"Then the man.\", \"The sea goes flat.\"]], \"quay_percy_after_spare\": [[\"\\\"I remember. All of it.\\\"\", \"\\\"Sorry about the roofs.\\\"\", \"\\\"And the weather.\\\"\"], [\"The clouds tear open.\", \"Gulls, of all things.\"], [\"PERCY JOINS THE PARTY!\"]], \"quay_percy_after_kill\": [[\"The wind drops at once.\", \"One gull complains.\", \"It is very quiet.\"], [\"The sea is a mirror.\", \"You did this too.\"]]}, \"B\": {\"percy_lore_stop\": [[\"An officer's cabin.\", \"Lamp. Charts. A log.\", \"Lt Percy Skye, 23.\"]], \"percy_entry\": [[\"\\\"Aboard. In my office.\\\"\", \"\\\"STATE YOUR BUSINESS.\\\"\", \"Percy lifts the trident.\"]], \"talk_percy\": [[\"\\\"STILL TALKING. NOTED.\\\"\", \"\\\"ASK OF THE VEIL.\\\"\", \"\\\"PLAINLY, PLEASE.\\\"\"]], \"talk_percy_phase2\": [[\"\\\"THE TIDE TURNS. LOG IT.\\\"\", \"\\\"THE VEIL. AGAIN.\\\"\", \"\\\"THAT IS THE VEIL.\\\"\"]], \"percy_phase2_line\": [[\"Percy plants the trident.\", \"\\\"INJURY. NOT SURRENDER.\\\"\", \"The water answers him.\"]], \"talk_percy_phase3\": [[\"\\\"RAIN. WALL. FAN.\\\"\", \"\\\"FINAL DRILL.\\\"\", \"\\\"NAME ME, OR DROWN.\\\"\"]], \"percy_phase3_line\": [[\"Percy opens the sea wide.\", \"\\\"FULL FLOOD. AUTHORISED.\\\"\", \"The whole sea comes with it.\"]], \"percy_interrupt_line\": [[\"\\\"Wait. Who says my name?\\\"\", \"The trident dips an inch.\"]], \"prometheus_veil_line\": [[\"\\\"Peace, tide-bitten.\\\"\", \"\\\"I am the fire's name.\\\"\", \"\\\"Mortals walk behind a veil\\\"\"], [\"\\\"It hides gods, not knives.\\\"\", \"\\\"End this here.\\\"\", \"\\\"The dead rise in London.\\\"\"], [\"\\\"They rise for its sleep.\\\"\"]], \"percy_epilogue_spare\": [[\"Percy sits at his desk.\", \"\\\"The fire-carrier took you.\\\"\", \"\\\"The hatch is yours.\\\"\"]], \"percy_epilogue_kill\": [[\"The trident lies in two.\", \"Percy does not move.\", \"\\\"The veil thins tonight.\\\"\"]], \"percy_win_kill\": [[\"The trident falls first.\", \"Then the man.\", \"The sea goes flat.\"]], \"percy_win_spare\": [[\"\\\"Keep your fire, then.\\\"\", \"\\\"Do not ask me for water.\\\"\"]], \"battle_lose\": [[\"The wind knocks you flat.\", \"Your last save still stands.\"]], \"quay_percy_pre\": [[\"The bridge groans.\", \"Percy stands at its end,\", \"trident up, hair wild.\"], [\"\\\"I CALLED THE STORM.\\\"\", \"\\\"No. It called ME.\\\"\", \"\\\"STAND BACK. I CANNOT.\\\"\"], [\"This hurricane is his.\", \"Stop him. Bring him back.\"]], \"quay_percy_intro\": [[\"Percy raises the trident.\", \"The sea stands behind him.\", \"Talk him down, or fight.\"]], \"quay_percy_flicker\": [[\"\\\"Wait. Who says my name?\\\"\", \"The trident dips an inch.\"], [\"Then the storm yanks him\", \"back. Again!\"]], \"quay_percy_win_spare\": [[\"\\\"The sea... is quiet?\\\"\", \"\\\"Did I do all this?\\\"\"]], \"quay_percy_win_kill\": [[\"The trident falls first.\", \"Then the man.\", \"The sea goes flat.\"]], \"quay_percy_after_spare\": [[\"\\\"I remember. All of it.\\\"\", \"\\\"Sorry about the roofs.\\\"\", \"\\\"And the weather.\\\"\"], [\"The clouds tear open.\", \"Gulls, of all things.\"], [\"PERCY JOINS THE PARTY!\"]], \"quay_percy_after_kill\": [[\"The wind drops at once.\", \"One gull complains.\", \"It is very quiet.\"], [\"The sea is a mirror.\", \"You did this too.\"]]}}",
+    "usage": {
+      "completion_tokens": 1681,
+      "completion_tokens_details": {
+        "reasoning_tokens": 82
+      },
+      "prompt_tokens": 3821,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5502
+    }
+  }
+}

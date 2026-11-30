@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9b10b551e696a6a1cbbcd6ea8cd9203e4088a62bba1daf1269a3482035835a7c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:22Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:20d1a9220cf123f2:1044 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love quiz night crowds\n2. My curry night beats rain\n3. I love my regulars chats\n4. My roof leaks, hush now\n5. I hate drip drip sounds\n6. I mop puddles in bar\n7. Rain today, I brought tea\n8. I refill pints, one moment\n9. I say toilet is for all\n10. Please stop, I mean it\n11. I say, no shouting here\n12. Be kind, I will be firm\n13. I saw that trick clearly\n14. My quiz rules stay firm\n15. No notes, I am watching\n16. quiz, curry, chat, regulars\n17. leaks, drips, puddles, buckets\n18. Full house quiz night\n19. Roof leaks flooding bar\n20. Polite firm warm teasing calm chats quizzes rain\n21. quiz night fun\n22. leaky roof rain",
+    "usage": {
+      "completion_tokens": 2978,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2777
+      },
+      "prompt_tokens": 269,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3247
+    }
+  }
+}

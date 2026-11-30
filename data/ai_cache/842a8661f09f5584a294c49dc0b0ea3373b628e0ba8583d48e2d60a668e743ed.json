@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "842a8661f09f5584a294c49dc0b0ea3373b628e0ba8583d48e2d60a668e743ed",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:42Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ad51eda5ceb6ced3:705 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"All doors in this place\", \"open to my key.\"]",
+    "usage": {
+      "completion_tokens": 854,
+      "completion_tokens_details": {
+        "reasoning_tokens": 831
+      },
+      "prompt_tokens": 166,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1020
+    }
+  }
+}

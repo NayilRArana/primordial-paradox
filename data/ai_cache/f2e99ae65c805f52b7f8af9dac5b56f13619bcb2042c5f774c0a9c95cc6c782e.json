@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f2e99ae65c805f52b7f8af9dac5b56f13619bcb2042c5f774c0a9c95cc6c782e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6ae1dd0ed9da8f6f:1091 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love a quiet patrol route.\n2. My tea goes cold too often.\n3. I quite like orderly queues.\n4. I cannot arrest, sadly.\n5. My whistle is quite squeaky.\n6. I fear getting lost locally.\n7. Weather remains as predicted.\n8. I logged that on Tuesday.\n9. I see paperwork pending.\n10. Mind your language, please.\n11. I shall note that tone.\n12. Please shout elsewhere today.\n13. Clever. Still needs a form.\n14. I saw that trick. Mostly.\n15. You cannot queue jump here.\n16. tea, queues, patrols, rain\n17. arrest, whistle, maps, radios\n18. I want a quieter shift\n19. I fear noisy confrontations\n20. Dry polite procedural British understated nervous hi vis\n21. Quiet tea breaks\n22. No arrest powers",
+    "usage": {
+      "completion_tokens": 1050,
+      "completion_tokens_details": {
+        "reasoning_tokens": 856
+      },
+      "prompt_tokens": 273,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1323
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8d4c118abe0e2553673b2d0ca983aff4240c2db1061892f89bfff0aa1a0e5cac",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8cc41c1643bc9184:957 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Alright mush, I love chips\n2. Proper job, we love tea\n3. Sorted, mush, I love sun\n4. Oh mush, I hate soaking rain\n5. Gulls stole my chips, mush\n6. Potholes ruin my bike, mush\n7. Mush, I enjoy a stroll\n8. I am sorted, no worries\n9. I do proper job daily\n10. Sorry mush, I stay friendly\n11. I will not bite back mush\n12. Please be kind, I am calm\n13. Clever mush, I like tricks\n14. Sorted, you fooled me nicely\n15. Proper job, I am learning\n16. chips, tea, sunshine, strolls\n17. rain, gulls, potholes, theft\n18. I want chips and sunshine\n19. I fear stolen chips daily\n20. Mush alright mush proper job sorted mate always\n21. Proper Chips Time\n22. Rain Gulls Potholes",
+    "usage": {
+      "completion_tokens": 1315,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1099
+      },
+      "prompt_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1569
+    }
+  }
+}

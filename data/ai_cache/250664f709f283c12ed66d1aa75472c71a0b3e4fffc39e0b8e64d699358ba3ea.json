@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "250664f709f283c12ed66d1aa75472c71a0b3e4fffc39e0b8e64d699358ba3ea",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f4786d102cbd4e55:1500 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * I walk the quay daily.\n2. * Two minutes grace.\n3. * I fear empty quays.\n4. * You watch my tablet.\n5. * My pen hovers nearby.\n6. * I nod at calm talk.\n7. * You swing. I dodge.\n8. * My hat stays on.\n9. * You spare me. I blink.\n10. * My shoulders relax.\n11. * I keep standing tall.\n12. * You hurt folks before.\n13. * I step back half pace.\n14. * I keep my tablet up.\n15. * Many fell by your hand.\n16. * I hug my tablet tight.\n17. * My voice goes small.\n18. * I want to leave now.\n19. * My feet head quayward.\n20. * Please no more hits.\n21. * I answer, still wary.\n22. * Ask calm, I listen.\n23. * I keep fair distance.\n24. * I speak in whispers.\n25. * I nod, very slowly.\n26. * I share but shake.\n27. * I stammer short words.\n28. * I point toward home.\n29. * I want this to end.\n30. WARM CHIPS FOR YOU FRIEND\n31. GLAD YOU ARE KIND TODAY\n32. GIVE ME ONE GENTLE NUDGE\n33. A SOFT PECK MAYBE THEN\n34. FLAT NOTE ON THE TABLET\n35. QUIET METER KEPT AT ZERO\n36. CHIPS ARE NOT YOURS BUDDY\n37. DO NOT CHASE ME AWAY\n38. GULL DIVES AT CHIPS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. hi friend thanks for the grace\n43. hey friend please join me",
+    "usage": {
+      "completion_tokens": 1355,
+      "completion_tokens_details": {
+        "reasoning_tokens": 961
+      },
+      "prompt_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1767
+    }
+  }
+}

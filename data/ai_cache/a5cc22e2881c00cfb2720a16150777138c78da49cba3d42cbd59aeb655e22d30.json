@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a5cc22e2881c00cfb2720a16150777138c78da49cba3d42cbd59aeb655e22d30",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:22:00Z",
+  "request": {
+    "image_bytes": 92780,
+    "image_sha256": "23a2b376233ced337b3758333ac721c42deee46cf7b280674763a666bad2329f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6d59cb0d1c7f6840:807 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"stocky_navy_lieutenant\":4,\"trident_readable\":8,\"proportions\":5,\"palette_roles\":3,\"sea_aura\":3,\"ff_quality\":4},\"fixes\":[\"Cap/head rows 1-8: replace flat bright-blue cap with navy cap-band + white crown and dark brim pixels; add skin-tone eye/mouth pixels inside the solid red beard rectangle so face reads as ginger-brown beard/hair, not a red mask.\",\"Torso centre rows 10-20: replace pale-cyan shirt blob with a white V-shirt and a 2px dark-tie column down the centre; keep gold rank stripes only on shoulders/sleeves so jacket, shirt and tie have separate roles.\",\"Palette/tile limit: cut frames to 5 colours total - merge the two blues and the aura-cyan into one navy and one teal, recolour shoes from beard-red to dark brown/black; audit every 8x8 tile to max 3 colours, especially face, trident-hand and aura tiles.\",\"Aura region: delete speckles overlapping face, torso, legs and trident shaft; cluster sparse 2-tone teal spray arcs only outside the silhouette at sides/feet, with larger droplet clusters, not uniform snow-dots across the black field.\",\"Proportions/legs rows 21-30: shorten trouser legs by 2-3 rows and widen boots by 2px each side to sell stocky build; current long blue legs and flat red feet merge with beard colour and read as filter-palette, not shoes.\",\"Animation frames 1-3: make idle actually bob 1px - shift whole sprite down 1px in frame 2 and back up in frame 3 (currently identical leg rows); make frame 3 a true white hit-flash, not a lighter-blue palette wash across jacket/cap.\"]}",
+    "usage": {
+      "completion_tokens": 1323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 928
+      },
+      "prompt_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2034
+    }
+  }
+}

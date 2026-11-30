@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c937095a9a248d1b5b46bab2074bb76f8948cf928e6add606f3b826565b1c4b3",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:10Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8585569a28f5f1ef:1654 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Cyclist in tight lycra.\n2. * Strava wants that loop.\n3. * Pigeons near cafe lanes.\n4. * You ask about the bell.\n5. * They ring it twice.\n6. * Maps beep a tiny route.\n7. * The bell flies, ringing.\n8. * Lycra meets wet tarmac.\n9. * You wave them through.\n10. * They nod and pedal off.\n11. * Bell says close thanks.\n12. * They eye your fists.\n13. * Lycra stays ready to bolt.\n14. * Bell stays silent this time.\n15. * They shuffle behind a bin.\n16. * Strava app is not opened.\n17. * Even the bell hides away.\n18. * They back toward the bridge.\n19. * Hands shake on bars.\n20. * They want the lane to end.\n21. * You ask about lycra rips.\n22. * They guard the fresh seam.\n23. * One eye stays on exit.\n24. * You mention their bell.\n25. * They flinch at the ring.\n26. * Lycra clings to bin shade.\n27. * You whisper about lanes.\n28. * They point to the bridge.\n29. * Feet already find pedals.\n30. ON YOUR RIGHT, THANKS\n31. DING DING, FRIENDLY PASS\n32. ON YOUR RIGHT, NICE\n33. SORRY, PIP PIP TO YOU\n34. ROUTE LOGGED, NO COMMENT\n35. STRAVA PAUSED, OF COURSE\n36. YOU BLOCKED MY LEAVE\n37. MOVE IT, I NEED CAFE\n38. BOTTLE FLYING AT YOU\n39. THE CYCLIST CHECKS STRAVA\n40. wants a fresh cheese bun\n41. hi friend please pass the crisps\n42. good morning friend thanks for waiting\n43. thanks friend please point to bridge",
+    "usage": {
+      "completion_tokens": 2517,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2102
+      },
+      "prompt_tokens": 446,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2963
+    }
+  }
+}

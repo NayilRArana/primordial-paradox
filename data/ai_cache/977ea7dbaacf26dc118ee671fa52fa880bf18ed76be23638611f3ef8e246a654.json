@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "977ea7dbaacf26dc118ee671fa52fa880bf18ed76be23638611f3ef8e246a654",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:44Z",
+  "request": {
+    "image_bytes": 4808,
+    "image_sha256": "b0f9a0b1934bf8a982fe0b7c413a988440e3ae16a9432d1e6c5e174e561b583c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:0f63ae94755c7282:1174 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bg_battle_quay_dusk.png\",\"technical\":4,\"readability\":4,\"style\":5,\"character\":null,\"rec\":\"Replace the flat orange upper bands and solid blue water with a muted dusk palette, a jagged skyline of British quay buildings and a moored hull in dark silhouette, using the two allowed dithers for sky gradient and water reflection. Replace the uniform blue and grey brick rows with irregular stone sizes, a dark wet edge at the waterline, and small grounded details like bollards, ropes and crates in outlined sprite colours.\"}]",
+    "usage": {
+      "completion_tokens": 870,
+      "completion_tokens_details": {
+        "reasoning_tokens": 742
+      },
+      "prompt_tokens": 469,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1339
+    }
+  }
+}

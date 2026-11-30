@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "147690f13ca2b171f9bf8b01f31e0ce98c1d2cecdc46a96a620ff173893bd019",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e4b58db40e708f58:1023 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love warm soup after work\n2. My ladder holds me steady\n3. I like level shelves and tea\n4. Do not shake my ladder\n5. I hate being rushed off work\n6. Crooked shelves make me sad\n7. I am in position for now\n8. My spirit level says wait\n9. One minute please, I measure\n10. I stay calm up here still\n11. Your tone will not move me\n12. I fix things, not feelings\n13. Nice trick, I stay put still\n14. I see that, one minute please\n15. My level still keeps me calm\n16. soup, tea, planks, levels\n17. shaking, rushing, crooked, wobble\n18. quiet time to finish work\n19. falling from high ladder\n20. Calm precise counting while balanced high above ground\n21. Warm soup time\n22. Shaking ladder rushing",
+    "usage": {
+      "completion_tokens": 2164,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1958
+      },
+      "prompt_tokens": 264,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2428
+    }
+  }
+}

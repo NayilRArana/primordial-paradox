@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "14a198b99acc4d4fa56ee719ba56422c611fb8149031fc858053467cb7cd1899",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:239c2e635f5425e5:928 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love warm chips daily\n2. My quay buffet always wins\n3. Sunny tides make me sing\n4. I hate cold wet feathers\n5. My nest feels lonely tonight\n6. Slim gulls tease me daily\n7. I watch the harbour boats\n8. My day starts with tides\n9. I nap above the bakery\n10. You rude humans grab everything\n11. I steal chips without remorse\n12. My beak wants your lunch\n13. I outsmart your clever chip trap\n14. My wing tricks beat nets\n15. I spot your snack from afar\n16. chips, tides, sunshine, naps\n17. cold, hunger, nets, loneliness\n18. More chips and warm sunshine\n19. Empty quay and cold storms\n20. Bright proud gull voice always fishing for chips\n21. Chips and sunshine\n22. Cold and empty",
+    "usage": {
+      "completion_tokens": 543,
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_tokens": 244,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 787
+    }
+  }
+}

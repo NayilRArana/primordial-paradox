@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8ee9b5b614004f9e20d462abafb8dcfaec2b5e88cf9d2872659cab2a45bf06a9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:42Z",
+  "request": {
+    "image_bytes": 2205,
+    "image_sha256": "3785eb3d1ae7b38bd24497d833c04cd24947001425495a200446340e9faf4379",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:906aa5ed5fcbd9c7:1168 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bg_battle_hud.png\",\"technical\":8,\"readability\":2,\"style\":4,\"character\":null,\"rec\":\"Replace saturated flat blocks with muted navy and grey tones plus restrained dithering for metal and shadow and replace uniform edges with selective one pixel dark outlines only on silhouettes so forms read as grounded real surfaces within palette limits\"}]",
+    "usage": {
+      "completion_tokens": 849,
+      "completion_tokens_details": {
+        "reasoning_tokens": 764
+      },
+      "prompt_tokens": 324,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1173
+    }
+  }
+}

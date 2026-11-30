@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "de6a7a7ff84815868421925c9df8b061c3d53ac9dd98fe91eeed9b3ec9812686",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:51Z",
+  "request": {
+    "image_bytes": 11197,
+    "image_sha256": "d86117c0df489810235a9db6c1bdd568ef2893c5b7f6a12dd47337710fe8a37f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:e97de5154161c54c:1200 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"street_tiles.png\", \"technical\": 3, \"readability\": 3, \"style\": 4, \"character\": null, \"rec\": \"Replace the flat saturated orange wash with desaturated brick and tarmac greys using the two dither patterns for grime and give each window a consistent 1px dark outline so tiles read as specific shopfronts at game resolution. Break up the repeating horizontal stripes with irregular stonework, drainpipes and muted signage, keeping each tile within four colours from the shared NES palette.\"}, {\"file\": \"ts_exterior.png\", \"technical\": 5, \"readability\": 6, \"style\": 5, \"character\": null, \"rec\": \"Desaturate the bright grass green and replace the large black speckles with fine dither in moss and earth tones to suggest worn lawns, pavements and roads in a grounded modern Britain. Unify the facades to one slight perspective with realistic door and window proportions, consistent 1px outlines and muted brick and stone greys within four colours per tile.\"}]",
+    "usage": {
+      "completion_tokens": 1122,
+      "completion_tokens_details": {
+        "reasoning_tokens": 888
+      },
+      "prompt_tokens": 627,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1749
+    }
+  }
+}

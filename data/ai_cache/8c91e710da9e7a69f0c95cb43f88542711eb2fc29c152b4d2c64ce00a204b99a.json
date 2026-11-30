@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "8c91e710da9e7a69f0c95cb43f88542711eb2fc29c152b4d2c64ce00a204b99a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:33:31Z",
+  "request": {
+    "image_bytes": 9226,
+    "image_sha256": "0780da61502fc0ef9a127142edc74af1412d33d0b46b0ce8aea5f3a0baa4ae46",
+    "model": "muse-ember-1.0",
+    "prompt": "Critique this NES RPG TALK entry screen for clarity in under 80 words: can a new player tell what to type and how to send?"
+  },
+  "response": {
+    "text": "No. The bottom black box presumably is for input, but it has no label, prompt, cursor, example, or instruction.\n\nA new player can't tell they're in TALK mode, what to type, or how to send it \u2014 e.g., press A/Start, or length/character limits. Add: `TYPE MESSAGE, PRESS START TO SEND` above a blinking cursor.",
+    "usage": {
+      "completion_tokens": 201,
+      "completion_tokens_details": {
+        "reasoning_tokens": 114
+      },
+      "prompt_tokens": 768,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 969
+    }
+  }
+}

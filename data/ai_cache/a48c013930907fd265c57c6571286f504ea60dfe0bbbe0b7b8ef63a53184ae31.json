@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a48c013930907fd265c57c6571286f504ea60dfe0bbbe0b7b8ef63a53184ae31",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:13Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:661296145cb37376:1718 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Visor down. Laser ready.\n2. * He wants your chips.\n3. * He fears gull paperwork.\n4. * You ask about the laser.\n5. * He logs it. No comment.\n6. * He says stay where you are.\n7. * You tap his visor. It rings.\n8. * Laser wobbles. Still grim.\n9. * You lower your hands. He nods.\n10. * Laser moves off the gull.\n11. * He holsters. Chips remain.\n12. * Visor up briefly. Back down.\n13. * He counts bruises. Low.\n14. * Laser finds your sleeve.\n15. * Visor fogs. He pants.\n16. * Radio begs for backup.\n17. * Laser shakes. He does too.\n18. * He backs to the bins.\n19. * Visor seeks an escape.\n20. * He wants the ferry. Now.\n21. * You speak. He steps back.\n22. * Laser tracks your mouth.\n23. * He answers in clicks.\n24. * You talk. He flinches.\n25. * Radio pleads. He listens.\n26. * Laser points skyward.\n27. * You speak. He drops radio.\n28. * He mumbles ferry words.\n29. * Laser droops. He whimpers.\n30. CHIPS SHARED. VISOR LIFTS.\n31. THANK YOU. STAY SAFE FRIEND\n32. ONE CHIP. KEEP IT QUIET.\n33. EAT SLOWLY. HE IS WATCHING\n34. STAY WHERE YOU ARE.\n35. PAPERWORK LATER. CHIPS NOW\n36. HANDS OFF THE LAST CHIP\n37. DO NOT TEST THE LASER\n38. LASER SWEEPS THE GULL\n39. OFFICER STUDIES YOUR CHIPS\n40. wants one more bun\n41. hello friend please share chips\n42. good evening friend thanks for calm\n43. friend please keep the laser steady",
+    "usage": {
+      "completion_tokens": 2712,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2277
+      },
+      "prompt_tokens": 456,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3168
+    }
+  }
+}

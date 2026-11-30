@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a136aa9f217190568c3c0db6cce4f2ed2c632f3624b734dbca042e0264494a6c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:36Z",
+  "request": {
+    "image_bytes": 16604,
+    "image_sha256": "b36ee14816cd5bca0b9b693f93af337debbc177a63c47e8866092cbc4dfea7c2",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5ec5760fa005685b:1306 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_L5_verge.png\",\"technical\":5,\"readability\":2,\"style\":5,\"character\":null,\"rec\":\"Add a distant Big Ben silhouette with lit windows and clock face centred right, replace flat green bands with a perspective road, pavements and speckled grass dither so the verge reads as a real drive at dusk\"},{\"file\":\"title_L5_verge_fade1.png\",\"technical\":5,\"readability\":2,\"style\":5,\"character\":null,\"rec\":\"Raise silhouette contrast against a dusk sky made from two dither patterns only, add road centre line and lamp glow dots to separate verge from road instead of solid black masses\"},{\"file\":\"title_L5_verge_fade2.png\",\"technical\":5,\"readability\":2,\"style\":5,\"character\":null,\"rec\":\"Keep Big Ben and horizon trees visible through the fade using one lighter silhouette colour, add pavement edges and grass texture in the lower band so depth is legible at 256x240\"},{\"file\":\"title_L5_verge_fade3.png\",\"technical\":5,\"readability\":1,\"style\":5,\"character\":null,\"rec\":\"Preserve window lights and lamp heads as bright accents against the dark fade, introduce varied verge heights and fence posts in dark outline to break the solid black horizontal blocks\"},{\"file\":\"title_L5_verge_fade4.png\",\"technical\":5,\"readability\":1,\"style\":5,\"character\":null,\"rec\":\"Retain a faint Big Ben outline and road markings in the darkest fade step, add subtle dithered grass and gravel texture to the foreground to ground the scene in realism\"},{\"file\":\"title_L5_verge_flash.png\",\"technical\":4,\"readability\":2,\"style\":4,\"character\":null,\"rec\":\"Reduce white blowout so lamp posts, Big Ben and road remain readable, add dark outlines and dithered shading to the flash sky and verge while keeping the bright flash effect within four colours per sprite\"}]",
+    "usage": {
+      "completion_tokens": 1038,
+      "completion_tokens_details": {
+        "reasoning_tokens": 621
+      },
+      "prompt_tokens": 836,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1874
+    }
+  }
+}

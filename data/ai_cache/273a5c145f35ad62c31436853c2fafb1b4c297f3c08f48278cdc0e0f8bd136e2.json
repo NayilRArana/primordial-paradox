@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "273a5c145f35ad62c31436853c2fafb1b4c297f3c08f48278cdc0e0f8bd136e2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c2d92e901c2dc5dd:720 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Montefiore. Block four.\", \"You are in small room.\\\"\"]",
+    "usage": {
+      "completion_tokens": 1195,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1168
+      },
+      "prompt_tokens": 171,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1366
+    }
+  }
+}

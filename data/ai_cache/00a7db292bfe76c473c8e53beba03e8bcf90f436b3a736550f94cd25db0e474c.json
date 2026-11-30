@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "00a7db292bfe76c473c8e53beba03e8bcf90f436b3a736550f94cd25db0e474c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:00Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1bf7e28092de35d0:1666 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * He hunts low tide mud.\n2. * He wants old coins.\n3. * He fears warm dry mud.\n4. * You ask of his finds.\n5. * He smiles, beep proud.\n6. * He shows one bent fork.\n7. * His detector drops down.\n8. * It still beeps, sadly.\n9. * You spare the mudlarker.\n10. * He offers a wet sock.\n11. * It adds to the stink.\n12. * He steps back a bit.\n13. * Detector swings wide.\n14. * He counts your boots.\n15. * He hides past a bucket.\n16. * His pouch shrinks too.\n17. * Gull shields his knees.\n18. * He packs up the mud.\n19. * He waves at the sea.\n20. * He wants the tide back.\n21. * You ask, he hears less.\n22. * Detector wobbles low.\n23. * He notes your wet shoes.\n24. * You speak, he ducks low.\n25. * His pouch jumps shut.\n26. * Coins hide in his sock.\n27. * You talk, he backs away.\n28. * Detector waves goodbye.\n29. * He mouths, no more.\n30. THE BEEPS SOUND CHEERFUL\n31. HE OFFERS A DAMP COIN\n32. HIS DETECTOR NUDGES YOU\n33. HIS ELBOW NUDGES MUD\n34. HE FINDS ONLY A RING PULL\n35. IT BEEPS FOR A CRAB\n36. HIS MUD BOOT STOMPS HARD\n37. HE SHAKES A WET SPOON\n38. BUCKET SWINGS SIDEWAYS\n39. THE MUDLARKER HIDES COINS\n40. wants to hide his coins\n41. hello friend please share chips\n42. thanks friend for the warm pie\n43. hello friend please show your finds",
+    "usage": {
+      "completion_tokens": 3131,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2714
+      },
+      "prompt_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3581
+    }
+  }
+}

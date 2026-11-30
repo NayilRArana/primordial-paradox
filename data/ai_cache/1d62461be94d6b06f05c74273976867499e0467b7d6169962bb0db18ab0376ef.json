@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1d62461be94d6b06f05c74273976867499e0467b7d6169962bb0db18ab0376ef",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:28:09Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e501208bcaa12d6a:1140 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Ten past four.\nFlat rain sideways.\nTwo minutes, then?\n\n2. Ten past four.\nCold, wet, on time.\nJust like Hampshire.\n\n3. Ten past four.\nThat rain's horizontal.\nJoyful, isn't it?\n\n4. Storm's right on us.\nCan't see the quay.\nHold on, Zander.\n\n5. It's coming straight in.\nRight over the water.\nKeep your head down.\n\n6. Wind's picked up.\nEverything's sideways.\nStay close to me.\n\n7. A hurricane.\nIn Hampshire.\nMarvellous.\n\n8. Hurricane. In Hampshire.\nAugust, apparently.\nLovely weather.\n\n9. A hurricane, here?\nOf course there is.\nWhy not today?\n\n10. Konrad. Look at me.\nAre you with me?\nKonrad?\n\n11. Konrad. Look at me.\nAre you with me?\nDon't walk off.\n\n12. Konrad. Look at me.\nAre you with me?\nThat light's yours.\n\n13. He's gone.\nQuay's empty now.\nWind took him.\n\n14. Wind's still loud.\nHe's not here.\nI'll wait here.\n\n15. Press B to skip.",
+    "usage": {
+      "completion_tokens": 349,
+      "completion_tokens_details": {
+        "reasoning_tokens": 107
+      },
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 654
+    }
+  }
+}

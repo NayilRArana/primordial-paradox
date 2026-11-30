@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "303b00ef34a34c731c6546451637eb9aa98cb1d02440bfb72bc715b0402b1d6a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:00:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3544ff630c2e8fe6:3020 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"navy_sailor\": {\"wait\": \"THE SAILOR CONSIDERS IT\", \"suggest\": [\"hello friend how was your watch please\", \"thanks for sharing you seem tired friend\", \"glad to help may the sea stay calm friend\"]}, \"percy\": {\"wait\": \"PERCY WEIGHS YOUR WORDS\", \"suggest\": [\"please speak plain friend i am glad\", \"hello friend the sea looks calm today\", \"thanks friend percy i care for you\"]}, \"percy_phase2\": {\"wait\": \"PERCY PAUSES TO THINK\", \"suggest\": [\"hello friend what is the veil please\", \"thanks friend speak plain i am glad\", \"please help friend the sea stays calm\"]}, \"deck_hound\": {\"wait\": \"THE HOUND WATCHES CLOSE\", \"suggest\": [\"hello friend is the rope safe please\", \"thanks friend the salt smells calm\", \"glad to stay friend quiet rest please\"]}, \"morgan\": {\"wait\": \"MORGAN STUDIES THE FORM\", \"suggest\": [\"hello friend please sign the form\", \"thanks friend glad to teach a lad\", \"please help friend i have the paper\"]}, \"deck_rat\": {\"wait\": \"THE RAT SNFFS THE AIR\", \"suggest\": [\"hello friend please share food\", \"thanks friend glad to use the hatch\", \"please stay safe friend eat cheese\"]}, \"gull\": {\"wait\": \"THE GULL SCREAMS LOUDLY\", \"suggest\": [\"hello friend please share chips\", \"thanks friend glad to fly up high\", \"please help friend find bread safe\"]}, \"rogue_wave\": {\"wait\": \"THE WAVE RISES SLOWLY\", \"suggest\": [\"hello friend how does the tide pull\", \"thanks friend glad to see the ocean\", \"please stay calm friend i care\"]}, \"rope_knot\": {\"wait\": \"THE KNOT TIGHTENS UP\", \"suggest\": [\"hello friend please help untie\", \"thanks friend glad to hold safe\", \"please stay calm friend i care\"]}, \"bilge_slime\": {\"wait\": \"THE SLIME BUBBLES SOFT\", \"suggest\": [\"hello friend glad to give you company\", \"please stay safe friend it feels warm\", \"thanks friend i am glad to talk\"]}, \"petty_officer\": {\"wait\": \"THE OFFICER CHECKS PAPERS\", \"suggest\": [\"hello friend please sign the form\", \"thanks friend glad to teach a lad\", \"please help friend i have the paper\"]}}",
+    "usage": {
+      "completion_tokens": 753,
+      "completion_tokens_details": {
+        "reasoning_tokens": 205
+      },
+      "prompt_tokens": 846,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1599
+    }
+  }
+}

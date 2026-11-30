@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fdf2840acd8ee28077942ad3ad47538c617266c89de5f8da0cf18a31af931bcf",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:52Z",
+  "request": {
+    "image_bytes": 6269,
+    "image_sha256": "dd255038561230c3ef064c3445821ffa15f173d13e6015a7dafcff69b9a01d41",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7a8665eeba8bcde4:1176 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bg_battle_ship_office.png\",\"technical\":7,\"readability\":6,\"style\":6,\"character\":null,\"rec\":\"Replace the flat blue globe disc with a faceted map using two blues and one dither pattern for land and shadow, and replace the cartoon diamond carpet with a narrower bordered pattern in muted red using dither for wear. Add shading under the desk and on wall panel edges to ground objects in the room.\"}]",
+    "usage": {
+      "completion_tokens": 734,
+      "completion_tokens_details": {
+        "reasoning_tokens": 633
+      },
+      "prompt_tokens": 544,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1278
+    }
+  }
+}

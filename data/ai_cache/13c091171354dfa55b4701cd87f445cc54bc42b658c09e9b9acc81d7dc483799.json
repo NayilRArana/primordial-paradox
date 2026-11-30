@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "13c091171354dfa55b4701cd87f445cc54bc42b658c09e9b9acc81d7dc483799",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f2de25162690bd89:687 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"You can. You will not.\\\"\"]",
+    "usage": {
+      "completion_tokens": 849,
+      "completion_tokens_details": {
+        "reasoning_tokens": 829
+      },
+      "prompt_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1012
+    }
+  }
+}

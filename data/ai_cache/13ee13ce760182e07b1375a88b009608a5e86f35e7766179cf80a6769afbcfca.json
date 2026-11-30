@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "13ee13ce760182e07b1375a88b009608a5e86f35e7766179cf80a6769afbcfca",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:46Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:82e6e7406c3664af:1646 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A gull guards chip bags.\n2. * He wants your hot chips.\n3. * He fears an empty plate.\n4. * You ask about the chips.\n5. * He heard the bag rustle.\n6. * He likes sea salt best.\n7. * You swat the chip thief.\n8. * He drops one crumb only.\n9. * You spare a crisp fry.\n10. * He snatches it midair.\n11. * The quay becomes a cafe.\n12. * A gull eyes your feet.\n13. * He hugs his chip stash.\n14. * He watches your hands.\n15. * The gull puffs up big.\n16. * He hides behind a bin.\n17. * He begs for calm crumbs.\n18. * He shakes his tail hard.\n19. * He eyes the ferry home.\n20. * He wants this quay gone.\n21. * You greet the gull.\n22. * He guards his salt pile.\n23. * He tracks your pockets.\n24. * You ask for chip news.\n25. * He crouches by cold fry.\n26. * He fears your menu chat.\n27. * You call out crumbs.\n28. * He packs to fly away.\n29. * He waves one grey wing.\n30. TAKE THE CRISPY FRY\n31. YOU SHARE SALT KINDLY\n32. ONE CHIP FOR LUCK\n33. MY POCKET SMELLS TASTY\n34. CHIPS ARE STILL WARM\n35. THE SAND IS IN MY BEAK\n36. MIND MY FERRY FRIES\n37. THAT CRUMB WAS MINE\n38. WINGS WHACK THE TRAY\n39. HE PRETENDS NOT TO DROOL\n40. wants one more fry chip\n41. hello friend please take chips\n42. hi friend thanks for sharing\n43. dear friend please eat slowly",
+    "usage": {
+      "completion_tokens": 3835,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3423
+      },
+      "prompt_tokens": 444,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4279
+    }
+  }
+}

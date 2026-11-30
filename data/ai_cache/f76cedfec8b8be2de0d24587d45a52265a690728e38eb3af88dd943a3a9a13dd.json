@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f76cedfec8b8be2de0d24587d45a52265a690728e38eb3af88dd943a3a9a13dd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T09:49:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:438116b23b90d376:1444 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Lightning Strikes (marked strikes): a 0.3s white flash telegraphs a column 40 steps before a single 8px bolt falls from the top at speed 2.0, life 35 steps; repeat at 4 different x positions staggered by 35 steps so only 1 is alive at once, safe path guaranteed because each strike is a single 8px column the 8x8 marker can walk around at 2 px/step.\n2. Rotating Spoke Ring (ring): at step 40 four 8px bullets spawn at the box corners heading diagonally inward at speed 1.6 with curve +5 deg/step, life 60 steps, telegraphed by corner flashes 30 steps prior; only those 4 are alive, safe path guaranteed because the 4-spoke ring leaves wide arc gaps and rotating spokes never seal the center.\n3. Closing Circle Exit (circle): at step 40 four 16px bullets spawn at top/bottom/left/right edges 30px from center heading outward at speed 1.4 with curve +4 deg/step, life 70 steps, telegraphed by a shrinking circle outline; the 4th bullet is delayed 10 steps to create the moving exit gap, safe path guaranteed because the delayed bullet leaves a 24px+ opening on one side that rotates each cycle.\n4. Final Tsunami Wall (wall): at step 40 four 16px crests stacked vertically enter from the right at speed 2.2, life 80 steps, telegraphed by a full-height water line 40 steps prior; positions leave two vertical gaps (top and lower-middle) and the stack's y-offset shifts on the repeat at step 220, safe path guaranteed because 4x16px = 64px of wall in a 100px box always leaves at least 36px of gaps for the 8px marker.\n5. Percy's Undertow Spiral (spiral, own): at step 40 four 8px bullets spawn at mid-left heading right at speed 1.8 with curve -6 deg/step, accel +0.03/step, life 90 steps, delayed 8 steps apart from a flashing left-edge port; only 4 alive, safe path guaranteed because the spiral curls into the right wall and the left 30px strip stays clear after spawn.\n6. Pearl Cannon Barrage (fan, own): at step 40 a 3-round fan from the top-right corner aimed at the marker's telegraphed position, spread 30 deg, delay 6 steps, speed 2.4, life 40 steps each; max 3 alive due to short life and stagger, safe path guaranteed because spawn is at the corner >24px from marker and the narrow 30 deg fan covers only one approach angle.\n7. Drowned Bell Pulse (pulse, own): at step 40 four 8px bullets spawn at the center 30px out in cardinal directions at speed 1.2, accel -0.04/step slowing to a stop, life 50 steps, telegraphed by a pulsing center ring 30 steps prior; only 4 alive, safe path guaranteed because the slow pulse stops mid-box leaving the outer 20px border ring permanently safe.",
+    "usage": {
+      "completion_tokens": 990,
+      "completion_tokens_details": {
+        "reasoning_tokens": 298
+      },
+      "prompt_tokens": 420,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1410
+    }
+  }
+}

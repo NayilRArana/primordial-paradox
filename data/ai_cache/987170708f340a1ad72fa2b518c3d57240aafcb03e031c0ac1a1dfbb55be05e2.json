@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "987170708f340a1ad72fa2b518c3d57240aafcb03e031c0ac1a1dfbb55be05e2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:13:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6b78bfeb0f38847b:726 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"* \\\"Not listed. Cam sees all\\\"\", \"* \\\"Go. Watch ends soon.\\\"\"]",
+    "usage": {
+      "completion_tokens": 1867,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1838
+      },
+      "prompt_tokens": 177,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2044
+    }
+  }
+}

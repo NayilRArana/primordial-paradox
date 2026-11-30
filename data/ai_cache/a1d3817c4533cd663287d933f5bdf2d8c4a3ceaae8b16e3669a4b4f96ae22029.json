@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a1d3817c4533cd663287d933f5bdf2d8c4a3ceaae8b16e3669a4b4f96ae22029",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:38Z",
+  "request": {
+    "image_bytes": 15850,
+    "image_sha256": "beb8b215e3e679ca12ec56170406ce42a17f56936967cd8aecd01e2e57b20dfa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:3fa438191cfcd0a0:1255 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_knife.png\",\"technical\":5,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Add a short dark handle, a straight grey steel blade and a darker spine pixel row so the silhouette reads as a forged knife. Remove the liquid blue fill and keep the highlight as one hard pixel line with no gradient.\"},{\"file\":\"spr_pp_trident.png\",\"technical\":7,\"readability\":6,\"style\":5,\"character\":null,\"rec\":\"Replace flat bright gold with muted bronze and a dark wooden shaft using one dither pattern for grain. Thin the prongs, add small barbs and a metal socket where head meets shaft for a grounded forged look.\"},{\"file\":\"spr_pp_bident.png\",\"technical\":7,\"readability\":6,\"style\":5,\"character\":null,\"rec\":\"Replace the flat purple fill with dark iron and reserve muted violet for a single small inlay pixel at the socket. Thin and taper the two prongs and add dither shading on the shaft to suggest worn wood.\"},{\"file\":\"spr_pp_adamantine_scythe.png\",\"technical\":6,\"readability\":5,\"style\":4,\"character\":null,\"rec\":\"Recolour the orange blade to pale adamantine grey with a dark outline and one light edge pixel row. Add a dull brown wooden shaft with dither shading and a metal rivet detail to make the arc read as a real scythe.\"},{\"file\":\"spr_pp_master_bolt.png\",\"technical\":7,\"readability\":8,\"style\":5,\"character\":null,\"rec\":\"Narrow the bolt and use a white core pixel chain with pale blue outer pixels only. Add short irregular branch sparks and remove the solid chunky fill to suggest a real electrical discharge.\"}]",
+    "usage": {
+      "completion_tokens": 1253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 881
+      },
+      "prompt_tokens": 823,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2076
+    }
+  }
+}

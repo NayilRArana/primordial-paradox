@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f16b9c864bf585facca1aed5ee3897490bc852023a9338e0dbdc6e6bc24af564",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d16a5ee85f2552b5:1677 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Dog walker, raincoat on.\n2. * Wants treats to share.\n3. * Fears baths and puddles.\n4. * You ask about his coat.\n5. * He shows off treat bags.\n6. * He says he is all talk.\n7. * You thump his treat bag.\n8. * The Staffie still wags.\n9. * You spare the walker.\n10. * He shares one biscuit.\n11. * Staffie naps in puddle.\n12. * Walker steps sideways.\n13. * Treat bag clicks shut.\n14. * Staffie peeks out shyly.\n15. * Walker hugs the Staffie.\n16. * Hood flies up in fright.\n17. * Treats spill in the mud.\n18. * Walker backs to gate.\n19. * Staffie shakes in coat.\n20. * He mouths walkies, go.\n21. * He offers one biscuit.\n22. * Staffie snorts and wags.\n23. * He counts treat bags.\n24. * He hugs bags very tight.\n25. * Staffie whimpers softly.\n26. * He offers crumbs only.\n27. * He drops a treat bag.\n28. * Staffie bolts to gate.\n29. * He yells, walkies, go.\n30. WAGS SO HARD COAT FLAPS\n31. SHARES THE BEST BISCUIT\n32. NUDGES YOUR HAND WITH NOSE\n33. PRESSES COLD NOSE TO YOU\n34. STANDS STILL IN THE RAIN\n35. BLINKS SLOWLY AT YOU\n36. BARKS ONCE THEN HIDES\n37. GROWLS THEN CHOOSES MUD\n38. TREAT BAG SWINGS WIDE\n39. THE WALKER CHECKS HIS COAT\n40. hugs treat bag tight\n41. hello friend please share biscuit\n42. hello friend thanks for treats\n43. dear friend please walk slowly",
+    "usage": {
+      "completion_tokens": 6259,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5836
+      },
+      "prompt_tokens": 453,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 6712
+    }
+  }
+}

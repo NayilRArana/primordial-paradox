@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1d8787a1191b06136bd2b1e209f622cbc1323e7632b1d404e427f06a12fd2ef7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T07:00:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3d2d878147df4b1e:2139 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "[{\"id\": \"spiced_rum\", \"name\": \"Spiced Rum\", \"kind\": \"heal\", \"heal\": 8, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"tipsy\", \"also_duration_turns\": 2, \"price\": 7, \"max_carry\": 5, \"description\": \"Warm, piratey, and legally a beverage.\", \"use_lines\": [\"* You sip the spiced rum.\", \"* You feel braver. And wobbly.\"]}, {\"id\": \"cheap_lager\", \"name\": \"Cheap Lager\", \"kind\": \"heal\", \"heal\": 5, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"tipsy\", \"also_duration_turns\": 2, \"price\": 5, \"max_carry\": 8, \"description\": \"Tastes like a pub carpet, works faster.\", \"use_lines\": [\"* You crack the cheap lager.\", \"* It fizzes. So do you.\"]}, {\"id\": \"energy_drink\", \"name\": \"Energy Drink\", \"kind\": \"will_heal\", \"heal\": 0, \"will_heal\": 6, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"hungover\", \"also_duration_turns\": 2, \"price\": 9, \"max_carry\": 5, \"description\": \"Glows faintly. Do not shake. Or trust.\", \"use_lines\": [\"* You chug the energy drink.\", \"* Your eyes buzz. Oh no.\"]}, {\"id\": \"cough_syrup\", \"name\": \"Cough Syrup\", \"kind\": \"heal\", \"heal\": 6, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"high\", \"also_duration_turns\": 2, \"price\": 8, \"max_carry\": 5, \"description\": \"For coughs, colds, and questionable choices.\", \"use_lines\": [\"* You glug the cough syrup.\", \"* The room does a slow spin.\"]}, {\"id\": \"mystery_pill\", \"name\": \"Mystery Pill\", \"kind\": \"heal\", \"heal\": 12, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"high\", \"also_duration_turns\": 3, \"price\": 10, \"max_carry\": 4, \"description\": \"Found under a sofa. Probably fine. Probably.\", \"use_lines\": [\"* You swallow the mystery pill.\", \"* Shapes now have opinions.\"]}, {\"id\": \"chip_shop_chips\", \"name\": \"Chip Shop Chips\", \"kind\": \"heal\", \"heal\": 5, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": null, \"also_duration_turns\": null, \"price\": 4, \"max_carry\": 10, \"description\": \"Salty, vinegary, life changing.\", \"use_lines\": [\"* You eat the chip shop chips.\", \"* Pure seaside healing.\"]}, {\"id\": \"warm_cider\", \"name\": \"Warm Cider\", \"kind\": \"heal\", \"heal\": 4, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"tipsy\", \"also_duration_turns\": 1, \"price\": 4, \"max_carry\": 10, \"description\": \"Orchard fresh. Thermometer optional.\", \"use_lines\": [\"* You sip the warm cider.\", \"* Slightly tipsy. Slightly smug.\"]}, {\"id\": \"sailors_rum\", \"name\": \"Sailors Rum\", \"kind\": \"heal\", \"heal\": 10, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"hungover\", \"also_duration_turns\": 2, \"price\": 12, \"max_carry\": 4, \"description\": \"Percy approved. Percy is also wobbly.\", \"use_lines\": [\"* You down the sailors rum.\", \"* Percy salutes. Then falls over.\"]}, {\"id\": \"pint_glass\", \"name\": \"Pint Glass\", \"kind\": \"attack\", \"heal\": 0, \"will_heal\": 0, \"damage\": 8, \"inflicts\": \"blind\", \"target\": \"foe\", \"duration_turns\": 2, \"also_inflicts_self\": \"blind\", \"also_duration_turns\": 1, \"price\": 11, \"max_carry\": 4, \"description\": \"Throw it. Duck. Or do not duck.\", \"use_lines\": [\"* You hurl the pint glass!\", \"* Foam blinds everyone nearby.\"]}, {\"id\": \"kebab_wrap\", \"name\": \"Kebab Wrap\", \"kind\": \"heal\", \"heal\": 9, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": \"hungover\", \"also_duration_turns\": 1, \"price\": 9, \"max_carry\": 6, \"description\": \"Garlic sauce. Regret sold separately.\", \"use_lines\": [\"* You unwrap the kebab wrap.\", \"* Delicious. Tomorrow looks grim.\"]}, {\"id\": \"sober_up_kit\", \"name\": \"Sober Up Kit\", \"kind\": \"cure\", \"heal\": 0, \"will_heal\": 0, \"damage\": 0, \"inflicts\": \"hungover\", \"target\": \"self\", \"duration_turns\": null, \"also_inflicts_self\": null, \"also_duration_turns\": null, \"price\": 6, \"max_carry\": 6, \"description\": \"Black coffee, shame, and a cold flannel.\", \"use_lines\": [\"* You use the sober up kit.\", \"* The shame is medicinal.\"]}, {\"id\": \"sea_shanty\", \"name\": \"Sea Shanty\", \"kind\": \"inflict\", \"heal\": 0, \"will_heal\": 0, \"damage\": 0, \"inflicts\": \"charm\", \"target\": \"foe\", \"duration_turns\": 2, \"also_inflicts_self\": null, \"also_duration_turns\": null, \"price\": 9, \"max_carry\": 5, \"description\": \"Sing loudly until they join in.\", \"use_lines\": [\"* You belt out a sea shanty!\", \"* The foe hums along, smitten.\"]}, {\"id\": \"adrenaline\", \"name\": \"Adrenaline\", \"kind\": \"inflict\", \"heal\": 0, \"will_heal\": 0, \"damage\": 0, \"inflicts\": \"snow\", \"target\": \"self\", \"duration_turns\": 2, \"also_inflicts_self\": null, \"also_duration_turns\": null, \"price\": 14, \"max_carry\": 3, \"description\": \"You act twice. Shake once.\", \"use_lines\": [\"* You jab the adrenaline pen.\", \"* Time politely slows down.\"]}, {\"id\": \"soggy_sandwich\", \"name\": \"Soggy Sandwich\", \"kind\": \"heal\", \"heal\": 6, \"will_heal\": 0, \"damage\": 0, \"inflicts\": null, \"target\": null, \"duration_turns\": null, \"also_inflicts_self\": null, \"also_duration_turns\": null, \"price\": 4, \"max_carry\": 10, \"description\": \"Rain soaked. Still counts as lunch.\", \"use_lines\": [\"* You eat the soggy sandwich.\", \"* It is damp. It is dinner.\"]}]",
+    "usage": {
+      "completion_tokens": 2689,
+      "completion_tokens_details": {
+        "reasoning_tokens": 829
+      },
+      "prompt_tokens": 622,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3311
+    }
+  }
+}

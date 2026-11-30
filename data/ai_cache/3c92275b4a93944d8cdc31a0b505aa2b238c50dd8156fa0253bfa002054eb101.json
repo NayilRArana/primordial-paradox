@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3c92275b4a93944d8cdc31a0b505aa2b238c50dd8156fa0253bfa002054eb101",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1b22c946ba3048ec:961 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love chips on Fridays\n2. I love quiz nights best\n3. I love Bitterne rain and tea\n4. I hate toilet blockage rows\n5. I dislike toilet arguments\n6. I am tired of quiz cheats\n7. I pour bitter daily at four\n8. I log the till each night\n9. I mop floors before opening\n10. I will not take abuse here\n11. I ask you to leave now\n12. I keep this pub respectful\n13. I spot dice tricks at once\n14. I know quiz cheat tricks\n15. I catch card tricks too\n16. chips, quiz, tea, rain\n17. toilets, cheats, arguments, abuse\n18. Peaceful quizzes and quiet Fridays\n19. Rowdy nights and broken toilets\n20. Polite but firm I always keep order here\n21. Quiz Night Fridays\n22. Toilet And Cheats",
+    "usage": {
+      "completion_tokens": 1120,
+      "completion_tokens_details": {
+        "reasoning_tokens": 918
+      },
+      "prompt_tokens": 251,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1371
+    }
+  }
+}

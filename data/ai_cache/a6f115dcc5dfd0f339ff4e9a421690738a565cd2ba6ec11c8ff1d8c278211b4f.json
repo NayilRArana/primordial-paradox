@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a6f115dcc5dfd0f339ff4e9a421690738a565cd2ba6ec11c8ff1d8c278211b4f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:51:57Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2cd6fe6573e1ff23:713 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Common mushrooms. Carpet breathes. Seagulls meet.\n2. * You eat them anyway.\n3. * The room wobbles.\n4. Wobbled",
+    "usage": {
+      "completion_tokens": 1086,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1041
+      },
+      "prompt_tokens": 183,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1269
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cd39934320dbcd9f4f16f34fe9322c14494b44fd7f5aaf8eb53073ed5777d414",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:48:18Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Write offline keyword rules for judging a free-text line a player types to an enemy in an NES style game (1912 ship, tone dry and comic, safe). Output compact JSON only with keys: kind (30 words/stems showing kindness, respect, empathy, offers of help, e.g. friend, sorry, thanks), hostile (30 insults/threat words, mild, no slurs), calm_phrases (10 short phrases like \"i do not want to fight\"). Lowercase, ASCII, no dashes.\n",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"kind\":[\"friend\",\"sorry\",\"thanks\",\"please\",\"help\",\"care\",\"kind\",\"gentle\",\"peace\",\"safe\",\"hope\",\"warm\",\"glad\",\"proud\",\"brave\",\"noble\",\"welcome\",\"mercy\",\"forgive\",\"trust\",\"heart\",\"smile\",\"cheers\",\"bless\",\"honor\",\"respect\",\"support\",\"comfort\",\"assist\",\"praise\"],\"hostile\":[\"idiot\",\"fool\",\"coward\",\"loser\",\"weak\",\"dumb\",\"stupid\",\"jerk\",\"pest\",\"brat\",\"clown\",\"villain\",\"monster\",\"beast\",\"thief\",\"liar\",\"cheat\",\"bully\",\"scum\",\"trash\",\"filth\",\"rot\",\"doom\",\"curse\",\"kill\",\"hurt\",\"crush\",\"smash\",\"attack\",\"threaten\"],\"calm_phrases\":[\"i do not want to fight\",\"lets stay calm\",\"no need for trouble\",\"we can talk first\",\"i mean no harm\",\"take it easy friend\",\"lets be civil here\",\"i am here to help\",\"please lower your voice\",\"lets find a way out\"]}",
+    "usage": {
+      "completion_tokens": 705,
+      "completion_tokens_details": {
+        "reasoning_tokens": 479
+      },
+      "prompt_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 818
+    }
+  }
+}

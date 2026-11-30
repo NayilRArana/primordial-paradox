@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dc32096b3f7d28b372876baae068da4fd02967f6a4a3cf5cb43b8940d98a3706",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:27Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4ab0713be3e47a23:1517 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Chip shop boss smiles.\n2. * He wants salty chips sold.\n3. * He fears cold chips wasted.\n4. * You say hello to boss.\n5. * He asks salt and vinegar.\n6. * He nods at cricket talk.\n7. * You whack his tray.\n8. * Chips fly in the air.\n9. * You spare the boss.\n10. * He offers warm chips free.\n11. * You both share the last.\n12. * Boss looks wary tonight.\n13. * He hides the hot salt.\n14. * Cricket stays low now.\n15. * Boss feels quite frightened.\n16. * He guards his till tight.\n17. * He whispers to his cat.\n18. * Boss is now terrified.\n19. * He wants to close shop.\n20. * He packs chips to go.\n21. * You talk soft and slow.\n22. * He checks his phone twice.\n23. * He still offers warm chips.\n24. * You talk in tiny voice.\n25. * He keeps one eye on you.\n26. * He keeps chips close by.\n27. * You talk with hands up.\n28. * He backs to the counter.\n29. * He counts the till twice.\n30. SHARE A CHIP NOW\n31. WARM ONES FOR YOU\n32. SALT AND VINEGAR BOSS\n33. CRICKET ON FOR YOU\n34. IT IS QUITE ORDINARY\n35. THE WEATHER IS CHILLY\n36. NO MORE COLD CHIPS\n37. HANDS OFF MY TRAY\n38. GULL DIPS FOR CHIPS\n39. THE RADIO CRACKLES SOFTLY\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend please pass salt\n43. friend please tell me about cricket",
+    "usage": {
+      "completion_tokens": 643,
+      "completion_tokens_details": {
+        "reasoning_tokens": 249
+      },
+      "prompt_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1056
+    }
+  }
+}

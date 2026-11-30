@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "73f598e870e65a89d7d18dc5fe7aedaa6894b1b898848acc162905aba7a88644",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:51:37Z",
+  "request": {
+    "image_bytes": 50063,
+    "image_sha256": "f7cd5939d081fe101bf96a39487f8864a0f487f38503bcfd6c8354a591eeaca5",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:5ed79823e0729f7f:678 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":0,\"realism_not_cartoony\":0,\"readability\":2,\"style_match\":1},\"fixes\":[\"Head/cap region, top 5 rows center: replace solid blue with skin-tone face, ginger-brown beard on lower half, navy peaked cap with single gold badge pixel\",\"Torso rows 6-12: replace blue with dark navy jacket, add central white shirt V and black tie, 2 gold buttons, no black outline\",\"Left hand / off-hand column rows 2-16: add vertical gold trident with 3-prong head, currently completely missing\",\"Sleeve cuff rows 11-13: add 3 horizontal gold rank stripes on navy cuff to match reference\",\"Legs/feet rows 13-20: replace blue with black trousers and shoes, separate legs per walk frame, keep to 5 colours/frame and 3 per 8x8 tile\"]}",
+    "usage": {
+      "completion_tokens": 884,
+      "completion_tokens_details": {
+        "reasoning_tokens": 682
+      },
+      "prompt_tokens": 652,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1536
+    }
+  }
+}

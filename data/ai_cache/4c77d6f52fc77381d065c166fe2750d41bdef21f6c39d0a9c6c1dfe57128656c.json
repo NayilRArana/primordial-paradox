@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4c77d6f52fc77381d065c166fe2750d41bdef21f6c39d0a9c6c1dfe57128656c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:cc88509c43976c89:939 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love my warm coffee spot.\n2. I love the quiet deck view.\n3. I love my seat routine.\n4. Do not mention the late boat.\n5. Do not mention my cold sandwich.\n6. Do not mention the fog horn.\n7. The 7.45 is delayed again.\n8. My coffee is lukewarm again.\n9. I watch the gulls every day.\n10. Please be kind, I am tired.\n11. I am just a commuter here.\n12. Please stop, I need calm.\n13. Clever tricks do not help me.\n14. I still miss the 7.45 boat.\n15. My plans slip when late.\n16. warm, quiet, gulls, routine\n17. late, cold, fog, delays\n18. I want that 7.45 boat.\n19. I fear missing the boat.\n20. Tired, warm hearted, dry humour, resigned daily always\n21. Morning ferry coffee\n22. Late ferry boat",
+    "usage": {
+      "completion_tokens": 954,
+      "completion_tokens_details": {
+        "reasoning_tokens": 735
+      },
+      "prompt_tokens": 251,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1205
+    }
+  }
+}

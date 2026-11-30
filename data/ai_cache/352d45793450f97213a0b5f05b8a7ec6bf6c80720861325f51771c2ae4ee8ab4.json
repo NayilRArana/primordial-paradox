@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "352d45793450f97213a0b5f05b8a7ec6bf6c80720861325f51771c2ae4ee8ab4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:102f6bad65e2d537:706 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Third floor. Obviously.\", \"Carry bags upstairs. Now.\"]",
+    "usage": {
+      "completion_tokens": 987,
+      "completion_tokens_details": {
+        "reasoning_tokens": 963
+      },
+      "prompt_tokens": 166,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1153
+    }
+  }
+}

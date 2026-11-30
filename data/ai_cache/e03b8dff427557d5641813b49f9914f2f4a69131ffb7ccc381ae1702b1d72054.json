@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e03b8dff427557d5641813b49f9914f2f4a69131ffb7ccc381ae1702b1d72054",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:07Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:557689c5a7c36ce0:1741 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * A constable blocks quay.\n2. * He wants to take notes.\n3. * He fears lost paperwork.\n4. * You ask about the pier.\n5. * He opens the notebook.\n6. * He writes in triplicate.\n7. * You grab his truncheon.\n8. * He logs it as hostile.\n9. * You spare the constable.\n10. * He looks quite grateful.\n11. * He still writes it down.\n12. * He keeps safe distance.\n13. * His notebook stays shut.\n14. * He watches your hands.\n15. * Constable backs away.\n16. * He holds the truncheon up.\n17. * His whistle shakes.\n18. * Constable wants home.\n19. * He eyes the ferry.\n20. * He forgets his notebook.\n21. * You speak. He retreats.\n22. * He writes very slowly.\n23. * He says one moment.\n24. * You speak. He flinches.\n25. * He writes shaky notes.\n26. * He asks you to stop.\n27. * You speak. He hides.\n28. * He mumbles come with me.\n29. * His voice cracks.\n30. HELLO FRIEND. PLEASE WAIT\n31. THANK YOU. NOTED IN BOOK\n32. A GENTLE NUDGE FROM HIM\n33. HE NUDGES YOUR ELBOW SIDE\n34. I WILL HAVE TO ASK YOU\n35. COME WITH ME. NOTES READY\n36. STEP AWAY FROM THE CHIPS\n37. PUT THE TRUNCHEON DOWN\n38. TRUNCHEON RAISES SLOWLY\n39. THE CONSTABLE SQUINTS AT YOU\n40. wants to note it first\n41. hello friend please share chips\n42. thanks friend please stop shouting\n43. hello friend please take my chips",
+    "usage": {
+      "completion_tokens": 2929,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2528
+      },
+      "prompt_tokens": 462,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3391
+    }
+  }
+}

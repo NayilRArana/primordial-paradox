@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "84779cb30bad663013653ef5896dd10a6323c8dae044f458c1408aa6aecc4b73",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:11Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f2084a5fdcf3d090:1734 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Shield up. Helmet on.\n2. * He wants quiet streets.\n3. * He fears late pub rush.\n4. * He notes your shoes.\n5. * He taps shield twice.\n6. * He says move back.\n7. * Shields stack. You stop.\n8. * He holds. No applause.\n9. * You walk off slowly.\n10. * He lowers shield slightly.\n11. * He nods. Very grateful.\n12. * Shield tightens. Eyes narrow.\n13. * He has seen your kicks.\n14. * He checks his bus fare.\n15. * Shield shakes a little.\n16. * He hides behind the line.\n17. * He whispers to the lid.\n18. * Shield up. He wants home.\n19. * He watches the sky.\n20. * He prays for rain duty.\n21. * He asks your intentions.\n22. * He studies your hands.\n23. * He says stay behind.\n24. * He says please no.\n25. * He offers the bin lid.\n26. * He points you to cafe.\n27. * He yells for the van.\n28. * He begs the helicopter.\n29. * He drafts his notice.\n30. MOVE BACK PLEASE\n31. NICE WALKING BACK\n32. STEP BACK A BIT\n33. SHIELD SAYS HELLO\n34. VERY CALM HERE\n35. NO CHIPS FOR US\n36. THIS IS A WALL\n37. HELMET IS JUDGING\n38. SHIELDS MAKE A WALL\n39. THE SPOTLIGHT LOSES INTEREST\n40. wants three feet\n41. hello friend please step back\n42. thanks friend please pause now\n43. friend please mind the shield",
+    "usage": {
+      "completion_tokens": 670,
+      "completion_tokens_details": {
+        "reasoning_tokens": 296
+      },
+      "prompt_tokens": 458,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1128
+    }
+  }
+}

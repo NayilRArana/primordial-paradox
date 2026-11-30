@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9b811288973511f5c23c9a718202a53a702e3c30f1e81beb20134870a6f97ac7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:31Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8fe57f12a84f618a:701 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Stick to your timetable.\", \"I have checked it.\"]",
+    "usage": {
+      "completion_tokens": 627,
+      "completion_tokens_details": {
+        "reasoning_tokens": 605
+      },
+      "prompt_tokens": 165,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 792
+    }
+  }
+}

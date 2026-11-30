@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a1d65cae43962018b14583250e5ec734f063b44b841bfdfbeb5ac5633b56518c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:165bc042ae31db1d:1047 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love a warm flask sip\n2. I love my red scarf glow\n3. I love August hope so much\n4. I felt robbed again, eh\n5. I sigh at late goals\n6. I hate cold wet away days\n7. I check the sky first\n8. I share my chips gladly\n9. I queue for pie at six\n10. I will sip tea, thanks\n11. I stay kind, love\n12. I keep my scarf on\n13. I saw that trick coming\n14. I am not fooled, mate\n15. I know our old moves\n16. flask, scarf, august, tea\n17. robbed, sighs, rain, losing\n18. fair play and hope\n19. another last minute loss\n20. warm flask sighs hopeful scarfed pensioner ever optimistic\n21. pre match tea\n22. late losing goals",
+    "usage": {
+      "completion_tokens": 1672,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1467
+      },
+      "prompt_tokens": 271,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1943
+    }
+  }
+}

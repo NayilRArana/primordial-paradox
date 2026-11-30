@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "33211ee311b640239856a95c21a806145e7ac1f7d866282c9ed0c90568a3c30c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5b130ba61726aaae:704 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Letter said this room, mate.\", \"Desk's under the window.\"]",
+    "usage": {
+      "completion_tokens": 803,
+      "completion_tokens_details": {
+        "reasoning_tokens": 778
+      },
+      "prompt_tokens": 171,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 974
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "f2ea4672a9e143c44220bbb4024e942dd21d61a01c8f6d19cce7dac9a47b1a7f",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:10Z",
+  "request": {
+    "image_bytes": 9228,
+    "image_sha256": "97cfcb694f5df2c968a2afd7c90155435c2be7e2893ce88f0f1f122ff2f24a62",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:4019236b7be2a91f:1300 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"percy_ow.png\",\"technical\":7,\"readability\":6,\"style\":8,\"character\":5,\"rec\":\"Replace the solid orange hair block with two pixel ginger brown tones and a skin tone shadow under the chin and add two pixel gold rank stripes on the sleeve plus a held trident shaft in the side frames\"},{\"file\":\"percy_ow_v2.png\",\"technical\":4,\"readability\":4,\"style\":5,\"character\":4,\"rec\":\"Restore the NES palette by limiting blue to the jacket and reintroducing separate ginger hair and skin pixels and clean the white beard into a speckled two tone shape instead of a solid block\"},{\"file\":\"percy_ow24.png\",\"technical\":6,\"readability\":7,\"style\":5,\"character\":3,\"rec\":\"Shrink the head to one third of the body height and add eyes and a fuller ginger brown beard in two pixel tones plus navy rank stripes and a white shirt V so he reads as a young officer not an elder\"}]",
+    "usage": {
+      "completion_tokens": 892,
+      "completion_tokens_details": {
+        "reasoning_tokens": 674
+      },
+      "prompt_tokens": 562,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1454
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "09ecd898cd00eaf82ff559e2972f4e5c6aacd4e059f86e7167668ec902671c14",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:52:03Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4e33e0fd7f8b09e4:682 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1 Huge cheap can he calls the good stuff. Still cold.\n2 * You pretend it is posh.\n3 * It tastes like budget.\n4 Chugged It Warm",
+    "usage": {
+      "completion_tokens": 1065,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1022
+      },
+      "prompt_tokens": 177,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1242
+    }
+  }
+}

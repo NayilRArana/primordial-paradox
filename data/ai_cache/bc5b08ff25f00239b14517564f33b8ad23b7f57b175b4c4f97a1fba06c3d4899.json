@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bc5b08ff25f00239b14517564f33b8ad23b7f57b175b4c4f97a1fba06c3d4899",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:06Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1f2f6ff6408e85aa:1106 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I have noted your tea.\n2. Lovely. I noted that.\n3. That is fine. Noted.\n4. I will log that too.\n5. That hurts. Still noted.\n6. Please stop poking that.\n7. Come with me, please.\n8. Notebook updated. Walk on.\n9. Nothing to add. Move.\n10. That was rude. Noted.\n11. Mind your language, please.\n12. I heard that. Again. No.\n13. Clever. I saw that trick.\n14. Nice dodge. Still logged.\n15. You moved fast. Noted.\n16. tea, quiet, biscuits, rain\n17. noise, rudeness, litter, shouting\n18. Quiet orderly streets always\n19. Unlogged chaos and shouting\n20. Deadpan polite procedural voice, dry and understated always\n21. Tea And Biscuits\n22. Public Loud Rudeness",
+    "usage": {
+      "completion_tokens": 833,
+      "completion_tokens_details": {
+        "reasoning_tokens": 630
+      },
+      "prompt_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1113
+    }
+  }
+}

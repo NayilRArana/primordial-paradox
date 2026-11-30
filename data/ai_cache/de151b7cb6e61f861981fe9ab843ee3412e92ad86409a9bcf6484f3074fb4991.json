@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "de151b7cb6e61f861981fe9ab843ee3412e92ad86409a9bcf6484f3074fb4991",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T09:00:25Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Second review. In a flag-derived JRPG party, Zander is the sole starting member, Percy joins via flag percy_recruited after being spared, his bridge actor is skipped on map load when the flag is set. Three risks and the cheapest test for each, one line each: (a) loading an older save from before the fight, (b) a later cutscene stands the Percy actor after recruitment, (c) turn order indexes party slots by position after filtering.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "(a) **Risk:** Older save pre-fight has `percy_recruited=false`, so boot-derived party is Zander-only and bridge Percy correctly loads \u2014 but spare/recruit post-load must re-derive without reload. **Test:** Load pre-fight save \u2192 spare Percy \u2192 confirm party = 2 immediately, no map reload needed.\n(b) **Risk:** Later cutscene re-stands the bridge Percy actor after recruitment, creating a duplicate/orphaned map Percy beside party Percy. **Test:** Play that cutscene post-recruitment \u2192 assert exactly one Percy actor visible and no bridge actor respawned.\n(c) **Risk:** Turn-order code indexes party slots by position after filtering (e.g. dead/removed filtered out), so Percy at slot 1 shifts and gets wrong turn/sprite. **Test:** Kill/bench Zander (slot 0) then verify Percy still resolves to his own slot/id in turn order.",
+    "usage": {
+      "completion_tokens": 417,
+      "completion_tokens_details": {
+        "reasoning_tokens": 217
+      },
+      "prompt_tokens": 107,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 524
+    }
+  }
+}

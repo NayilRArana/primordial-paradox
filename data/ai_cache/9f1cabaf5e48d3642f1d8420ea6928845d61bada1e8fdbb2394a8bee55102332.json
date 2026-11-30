@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9f1cabaf5e48d3642f1d8420ea6928845d61bada1e8fdbb2394a8bee55102332",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:19b74d602eb2bbbd:1668 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Cape busker tunes guitar\n2. * He wants encore coins\n3. * He fears rain and gulls\n4. * You ask about song three\n5. * He plays all three again\n6. * Hat tips, cape flaps\n7. * Guitar twangs, hat flies\n8. * Cape tangles in chords\n9. * You spare him, he bows\n10. * He strums thanks, badly\n11. * His hat stays on, mostly\n12. * New scars? He steps back\n13. * Cape pulls over his hat\n14. * Guitar hugs his chest\n15. * He hides by his guitar\n16. * Song three stops midnote\n17. * Hat brim shakes badly\n18. * He packs cape and guitar\n19. * Encore dreams flee pier\n20. * He tiptoes, cape drags\n21. * You talk, guitar squeaks\n22. * He answers in song two\n23. * Cape stays between you\n24. * You talk, he flinches\n25. * Hat shields his chin\n26. * Guitar hums, no songs\n27. * You whisper, he retreats\n28. * Cape startles a gull\n29. * His three songs merge\n30. BRAVO FRIEND, SING IT LOUD\n31. HAT TIPS, CAPE FLAIRS WIDE\n32. ONE MORE CHORUS, BOLD HERO\n33. EASY NOW, SAVE THE FINALE\n34. SAME SONG SINCE TUESDAY\n35. THE GULL KNOWS THE WORDS\n36. MY CAPE IS NOT A MAT\n37. STOP STEPPING ON MY SONG\n38. CAPE SWEEPS THE PIER\n39. THE GUITAR HUMS THE WEATHER\n40. wants one more bun\n41. hello friend please share chips\n42. hello friend thanks for singing\n43. dear friend please take my coin",
+    "usage": {
+      "completion_tokens": 5112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4684
+      },
+      "prompt_tokens": 447,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5559
+    }
+  }
+}

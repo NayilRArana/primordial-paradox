@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "991a3e88d5dc48f1bea0a03a9acfb62953b08eba4088e1521123d659946fb4c5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:30Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ae458b78efb7dd40:713 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Eight hours daily. I will\", \"be on that watch.\"]",
+    "usage": {
+      "completion_tokens": 789,
+      "completion_tokens_details": {
+        "reasoning_tokens": 765
+      },
+      "prompt_tokens": 168,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 957
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "eb27d6ca59609abc578eb05a634efc43f70bf1ba5c2f01ec61ea6881222cd100",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T07:03:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6ce22252d3137690:1326 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**Balance Review - Dock/Quay Optional Encounters**\n\nAll fights must be spareable at 20 HP with 3 TALKS, so attack >3 or unavoidable patterns are rejected. Proposed attacks are generally safe, but HP should not exceed the first fight unless pattern is very readable.\n\n**Deck Rat: KEEP 12 HP, 1-2 ATK.** Floor lanes are easily dodged. Reward: **+1 HP**.\n\n**Gull: KEEP 10 HP, 1-2 ATK.** Arc dives are predictable, feathers are the only risk. Reward: **+1 HP**.\n\n**Bilge Slime: KEEP 18 HP, 1-2 ATK.** Globs stopping into puddles create area denial, but speed is slow. Reward: **+2 HP**.\n\n**Rope Knot: CHANGE 22 HP to 18 HP, CHANGE 2 ATK to 1-2 ATK.** Constant 2 punishes first-time timing errors too much for a non-boss, and 22 HP encourages FIGHT over TALK. Reward: **+2 HP**.\n\n**Petty Officer: KEEP 28 HP, 2-3 ATK.** Matches Morgan's threat; four bullet whistle rings have learnable gaps. Reward: **Salve item**.\n\n**Rogue Wave: CHANGE 30 HP to 24 HP, KEEP 2-3 ATK.** Reward: **Salve item**.\n\n**Hardest first meeting: Rogue Wave.** The four-crest wall threatens most of the box, leaving only one moving gap. On a first encounter, players cannot predict gap movement and will take repeated 2-3 damage hits before learning the pattern, unlike the discrete, dodgeable projectiles of the others.",
+    "usage": {
+      "completion_tokens": 771,
+      "completion_tokens_details": {
+        "reasoning_tokens": 402
+      },
+      "prompt_tokens": 371,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1142
+    }
+  }
+}

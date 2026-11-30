@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "cbcc2bd4948982a506080e265df28b11586fb0fef7a8e625903b9f0b890fc6d7",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c337bfa7733d94ae:1511 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Bram the gull is here.\n2. * He wants salty chips.\n3. * He fears cold rain.\n4. * You say alright mush.\n5. * Bram nods, calm and kind.\n6. * He knows the whole quay.\n7. * You swing and miss.\n8. * He shrugs and waits.\n9. * You share warm chips.\n10. * He eats slow and happy.\n11. * He calls you sorted.\n12. * Bram sees your past hits.\n13. * He steps back, wary now.\n14. * His wings lift a bit.\n15. * Bram shakes at your name.\n16. * He hides behind a bin.\n17. * His chips drop to ground.\n18. * Bram wants the ferry home.\n19. * He trembles near the rail.\n20. * He begs to leave now.\n21. * You say alright mush.\n22. * Bram answers soft and low.\n23. * He keeps one eye open.\n24. * You say alright mush.\n25. * Bram whispers small.\n26. * He holds his chips tight.\n27. * You say alright mush.\n28. * Bram cries, please stop.\n29. * He backs to the ferry.\n30. YOU ARE PROPER JOB MUSH\n31. ALRIGHT MUSH, SORTED THAT\n32. A GENTLE NUDGE, THAT ONE\n33. NUDGE ACCEPTED, CALM NOW\n34. SAME OLD WEATHER, MUSH\n35. FLAT AS RAIN ON PIER\n36. THAT HURT, MUSH, WHY\n37. DO NOT DO THAT AGAIN\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend for kind words\n43. good day friend thanks mush",
+    "usage": {
+      "completion_tokens": 1184,
+      "completion_tokens_details": {
+        "reasoning_tokens": 779
+      },
+      "prompt_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1600
+    }
+  }
+}

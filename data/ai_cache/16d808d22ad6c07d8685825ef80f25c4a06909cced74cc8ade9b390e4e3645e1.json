@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "16d808d22ad6c07d8685825ef80f25c4a06909cced74cc8ade9b390e4e3645e1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:22:07Z",
+  "request": {
+    "image_bytes": 90424,
+    "image_sha256": "46319594614580e758216ff70fabca91b5de64f1a898af5fbec48fc42b2a83aa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c724b42447cec8c5:787 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"stocky_navy_lieutenant\":4,\"trident_readable\":6,\"proportions\":4,\"palette_roles\":3,\"sea_aura\":3,\"ff_quality\":4},\"fixes\":[\"Head rows 1-7 cols 2-6: orange beard blob covers entire face - carve 2px skin face on right edge with 1px dark eye, keep beard only rows 5-7 and left/bottom, add sideburn to row 4 to read ginger-brown beard not mask\",\"Jacket rows 8-12: no gold rank stripes or dark tie - replace teal vertical trim with 1px horizontal gold stripes on both sleeves rows 9 and 11, and add 1px dark/navy tie column center row 8 over white shirt triangle, remove teal from jacket to free palette role\",\"Palette rows 1-16: 6 colours counted (skin, white, blue, orange, gold, teal) exceeds 5/frame - eliminate white, reuse skin for hands/shirt highlights, keep only blue/ginger/gold/skin/teal, ensuring no 8x8 tile exceeds 3 colours\",\"Trident cols 9-11 rows 0-15: shaft floats detached right of body and hand in frames 1,2,5 does not grip - shift shaft 2px left, place skin/gold grip pixel at hand row 10 on shaft in every frame, keep 3 gold prongs rows 0-2 full width\",\"Sea aura rows 2-14 outside body: only isolated single teal pixels - cluster into 2x2 and 3px L spray groups at left shoulder rows 3-5 and behind feet rows 13-15, remove all teal from boots/jacket trim so teal reads only as spray\",\"Walk frames 5-7 rows 13-15: boots/legs nearly identical and feet merge into wide orange bar - differentiate by alternating 2px boot offsets and raising trailing boot 1px in frame 6, keep stocky 2px-wide legs rows 12-14, do not widen boots\"]}",
+    "usage": {
+      "completion_tokens": 1110,
+      "completion_tokens_details": {
+        "reasoning_tokens": 662
+      },
+      "prompt_tokens": 697,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1807
+    }
+  }
+}

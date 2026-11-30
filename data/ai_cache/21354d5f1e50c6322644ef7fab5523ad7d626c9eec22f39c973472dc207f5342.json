@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "21354d5f1e50c6322644ef7fab5523ad7d626c9eec22f39c973472dc207f5342",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:4e9950ffdc3dce7f:1675 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A kind local waves hi.\n2. * He wants chip shop news.\n3. * He fears quiet buses.\n4. * He offers you a napkin.\n5. * He shares ferry tales.\n6. * His tea goes cold oddly.\n7. * He drops his knit hat.\n8. * His chips flee nowhere.\n9. * He beams and shares bun.\n10. * He knows the bus driver.\n11. * He calls that proper job.\n12. * He steps behind a bin.\n13. * His smile checks the door.\n14. * He counts your wet shoes.\n15. * He hugs the brick wall.\n16. * His tea shakes in a mug.\n17. * He whispers to a gull.\n18. * He backs toward the ferry.\n19. * He packs his wool scarf.\n20. * He begs the tide to hurry.\n21. * He asks why folks ran.\n22. * He guards his last chip.\n23. * He offers rain as gossip.\n24. * He talks to the lamppost.\n25. * He says your shoes creak.\n26. * He begs his hat to help.\n27. * He waves at empty boats.\n28. * He sings to stop shaking.\n29. * He counts gulls then runs.\n30. ALRIGHT MUSH THAT IS SORTED\n31. PROPER JOB MUSH YOU STAR\n32. ALRIGHT MUSH MIND THE PUDDLE\n33. EASY MUSH THE TEA IS HOT\n34. MUSH THE BUN IS COLD NOW\n35. MUSH WE HAVE NOTHING LEFT\n36. MUSH THAT HURT MY HAT\n37. ALRIGHT MUSH THAT WAS RUDE\n38. GULLS RISE FOR CHIPS\n39. THE FERRY WAITS FOR NOBODY\n40. saves last chip for gull\n41. hello friend please share chips\n42. hi friend thanks for the tea\n43. dear friend please take a bun",
+    "usage": {
+      "completion_tokens": 3383,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2953
+      },
+      "prompt_tokens": 454,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3837
+    }
+  }
+}

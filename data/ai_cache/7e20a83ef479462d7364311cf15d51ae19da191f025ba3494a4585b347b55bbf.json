@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "7e20a83ef479462d7364311cf15d51ae19da191f025ba3494a4585b347b55bbf",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:50Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9d44c5d58081da25:959 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love treat time lots\n2. My Staffie loves puddle play\n3. I love warm tea walks\n4. I hate muddy soggy boots\n5. My raincoat leaks every time\n6. I dread loud thunder crashes\n7. I walk dogs each morning\n8. My Staffie trots beside me\n9. I smile at park ducks\n10. I stay kind, please be kind\n11. I will not argue today\n12. My Staffie is all talk\n13. I love clever park tricks\n14. My dog beats sneaky squirrels\n15. I laugh at your puzzles\n16. treats, walks, puddles, naps\n17. rain, mess, noise, lateness\n18. Long calm walks together daily\n19. Lost dogs and loud storms\n20. Warm chuckle, gentle teasing, always kind to everyone\n21. Treats And Walks\n22. Rainy Muddy Mornings",
+    "usage": {
+      "completion_tokens": 1207,
+      "completion_tokens_details": {
+        "reasoning_tokens": 998
+      },
+      "prompt_tokens": 253,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1460
+    }
+  }
+}

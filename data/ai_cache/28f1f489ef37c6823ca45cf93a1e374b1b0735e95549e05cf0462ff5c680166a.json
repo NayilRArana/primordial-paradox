@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "28f1f489ef37c6823ca45cf93a1e374b1b0735e95549e05cf0462ff5c680166a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T12:28:01Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1ddfd7d7c59b84fa:549 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Steps 1-10 darkening thunderheads: the sky fills with flat dark blue rectangles stacked 256 wide / 32 tall at the top, edges jittering 1-2px per frame, with random black 4x4 to 16x8 rectangles blinking inside as low clouds, brief bright blue 2px high flashes between rows.\n2. Steps 11-70 sky cracking forks growing down from the top for about 60 steps: a white 2px wide jagged vertical fork made of stacked 2x4 to 2x8 rectangles branches left and right down 1-4px per frame from the cloud bank, leaving a 1px bright blue parallel after-rectangle, with black 2x2 flicker rectangles at each branch tip.\n3. Steps 71-78 the serpent bolt descending: the fork compresses into a thick white 4px wide serpent made of 4x8 stacked rectangles that S-curves down the center of the screen in 3 steps per frame, head is a 8x8 white rectangle with a bright blue 4x4 core, tail leaves a fading bright blue then dark blue 4px trail, black rectangles flash outward as side sparks.\n4. Steps 79-80 impact flash: full screen 256x240 white rectangle for 1 frame then bright blue rectangle for 1 frame, with black 8x8 to 32x8 rectangles outlining impact point at bottom center, no detail visible.\n5. Steps 81-84 shake: entire sky, cloud and bolt rectangles offset alternately +4px / -4px horizontally and +2px / -2px vertically per frame, black 4x4 rectangles scattered as debris, white afterimage rectangle of bolt remains at original position.\n6. Steps 85-86 freeze frames: motion stops completely for 2 frames, holding white bolt rectangle vertical over impact, black and bright blue rectangles frozen mid-fall as sparks, screen border flickers black 1px.\n7. Steps 87-89 afterimage sparks: bolt fades to bright blue then dark blue 2px wide vertical rectangle, 8-12 small 2x2 and 2x4 white / bright blue rectangles rise and fall around impact, black 2x2 rectangles blink out.\n8. Steps 90 scorch mark: bolt gone, leaving a black 32x4 rectangle with bright blue 20x2 rectangle on top at impact point, dark blue 4x4 smoke rectangles drifting up 1px, all else returns to dark blue sky.",
+    "usage": {
+      "completion_tokens": 692,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "prompt_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 827
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "fb9959fd14423150ce5f049f6f8398b4568d69f1ba40902234e8c45b67690ea9",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:41Z",
+  "request": {
+    "image_bytes": 15951,
+    "image_sha256": "ca1d5639f349b4cae9ba2cf5ccd8e570979c39206844f1206de1b1296d23a242",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7909be5f01bf10bf:1300 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"title_L6_road.png\",\"technical\":7,\"readability\":8,\"style\":8,\"character\":null,\"rec\":\"Replace the uniform diagonal hatch with irregular asphalt grain using only the second dither pattern and sparse dark speckles, and break the edge lines with worn patches so the surface reads as real tarmac at dusk\"},{\"file\":\"title_L6_road_fade1.png\",\"technical\":9,\"readability\":6,\"style\":9,\"character\":null,\"rec\":\"Dim the centre dashes to muted grey and keep a faint textured asphalt band under them so the fade feels like headlights dying on real road rather than a flat black strip\"},{\"file\":\"title_L6_road_fade2.png\",\"technical\":9,\"readability\":4,\"style\":9,\"character\":null,\"rec\":\"Retain one barely visible dashed line and a single dither shade of asphalt instead of near solid black, so the second fade step still sells depth and distance\"},{\"file\":\"title_L6_road_fade3.png\",\"technical\":10,\"readability\":2,\"style\":9,\"character\":null,\"rec\":\"Add a very low contrast road silhouette in one dark dither shade and one faint dash, so the layer does not read as an empty black box during the fade\"},{\"file\":\"title_L6_road_fade4.png\",\"technical\":10,\"readability\":1,\"style\":9,\"character\":null,\"rec\":\"Keep near black but preserve a faint horizon line and the faintest dash in the darkest shade, so the final step stays grounded as a road at night and not a void\"},{\"file\":\"title_L6_road_flash.png\",\"technical\":6,\"readability\":6,\"style\":5,\"character\":null,\"rec\":\"Swap the neon green hatch for desaturated grey blue dusk tones and keep the flash as a short white overlay on the normal road colours, so the effect reads as a realistic headlight flare within the palette\"}]",
+    "usage": {
+      "completion_tokens": 1707,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1297
+      },
+      "prompt_tokens": 627,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2334
+    }
+  }
+}

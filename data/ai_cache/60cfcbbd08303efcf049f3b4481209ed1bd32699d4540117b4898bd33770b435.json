@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "60cfcbbd08303efcf049f3b4481209ed1bd32699d4540117b4898bd33770b435",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1d35402e7fac59f2:678 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Bet I can turn it. Try me.\\\"\"]",
+    "usage": {
+      "completion_tokens": 739,
+      "completion_tokens_details": {
+        "reasoning_tokens": 717
+      },
+      "prompt_tokens": 169,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 908
+    }
+  }
+}

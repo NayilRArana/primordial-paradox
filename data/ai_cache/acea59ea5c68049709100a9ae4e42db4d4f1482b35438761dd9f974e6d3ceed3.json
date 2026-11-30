@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "acea59ea5c68049709100a9ae4e42db4d4f1482b35438761dd9f974e6d3ceed3",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:59Z",
+  "request": {
+    "image_bytes": 13683,
+    "image_sha256": "390e17ba2288ad7183bcdf9d30e36c9613a64083b88de9be0c3264bbf489fe86",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:423cf7632d9dccfc:1320 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"konrad_battle.png\",\"technical\":4,\"readability\":3,\"style\":4,\"character\":3,\"rec\":\"Replace the flat peach body with a charcoal coat and white shirt using muted palette colours and one darker coat shade for folds so the silhouette reads as clothing not skin. Add two grey pixels in the hair and a darker beard cluster under the chin instead of solid skin tone to suggest age without extra colours.\"},{\"file\":\"konrad_god_battle.png\",\"technical\":6,\"readability\":5,\"style\":6,\"character\":5,\"rec\":\"Give the god form explicit Titan cues within the sprite using a curved sickle silhouette in pale grey and three sand pixels in a waist hourglass motif. Reduce head width by one pixel and use a dithered shadow under the chin to make the profile less chibi and more grounded.\"},{\"file\":\"konrad_ow.png\",\"technical\":7,\"readability\":6,\"style\":7,\"character\":7,\"rec\":\"Keep the clean silhouette but replace the bright blond block with blond plus two grey streak pixels and a shorter trimmed beard in mid tone. Use one dither pattern on the coat lapels to show fabric weight instead of flat black fill.\"},{\"file\":\"konrad_ow_v2.png\",\"technical\":6,\"readability\":7,\"style\":4,\"character\":3,\"rec\":\"Remap the bright red hair and orange clothing to blond with grey streaks and a charcoal coat using muted master palette tones. Shrink the beard from a solid yellow block to a few darker pixels around the jaw so the face reads as a middle aged scientist not a cartoon mascot.\"}]",
+    "usage": {
+      "completion_tokens": 1486,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1141
+      },
+      "prompt_tokens": 627,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2113
+    }
+  }
+}

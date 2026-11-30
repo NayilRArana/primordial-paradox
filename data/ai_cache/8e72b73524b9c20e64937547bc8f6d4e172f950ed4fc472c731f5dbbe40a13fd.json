@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8e72b73524b9c20e64937547bc8f6d4e172f950ed4fc472c731f5dbbe40a13fd",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:82af019e32bda913:1522 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * WI lady with cake.\n2. * She wants good tea.\n3. * She fears rude crumbs.\n4. * You offer sponge cake.\n5. * She eyes it with care.\n6. * Jam talk starts at once.\n7. * A crumb falls on grass.\n8. * She gasps then forgives.\n9. * You share cake, not fight.\n10. * She smiles with relief.\n11. * Tea tastes better now.\n12. * Wary eyes track your steps.\n13. * She holds her tin tight.\n14. * Polite words grow short.\n15. * Frightened, she steps back.\n16. * Her cake tin shakes a bit.\n17. * She hides behind a bench.\n18. * Terrified, she grabs her tin.\n19. * She wants to leave fast.\n20. * Her voice wobbles with fear.\n21. * You speak soft and slow.\n22. * She listens but stays wary.\n23. * One small nod comes back.\n24. * You speak very gently now.\n25. * She clutches cake and waits.\n26. * Trust feels far away.\n27. * You keep hands up and calm.\n28. * She backs toward the gate.\n29. * She still wants to flee.\n30. HOW LOVELY DEAR\n31. WHAT A SWEET CAKE\n32. A LITTLE NUDGE THEN\n33. TRY A SMALL BITE\n34. OH VERY WELL THEN\n35. THAT WAS NOT NEEDED\n36. THAT WAS RUDE INDEED\n37. GO AWAY NOW PLEASE\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. good day friend thanks for cake\n43. dear friend please enjoy tea",
+    "usage": {
+      "completion_tokens": 750,
+      "completion_tokens_details": {
+        "reasoning_tokens": 352
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1160
+    }
+  }
+}

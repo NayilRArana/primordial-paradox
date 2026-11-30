@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "05b682356cbb188abbeb5ede5465eeec52be1cdef16e76763eed53575e92b434",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:17:14Z",
+  "request": {
+    "image_bytes": 12461,
+    "image_sha256": "4a7460fc58f5fff524a4a8247c2a91932b5ccd828b321c6c192704cba4ab2e22",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c3da1e47cf292767:1605 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"spr_title_star.png\", \"technical\": 9, \"readability\": 6, \"style\": 9, \"character\": null, \"rec\": \"Add single pixel dither shading on the lower right points and make the main star two pixels larger so the shape reads as a cut gem rather than a flat plus sign while keeping to three colours\"}, {\"file\": \"spr_title_wheel.png\", \"technical\": 7, \"readability\": 6, \"style\": 8, \"character\": null, \"rec\": \"Thin the chunky outline to a consistent one pixel dark teal line and fill the white areas with one dither pattern for worn stone plus small grey notches on the edges to break the flat cartoon block\"}, {\"file\": \"spr_title_bubble.png\", \"technical\": 8, \"readability\": 8, \"style\": 8, \"character\": null, \"rec\": \"Use a pale grey paper fill with a single dither shadow in one corner and a slightly asymmetric tail with smaller dark grey square dots to suggest printed dialogue rather than a cartoon cloud\"}, {\"file\": \"spr_title_konrad.png\", \"technical\": 5, \"readability\": 6, \"style\": 5, \"character\": 3, \"rec\": \"Extend the hair below the shoulders with grey streak pixels and add a trimmed grey brown beard in single pixels and replace the solid black eye bar with two separate dark eyes and a nose pixel under the open coat and knitted tie\"}, {\"file\": \"spr_title_zander.png\", \"technical\": 4, \"readability\": 4, \"style\": 4, \"character\": 2, \"rec\": \"Replace the green outline and white face wash with a one pixel dark outline messy blond hair in two blond shades and an oversized light blue bomber jacket with darker blue dither shadow on the sleeves and small white blue spark pixels at the shoulders\"}]",
+    "usage": {
+      "completion_tokens": 1267,
+      "completion_tokens_details": {
+        "reasoning_tokens": 855
+      },
+      "prompt_tokens": 730,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1997
+    }
+  }
+}

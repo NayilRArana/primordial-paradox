@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "48df0622c8bdd13c256064b588258e509bc955223f8ea88d7cfa98e1771c9885",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:55Z",
+  "request": {
+    "image_bytes": 5585,
+    "image_sha256": "853f6b3358cde9d858da98d2ec3d54b070c50fb287cdfc589af1db9213f1f792",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:30db1789bbff2cdb:1173 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"bg_battle_wardroom.png\", \"technical\": 6, \"readability\": 4, \"style\": 5, \"character\": null, \"rec\": \"Replace the repeated flat orange panels with varied dark wood tones and a single dither grain pattern and add asymmetrical table and chair silhouettes against the back wall. Give the portholes a dark brass ring with light on one side only and replace the repeating white frieze with a plain painted bulkhead\"}]",
+    "usage": {
+      "completion_tokens": 871,
+      "completion_tokens_details": {
+        "reasoning_tokens": 759
+      },
+      "prompt_tokens": 468,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1339
+    }
+  }
+}

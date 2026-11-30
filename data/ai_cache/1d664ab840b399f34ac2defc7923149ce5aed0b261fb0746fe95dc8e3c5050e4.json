@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "1d664ab840b399f34ac2defc7923149ce5aed0b261fb0746fe95dc8e3c5050e4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:51:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:f7c2aa53c9a859e6:715 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. A tiny paper stamp. The quay now scrolls itself.\n2. * The quay scrolls alone.\n3. * Orders take a tea break.\n4. Scrolled",
+    "usage": {
+      "completion_tokens": 1385,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1340
+      },
+      "prompt_tokens": 184,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1569
+    }
+  }
+}

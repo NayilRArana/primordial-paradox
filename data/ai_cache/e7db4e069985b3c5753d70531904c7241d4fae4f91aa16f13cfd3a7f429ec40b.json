@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e7db4e069985b3c5753d70531904c7241d4fae4f91aa16f13cfd3a7f429ec40b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T10:12:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:87d873b01ec05031:1073 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. PHASE 2 - TIDE BREAKER: Player SEES: white telegraph column flashing down a fixed lane for 30 steps, Poseidon raising his trident; motion: 32px water pillar erupts downward, then vanishes, up to 3 columns in sequence; telegraph: flashing column + white flash + shake.\n2. PHASE 2 - THE DEEP CALLS: Player SEES: trident planted, circular rain streaks tinting the box teal; motion: 16px droplet hazards fall in aimed lanes toward the marker then drip straight, max 4 alive; telegraph: aimed dashed lane flashes for 30 steps before each drop.\n3. PHASE 2 - STORM LANES: Player SEES: horizontal wall rows scrolling from the top and bottom edges; motion: 8px wave sprites drift left-right in staggered rows, leaving a gap to slip through; telegraph: wall row flashes white for 30 steps at the edge.\n4. PHASE 2 - MAELSTROM: Player SEES: Poseidon circling above the box, background stormy; motion: 8px spiral hazards shrink inward toward center then burst outward, max 4 alive; telegraph: small flashing spiral preview for 30 steps before it launches.\n5. PHASE 2 - DELAYED BURST: Player SEES: trident slams down, white bubbles appear under the marker; motion: bubbles pause, then 16px burst hazards pop upward in a delayed column; telegraph: flashing bubble outline for 30 steps + screen shake.\n6. PHASE 2 - TRIDENT SWEEP: Player SEES: Poseidon planting trident and sweeping it across the box, teal tint; motion: 32px sweeping wall moves horizontally across the arena once, player must ride the gap; telegraph: flashing horizontal lane for 30 steps before sweep.\n7. PHASE 3 - LEVIATHAN'S WRATH: Player SEES: near-black background, Poseidon raising trident skyward, lightning telegraph columns; motion: 16px lightning columns strike in fixed lanes in rapid sequence, max 4 alive; telegraph: flashing white column for 30 steps + white screen flash.\n8. PHASE 3 - ABYSSAL CROWN: Player SEES: Poseidon planting trident, dark crown-like ring of hazards shrinking; motion: 8px spiral hazards converge inward then expand, trapping the marker at center; telegraph: flashing shrinking ring for 30 steps.\n9. PHASE 3 - SEA WALLS: Player SEES: near-black arena, overlapping wall rows from all four sides; motion: 16px wave walls advance inward in alternating lanes, forcing zig-zag movement; telegraph: each wall edge flashes for 30 steps before advancing.\n10. PHASE 3 - THE DEEP CALLS II: Player SEES: rain streaks over black, Poseidon sweeping trident overhead; motion: aimed 8px droplets rain down tracking the marker's last position, max 4 alive; telegraph: flashing aimed lane for 30 steps before each fall.\n11. PHASE 3 - TIDE BREAKER II: Player SEES: multiple flashing columns, Poseidon raising then planting trident repeatedly; motion: 32px pillars erupt in shrinking spiral pattern, then delayed bursts in the center; telegraph: flashing columns + shake for 30 steps, white flash between eruptions.\n12. PHASE 3 - MERCY WINDOW: Player SEES: Poseidon faltering, trident lowered, background still near-black but tinted faint teal, no hazards alive for 3 seconds; motion: none, marker free to reach Percy for TALK; telegraph: attack name fades, screen clears, calm flash signaling the mercy opportunity.",
+    "usage": {
+      "completion_tokens": 935,
+      "completion_tokens_details": {
+        "reasoning_tokens": 146
+      },
+      "prompt_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1223
+    }
+  }
+}

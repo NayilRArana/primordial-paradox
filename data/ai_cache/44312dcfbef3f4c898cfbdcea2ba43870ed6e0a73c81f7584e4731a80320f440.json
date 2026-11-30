@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "44312dcfbef3f4c898cfbdcea2ba43870ed6e0a73c81f7584e4731a80320f440",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:22:59Z",
+  "request": {
+    "image_bytes": 7287,
+    "image_sha256": "8e4cb5f9b2bd5be442f1e8d1423b8e4f7b92cf451e62e75da461728ba1793685",
+    "model": "muse-ember-1.0",
+    "prompt": "Left three images are the style references (Percy, Konrad, Zander). The fourth image on the right is the candidate Morgan, a Royal Navy Captain, 48x48 pixels shown at 6x. Score the candidate only. Reply with JSON only: {\"beard_visible\":0-10,\"cap_readable\":0-10,\"face_contrast\":0-10,\"style_match\":0-10,\"fixes\":\"concrete fixes\"}."
+  },
+  "response": {
+    "text": "{\"beard_visible\":2,\"cap_readable\":3,\"face_contrast\":3,\"style_match\":2,\"fixes\":\"Remove grey/black speckle dithering across face and cap and replace with solid flat blocks like references; redraw beard as one solid dark-brown shape covering jaw/chin/moustache with no skin-grey holes; redraw cap as solid black shape with distinct horizontal visor/brim and small white top/badge to read as Royal Navy captain not hair; lighten face to warm peach/pink and keep beard/cap dark for contrast; clean the stray grey object at bottom-right and give clean shoulders/uniform silhouette.\"}",
+    "usage": {
+      "completion_tokens": 339,
+      "completion_tokens_details": {
+        "reasoning_tokens": 202
+      },
+      "prompt_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 861
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "bd0f446e4f59b6225a9101d829542ed5271670c5adca70ad78fb00d982ed71f2",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T13:04:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ab025d2f2c138719:1099 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I note you love chips\n2. I love chips with gravy\n3. I will log that gladly\n4. That poked a sore spot\n5. I prefer that stays quiet\n6. I felt that one, thanks\n7. I stand here in rain\n8. I hold this shield steady\n9. I hear the helicopter above\n10. I heard that rude remark\n11. I will remain calm still\n12. I note your tone, sir\n13. I saw that clever trick\n14. I admire that shield dodge\n15. I will counter it calmly\n16. chips, gravy, tea, rest\n17. crowds, noise, jostling, teasing\n18. A quiet shift, then home\n19. Being trampled in a crowd\n20. Dry polite procedural very calm very grim understatement\n21. hot chips nightly\n22. crowds and noise",
+    "usage": {
+      "completion_tokens": 1045,
+      "completion_tokens_details": {
+        "reasoning_tokens": 845
+      },
+      "prompt_tokens": 276,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1321
+    }
+  }
+}

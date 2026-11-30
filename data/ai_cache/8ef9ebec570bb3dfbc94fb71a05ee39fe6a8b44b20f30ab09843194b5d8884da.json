@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "8ef9ebec570bb3dfbc94fb71a05ee39fe6a8b44b20f30ab09843194b5d8884da",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fcfcb9f490d67750:1040 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. Alright mush, I love chips\n2. Mush, I could eat chips\n3. I love my salty sea air\n4. I am not a pest, mush\n5. I call that pest talk\n6. I hate crumbs by bins\n7. Alright mush, I know all\n8. I have it sorted, mush\n9. Proper job, I say mush\n10. Mush, I am polite here\n11. Mush, I heard you, rude\n12. I am calm, alright mush\n13. I saw that trick, mush\n14. Clever mush, I am wise\n15. I know that dodge, mush\n16. chips, sea, tea, ferry\n17. pest, bin, crumbs, labels\n18. quiet chips by the sea\n19. being called a pest\n20. Relaxed local voice, warm and cheeky always mush\n21. chips by sea\n22. being called pest",
+    "usage": {
+      "completion_tokens": 2003,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1796
+      },
+      "prompt_tokens": 272,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2275
+    }
+  }
+}

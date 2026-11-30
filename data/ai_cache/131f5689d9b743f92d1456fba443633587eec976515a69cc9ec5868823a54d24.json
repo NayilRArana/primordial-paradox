@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "131f5689d9b743f92d1456fba443633587eec976515a69cc9ec5868823a54d24",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T10:57:39Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9852668ea9dc3ce3:758 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Knife hums. It likes it.\n2. * Warm blade. It knows.\n3. * Knife warm. It is pleased.\n4. * It sips magic. Grinning.\n5. * Warm. Wet. Still hungry.",
+    "usage": {
+      "completion_tokens": 955,
+      "completion_tokens_details": {
+        "reasoning_tokens": 895
+      },
+      "prompt_tokens": 202,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1157
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d06539d0fe53671082a46336a3c409902bbf4b381723292b9cab379adfd6c18c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:36Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:77799671a01fc0ce:711 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Desk faces the wall.\", \"It won't tempt you.\"]",
+    "usage": {
+      "completion_tokens": 758,
+      "completion_tokens_details": {
+        "reasoning_tokens": 736
+      },
+      "prompt_tokens": 167,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 925
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "17df4e856a46cf2352e2e8b9f85e38c683593cea278cfac0bdbb1b3fad8c01bd",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:41Z",
+  "request": {
+    "image_bytes": 9016,
+    "image_sha256": "d01f8f026a5f21aa4c4689c58ee105f6f47e06c49dd9d93963820e11c10a6ffa",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:75eeac3e1744e7a5:1199 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"drive_tiles.png\",\"technical\":4,\"readability\":3,\"style\":5,\"character\":null,\"rec\":\"Replace flat saturated green blocks with muted desaturated grass and concrete tones using only the two permitted dither patterns and keep a consistent 1px dark outline on every tile edge. Add photographic texture cues such as kerb lines and weathered paint speckles in 1px clusters to break up cartoony flat colour.\"},{\"file\":\"halls_tiles.png\",\"technical\":6,\"readability\":5,\"style\":6,\"character\":null,\"rec\":\"Replace the saturated gold brick area with desaturated ochre and grey stone tiles with 1px mortar lines and irregular tonal variation to suggest real masonry. Simplify the server hall greys into darker grounded greys with cleaner window rows and reduce bright blue highlights to small reflective accents within the 4 colour sprite limit.\"}]",
+    "usage": {
+      "completion_tokens": 860,
+      "completion_tokens_details": {
+        "reasoning_tokens": 671
+      },
+      "prompt_tokens": 607,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1467
+    }
+  }
+}

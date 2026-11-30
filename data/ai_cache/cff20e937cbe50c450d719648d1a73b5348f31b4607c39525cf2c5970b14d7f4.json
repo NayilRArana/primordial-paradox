@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "cff20e937cbe50c450d719648d1a73b5348f31b4607c39525cf2c5970b14d7f4",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:39Z",
+  "request": {
+    "image_bytes": 4855,
+    "image_sha256": "d7b6ee8b44566c40fbf1ad10baddf1ce380dcaa75f8e95cb832c8acb6c694a1d",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:159415e5c2da324d:1175 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"bg_battle_deck_night.png\",\"technical\":4,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Replace the flat bright blue midsection with darker navy planks and broken perspective lines using muted palette colours and sparse dither for shadows, and vary deck planking with irregular grain marks and a few weathered patches instead of a uniform grid.\"}]",
+    "usage": {
+      "completion_tokens": 687,
+      "completion_tokens_details": {
+        "reasoning_tokens": 598
+      },
+      "prompt_tokens": 469,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1156
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "431d71f1d8111f23c6ff5786a4b1d6fcf3422e6d7099fc61c543d4a6a50f3f2d",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:852e88467752dfb9:720 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Second year, you will have\", \"a paper. Not hope. A paper.\"]",
+    "usage": {
+      "completion_tokens": 966,
+      "completion_tokens_details": {
+        "reasoning_tokens": 938
+      },
+      "prompt_tokens": 172,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1138
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "6feb606ffedfcf5529d2ae9582cf3d7a4d4d6b05e5ca1d4e58e40fb021fea1cb",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:07Z",
+  "request": {
+    "image_bytes": 8127,
+    "image_sha256": "1567cd8a89526ca5aae2c0565bc0af920299a2f956f9de0a4c922468f6ffcd80",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:6d049dace6423b95:1293 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"percy_battle.png\",\"technical\":4,\"readability\":3,\"style\":4,\"character\":2,\"rec\":\"Replace the solid yellow trident bar with a dark outlined three pronged head separated from the body silhouette. Add a fuller ginger brown beard and a small white shirt triangle to break up the solid blue torso and remove the bright yellow hair for a grounded skin and hair palette.\"},{\"file\":\"percy_god_battle.png\",\"technical\":6,\"readability\":6,\"style\":6,\"character\":4,\"rec\":\"Make the trident head three pronged and add rank stripes on the navy sleeve plus a fuller ginger brown beard to match the description. Render the teal water aura only as sparse dots in the allowed dither pattern and mute the orange hair and blue jacket toward navy and brown NES tones.\"}]",
+    "usage": {
+      "completion_tokens": 1164,
+      "completion_tokens_details": {
+        "reasoning_tokens": 982
+      },
+      "prompt_tokens": 498,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1662
+    }
+  }
+}

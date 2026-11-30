@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "b0bcb5d598b6c995ea76cb44ff872806d2a5b8819422980e5fbe704ad7693c2b",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:01Z",
+  "request": {
+    "image_bytes": 12096,
+    "image_sha256": "dd44e267f11be6f258924de94a2672817ac3c9575aebbe3b01426e7acd3ff2bf",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:feecade6ec2e5ebe:1214 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_ui_cursor.png\",\"technical\":7,\"readability\":5,\"style\":5,\"character\":null,\"rec\":\"Add a one pixel dark outline around the arrow and replace flat yellow with a muted parchment tone plus a small two pixel stone texture cluster in master palette grey brown while keeping the tip sharp at native size\"},{\"file\":\"spr_pp_ui_enemy.png\",\"technical\":8,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Replace flat yellow fill with dark slate textured interior using two approved dither patterns to suggest worn metal and add small rivets and a top label strip in muted tones so the panel reads as a British museum plaque rather than a blank block\"},{\"file\":\"spr_pp_ui_party.png\",\"technical\":8,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"Replace flat grey fill with deep charcoal and subtle wood grain dither in brown greys and add corner rivets plus a thin brass line at the top to ground it as a physical frame\"},{\"file\":\"spr_pp_ui_tab.png\",\"technical\":7,\"readability\":4,\"style\":5,\"character\":null,\"rec\":\"Use muted slate blue instead of saturated primary blue and add a darker underside shadow of one pixel plus a small metallic notch so it reads as a brushed steel tab\"},{\"file\":\"spr_pp_ui_window.png\",\"technical\":7,\"readability\":4,\"style\":5,\"character\":null,\"rec\":\"Thin the cartoon black border by keeping the outline at one pixel only on the bottom edge and use desaturated stone tones for the frame with a faint Greek key dither pattern along the top edge\"}]",
+    "usage": {
+      "completion_tokens": 1112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 768
+      },
+      "prompt_tokens": 677,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1789
+    }
+  }
+}

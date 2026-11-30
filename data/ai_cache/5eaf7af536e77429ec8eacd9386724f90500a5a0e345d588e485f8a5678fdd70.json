@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5eaf7af536e77429ec8eacd9386724f90500a5a0e345d588e485f8a5678fdd70",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:55Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:114786a0d4cb76a1:1502 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Crane op. High and calm.\n2. * Wants tea and quiet.\n3. * Fears dropped lunch.\n4. * You wave from below.\n5. * He sips, unbothered.\n6. * 'I see you up there.'\n7. * You jolt the controls.\n8. * Tea sloshes a bit.\n9. * You lift a chip bag.\n10. * You leave it on deck.\n11. * He nods thanks slowly.\n12. * After scrapes, wary eyes.\n13. * Crane pauses mid swing.\n14. * He watches your feet.\n15. * After harm, he cowers.\n16. * Flask held very tight.\n17. * Gull shields the chips.\n18. * Menace noted. He shakes.\n19. * He wants to go home.\n20. * Tea cold, hands tremble.\n21. * Wary talk: you call up.\n22. * He answers from afar.\n23. * 'Keep it slow, please.'\n24. * You speak. He flinches.\n25. * He grips the lever hard.\n26. * 'No sudden moves, eh?'\n27. * Terrified talk: you shout.\n28. * He covers his tea.\n29. * 'Please just descend.'\n30. WARM. TEA FOR TWO.\n31. WARM. CHIPS SHARED SOON.\n32. NUDGE. HE NODS BACK.\n33. NUDGE. A WAVE TO YOU.\n34. FLAT. HE WATCHES CLOUDS.\n35. FLAT. TEA STAYS STEADY.\n36. ANGRY. HE TAPS THE HORN.\n37. ANGRY. GULL YELLS LOUDLY.\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. thanks friend for calm tea\n43. dear friend please wave back",
+    "usage": {
+      "completion_tokens": 1926,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1501
+      },
+      "prompt_tokens": 410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2336
+    }
+  }
+}

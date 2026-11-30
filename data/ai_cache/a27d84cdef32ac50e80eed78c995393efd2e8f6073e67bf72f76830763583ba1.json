@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "a27d84cdef32ac50e80eed78c995393efd2e8f6073e67bf72f76830763583ba1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:10Z",
+  "request": {
+    "image_bytes": 16425,
+    "image_sha256": "076cc4c9aafe349b4c5b2566d6566d599b34b5d30c7010ec01d45dc628332d3f",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:cfe2710363531271:1245 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_title_logo.png\",\"technical\":8,\"readability\":6,\"style\":7,\"character\":null,\"rec\":\"Replace flat light grey fill with three stepped stone shades and a chiselled lower edge in dark grey, and mute the gold ampersand to a weathered bronze using one of the existing palette yellows so it reads as carved signage rather than cartoon lettering.\"},{\"file\":\"spr_pp_menu_cursor.png\",\"technical\":9,\"readability\":9,\"style\":7,\"character\":null,\"rec\":\"Change bright green to muted moss grey and add a two tone steel shaft with a dark grey underside shadow instead of a uniform outline, keeping the 16 by 8 silhouette and four colour limit.\"},{\"file\":\"spr_pp_window.png\",\"technical\":9,\"readability\":8,\"style\":8,\"character\":null,\"rec\":\"Replace the flat white and bright green border with chiselled stone corners in three greys and place moss green only in recessed pixels, adding a darker grey inner shadow line to suggest depth rather than a cartoon frame.\"},{\"file\":\"spr_pp_dither.png\",\"technical\":10,\"readability\":5,\"style\":9,\"character\":null,\"rec\":\"Recolour the pure black and white checker with dark and mid grey from the master palette and soften it by using the pattern only for shadow areas, so it reads as photographic grain rather than a gamey checkerboard.\"},{\"file\":\"spr_pp_dither25.png\",\"technical\":10,\"readability\":5,\"style\":9,\"character\":null,\"rec\":\"Recolour white dots to light grey and grey ground to mid grey, and space the dots to match the 25 percent value at native resolution so it suggests distant rain or grime without a polka dot look.\"},{\"file\":\"spr_pp_font8.png\",\"technical\":7,\"readability\":7,\"style\":6,\"character\":null,\"rec\":\"Replace pure white with warm off white and add uneven baseline weight by varying stroke thickness within the 8 by 8 cells, using grey for secondary marks to mimic worn printed lettering rather than digital cartoon type.\"}]",
+    "usage": {
+      "completion_tokens": 1654,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1209
+      },
+      "prompt_tokens": 733,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2387
+    }
+  }
+}

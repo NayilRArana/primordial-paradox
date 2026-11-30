@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b7e91b31db01bd106f5509df1b0d7ce29dbf89cf89ab5812824f8155ae74a386",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:23Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2902ce02b40b0c62:752 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Brother: First, Cambridge\\\"\", \"\\\"by your age. Not second.\\\"\"]",
+    "usage": {
+      "completion_tokens": 1946,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1918
+      },
+      "prompt_tokens": 176,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 2122
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5ac96929fe316c4ca0ab220df3e349da179dd240fa8c045b098920baa32ce115",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:22Z",
+  "request": {
+    "image_bytes": 11425,
+    "image_sha256": "9d8a8470a1e764f2d1792327d0e017859253089c868a1ec91195b8c7632af509",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1326b45fe5491730:1200 chars>"
+  },
+  "response": {
+    "text": "[{\"file\": \"sailor_ow.png\", \"technical\": 5, \"readability\": 4, \"style\": 6, \"character\": 4, \"rec\": \"Replace the flat white body fill with muted off white plus two tone dither shading on trousers and cap to suggest fabric folds and add a dark navy one pixel outline on the legs and arms so the silhouette separates from light backgrounds\"}, {\"file\": \"sailor_ow_v2.png\", \"technical\": 7, \"readability\": 7, \"style\": 7, \"character\": 7, \"rec\": \"Add a thin white collar stripe and a small black neckerchief cluster at the throat and use stepped dither shading on the blue tunic sleeves instead of solid blocks to imply cloth weight and folds\"}, {\"file\": \"kronos_ow24.png\", \"technical\": 4, \"readability\": 6, \"style\": 3, \"character\": 4, \"rec\": \"Replace the thick red outline with a one pixel dark brown outline and replace the flat yellow blocks with stepped darker orange shading bands on the tunic and legs to suggest worn cloth and a heavier grounded form\"}, {\"file\": \"ouranos_ow24.png\", \"technical\": 5, \"readability\": 5, \"style\": 5, \"character\": 6, \"rec\": \"Break the solid white face and beard into grey and white dither clusters and add muted blue grey cloak pixels with a one pixel dark outline to create texture and a more aged realistic titan presence\"}]",
+    "usage": {
+      "completion_tokens": 1255,
+      "completion_tokens_details": {
+        "reasoning_tokens": 918
+      },
+      "prompt_tokens": 654,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1909
+    }
+  }
+}

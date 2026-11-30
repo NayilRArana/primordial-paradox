@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "dc99c67f64b5ceec43ea04cb5b89d25b8b31bf42768b62d2272d5c2cabef0883",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T00:28:05Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:781f5327d55b01b0:1082 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Engine ticking.\nWind rising.\n2. The engine ticks.\nThe wind is rising.\n3. Cooling engine.\nWind on concrete.\n4. Bags up.\nI will lock the car.\n5. Grab the bags.\nI will lock up.\n6. Bags, please.\nI will lock it.\n7. Door is right there.\nHardly far.\n8. It's just there.\nRound the corner.\n9. Door's right there.\nNot far at all.\n10. In this wind?\nWith the bags?\n11. Two minutes, in this wind?\nWith the bags?\n12. This wind, with bags?\nReally?\n13. Konrad!\nZander!\nLift is broken.\n14. Sorry, lads!\nLift is broken.\n15. Excuse me!\nLift is broken, sorry.\n16. I can't help.\nNo.\n17. Sorry.\nI can't help you.\n18. I won't help.\nSorry.",
+    "usage": {
+      "completion_tokens": 729,
+      "completion_tokens_details": {
+        "reasoning_tokens": 533
+      },
+      "prompt_tokens": 298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1027
+    }
+  }
+}

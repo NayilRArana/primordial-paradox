@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "3eb387db0fdaf120b9dac9a9487f317828dffa2eeb1318478154331fb386e61f",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:02Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:051542b0eb3d5c65:1033 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. My cape loves sea wind!\n2. I hum my three songs\n3. My hat tips for chips\n4. Rain ruins my cape hem\n5. Empty hat breaks my heart\n6. One string snap hurts me\n7. I play by the Bargate\n8. My guitar needs new strings\n9. I count gulls at noon\n10. I still bow, friend\n11. My cape flaps, I smile\n12. I tip my hat to you\n13. You loop my song? Cool\n14. I saw that cape twirl\n15. My hat hides your coin\n16. guitar, cape, songs, chips\n17. rain, silence, snaps, damp\n18. Coins in hopeful hat daily\n19. Empty hat and rain\n20. Theatrical, hopeful, warm, silly, breezy, chatty, proud, friendly\n21. Cape and songs\n22. Rain and silence",
+    "usage": {
+      "completion_tokens": 1916,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1712
+      },
+      "prompt_tokens": 265,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2181
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "c00d6e70d77b15229be3c1c585d696caad6bc94ca01fa4e0771d69e65cedee8a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:43Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:fbf97746cbdc37a6:949 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love chips and beach days\n2. I love sparkle and songs\n3. I love glitter and sweet cake\n4. I hate rain on my sash\n5. I hate quiet boring nights\n6. I hate being truly ignored\n7. I am here for my bride\n8. I am loud and kind to all\n9. I wear one silly L plate\n10. I am kind so be kind\n11. Please do not shout at me\n12. I forgive rude words fast\n13. I saw your clever trick\n14. That trick made me laugh\n15. I clap for your brain\n16. chips, sparkle, cake, songs\n17. rain, quiet, storms, ignoring\n18. A joyful safe celebration\n19. Being mocked or alone\n20. Loud kind glittery cheerful hen party voice always\n21. Chips and cake\n22. Rain and quiet",
+    "usage": {
+      "completion_tokens": 1121,
+      "completion_tokens_details": {
+        "reasoning_tokens": 922
+      },
+      "prompt_tokens": 250,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1371
+    }
+  }
+}

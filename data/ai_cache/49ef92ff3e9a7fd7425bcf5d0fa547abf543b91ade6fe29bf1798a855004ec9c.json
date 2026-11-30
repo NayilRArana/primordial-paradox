@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "49ef92ff3e9a7fd7425bcf5d0fa547abf543b91ade6fe29bf1798a855004ec9c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:48:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:b13a6b571ba8b744:770 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "{\"navy_sailor\": {\"warm\": [\"OH. THAT HITS HOME.\", \"MY TIRED HEART WARMS.\"], \"nudge\": [\"HEH. NOT BAD, KID.\", \"A TINY SMILE WINS.\"], \"flat\": [\"STILL ON WATCH HERE.\", \"SAME SEA. SAME ME.\"], \"angry\": [\"EYES UP. MIND YOUR TONE.\", \"I KEPT WATCH. RESPECT IT.\"]}, \"percy\": {\"warm\": [\"A FINE WORD. I BOW.\", \"YOU SPEAK LIKE A CAPTAIN.\"], \"nudge\": [\"HMPH. AT LEAST YOU TRY.\", \"NOTED. I SHALL ALLOW IT.\"], \"flat\": [\"UNMOVED. AS A STATUE.\", \"MY GOD SEES ALL. HUSH.\"], \"angry\": [\"HOW DARE YOU SPEAK SO?\", \"THAT INSULT COSTS YOU.\"]}, \"percy_phase2\": {\"warm\": [\"THE VEIL TEARS. I FEEL.\", \"YOU WOUNDED MY PRIDE.\"], \"nudge\": [\"HMPH. A CRACK SPREADS.\", \"KISS THE VEIL. NO. WAIT.\"], \"flat\": [\"I STAND. STILL. STIFF.\", \"MY VEIL HIDES NOTHING NOW.\"], \"angry\": [\"YOU TORE MY VEIL. RAGE.\", \"MY GOD WATCHES YOUR END.\"]}, \"deck_hound\": {\"warm\": [\"TAIL WAGS. YOU ARE KIND.\", \"GOOD HUMAN. GOOD WORDS.\"], \"nudge\": [\"EAR TWITCH. I NOTICE.\", \"A SOFT GROWL FADES.\"], \"flat\": [\"I GUARD THE ROPES.\", \"NO WAG. NO WORRY.\"], \"angry\": [\"GROWL! BACK OFF NOW.\", \"I BITE TONE LIKE THAT.\"]}, \"morgan\": {\"warm\": [\"BRISK. BUT I LIKE IT.\", \"YOU PASSED MY BRIEF CHECK.\"], \"nudge\": [\"MILD. WE MOVE ON.\", \"ACCEPTABLE. BARELY SO.\"], \"flat\": [\"I AM BORED. NEXT.\", \"NO TIME FOR THAT.\"] , \"angry\": [\"UNACCEPTABLE. STEP BACK.\", \"I LOG THAT INSULT.\"]}, \"deck_rat\": {\"warm\": [\"SHINY WORDS. I SHARE MINE.\", \"SQUEAK! YOU SPOIL ME.\"], \"nudge\": [\"CHEESE YES. WORDS MAYBE.\", \"A QUICK NIBBLE OF PRAISE.\"], \"flat\": [\"I STEAL. I DO NOT CARE.\", \"MINE. ALL MINE. MOVING ON.\"], \"angry\": [\"SQUEAK OFF. YOU GREEDY.\", \"I BITE CHEEZE AND TOES.\"]}, \"gull\": {\"warm\": [\"SQUAWK! THAT WAS NICE.\", \"MINE! NO. YOURS. THANKS.\"], \"nudge\": [\"SQUAWK. LOUD BUT FINE.\", \"A RUDE NOD FROM ME.\"], \"flat\": [\"SQUAWK. I HEARD NOTHING.\", \"LOUD GULL. ZERO FEELINGS.\"], \"angry\": [\"SQUAWK! YOU INSULTED ME.\", \"I WILL SCREAM ALL DAY.\"]}, \"rogue_wave\": {\"warm\": [\"OLD WATER WEeps. WARM.\", \"YOUR WORDS ROLL DEEP.\"], \"nudge\": [\"A SLOW RIPPLE STIRS.\", \"THE TIDE SHIFTS A BIT.\"], \"flat\": [\"I AM ANCIENT. UNMOVED.\", \"WAVES DO NOT BLUSH.\"], \"angry\": [\"ROAR. THE DEEP AWAKES.\", \"I CRASH FOR FAR LESS.\"]}, \"rope_knot\": {\"warm\": [\"UNTANGLED. MY HEART LOOSENS.\", \"YOUR WORDS LOOSES ME UP.\"], \"nudge\": [\"A GRUMBLE. A SOFT ONE.\", \"ONE LOOP FEELS WARMER.\"], \"flat\": [\"TANGLED. STUBBORN. STILL.\", \"I KNOT. I DO NOT FEEL.\"], \"angry\": [\"GRR. YOU PULL WRONG WAY.\", \"I TIE TIGHTER FOR THAT.\"]}, \"bilge_slime\": {\"warm\": [\"WOBBLE HAPPY. THANK YOU.\", \"SAD SLIME FEELS LIGHT.\"], \"nudge\": [\"A SOFT BLORP OF JOY.\", \"I BLINK. GOOEY AND GLAD.\"], \"flat\": [\"I AM SLIME. I DRIP ON.\", \"NO FEELINGS. JUST DRIP.\"], \"angry\": [\"NO! DO NOT CALL ME THAT.\", \"I CRY AND SLIDE AWAY.\"]}}",
+    "usage": {
+      "completion_tokens": 1203,
+      "completion_tokens_details": {
+        "reasoning_tokens": 158
+      },
+      "prompt_tokens": 223,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1426
+    }
+  }
+}

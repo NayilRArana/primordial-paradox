@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "a98b869710fb2d2559be87fc7a47b3af60c35f8602936ea68d141851d943f742",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6b82d570c82ce912:1681 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A tourist in sun hat\n2. * They crave proper tea\n3. * They fear missing ship\n4. * You ask of tea shops\n5. * They point past pier\n6. * They flash the lanyard\n7. * You bonk the sun hat\n8. * Their camera wobbles low\n9. * You step back kindly\n10. * They offer you chips\n11. * They smile past gulls\n12. * A wary tourist grips hat\n13. * They keep tea unsipped\n14. * Their lanyard hides low\n15. * Tourist shakes in fright\n16. * They clutch their camera\n17. * Their tea cools untouched\n18. * Terrified tourist points\n19. * They eye the big ship\n20. * Two hours feel too short\n21. * You murmur of warm tea\n22. * They nod but step back\n23. * They guard their chips\n24. * You say tea shops nearby\n25. * They hug camera tight\n26. * Their hat dips so low\n27. * You whisper of the ship\n28. * They count gangway steps\n29. * Their tea is forgotten\n30. TEA SHOPS SOUND LOVELY\n31. THANK YOU KIND STRANGER\n32. A SMALL NUDGE OF THANKS\n33. PLEASE POINT TO TEA\n34. I CAME FOR TEA ONLY\n35. MY SHIP LEAVES SOON\n36. DO NOT TOUCH MY CHIPS\n37. I NEED MY CAMERA BACK\n38. GULLS SWARM YOUR CHIPS\n39. THE TOURIST WAITS FOR TEA\n40. wants tea first please\n41. hello friend please share chips\n42. thanks friend please point to tea\n43. hello friend thanks for sharing chips",
+    "usage": {
+      "completion_tokens": 3883,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3484
+      },
+      "prompt_tokens": 453,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4336
+    }
+  }
+}

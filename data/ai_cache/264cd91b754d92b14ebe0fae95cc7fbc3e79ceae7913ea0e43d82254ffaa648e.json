@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "264cd91b754d92b14ebe0fae95cc7fbc3e79ceae7913ea0e43d82254ffaa648e",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:08Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:54acc5c64d1dfb2d:723 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"* \\\"Sign it. Come on.\\\"\", \"* \\\"Ladder holds my tea.\\\"\"]",
+    "usage": {
+      "completion_tokens": 719,
+      "completion_tokens_details": {
+        "reasoning_tokens": 690
+      },
+      "prompt_tokens": 178,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 897
+    }
+  }
+}

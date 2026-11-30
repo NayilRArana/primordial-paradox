@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "df8b4a04565cb733a841182a3548f55e6e6a7f64f80f54501175b240c798683a",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:05Z",
+  "request": {
+    "image_bytes": 19305,
+    "image_sha256": "e3cf7d89e8c7a95df70e7d1a5e8f386cb8451093b9cf401a88994343c455ad45",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:d4355ed6e56236d4:1252 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_icon_cursor_16.png\",\"technical\":8,\"readability\":9,\"style\":8,\"character\":null,\"rec\":\"Replace the flat saturated yellow fill with a muted weathered ochre and add one darker shade along the lower edge using a dither pattern to suggest worn metal rather than a cartoon arrow.\"},{\"file\":\"spr_pp_icon_cursor_8.png\",\"technical\":6,\"readability\":5,\"style\":7,\"character\":null,\"rec\":\"Simplify to a single solid pointer shape with a thicker outline and remove interior detail so the silhouette stays readable at native size, using a muted ochre instead of bright yellow.\"},{\"file\":\"spr_pp_icon_items_16.png\",\"technical\":7,\"readability\":7,\"style\":7,\"character\":null,\"rec\":\"Mute the pure red, blue and yellow fills toward weathered palette tones and add small chipped edge pixels plus a single offset highlight pixel per item to imply real material wear within the four colour sprite limit.\"},{\"file\":\"spr_pp_icon_items_8.png\",\"technical\":4,\"readability\":3,\"style\":5,\"character\":null,\"rec\":\"Reduce icon detail to one clear silhouette and one colour accent per item, removing tiny interior marks that merge at this size and using restrained shading pixels for depth instead of cartoon highlights.\"},{\"file\":\"spr_pp_icon_status_16.png\",\"technical\":8,\"readability\":8,\"style\":7,\"character\":null,\"rec\":\"Tone down the bright green and blue fills to earthy muted shades and model the skull and silhouette with subtle dithered shadow on one side to give volume without gradients, keeping the hard outline.\"},{\"file\":\"spr_pp_icon_status_8.png\",\"technical\":5,\"readability\":4,\"style\":6,\"character\":null,\"rec\":\"Drop internal detail such as skull features and droplet highlights at this size and rely on a bold simplified silhouette with a single contrasting pixel, using muted tones consistent with the larger status set.\"}]",
+    "usage": {
+      "completion_tokens": 1292,
+      "completion_tokens_details": {
+        "reasoning_tokens": 879
+      },
+      "prompt_tokens": 831,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2123
+    }
+  }
+}

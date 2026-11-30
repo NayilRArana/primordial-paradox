@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c0500572725f496b111100363c28aebbf08f0dfde951204c2791eed96d6ba2f1",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:30Z",
+  "request": {
+    "image_bytes": 3718,
+    "image_sha256": "fc3424cac44fe19c7bd5d3275d5e092f49010104bef5041bcff1ff871e56841b",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:875db55cd6c1d488:1193 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_portrait_prometheus.png\",\"technical\":8,\"readability\":5,\"style\":6,\"character\":4,\"rec\":\"Add brow shadow and nose shading plus 1px stubble dither along the jaw to break the flat skin and square features. Replace the solid cap with darker strand lines and add cloth folds on the shoulders using a second grey tone instead of the flat yellow stripe.\"}]",
+    "usage": {
+      "completion_tokens": 964,
+      "completion_tokens_details": {
+        "reasoning_tokens": 871
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1379
+    }
+  }
+}

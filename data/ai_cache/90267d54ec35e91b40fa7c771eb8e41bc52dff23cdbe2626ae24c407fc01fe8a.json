@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "90267d54ec35e91b40fa7c771eb8e41bc52dff23cdbe2626ae24c407fc01fe8a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:3fbacb1ae5602713:948 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Tea time tastes grand.\n2. Gulls keep me company.\n3. High view, calm heart.\n4. My knee knows rain.\n5. Flask lid leaks again.\n6. Wind stole my hat.\n7. Ships creep past below.\n8. I see you from up there.\n9. Clouds make slow shapes.\n10. Mind your tone, friend.\n11. Manners please, mate.\n12. I stay calm up here.\n13. Nice trick, I saw it.\n14. That lever play is neat.\n15. You moved it smoothly.\n16. tea, gulls, clouds, ships\n17. rain, wind, leaks, creaks\n18. Warm tea and quiet shifts\n19. Storms that shake the cab\n20. Calm voice sees ships gulls clouds and tea\n21. Tea and gulls\n22. Rainy wind leaks",
+    "usage": {
+      "completion_tokens": 976,
+      "completion_tokens_details": {
+        "reasoning_tokens": 787
+      },
+      "prompt_tokens": 248,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1224
+    }
+  }
+}

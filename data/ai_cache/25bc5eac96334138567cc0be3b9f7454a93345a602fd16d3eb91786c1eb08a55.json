@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "25bc5eac96334138567cc0be3b9f7454a93345a602fd16d3eb91786c1eb08a55",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:51:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:0d44b2dfe4074b04:712 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1 Parody snow day fizz. Mystery white powder. Do not sniff\n2 * You move very fast.\n3 * You feel quite jittery.\n4 Crashed.",
+    "usage": {
+      "completion_tokens": 1603,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1558
+      },
+      "prompt_tokens": 189,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1792
+    }
+  }
+}

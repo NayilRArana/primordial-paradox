@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0c2b0d0e556c3fb6e5e1cb1da15146a18ff0347c4f60b253882e021e0f9f9b86",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:14Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:c5f6662c971bc2ed:711 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"Get in. We drive now.\", \"Blowing a gale out there.\"]",
+    "usage": {
+      "completion_tokens": 897,
+      "completion_tokens_details": {
+        "reasoning_tokens": 870
+      },
+      "prompt_tokens": 168,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1065
+    }
+  }
+}

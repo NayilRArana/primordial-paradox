@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e1410d287666e7c1f2c8cf8afd7b12cee4d8b5095f8f3d5815fa8a13da57d066",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:93e14390f67a8fc5:1664 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * The quay warden waits.\n2. * Wants fair tickets only.\n3. * Fears late gulls.\n4. * You ask of grace.\n5. * He notes two minutes.\n6. * He smiles. Barely.\n7. * A ticket flutters down.\n8. * He writes it anyway.\n9. * You spare the warden.\n10. * He gives two minutes.\n11. * Tablet stays shut.\n12. * He steps back. Wary.\n13. * Tablet held like shield.\n14. * New gulls gossip loud.\n15. * He hides by bollard.\n16. * Tablet shakes in rain.\n17. * He begs the fog help.\n18. * He eyes the path home.\n19. * Tablet clutched tight.\n20. * He plots a quick exit.\n21. * You talk. He frowns.\n22. * He timed that frown.\n23. * It took two minutes.\n24. * You talk. He ducks.\n25. * He offers the tablet.\n26. * Please take it. Take it.\n27. * You talk. He bolts.\n28. * Tablet flies to gulls.\n29. * He yells, ticketed.\n30. GRACE GIVEN. CHIPS SHARED\n31. TWO MINUTES. WARM TIDE\n32. NUDGE THOSE CHIPS BACK\n33. PARK NEATLY. THANK YOU\n34. LOGGED. NO EXCUSES TODAY\n35. TABLET SAYS PARKED WRONG\n36. DO NOT FEED THE GULLS\n37. THAT TICKET IS FINAL\n38. TABLET SLAMS DOWN HARD\n39. HE WAITS TWO MINUTES. CALM\n40. stays stoic by bollard\n41. hello friend please park safely\n42. hi friend thanks for grace\n43. dear friend please tell gulls",
+    "usage": {
+      "completion_tokens": 3293,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2887
+      },
+      "prompt_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3743
+    }
+  }
+}

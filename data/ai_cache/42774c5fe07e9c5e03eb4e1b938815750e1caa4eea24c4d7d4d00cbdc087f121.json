@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "42774c5fe07e9c5e03eb4e1b938815750e1caa4eea24c4d7d4d00cbdc087f121",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T11:03:41Z",
+  "request": {
+    "image_bytes": 4666,
+    "image_sha256": "0f178afc1314ab235896a37c497bcb2332bd35733dd89c9042d623f14487196f",
+    "model": "muse-ember-1.0",
+    "prompt": "Image: four NES-style 24x32 party battle sprites, each shown in 4 walk frames, left to right: Percy (navy officer, gold trident, ginger beard), Zander, Konrad, Hadrian. Does Percy match the other three in art style (silhouette family, head size, outline colour and thickness, shading, palette, facing, pose, weapon)? Reply ONLY JSON {\"match_score\":0-10,\"differences\":[...],\"fixes\":[max 5 concrete pixel-level fixes with rows or regions]}"
+  },
+  "response": {
+    "text": "{\"match_score\":4,\"differences\":[\"Silhouette: Percy is taller/narrower with a tall hat and full-height trident extending above the head; Zander/Konrad/Hadrian share a shorter, broader, weaponless silhouette\",\"Head size/face: Percy's head and beard occupy more of rows 0-8 and read front-facing; others have smaller profile heads with a single eye pixel\",\"Outline: Percy uses a thick dark-teal outline inconsistently blending into the body; others use a consistent 1px near-black/dark-palette outline\",\"Palette/shading: Percy uses navy, teal, gold, ginger and skin with flat bright torso; others are strict 3-tone monochromatic palette swaps with clear highlight/shadow split on torso and legs\",\"Facing/pose/weapon: Leg walk cycle matches, but Percy's torso/arms are front-facing and straight holding a vertical gold trident at col ~20 rows 0-31; others are side-profile with bent arms and no external weapon\"],\"fixes\":[\"Rows 0-31, cols 19-21: Remove or shorten trident to rows 12-26, recolor gold to 2-tone steel grey with 1px black outline to match weaponless scale of others\",\"Rows 0-7: Shrink head to the others' 7-8px profile head, align top to row 2, replace ginger beard block rows 6-8 with skin-shadow and a single orange eye pixel\",\"Rows 5-27: Recolor all teal outline pixels to 1px black (#000000), deleting 2px outline on torso sides and boot edges\",\"Rows 9-22: Re-shade torso from flat bright navy to others' scheme: left 40% light navy highlight, right 60% dark navy shadow, boots matching leg shadow tone\",\"Rows 8-20: Change arm pose to side-profile bent arm matching frame-for-frame arm pixels of Zander/Konrad/Hadrian, removing front-facing straight-arm silhouette\"]}",
+    "usage": {
+      "completion_tokens": 1461,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1036
+      },
+      "prompt_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 1859
+    }
+  }
+}

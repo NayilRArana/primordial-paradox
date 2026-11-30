@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "0dbc7ffc20a7508c8d5ad178a6e26665f45dc69c05a07d17241aae5815a67f27",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:41Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:6fda2efda3743978:729 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Desk faces wall. No window\", \"to distract you.\\\"\"]",
+    "usage": {
+      "completion_tokens": 1200,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1175
+      },
+      "prompt_tokens": 172,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1372
+    }
+  }
+}

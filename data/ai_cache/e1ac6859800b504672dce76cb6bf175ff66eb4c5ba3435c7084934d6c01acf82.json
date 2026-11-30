@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "e1ac6859800b504672dce76cb6bf175ff66eb4c5ba3435c7084934d6c01acf82",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:21:45Z",
+  "request": {
+    "messages": [
+      {
+        "content": "A deadpan JRPG on a 1940s style ship has a glowing crystal star that saves the game. Give a numbered list of 5 short lines (max 27 characters each) the player reads when they touch it, plain text.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Star hums. Game saved.\n2. Crystal cold. No warmth.\n3. Deck still. Time paused.\n4. Fog outside. Ignore it.\n5. Coffee cold. Continue.",
+    "usage": {
+      "completion_tokens": 287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 238
+      },
+      "prompt_tokens": 58,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 345
+    }
+  }
+}

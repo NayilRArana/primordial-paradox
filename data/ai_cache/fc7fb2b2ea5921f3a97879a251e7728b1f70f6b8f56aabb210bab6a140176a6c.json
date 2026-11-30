@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "fc7fb2b2ea5921f3a97879a251e7728b1f70f6b8f56aabb210bab6a140176a6c",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:53:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:79d0900fd47dc6f8:1838 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "**1. Most likely to feel unfair: wave wall**\n\nDespite the zero-hit path, it threatens **0.91 of the box**, versus 0.21-0.41 for existing patterns and 0.22-0.55 for the other new ones. Four simultaneous 16px crests every 160 steps leave nominally a 36px gap, but that gap can be top, bottom, or middle. The player therefore must cross lanes, read the next gap early, and remain there while the wall travels from the right at 1.5px/step. The movement is readable in principle, but a late gap change, combined with the player\u2019s 2px/step limit and the need to settle in a small moving refuge, will often feel like the safe area disappeared rather than a precise dodge being missed.\n\n**2. Too easy: rum bottle**\n\nIt threatens only **0.23** of the box. Its main lob lasts 56 steps, after which only three shards fly upward for 40 steps. Once the shards are travelling up, staying low is broadly safe, the hazard count is low, and there is little need for sustained repositioning. It is easy to read and mostly avoidable with one initial move.\n\n**3. Concrete changes**\n\n- **Wave wall:** increase the volley interval from **160 to 210 steps**, giving more time to identify and reach the moving gap without changing the pattern\u2019s identity.\n- **Rum bottle:** increase the shard phase from **40 to 70 steps**, prolonging the active threat and preventing the attack from ending after a single low position.",
+    "usage": {
+      "completion_tokens": 1341,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1004
+      },
+      "prompt_tokens": 533,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1874
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "183e04513489d83e82d407a45dc7588c787878c711aeab75ee109c596f1fbf76",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T12:28:04Z",
+  "request": {
+    "messages": [
+      {
+        "content": "Chiptune 2A03 sound design for a huge lightning dragon strike. Two cues. kirin_gather up to 1.4 s: rising hum and distant rolls. kirin_strike up to 1.4 s: huge crack plus long rumble tail. Voices available: pulse 12.5/25/50 percent, triangle, noise short and long. Reply as a PLAIN TEXT numbered list of 8 concrete layer suggestions with frequencies and timing. No JSON.",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. kirin_gather - Pulse 25% rising hum: sweep from 110 Hz to 880 Hz over 0.0 s to 1.4 s, volume envelope rising 0 to 12, vibrato +/-8 Hz accelerating, to build charge.\n2. kirin_gather - Triangle distant roll shimmer: arpeggio at 440 Hz, 554 Hz, 659 Hz, 880 Hz at 0.35 s, 0.70 s, 1.05 s, 1.30 s, each note 0.12 s decay, volume 6, for gathering storm echoes.\n3. kirin_gather - Noise long low rumble: long noise at 0.2 s to 1.4 s, low-pass feel via slow volume LFO 2 Hz, volume 4 to 7, simulating distant thunder rolls under hum.\n4. kirin_gather - Pulse 12.5% sub drone: steady 55 Hz from 0.6 s to 1.4 s, volume 5 swelling to 10 at 1.35 s, then cut at strike, adds weight before impact.\n5. kirin_strike - Noise short huge crack: short noise burst at 0.0 s to 0.08 s, volume 15 maximum, followed by second burst 0.10 s to 0.18 s volume 12, for sharp lightning snap.\n6. kirin_strike - Pulse 50% impact blast: drop from 1200 Hz to 60 Hz over 0.0 s to 0.25 s, volume 13 decaying to 3, square bite under crack.\n7. kirin_strike - Triangle long rumble tail: 35 Hz to 28 Hz pitch drop from 0.0 s to 1.4 s, volume 14 decaying exponentially to 1 by 1.4 s, main dragon rumble body.\n8. kirin_strike - Noise long tail + Pulse 12.5% echo: long noise 0.15 s to 1.4 s volume 9 decaying to 2, plus pulse 12.5% hits at 220 Hz at 0.25 s and 110 Hz at 0.55 s, volume 7 and 5, for rolling secondary discharges.",
+    "usage": {
+      "completion_tokens": 671,
+      "completion_tokens_details": {
+        "reasoning_tokens": 176
+      },
+      "prompt_tokens": 108,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 779
+    }
+  }
+}

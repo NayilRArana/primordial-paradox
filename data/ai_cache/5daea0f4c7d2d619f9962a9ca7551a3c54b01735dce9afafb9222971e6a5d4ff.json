@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "5daea0f4c7d2d619f9962a9ca7551a3c54b01735dce9afafb9222971e6a5d4ff",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:53Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:03883603664120f4:1490 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Cyclist rides in lycra.\n2. * Wants chips and tea.\n3. * Fears cold rain.\n4. * You greet the cyclist.\n5. * Cyclist checks watch time.\n6. * Cyclist rings bell twice.\n7. * Cyclist swerves for chips.\n8. * Lycra flaps in sea wind.\n9. * You offer chips kindly.\n10. * Cyclist nods with thanks.\n11. * Bell rings quite happy.\n12. * Cyclist eyes you warily.\n13. * Lycra by the cafe door.\n14. * Bell kept soft today.\n15. * Cyclist hides by bins.\n16. * Lycra stays well back.\n17. * Bell stays silent now.\n18. * Cyclist wants to leave.\n19. * Lycra near exit sign.\n20. * Bell rings from afar.\n21. * Cyclist says on right.\n22. * Talk feels short today.\n23. * Lycra pedals off slowly.\n24. * Cyclist ducks behind cafe.\n25. * Bell gives tiny ring.\n26. * Lycra stays far away.\n27. * Cyclist runs for gate.\n28. * Lycra torn on fence.\n29. * Bell lost on path.\n30. WARM BELL RINGING SOFTLY\n31. KIND WORDS FOR FRIENDS\n32. ON YOUR RIGHT SORRY\n33. QUICK NUDGE WITH BELL\n34. FLAT TYRE IN POURING RAIN\n35. STRAVA UPLOAD FAILED AGAIN\n36. OFF THE PATH YOU GO\n37. NO RIGHT OF WAY HERE\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. good ride friend thanks for chat\n43. stay warm friend please eat well",
+    "usage": {
+      "completion_tokens": 907,
+      "completion_tokens_details": {
+        "reasoning_tokens": 503
+      },
+      "prompt_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1315
+    }
+  }
+}

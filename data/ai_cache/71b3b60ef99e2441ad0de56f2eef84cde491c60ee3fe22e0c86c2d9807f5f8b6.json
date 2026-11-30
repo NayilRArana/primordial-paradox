@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "71b3b60ef99e2441ad0de56f2eef84cde491c60ee3fe22e0c86c2d9807f5f8b6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:15Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:08b55742edef6af7:1704 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Solent student, cheerful\n2. * Wants pound meal deal\n3. * Fears Soton union talk\n4. * Student loves meal deal\n5. * Often jokes about Soton\n6. * Union is better, honest\n7. * Your hit steals chips\n8. * Student counts chips\n9. * You step back calmly\n10. * Student offers one chip\n11. * A truce over meal deal\n12. * Student steps back wary\n13. * Holds chips extra tight\n14. * Mentions Soton very fast\n15. * Student hides behind bin\n16. * Deal bag shakes loudly\n17. * Voice squeaks re Soton\n18. * Student bolts to exit\n19. * Meal deal flies behind\n20. * They want bus back home\n21. * Asks if you ate already\n22. * Guards the last sandwich\n23. * Says Soton can wait\n24. * Whispers please no lunch\n25. * Clutches deal proudly\n26. * Still rates union higher\n27. * Begs you to share crisps\n28. * Drops crumbs pleading\n29. * Wants Soton taxi now\n30. GRIN SWEETER THAN TEA\n31. SHARES CHIPS WITH A SMILE\n32. NUDGE DREW A LAUGH\n33. CHIPS NUDGED YOUR WAY\n34. STARES AT THE BENCH\n35. CHEWING SOUNDS VERY LOUD\n36. SHOUTS SOTON NEVER LISTENS\n37. MEAL DEAL DEFENDED LOUDLY\n38. MEAL DEAL FLYING AT YOU\n39. THE STUDENT CHECKS THE BUS\n40. keeps last chicken roll\n41. hello friend please share chips\n42. thanks friend your union rocks\n43. good friend please take my crisps",
+    "usage": {
+      "completion_tokens": 3015,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2611
+      },
+      "prompt_tokens": 455,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3470
+    }
+  }
+}

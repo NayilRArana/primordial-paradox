@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "806da58187e2e23db14d4a2371cba21d56dfa723bb3f4a94d6d0aebb69eed135",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:16Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:e6df994700dbf648:1704 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A posh student guards\n2. * Wants Highfield glory\n3. * Fears missing brunch\n4. * You ask about lectures.\n5. * He sighs at attendance.\n6. * Mum pays for oat lattes.\n7. * Your tap was too hard.\n8. * Tote spills posh pens.\n9. * You let the student go.\n10. * He shares a saved seat.\n11. * Dad funds his escape.\n12. * The student stays wary.\n13. * Hands hover near bag.\n14. * Eyes check for help.\n15. * The student looks pale.\n16. * Voice goes all squeaky.\n17. * Tote acts as shield.\n18. * He shakes quite hard.\n19. * He wants the bus home.\n20. * He pines for Highfield.\n21. * You ask about Solent.\n22. * He sniffs at the quote.\n23. * Offers a thin smile.\n24. * You whisper your name.\n25. * He hides behind tote.\n26. * He squeaks of brunch.\n27. * You ask for a lift.\n28. * He points past you.\n29. * He drops his knit hat.\n30. TEA SCONES AND KIND WORDS\n31. A SAVED SEAT BY THE TREE\n32. A WINK AT SOLENT JOKES\n33. A NUDGE FROM HIS TOTE BAG\n34. ATTENDANCE NOTED WITH YAWN\n35. A FLAT MUM PAID FOR THIS\n36. HE SNORTS AT SOLENT JOKES\n37. DAD WILL HEAR OF THIS\n38. TOTE SWINGS WITH PRIDE\n39. HE HIDES BEHIND HIS TOTE\n40. wants one more posh bun\n41. hello friend please share chips\n42. hi friend thanks for chatting\n43. dear friend please take care",
+    "usage": {
+      "completion_tokens": 3904,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3493
+      },
+      "prompt_tokens": 454,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4358
+    }
+  }
+}

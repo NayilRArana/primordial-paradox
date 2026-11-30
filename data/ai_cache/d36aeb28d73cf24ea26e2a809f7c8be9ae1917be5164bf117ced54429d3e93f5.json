@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "d36aeb28d73cf24ea26e2a809f7c8be9ae1917be5164bf117ced54429d3e93f5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:26Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:8951080e3c0988c1:1540 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Posh student eyes chips.\n2. * Wants warm chips badly.\n3. * Fears missing lunch.\n4. * You ask about lectures.\n5. * They dodge with a smile.\n6. * Tote bag holds snacks.\n7. * You bonk their tote.\n8. * Chips fly everywhere.\n9. * You spare their chips.\n10. * They look relieved now.\n11. * Lunch is safe again.\n12. * Student steps back wary.\n13. * Eyes your health bar.\n14. * Holds tote very tight.\n15. * Student looks scared.\n16. * They clutch warm chips.\n17. * Voice is small now.\n18. * Student wants to leave.\n19. * They back toward Solent.\n20. * Legs ready to sprint.\n21. * You ask about lectures.\n22. * They answer, voice low.\n23. * Tote stays between you.\n24. * You ask about lectures.\n25. * They nod, very nervous.\n26. * They hold chips out.\n27. * You ask about lectures.\n28. * They point to the exit.\n29. * Please is all they say.\n30. THAT IS RATHER KIND\n31. CHIPS TASTE BETTER NOW\n32. GO ON THEN, SHARE?\n33. PASS ONE CHIP OVER\n34. FINE. WHATEVER THEN\n35. I SEE. NO CHIPS YET\n36. HAND THOSE CHIPS BACK\n37. THAT WAS RUDE OF YOU\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. friend thanks for lunch time\n43. dear friend please enjoy chips",
+    "usage": {
+      "completion_tokens": 1344,
+      "completion_tokens_details": {
+        "reasoning_tokens": 967
+      },
+      "prompt_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1760
+    }
+  }
+}

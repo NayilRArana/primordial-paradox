@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5b866cdf3dab348bcb1c158fbbce773c040ee0515341f232a079d89acc12e856",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T06:21:12Z",
+  "request": {
+    "image_bytes": 94247,
+    "image_sha256": "b5fa219ccbbc78110b565bcee465887ccddeb7344b0271291fbf2c7359bad081",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:fbb3f3d57ae4d899:743 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"stocky_navy_lieutenant\":3,\"trident_readable\":5,\"proportions\":3,\"palette_roles\":2,\"sea_aura\":2,\"ff_quality\":3},\"fixes\":[\"Head, top 8 rows: Replace solid ginger hair blob with navy peaked cap (rows 0-3, gold badge center row 2), peach face rectangle rows 4-7 (6px wide) with 2 dark eyes + mouth row, and ginger-brown beard only rows 6-9 around jaw/chin, not covering whole head/ears.\",\"Torso, rows 10-20: Widen jacket 4px per side for stocky silhouette, keep dark navy not royal blue, add white shirt V rows 10-13 with dark tie column center, move gold rank stripes from bottom hem to sleeve cuffs and epaulettes only, keep 2 columns gold buttons center.\",\"Trident, left edge rows 0-24: Move shaft inward so hand (rows 14-16) grips it, lengthen 3 prongs to rows 0-5 with gold tips, keep shaft behind arm not in front of torso, remove detached yellow hand block.\",\"Aura, all background tiles: Delete scattered white/light-blue diamond confetti outside a 16px band around trident prongs and boots; redraw as sparse sea-teal spray clusters only at trident head and feet, max 1 teal colour, no checker/pattern fill.\",\"Palette/tile limit: Reduce to 5 colours/frame - navy, gold, peach, ginger-brown, teal (white shirt = teal-light replaced by peach/teal shading) - and max 3 colours per 8x8 tile by removing aura speckles and multi-colour noise from jacket/face tiles; no black outline on black background.\",\"Animation, frame 2 vs 1 and frame 3: Shift frame 2 entire sprite up 1 sprite-pixel (4px at 4x) for idle bob, currently identical; make frame 3 a pure white silhouette flash (all pixels white, silhouette unchanged) instead of current skin-white/beard-orange/light-blue recolour, keep gold trident white too for readability.\"]}",
+    "usage": {
+      "completion_tokens": 1549,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1084
+      },
+      "prompt_tokens": 690,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2239
+    }
+  }
+}

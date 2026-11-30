@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "381bb8ccdc38338206033987dcadb21e3fb0d9a87e12396486fa0f34057df71a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:58Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:1b64039cd8f08912:1031 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love low tide finds\n2. My ring pulls still gleam\n3. I sip tea after mud walks\n4. Empty days still sting me\n5. My battery dies too fast\n6. I hate mud in my boots\n7. I hear it beep again\n8. I walk till tide turns\n9. My coil sweeps slow and low\n10. Do not shove my detector\n11. I heard that, no thanks\n12. Mind my muddy boots please\n13. Clever! I will try that\n14. Neat trick, I learned fast\n15. I may borrow that sweep\n16. lowtide, ringpulls, warmtea, slowwalks\n17. emptypockets, deadbattery, wetboots, coldmud\n18. More quiet tide finds\n19. Losing my lucky coil\n20. Patient muddy jokes about small beeps each day\n21. Tide Finds Joy\n22. Empty Pocket Days",
+    "usage": {
+      "completion_tokens": 2064,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1851
+      },
+      "prompt_tokens": 268,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2332
+    }
+  }
+}

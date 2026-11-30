@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6d8050fd47e5f54e5663d74067a8c2d628b212d014c055611dccb8cba99df3e4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:54Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:5b9e4a288f86ceba:1657 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * Red Funnel commuter.\n2. * They want the 7.45 boat.\n3. * They fear more delays.\n4. * You ask about the 7.45.\n5. * They sigh. Cold coffee.\n6. * Lanyard swings. Late.\n7. * You whack their coffee.\n8. * Lukewarm coffee spills.\n9. * You spare the commuter.\n10. * They hug their thermos.\n11. * The 7.45 says soon.\n12. * Wary eyes. Lanyard up.\n13. * They clutch cold coffee.\n14. * The 7.45 is late again.\n15. * Frightened. Lanyard up.\n16. * They hide behind coffee.\n17. * The ferry feels far.\n18. * Terrified. Lanyard flaps\n19. * They want the next boat.\n20. * The 7.45 can wait.\n21. * You ask. They step back.\n22. * Lukewarm coffee sloshes.\n23. * They mutter of delays.\n24. * You speak. They flinch.\n25. * Thermos is their shield.\n26. * Lanyard swings wild.\n27. * You talk. They shake.\n28. * Cold coffee quivers.\n29. * They eye the gangway.\n30. SHARES WARM SEAT AND SMILE\n31. OFFERS LAST CHIP WITH SIGH\n32. NUDGES LANYARD NOT COFFEE\n33. NUDGES THERMOS TOWARD YOU\n34. STARES AT DELAYED BOARD\n35. SIGHS INTO COLD COFFEE\n36. SHAKES LANYARD IN FURY\n37. SPILLS COFFEE ON DECK\n38. THERMOS SWINGS WILDLY\n39. THE COMMUTER CHECKS THE TIME\n40. wants the 7.45 first\n41. hi friend please save my seat\n42. dear friend thanks for waiting\n43. good morning friend please take cover",
+    "usage": {
+      "completion_tokens": 5323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4882
+      },
+      "prompt_tokens": 451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5774
+    }
+  }
+}

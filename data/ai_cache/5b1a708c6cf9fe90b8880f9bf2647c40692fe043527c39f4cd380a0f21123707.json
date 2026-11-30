@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "5b1a708c6cf9fe90b8880f9bf2647c40692fe043527c39f4cd380a0f21123707",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:17:05Z",
+  "request": {
+    "image_bytes": 12328,
+    "image_sha256": "4194cd61cc9d0d61965ee3f1c19a03dac3c34882d7ae869434bcd5662962d62a",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:7a2ebe14bf79324c:1237 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_title_exhaust.png\",\"technical\":9,\"readability\":8,\"style\":9,\"character\":null,\"rec\":\"Replace perfect white diamond puffs with irregular horizontal exhaust trailing right and a solid teardrop silhouette. Add a single allowed dither pattern in light grey inside the white core for volume while keeping three colours for the sprite.\"},{\"file\":\"spr_title_exhaust_fade1.png\",\"technical\":6,\"readability\":6,\"style\":8,\"character\":null,\"rec\":\"Complete the broken outline on the third sprite and use one consistent dark grey outline for all sizes. Fill the interior with speckled light grey dither instead of flat grey so the plume reads as thinning smoke rather than a cartoon bubble.\"},{\"file\":\"spr_title_exhaust_fade2.png\",\"technical\":6,\"readability\":4,\"style\":7,\"character\":null,\"rec\":\"Remove the hollow outline only stage and give each plume a solid pale grey fill with an irregular lumpy edge. Use the second allowed dither pattern at the lower edge to suggest a dissipating cloud within NES colour limits.\"},{\"file\":\"spr_title_exhaust_fade3.png\",\"technical\":8,\"readability\":7,\"style\":8,\"character\":null,\"rec\":\"Replace solid black blobs with dark grey irregular smoke shapes and reserve black for a 1px outline only. Add sparse dark grey dither speckles around the edge so the shape dissipates like real exhaust instead of a cartoon blob.\"},{\"file\":\"spr_title_exhaust_fade4.png\",\"technical\":8,\"readability\":7,\"style\":8,\"character\":null,\"rec\":\"Make this final step smaller than fade3 with a broken natural silhouette and dark grey dithered fill rather than a larger solid black diamond. Vary each size silhouette so the sequence reads as a grounded dissipating plume.\"}]",
+    "usage": {
+      "completion_tokens": 1372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 986
+      },
+      "prompt_tokens": 608,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1980
+    }
+  }
+}

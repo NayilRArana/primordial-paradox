@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "3bbcaa30076ee958e0035d00d8dd5eaad5f50688843077460c1c28f8ff712bf5",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:14Z",
+  "request": {
+    "image_bytes": 6098,
+    "image_sha256": "57e5d447139d7bf36cd0ddb0cae01373b9aa019d668ac37348343dbc11b7c59c",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:c6975694dc7e3d4a:1376 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"percy_man_1_ow24.png\",\"technical\":4,\"readability\":4,\"style\":5,\"character\":2,\"rec\":\"Add a fuller ginger brown beard in three pixels below the mouth and replace the flat white face with a skin tone plus one shaded side to reduce the masked cartoon look\"},{\"file\":\"percy_man_2_ow24.png\",\"technical\":4,\"readability\":4,\"style\":5,\"character\":2,\"rec\":\"Add two gold rank stripes on the sleeve and a white shirt V at the collar using existing palette colours to ground the Royal Navy uniform\"},{\"file\":\"percy_man_3_ow24.png\",\"technical\":3,\"readability\":3,\"style\":5,\"character\":2,\"rec\":\"Add a held trident as a single vertical grey shaft one pixel from the body with a three prong tip and a teal water aura using only the sparse dither pattern behind the legs\"}]",
+    "usage": {
+      "completion_tokens": 1055,
+      "completion_tokens_details": {
+        "reasoning_tokens": 852
+      },
+      "prompt_tokens": 428,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1483
+    }
+  }
+}

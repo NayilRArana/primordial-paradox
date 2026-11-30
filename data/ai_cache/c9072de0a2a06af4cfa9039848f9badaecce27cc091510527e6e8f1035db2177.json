@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c9072de0a2a06af4cfa9039848f9badaecce27cc091510527e6e8f1035db2177",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:33Z",
+  "request": {
+    "image_bytes": 3524,
+    "image_sha256": "21a8084af3224d4e66bdb808880903344f9be11031501e8a88e7565f8a53f982",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:9727615b9737df64:1188 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_portrait_guard.png\",\"technical\":7,\"readability\":6,\"style\":4,\"character\":6,\"rec\":\"Add a darker skin tone shade along the jaw and under the hat brim and narrow the smile to reduce the flat cartoon read. Replace the solid white chest rectangles with a smaller off white badge panel with a single dark centre pixel using existing palette colours.\"}]",
+    "usage": {
+      "completion_tokens": 894,
+      "completion_tokens_details": {
+        "reasoning_tokens": 805
+      },
+      "prompt_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1308
+    }
+  }
+}

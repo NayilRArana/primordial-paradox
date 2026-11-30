@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "2ca940db7f3ddc822b690e5d528525066793a8865d2a9689d7bb31186e1cecd6",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:38Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:9a99d415e5078614:733 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "[\"\\\"Year two: a paper, yours.\\\"\", \"\\\"Not hope of one. A paper.\\\"\"]",
+    "usage": {
+      "completion_tokens": 1205,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1174
+      },
+      "prompt_tokens": 177,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1382
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "392be0490a20cea0dae6e3b97aa225c5c61da66f8d24007e9d932b98ed6c201c",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:14:27Z",
+  "request": {
+    "image_bytes": 3801,
+    "image_sha256": "7e607c1d197edd470a4f5adfbe2ab09b637bd08050ba017151d3c077f933e7a8",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:120820a578389255:1280 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_pp_portrait_percy.png\",\"technical\":8,\"readability\":5,\"style\":6,\"character\":2,\"rec\":\"Recolour hair and beard to ginger brown and shrink beard to real proportions using one dither pattern over the base tone for texture. Add a navy jacket with a small white shirt wedge at the neck and two rank stripes on the sleeve and move trident into his hand with teal aura pixels around it.\"}]",
+    "usage": {
+      "completion_tokens": 1124,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1022
+      },
+      "prompt_tokens": 442,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1566
+    }
+  }
+}

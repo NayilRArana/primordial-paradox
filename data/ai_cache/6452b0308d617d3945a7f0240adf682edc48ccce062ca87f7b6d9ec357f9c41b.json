@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6452b0308d617d3945a7f0240adf682edc48ccce062ca87f7b6d9ec357f9c41b",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:50e305280018b18b:973 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. Chips smell like home!\n2. I kept my ferry ticket.\n3. Sun on the pier today.\n4. Mention my home loss?\n5. That cup final still hurts.\n6. Please, not the table.\n7. Could you show me ferry?\n8. I hid my blue scarf.\n9. Warm rain smells like home.\n10. That was quite rude.\n11. Mind your manners please.\n12. I mean no real harm.\n13. Clever trick, young friend!\n14. You win this round.\n15. Play up Pompey, quietly.\n16. chips, ferry, sun, gulls\n17. defeat, relegation, rivals, losses\n18. I want the ferry home\n19. I fear missing the ferry\n20. I am a Pompey fan lost in sky\n21. Ferry rides home\n22. Losing to rivals",
+    "usage": {
+      "completion_tokens": 1305,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1115
+      },
+      "prompt_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1559
+    }
+  }
+}

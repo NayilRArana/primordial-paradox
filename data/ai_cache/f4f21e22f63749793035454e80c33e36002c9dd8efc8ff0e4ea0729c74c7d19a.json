@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "f4f21e22f63749793035454e80c33e36002c9dd8efc8ff0e4ea0729c74c7d19a",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:43:12Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:565e9faa10a5a5bb:1031 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love my tea up here\n2. I wave at the gulls daily\n3. I love clear calm mornings\n4. I hate paperwork down there\n5. My tea goes cold too fast\n6. I dislike rusty cable noise\n7. I see three boats drifting\n8. I count clouds by lunch\n9. I watch rain hit the dock\n10. I see you down there, friend\n11. I sip tea and wave back\n12. I stay calm up here still\n13. I see your trick from here\n14. I swing low to watch you\n15. I grin and count your moves\n16. tea, gulls, mornings, clouds\n17. paperwork, rust, cold, deadlines\n18. Warm tea and quiet mornings\n19. Falling cables and cold tea\n20. Calm warm amused slightly sleepy tea loving operator\n21. Warm tea mornings\n22. Paperwork and rust",
+    "usage": {
+      "completion_tokens": 2008,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1802
+      },
+      "prompt_tokens": 266,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2274
+    }
+  }
+}

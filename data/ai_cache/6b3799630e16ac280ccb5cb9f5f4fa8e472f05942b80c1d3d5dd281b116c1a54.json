@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "6b3799630e16ac280ccb5cb9f5f4fa8e472f05942b80c1d3d5dd281b116c1a54",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:35Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:ded4ba43f04848a1:963 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. I love gulls near the pier.\n2. I cheer for chip shops too.\n3. I adore sunny harbour days.\n4. My timetable makes me panic.\n5. I fret long queues badly.\n6. I hate wind wrecking my hat.\n7. I snap pics by salty docks.\n8. I trade postcards at shops.\n9. I wave at boats from piers.\n10. That barb hurts my feelings.\n11. I need a gentler tone now.\n12. I forgive you, be kind.\n13. Your trick makes me giggle.\n14. I spot your clever plan now.\n15. I cheer your witty move.\n16. birds, buns, sea, trees\n17. crowds, queues, wind, rain\n18. proper cup of tea\n19. missing my ship\n20. I chat brightly, laugh, sip, snap, stroll, smile\n21. birds and buns\n22. crowds and wind",
+    "usage": {
+      "completion_tokens": 1531,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1323
+      },
+      "prompt_tokens": 253,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1784
+    }
+  }
+}

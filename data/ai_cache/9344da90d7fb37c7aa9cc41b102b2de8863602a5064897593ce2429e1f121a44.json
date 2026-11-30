@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "9344da90d7fb37c7aa9cc41b102b2de8863602a5064897593ce2429e1f121a44",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:40Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:a8e8e2f258fcbd03:1035 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. I love my warm sausage roll\n2. I count pastries daily\n3. I love queue talk and gravy\n4. Sold out rolls hurt my soul\n5. Cold rolls make me sad\n6. Queue jumpers ruin my day\n7. Rain means I queue inside\n8. I know stock by heart\n9. I note vegan rolls exist\n10. I will share my crumb peace\n11. Rude gets no gravy from me\n12. I queue calmly, please do\n13. I saw that shortcut, friend\n14. My queue saw that trick\n15. I blinked and missed that\n16. sausage, pastry, queue, gravy\n17. soldout, cold, rain, cutters\n18. Warm roll, short queue, sunshine\n19. Empty shelf and cold rolls\n20. Warm jokes, pastry chat, queue tales daily always\n21. Warm sausage rolls\n22. Sold out rolls",
+    "usage": {
+      "completion_tokens": 2175,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1967
+      },
+      "prompt_tokens": 266,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2441
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "b9bd5dc9189a2a1609b97ab33e19dea83a54e7d889c2965b73b3c0d8de003df5",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:41:51Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:2b7e727ffc515c94:1513 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "minimal"
+  },
+  "response": {
+    "text": "1. * Walker in a raincoat.\n2. * Wants a calm stroll.\n3. * Fears muddy puddles.\n4. * You ask about the dog.\n5. * You mention warm chips.\n6. * You praise the Staffie.\n7. * You win. Treats drop.\n8. * The gull retreats, calm.\n9. * You step back and smile.\n10. * The walker nods, happy.\n11. * The dog wags and wags.\n12. * Walker steps back, wary.\n13. * The Staffie stays close.\n14. * Eyes watch you now.\n15. * Walker holds lead tight.\n16. * The dog hides by legs.\n17. * Voice shakes a bit.\n18. * Walker backs to gate.\n19. * Wants to leave now.\n20. * Dog barks, then quiets.\n21. * You speak very softly.\n22. * You keep hands low.\n23. * Walker gives a nod.\n24. * You say sorry, friend.\n25. * Walker sighs in relief.\n26. * Dog licks your shoe.\n27. * You say you will go.\n28. * Walker hurries away.\n29. * The dog skips beside.\n30. WAG. SWEET BARK.\n31. TREATS SHARED. YUM.\n32. NUDGE. MORE PLEASE.\n33. NUDGE. GENTLE HEAD.\n34. FLAT STARE. DEADPAN.\n35. NO COMMENT. BLINK.\n36. GRR. VERY CROSS.\n37. SNARL. STAND BACK.\n38. GULL DIVES IN ARCS\n39. THE GULL TILTS ITS HEAD\n40. still wants warm chips\n41. hello friend please share chips\n42. good dog friend thanks for treats\n43. hello friend please take care",
+    "usage": {
+      "completion_tokens": 2579,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2181
+      },
+      "prompt_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2994
+    }
+  }
+}

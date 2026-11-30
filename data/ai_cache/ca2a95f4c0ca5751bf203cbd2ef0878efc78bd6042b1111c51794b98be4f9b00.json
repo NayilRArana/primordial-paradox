@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "ca2a95f4c0ca5751bf203cbd2ef0878efc78bd6042b1111c51794b98be4f9b00",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:16:57Z",
+  "request": {
+    "image_bytes": 14174,
+    "image_sha256": "d1b0a333c60990877d61e856f0af0de1a14fa54ff60692fcdcc46c76e0a379ec",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:51648e5076593a58:1227 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"spr_title_cloud.png\",\"technical\":7,\"readability\":8,\"style\":7,\"character\":null,\"rec\":\"Replace flat white fill and uniform scalloped base with an asymmetrical cumulus mass, using a 1px dark outline only on the lower edge and a light grey dither pattern in shadow pockets. Vary bump sizes and avoid perfect symmetry to suggest real cloud volume within 4 colours.\"},{\"file\":\"spr_title_cloud_fade1.png\",\"technical\":5,\"readability\":6,\"style\":5,\"character\":null,\"rec\":\"Remove the hard teal band that reads as water or a cartoony layer, and instead step from white to light grey using only the allowed dither pattern. Keep the full cloud outline in the fade so shape remains grounded rather than flat striped.\"},{\"file\":\"spr_title_cloud_fade2.png\",\"technical\":4,\"readability\":3,\"style\":4,\"character\":null,\"rec\":\"The sprite collapses to a thin teal strip and loses all form at game resolution. Retain outline and bottom shadow pixels longer through the fade and add sparse light grey dither pixels on the upper mass before darkening.\"},{\"file\":\"spr_title_cloud_fade3.png\",\"technical\":6,\"readability\":5,\"style\":5,\"character\":null,\"rec\":\"Solid black fill reads as a bat or ink blob with no cloud texture. Preserve a few internal light grey dither pixels for volume and soften the top silhouette with irregular small bumps instead of a smooth dome.\"},{\"file\":\"spr_title_cloud_fade4.png\",\"technical\":6,\"readability\":4,\"style\":4,\"character\":null,\"rec\":\"Near total black with a single drip looks like a cartoon shadow rather than a fading cloud. Add subtle grey dither highlights under the rim and remove the single drip artifact, keeping irregular 1px edge breakup for a realistic dissolving effect.\"}]",
+    "usage": {
+      "completion_tokens": 1222,
+      "completion_tokens_details": {
+        "reasoning_tokens": 824
+      },
+      "prompt_tokens": 645,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1867
+    }
+  }
+}

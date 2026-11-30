@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "416e672a8cf0281c32baaf4781dbd42a72304c0efdefa62b4f19573074624a63",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:59Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:dfffdb1e02f4791c:1686 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A WI lady holds her tin.\n2. * She wants fair tea chat.\n3. * Dreads a dropped sponge.\n4. * Jam first or cream?\n5. * She sips, eyes sponge.\n6. * You praise her Victoria.\n7. * You whack her cake tin.\n8. * Cake tin rings loudly.\n9. * You spare the WI lady.\n10. * She shares one bun.\n11. * She calls you dear.\n12. * She steps back, wary.\n13. * Tin guards her still.\n14. * Sponge hides under lid.\n15. * She clutches tin.\n16. * Voice shakes like jelly.\n17. * She eyes the door.\n18. * She backs to exit, fast.\n19. * Tin raised as shield.\n20. * She plans escape now.\n21. * You ask about jam first.\n22. * She answers, guarded.\n23. * Tin stays between you.\n24. * You speak soft and slow.\n25. * She nods, eyes the cake.\n26. * She whispers, jam first.\n27. * You whisper, no fear.\n28. * She squeaks, cream first\n29. * She edges to the door.\n30. DEAR, HAVE SOME SPONGE\n31. YOU MIND YOUR MANNERS\n32. JAM FIRST, DEAR, PLEASE\n33. CUP OF TEA FOR YOU\n34. NO, NOT ANOTHER CRUMB\n35. STEADY ON, MY DEAR\n36. HANDS OFF MY TIN\n37. THAT SPONGE WAS PERFECT\n38. SPONGE RAISED TO STRIKE\n39. THE WI LADY GUARDS CAKE\n40. wants one more bun\n41. hello friend please share sponge\n42. dear friend thanks for tea\n43. friend please save me a bun",
+    "usage": {
+      "completion_tokens": 4773,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4373
+      },
+      "prompt_tokens": 448,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5221
+    }
+  }
+}

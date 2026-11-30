@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "1037f3b6242c463d863da4a31abed4976aef8c4f154c9436289fed31eca1e0da",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:50:09Z",
+  "request": {
+    "image_bytes": 65912,
+    "image_sha256": "9de06a7a4dcf84681df84b9463118e85e06218253bc03cd986aeb2553a0359ab",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:1d3687b618ebadd7:738 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":3,\"realism_not_cartoony\":2,\"readability\":4,\"style_match\":2},\"fixes\":[\"Head/cap top-right: shrink cap by 1 row, recolour cap royal-blue to dark-teal jacket colour, add 1px gold badge centre-front and a 2px skin eye-band below brim; keep orange beard only below mouth, not covering eye area.\",\"Face rows 7-11: move skin patch down/left, add 1px dark-teal eyes, remove orange block left of face and royal-blue pixels inside beard so beard reads as ginger-brown chin/jaw border.\",\"Trident left edge: make all 3 prongs equal-height gold and shaft a continuous 1px gold column; delete royal-blue crossbar/shaft segments and alternating gold/blue bands in rows 12-35.\",\"Chest centre torso: delete royal-blue C/blob and stray blue pixels, insert 2px-wide skin-shirt column with 1px orange tie down centre, bordered by dark-teal jacket; add 2 horizontal gold rank stripes only on right sleeve (image right) at rows 20-21.\",\"Legs/bottom rows 32-40: extend truncated left leg to a foot level with right leg, separate legs with 2px black gap to bottom, recolour bottom-centre royal-blue tip to dark-teal trouser/boot colour, and remove oversized block boot.\"]}",
+    "usage": {
+      "completion_tokens": 1004,
+      "completion_tokens_details": {
+        "reasoning_tokens": 701
+      },
+      "prompt_tokens": 4289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5293
+    }
+  }
+}

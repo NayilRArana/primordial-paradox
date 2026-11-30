@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "c3fa9bea0498f46848da6c4cf5ca0443d5d8144982bbc56175f400e7fd2c7401",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-28T20:15:30Z",
+  "request": {
+    "image_bytes": 11484,
+    "image_sha256": "4e335002b89db59b61177ee6177082fc79662077b1b99ca06e758f38e8dd91cb",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:564cc43dc4993e5a:1163 chars>"
+  },
+  "response": {
+    "text": "[{\"file\":\"navy_sailor.png\",\"technical\":8,\"readability\":4,\"style\":6,\"character\":3,\"rec\":\"Remove boxy segmented armour panels and replace chest blue rectangle with a jersey with a folded blue neckerchief and a front sailor flap shape. Reduce head width and move visor shadow lower so face reads as skin and shadow rather than a robot helmet.\"},{\"file\":\"navy_sailor_big.png\",\"technical\":8,\"readability\":9,\"style\":7,\"character\":7,\"rec\":\"Shrink head by about one third and lengthen torso and legs to break chibi proportions. Add small dithered shading under chin and on cap underside using existing palette to ground the face without new colours.\"},{\"file\":\"petty_officer.png\",\"technical\":8,\"readability\":4,\"style\":6,\"character\":3,\"rec\":\"Differentiate rank with cap band and sleeve chevrons in solid palette colours instead of full blue panels on limbs. Remove boot armour blocks and use simple black trouser legs with shoe shading so silhouette reads as modern uniform not armour.\"}]",
+    "usage": {
+      "completion_tokens": 1175,
+      "completion_tokens_details": {
+        "reasoning_tokens": 937
+      },
+      "prompt_tokens": 653,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1828
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backend": "meta",
+  "key": "e54814a97ef854bc3877f6aeb8c8afb158c37a13738efc9a027226ec42b7e3aa",
+  "kind": "vision",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-29T08:50:15Z",
+  "request": {
+    "image_bytes": 50217,
+    "image_sha256": "803db7aaebac2a29b36b8fc7bc5fead4fa88317b5b436254d31079332618d265",
+    "model": "muse-ember-1.0",
+    "prompt": "<sha256:eb7162e041d2f206:698 chars>"
+  },
+  "response": {
+    "text": "{\"scores\":{\"likeness\":3,\"realism_not_cartoony\":1,\"readability\":5,\"style_match\":2},\"fixes\":[\"Rows 0-7 cap: replace flat bright-blue cap with dark navy peaked cap, add black brim extending 3px left/right at row 6-7 and 2x2 gold badge centered rows 3-4; current cap reads as beanie, not naval peaked cap.\",\"Rows 7-15 head/face: reduce head height by 4px and taper blocky beard (cols center 6px wide) to 3px chin point at row 14 with ginger-brown shading, add skin-tone nose/eye pixels; current oversized square head and solid brown beard block dominate silhouette and read chibi.\",\"Rows 13-26 torso: recolour bright royal blue to dark navy jacket, carve white shirt V at center cols rows 14-17 with 1-2px dark tie below it, add 2px gold buttons down centre and gold sleeve stripes rows 20-22; currently no tie, buttons, or rank detail and colour mismatches reference.\",\"Rows 26-40 legs/feet: lengthen legs by 6-8px and widen thighs/torso for stocky build, replace brown/red outline with navy/dark shading and add black shoes rows 38-40; current short, thin legs plus brown outline break realistic anatomy and no-black-outline rule.\",\"Trident, right side cols rows 0-28: recolour flat yellow to 3-tone gold, narrow shaft to 2px with highlight column, add 3 distinct prongs rows 0-6, and join shaft to right hand rows 18-24 in every frame; currently floating simplified pitchfork detached from hand and identical in all walk frames.\"]}",
+    "usage": {
+      "completion_tokens": 1154,
+      "completion_tokens_details": {
+        "reasoning_tokens": 771
+      },
+      "prompt_tokens": 655,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1809
+    }
+  }
+}

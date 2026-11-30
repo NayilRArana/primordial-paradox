@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "4fe4b2ba44e0252192df53c66a47eb9cee38f6b5e3c01613f4a291aef42d1ca4",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-11-30T11:42:34Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:d4d347b89d57c504:1691 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "text": "1. * A lost away fan blinks.\n2. * He seeks the ferry home.\n3. * He fears missed sailing.\n4. * You offer dock help.\n5. * He hides his blue scarf.\n6. * He sighs play up Pompey.\n7. * His chips land seaward.\n8. * Scarf flaps like flag.\n9. * You spare the stray fan.\n10. * He shares one chip.\n11. * Ferry talk lifts him.\n12. * He steps back warily.\n13. * He clutches his scarf.\n14. * He eyes the ferry gate.\n15. * He trembles by gulls.\n16. * His scarf ducks down.\n17. * He points to ferry boat.\n18. * He wants the ferry now.\n19. * His knees wobble badly.\n20. * He hugs the lost scarf.\n21. * He asks the ferry way.\n22. * You note polite rivalry.\n23. * He nods but stays wary.\n24. * He whispers soft Pompey.\n25. * You point to ferry.\n26. * He hides scarf again.\n27. * He begs for ferry help.\n28. * You wave toward dock.\n29. * He scurries ferryward.\n30. HE OFFERS YOU HIS CHIPS\n31. HE WHISPERS PLAY UP POMPEY\n32. HE HIDES SCARF FOR FUN\n33. PLEASE POINT TO FERRY\n34. HE ASKS ABOUT THE FERRY\n35. SCARF STAYS MOSTLY HIDDEN\n36. HANDS OFF MY CHIPS\n37. THAT WAS MY LAST CHIP\n38. GULLS DIVE FOR CHIPS\n39. THE FERRY BELLS BECKON HIM\n40. wants one more bun\n41. hello friend please share chips\n42. thanks friend please show ferry\n43. hello friend thanks for scarf talk",
+    "usage": {
+      "completion_tokens": 3847,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3433
+      },
+      "prompt_tokens": 454,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4301
+    }
+  }
+}
