@@ -849,6 +849,24 @@
         "THAT WAS UNWISE.",
         "FILE UPDATED. OBVIOUSLY."
       ]
+    },
+    "morgan_phase2": {
+      "warm": [
+        "THANK YOU. THAT HELPS.",
+        "I'M TRYING. REALLY."
+      ],
+      "nudge": [
+        "GO ON. I'M LISTENING.",
+        "STEADY. THAT'S BETTER."
+      ],
+      "flat": [
+        "I CAN'T LISTEN. THE STORM.",
+        "I HAVE MY ORDERS."
+      ],
+      "angry": [
+        "STAND BACK. NOW.",
+        "DON'T PROVOKE ME."
+      ]
     }
   },
   "waiting": {
@@ -891,7 +909,8 @@
     "police_dog_unit": "THE DOG GOES OVERMAD",
     "police_armed": "OFFICER STUDIES YOUR CHIPS",
     "police_riot": "THE SPOTLIGHT LOSES INTEREST",
-    "police_inspector": "THE DI SIGHS AT YOU"
+    "police_inspector": "THE DI SIGHS AT YOU",
+    "morgan_phase2": "MORGAN FILES YOUR WORDS"
   },
   "suggestions": {
     "navy_sailor": [
@@ -1093,6 +1112,11 @@
       "hello friend please tea and biscuits",
       "thanks friend glad to biscuits and rain",
       "kind friend please rain and quiet"
+    ],
+    "morgan_phase2": [
+      "hello friend please sign the form",
+      "thanks friend glad to teach a lad",
+      "please help friend i have the paper"
     ]
   },
   "strings": {

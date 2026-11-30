@@ -1726,7 +1726,7 @@
       "lines": [
         "* You share a biscuit.",
         "* It leaves you a crumb.",
-        "* It scurries off happy."
+        "* It trots off smug."
       ]
     },
     {
@@ -1814,7 +1814,7 @@
       "lines": [
         "* You try to untie it.",
         "* It pulls tighter.",
-        "* You step back, for now."
+        "* You let it win this round."
       ]
     },
     {
@@ -2283,7 +2283,7 @@
       "lines": [
         "* A gull clutches the rail.",
         "* It is looking at the sky.",
-        "* It forgot the chips."
+        "* It forgot your chips."
       ]
     },
     {
@@ -2692,8 +2692,8 @@
       "id": "ped_soton_student_win_kill",
       "speaker": "narrator",
       "lines": [
-        "* Your tap was too hard.",
-        "* Tote spills posh pens."
+        "* His funding ends here.",
+        "* Oat latte goes cold."
       ]
     },
     {
@@ -2772,9 +2772,9 @@
       "id": "talk_ped_solent_student",
       "speaker": "narrator",
       "lines": [
-        "* Student loves meal deal",
-        "* Often jokes about Soton",
-        "* Union is better, honest"
+        "* Student has never met you",
+        "* Asks about your rent",
+        "* Rates Greggs ten"
       ]
     },
     {
@@ -2825,9 +2825,9 @@
       "id": "talk_ped_solent_student__k2",
       "speaker": "narrator",
       "lines": [
-        "* Whispers please no lunch",
-        "* Clutches deal proudly",
-        "* Still rates union higher"
+        "* He laughs too loud",
+        "* Drops his meal deal",
+        "* Eyes the door still"
       ]
     },
     {
@@ -3040,7 +3040,7 @@
       "speaker": "narrator",
       "lines": [
         "* You ask about the tiles.",
-        "* He says is no problem.",
+        "* He says no problem.",
         "* He offers tea. Still hot."
       ]
     },
@@ -3103,7 +3103,7 @@
       "lines": [
         "* He packs tea. Fast.",
         "* He wants his van now.",
-        "* His tiles beg you leave."
+        "* Tiles beg you to leave."
       ]
     },
     {
@@ -3280,7 +3280,7 @@
       "speaker": "narrator",
       "lines": [
         "* Terrified he scans gates",
-        "* He grips scarf to run",
+        "* He grips his scarf.",
         "* He whispers of leaving"
       ]
     },
@@ -3537,7 +3537,7 @@
       "id": "talk_ped_greggs__k2",
       "speaker": "narrator",
       "lines": [
-        "* He talks, lips flaky.",
+        "* Flakes stick to his lips.",
         "* He offers crumbs only.",
         "* He begs eat elsewhere."
       ]
@@ -3679,9 +3679,9 @@
       "id": "ped_gull_thief_win_spare",
       "speaker": "narrator",
       "lines": [
-        "* You spare a crisp fry.",
-        "* He snatches it midair.",
-        "* The quay becomes a cafe."
+        "* You toss him a fry.",
+        "* He nods politely.",
+        "* Then steals the rest."
       ]
     },
     {
@@ -3733,9 +3733,9 @@
       "id": "talk_ped_gull_thief__k3",
       "speaker": "narrator",
       "lines": [
-        "* You call out crumbs.",
-        "* He packs to fly away.",
-        "* He waves one grey wing."
+        "* You raise one hand.",
+        "* He drops his stolen fry.",
+        "* No one on the quay speaks."
       ]
     },
     {
@@ -3938,8 +3938,8 @@
       "id": "ped_ferry_win_kill",
       "speaker": "narrator",
       "lines": [
-        "* You whack their coffee.",
-        "* Lukewarm coffee spills."
+        "* The 7.45 leaves.",
+        "* Without them."
       ]
     },
     {
@@ -3975,7 +3975,7 @@
       "lines": [
         "* Frightened. Lanyard up.",
         "* They hide behind coffee.",
-        "* The ferry feels far."
+        "* Ferry seems miles away."
       ]
     },
     {
@@ -4231,9 +4231,9 @@
       "id": "talk_ped_busker__k1",
       "speaker": "narrator",
       "lines": [
-        "* You talk, guitar squeaks",
-        "* He answers in song two",
-        "* Cape stays between you"
+        "* He flinched at your voice",
+        "* Word reached the precinct",
+        "* He strums soft and low"
       ]
     },
     {
@@ -4338,9 +4338,9 @@
       "id": "talk_ped_dog_walker__k2",
       "speaker": "narrator",
       "lines": [
-        "* He hugs bags very tight.",
-        "* Staffie whimpers softly.",
-        "* He offers crumbs only."
+        "* He jokes about weather.",
+        "* He checks his pockets.",
+        "* He talks to the Staffie."
       ]
     },
     {
@@ -4491,16 +4491,16 @@
       "lines": [
         "* They eye your fists.",
         "* Lycra stays ready to bolt.",
-        "* Bell stays silent this"
+        "* Bell stays silent here."
       ]
     },
     {
       "id": "talk_ped_cyclist__k1",
       "speaker": "narrator",
       "lines": [
-        "* You ask about lycra rips.",
-        "* They guard the fresh seam.",
-        "* One eye stays on exit."
+        "* You ask for directions.",
+        "* They frown at your fists.",
+        "* Strava will have to wait."
       ]
     },
     {
@@ -4525,7 +4525,7 @@
       "id": "battle_intro_ped_cyclist__k3",
       "speaker": "narrator",
       "lines": [
-        "* They back toward",
+        "* They back down the lane.",
         "* Hands shake on bars.",
         "* They want the lane to end."
       ]
@@ -4632,9 +4632,9 @@
       "id": "quay_bloke_idle",
       "speaker": "narrator",
       "lines": [
-        "* Psst. Nice coat, eh?",
-        "* Rain again, innit?",
-        "* Chips smell lovely"
+        "* Psst. Seagull approved.",
+        "* Tastes like chips. Almost.",
+        "* Buy one, get one shrugged."
       ]
     },
     {
@@ -4692,9 +4692,9 @@
       "id": "talk_police_pcso__k1",
       "speaker": "narrator",
       "lines": [
-        "* The PCSO watches your hand",
-        "* \"Slowly, sir.\"",
-        "* It stays civil."
+        "* He keeps his distance.",
+        "* \"I heard shouting, sir.\"",
+        "* \"Mind your step, please.\""
       ]
     },
     {
@@ -4728,9 +4728,9 @@
       "id": "talk_police_pcso__k3",
       "speaker": "narrator",
       "lines": [
-        "* The PCSO has stopped talki",
-        "* The cordon is closing.",
-        "* Nobody is surprised."
+        "* He mouths help, quietly.",
+        "* His radio stays silent.",
+        "* The gulls stop calling."
       ]
     },
     {
@@ -4781,9 +4781,9 @@
       "id": "talk_police_constable__k1",
       "speaker": "narrator",
       "lines": [
-        "* The Constable watches your",
-        "* \"Slowly, sir.\"",
-        "* It stays civil."
+        "* \"Easy now, sir.\"",
+        "* His hand moves low.",
+        "* His notebook stays shut."
       ]
     },
     {
@@ -4799,9 +4799,9 @@
       "id": "talk_police_constable__k2",
       "speaker": "narrator",
       "lines": [
-        "* The Constable does not bli",
-        "* The radio hisses numbers.",
-        "* Your file grows."
+        "* He keeps his eyes low.",
+        "* He whistles in a tune.",
+        "* He misses every note."
       ]
     },
     {
@@ -4817,9 +4817,9 @@
       "id": "talk_police_constable__k3",
       "speaker": "narrator",
       "lines": [
-        "* The Constable has stopped ",
-        "* The cordon is closing.",
-        "* Nobody is surprised."
+        "* He backs to the kerb.",
+        "* His radio stays silent.",
+        "* The shops have shut."
       ]
     },
     {
@@ -4837,7 +4837,7 @@
       "lines": [
         "* You mutter about leads.",
         "* The dog yanks, thrilled.",
-        "* He says, stay behind."
+        "* He says, \"Stay behind.\""
       ]
     },
     {
@@ -4870,9 +4870,9 @@
       "id": "talk_police_dog_unit__k1",
       "speaker": "narrator",
       "lines": [
-        "* The handler watches your h",
-        "* \"Slowly, sir.\"",
-        "* It stays civil."
+        "* Handler steps back.",
+        "* \"Hands visible, mate.\"",
+        "* Dog growls, low."
       ]
     },
     {
@@ -4888,9 +4888,9 @@
       "id": "talk_police_dog_unit__k2",
       "speaker": "narrator",
       "lines": [
-        "* The handler does not blink",
-        "* The radio hisses numbers.",
-        "* Your file grows."
+        "* Handler whistles too loud.",
+        "* Dog presses to his leg.",
+        "* Both pretend not to shake."
       ]
     },
     {
@@ -4906,9 +4906,9 @@
       "id": "talk_police_dog_unit__k3",
       "speaker": "narrator",
       "lines": [
-        "* The handler has stopped ta",
-        "* The cordon is closing.",
-        "* Nobody is surprised."
+        "* Handler walks back slow",
+        "* His hand shakes on lead.",
+        "* The dog does not bark"
       ]
     },
     {
@@ -4926,24 +4926,24 @@
       "lines": [
         "* You ask about the laser.",
         "* He logs it. No comment.",
-        "* He says stay where you"
+        "* \"Stay where you are.\""
       ]
     },
     {
       "id": "police_armed_win_kill",
       "speaker": "narrator",
       "lines": [
-        "* You tap his visor. It",
-        "* Laser wobbles. Still grim."
+        "* The red dot is gone.",
+        "* Tea break was cancelled."
       ]
     },
     {
       "id": "police_armed_win_spare",
       "speaker": "narrator",
       "lines": [
-        "* You lower your hands. He",
-        "* The radio crackles.",
-        "* It stays procedural."
+        "* Hands down. He nods once.",
+        "* Log notes calm civilian.",
+        "* Nobody claps. Good."
       ]
     },
     {
@@ -4959,9 +4959,9 @@
       "id": "talk_police_armed__k1",
       "speaker": "narrator",
       "lines": [
-        "* The officer watches your h",
-        "* \"Slowly, sir.\"",
-        "* It stays civil."
+        "* Heard about the lad",
+        "* He stays two steps back",
+        "* Says keep calm sir"
       ]
     },
     {
@@ -4977,9 +4977,9 @@
       "id": "talk_police_armed__k2",
       "speaker": "narrator",
       "lines": [
-        "* The officer does not blink",
-        "* The radio hisses numbers.",
-        "* Your file grows."
+        "* He clears his throat.",
+        "* Twice. Then once more.",
+        "* He grips the strap."
       ]
     },
     {
@@ -4995,9 +4995,9 @@
       "id": "talk_police_armed__k3",
       "speaker": "narrator",
       "lines": [
-        "* The officer has stopped ta",
-        "* The cordon is closing.",
-        "* Nobody is surprised."
+        "* He grips the rifle tight.",
+        "* He will not look at you.",
+        "* He edges to the cordon."
       ]
     },
     {
@@ -5048,9 +5048,9 @@
       "id": "talk_police_riot__k1",
       "speaker": "narrator",
       "lines": [
-        "* The shield line watches yo",
-        "* \"Slowly, sir.\"",
-        "* It stays civil."
+        "* He taps his shield.",
+        "* \"Do not test us.\"",
+        "* The town rang already."
       ]
     },
     {
@@ -5066,9 +5066,9 @@
       "id": "talk_police_riot__k2",
       "speaker": "narrator",
       "lines": [
-        "* The shield line does not b",
-        "* The radio hisses numbers.",
-        "* Your file grows."
+        "* He counts to ten, twice.",
+        "* He asks about parking.",
+        "* His voice goes high."
       ]
     },
     {
@@ -5084,9 +5084,9 @@
       "id": "talk_police_riot__k3",
       "speaker": "narrator",
       "lines": [
-        "* The shield line has stoppe",
-        "* The cordon is closing.",
-        "* Nobody is surprised."
+        "* He edges sideways fast.",
+        "* The cordon parts for you.",
+        "* Shops shut their blinds."
       ]
     },
     {
@@ -5112,7 +5112,7 @@
       "speaker": "narrator",
       "lines": [
         "* You thump him. He wobbles.",
-        "* Mac flaps. Tea spills"
+        "* Mac flaps. Tea spills."
       ]
     },
     {
@@ -5137,9 +5137,9 @@
       "id": "talk_police_inspector__k1",
       "speaker": "narrator",
       "lines": [
-        "* The Inspector watches your",
-        "* \"Slowly, sir.\"",
-        "* It stays civil."
+        "* He saw the CCTV still.",
+        "* \"You again, was it?\"",
+        "* He taps his pen."
       ]
     },
     {
@@ -5155,9 +5155,9 @@
       "id": "talk_police_inspector__k2",
       "speaker": "narrator",
       "lines": [
-        "* The Inspector does not bli",
-        "* The radio hisses numbers.",
-        "* Your file grows."
+        "* He adjusts his mac again",
+        "* Shoulders climb to ears",
+        "* He laughs short and thin"
       ]
     },
     {
@@ -5173,9 +5173,9 @@
       "id": "talk_police_inspector__k3",
       "speaker": "narrator",
       "lines": [
-        "* The Inspector has stopped ",
-        "* The cordon is closing.",
-        "* Nobody is surprised."
+        "* You speak. He flinches.",
+        "* His hand finds a wall.",
+        "* Southampton goes quiet."
       ]
     },
     {
@@ -5231,6 +5231,26 @@
         "* \"Let us close this.\"",
         "* The file is open."
       ]
+    },
+    {
+      "id": "talk_morgan_phase2",
+      "speaker": "guard",
+      "lines": [
+        "* \"FORM MN-9. AGAIN.\"",
+        "* \"SIGN HERE. AND HERE.\"",
+        "* \"THE BLADES ARE EVIDENCE.\""
+      ],
+      "portrait": "morgan"
+    },
+    {
+      "id": "morgan_phase2_line",
+      "speaker": "guard",
+      "lines": [
+        "* Cutlasses leave the rack.",
+        "* \"INSPECTION IS ONGOING.\"",
+        "* The paperwork bleeds."
+      ],
+      "portrait": "morgan"
     }
   ]
 }

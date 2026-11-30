@@ -755,7 +755,7 @@
         "fallback_pool": [
           "I have two hours ashore now.",
           "My lanyard swings as I walk.",
-          "Queen Mary looms past my hat"
+          "A liner looms past my hat"
         ],
         "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
       }

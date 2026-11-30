@@ -2176,7 +2176,7 @@
         "neutral": [
           "I have two hours ashore now.",
           "My lanyard swings as I walk.",
-          "Queen Mary looms past my hat"
+          "A liner looms past my hat"
         ],
         "rude": [
           "Rude? I will sip tea anyway.",
@@ -3973,6 +3973,104 @@
           "I noticed that little trick",
           "I am mildly impressed, sadly",
           "I saw that. I say nothing"
+        ]
+      }
+    },
+    {
+      "id": "morgan_phase2",
+      "enemy": "morgan",
+      "phase": "morgan_phase2",
+      "version": 1,
+      "voice": "Possessed and clipped: bureaucracy as a weapon, short commands, flat and faintly bored.",
+      "wants": [
+        "a deck that passes inspection",
+        "the paperwork to be correct the first time"
+      ],
+      "fears": [
+        "the captain walking past during an inspection",
+        "an untidy ledger"
+      ],
+      "weak_topics": [
+        {
+          "topic": "the paperwork",
+          "keywords": [
+            "form",
+            "paper",
+            "ledger",
+            "sign",
+            "stamp"
+          ],
+          "examples": [
+            "May I see the form"
+          ]
+        },
+        {
+          "topic": "the young crew",
+          "keywords": [
+            "lad",
+            "kid",
+            "training",
+            "recruit",
+            "teach"
+          ],
+          "examples": [
+            "They are still learning"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "rank and respect",
+          "keywords": [
+            "sir",
+            "rank",
+            "salute",
+            "officer",
+            "respect"
+          ],
+          "examples": [
+            "Show some respect"
+          ]
+        },
+        {
+          "topic": "shirking",
+          "keywords": [
+            "skip",
+            "lazy",
+            "later",
+            "tomorrow",
+            "slack"
+          ],
+          "examples": [
+            "We will do it tomorrow"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "Form first. Then we talk.",
+          "The ledger balances. Small miracle.",
+          "You sign here. Neatly."
+        ],
+        "strong": [
+          "Do not salute me. Do it right.",
+          "Tidy habits. Tidy ship.",
+          "You will not skip this."
+        ],
+        "neutral": [
+          "Name and rating.",
+          "State your business.",
+          "I have a column for you."
+        ],
+        "rude": [
+          "Mind your tone on my deck.",
+          "That goes in the report.",
+          "You are making this worse."
+        ],
+        "cheat": [
+          "Words are not a signature.",
+          "Clever does not fill a form.",
+          "The column stays empty."
         ]
       }
     }
