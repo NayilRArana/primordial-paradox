@@ -1,49 +1,131 @@
 # Primordial Paradox
 
-You play a retro role playing game in the style of the 8-bit NES, an old Nintendo console.
+A retro NES style role playing game about reincarnated Greek gods on Southampton's Town Quay, where you win fights by talking as well as by hitting. GameMaker project, Python tooling, and a pipeline that uses Meta's Muse models for writing, vision critique and concept art.
 
-* You meet Greek gods reincarnated in modern England.
-* You win fights by talking as well as by hitting.
+This is the main repository. A second, review focused repository holds only the Meta Global AI Developer Hackathon work (github.com/NayilRArana/primordial-paradox-ember).
+
+## Meta Global AI Developer Hackathon 2026
+
+The project is an entry to the Meta Global AI Developer Hackathon 2026. The Muse Ember part of that work started on 2026-11-28 (a 10 USD credit, as stated by the project owner; the amount is not recorded in this repo). Earlier Muse Ember edits made on 2026-11-25 and 2026-11-26 (balance, TALK and dialogue changes, backup files named `.bak-20261125-ember` and `.bak-20261126-ember2`) are part of the baseline commit and are described in `knowledge/ember_sweep_2026-11-25/CHANGES.md`. Work from 2026-11-28 onward is in the commits after the baseline, one per lane. Node routing is in `knowledge/NODE-ROUTING-2026-11-30.md`.
 
 ## The game
 
-A hurricane batters Southampton's Town Quay. Percy, the reincarnation of Poseidon, is possessed and causes it. Captain Morgan is possessed and causes it too.
+Primordial Paradox is a retro role playing game in the style of the 8-bit NES, built in GameMaker (LTS2026 runtime) at 256 by 240 pixels. Greek gods are reincarnated in modern England. A hurricane batters Southampton's Town Quay; Percy (Poseidon reborn) and Captain Morgan are possessed and are causing it. Zander (Zeus), Konrad (Kronos) and Hadrian (Hades) have to stop them. The opening is set in "SOUTHAMPTON, ENGLAND. OCTOBER 2027." (`data/intro_text.json`) and the project starts on the map `ship_small` (`data/project.json`).
 
-Zander (Zeus), Konrad (Kronos) and Hadrian (Hades) must stop them so they return to their usual selves.
+A fight is a bullet-hell dodge plus a conversation. The battle menu has five commands (`game/scripts/pp_battle_commands/pp_battle_commands.gml`): FIGHT, POWER, TALK, SPARE and ITEM. You end a fight in one of two ways:
 
-You can stop an enemy in two ways:
+* TALK to the enemy and answer well to fill its MERCY meter (a measure of forgiveness), then SPARE it.
+* Take its HP to zero. It is then recorded as a kill, and kills change the rest of the game (see "Game systems").
 
-* Talk to an enemy and answer well to fill its MERCY meter, which measures forgiveness, then choose SPARE, which lets it live.
-* Take its HP to zero. Then it disintegr
+Controls (from the project's earlier README, `README-PROJECT.md` in the ember repo): arrow keys move, Z confirms, X cancels, Enter starts and sends in the TALK box, hold X to skip the credits. The intro crawl can be read three times faster by holding Z (noted in `arananet/manager/STATE.md` of the author's workspace, not re-checked in code here).
 
-## Play it
+Python is tooling only: data gates, art and music pipelines, the test suite and the build scripts. The game itself is GML plus JSON data in `data/`, mirrored into the game's datafiles folder by `tools/sync_data.py`.
 
-Download the hackathon repository at https://github.com/NayilRArana/primordial-paradox-hackathon, which holds the project files.
+## Game systems
 
-Open the `play` folder. Double-click `PrimordialParadox.exe` (Windows, nothing to install).
+Each item below names the file that holds it and the test that pins it. "Built" means it is in the source; the author's notes record which of these have been compiled into a build and which have only been tested headlessly (see "Known failing tests and unverified areas").
 
-Controls:
+* **Battle commands and TALK mercy.** FIGHT, POWER, TALK, SPARE, ITEM. TALK is typed text judged for kindness and hostility: Tab offers suggestions, repeated lines are refused, an insult shakes the screen, the MERCY bar eases up and shows a number (`knowledge/MERCY-V2-PROGRESS-2026-11-28.md`). An offline keyword judge covers play with no network (`data/talk_offline.json`, `tests/test_talk_offline.py`); the live path goes through `tools/ai_bridge.py`. Muse Ember critiqued the offline scoring rules and listed five exploits (negation gaming, kindness stacking and others) in `knowledge/polish_ember_log_mercy.md`.
+* **Percy's patterns by mercy band.** Percy has three mercy bands starting at 0, 34 and 67 percent (`mercy_bands` in `data/enemies/all.json`). Speed multiplier rises per band and is capped at 1.3; the effect power rises 1, 2, 3. His three patterns, Tide Breaker (`percy_rain`), The Tide Turns (`percy_wall`) and The Whole Sea (`percy_fan`), each rename themselves per band (for example STORM ANSWERS, THE DEEP CALLS, ABYSSAL CROWN), flash a 30 step telegraph before any strike, and never keep more than 4 hazards alive (`tests/test_percy_godly.py`, `tools/gen_percy_patterns.py`, `tools/sim_attack_fairness.py`). The author's notes record the owner calling the redone attacks "pretty good".
+* **Morality and kill tiers.** `data/project.json` sets `kill_tiers` [1, 3, 6] and four route labels: undecided, mercy, blooded, genocide. The kill tier (0 to 3) is read by dialogue, Percy's variants, the corruption table and the heat system. `tests/test_morality.py` checks that Percy has a variant per tier (plus a pleading one for a pacifist) and that every regular enemy has three fear tiers of intro and TALK lines.
+* **Fear.** As kills rise, regular enemies grow afraid: dialogue variants plus the Frightened and Terrified statuses (`data/status_effects.json`, which holds 22 status effects in total).
+* **Sky Splitter unlock.** The power `sky_splitter` is locked behind the flag `all_encounters_killed`, which is set when every counted encounter has a `kill_<id>` flag and nothing was spared. It has power 20 against Percy's 40 hp, so it matters but is not an instant kill (`tests/test_morality.py`). A Kirin variant (`sky_splitter_kirin`, power 22, damage cap 30) plays a lightning dragon effect; its two sound cues are built by `tools/sfx.py` (`tests/test_kirin_calm_equip.py`).
+* **Equipment.** An equipment menu lets the player equip owned weapons; items carry `own_flag` and `equip_flag`. Dad's Good Knife is the default weapon; Master Bolt is owned from kill tier 2 (`own_kill_tier` in `data/items.json`) and is the weapon both Sky Splitter powers require. Static Jab is Zander's own base lightning power (it replaced a borrowed Tide Step); Tide Step belongs to Percy (`tests/test_corruption.py`).
+* **Flintlock ring reticle.** Percy's Flintlock is a weapon with the `reticle` action, taken from Percy only on the kill routes: 3 shots, a shrinking ring you stop over a centre ring, a critical on a near perfect overlap (9 damage against 1 to 6 normally) and an automatic miss if the ring shrinks away (`data/items.json`, `tests/test_gun.py`, which reads the ring constants out of the GML). The first version was a sweeping bar; the ring replaced it on 2026-12-01 and the knife still uses the bar.
+* **Corruption scaling.** The player's weapon and power damage are multiplied by the kill tier: weapon x1.0, 1.15, 1.3, 1.5 and power x1.0, 1.2, 1.4, 1.7, capped at 18, 24 and 30 for weapon, power and Kirin. It never scales enemies and tier 0 (spare route) is always x1.0 (`data/project.json`, `tests/test_corruption.py`). Flavour lines mark each tier rise.
+* **Three save slots and save stars.** `pp_save_01.json` stays the original file (slot 1) with slots 2 and 3 added, a slot picker on the title, a save written before the credits on the kill route, and three save stars (quay start, bridge approach, ship deck) that save and heal (`tests/test_save_slots.py`, `tests/test_save.py`). The env var `PP_LOAD_SLOT=<1..3>` continues a slot automatically for scripted play (`game/scripts/pp_title/pp_title.gml`).
+* **Calm world after all kills.** Once `all_encounters_killed` is set, the quay switches to a calm map: the storm HUD and weather go off, the Morgan and Percy navy set dressing is removed and pedestrians appear instead of encounters (`tests/test_calm_world.py`, `tests/test_kirin_calm_equip.py`). The Percy route is left untouched.
+* **Pedestrians.** 22 pedestrian types on the quay (`tools/ped_roster.py`, written with Muse Ember in `knowledge/polish_ember_log_calm.md`): students, a chip shop owner, a pub landlord, a Pompey fan lost in the wrong city, the WI lady and so on. Each has hp, an attack pattern, an element and a signature status, and reacts with fear by kill tier. The author's notes put 8 pedestrian markers on the map.
+* **Switchable comic substances and the dealer.** Eight comic, fictional items are flagged `substance` in `data/items.json`, and a dealer called Bargate Seagull Steve (shop name Quay Side Oddities) sells them. The whole feature is controlled by `substances_enabled` in `data/project.json` (currently `true`; `tests/test_calm_world.py` checks that the switch gates items, dealer and shop). Muse Ember's own safety critique in `knowledge/polish_ember_log_calm.md` recommended renaming several of them away from drug references; the items are still there behind the switch, and a Gemini review of the dealer copy was attempted and failed (see the logs), so the content decision is open.
+* **Police heat.** Kills earn stars (thresholds 1, 2, 4, 7, 10 kills); heat runs 0 to 5, loses one level per 3600 calm steps, and applies on 5 maps (the quay, the high street and the Wessex Lane and car park maps). Roaming police patrol, chase (never faster than the hero) and start a fight on touch. Six police types map to heat (PCSO, Constable, Dog Unit, Armed Response, Riot Squad, and a Detective Inspector boss at heat 5), with 8 attack patterns (`tools/police_roster.py`, `tools/gen_police.py`, `tests/test_police.py`). It is in the source and was built on 2026-12-01.
 
-* arrow keys move
-* Z confirms
-* X cancels
-* Enter starts and sends in the TALK box, the in game message box
-* hold X to skip the credits
+## Concept art to NES sprite pipeline
 
-## How it is built
+Every pedestrian and other newly drawn character goes through the same stages. Each stage is a script that exists in `tools/`:
 
-The game is a GameMaker project at 256 by 240 pixels.
+1. **Concept art from Muse Image.** `tools/ped_sprites_gen.py concepts` asks Muse Image (through `tools/meta_client.py`) for several candidates per character from a short plain brief; `tools/meta_art.py` is the older single-asset version that also asks SAM 3.1 for a cut (it writes a silhouette only when the model answer carried a box).
+2. **Our own NES palette quantiser.** `ped_sprites_gen.py build` cuts the white background, runs a palette-first k-means in RGB, snaps the result to the NES colours in `data/nes_palette.json`, adds an outline ring and enforces 3 colours per 8x8 tile, then writes a strip of three frames (idle0, idle1, hit) at 64x80 pixels. `tools/quantize_concept.py` is the scene-level counterpart: it maps each 16x16 attribute area onto the scene's palette set, because that is the only mapping a NES picture chip can draw. `tools/sprite_pipe.py` is the earlier general pipeline (segment, downscale, quantise, per tile solver, sheet assembly).
+3. **Ember vision scoring.** `ped_sprites_gen.py judge` builds a contact sheet per character and asks Muse Ember (vision) to score each candidate from 1 to 10 for readability at small size, silhouette and retro look. A sample answer is in `knowledge/polish_ember_log_sprites.md` (it returned scores and a one line reason per candidate).
+4. **Install and gate.** `ped_sprites_gen.py install` copies the best strip into `game/sprites_src/enemies/<id>_big.png` with a json sidecar. The validators `tools/nes_check.py`, `tools/palette_synergy.py` and `tools/nes_audit_all.py` are the legality gates; their rules are not restated in the generator.
+5. **Pedestrian sheets.** The calm quay has 22 pedestrian types (`tools/ped_roster.py`). The author's state notes say each has its own 64x80 battle sheet made this way and an overworld sheet of 30 frames (`ped_ow_v1`); the overworld sheet's generator is not one of the scripts I read, so treat that second part as uncertain.
 
-Python handles tooling only:
-- the NES picture chip gate (`tools/nes_check.py`), which checks image limits
-- the data checks
-- the tests (about 2,700)
-- the art and music pipelines, which prepare assets
-- the build scripts, which assemble the release
+Every Muse Image and Muse Ember call made by the generator is appended to `knowledge/polish_ember_log_sprites.md`.
 
-The music is original chiptune, simple retro game music. We composed it with the counterpoint toolchain in `tools/counterpoint/`.
+## OpenStreetMap to map pipeline
 
-Meta's `muse-spark-1.3` answers the TALK box and judges dialogue. Its answers are recorded in `data/ai_cache` so the game plays offline.
+Only the tools below exist; nothing here claims a one click "OSM to finished level".
+
+* `tools/osm_to_map.py` fetches OpenStreetMap data once per place through the Overpass API (cached under `data/osm_cache/`), classifies roads, buildings, water, parks, railways and quays, rasterises them onto a 16x16 tile grid at about 8 m per tile, simplifies to a Final Fantasy style layout and writes a Tiled JSON map and a 3x preview PNG in flat placeholder colours. Three places are configured: Westminster (Big Ben), Winchester High Street and Southampton Town Quay. The ODbL attribution is written into every output. Google Maps data is not used.
+* The shipped levels are then **authored**, informed by that draft: `tools/make_quay_town.py` reads a hand edited layout file (`tools/quay_town_layout.txt`) that carries `osm` link lines pointing at OSM door tiles, and writes provenance to `data/maps/LEVEL-PROVENANCE.json`.
+* The intro car park was rebuilt on 2026-11-29 from specific OSM elements (the surface car park way, the entrance swing gate node, three bollard nodes and a tactile paving node, all listed with ids in `knowledge/ART-OSM-CARPARK-2026-11-29.md`). `tools/make_car_park.py` paints it with the existing Wessex court tile sheet; the downloaded elements are in `data/maps/osm/montefiore_parking_2026-11-29.json`.
+* Raw OSM extracts used by the levels are kept in `data/maps/osm/`. The map ids in `data/maps/all.json` today are: ship_small, ship_cabin, southampton_town_quay, quay_dock_office, drive_m4_corridor, wessex_lane_montefiore, southampton_high_street, wessex_lane_montefiore_court, halls_car_park.
+
+## Node roles
+
+The work was spread over several model and compute nodes so that no single credit pool could stall it (`knowledge/NODE-ROUTING-2026-11-30.md`):
+
+| Node | What it did here | How |
+| --- | --- | --- |
+| Muse Ember (`muse-ember-1.0`) | Dialogue and pattern drafts, enemy and pedestrian copy, vision critique of sprites and screenshots | `tools/meta_client.py`, plain text numbered lists (JSON requests failed; its English is stiff, so a person or Claude chooses and edits) |
+| Muse Image (`muse-image-1.0`) | Concept art for sprites | `tools/meta_client.py` image calls, then our quantiser |
+| Gemini | An independent second opinion on text and design | `tools/ai_client.py` with `PP_AI_BACKEND=gemini`; it timed out, returned 503 or (on 2026-12-01) a quota error 429 on many attempts, so several lane reviews were never obtained |
+| Kaggle | GPU notebooks for batch image candidates and segmentation | `tools/kaggle_r7.py`, `tools/kaggle/`; no log I read records a Kaggle run inside the Ember window, so treat its role there as available but unproven |
+| Pine (cloud Linux sandbox) | The Python test suite, sharded | `tools/run_tests.py` drives it through a `pine_offload.py` that lives in the author's workspace, not in this repo |
+| Claude | Coordinator: plans, reviews, integrates and writes what Ember cannot | |
+| Hermes | A set of cheap worker agents the project used earlier; unavailable now (out of credits), so the Claude subagents did that work | |
+
+The routing rules: draft with Ember first, run tests on Pine rather than locally, batch art through Muse Image or Kaggle, ask Gemini for a second opinion with short prompts, and log every node call in `knowledge/polish_*_log_*.md`.
+
+## How it was tested
+
+* **Unit and data tests (pytest).** The suite is under `tests/` and is configured by `pytest.ini`, which defines four markers (`windows_only`, `host_png_bytes`, `needs_git_checkout`, `monorepo`) that skip a test with a stated reason when the host cannot run it. Most game tests read the GML source and the JSON data, because the engine cannot be run headless.
+* **Latest full run on Pine, 2026-11-30:** three shards, 2883 passed and 77 failed (shard results 932 / 26, 1005 / 42 and 946 / 9). Three tests were deselected on Pine (`test_mix_check_v3` slice run and two `test_project` freshness tests). Wall time per shard was about 3 to 4.5 minutes. The raw results are the files `offload-full3-0.json` to `offload-full3-2.json` in the author's Pine results folder (not in this repo); the Pine result files record an estimated compute cost of about 0.035 USD for the three shards and a separate model cost field of about 0.41 USD, which I report without verifying.
+* **`tools/check_data.py`.** Schema, range and reference checks over every data file, plus a simulation of every bullet pattern with the engine's own rules (the 900 step cap, the 24 pixel spawn exclusion, the declared hazard count). It passed on this tree when this README was written (`check_data: all files pass`).
+* **Scripted playtests.** The real game window is driven with key presses and screenshots: `tools/play_quay_demo.py` (title, Continue slot 1, FIGHT a rat to the kill), `tools/play_quay_demo_calm.py` (loads a seeded save through `PP_LOAD_SLOT` and shows the calm quay with pedestrians and police), `tools/play_quay_ped.py` (walk to a pedestrian and fight it), `tools/play_quay_dealer.py` (talk to the dealer, open the shop) and `tools/play_encounter_walk.py`. These need Windows, a built game and the idle gate; I did not re-run them for this README.
+* **Real bugs these caught** (from the author's notes): the police spawn code read `map.width` when the real field is `map.w`, which crashed on the first kill on the quay (found by `play_quay_demo.py`, fixed in source and rebuilt); and the six once-only side fights never started because they were `battle` triggers that fire only on CONFIRM, found by `play_encounter_walk.py` and fixed by making them walkable markers (`knowledge/ENCOUNTERS-PROGRESS-2026-11-28.md`). A user report that Percy was missing from the party after Continue was traced to a save never being written before the credits; that fix was checked by a headless roster simulation, not by scripted play. Muse Ember vision also flagged HUD clipping and an unaffordable shop in screenshots (`knowledge/polish_ember_log_playtest2.md`); those findings were not triaged.
+
+## Known failing tests and unverified areas
+
+Honest status as of 2026-12-01.
+
+**Failing on the last Pine run (77).** By file: test_bake_meta 7, test_demo_overlay 9, test_event_audio_map 6, test_project 5, test_scene_palette_set 4, test_demo_cut_180 3, test_final_battle 3, test_map_style 3, test_models_used 3, test_music_coverage 3, test_music_everywhere 3, and one or two each in test_cleanroom, test_fight_endings, test_judge_frames, test_ship_interior, test_talk_live_s5 and 18 other files. The author's notes call these pre-existing or unrelated to the Ember lanes for: the weapon sprite tests in test_final_battle, test_demo_overlay, test_scene_palette_set, test_scene_palettes, the generators_current test in test_wessex_court (the script `tools/wire_s1_approach.py` would overwrite the dialogue rewrite and is slated for retirement), test_map_style, test_event_audio_map, test_storm_wind, the enemy_phases director name check, and a build inputs test that wants two Kirin sound files (kirin_gather.wav and kirin_strike.wav under the sfx audio folder) that have not been generated. test_bake_meta fails because the baked Meta answers lack rows for newly added reachable cards (it needs a live key bake). The remaining failures were not individually triaged, and a note from an earlier Pine run says many are gaps of the slim upload (no audio, caches or generated mirrors), so confirm any one on Windows before acting.
+
+**Unverified.** The author's notes say most of the newest systems (picker and save stars, result box paging, sound effects, Sky Splitter unlock, ring gun, police heat, calm quay) are in a build but have not been played through by the project owner. Gemini reviews for the calm world, police and several other lanes were not obtained. Full local suite re-runs after the last lanes are not recorded. Open design items include the Konrad post-boss unlock flag, Percy still dropping Tide Step as a reward, a fourth party slot and wiring the remaining Percy sound effects.
+
+## Build and run
+
+Windows only. You need GameMaker LTS2026 (the author uses runtime 2026.0.0.23) installed and signed in once, because command line builds need the IDE's licence (`knowledge/igor-cli.md`).
+
+```sh
+python -m venv .venv
+.venv\Scripts\python -m pip install -r tools\requirements.txt
+python tools/check_data.py
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/run.ps1
+```
+
+`tools/run.ps1` checks the data, regenerates the project files, builds with Igor and launches the game; `-Compile` builds only, `-SkipChecks` skips the Python gates and `-NoBridge` does not start the TALK bridge. Exit codes: 0 built, 1 a check failed, 2 GameMaker or the licence is missing, 3 Igor failed. A WebAssembly build is `tools/build_web.py` (see `knowledge/WEB-BUILD.md`).
+
+Offline play needs no key: set `PP_AI_BACKEND=mock` for the tooling and `PP_AI_MODE=replay` so TALK serves recorded answers from `data/ai_cache`. Live calls read keys from environment variables (`MODEL_API_KEY` or `META_API_KEY` for Meta, `GEMINI_API_KEY` for Gemini); never put a key in a file.
+
+Regenerate generated data with the lane scripts (for example `python tools/gen_percy_patterns.py`, then `python tools/sync_data.py`), and run `python -m pytest tests -q` for the suite (or `python tools/run_tests.py` to use Pine).
+
+## Layout
+
+* `game/` the GameMaker project (`PrimordialParadox.yyp`, 33 script folders under `scripts/`, 4 objects, 3 rooms, a datafiles folder that is generated from `data/`).
+* `data/` the game data as JSON (enemies, encounters, dialogue, items, powers, patterns, maps, flags, project settings, credits, recorded AI answers).
+* `tools/` the Python tooling and the generators, validators and playtest drivers named above.
+* `tests/` the pytest suite.
+* `knowledge/` design notes, audits and the per lane Muse Ember logs (`polish_ember_log_*.md`).
+* `specs/` and `docs/` specifications and the longer write ups (for example `docs/AI-BRIDGE.md`).
+* `output/` and `build/` are generated and not in git.
+
+## Credits and licences
+
+(c) 2026 Nayil Arana (see `LICENCE`). Made for the Meta Global AI Developer Hackathon 2026. Press Start 2P (SIL Open Font Licence 1.1, in `knowledge/licences/`), map data (c) OpenStreetMap contributors under ODbL 1.0, GameMaker LTS2026 by YoYo Games. The in game credits roll lives in `data/credits.json`.
+
+## Generated gate results (main repo only)
+
+The block below is written by `python tools/readme_badges.py --write` and verified by `--verify`. It was generated on an earlier tree, so it can lag behind the text above; re-run the tool to refresh it.
 
 <!-- README-BADGES:START -->
 
@@ -135,73 +217,3 @@ The reference Meta art run is the title backdrop. Its small files are tracked in
 
 The prose on this page is written by `muse-spark-1.3` through `tools/readme_meta.py`; the table above, the pass lines under it, the limits section, the bridge section, the receipts section, the receipts picture and the badges are written by `python tools/readme_badges.py --write`. Each tool keeps out of the other's region of the file.
 <!-- README-BADGES:END -->
-
-## The tagged tree and tonight's finished cut
-
-This section sits outside the block the badge tool owns. `python tools/readme_badges.py --write` rewrites its own region. It leaves this section alone.
-
-You do not have to take the two PASS rows above on trust. The 180 second video beside them is measured, not claimed.
-
-* The tag `nightly-clean-2026-11-15` is an annotated tag on a commit whose parent is `461cb9a5`. Its tree is that commit plus this page. The checkout behind it carries 1114 uncommitted paths from other lanes, and none of them is in the tag.
-* `git archive nightly-clean-2026-11-15` extracts 2,515 files. That matches the count `git ls-tree -r --name-only nightly-clean-2026-11-15` prints. So the tag's tree holds exactly the commit, with nothing from the dirty working tree.
-* Both data gates ran inside that export, not in the dirty checkout, and both exit 0. check_cleanroom scans 811 files there, against the 905 it scans in the checkout. The gap is the uncommitted paths it is not looking at:
-
-```text
-check_data: all files pass
-check_cleanroom: 811 files scanned for 26 names and 12 phrases, 48 GML modules, 0 awaiting review, 3 downloaded map file(s) skipped, 121 OSM place name(s) exempt in 1 generated geography card(s)
-check_cleanroom: no study reference, no foreign name, no foreign phrase, every module reviewed
-```
-
-* The finished cut is output/demo/nightly-2026-11-15d.mp4, built 2026-11-15 21:21 local: 180.000 s, 10,800 frames, 768 by 784 at 60 fps, h264 with an aac track, 17,217,704 bytes. It is named here as prose and not as a path, because `output/` is gitignored and no checkout carries the cut, so a code span for it would point a reader at a file a clone cannot hold. `python tools/demo_cut_180.py --verify --video output/demo/nightly-2026-11-15d.mp4 --workdir <scratch>` exits 0 with 49 rows PASS and 0 FAIL, and writes its verify file, output/demo/nightly-2026-11-15d_verify.json, beside it. The rows include the six captions, the four S5 plates, thirteen title card lines up at 1.0 s and 15.8 s, CONTINUE dim on the boot menu, 0 blue band pixels at 15.0 s, and the narrator above the ducked game track in all six windows.
-* `tools/demo_cut_180.py --build` is the tool that assembles the six shots to the 180.00 s total; `tools/play_demo.py` is the recorder that produces source footage, and `knowledge/DEMO-AUTHORITY-RULING-2026-11-12.md` section 2 is why the cut, and not a recorder take, is the shipping video. The build and the verify above are one pass each on the same inputs, in the same minute.
-* The gap the tag does not close, and the commit that does close it. The cut above needs seven paths the tag does not carry, and `HEAD` now carries every one of them: `tools/video_builder.py` and `data/slice.json`, which draw and hold the opaque 16.00 s card, landed in `ee1e9adb`; `tools/demo_cut_180.py`, `tools/demo_overlay.py` with its S5 verdict window, and the two tests that read them landed in `f31a8226`; `tools/demo_voiceover.py`, `data/demo/narration.json`, `knowledge/DEMO-SCRIPT.md` section 12 and `tests/test_demo_narration.py` landed in `ce8e2def`. `git archive HEAD` extracts 2,519 files, and a build from that export reads nothing in the working tree: `python tools/demo_cut_180.py --build --video output/demo/nightly-2026-11-15e.mp4` and `--verify` on the result both exit 0, 24 rows ok and 0 failed, at 180.000 s, 10,800 frames, 768 by 784 at 60 fps and 16,937,739 bytes, with its verify file, output/demo/nightly-2026-11-15e_verify.json, written beside it. The take the 2026-11-16 judge panel scored, output/demo/nightly-2026-11-15.mp4, is not overwritten. Both of those names are prose for the same reason as the cut above: they sit under the gitignored `output/`.
-
-
-
-## The AI verdict on screen
-
-TALK turns in the Morgan fight come from `data/meta_bake.json`. That file records `muse-spark-1.3` as the model.
-
-You see it in the demo's fifth shot on the screen itself, not in a caption.
-
-From 1:18.00 to 1:50.00 one NES window sits in the strip of battle frame between the enemy plate and the party panel. The enemy's HP and MERCY bars and the party line stay visible behind it. Every word in it is read out of the record at draw time:
-
-* It names the model by the display name `data/credits.json` prints for the bake's own model id. The name on the frame and the name in the credits are one string read from one place.
-* It states the decision as the effects the three Morgan rows record, checked against the verdict map in `data/talk/sailor_judge.json`. It says in words they are fallback rows, because that is what the bake holds for them and a label that said otherwise would be a claim about a call never made.
-* It lists the three bake receipts, `meta.model_calls` 21, `meta.live_rows` 11 and `meta.live_share_pct` 52.4. Each sits under the id of the ledger receipt in `data/receipts/meta_receipts.jsonl` that backs that number.
-* It states the network line from the file's own `offline` and `network` flags.
-
-The picture below is frame 6,300 of the 180 second take. It was built on 2026-11-16 and verified with `tools/demo_cut_180.py --verify`. It shows 1:45.0, the clock the judge panel samples its stills at.
-
-The take itself is named output/demo/nightly-2026-11-16-verdict.mp4 and not linked, because git ignores `output/`:
-
-![the S5 AI verdict window](docs/s5_verdict_box.png)
-
-`python tools/demo_overlay.py --shot S5 --frame IN.png --out OUT.png --verdict-box --only ""` draws the window.
-
-`--check --verdict-box` measures it:
-
-- The window is a real filled rectangle.
-- Every line has ink the blanked control lacks.
-- The ledger holds the three ids as receipts.
-- Both battle HUD bands are compared with the same frame drawn without the window and read unchanged.
-
-## Where the code lives
-
-This folder holds the working files. It is the development tree.
-
-The submission splits into two public repositories:
-
-* the engine as it was before the event (https://github.com/NayilRArana/primordial-paradox-engine)
-* the work done during the event (https://github.com/NayilRArana/primordial-paradox-hackathon)
-
-## Licence and credits
-
-* See `LICENCE`.
-* See `CREDITS.md`.
-
-A Meta model, an automated text tool, wrote this README through `tools/readme_meta.py`.
-
-`tests/test_readme_meta.py` fails if it is edited by hand.
-
-<!-- readme-author: muse-spark-1.3 body-sha256: f6bc5d70936439e001fbb7e395046ea69d340e84ff9f54db470b07c567162bf8 -->
