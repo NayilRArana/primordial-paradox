@@ -507,7 +507,7 @@ def test_wrapping_refuses_a_character_the_font_cannot_draw():
 
 def test_the_system_text_is_measured_from_the_spec():
     text = bake_meta.load_system_text()
-    assert len(text) == 2408, "spec 19 section 3 measures 2409 including the final newline"
+    assert len(text) == 3056, "spec 19 section 3 measures 3057 including the final newline (edited 2026-11-25)"
     assert text.startswith("You are the voice of PRIMORDIAL PARADOX")
     assert text.endswith("Return only the JSON object.")
 

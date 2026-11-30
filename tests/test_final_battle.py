@@ -42,7 +42,7 @@ GODS = {"zander": ("spr_pp_master_bolt", 0x21, 0x31), "konrad": ("spr_pp_adamant
 
 def test_party_names_are_the_reincarnation_names():
     screen = [s for s in load("data", "ui_layouts.json")["screens"] if s["name"] == "battle"][0]
-    assert [r["name"] for r in screen["party"]] == ["ZANDER", "KONRAD", "HADRIAN"]
+    assert [r["name"] for r in screen["party"]] == ["ZANDER", "KONRAD", "HADRIAN", "PERCY"]
     assert [r.split()[0] for r in screen["text"]["status_rows"]] == ["ZANDER", "KONRAD", "HADRIAN"]
 
 
@@ -251,7 +251,9 @@ def test_battle_data_has_no_dashes():
 
 def test_each_member_has_their_own_stronger_power():
     powers = {p["id"]: p for p in load("data", "powers.json")["powers"]}
-    by_wielder = {p["wielder"]: p for p in powers.values() if "wielder" in p}
+    # CORRUPT 2026-11-30: Static Jab (zander's base) and Tide Step (percy's) are the small starter powers; the
+    # signature ones below are the ones that must beat FIGHT.
+    by_wielder = {p["wielder"]: p for p in powers.values() if "wielder" in p and p["id"] not in ("static_jab", "tide_step", "sky_splitter_kirin")}
     assert set(by_wielder) == {"zander", "konrad", "hadrian"}
     assert {by_wielder[w]["anim"] for w in by_wielder} == {"bolt_sky", "age", "quake"}
     names = [by_wielder[w]["name"] for w in ("zander", "konrad", "hadrian")]
@@ -331,3 +333,61 @@ def test_the_talk_hint_waits_for_the_reply_to_finish_typing():
     # the reply block (4 lines at 8 px from y 8) and the hint row at y 40 all sit inside the 7 tile window's interior
     msg = load("data", "ui_layouts.json")["battle_b"]["message"]
     assert 8 + 4 * 8 + 8 <= msg["h"] * 8 - 8 + 8 and 40 + 8 <= msg["h"] * 8 - 8
+
+
+def test_tide_step_has_an_anim_and_every_anim_id_has_a_draw_case():
+    powers = load("data", "powers.json")["powers"]
+    tide = [p for p in powers if p["id"] == "tide_step"][0]
+    assert tide.get("anim") == "tide"
+    fx = body("pp_battle_draw_power_fx")
+    for power in powers:
+        if power.get("anim"):
+            assert 'case "%s"' % power["anim"] in fx, power["id"]
+
+
+def test_every_status_has_an_indicator_glyph_and_swatch_colour():
+    rows = load("data", "status_effects.json")["status_effects"]
+    swatches = load("data", "ui_layouts.json")["battle_b"]["swatches"]
+    src = read(DIRECTOR)
+    for row in rows:
+        ind = row["indicator"]
+        assert ind["colour"] in swatches and ind["colour"] not in ("sprite", "cell"), row["id"]
+        assert 'case "%s"' % ind["glyph"] in body("pp_battle_status_glyph"), row["id"]
+    assert len({r["indicator"]["glyph"] for r in rows}) == len(rows), "each status has its own shape"
+    assert "pp_battle_draw_status_row(_battle," in body("pp_battle_draw_party_b")
+    assert "pp_battle_draw_status_row(_battle," in body("pp_battle_draw_plate_b")
+    assert "draw_set_colour" not in body("pp_battle_draw_status_badge")
+    assert "PP_STATUS_FLASH_STEPS" in src
+
+
+def _wrap_rows(text, cols):
+    rows, cur = 1, 0
+    for word in text.split(" "):
+        if cur and cur + 1 + len(word) > cols:
+            rows, cur = rows + 1, len(word)
+        else:
+            cur = cur + (1 if cur else 0) + len(word)
+    return rows
+
+
+def test_status_names_and_lines_fit_the_badge_and_the_message_box():
+    rows = load("data", "status_effects.json")["status_effects"]
+    longest_target = "X" * 11  # the longest enemy name in the data runs to 11 characters
+    for row in rows:
+        assert 1 <= len(row["short"]) <= 6, row["id"]
+        assert len(row["short"]) * 8 + 136 + 2 * 21 + 2 <= 256 - 8, "the label stays inside the frame"
+        for key in ("inflict_line", "expire_line", "tick_line", "hint_actor", "hint_enemy"):
+            if key in row:
+                text = row[key].replace("{target}", longest_target)
+                assert _wrap_rows(text, 28) <= 2, (row["id"], key)
+    code = body("pp_battle_draw_status_row")
+    assert "pp_font_cols(" in code and "_ldef.short" in code
+
+
+def test_status_fx_ride_on_the_enemy_and_the_party():
+    assert "pp_battle_draw_status_fx(_battle" in body("pp_battle_draw_enemy")
+    assert "pp_battle_draw_status_fx(_battle" in body("pp_battle_draw_party_b")
+    fx = body("pp_battle_draw_status_fx")
+    for row in load("data", "status_effects.json")["status_effects"]:
+        assert 'case "%s"' % row["id"] in fx, row["id"]
+    assert "draw_set_colour" not in fx

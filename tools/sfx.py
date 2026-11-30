@@ -433,6 +433,126 @@ def build_crit() -> tuple[np.ndarray, list[str], str]:
         "A critical hit: the heavy hit plus a two stage falling ring."
 
 
+def build_gun_shot() -> tuple[np.ndarray, list[str], str]:
+    """Gun card 2026-11-30: one flintlock shot, a hard short crack over a low thump."""
+    dur = 0.26
+    crack = noise(dur, 3800.0, 400.0, short=True) * _envelope(dur, 0.06)
+    thump = triangle(_freqs(dur, hz(70), hz(34))) * _envelope(dur, 0.12)
+    snap = _notes(dur, "pulse", [(0.0, 0.05, hz(96), hz(60), 0.03)], duty=DUTY_12, gain=0.5)
+    return 0.8 * crack + 0.55 * thump + snap, ["noise_short", "triangle", "pulse_12.5"],         "A gun shot: a bright short noise crack, a falling triangle thump and a tiny pulse snap."
+
+
+def build_crit_star() -> tuple[np.ndarray, list[str], str]:
+    """Gun card 2026-11-30: the crit cue for any weapon, the heavy blast under a rising bright three note sparkle."""
+    dur = 0.55
+    blast = noise(dur, 1800.0, 220.0, short=False) * _envelope(dur, 0.14)
+    sub = triangle(_freqs(dur, hz(40), hz(30))) * _envelope(dur, 0.16)
+    sparkle = _notes(dur, "pulse", [(0.06, 0.10, hz(84), hz(84), 0.07),
+                                    (0.16, 0.10, hz(91), hz(91), 0.07),
+                                    (0.26, 0.26, hz(96), hz(96), 0.20)], duty=DUTY_25, gain=0.6)
+    return 0.7 * blast + 0.5 * sub + sparkle, ["noise_long", "triangle", "pulse_25"],         "A critical hit for any weapon: a blast, a sub thump and a rising three note sparkle, longer and brighter than crit."
+
+
+def build_zap() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Static Jab, a small bright electric zap."""
+    dur = 0.16
+    fizz = noise(dur, 900.0, 200.0, short=True) * _envelope(dur, 0.05)
+    tone = _notes(dur, "pulse", [(0.0, 0.05, hz(96), hz(84), 0.03), (0.05, 0.09, hz(88), hz(100), 0.05)], duty=DUTY_12, gain=0.6)
+    return 0.55 * fizz + tone, ["noise_short", "pulse_12.5"], "A small electric zap: a quick high pulse chirp over a short fizz."
+
+
+def build_thunder_crack() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Sky Splitter, a hard crack and a rolling boom."""
+    dur = 0.60
+    crack = noise(dur, 4200.0, 300.0, short=False) * _envelope(dur, 0.12)
+    roll = triangle(_freqs(dur, hz(38), hz(28))) * _envelope(dur, 0.30)
+    snap = _notes(dur, "pulse", [(0.0, 0.06, hz(100), hz(60), 0.03)], duty=DUTY_12, gain=0.6)
+    return 0.85 * crack + 0.6 * roll + snap, ["noise_long", "triangle", "pulse_12.5"], "A thunder crack: bright noise snap, falling pulse, long sub roll."
+
+
+def build_kirin_gather() -> tuple[np.ndarray, list[str], str]:
+    """KIRIN 2026-11-30: the sky gathers, a rising hum with distant rolls (Ember call 2, polish_ember_log_kirin.md)."""
+    dur = 1.40
+    hum = _notes(dur, "pulse", [(0.0, 1.40, hz(45), hz(81), 1.2)], duty=DUTY_25, gain=0.55, curve="exp")
+    drone = triangle(_freqs(dur, hz(33), hz(45))) * _envelope(dur, 1.6)
+    roll = noise(dur, 2400.0, 900.0, short=False, curve="lin") * _envelope(dur, 0.9, attack_ms=300.0)
+    arp = _notes(dur, "pulse", [(0.35, 0.12, hz(69), hz(69), 0.08), (0.70, 0.12, hz(73), hz(73), 0.08), (1.05, 0.12, hz(76), hz(76), 0.08), (1.25, 0.12, hz(81), hz(81), 0.08)], duty=DUTY_50, gain=0.4)
+    return 0.6 * hum + 0.7 * drone + 0.35 * roll + arp, ["pulse_25", "triangle", "noise_long", "pulse_50"], "A rising pulse hum over a swelling triangle drone, distant noise rolls and four climbing blips."
+
+
+def build_kirin_strike() -> tuple[np.ndarray, list[str], str]:
+    """KIRIN 2026-11-30: the dragon bolt lands, a double crack then a long rumble tail."""
+    dur = 1.40
+    crack = noise(dur, 5200.0, 260.0, short=False) * _envelope(dur, 0.10)
+    crack2 = np.zeros(crack.size)
+    _mix_at(crack2, 0.10, (noise(0.30, 4200.0, 300.0, short=False) * _envelope(0.30, 0.08))[: crack.size], 1.0)
+    bite = _notes(dur, "pulse", [(0.0, 0.25, hz(100), hz(35), 0.08)], duty=DUTY_50, gain=0.6)
+    tail = triangle(_freqs(dur, hz(25), hz(20))) * _envelope(dur, 0.55)
+    roll = noise(dur, 1400.0, 500.0, short=False) * _envelope(dur, 0.45, attack_ms=120.0)
+    echo = _notes(dur, "pulse", [(0.25, 0.20, hz(57), hz(55), 0.12), (0.55, 0.20, hz(45), hz(43), 0.12)], duty=DUTY_12, gain=0.5)
+    return 0.8 * crack + 0.6 * crack2 + bite + 0.8 * tail + 0.35 * roll + echo, ["noise_long", "pulse_50", "triangle", "pulse_12.5"], "A huge double crack with a falling pulse bite, a deep triangle rumble tail and two rolling echoes."
+
+
+def build_splash() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Tide Step, a short water splash."""
+    dur = 0.32
+    wash = noise(dur, 1800.0, 700.0, short=False, curve="lin") * _envelope(dur, 0.14)
+    drops = _notes(dur, "pulse", [(0.04, 0.05, hz(84), hz(72), 0.03), (0.12, 0.05, hz(79), hz(67), 0.03)], duty=DUTY_25, gain=0.35)
+    return 0.75 * wash + drops, ["noise_long", "pulse_25"], "A splash: a noise wash that decays, with two little drop blips."
+
+
+def build_entropy() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Entropy, a slow falling warble like time running down."""
+    dur = 0.70
+    notes = [(i * 0.07, 0.09, hz(79 - i), hz(77 - i), 0.06) for i in range(9)]
+    warble = _notes(dur, "pulse", notes, duty=DUTY_50, gain=0.55)
+    low = triangle(_freqs(dur, hz(48), hz(36))) * _envelope(dur, 0.4)
+    return warble + 0.5 * low, ["pulse_50", "triangle"], "A falling stepped warble over a sinking triangle: time running down."
+
+
+def build_rumble() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Gem Quake, a low rumble with stone chips."""
+    dur = 0.70
+    rum = noise(dur, 500.0, 160.0, short=False) * _envelope(dur, 0.35)
+    sub = triangle(_freqs(dur, hz(30), hz(27))) * _envelope(dur, 0.35)
+    chips = _notes(dur, "pulse", [(0.10, 0.03, hz(70), hz(55), 0.02), (0.30, 0.03, hz(66), hz(52), 0.02), (0.50, 0.03, hz(72), hz(56), 0.02)], duty=DUTY_50, gain=0.4)
+    return 0.8 * rum + 0.7 * sub + chips, ["noise_long", "triangle", "pulse_50"], "An earth rumble: low noise, a deep triangle and three stone chips."
+
+
+def build_trident_thrust() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Percy's trident, a fast thrust with a ringing tip."""
+    dur = 0.24
+    air = noise(dur, 3000.0, 900.0, short=False, curve="lin") * _envelope(dur, 0.08)
+    ring = _notes(dur, "pulse", [(0.07, 0.15, hz(91), hz(88), 0.10)], duty=DUTY_12, gain=0.45)
+    return 0.6 * air + ring, ["noise_long", "pulse_12.5"], "A trident thrust: a quick air rush and a ringing metal tip."
+
+
+def build_tidal_whoosh() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Percy's tidal wall, a long rising then falling whoosh."""
+    dur = 0.70
+    sweep = noise(dur, 2600.0, 500.0, short=False, curve="lin") * _envelope(dur, 0.30)
+    body = triangle(_freqs(dur, hz(36), hz(44))) * _envelope(dur, 0.30)
+    return 0.7 * sweep + 0.5 * body, ["noise_long", "triangle"], "A tidal wall: a long noise sweep over a swelling low triangle."
+
+
+def build_whirlpool_swirl() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Percy's whirlpool, a turning pulse sweep."""
+    dur = 0.70
+    notes = [(i * 0.06, 0.08, hz(60 + (i % 4) * 3), hz(58 + (i % 4) * 3), 0.05) for i in range(11)]
+    turn = _notes(dur, "pulse", notes, duty=DUTY_25, gain=0.5)
+    water = noise(dur, 1500.0, 600.0, short=False, curve="lin") * _envelope(dur, 0.35)
+    return turn + 0.4 * water, ["pulse_25", "noise_long"], "A whirlpool: a wobbling pulse run over a soft water noise."
+
+
+def build_finale_crash() -> tuple[np.ndarray, list[str], str]:
+    """FX2 2026-11-30: Percy's finale, the biggest crash in the set."""
+    dur = 0.90
+    blast = noise(dur, 2600.0, 120.0, short=False) * _envelope(dur, 0.35)
+    sub = triangle(_freqs(dur, hz(34), hz(24))) * _envelope(dur, 0.40)
+    ring = _notes(dur, "pulse", [(0.0, 0.12, hz(80), hz(50), 0.05), (0.12, 0.30, hz(50), hz(36), 0.18)], duty=DUTY_50, gain=0.55)
+    return 0.9 * blast + 0.65 * sub + ring, ["noise_long", "triangle", "pulse_50"], "A finale crash: a long blast, a deep sub and a falling two stage ring."
+
+
 def build_level_up() -> tuple[np.ndarray, list[str], str]:
     dur = 1.20
     melody = [(0.00, 0.14, 67, 67, 0.13),
@@ -767,6 +887,19 @@ EFFECTS: list[tuple[str, "Callable[[], tuple[np.ndarray, list[str], str]]", list
     ("hit_heavy", build_hit_heavy, []),
     ("miss", build_miss, []),
     ("crit", build_crit, []),
+    ("gun_shot", build_gun_shot, []),
+    ("crit_star", build_crit_star, []),
+    ("zap", build_zap, []),
+    ("thunder_crack", build_thunder_crack, []),
+    ("kirin_gather", build_kirin_gather, []),
+    ("kirin_strike", build_kirin_strike, []),
+    ("splash", build_splash, []),
+    ("entropy", build_entropy, []),
+    ("rumble", build_rumble, []),
+    ("trident_thrust", build_trident_thrust, []),
+    ("tidal_whoosh", build_tidal_whoosh, []),
+    ("whirlpool_swirl", build_whirlpool_swirl, []),
+    ("finale_crash", build_finale_crash, []),
     ("level_up", build_level_up, []),
     ("encounter_swoosh", build_encounter_swoosh, []),
     ("thunder_soft", build_thunder_soft, []),

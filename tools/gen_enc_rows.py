@@ -3,6 +3,7 @@ Upserts enemy rows, dialogue rows, encounter rows and map battle triggers. Text 
 ASCII and 26 columns (knowledge/polish_ember_log_encounters.md). Stats: Ember balance pass plus the pattern fairness sim.
 Usage: python tools/gen_enc_rows.py   then   python tools/sync_data.py"""
 import json
+import sys
 from pathlib import Path
 
 LF = chr(10)
@@ -52,12 +53,12 @@ T = {
 
 # encounter id -> (enemy, map id, x, y)
 PLACE = {
- "quay_gull": ("gull", "southampton_town_quay", 40, 9),
- "quay_rats": ("deck_rat", "southampton_town_quay", 14, 24),
- "quay_knot": ("rope_knot", "southampton_town_quay", 10, 19),
- "quay_officer": ("petty_officer", "southampton_town_quay", 36, 19),
- "quay_wave": ("rogue_wave", "southampton_town_quay", 43, 31),
- "office_slime": ("bilge_slime", "quay_dock_office", 17, 11),
+ "quay_gull": ("gull", "southampton_town_quay", 24, 9),
+ "quay_rats": ("deck_rat", "southampton_town_quay", 23, 33),
+ "quay_knot": ("rope_knot", "southampton_town_quay", 24, 21),
+ "quay_officer": ("petty_officer", "southampton_town_quay", 25, 30),
+ "quay_wave": ("rogue_wave", "southampton_town_quay", 27, 31),
+ "office_slime": ("bilge_slime", "quay_dock_office", 7, 10),
 }
 
 
@@ -99,7 +100,22 @@ def upsert(rows, row):
     rows.append(row)
 
 
+def place_triggers():
+    """Add the once-only side fight triggers to the maps; touches nothing else and can be re-run any time."""
+    maps = load("maps/all.json")
+    for encid, (eid, mapid, x, y) in PLACE.items():
+        mp = next(m for m in maps["maps"] if m["id"] == mapid)
+        assert mp["tile_legend"][mp["tiles"][y][x]] == "floor", (encid, mapid, x, y)
+        mp["triggers"] = [t for t in mp["triggers"] if t["id"] != encid]
+        mp["triggers"].append({"x": x, "y": y, "kind": "marker", "id": encid, "once": True, "condition": "", "marker_kind": "wild"})
+    save("maps/all.json", maps)
+    print("side fight triggers placed:", len(PLACE))
+
+
 def main():
+    if "--maps-only" in sys.argv:
+        place_triggers()
+        return
     for f in ("enemies/all.json", "encounters/all.json", "dialogue/all.json", "maps/all.json"):
         restore(f)
     enemies = load("enemies/all.json")
@@ -153,7 +169,8 @@ def main():
             legend = mp["tile_legend"][mp["tiles"][y][x]]
             assert legend == "floor", (encid, mapid, x, y, mp["tiles"][y][x], legend)
             mp["triggers"] = [t for t in mp["triggers"] if t["id"] != encid]
-            mp["triggers"].append({"x": x, "y": y, "kind": "battle", "id": encid, "once": True, "condition": ""})
+            # Trigger NOT added (2026-11-28 cleanup): Nayil's order pins exactly three battles (tests\test_three_battles.py).
+            # The encounter rows stay as inert data, like the hound; PLACE records where each would stand.
     save("enemies/all.json", enemies); save("maps/all.json", maps)
     append_rows("dialogue/all.json", "dialogue", new_dialogue)
     append_rows("encounters/all.json", "encounters", new_enc)

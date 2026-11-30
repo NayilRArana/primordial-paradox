@@ -92,7 +92,7 @@ def test_pattern_bounds_match_the_checker_constants():
             continue
         assert frame[field]["minimum"] == low, field
         assert frame[field]["maximum"] == high, field
-    assert frame["size"]["enum"] == [8, 16]
+    assert frame["size"]["enum"] == list(check_data.PATTERN_SIZES)
     wobble = schema["$defs"]["wobble"]["properties"]
     for field, (low, high) in check_data.WOBBLE_RANGES.items():
         assert wobble[field]["minimum"] == low, field

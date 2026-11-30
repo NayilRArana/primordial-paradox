@@ -65,3 +65,30 @@ def test_the_gml_reads_no_key_and_no_colour_literal():
 def test_the_skip_is_the_held_cancel_action():
     code = gml()
     assert 'pp_action("cancel")' in code and "PP_CREDITS_SKIP_HOLD" in code
+
+
+def texts(variant, flags=()):
+    return [row[1] for row in check_credits.layout(check_credits.load(), variant, flags)[0]]
+
+
+def test_the_cast_is_conditional_on_variant_and_flags():
+    assert "PERCY" in texts("spare") and "PERCY" not in texts("kill")
+    for variant in ("spare", "kill"):
+        assert "HADRIAN" not in texts(variant) and "KONRAD" not in texts(variant)
+        assert "HADRIAN" in texts(variant, ("hadrian_recruited",))
+        assert "KONRAD" in texts(variant, ("konrad_recruited",))
+        assert "ZANDER" in texts(variant) and "CAPTAIN MORGAN" in texts(variant)
+
+
+def test_the_gml_builder_honours_the_row_conditions():
+    code = gml()
+    assert "function pp_credits_row_shown(_row, _variant)" in code
+    assert "pp_credits_row_shown(_row, _variant)) continue" in code
+    assert "requires_flag" in code and "only_variant" in code
+
+
+def test_the_team_and_models_are_on_the_roll():
+    shown = " ".join(texts("spare"))
+    for name in ("MUSE EMBER 1.0", "MUSE IMAGE 1.0", "SAM 3.1", "CLAUDE", "GOOGLE GEMINI", "KAGGLE", "PINE", "One human directed"):
+        assert name in shown
+    assert "single board" not in shown.lower()

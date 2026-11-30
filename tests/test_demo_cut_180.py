@@ -192,4 +192,4 @@ def test_the_verify_file_carries_the_labelled_meta_numbers(tmp_path):
         assert by_name[entry["name"]]["receipt"] == entry["receipt"], key
     check = module.meta_numbers_check(rows)
     assert check[0] == "meta_numbers" and check[1] is True
-    assert "meta.model_calls 21 (measured)" in check[2], check[2]
+    assert "meta.model_calls %s (measured)" % counts["model_calls"]["value"] in check[2], check[2]

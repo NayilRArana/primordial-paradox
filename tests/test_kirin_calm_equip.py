@@ -29,15 +29,15 @@ def mirror(spares, kill_flags, kills, percy_killed, story):
     has = [("kill_" + e["id"]) in flags for e in COUNTED]
     if all(has):
         return True
-    legacy = kills - sum(has) - (1 if percy_killed else 0)
-    return legacy >= has.count(False)
+    return False  # GATE FIX 2026-11-30: no counter credit
 
 
 def test_latch_on_load_with_flags_set_makes_calm_and_markers():
     all_flags = ["kill_" + e["id"] for e in COUNTED]
     assert mirror(0, all_flags, 8, False, [])
+    assert not mirror(0, [], 8, False, [])  # a high kill counter alone credits nothing
     assert mirror(0, [], 0, False, ["morgan_killed", "sailor_killed"]) is False
-    assert mirror(0, all_flags[2:], 8, False, ["morgan_killed", "sailor_killed"])
+    assert mirror(0, all_flags[1:], 8, False, ["morgan_killed", "sailor_killed"])  # morgan_gate is the first counted row
     assert not mirror(0, all_flags[1:], 8, True, [])  # Percy's kill must not stand in for a missing one
     assert not mirror(1, all_flags, 8, False, [])
     quay = [m for m in load("data/maps/all.json")["maps"] if m["id"] == "southampton_town_quay"][0]

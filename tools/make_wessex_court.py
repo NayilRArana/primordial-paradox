@@ -141,11 +141,25 @@ GLYPHS = {
     "x": ("planter", True, "wall", "ground", None),
     "c": ("canopy", False, "floor", "above", "."),
     "f": ("fence", True, "wall", "ground", None),
+    # ART-OSM-CARPARK: the car park's glyphs, appended after the court's tiles (see EXTRA_GLYPHS)
+    "d": ("bay_divider", False, "floor", "ground", None),
+    "G": ("gate_post", True, "wall", "ground", None),
+    "I": ("gate_leaf", True, "wall", "ground", None),
+    "B": ("bollard", True, "wall", "ground", None),
+    "P": ("permit_sign", True, "wall", "ground", None),
+    "+": ("tactile", False, "floor", "ground", None),
 }
+_CAR_NAMES = ("green_estate", "white_hatch", "red_hatch", "silver_saloon")
+for _d, _chars in enumerate(("ghijkl", "mpqrtu", "vyzJKN", "OQUVWX")):
+    for _i, _c in enumerate(_chars):
+        GLYPHS[_c] = ("car_%s_%d_%d" % (_CAR_NAMES[_d], _i % 2, _i // 2), True, "wall", "ground", None)
 
 VARIANT_CHANCE = {"#": 3, "w": 2, "^": 2, "R": 2, "e": 1, "H": 2, "o": 3, ":": 3, ".": 3, ",": 3,
                   "-": 1, "T": 2, "L": 1, "S": 1, "s": 1, "b": 1, "n": 1, "M": 1, "x": 1,
-                  "c": 1, "f": 1, "D": 2}
+                  "c": 1, "f": 1, "D": 2,
+                  "d": 1, "G": 1, "I": 1, "B": 1, "P": 1, "+": 1}
+for _c in "ghijklmpqrtuvyzJKNOQUVWX":
+    VARIANT_CHANCE[_c] = 1
 
 CHARS = ("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
          ".,:;~*+=#%@&$?!^/|<>[]{}()-_`")
@@ -505,12 +519,170 @@ def canopy(v):
     return g
 
 
+# ---------------------------------------------------------------------------------------------------
+# Card ART-OSM-CARPARK (2026-11-29): the car park's own glyphs, appended after the court's tiles on the same sheet.
+# Source: OpenStreetMap, Montefiore halls car park (way 133410532), see knowledge/ART-OSM-CARPARK-2026-11-29.md.
+# Only roles the car park room already spends (the 14 it measured) are used, so its palette set stays at sixteen
+# names. Every tile is opaque and holds at most three colours besides the backdrop ink.
+
+def bay_divider(v):
+    """A white painted bay divider running the full tile height, on tarmac."""
+    g = cell()
+    box(g, 0, 0, 15, 15, "grey_3")
+    dots(g, "grey_4", 13, 21)
+    box(g, 7, 0, 8, 15, "paper")
+    return g
+
+
+def gate_post(v):
+    """The swing gate's hanging post at its head, with the leaf running down: red and white bars (OSM node
+    12037472793, barrier=swing_gate). Seen from above the leaf is a line across the opening."""
+    g = cell()
+    box(g, 0, 0, 15, 15, "grey_3")
+    box(g, 5, 0, 10, 4, "ink")
+    for y in range(5, 16):
+        box(g, 6, y, 9, y, "paper" if (y // 3) % 2 == 0 else "blood_4")
+    return g
+
+
+def gate_leaf(v):
+    g = cell()
+    box(g, 0, 0, 15, 15, "grey_3")
+    for y in range(0, 16):
+        box(g, 6, y, 9, y, "paper" if (y // 3) % 2 == 0 else "blood_4")
+    return g
+
+
+def bollard(v):
+    """A short steel bollard with a reflective gold band, on tarmac (OSM nodes 1639139390, 14287705542, 14287705543)."""
+    g = cell()
+    box(g, 0, 0, 15, 15, "grey_3")
+    box(g, 4, 3, 11, 13, "ink")
+    box(g, 5, 2, 10, 12, "grey_5")
+    box(g, 5, 6, 10, 7, "gold_4")
+    return g
+
+
+def permit_sign(v):
+    """The 'permit holders only' sign: a white plate with a gold band on a post, standing on the pavement."""
+    g = cell()
+    box(g, 0, 0, 15, 15, "grey_5")
+    box(g, 3, 1, 12, 9, "ink")
+    box(g, 4, 2, 11, 8, "paper")
+    hline(g, 3, 5, 10, "gold_4")
+    hline(g, 5, 5, 10, "ink")
+    hline(g, 7, 5, 8, "ink")
+    vline(g, 7, 10, 15, "ink")
+    vline(g, 8, 10, 15, "ink")
+    return g
+
+
+def tactile(v):
+    """Lowered kerb with buff tactile paving: a grid of raised studs (OSM node 1650528512)."""
+    g = cell()
+    box(g, 0, 0, 15, 15, "gold_4")
+    for y in range(1, 16, 3):
+        for x in range(1, 16, 3):
+            g[y][x] = "grey_4"
+    return g
+
+
+# The four parked cars, each 2 tiles wide and 3 tall (32 x 48 px), nose to the north, in bays that sit perpendicular
+# to the aisle. Roles: ground grey_3 (the tarmac), the body, glass, and ink for wheels, outline and lamps.
+CARS = [
+    # 0: the family green estate Konrad drives: long roof, roof rails, a small tailgate window
+    {"name": "green_estate", "body": "moss_2", "glass": "sea_1", "x0": 4, "x1": 27, "y0": 2, "y1": 45,
+     "wind": (11, 16), "rear": (38, 41), "kind": "estate"},
+    # 1: a white hatchback, shorter and narrower
+    {"name": "white_hatch", "body": "paper", "glass": "sea_1", "x0": 5, "x1": 26, "y0": 7, "y1": 42,
+     "wind": (14, 19), "rear": (33, 36), "kind": "hatch"},
+    # 2: a red hatchback with a sunroof
+    {"name": "red_hatch", "body": "blood_4", "glass": "sea_1", "x0": 4, "x1": 27, "y0": 4, "y1": 45,
+     "wind": (13, 18), "rear": (35, 38), "kind": "sunroof"},
+    # 3: a silver saloon with a separate boot
+    {"name": "silver_saloon", "body": "grey_5", "glass": "sea_1", "x0": 4, "x1": 27, "y0": 3, "y1": 46,
+     "wind": (13, 18), "rear": (29, 32), "kind": "saloon"},
+]
+# layout characters: design -> the six tiles in reading order (tx 0..1 across, ty 0..2 down)
+CAR_CHARS = ["ghijkl", "mpqrtu", "vyzJKN", "OQUVWX"]
+
+
+def car_canvas(spec):
+    cv = [["grey_3"] * 32 for _ in range(48)]
+    x0, x1, y0, y1 = spec["x0"], spec["x1"], spec["y0"], spec["y1"]
+    body = {(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    for dx, dy in ((0, 0), (1, 0), (0, 1)):          # rounded corners
+        for (cx, cy, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+            body.discard((cx + sx * dx, cy + sy * dy))
+    ring = set()
+    for (x, y) in body:
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if (nx, ny) not in body:
+                ring.add((nx, ny))
+    for (x, y) in ring:
+        cv[y][x] = "ink"
+    for (x, y) in body:
+        cv[y][x] = spec["body"]
+    for wy in (y0 + 7, y1 - 12):                      # wheels poke out of the body line
+        for y in range(wy, wy + 6):
+            for x in (x0 - 2, x0 - 1, x1 + 1, x1 + 2):
+                cv[y][x] = "ink"
+    ya, yb = spec["wind"]
+    yc, yd = spec["rear"]
+    for y in range(ya, yb + 1):
+        for x in range(x0 + 3, x1 - 2):
+            cv[y][x] = spec["glass"]
+    for y in range(yc, yd + 1):
+        inset = 3 if spec["kind"] != "estate" else 3
+        for x in range(x0 + inset, x1 - inset + 1):
+            cv[y][x] = spec["glass"]
+    for x in range(x0 + 3, x1 - 2):                   # frame lines above and below the screens
+        cv[ya - 1][x] = "ink"
+        cv[yb + 1][x] = "ink"
+    for dx in (2, 3, 4):                              # head and tail lamps
+        cv[y0 + 1][x0 + dx] = "ink"
+        cv[y0 + 1][x1 - dx] = "ink"
+        cv[y1 - 1][x0 + dx] = "ink"
+        cv[y1 - 1][x1 - dx] = "ink"
+    for y in (ya + 1, ya + 2):                        # side mirrors
+        cv[y][x0 - 1] = "ink"
+        cv[y][x1 + 1] = "ink"
+    kind = spec["kind"]
+    if kind == "estate":
+        for y in range(yb + 3, yc - 1):
+            cv[y][x0 + 3] = "ink"
+            cv[y][x1 - 3] = "ink"
+    elif kind == "sunroof":
+        for y in range(23, 29):
+            for x in range(x0 + 6, x1 - 5):
+                cv[y][x] = spec["glass"]
+    elif kind == "saloon":
+        for x in range(x0 + 3, x1 - 2):
+            cv[yd + 3][x] = "ink"
+    return cv
+
+
+def _car_painter(design, index):
+    def painter(v):
+        cv = car_canvas(CARS[design])
+        ty, tx = divmod(index, 2)
+        return [row[tx * 16:tx * 16 + 16] for row in cv[ty * 16:ty * 16 + 16]]
+    return painter
+
+
+EXTRA_GLYPHS = ["d", "G", "I", "B", "P", "+"] + [c for chars in CAR_CHARS for c in chars]
+
+
 PAINTER = {
     "#": brick, "w": brick_window, "D": entrance_door, "^": roof, "R": roof_ridge, "e": eave, "H": hedge,
     "o": lawn, ":": pavement, ".": court_paving, ",": tarmac, "-": bay_line, "T": tree,
     "L": lamp, "S": sign_board, "s": sign_post, "b": bike_rack, "n": bin, "M": bin_store,
     "x": planter, "c": canopy, "f": fence,
+    "d": bay_divider, "G": gate_post, "I": gate_leaf, "B": bollard, "P": permit_sign, "+": tactile,
 }
+for _d, _chars in enumerate(CAR_CHARS):
+    for _i, _c in enumerate(_chars):
+        PAINTER[_c] = _car_painter(_d, _i)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -645,6 +817,20 @@ def verify_cells(frame):
     return sorted(used)
 
 
+def verify_extras(tiles, used):
+    """The appended car park tiles obey the same rules, and spend no colour the court's own set does not."""
+    for glyph, variant, g in tiles:
+        if glyph not in EXTRA_GLYPHS:
+            continue
+        colours = {c for row in g for c in row if c is not None}
+        if any(c is None for row in g for c in row):
+            raise SystemExit("extra glyph %r is not opaque" % glyph)
+        if len(colours - {"ink"}) > 3:
+            raise SystemExit("extra glyph %r spends %d colours besides the backdrop" % (glyph, len(colours - {"ink"})))
+        if colours - set(used):
+            raise SystemExit("extra glyph %r spends %s, which the court's set does not carry" % (glyph, sorted(colours - set(used))))
+
+
 def cut(frame):
     """Unique cells, in scan order, as {key: (gid, glyph, variant)} and the map's tile rows."""
     order = {}
@@ -660,6 +846,13 @@ def cut(frame):
                 tiles.append((glyph, variant, g))
             row.append(CHARS[order[key]])
         grid.append("".join(row))
+    # ART-OSM-CARPARK: the car park's glyphs follow the court's own tiles, so every court gid is unchanged.
+    for glyph in EXTRA_GLYPHS:
+        g = PAINTER[glyph](0)
+        key = tuple(tuple(r) for r in g)
+        if key not in order:
+            order[key] = len(tiles)
+            tiles.append((glyph, 0, g))
     return tiles, grid, order
 
 
@@ -1014,6 +1207,7 @@ def main():
     frame = paint_frame(layout)
     used = verify_cells(frame)
     tiles, grid, order = cut(frame)
+    verify_extras(tiles, used)
     sheet, cols, rows = sheet_image(tiles)
     doc_classes = classes_doc(tiles)
     room = map_row(tiles, grid, layout)

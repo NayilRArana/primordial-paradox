@@ -18,6 +18,7 @@ import pytest
 import battle_sim as sim
 
 ROOT = sim.ROOT
+SIDE = ("quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave", "office_slime")
 THREE = ("morgan_gate", "tutorial_sailors", "percy")
 ROOM = {"morgan_gate": "southampton_town_quay", "tutorial_sailors": "ship_small", "percy": "southampton_town_quay"}
 ROOM_MUSIC = {"southampton_town_quay": "PP-03", "ship_small": "PP-05", "ship_cabin": "PP-05"}
@@ -127,8 +128,11 @@ def test_each_fight_starts_in_one_room_with_room_music_and_a_walkable_return_til
         assert room["collision"][y][x] == "0", (enc_id, x, y)
 
 
-def test_exactly_three_fights_and_the_hound_is_kept_but_never_triggered():
-    """Nayil's order (manager decision 2026-11-01): exactly three battles, Morgan, one Navy sailor, Percy in his office.
+def test_three_story_fights_plus_optional_once_only_quay_side_fights_and_the_hound_never_triggered():
+    """Rule now (user decision 2026-11-28): the three story fights are pinned exactly as below; the only other fights are the
+    optional once-only side encounters SIDE on the two quay maps. The older text follows.
+
+    Nayil's order (manager decision 2026-11-01): exactly three battles, Morgan, one Navy sailor, Percy in his office.
 
     Every fight ends by spare or 0 HP: no forced defeat and no hound fight. Card t_866814e6 had put the hound's own
     trigger back at (6,7) on the deck and added deck_collapse, a forced defeat, at (7,4) in Percy's office, for a 180 s
@@ -136,8 +140,13 @@ def test_exactly_three_fights_and_the_hound_is_kept_but_never_triggered():
     row stay in the data and the director's forced_defeat read stays as inert engine support, but no trigger and no
     scene starts any of them, which is what this pin holds. The name is kept for the history of the pin.
     """
-    live = {e for e in sim.ENCOUNTERS if sim.start_points(e)}
+    live = {e for e in sim.ENCOUNTERS if sim.start_points(e)} - set(SIDE) - {"walk_soton_student"}  # calm quay pedestrian seed (2026-11-30)
     assert live == set(THREE), live
+    for side in SIDE:
+        rows = [t for m in sim.MAPS.values() for t in m["triggers"] if t["id"] == side]
+        assert rows and all(t["kind"] in ("battle", "marker") and t["once"] is True for t in rows), side
+        assert all(m in ("southampton_town_quay", "quay_dock_office") for m, mp in sim.MAPS.items()
+                   for t in mp["triggers"] if t["id"] == side), side
     assert "deck_hound" in sim.ENEMIES and sim.start_points("deck_hound") == [], (
         "the hound has a door again: %s" % (sim.start_points("deck_hound"),))
     assert sim.start_points("deck_collapse") == [], (
@@ -151,7 +160,7 @@ def test_exactly_three_fights_and_the_hound_is_kept_but_never_triggered():
     cabin = sim.MAPS["ship_cabin"]
     assert [t["id"] for t in cabin["triggers"] if t["kind"] == "battle"] == [], (
         "Percy's office has a battle trigger; his fight starts from the scene percy_lore_stop")
-    assert "petty_officer" not in sim.ENEMIES and "dock_petty_officer" not in sim.ENCOUNTERS
+    assert "dock_petty_officer" not in sim.ENCOUNTERS
 
 
 @pytest.mark.parametrize("outcome", ["spare", "kill"])

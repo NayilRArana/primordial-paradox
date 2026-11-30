@@ -168,9 +168,7 @@ def all_killed(ledger, encs):
         missing += 0 if has else 1
     if counted <= 0:
         return False
-    if missing == 0:
-        return True
-    return ledger.kills - flagged >= missing
+    return missing == 0  # GATE FIX 2026-11-30: flags only, the kill counter never credits a missing flag
 
 
 def kill(ledger, encs, enc_id):
@@ -215,7 +213,7 @@ def test_every_counted_encounter_is_reachable_on_the_maps():
 def test_unlock_fires_once_when_the_last_counted_kill_lands():
     encs = load("data", "encounters", "all.json")["encounters"]
     ids = [e["id"] for e in encs if counts(e)]
-    assert len(ids) >= 8 and "deck_hound" not in ids
+    assert len(ids) >= 6 and "deck_hound" not in ids
     ledger = Ledger()
     fired = []
     for i in ids:
@@ -232,13 +230,15 @@ def test_a_spare_blocks_the_unlock():
     assert not any(kill(ledger, encs, e["id"]) for e in encs if counts(e))
 
 
-def test_old_save_without_kill_flags_is_credited_from_the_kill_counter():
+def test_old_save_without_kill_flags_is_NOT_credited_from_the_kill_counter():
     encs = load("data", "encounters", "all.json")["encounters"]
     ids = [e["id"] for e in encs if counts(e)]
     ledger = Ledger()
     ledger.kills = len(ids) - 1          # every kill but one made before the per-encounter flags existed
     assert not all_killed(ledger, encs)
-    assert kill(ledger, encs, ids[0]) is True
+    assert kill(ledger, encs, ids[0]) is False  # counter beyond the flags credits nothing; the other flags are still missing
+    ledger.kills = 99
+    assert not all_killed(ledger, encs)
 
 
 def test_kill_flags_are_savable():

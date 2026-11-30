@@ -68,8 +68,10 @@ ENEMY_SRC = os.path.join(ROOT, "game", "sprites_src", "enemies")
 # game\sprites_src\weapons\. They are mirrored like every other animation, so the battle screen asks for
 # pp_art_has("spr_pp_knife") and gets a frame count instead of a hardcoded path.
 WEAPON_SRC = os.path.join(ROOT, "game", "sprites_src", "weapons")
+# Card BULLETS-AND-SOUL: dodge bullets and SOUL sheets, written by art\make_bullets_soul.py.
+BULLET_SRC = os.path.join(ROOT, "game", "sprites_src", "bullets")
 SOURCES = (SRC, ENV_SRC, CHARS_SRC, ENV_QUAY_SRC, ENV_HALLS_SRC, ENV_STREET_SRC, ENV_QUAY_STORM_SRC,
-           DRIVE_SRC, BG_SRC, ENEMY_SRC, WEAPON_SRC)
+           DRIVE_SRC, BG_SRC, ENEMY_SRC, WEAPON_SRC, BULLET_SRC)
 DST = os.path.join(ROOT, "game", "datafiles", "art")
 INDEX = "title_manifest.json"
 
@@ -271,6 +273,9 @@ SFX_CUES = (
     "footstep", "door_hatch", "encounter_swoosh", "thunder_soft",
     "car_engine_loop", "wind_quay",
     "item_get", "heal", "hit_light", "hit_heavy", "miss", "crit",
+    "gun_shot", "crit_star",
+    "knife_slash",
+    "zap", "thunder_crack", "kirin_gather", "kirin_strike", "splash", "entropy", "rumble", "trident_thrust", "tidal_whoosh", "whirlpool_swirl", "finale_crash",
     "level_up", "alarm", "wave_wash", "save_jingle", "game_over",
     # Card PP-CUTSCENE-REAL (t_83c3840b): the intro's two beds and the merge. A cue that is rendered but not
     # listed here is never mirrored into the build, and the game then says "not in sfx/sfx.json" at the beat that

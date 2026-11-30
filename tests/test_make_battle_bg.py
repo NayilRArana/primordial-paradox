@@ -77,7 +77,7 @@ def test_the_block_is_read_from_the_layout_in_pixels():
     assert os.path.abspath(path) == os.path.abspath(LAYOUT)
     # 2026-11-02: three party members (Zeus, Kronos, Hades), so three slots. The floor the strips bake is unchanged
     # (1920 px, rows 32 to 111) because the dropped fourth slot lay below the 112 px strip.
-    assert rects == [(224, 32, 24, 32), (224, 64, 24, 32), (224, 96, 24, 32)]
+    assert rects == [(224, 32, 24, 32), (224, 64, 24, 32), (224, 96, 24, 32), (224, 128, 24, 32)]
 
     with open(LAYOUT, "r", encoding="utf-8-sig") as handle:
         data = json.load(handle)

@@ -143,7 +143,10 @@ def test_the_legend_and_the_classes_cover_every_character_the_map_uses():
     classes = load(CLASSES)["classes"]
     row = room(court.MAP_ID)
     used = set("".join(grid))
-    assert used == set(classes) == set(row["tile_legend"])
+    # ART-OSM-CARPARK: the sheet also carries the car park's appended tiles, which this room never uses.
+    extras = {court.CHARS[i] for i, (g, _v, _p) in enumerate(tiles) if g in court.EXTRA_GLYPHS}
+    assert used | extras == set(classes) == set(row["tile_legend"])
+    assert not (used & extras)
     for y, cells in enumerate(grid):
         for x, ch in enumerate(cells):
             assert row["collision"][y][x] == ("1" if classes[ch]["solid"] else "0")

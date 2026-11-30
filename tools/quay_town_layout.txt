@@ -92,3 +92,10 @@ ff===b:::b====L==b===LpppL==b==L==b==b===b===fff
 @trigger 24 32 scene quay_bridge_wind condition=!morgan_resolved touch=true
 @trigger 23 35 save quay_rest_pier
 @trigger 5 30 save quay_rest_tower
+@trigger 24 9 marker quay_gull once=true marker_kind=wild
+@trigger 22 33 marker quay_rats once=true marker_kind=wild condition=!kill_quay_rats
+@trigger 23 33 marker quay_rats once=true marker_kind=wild condition=!kill_quay_rats
+@trigger 24 33 marker quay_rats once=true marker_kind=wild condition=!kill_quay_rats
+@trigger 24 21 marker quay_knot once=true marker_kind=wild
+@trigger 25 30 marker quay_officer once=true marker_kind=wild
+@trigger 27 31 marker quay_wave once=true marker_kind=wild

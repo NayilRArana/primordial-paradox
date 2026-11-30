@@ -400,7 +400,10 @@ def test_the_cli_prints_the_network_window_with_no_row(overlay, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["rows"] == []
     text = " ".join(line["text"] for line in payload["lines"])
-    assert "NETWORK OFF" in text
+    with open(BAKE, encoding="utf-8") as handle:
+        header = json.load(handle)["bake"]
+    assert overlay.network_badge_text(header) in text, "the badge words come from the bake header's own flags"
+    assert ("NETWORK OFF" in text) == (bool(header.get("offline")) or not bool(header.get("network")))
     assert not any(line["tier"] == "hash" for line in payload["lines"])
 
 
@@ -621,15 +624,16 @@ def test_the_receipt_plates_print_the_bake_numbers_and_the_ledger_ids(overlay):
              for part in layout["receipt_plates"]}
     for part in plates:
         assert drawn[part["name"]][-1] == "RECEIPT %s" % part["receipt"], "the id is on the plate's second line"
-    assert plates[2]["text"] == "META.LIVE_SHARE_PCT 52.4%", "the share is printed as the ledger holds it"
+    assert plates[2]["text"] == "META.LIVE_SHARE_PCT %s%%" % round(100.0 * block["live"] / block["calls_attempted"], 1), "the share is printed as the ledger holds it"
     # Card t_9b689430 (judge panel 2026-11-15, fix 2): the panel found no model named on any of the three
     # receipts, so the first plate of the strip names it on its own line, where it costs no height.
-    assert plates[0]["text"] == "META.MODEL_CALLS 21 MUSE-SPARK-1.3", \
+    assert plates[0]["text"] == "META.MODEL_CALLS %s %s" % (block["calls_attempted"], block["model"].upper()), \
         "the first receipt names the model the bake header holds"
-    assert plates[1]["text"] == "META.LIVE_ROWS 11", "the other two plates keep their own number and nothing else"
-    for name, receipt in PANEL_RECEIPTS.items():
+    assert plates[1]["text"] == "META.LIVE_ROWS %s" % block["live"], "the other two plates keep their own number and nothing else"
+    held = {entry["name"]: entry["receipt"] for entry in block["counts"].values() if isinstance(entry, dict) and "receipt" in entry}
+    for name in PANEL_RECEIPTS:
         part = [item for item in plates if item["name"] == name][0]
-        assert part["receipt"] == receipt, "the plate prints the receipt the panel's measured facts name"
+        assert part["receipt"] == held[name], "the plate prints the receipt the bake header's counts name"
 
 
 def test_the_plate_refuses_a_number_the_ledger_does_not_hold(overlay):

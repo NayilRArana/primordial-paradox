@@ -217,7 +217,10 @@ def test_the_car_park_beats_are_in_the_cards_order():
     assert commands[cut]["steps"] == 1, "B2's cut takes %r steps; the card asks for a cut, not a dip" % commands[cut]["steps"]
     hold = commands[cut + 1]
     assert hold["cmd"] == "wait" and hold["steps"] >= 60, "B2's black is not held"
-    back_in = commands[cut + 2]
+    # 2026-11-29: Urien is spawned during the black (a spawn is not a beat), so the cut back in is the next fade.
+    after = [c for c in commands[cut + 2:cut + 4] if c["cmd"] != "spawn"]
+    assert any(c["cmd"] == "spawn" and c["actor"] == "urien" for c in commands[cut + 2:cut + 4]),         "Urien is not on the floor when B3 cuts back in"
+    back_in = after[0]
     assert back_in["cmd"] == "fade" and back_in["mode"] == "in" and back_in["steps"] == 1, \
         "B3 does not cut back in"
 

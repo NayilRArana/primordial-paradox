@@ -34,7 +34,9 @@ TITLE_DATA = os.path.join(ROOT, "data", "title.json")
 
 # The save calls the title is allowed to make. It reads the slot, asks whether it holds a run, applies it, and starts a
 # new one; it never writes, reads or parses the file itself, because that is pp_save's own business (card R26).
-ALLOWED_SAVE_CALLS = {"pp_save_title_start", "pp_save_ready", "pp_save_apply", "pp_save_new_game"}
+# 2026-11-30: three slots, so the picker also asks which slots hold a run, selects one and draws its summary line.
+ALLOWED_SAVE_CALLS = {"pp_save_title_start", "pp_save_ready", "pp_save_apply", "pp_save_new_game", "pp_save_any_ready",
+                      "pp_save_busy", "pp_save_slot_select", "pp_save_slot_summary", "pp_save_slot_used"}
 
 
 def code_of(path):
@@ -78,12 +80,13 @@ def continue_branch(select_body):
     start = select_body.find('_name == "CONTINUE"')
     assert start != -1, "pp_title_select has no CONTINUE arm"
     end = select_body.find('_name == "SETTINGS"', start)
-    return select_body[start:end if end != -1 else len(select_body)]
+    # The load itself happens in the slot picker's step since the three slots (2026-11-30).
+    return select_body[start:end if end != -1 else len(select_body)] + body_of(code_of(TITLE), "pp_title_step_slots")
 
 
 def continue_is_inert(branch):
     """True when the ready check comes first and a row that is not ready leaves before the apply."""
-    ready = branch.find("pp_save_ready(")
+    ready = branch.find("pp_save_slot_used(")
     apply_at = branch.find("pp_save_apply(")
     if ready == -1 or apply_at == -1 or ready > apply_at:
         return False
@@ -133,6 +136,8 @@ def test_new_game_starts_the_crawl():
     select = body_of(code_of(TITLE), "pp_title_select")
     start = select.find('_name == "NEW GAME"')
     arm = select[start:select.find('_name == "CONTINUE"', start)]
+    assert '_s.phase = "slots"' in arm, "NEW GAME opens the slot picker first"
+    arm = body_of(code_of(TITLE), "pp_title_start_intro")
     assert '_s.phase = "intro"' in arm
     assert "pp_title_crawl_new(_s)" in arm, "the crawl must be built from pp_text's beats when NEW GAME is chosen"
 
@@ -163,7 +168,7 @@ def test_the_inert_check_bites():
     """The check above must fail on the defect it exists for: an unguarded apply, and a guard after the apply."""
     unguarded = 'if (_name == "CONTINUE") { pp_audio_play("menu_select"); pp_save_apply(); return; }'
     assert not continue_is_inert(unguarded)
-    guard_after = 'if (_name == "CONTINUE") { pp_save_apply(); if (!pp_save_ready()) { return; } return; }'
+    guard_after = 'if (_name == "CONTINUE") { pp_save_apply(); if (!pp_save_slot_used(1)) { return; } return; }'
     assert not continue_is_inert(guard_after)
 
 

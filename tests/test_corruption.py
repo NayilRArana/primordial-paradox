@@ -65,7 +65,7 @@ def test_gml_applies_scaling_to_every_player_damage_path():
     assert "if (pp_kill_tier() <= 0) return 1.0;" in LEDGER
     assert 'return pp_corrupt_damage(max(1, round(_raw * _battle.actor.power_multiplier)), "weapon")' in DIRECTOR
     assert DIRECTOR.count('pp_corrupt_damage(') >= 4, "bar, reticle crit, reticle shot and power"
-    assert 'pp_corrupt_damage(_power.power, "power")' in DIRECTOR
+    assert 'pp_corrupt_damage(_power.power, variable_struct_exists(_power, "cap_kind")' in DIRECTOR
     body = DIRECTOR[DIRECTOR.index("function pp_battle_hurt_enemy"):DIRECTOR.index("function pp_battle_say")]
     assert "pp_corrupt" not in body, "scaling happens before the hit, once"
 
@@ -88,7 +88,7 @@ def test_power_selection_is_strongest_unlocked_and_never_a_foreign_power():
     assert "powers[0]" not in body
     # mirror: before the unlock Zander gets Static Jab, after it Sky Splitter
     def pick(unlocked):
-        rows = [p for p in POWERS.values() if p.get("wielder") == "zander" and ("unlock_flag" not in p or unlocked)]
+        rows = [p for p in POWERS.values() if p.get("wielder") == "zander" and "cap_kind" not in p and ("unlock_flag" not in p or unlocked)]
         return max(rows, key=lambda r: r["power"])["id"]
     assert pick(False) == "static_jab" and pick(True) == "sky_splitter"
 

@@ -127,31 +127,55 @@ def build_layout():
     rows[7][25] = "L"
     rows[7][2] = "T"
     rows[7][29] = "T"
+    span(7, 14, 17, ":")         # the path from the door down to the lowered kerb
 
-    # The car park itself: two banks of bays either side of a driving aisle, on tarmac.
-    for y in (8, 10, 11, 12, 14, 15):
+    # Card ART-OSM-CARPARK (2026-11-29), after OpenStreetMap way 133410532 (the Montefiore surface car park, Wessex
+    # Crescent): the halls block and its lawn lie to the north, the kerb with a lowered, tactile crossing and
+    # bollards (nodes 1650528512, 1639139390, 14287705542, 14287705543) edges the aisle, the aisle runs east to west
+    # with the swing gate (node 12037472793) at its west end, and the perpendicular bays are on ONE side only, the
+    # south. The pair stand in the aisle at x 14 to 15 and walk north to y 10 and back: that path stays open.
+    span(8, 1, 30, ":")
+    span(8, 0, 0, "H")
+    span(8, 31, 31, "H")
+    span(8, 14, 15, "+")         # the lowered kerb with a narrow band of buff tactile paving
+    for x in (11, 20):
+        rows[8][x] = "B"         # bollards either side of the crossing
+    rows[8][4] = "P"             # the permit holders sign by the gate
+    for y in range(9, 15):       # the aisle: plain tarmac
         span(y, 1, 30, ",")
         span(y, 0, 0, "H")
         span(y, 31, 31, "H")
-    for y in (9, 13):
+    for y in (10, 11, 12, 13):   # the way in from Wessex Crescent, west end, closed by the swing gate
+        rows[y][0] = ":"
+    rows[10][1] = "G"
+    rows[11][1] = "I"
+    rows[12][1] = "I"
+    rows[13][1] = "G"
+
+    # The bays: ten bays of three tiles (divider, then a two tile car or an empty bay), rows 15 to 17.
+    bays = [3, 1, None, 2, 0, 1, 3, None, 2, 1]   # car design per bay; 0 is the green estate Konrad drove in
+    for y in (15, 16, 17):
         span(y, 1, 30, ",")
         span(y, 0, 0, "H")
         span(y, 31, 31, "H")
-        for x in range(1, 31):
-            if (x - 1) % 3 == 0:
-                rows[y][x] = "-"     # a bay divider every three tiles
+        for k in range(10):
+            rows[y][1 + 3 * k] = "d"
+    for k, design in enumerate(bays):
+        if design is None:
+            continue
+        for ty in range(3):
+            for tx in range(2):
+                rows[15 + ty][2 + 3 * k + tx] = court.CAR_CHARS[design][ty * 2 + tx]
 
-    # The exit lane along the south edge, open to the road through the hedge at the west end.
-    for y in (16, 17):
-        span(y, 0, 30, ":")
-        span(y, 31, 31, "H")
-
-    # The lawn below the lane, with the boundary planting and a bin nobody empties.
-    for y in range(18, 23):
+    # The pavement along the south of the bays, then the lawn and the boundary planting.
+    span(18, 1, 30, ":")
+    span(18, 0, 0, "H")
+    span(18, 31, 31, "H")
+    for y in range(19, 23):
         span(y, 1, 30, "o")
         span(y, 0, 0, "H")
         span(y, 31, 31, "H")
-    for (x, y) in ((3, 18), (10, 19), (22, 18), (28, 20), (16, 21)):
+    for (x, y) in ((3, 19), (10, 20), (22, 19), (28, 21), (16, 22)):
         rows[y][x] = "T"
     rows[21][6] = "n"
     span(23, 0, W - 1, "H")
@@ -282,6 +306,11 @@ def preview(layout):
 
 
 def main():
+    if "--relayout" in sys.argv:
+        with io.open(LAYOUT, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("\n".join(build_layout()) + "\n")
+        print("make_car_park: layout rewritten from build_layout()")
+        return 0
     check = "--check" in sys.argv
     layout = load_layout()
     index, by_glyph = sheet_index()

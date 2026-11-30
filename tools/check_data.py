@@ -92,12 +92,15 @@ PATTERN_FIELD_RANGES = {
     "accel": (-0.05, 0.05),
     "curve": (-6, 6),
     "life": (30, 900),
-    "size": (8, 16),
+    "size": (8, 32),
     "delay": (0, 12),
     "jitter_angle": (0, 180),
 }
 WOBBLE_RANGES = {"amp": (0, 8), "period": (10, 120)}
 
+PATTERN_SIZES = (8, 16, 32)
+MERCY_SPEED_MAX = 1.3
+FX_KINDS = ("column", "lane", "flash", "shake", "name", "tint", "ring", "raise", "plant")
 PATTERN_SHAPES = {"rain", "wall", "ring", "fan", "spiral", "sweep", "pincer", "lob"}
 PATTERN_AIM = {"fixed", "at_marker"}
 ORIGIN_NAMES = {"top", "bottom", "left", "right", "centre", "corner"}
@@ -594,6 +597,27 @@ class Checker:
                         if not isinstance(frame, int) or frame < 1:
                             self.error(filename, "%s.slash_frames[%d]" % (path, frame_index),
                                        "must be a frame number, 1 or above (0 is the icon)")
+                # Gun card 2026-11-30: the equipment fields. A row with no action is the timing bar weapon it always
+                # was; the reticle weapon names its shot count and its crit damage, and the two flags that make it
+                # ownable and equippable are story flags from data/flags.json, so a typo is a checker error.
+                action = self.want(row, "action", "str", filename, path)
+                if action is not None and action not in ("bar", "reticle"):
+                    self.error(filename, path + ".action", "must be bar or reticle")
+                if action == "reticle":
+                    shots = self.require(row, "shots", "int", filename, path)
+                    if shots is not None:
+                        self.in_range(shots, 1, 6, filename, path + ".shots")
+                    crit = self.require(row, "crit_damage", "int", filename, path)
+                    if crit is not None:
+                        self.in_range(crit, 1, 99, filename, path + ".crit_damage")
+                    self.require(row, "action_name", "str", filename, path)
+                    self.require(row, "wielder", "str", filename, path)
+                for flag_field in ("own_flag", "equip_flag"):
+                    flag_name = self.want(row, flag_field, "str", filename, path)
+                    if flag_name is not None:
+                        self.ref(ids, "flag", flag_name, filename, path + "." + flag_field)
+                if self.want(row, "equip_flag", "str", filename, path) is not None:
+                    self.require(row, "wielder", "str", filename, path)
             elif kind in ("cure", "will_heal", "inflict", "attack"):
                 self.require(row, "description", "str", filename, path)
                 self.require(row, "use_lines", "list", filename, path)
@@ -1048,6 +1072,9 @@ class Checker:
                         self.in_range(count, 1, 99, filename, reward_path + ".count")
             else:
                 self.error(filename, path + ".rewards", "missing required field")
+            bands = self.want(row, "mercy_bands", "list", filename, path)
+            if bands is not None:
+                self.check_mercy_bands(bands, path)
             phases = self.want(row, "phases", "list", filename, path)
             if phases is not None:
                 self.check_enemy_phases(phases, path, kind, patterns, ids)
@@ -1058,6 +1085,35 @@ class Checker:
                 if name in ids["enemy"] and ids["enemy"][name] is not row:
                     self.error(filename, path + ".id", "duplicate id %r" % name)
                 ids["enemy"][name] = row
+
+    def check_mercy_bands(self, bands, path):
+        """Three ascending mercy bands (percent of the meter); speed_mult 1.0 to MERCY_SPEED_MAX, fx_power 1 to 3, the
+        first band starts at 0 and is the baseline (1.0). Spec 18 section 10 (2026-11-30)."""
+        filename = "data/enemies/all.json"
+        where = path + ".mercy_bands"
+        if len(bands) != 3:
+            self.error(filename, where, "needs exactly 3 bands")
+            return
+        previous = -1
+        for index, band in enumerate(bands):
+            here = "%s[%d]" % (where, index)
+            if not isinstance(band, dict):
+                self.error(filename, here, "must be an object")
+                continue
+            low = self.require(band, "min", "int", filename, here)
+            mult = self.require(band, "speed_mult", "num", filename, here)
+            power = self.require(band, "fx_power", "int", filename, here)
+            if low is not None:
+                self.in_range(low, 0, 100, filename, here + ".min")
+                if low <= previous or (index == 0 and low != 0):
+                    self.error(filename, here + ".min", "bands ascend strictly and the first starts at 0")
+                previous = low
+            if mult is not None:
+                self.in_range(mult, 1.0, MERCY_SPEED_MAX, filename, here + ".speed_mult")
+                if index == 0 and mult != 1.0:
+                    self.error(filename, here + ".speed_mult", "the first band is the baseline, 1.0")
+            if power is not None:
+                self.in_range(power, 1, 3, filename, here + ".fx_power")
 
     def check_enemy_phases(self, phases, path, kind, pool, ids):
         """Spec 18 section 7 refusals 1 and 2, and the attack band: the phase list is data, so every fault lives here.
@@ -1281,8 +1337,14 @@ class Checker:
                     if value is not None:
                         self.in_range(value, low, high, filename, "%s.%s" % (frame_path, field_name))
                 size = frame.get("size")
-                if isinstance(size, int) and size not in (8, 16):
-                    self.error(filename, frame_path + ".size", "must be 8 or 16 (spec 08)")
+                if isinstance(size, int) and size not in PATTERN_SIZES:
+                    self.error(filename, frame_path + ".size", "must be one of %s (spec 08, giant 32 added 2026-11-30)" % (PATTERN_SIZES,))
+                min_band = frame.get("min_band")
+                if min_band is not None and not (isinstance(min_band, int) and 0 <= min_band <= 2):
+                    self.error(filename, frame_path + ".min_band", "must be 0, 1 or 2")
+                sprite = frame.get("sprite")
+                if sprite is not None and not (isinstance(sprite, str) and sprite.startswith("spr_pp_")):
+                    self.error(filename, frame_path + ".sprite", "must be a spr_pp_ sheet name")
                 origin = frame.get("origin")
                 if isinstance(origin, str):
                     if origin not in ORIGIN_NAMES:
@@ -1315,6 +1377,28 @@ class Checker:
                         self.error(filename, frame_path,
                                    "last spawn at step %s is at or past the pattern length %s"
                                    % (at + (count - 1) * delay, length))
+
+            fx_rows = row.get("fx", [])
+            if not isinstance(fx_rows, list):
+                self.error(filename, path + ".fx", "must be a list")
+                fx_rows = []
+            for fx_index, fx in enumerate(fx_rows):
+                fx_path = "%s.fx[%d]" % (path, fx_index)
+                if not isinstance(fx, dict):
+                    self.error(filename, fx_path, "must be an object")
+                    continue
+                if fx.get("kind") not in FX_KINDS:
+                    self.error(filename, fx_path + ".kind", "must be one of %s" % (FX_KINDS,))
+                for key in ("at", "dur"):
+                    if not isinstance(fx.get(key), int):
+                        self.error(filename, fx_path + "." + key, "missing or not an integer")
+                if isinstance(fx.get("dur"), int):
+                    self.in_range(fx["dur"], 1, 120, filename, fx_path + ".dur")
+                if isinstance(fx.get("at"), int) and length is not None and fx["at"] >= length:
+                    self.error(filename, fx_path + ".at", "effect starts at or past the pattern length %s" % length)
+                for text in [fx.get("text", "")] + list(fx.get("alt", [])):
+                    if not isinstance(text, str) or len(text) > 16:
+                        self.error(filename, fx_path + ".text", "text and alt strings are at most 16 characters")
 
             if isinstance(name, str):
                 if name in ids["pattern"] and ids["pattern"][name] is not row:
@@ -1957,6 +2041,21 @@ def fit_spawn(x, y, size, marker_x, marker_y):
             marker_y + lengthdir_y(SPAWN_EXCLUSION, direction) - size / 2)
 
 
+def apply_band(pattern: dict, band: int, speed_mult: float) -> dict:
+    """The pattern as the arena plays it at one mercy band: groups with a higher min_band drop out and every speed is
+    scaled at spawn and clamped to the 4.0 ceiling. pp_dodge_recipe.gml does the same two things."""
+    out = dict(pattern)
+    frames = []
+    for frame in pattern["frames"]:
+        if frame.get("min_band", 0) > band:
+            continue
+        copy = dict(frame)
+        copy["speed"] = min(4.0, frame["speed"] * speed_mult)
+        frames.append(copy)
+    out["frames"] = frames
+    return out
+
+
 def simulate(pattern: dict, seed: int = 1, trace: bool = False) -> dict:
     """Run one recipe with the marker parked at the arena centre and report what happened.
 
@@ -2071,7 +2170,7 @@ def check_simulations(checker: Checker) -> None:
         if not isinstance(pattern, dict) or "frames" not in pattern:
             continue
         try:
-            result = simulate(pattern)
+            result = simulate(apply_band(pattern, 0, 1.0))
         except (KeyError, TypeError, ZeroDivisionError) as exc:
             checker.error(filename, path, "simulation failed: %s" % exc)
             continue
@@ -2084,6 +2183,14 @@ def check_simulations(checker: Checker) -> None:
         if isinstance(declared, int) and result["peak"] > declared:
             checker.error(filename, path, "peak %d concurrent hazards exceeds declared max_concurrent %d"
                            % (result["peak"], declared))
+        # The highest mercy band plays the same pattern with the extra groups and the top speed multiplier.
+        for band, mult in ((1, 1.15), (2, MERCY_SPEED_MAX)):
+            top = simulate(apply_band(pattern, band, mult))
+            if isinstance(declared, int) and top["peak"] > declared:
+                checker.error(filename, path, "at mercy band %d (speed x%s) the peak is %d, above declared max_concurrent %d"
+                               % (band, mult, top["peak"], declared))
+            if top["exclusion_violations"] > 0 or not top["finished"]:
+                checker.error(filename, path, "the top mercy band breaks the exclusion radius or the step cap")
 
 
 # ---------------------------------------------------------------------------------------------------------------

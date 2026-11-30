@@ -218,10 +218,13 @@ def door_tiles(row: dict) -> list:
             if legend.get(char) == "door"]
 
 
+SIDE_FIGHTS = ("quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave", "office_slime")
+
+
 def markers_of(row: dict) -> list:
-    """Encounter markers, with D1's default of story for a row that does not state the kind."""
+    """Encounter markers of the D1 ruling (default kind story); the optional side fights SIDE_FIGHTS are not part of it."""
     return [(trigger.get("marker_kind", "story"), trigger["x"], trigger["y"], trigger["id"])
-            for trigger in triggers_of(row, "marker")]
+            for trigger in triggers_of(row, "marker") if trigger["id"] not in SIDE_FIGHTS and trigger.get("marker_kind") != "pedestrian"]
 
 
 def handback_tiles(row: dict, scenes: dict, map_id: str = ARRIVAL_MAP) -> set:
@@ -578,7 +581,8 @@ def test_the_marker_mix_is_the_one_the_ruling_names(arrival):
     assert arrival["encounters"] == "scripted", (
         "the block declares encounters %r; D1 keeps the block scripted" % arrival.get("encounters"))
     kinds = [kind for kind, _x, _y, _id in markers_of(arrival)]
-    explicit = [trigger for trigger in triggers_of(arrival, "marker") if "marker_kind" in trigger]
+    explicit = [trigger for trigger in triggers_of(arrival, "marker")
+                if "marker_kind" in trigger and trigger["id"] not in SIDE_FIGHTS and trigger["marker_kind"] != "pedestrian"]
     assert len(explicit) == len(kinds), "a marker on this row does not state its marker_kind (D1 rule 4)"
     assert kinds.count("wild") == 0, "%d wild marker(s) on a scripted block" % kinds.count("wild")
     # D1 named one story marker, the first encounter's tile. Since the three battle demo (2026-11-01) the first fight is
@@ -586,7 +590,7 @@ def test_the_marker_mix_is_the_one_the_ruling_names(arrival):
     assert kinds.count("story") == 0, ("the block carries %d story marker(s); the three battle demo chains the first "
                                        "fight in the gate scenes" % kinds.count("story"))
 
-    for marker in triggers_of(arrival, "marker"):
+    for marker in [m for m in triggers_of(arrival, "marker") if m.get("marker_kind") != "pedestrian"]:
         assert marker["once"] is True, "a story marker fires once and never re-arms (D1), this one does not"
 
 

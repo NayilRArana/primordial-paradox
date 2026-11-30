@@ -75,6 +75,20 @@ REGISTER = (
         "receipt": "52f2563afd15a0cf79c1304623c2e840ea470f1dcd38dc77483f4515c8dbe54f.json",
     },
     {
+        "model": "muse-ember-1.0",
+        "role": "the writing: briefs and lines drafted in the entry's own voice",
+        "kind": "chat",
+        "call": "a concept art brief for Percy, asked for JSON",
+        "receipt": "3cc20bcb9b12ebfd8e1b34113c8b85f3fe401ca0b71845efd1ecd8ac4abb6775.json",
+    },
+    {
+        "model": "muse-ember-1.0",
+        "role": "the art critic: one frame scored for NES palette and readability before it is used",
+        "kind": "vision",
+        "call": "one 522 byte test frame, asked for nes, read and charm scores and a list of problems",
+        "receipt": "16d9f25234f39f432c6b975ca3f49b0e88d2643a9fb7b51e3f8d4c07f7d1597b.json",
+    },
+    {
         "model": "muse-image-1.0",
         "role": "concept art: the knight concept the sprite pipeline draws from",
         "kind": "image",

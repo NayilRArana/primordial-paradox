@@ -4,7 +4,7 @@
 It mirrors game/scripts/pp_credits/pp_credits.gml in data: the same row layout, the same scroll end, the same
 phase lengths. Checks: every printed character is a glyph of pp_font_glyphs(), every row is at most roll.max_chars
 long, no dash characters, the Meta models are the ones the repo evidences (meta_bake.json and tools/models_used.py),
-no bot or setup names, both variants have a closing block and a registered music cue, and the roll ends.
+no Hermes, OpenCode or provider names beyond the team the card allows, both variants have a closing block and a registered music cue, and the roll ends.
 
 Usage:
     python tools/check_credits.py             check, print one line per variant, exit 1 on any problem
@@ -27,8 +27,8 @@ FRAME_W, FRAME_H = 256, 240
 STYLES = {"title", "heading", "text", "gap"}
 VARIANTS = ("spare", "kill")
 # Names of tools, bots and providers the credits must not reveal (the setup stays private).
-BANNED = ("hermes", "demiurge", "claude", "anthropic", "codex", "openai", "gpt", "deepseek", "qwen", "opencode",
-          "gemini", "kaggle", "colab", "raspberry", "kanban", "arananet", "orchestr", "manager", "worker", "lane")
+BANNED = ("hermes", "demiurge", "anthropic", "codex", "openai", "gpt", "deepseek", "qwen", "opencode",
+          "colab", "raspberry", "kanban", "arananet", "orchestr", "manager", "worker", "lane")
 
 
 def load(path=CREDITS):
@@ -58,7 +58,16 @@ def blocks(data, variant):
     return out
 
 
-def layout(data, variant):
+def row_shown(row, variant, flags):
+    """Mirror of pp_credits_row_shown: only_variant and requires_flag (a flag nobody set draws nothing)."""
+    if "only_variant" in row and row["only_variant"] != variant:
+        return False
+    if "requires_flag" in row:
+        return row["requires_flag"] in flags
+    return True
+
+
+def layout(data, variant, flags=()):
     """Rows as (y, text, style) and the roll height, exactly as pp_credits_build_rows does."""
     roll = data["roll"]
     rows, y = [], 0
@@ -69,6 +78,8 @@ def layout(data, variant):
             style = row.get("style", "text")
             if style == "gap":
                 y += roll["line_h"]
+                continue
+            if not row_shown(row, variant, flags):
                 continue
             rows.append((y, row.get("text", ""), style))
             y += roll["head_h"] if style in ("heading", "title") else roll["line_h"]

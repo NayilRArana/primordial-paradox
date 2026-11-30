@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, "output", "encounter_walk")
 # id: (map, spawn, tile before the marker, key to hold, hold seconds)
 CASES = {
     "quay_gull": ("southampton_town_quay", "start", (24, 8), "down", 0.22),
-    "quay_rats": ("southampton_town_quay", "start", (23, 17), "down", 0.22),
+    "quay_rats": ("southampton_town_quay", "start", (23, 32), "down", 0.22),
     "quay_knot": ("southampton_town_quay", "start", (24, 20), "down", 0.22),
     "quay_officer": ("southampton_town_quay", "start", (25, 29), "down", 0.22),
     "quay_wave": ("southampton_town_quay", "start", (27, 30), "down", 0.22),

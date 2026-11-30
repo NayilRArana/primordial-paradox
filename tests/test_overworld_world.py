@@ -240,7 +240,7 @@ def test_the_sailor_stands_one_tile_ahead_of_the_eight_step_walk(ship):
     a person nobody can reach.
     """
     spawn = ship["spawns"][SPAWN_NAME]
-    actors = ship.get("actors") or []
+    actors = [a for a in (ship.get("actors") or []) if a.get("kind") != "save_point"]  # save stars are not people
     assert len(actors) == 1, "ship_small carries %d actors; this card places exactly one" % len(actors)
     sailor = actors[0]
     walk_end_x = spawn["x"] + 8

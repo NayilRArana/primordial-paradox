@@ -41,17 +41,39 @@ def test_percy_kill_scenes_give_the_gun_and_the_spare_route_does_not():
 
 
 def test_reticle_arithmetic_matches_the_gml():
+    """Shrinking ring: pos is the outer ring radius; the constants are read from the GML so they cannot drift."""
+    code = _read("game", "scripts", "pp_battle_director", "pp_battle_director.gml")
+    def macro(name):
+        return code.split("#macro " + name + " ")[1].splitlines()[0].strip()
+    centre, perfect, miss = int(macro("PP_RET_CENTER_R")), int(macro("PP_RET_PERFECT")), int(macro("PP_RET_MISS_R"))
+    starts = json.loads(macro("PP_RET_START_R"))
+    speeds = json.loads(macro("PP_RET_SPEED"))
+    assert len(starts) >= 3 and len(speeds) >= 3 and speeds == sorted(speeds)
     gun = _items()["percys_flintlock"]
     lo, hi, crit = gun["damage_min"], gun["damage_max"], gun["crit_damage"]
-    perfect = 4
-    def shot(pos):
-        off = abs(pos - 50)
+    def shot(pos, r0=starts[0]):
+        if pos <= miss:
+            return 0, False
+        off = abs(pos - centre) * (2 if pos < centre else 1)
         if off <= perfect:
             return crit, True
-        return max(1, round(lo + (hi - lo) * (1 - off / 50))), False
-    assert shot(50) == (crit, True) and shot(54) == (crit, True)
-    assert shot(0)[0] == 1 and not shot(0)[1]
-    assert lo <= shot(30)[0] <= hi
+        c = min(1, max(0, 1 - off / max(1, r0 - centre)))
+        return max(1, round(lo + (hi - lo) * c)), False
+    assert shot(centre) == (crit, True) and shot(centre + perfect) == (crit, True)
+    assert shot(starts[0]) == (lo, False)            # pressed at once: a graze
+    assert shot(miss) == (0, False)                  # never pressed: a miss
+    assert lo <= shot(centre + 8)[0] <= hi and not shot(centre + 8)[1]
+    # every shot has time to react: at least 25 steps from start to the centre ring
+    for r0, sp in zip(starts, speeds):
+        assert (r0 - centre) / sp >= 25
+    assert 1 <= lo and hi < crit
+
+
+def test_reticle_is_a_ring_not_a_sweep():
+    code = _read("game", "scripts", "pp_battle_director", "pp_battle_director.gml")
+    for needle in ("function pp_battle_ret_ring", "pp_ret_howto_seen", "PP_RET_DRIFT_X", "_r.pos -= pp_battle_reticle_speed"):
+        assert needle in code, needle
+    assert "_r.dir" not in code
 
 
 def test_gml_wiring():

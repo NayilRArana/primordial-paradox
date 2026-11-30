@@ -89,7 +89,10 @@ def test_every_effect_is_written(fresh_build):
     # The 31st is wind_quay (card t_321826d8), the quay's hurricane loop.
     # The 32nd, 33rd and 34th are card PP-CUTSCENE-REAL's (t_83c3840b): park_ambient and water_quay, the intro's
     # two held beds, and merge_swell, the one sound the card says may not be silent. The pin moves with the table.
-    assert len(names) == 34
+    # The 35th and 36th are the Gun card (2026-11-30): gun_shot and crit_star.
+    # The 37th to 45th are FX2 (2026-11-30): zap, thunder_crack, splash, entropy, rumble, trident_thrust, tidal_whoosh,
+    # whirlpool_swirl and finale_crash, the attack cues.
+    assert len(names) == 47   # KIRIN 2026-11-30: kirin_gather and kirin_strike
     for name in names:
         wav_path = os.path.join(out_dir, name + ".wav")
         assert os.path.exists(wav_path), "missing %s" % wav_path

@@ -91,11 +91,12 @@ def test_the_storm_draws_the_gate_and_the_meter_after_the_flash():
     assert tail.index("pp_storm_hud_draw(_s)") > tail.index("pp_storm_gate_draw(_world, _s)")
 
 
-def test_the_clock_is_the_storms_own_step_count():
+def test_the_hud_shows_the_world_mercy_not_the_storm_clock():
     hud = body(read(STORM), "pp_storm_hud_draw")
-    assert "var _secs = _s.steps div 60;" in hud
-    assert '"STORM " + string(_secs div 60) + ":" + string_format(_secs mod 60, 2, 0)' in hud
-    assert "pp_font_draw_plated_centre(_clock" in hud
+    assert "pp_world_mercy()" in hud and '"MERCY"' in hud
+    assert "STORM " not in hud and "pp_storm_wind()" not in hud
+    world = body(read(STORM), "pp_world_mercy")
+    assert "bosses_spared * 3" in world and "regulars_killed" in world and "return -1;" in world
 
 
 def test_the_wind_meter_is_the_mercy_the_fight_carried():
@@ -111,8 +112,6 @@ def test_the_wind_meter_is_the_mercy_the_fight_carried():
     assert "global.pp.last_battle.mercy" in mercy
     wind = body(storm, "pp_storm_wind")
     assert "return 100 - _m;" in wind
-    hud = body(storm, "pp_storm_hud_draw")
-    assert '"MERCY "' in hud and "pp_storm_mercy()" in hud and "pp_storm_wind()" in hud
 
 
 def test_the_gate_change_did_not_grow_a_second_hook_or_a_long_dash():
