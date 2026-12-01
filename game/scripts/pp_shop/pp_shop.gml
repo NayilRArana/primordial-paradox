@@ -170,7 +170,7 @@ function pp_shop_draw(_world) {
         draw_set_colour(pp_role_colour("ink"));
         draw_rectangle(PP_BOX_X, 8, PP_BOX_X + PP_BOX_W - 1, 159, true);
     }
-    pp_font_draw(string_upper(string(_s.shop.name)), 16, 16, 1);
+    pp_font_draw(pp_text_fit(string_upper(string(_s.shop.name)), 17), 16, 16, 1);
     var _gold_text = "GOLD " + string(pp_ledger_gold(global.pp_ledger));
     pp_font_draw(_gold_text, 224 - string_length(_gold_text) * 8, 16, 1);
 
@@ -192,10 +192,10 @@ function pp_shop_draw(_world) {
         }
         // A row the player cannot pay for is ruled through (one ink, no dim colour).
         if (_gold >= _inv[i].price) {
-            pp_font_draw(_name, 28, _y, 1);
+            pp_font_draw(pp_text_fit(_name, 19), 28, _y, 1);
             pp_font_draw(_price, _px, _y, 1);
         } else {
-            pp_font_draw_struck(_name, 28, _y, 1);
+            pp_font_draw_struck(pp_text_fit(_name, 19), 28, _y, 1);
             pp_font_draw_struck(_price, _px, _y, 1);
         }
     }
@@ -205,7 +205,7 @@ function pp_shop_draw(_world) {
         if (!is_undefined(_crow)) {
             var _desc = variable_struct_exists(_crow, "description") ? string(_crow.description) : "";
             pp_font_draw_wrapped(_desc, 16, 40 + PP_SHOP_ROWS * 12 + 4, 26, 8, 1);
-            pp_font_draw(pp_shop_effect_text(_crow), 16, 40 + PP_SHOP_ROWS * 12 + 32, 1);
+            pp_font_draw(pp_text_fit(pp_shop_effect_text(_crow), 26), 16, 40 + PP_SHOP_ROWS * 12 + 32, 1);
         }
     }
     if (_s.top > 0) pp_font_draw("^", 232, 40, 1);

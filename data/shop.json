@@ -4,7 +4,7 @@
   "shops": [
     {
       "id": "bargain_booze",
-      "name": "Bargain Booze and Sundries",
+      "name": "Booze and Bits",
       "location": "town_quay",
       "npc_line": "Cash or card. No returns. No judgment.",
       "currency": "gold",
@@ -165,7 +165,7 @@
     },
     {
       "id": "bloke_by_the_bins",
-      "name": "Quay Side Oddities",
+      "name": "Quayside Oddities",
       "location": "",
       "npc_line": "One novelty, no receipt, no questions.",
       "currency": "gold",

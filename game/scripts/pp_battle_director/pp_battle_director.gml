@@ -89,6 +89,7 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         // chosen; it passes through every slot each round, and the enemy answers after the last one.
         active: 0,
         sub_stage: "",
+        equip_cursor: 0,
         // Item kinds and status effects (2026-11-24): the item row the ITEM list is on, and the effect instances each
         // side carries ({ id, name, turns_left }). Both start empty, so a fight with no effect plays as it always did.
         item_cursor: 0,
@@ -351,6 +352,135 @@ function pp_equip_stat_text(_row) {
     if (variable_struct_exists(_row, "hits") && _row.hits > 1) _t += "x" + string(_row.hits);
     _t += " " + (variable_struct_exists(_row, "action_name") ? string(_row.action_name) : "TIMING");
     return _t;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// BATTLE EQUIP (2026-12-01): EQUIP is the sixth battle command. It opens a list of the active member's owned weapons
+// (the same pp_equip_list the pause menu reads), Z equips, X backs out. A swap is free: it never spends the turn, so
+// FIGHT or POWER is still chosen right after it. The UI strings live in data/items.json equip_ui.
+
+/// One equip_ui string from data, with a fallback so a missing key never draws nothing.
+function pp_equip_ui_text(_key, _fallback) {
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return _fallback;
+    if (!variable_struct_exists(global.pp_data, "items") || !is_struct(global.pp_data.items)) return _fallback;
+    if (!variable_struct_exists(global.pp_data.items, "equip_ui")) return _fallback;
+    var _ui = global.pp_data.items.equip_ui;
+    if (!is_struct(_ui) || !variable_struct_exists(_ui, _key)) return _fallback;
+    return string(_ui[$ _key]);
+}
+
+/// The owned weapons of the member whose command is being chosen.
+function pp_battle_equip_list(_battle) {
+    var _slot = pp_battle_active_slot(_battle);
+    if (!is_struct(_slot)) return [];
+    return pp_equip_list(string(_slot.id));
+}
+
+/// Signed number with its sign always shown: +3, -2, 0.
+function pp_equip_signed(_n) {
+    var _r = round(_n);
+    return (_r > 0 ? "+" : "") + string(_r);
+}
+
+/// The stat differences of a selected weapon against the held one as rows { label, delta }: ATK is the mean damage of one
+/// FIGHT (the band's middle times its hits), CRIT is the crit hit. Same sums as the pause menu's compare rows.
+function pp_equip_diff_parts(_now, _sel) {
+    var _nc = variable_struct_exists(_now, "crit_damage") ? _now.crit_damage : _now.damage_max;
+    var _sc = variable_struct_exists(_sel, "crit_damage") ? _sel.crit_damage : _sel.damage_max;
+    return [
+        { label: "ATK", delta: round(pp_equip_mean_damage(_sel) - pp_equip_mean_damage(_now)) },
+        { label: "CRIT", delta: _sc - _nc }
+    ];
+}
+
+/// The plain word after one number: ATK +4 harder, ATK -4 softer, CRIT +3 higher, CRIT -3 lower, 0 same.
+function pp_equip_diff_word(_label, _d) {
+    if (_d == 0) return pp_equip_ui_text("flat", "same");
+    if (_label == "ATK") return (_d > 0) ? pp_equip_ui_text("atk_up", "harder") : pp_equip_ui_text("atk_down", "softer");
+    return (_d > 0) ? pp_equip_ui_text("crit_up", "higher") : pp_equip_ui_text("crit_down", "lower");
+}
+
+/// The same difference as plain text, at most 28 columns: "ATK +4 harder CRIT -3 lower". The held weapon itself reads
+/// "IN HAND NOW" and no difference reads "SAME ATK AND CRIT". The font sheet has no plus glyph, so the DRAWN line paints
+/// the sign (pp_battle_draw_equip_diff); this string is the log and test form.
+function pp_equip_diff_text(_now, _sel) {
+    if (string(_now.id) == string(_sel.id)) return pp_equip_ui_text("in_hand", "IN HAND NOW");
+    var _parts = pp_equip_diff_parts(_now, _sel);
+    if (_parts[0].delta == 0 && _parts[1].delta == 0) return pp_equip_ui_text("same", "SAME ATK AND CRIT");
+    var _t = "";
+    for (var i = 0; i < array_length(_parts); i++) {
+        _t += (i > 0 ? " " : "") + _parts[i].label + " " + pp_equip_signed(_parts[i].delta) + " " + pp_equip_diff_word(_parts[i].label, _parts[i].delta);
+    }
+    return pp_text_fit(_t, PP_EQUIP_COLS);
+}
+
+/// Draw the difference line at (_x, _y): the words in the font, the sign as a painted plus or the font's minus.
+function pp_battle_draw_equip_diff(_now, _sel, _x, _y) {
+    var _parts = pp_equip_diff_parts(_now, _sel);
+    if (string(_now.id) == string(_sel.id) || (_parts[0].delta == 0 && _parts[1].delta == 0)) {
+        pp_font_draw(pp_equip_diff_text(_now, _sel), _x, _y, 1);
+        return;
+    }
+    var _cx = _x;
+    var _end = _x + PP_EQUIP_COLS * 8;
+    for (var i = 0; i < array_length(_parts); i++) {
+        var _d = _parts[i].delta;
+        var _num = string(abs(_d));
+        var _lab = _parts[i].label + " ";
+        var _word = " " + pp_equip_diff_word(_parts[i].label, _d) + " ";
+        if (_cx + (string_length(_lab) + 1 + string_length(_num) + string_length(_word)) * 8 > _end + 8) break;
+        pp_font_draw(_lab, _cx, _y, 1);
+        _cx += string_length(_lab) * 8;
+        if (_d > 0) {
+            draw_set_colour(pp_role_colour("text"));
+            draw_rectangle(_cx + 1, _y + 3, _cx + 5, _y + 4, false);
+            draw_rectangle(_cx + 3, _y + 1, _cx + 4, _y + 6, false);
+        } else if (_d < 0) {
+            pp_font_draw("-", _cx, _y, 1);
+        }
+        _cx += 8;
+        pp_font_draw(_num + _word, _cx, _y, 1);
+        _cx += (string_length(_num) + string_length(_word)) * 8;
+    }
+}
+
+/// Open the list with the cursor on the held weapon.
+function pp_battle_equip_open(_battle) {
+    var _list = pp_battle_equip_list(_battle);
+    var _cur = pp_battle_weapon_row(_battle);
+    _battle.equip_cursor = 0;
+    for (var i = 0; i < array_length(_list); i++) {
+        if (!is_undefined(_cur) && string(_list[i].id) == string(_cur.id)) _battle.equip_cursor = i;
+    }
+    _battle.sub_stage = "equip";
+    pp_audio_play("menu_select");
+}
+
+/// One step of the equip list: up and down walk it, Z equips (free, stays on the list's parent menu), X backs out.
+function pp_battle_equip_step(_battle) {
+    var _list = pp_battle_equip_list(_battle);
+    var _n = array_length(_list);
+    if (pp_pressed("cancel") || _n <= 0) {
+        _battle.sub_stage = "";
+        pp_audio_play("menu_cancel");
+        return;
+    }
+    var _dir = pp_menu_axis("up", "down");
+    if (_dir != 0) {
+        _battle.equip_cursor = (_battle.equip_cursor + _dir + _n) mod _n;
+        pp_audio_play("menu_move");
+    }
+    _battle.equip_cursor = clamp(_battle.equip_cursor, 0, _n - 1);
+    if (!pp_pressed("confirm")) return;
+    var _old = pp_battle_weapon_row(_battle);
+    var _oldid = is_undefined(_old) ? "none" : string(_old.id);
+    pp_equip_set(_list[_battle.equip_cursor]);
+    // The HELD line reads actor.weapon, so put the new weapon in the actor's hand at once.
+    pp_battle_strike_ready(_battle);
+    _battle.sub_stage = "";
+    pp_audio_play("menu_select");
+    // The free swap, proven in the log: the turn counter is printed as it stands and is never moved by an equip.
+    show_debug_message("PP: equip swap " + _oldid + " to " + string(_list[_battle.equip_cursor].id) + ", turn kept (turn " + string(_battle.turn) + ")");
 }
 
 // The crit rule for the timing bar: power is 100 at the exact centre; 94 or more is a CRIT (a 6 wide band).
@@ -721,6 +851,10 @@ function pp_battle_step_menu(_battle) {
             _battle.cursor_note_steps = 30;
             return;
         }
+        if (_entry.id == PPCommand.equip) {
+            pp_battle_equip_open(_battle);
+            return;
+        }
         if (_entry.id == PPCommand.power || _entry.id == PPCommand.item) {
             _battle.sub_stage = (_entry.id == PPCommand.power) ? "power" : "item";
             _battle.item_cursor = 0;
@@ -744,6 +878,10 @@ function pp_battle_step_menu(_battle) {
 
 /// One step of the POWER or ITEM row. Z uses it (the turn is spent here, exactly as the old direct press did), X goes back.
 function pp_battle_sub_step(_battle) {
+    if (_battle.sub_stage == "equip") {
+        pp_battle_equip_step(_battle);
+        return;
+    }
     if (pp_pressed("cancel")) {
         _battle.sub_stage = "";
         pp_audio_play("menu_cancel");
@@ -800,6 +938,7 @@ function pp_battle_high_swap(_battle) {
     var _table = pp_command_table();
     for (var i = 0; i < array_length(_table); i++) {
         if (_table[i].id == _battle.action) continue;
+        if (_table[i].id == PPCommand.equip) continue;   // equip is a free swap, never a turn's action
         if (!pp_command_state(_battle, _table[i].id).enabled) continue;
         array_push(_pool, _table[i].id);
     }
@@ -2515,7 +2654,7 @@ function pp_battle_draw(_battle) {
         // in data/enemies/all.json run to 11 characters (88 px) and the slot's centre would put the first glyph
         // outside the frame, so the name is centred on x 48, the nearest 8 px cell boundary that holds the longest
         // name whole (x 4 to x 92) and still reads as the enemy's own label.
-        pp_font_draw_centre(_battle.enemy.name, 48, 56, 1);
+        pp_font_draw_centre(pp_text_fit(string(_battle.enemy.name), 13), 48, 56, 1);
 
         // Enemy health bar, twice the slot's width, under the enemy's own body: on the deck that is x 8 to 71,
         // y 100 to 103, inside the strip's lower band and clear of the party column.
@@ -2807,8 +2946,8 @@ function pp_battle_draw_menu(_battle) {
         // Card BATTLE-FONT-WIRE: the label is the sheet's glyphs in the sheet's one ink. A refused entry used to be
         // drawn in the dim role, which the sheet cannot do without a multiply no PPU can output, so it is ruled
         // through instead (rule 6); the cursor arrow still marks the row the player is on.
-        if (_state.enabled) pp_font_draw(_entry.label, _x, _yy, 1);
-        else pp_font_draw_struck(_entry.label, _x, _yy, 1);
+        if (_state.enabled) pp_font_draw(pp_text_fit(_entry.label, 12), _x, _yy, 1);
+        else pp_font_draw_struck(pp_text_fit(_entry.label, 12), _x, _yy, 1);
         if (i == _battle.cursor) {
             if (!is_undefined(_lb) && pp_art_has("spr_pp_menu_cursor")) {
                 pp_art_draw("spr_pp_menu_cursor", 0, _x - 12, _yy, PP_UNTINTED, 1);
@@ -2831,7 +2970,7 @@ function pp_battle_draw_menu(_battle) {
         // nothing here rather than a label with nothing after it. 22 characters at the demo's name, in the 28 the
         // line holds.
         var _held = pp_battle_weapon_name(_battle);
-        if (_held != "") pp_font_draw("HELD: " + _held, 16, PP_FRAME_H - (is_undefined(_lb) ? 16 : 20), 1);
+        if (_held != "") pp_font_draw(pp_text_fit("HELD: " + _held, 28), 16, PP_FRAME_H - (is_undefined(_lb) ? 16 : 20), 1);
     }
 }
 
@@ -3307,11 +3446,12 @@ function pp_battle_draw_aged(_battle, _name, _x, _y, _w, _h) {
 function pp_battle_draw_sub(_battle) {
     pp_battle_draw_band_frame();
     var _y = PP_MENU_TOP + 10;
+    if (_battle.sub_stage == "equip") return pp_battle_draw_equip(_battle);
     if (_battle.sub_stage == "power") {
         var _power = pp_battle_member_power(_battle);
         var _who = pp_battle_active_slot(_battle);
         if (is_undefined(_power)) return false;
-        pp_font_draw(string(is_struct(_who) ? _who.name : "") + ": " + string(_power.name), 24, _y, 1);
+        pp_font_draw(pp_text_fit(string(is_struct(_who) ? _who.name : "") + ": " + string(_power.name), 27), 24, _y, 1);
         pp_font_draw("DAMAGE " + string(_power.power) + "  COST " + string(_power.cost), 24, _y + 14, 1);
     } else {
         // Minimal read of the item under the cursor so non-heal rows (no heal field) cannot crash the band; the full
@@ -3323,12 +3463,53 @@ function pp_battle_draw_sub(_battle) {
         if (variable_struct_exists(_item, "heal")) _stat = "HEAL " + string(_item.heal);
         else if (variable_struct_exists(_item, "will_heal")) _stat = "WILL " + string(_item.will_heal);
         else if (variable_struct_exists(_item, "damage")) _stat = "DAMAGE " + string(_item.damage);
-        pp_font_draw(string(_item.name), 24, _y, 1);
-        pp_font_draw(_stat + "  LEFT " + string(array_length(_battle.actor.items)), 24, _y + 14, 1);
+        pp_font_draw(pp_text_fit(string(_item.name), 27), 24, _y, 1);
+        pp_font_draw(pp_text_fit(_stat + "  LEFT " + string(array_length(_battle.actor.items)), 27), 24, _y + 14, 1);
     }
     pp_font_draw("Z USE   X BACK", 24, _y + 34, 1);
     return true;
 }
+
+/// The equip list in the command band (28 columns, 6 rows of 8 px): up to three weapon rows with the cursor and an E on the
+/// held one, then the selected weapon against the held one, its one line blurb, and the keys.
+function pp_battle_draw_equip(_battle) {
+    var _list = pp_battle_equip_list(_battle);
+    var _n = array_length(_list);
+    if (_n <= 0) return false;
+    var _cur = pp_battle_weapon_row(_battle);
+    var _lb = pp_battle_layout_b();
+    var _cap = PP_EQUIP_BATTLE_ROWS;
+    _battle.equip_cursor = clamp(_battle.equip_cursor, 0, _n - 1);
+    var _top = clamp(_battle.equip_cursor - (_cap - 1), 0, max(0, _n - _cap));
+    var _y0 = PP_MENU_TOP + 8;
+    for (var i = 0; i < _cap && _top + i < _n; i++) {
+        var _w = _list[_top + i];
+        var _yy = _y0 + i * 9;
+        if (!is_undefined(_cur) && string(_cur.id) == string(_w.id)) pp_font_draw(pp_equip_ui_text("held_tag", "HELD"), 188, _yy, 1);
+        pp_font_draw(pp_text_fit(_w.name, 20), 28, _yy, 1);
+        if (_top + i == _battle.equip_cursor) {
+            if (!is_undefined(_lb) && pp_art_has("spr_pp_menu_cursor")) {
+                pp_art_draw("spr_pp_menu_cursor", 0, 12, _yy, PP_UNTINTED, 1);
+            } else {
+                draw_set_colour(pp_role_colour("text"));
+                draw_triangle(14, _yy, 14, _yy + 8, 20, _yy + 4, false);
+            }
+        }
+    }
+    draw_set_colour(pp_role_colour("text"));
+    if (_top > 0) draw_triangle(218, _y0 + 6, 224, _y0 + 6, 221, _y0 + 1, false);
+    if (_top + _cap < _n) draw_triangle(218, _y0 + (_cap - 1) * 9 + 1, 224, _y0 + (_cap - 1) * 9 + 1, 221, _y0 + (_cap - 1) * 9 + 6, false);
+    var _sel = _list[_battle.equip_cursor];
+    var _held = is_undefined(_cur) ? _sel : _cur;
+    pp_battle_draw_equip_diff(_held, _sel, 16, _y0 + _cap * 9 + 2);
+    var _blurb = variable_struct_exists(_sel, "equip_blurb") ? string(_sel.equip_blurb) : pp_equip_stat_text(_sel);
+    // The effect takes the first 13 columns, the key hints the last 14: Z EQUIP X BACK.
+    pp_font_draw(pp_text_fit(_blurb, 13), 16, _y0 + _cap * 9 + 11, 1);
+    pp_font_draw(pp_text_fit(pp_equip_ui_text("keys", "Z EQUIP X BACK"), 14), 16 + 14 * 8, _y0 + _cap * 9 + 11, 1);
+    return true;
+}
+
+#macro PP_EQUIP_BATTLE_ROWS 3
 
 /// The turn banner: a window at the top of the field with its text on the first interior row (the window's own top
 /// ring is the 8 pixels above it), so no glyph row falls on the border.
@@ -3381,7 +3562,8 @@ function pp_battle_draw_party_b(_battle, _lb) {
         }
         pp_battle_draw_status_fx(_battle, "actor", _px, _q.party_y, 24, 32, 2);
         // The member's name under the portrait (the layout's own `name`), centred on the 24 px sheet.
-        pp_font_draw_centre(_slots[i].name, _px + _q.name_dx, _q.name_y, 1);
+        var _pname = pp_text_fit(_slots[i].name, 8);
+        pp_font_draw(_pname, max(4, _px + _q.name_dx - floor(pp_font_width(_pname) / 2)), _q.name_y, 1);
         _drawn += 1;
     }
     pp_battle_swatch("grey", _q.rule_x, _q.party_y + 1, 1, 30);
@@ -3465,7 +3647,7 @@ function pp_battle_draw_status_row(_battle, _target, _x, _y) {
         var _ldef = pp_battle_status_def(_last.id);
         if (!is_undefined(_ldef) && variable_struct_exists(_ldef, "short")) _lab = string(_ldef.short);
         // never wider than the columns left before the frame's right edge (8 px glyph cells)
-        _lab = string_copy(_lab, 1, min(6, pp_font_cols(PP_FRAME_W - 8 - (_x + _n * 21 + 2))));
+        _lab = pp_text_fit(_lab, min(6, pp_font_cols(PP_FRAME_W - 8 - (_x + _n * 21 + 2))));
         pp_font_draw(_lab, _x + _n * 21 + 2, _y + 1, 1);
     }
     return _n;
@@ -3601,7 +3783,7 @@ function pp_battle_draw_status_fx(_battle, _target, _x, _y, _w, _h, _n) {
 function pp_battle_draw_plate_b(_battle, _lb) {
     var _p = _lb.plate;
     pp_battle_window_b(_p.x, _p.y, _p.w, _p.h);
-    pp_font_draw_centre(string(_battle.enemy.name), _p.x + _p.w * 4, _p.name_y, 1);
+    pp_font_draw_centre(pp_text_fit(string(_battle.enemy.name), 13), _p.x + _p.w * 4, _p.name_y, 1);
     // Card t_8dcd842f: the plate's two meters read the same struct as the party's, so the MERCY bar the TALK
     // options move is drawn from the value the fight holds and not from a second clamp at the draw call.
     var _hud = pp_battle_hud_state(_battle);
@@ -3617,7 +3799,7 @@ function pp_battle_draw_plate_b(_battle, _lb) {
     if (!variable_struct_exists(_battle, "live_mercy_shown") || _battle.live_mercy_shown < 0) _battle.live_mercy_shown = _tgt_m * 100;
     _battle.live_mercy_shown += clamp(_tgt_m * 100 - _battle.live_mercy_shown, -0.8, 0.8);
     var _lab_m = string(_hud.mercy_label) + " " + string(min(99, floor(_battle.live_mercy_shown * _spare_m / 100)));
-    pp_font_draw(_lab_m, _p.label_x, _p.mercy_y, 1);
+    pp_font_draw(pp_text_fit(_lab_m, 8), _p.label_x, _p.mercy_y, 1);
     pp_battle_bar_b(_p.bar_x, _p.mercy_y + 1, _p.bar_w, _p.bar_h, _battle.live_mercy_shown / 100, "mercy", "mercy_hi");
     // STATUS lane: the enemy's active effects and turns left, on the ground just under the plate.
     pp_battle_draw_status_row(_battle, "enemy", _p.label_x, _p.y + _p.h * 8 + 2);
@@ -3678,7 +3860,7 @@ function pp_battle_draw_reticle(_battle) {
     var _list = "";
     for (var i = 0; i < array_length(_r.results); i++) _list += " " + (_r.results[i].miss ? "x" : string(_r.results[i].dmg) + (_r.results[i].crit ? "!" : ""));
     if (!global.pp_ret_howto_seen) _text = "Z when the ring hits the gold";
-    pp_font_draw(_text, _bx, _by + 11, 1);
+    pp_font_draw(pp_text_fit(_text, pp_font_cols(PP_FRAME_W - 8 - _bx)), _bx, _by + 11, 1);
     if (_list != "") pp_font_draw(_list, _bx + 112, _by + 11, 1);
 
     if (is_undefined(_slot)) return;

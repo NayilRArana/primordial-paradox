@@ -1,10 +1,24 @@
 {
   "format": 1,
   "kind": "items",
+  "equip_ui": {
+    "command": "EQUIP",
+    "refused": "nothing else to hold",
+    "held_tag": "HELD",
+    "in_hand": "IN HAND NOW",
+    "same": "SAME ATK AND CRIT",
+    "flat": "same",
+    "atk_up": "harder",
+    "atk_down": "softer",
+    "crit_up": "higher",
+    "crit_down": "lower",
+    "keys": "Z EQUIP X BACK"
+  },
   "items": [
     {
       "id": "dads_good_knife",
       "kind": "weapon",
+      "equip_blurb": "Timing bar",
       "name": "Dad's Good Knife",
       "description": "Steel, wood, and thirty years of being the good one.",
       "attack_line": "* You brandish {name}. You feel judged.",
@@ -43,6 +57,7 @@
     {
       "id": "master_bolt",
       "kind": "weapon",
+      "equip_blurb": "Bar, Kirin",
       "name": "Master Bolt",
       "wielder": "zander",
       "description": "The lightning bolt that ends arguments.",
@@ -72,6 +87,7 @@
     {
       "id": "percys_flintlock",
       "kind": "weapon",
+      "equip_blurb": "3 ring shots",
       "name": "Percy's Flintlock",
       "wielder": "zander",
       "description": "A naval officer's sidearm. Wait for the ring, three times.",
@@ -160,8 +176,13 @@
     {
       "id": "salve",
       "name": "Salt Salve",
+      "description": "Sailor's tin of grease and salt. Heals HP.",
       "heal": 6,
-      "max_carry": 8
+      "max_carry": 8,
+      "use_lines": [
+        "* You rub on the salve.",
+        "* HP restored."
+      ]
     },
     {
       "id": "cornish_pasty",
@@ -810,7 +831,7 @@
     {
       "id": "technicolour_blotter",
       "kind": "inflict",
-      "name": "Technicolour Blotter",
+      "name": "Technicolour Tab",
       "description": "A tiny paper stamp. The quay now scrolls itself.",
       "inflicts": "tripping",
       "target": "self",

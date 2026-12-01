@@ -12,7 +12,8 @@ function pp_command_table() {
         { id: PPCommand.power, key: "power", label: "POWER" },
         { id: PPCommand.talk,  key: "talk",  label: "TALK"  },
         { id: PPCommand.spare, key: "spare", label: "SPARE" },
-        { id: PPCommand.item,  key: "item",  label: "ITEM"  }
+        { id: PPCommand.item,  key: "item",  label: "ITEM"  },
+        { id: PPCommand.equip, key: "equip", label: "EQUIP" }
     ];
 }
 
@@ -55,6 +56,12 @@ function pp_command_state(_battle, _cmd) {
 
         case PPCommand.item:
             if (pp_battle_usable_item_count(_battle) <= 0) _reason = "pockets empty";
+            if (_reason != "") return { enabled: false, reason: _reason };
+            return { enabled: true, reason: "" };
+
+        case PPCommand.equip:
+            // Equip from the battle menu (2026-12-01): live when the active member owns a second weapon to hold.
+            if (array_length(pp_battle_equip_list(_battle)) < 2) _reason = pp_equip_ui_text("refused", "nothing else to hold");
             if (_reason != "") return { enabled: false, reason: _reason };
             return { enabled: true, reason: "" };
     }

@@ -59,9 +59,9 @@ def test_party_panel_fits_the_longest_name():
 
 def test_enemy_labels_and_plate_width():
     names = {e["id"]: e["name"] for e in load("data", "enemies", "all.json")["enemies"]}
-    assert names["morgan"] == "CAPTAIN MORGAN" and names["percy"] == "PERCY"
+    assert names["morgan"] == "CAPT. MORGAN" and names["percy"] == "PERCY"
     plate = load("data", "ui_layouts.json")["battle_b"]["plate"]
-    assert len(names["morgan"]) * 8 <= plate["w"] * 8, "the label must fit the plate"
+    assert len(names["morgan"]) <= plate["w"] - 2, "the label must fit the plate"
 
 
 def test_outcome_contract_c1():
