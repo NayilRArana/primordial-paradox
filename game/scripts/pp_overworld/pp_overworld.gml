@@ -55,6 +55,9 @@ function pp_overworld_new(_map_id, _spawn_name) {
         music: "",
         sfx: "",
         battle_request: "",
+        // LIFECYCLE 2026-12-01: steps left in which no new fight may start after one was handed to the app (the app needs a few
+        // steps to swap modes, and the world kept stepping and re-touched the same officer 7 times).
+        battle_hold: 0,
         battle_done: "",
         talk_request: "",
         // The open shop menu (pp_shop.gml), undefined while closed. Declared at birth because the step and draw read it.
@@ -608,9 +611,11 @@ function pp_overworld_start_scene(_world, _scene_id) {
     return _world.scene;
 }
 
+#macro PP_BATTLE_HOLD_STEPS 45
+
 /// Start an encounter: the app owns the mode swap, the world only asks.
 function pp_overworld_start_encounter(_world, _encounter_id) {
-    if (_world.battle_request != "") return false;
+    if (_world.battle_request != "" || _world.battle_hold > 0) return false;
     _world.battle_request = _encounter_id;
     // The proof line FIRST-FIGHT-WIRE asks for: one unconditional line naming the encounter, the map and the tile the
     // hero stood on when the trigger fired, so a run that reached the fight and a run that never did can be told apart
@@ -657,6 +662,7 @@ function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_
         }
     }
     _world.trigger_lock = PP_TRIGGER_LOCK_STEPS;
+    _world.battle_hold = 0;
     pp_police_battle_finished(_world, _encounter_id, _outcome);
     // Card FLOW: the D7 result line, the killed actor gone from the room, the spared one released from the storm.
     pp_flow_battle_result(_world, _encounter_id, _outcome);
@@ -926,6 +932,7 @@ function pp_overworld_step(_world) {
     // steps of its own, so this is the only clock it has (card t_531bc76c, spec 06).
     if (_world.flash_steps > 0) _world.flash_steps -= 1;
     if (_world.trigger_lock > 0) _world.trigger_lock -= 1;
+    if (_world.battle_hold > 0) _world.battle_hold -= 1;
     if (_world.steps mod 15 == 0) pp_calm_world_sync(_world);
 
     // The entry autosave (spec 11 rule 4) is asked every step and fires exactly once per entry, on a settled screen.
@@ -944,6 +951,7 @@ function pp_overworld_step(_world) {
         if (_world.battle_request != "") {
             var _scene_battle = _world.battle_request;
             _world.battle_request = "";
+            _world.battle_hold = PP_BATTLE_HOLD_STEPS;
             pp_app_request(PPMode.battle, { encounter_id: _scene_battle, from_world: true });
             return;
         }
@@ -1007,6 +1015,7 @@ function pp_overworld_step(_world) {
     if (_world.battle_request != "") {
         var _id = _world.battle_request;
         _world.battle_request = "";
+        _world.battle_hold = PP_BATTLE_HOLD_STEPS;
         pp_app_request(PPMode.battle, { encounter_id: _id, from_world: true });
         return;
     }
@@ -1399,7 +1408,13 @@ function pp_fight_tour_on() {
             var _paths = ["spare", "kill"];
             for (var _p = 0; _p < 2; _p += 1) {
                 for (var _i = 0; _i < array_length(_ids); _i += 1) {
-                    array_push(_jobs, { id: string_trim(_ids[_i]), path: _paths[_p] });
+                    // LIFECYCLE 2026-12-01: "id:kill" or "id:spare" runs that one path only (a repeat of an id queues it again).
+                    var _parts = string_split(string_trim(_ids[_i]), ":");
+                    if (array_length(_parts) > 1) {
+                        if (_parts[1] == _paths[_p]) array_push(_jobs, { id: _parts[0], path: _paths[_p] });
+                    } else {
+                        array_push(_jobs, { id: string_trim(_ids[_i]), path: _paths[_p] });
+                    }
                 }
             }
             global.pp_ft = {

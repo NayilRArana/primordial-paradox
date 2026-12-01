@@ -225,7 +225,7 @@ def test_starting_an_encounter_prints_one_line_naming_the_encounter(world):
     assert "string(_encounter_id)" in body, body
     assert "PP_DEBUG" not in body, "the proof line is behind the debug switch, so a release build never prints it"
     # One line per fight: the guard above it is what keeps a second request from printing a second line.
-    assert body.index('if (_world.battle_request != "") return false;') < body.index("show_debug_message(")
+    assert body.index('if (_world.battle_request != "" || _world.battle_hold > 0) return false;') < body.index("show_debug_message(")
 
 
 # --------------------------------------------------------------------------- 4. the talk entity

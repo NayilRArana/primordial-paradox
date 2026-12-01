@@ -264,7 +264,7 @@ def test_the_swing_is_drawn_over_the_enemy_slot_between_the_party_and_the_hud():
     order = [draw.find("pp_battle_draw_enemy(_battle, _enemy_slot)"),
              draw.find("pp_battle_draw_party(_battle)"),
              draw.find("pp_battle_draw_slash(_battle, _enemy_slot)"),
-             draw.find("pp_font_draw_centre(_battle.enemy.name")]
+             draw.find("pp_font_draw_centre(pp_text_fit(string(_battle.enemy.name)")]
     assert all(index >= 0 for index in order), "one of the four draws is gone from pp_battle_draw"
     assert order == sorted(order), "the swing must draw after the party and before the enemy's name"
     slash = body("pp_battle_draw_slash")

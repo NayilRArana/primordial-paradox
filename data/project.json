@@ -77,7 +77,8 @@
     ],
     "lose_steps": 150,
     "respawn_steps": 900,
-    "touch_grace_steps": 60,
+    "touch_grace_steps": 180,
+    "entry_grace_steps": 300,
     "scale": {
       "hp_per_extra": 0.12,
       "attack_per_extra": 1,

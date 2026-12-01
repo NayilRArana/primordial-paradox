@@ -137,6 +137,22 @@ function pp_police_spawn(_world, _heat) {
                                     state: "patrol", lost: 0, wait: 0, bob: 0 });
         _placed += 1;
     }
+    var _ids = "";
+    for (var k = 0; k < array_length(_world.police); k++) _ids += (k > 0 ? "," : "") + string(_world.police[k].type.id);
+    show_debug_message("PP: police spawn heat " + string(_heat) + " on " + string(_world.map.id) + " roster " + string(array_length(_world.police)) + " " + _ids);
+}
+
+/// LIFECYCLE 2026-12-01: the Detective Inspector is a one time boss. Once his done flag is set (his fight ended in a kill or a
+/// spare) no inspector may stay on the roster, whatever spawned him. Returns how many were removed.
+function pp_police_purge_done(_world) {
+    var _c = pp_police_cfg();
+    if (is_undefined(_c) || !variable_struct_exists(_world, "police")) return 0;
+    if (!pp_ledger_flag(global.pp_ledger, _c.detective.done_flag)) return 0;
+    var _n = 0;
+    for (var i = array_length(_world.police) - 1; i >= 0; i--) {
+        if (_world.police[i].type.id == _c.detective.id) { array_delete(_world.police, i, 1); _n += 1; }
+    }
+    return _n;
 }
 
 /// Move one officer toward a pixel goal at speed px/step, one axis at a time, sliding on walls.
@@ -162,9 +178,26 @@ function pp_police_step(_world) {
         _world.police_map = _world.map.id;
         _world.police_cool = _c.respawn_steps;
         pp_police_spawn(_world, _heat);
+        // LIFECYCLE: a roster built now (new world after a load, a game over CONTINUE, a map change, a heat change) may not touch the
+        // hero for entry_grace_steps. The measured repro: CONTINUE put the hero 4 tiles from a fresh Inspector, who started the fight again.
+        _world.police_grace = max(variable_struct_exists(_world, "police_grace") ? _world.police_grace : 0, variable_struct_exists(_c, "entry_grace_steps") ? _c.entry_grace_steps : 300);
     }
     if (_heat <= 0) return false;
+    pp_police_purge_done(_world);
+    // LIFECYCLE: the Inspector's done flag has to survive a game over CONTINUE, which reloads the last SAVE, not the live ledger.
+    // So once the flag is set the run is saved (silently) as soon as the overworld is settled; a refused write retries next step.
+    if (pp_ledger_flag(global.pp_ledger, _c.detective.done_flag) && !(variable_struct_exists(_world, "police_saved") && _world.police_saved)
+        && !pp_scene_running(_world.scene) && pp_save_write("inspector done", true)) {
+        _world.police_saved = true;
+        show_debug_message("PP: police inspector done, run saved");
+    }
     if (_world.police_cool > 0) _world.police_cool -= 1;
+    // LIFECYCLE: a cleared roster comes back as a fresh wave once the respawn cooldown (set when the last fight ended) runs out.
+    if (array_length(_world.police) == 0 && _world.police_cool <= 0) {
+        _world.police_cool = _c.respawn_steps;
+        pp_police_spawn(_world, _heat);
+        pp_police_purge_done(_world);
+    }
     var _grace = (variable_struct_exists(_world, "police_grace") && _world.police_grace > 0);
     if (_grace) _world.police_grace -= 1;
     var _hero = _world.hero;
@@ -208,16 +241,36 @@ function pp_police_step(_world) {
     return false;
 }
 
-/// A police fight is over: that officer leaves the map (killed or spared), the rest stand down for the grace window.
+/// A battle is over. Any battle (police, pedestrian, side fight) gives the roster a stand down window, so the officers that
+/// chased the hero through it cannot touch him on the first step back. A police fight also removes the officer that fought
+/// (by the index the touch stored, else the nearest officer of that type), and the Inspector's fight, once its done flag is set
+/// by a kill or a spare, removes every inspector. The cleared roster waits police_cool steps before a new wave.
 function pp_police_battle_finished(_world, _encounter_id, _outcome) {
-    if (string_pos("police_", string(_encounter_id)) != 1 || !variable_struct_exists(_world, "police")) return;
     var _c = pp_police_cfg();
-    if (variable_struct_exists(_world, "police_engaged") && _world.police_engaged >= 0 && _world.police_engaged < array_length(_world.police)) {
-        array_delete(_world.police, _world.police_engaged, 1);
+    _world.police_grace = is_undefined(_c) ? 180 : _c.touch_grace_steps;
+    if (!variable_struct_exists(_world, "police")) return;
+    var _removed = 0;
+    if (string_pos("police_", string(_encounter_id)) == 1) {
+        var _idx = -1;
+        if (variable_struct_exists(_world, "police_engaged") && _world.police_engaged >= 0 && _world.police_engaged < array_length(_world.police)
+            && _world.police[_world.police_engaged].type.id == _encounter_id) {
+            _idx = _world.police_engaged;
+        } else {
+            var _best = 1000000;
+            for (var i = 0; i < array_length(_world.police); i++) {
+                if (_world.police[i].type.id != _encounter_id) continue;
+                var _d = abs(_world.police[i].px - _world.hero.px) + abs(_world.police[i].py - _world.hero.py);
+                if (_d < _best) { _best = _d; _idx = i; }
+            }
+        }
+        if (_idx >= 0) { array_delete(_world.police, _idx, 1); _removed += 1; }
+        if (!is_undefined(_c) && _encounter_id == _c.detective.id) _removed += pp_police_purge_done(_world);
+        if (!is_undefined(_c)) _world.police_cool = _c.respawn_steps;
     }
     _world.police_engaged = -1;
-    _world.police_grace = is_undefined(_c) ? 60 : _c.touch_grace_steps;
     for (var i = 0; i < array_length(_world.police); i++) { _world.police[i].state = "patrol"; _world.police[i].lost = 0; }
+    show_debug_message("PP: police battle over " + string(_encounter_id) + " " + string(_outcome) + " removed " + string(_removed)
+        + " roster " + string(array_length(_world.police)) + " grace " + string(_world.police_grace));
 }
 
 function pp_police_draw(_world, _ox, _oy) {

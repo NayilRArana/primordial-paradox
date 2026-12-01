@@ -58,7 +58,7 @@ def test_pedestrian_roster_is_wide_complete_and_safe():
         for d in dlg.values():
             assert not bad.search(" ".join(d.get("lines", [])))
     names = " ".join(e["name"] for e in enemies.values())
-    for must in ("Soton Student", "Solent Student", "Chip Shop Owner", "Pub Landlord", "Crew Foreman", "Parking Warden"):
+    for must in ("Soton Student", "Meal Deal Kid", "Chippy Owner", "Pub Landlord", "Crew Foreman", "Ticket Warden"):
         assert must in names
 
 
