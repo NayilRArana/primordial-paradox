@@ -422,7 +422,7 @@ function pp_dialogue_draw(_d) {
         if (_bust != "") _plate_x = PP_PLATE_BUST_X;
         draw_set_colour(pp_role_colour("paper"));
         draw_rectangle(_plate_x, PP_BOX_Y - 6, _plate_x + PP_PLATE_W, PP_BOX_Y + 6, false);
-        pp_font_draw(string_upper(_plate), _plate_x + 4, PP_BOX_Y - 4, 1);
+        pp_font_draw(pp_text_fit(string_upper(_plate), pp_font_cols(PP_PLATE_W - 8)), _plate_x + 4, PP_BOX_Y - 4, 1);
     }
 
     // A page that offers choices does not share its three rows with the labels (spec 05, card t_01432e14): once the
@@ -439,7 +439,7 @@ function pp_dialogue_draw(_d) {
                     PP_CHOICE_ARROW_X + PP_CHOICE_ARROW_W - 1, _choice_y + PP_CHOICE_ARROW_W, false);
             }
             draw_set_colour(pp_role_colour("ink"));
-            pp_font_draw(_d.choices[_c].label, PP_CHOICE_LABEL_X, _choice_y, 1);
+            pp_font_draw(pp_text_fit(_d.choices[_c].label, pp_font_cols(PP_FRAME_W - 16 - PP_CHOICE_LABEL_X)), PP_CHOICE_LABEL_X, _choice_y, 1);
             _c += 1;
         }
         return;
@@ -449,7 +449,7 @@ function pp_dialogue_draw(_d) {
     var _r = 0;
     while (_r < array_length(_rows)) {
         var _text = pp_text_visible(_rows[_r], _budget);
-        pp_font_draw(_text, PP_TEXT_X, PP_TEXT_Y + _r * PP_TEXT_LINE_H, 1);
+        pp_font_draw(pp_text_fit(_text, 28), PP_TEXT_X, PP_TEXT_Y + _r * PP_TEXT_LINE_H, 1);
         _budget -= array_length(_rows[_r]);
         if (_budget < 0) _budget = 0;
         _r += 1;

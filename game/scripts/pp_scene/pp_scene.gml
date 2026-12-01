@@ -432,7 +432,7 @@ function pp_scene_command_start(_sc, _world) {
                 // The self test never opens a fight; it asks the world for the outcome the fight would hand back, so the
                 // wait for battle_done is the same wait a real fight goes through.
                 _world.battle_done = "";
-                pp_overworld_battle_finished(_world, _cmd.id, "spare");
+                pp_overworld_battle_finished(_world, _cmd.id, "spare", "");
                 show_debug_message("PP scene trace: battle " + string(_cmd.id) + " answered spare by the self test");
                 return;
             }
@@ -934,7 +934,7 @@ function pp_scene_debug_finish(_sc, _world) {
         case "battle":
             if (_world.battle_request == "") return;
             _world.battle_request = "";
-            pp_overworld_battle_finished(_world, "", "spare");
+            pp_overworld_battle_finished(_world, "", "spare", "");
             return;
         default:
             return;

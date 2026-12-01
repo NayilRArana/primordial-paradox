@@ -596,9 +596,9 @@ def test_the_box_draws_with_the_font_and_never_with_draw_text():
     draw = function_body(code, "pp_dialogue_draw")
     # Three runs of text in the box: the rows, the name plate and the choice labels, and each is one pp_font_draw.
     assert draw.count("pp_font_draw(") == 3, draw.count("pp_font_draw(")
-    assert "pp_font_draw(_text, PP_TEXT_X" in draw, "the rows must be drawn at the text area's own x"
-    assert "pp_font_draw(string_upper(_plate)" in draw, "the name plate is the page's speaker, in the sheet"
-    assert "pp_font_draw(_d.choices[_c].label" in draw, "the choice labels are the sheet's glyphs too"
+    assert "pp_font_draw(pp_text_fit(_text, 28), PP_TEXT_X" in draw, "the rows must be drawn at the text area's own x"
+    assert "pp_font_draw(pp_text_fit(string_upper(_plate)" in draw, "the name plate is the page's speaker, in the sheet"
+    assert "pp_font_draw(pp_text_fit(_d.choices[_c].label" in draw, "the choice labels are the sheet's glyphs too"
 
     # The sheet is one ink and a tint would be a colour no PPU outputs, so the box passes no colour of its own: the
     # letters reach the screen exactly as the art lane authored them, and the box never draws a glyph by hand.

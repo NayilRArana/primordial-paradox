@@ -113,7 +113,8 @@ enum PPCommand {
     power = 1,
     talk = 2,
     spare = 3,
-    item = 4
+    item = 4,
+    equip = 5
 }
 
 /// Encounter result for one enemy (spec 10). Recorded once, never inferred afterwards.

@@ -298,7 +298,7 @@ def menu_geometry():
     # colour the FIGHT check looks for is not a role at all: the sheet's ink is a 2C02 white that the encoder spreads
     # over near-white values, so the cell is measured against the window's paper (card t_239422fe). Both facts are
     # pinned here.
-    if "pp_font_draw(_entry.label, _x, _yy, 1);" not in text:
+    if "pp_font_draw(pp_text_fit(_entry.label, 12), _x, _yy, 1);" not in text:
         raise SystemExit("pp_battle_draw_menu no longer draws its labels with pp_font_draw; the ink the FIGHT check "
                          "looks for would be a colour the game does not paint")
     glyph = 8

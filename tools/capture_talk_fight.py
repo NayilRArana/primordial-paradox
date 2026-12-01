@@ -204,7 +204,7 @@ def talk_geometry():
     path = os.path.join(ROOT, "game", "scripts", "pp_battle_text", "pp_battle_text.gml")
     with open(path, "r", encoding="utf-8") as handle:
         text = handle.read()
-    if "pp_font_draw(_battle.talk_options[i].label, 24, _y, 1);" not in text:
+    if "pp_font_draw(pp_text_fit(_battle.talk_options[i].label, 27), 24, _y, 1);" not in text:
         raise SystemExit("pp_talk_draw_options no longer draws its labels at x 24 with pp_font_draw; the option "
                          "rows this capture measures cannot be trusted")
     if "draw_triangle(14, _y, 14, _y + 8, 20, _y + 4, false);" not in text:
