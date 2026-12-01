@@ -1,0 +1,27 @@
+{
+  "name": "police_pcso_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    8,
+    12,
+    24,
+    28,
+    44,
+    45,
+    48,
+    56,
+    61
+  ],
+  "sprite": "police_pcso",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
+}

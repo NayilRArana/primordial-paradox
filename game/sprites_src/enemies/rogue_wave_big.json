@@ -1,0 +1,27 @@
+{
+  "name": "rogue_wave_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    8,
+    16,
+    18,
+    24,
+    32,
+    33,
+    34,
+    48,
+    49
+  ],
+  "sprite": "rogue_wave",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
+}

@@ -137,7 +137,7 @@
         "frightened",
         "terrified"
       ],
-      "name": "CAPTAIN MORGAN",
+      "name": "CAPT. MORGAN",
       "max_hp": 28,
       "attack": {
         "min": 2,
@@ -398,7 +398,7 @@
     },
     {
       "id": "ped_solent_student",
-      "name": "Solent Student",
+      "name": "Meal Deal Kid",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -426,7 +426,7 @@
     },
     {
       "id": "ped_chip_shop",
-      "name": "Chip Shop Owner",
+      "name": "Chippy Owner",
       "max_hp": 18,
       "attack": {
         "min": 1,
@@ -540,7 +540,7 @@
     },
     {
       "id": "ped_saints_fan",
-      "name": "Saints Pensioner",
+      "name": "Saints Gaffer",
       "max_hp": 16,
       "attack": {
         "min": 1,
@@ -568,7 +568,7 @@
     },
     {
       "id": "ped_pompey_fan",
-      "name": "Lost Pompey Fan",
+      "name": "Lost Pompey",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -596,7 +596,7 @@
     },
     {
       "id": "ped_cruise_tourist",
-      "name": "Cruise Tourist",
+      "name": "Day Tripper",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -625,7 +625,7 @@
     },
     {
       "id": "ped_greggs",
-      "name": "Greggs Veteran",
+      "name": "Greggs Fiend",
       "max_hp": 16,
       "attack": {
         "min": 1,
@@ -654,7 +654,7 @@
     },
     {
       "id": "ped_warden",
-      "name": "Parking Warden",
+      "name": "Ticket Warden",
       "max_hp": 20,
       "attack": {
         "min": 2,
@@ -682,7 +682,7 @@
     },
     {
       "id": "ped_gull_thief",
-      "name": "Chip Thief Gull",
+      "name": "Chip Thief",
       "max_hp": 10,
       "attack": {
         "min": 1,
@@ -710,7 +710,7 @@
     },
     {
       "id": "ped_spoons",
-      "name": "Spoons Regular",
+      "name": "Spoons Local",
       "max_hp": 18,
       "attack": {
         "min": 1,
@@ -768,7 +768,7 @@
     },
     {
       "id": "ped_ferry",
-      "name": "Ferry Commuter",
+      "name": "Ferry Regular",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -853,7 +853,7 @@
     },
     {
       "id": "ped_busker",
-      "name": "Bargate Busker",
+      "name": "Bargate Bard",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -910,7 +910,7 @@
     },
     {
       "id": "ped_sotonian",
-      "name": "Local Sotonian",
+      "name": "Sotonian",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -938,7 +938,7 @@
     },
     {
       "id": "ped_cyclist",
-      "name": "Itchen Cyclist",
+      "name": "Itchen Biker",
       "max_hp": 12,
       "attack": {
         "min": 1,
@@ -966,7 +966,7 @@
     },
     {
       "id": "ped_crane_op",
-      "name": "Crane Operator",
+      "name": "Crane Driver",
       "max_hp": 24,
       "attack": {
         "min": 2,
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "police_armed",
-      "name": "Armed Response",
+      "name": "Armed Officer",
       "max_hp": 36,
       "attack": {
         "min": 3,
@@ -1170,7 +1170,7 @@
     },
     {
       "id": "police_inspector",
-      "name": "Detective Inspector",
+      "name": "Det Inspector",
       "max_hp": 60,
       "attack": {
         "min": 4,

@@ -438,6 +438,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "ui_text_limits.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "ui_text_limits.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "bg_battle_corridor.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -528,10 +537,28 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "bilge_slime_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "bilge_slime_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "dealer_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "dealer_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deck_hound_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "deck_hound_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -550,6 +577,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "deck_rat.png.bak-20261128-ffv4",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deck_rat_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "deck_rat_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -577,6 +613,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "gull.png.bak-20261128-ffv4",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "gull_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "gull_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1212,10 +1257,73 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "petty_officer_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "petty_officer_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_armed_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "police_armed_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_constable_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "police_constable_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_dog_unit_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "police_dog_unit_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_inspector_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "police_inspector_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "police_ow_v1.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "police_ow_v1.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_pcso_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "police_pcso_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_riot_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "police_riot_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1275,6 +1383,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "rogue_wave_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "rogue_wave_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "rope_knot.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -1288,6 +1405,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "rope_knot.png.bak-20261128-ffv4",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "rope_knot_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "rope_knot_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -2485,6 +2611,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "title_manifest.json.bak-20261128-bullets",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "title_manifest.json.bak-20261201-npcspr",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "title_manifest.json.bak-20261201-npcspr",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
