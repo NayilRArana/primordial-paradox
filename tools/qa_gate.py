@@ -110,7 +110,19 @@ def run(cmd, label):
     return code == 0
 
 
+def ensure_mirror():
+    """game/datafiles is generated and gitignored, so a clean checkout (CI) lacks it. Build it the way run.ps1 does."""
+    if os.path.isdir(os.path.join(ROOT, "game", "datafiles")):
+        return True
+    print("  game/datafiles absent (clean checkout): building the mirror with sync_data.py and sync_art.py")
+    ok = run([sys.executable, os.path.join("tools", "sync_data.py")], "sync_data")
+    ok &= run([sys.executable, os.path.join("tools", "sync_art.py")], "sync_art")
+    return ok
+
+
 def stage_audit(a):
+    if not ensure_mirror():
+        return False
     files = tracked_files()
     ok = True
     bad = dash_scan(files)
@@ -145,6 +157,7 @@ def stage_tests(a):
                     "arananet/pine/data/results/offload-qa-*.json)")
     cmd = [sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider", "-rfEX", "--tb=short"]
     if a.ci:
+        os.environ["PP_CLEAN_CHECKOUT"] = "1"
         cmd += ["--maxfail=200"]
     if a.pytest_args:
         cmd += a.pytest_args.split()
