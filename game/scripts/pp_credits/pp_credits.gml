@@ -323,7 +323,7 @@ function pp_credits_rule(_y, _half_w) {
 function pp_credits_draw_row(_row, _y) {
     var _half = min(PP_FRAME_W * 0.5 - 8, floor(pp_font_width(_row.text) / 2) + 8);
     if (_row.style == "title") pp_credits_rule(_y - 4, _half);
-    pp_font_draw_centre(_row.text, PP_FRAME_W * 0.5, _y, 1);
+    pp_font_draw_centre(pp_text_fit(_row.text, 32), PP_FRAME_W * 0.5, _y, 1);
     if (_row.style == "heading") pp_credits_rule(_y + 10, _half);
     if (_row.style == "title") pp_credits_rule(_y + 11, _half);
 }

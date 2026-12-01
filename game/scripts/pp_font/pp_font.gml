@@ -60,6 +60,15 @@ function pp_font_draw(_text, _x, _y, _alpha) {
     var _cx = _x;
     for (var i = 0; i < string_length(_text); i += 1) {
         var _ch = string_char_at(_text, i + 1);
+        // Screen-edge net (card NPCSPR): no string of any caller draws past the right edge of the frame; the last cell
+        // that fits shows a full stop so the clip is visible. Cells left of the frame are skipped.
+        if (_cx + 8 > PP_FRAME_W) {
+            var _dot = pp_font_glyph_index(".");
+            if (_cx >= 0 && _dot >= 0 && PP_FRAME_W - _cx >= 8) draw_sprite_part_ext(_info.sprite, 0, _dot * 8, 0, 8, 8, _cx, _y, 1, 1, PP_UNTINTED, _alpha);
+            _cx += 8 * (string_length(_text) - i);
+            break;
+        }
+        if (_cx < 0) { _cx += 8; continue; }
         var _g = pp_font_glyph_index(_ch);
         if (_g >= 0) {
             draw_sprite_part_ext(_info.sprite, 0, _g * 8, 0, 8, 8, _cx, _y, 1, 1, PP_UNTINTED, _alpha);
@@ -82,6 +91,17 @@ function pp_font_draw_centre(_text, _centre_x, _y, _alpha) {
 // pixel cell, so a row is a column count: _columns characters at 8 px are _columns * 8 pixels. These helpers live here,
 // once, so a battle label, a game over note, an error sentence and a save panel line cannot disagree about where a
 // word breaks, and no screen grows its own wrap (card BATTLE-FONT-WIRE).
+
+/// Runtime safety net for a one row box (card NPCSPR): a string wider than _cols glyphs is cut to _cols - 1 and ends in a
+/// full stop so the clip is visible and never spills over a frame. Data strings are audited ahead of time by
+/// tools/check_text_fit.py against data/ui_text_limits.json; this covers strings built while the game runs.
+function pp_text_fit(_text, _cols) {
+    var _s = string(_text);
+    var _c = max(1, floor(_cols));
+    if (string_length(_s) <= _c) return _s;
+    if (_c <= 1) return string_copy(_s, 1, _c);
+    return string_copy(_s, 1, _c - 1) + ".";
+}
 
 /// The number of 8 pixel glyph cells that fit in a pixel width. 224 px is 28 characters, the dialogue box's row.
 function pp_font_cols(_pixels) {

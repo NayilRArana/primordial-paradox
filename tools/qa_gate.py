@@ -138,6 +138,9 @@ def stage_audit(a):
     ok &= baseline_ratchet()
     ok &= run([sys.executable, os.path.join("tools", "check_data.py")], "check_data")
     ok &= run([sys.executable, os.path.join("tools", "check_project.py")], "check_project")
+    ok &= run([sys.executable, os.path.join("tools", "audit_xref.py")], "audit_xref (every referenced id exists)")
+    ok &= run([sys.executable, os.path.join("tools", "audit_gml_calls.py")], "audit_gml_calls (defined pp_ functions, legal argument counts)")
+    ok &= run([sys.executable, os.path.join("tools", "check_text_fit.py")], "check_text_fit")
     # Advisory today (4 inputs are known to be missing from the commit, see the audit); --strict makes it a gate.
     inputs = run([sys.executable, os.path.join("tools", "check_test_inputs.py")], "check_test_inputs (advisory)")
     ok &= inputs or not a.strict

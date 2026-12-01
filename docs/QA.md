@@ -67,3 +67,16 @@ survive; run with the AI bridge off and confirm the fallback text; read every ch
 
 ## Walking cast sprite palettes (2026-12-01)
 The party's walking sheets (zander, sailor, percy, konrad, hadrian, uriel, zeus 8 direction) are drawn as 8x8 hardware sprites: head tiles use the shared head row, body tiles the hero's own row. Gates read them per 8x8 tile: tools/check_scene_palettes.py (WALK_SPRITE_HEIGHT), tools/palette_synergy.py (WALKING_CAST), tools/art/scene_palette.py (cast_profiles). Full rule and file list: knowledge/CHAR-ART-4COLOUR-2026-12-01.md.
+
+## Text must fit its box (card NPCSPR, 2026-12-01; enforced)
+The font is 8 px per glyph, so every text box is a column count. `data/ui_text_limits.json` is the single source of
+truth: each box (enemy name plate 13 columns, dialogue 28 columns by 3 rows, crawl and credits 32, pause and shop item
+names 20 and 19, shop title 17, wrapped message boxes 28 by 3) plus the list of data fields drawn into it.
+`python tools/check_text_fit.py` checks every string against its box (word wrap as `pp_font_wrap`, placeholders expanded
+to a worst case, and glyphs the font sheet lacks) and runs in the `audit` stage of `tools/qa_gate.py` and so in CI;
+`tests/test_text_fit.py` and `tests/test_enemy_name_fit.py` pin it.
+Rules: (1) a new screen or label adds its box and its source fields to the JSON in the same change; (2) a string that
+overflows is shortened in data, keeping the comic tone, never by shrinking the check; (3) any one-row box that shows a
+runtime string draws it through `pp_text_fit(_str, _cols)` in `game/scripts/pp_font/pp_font.gml` (clips with a visible
+full stop); `test_pp_text_fit_exists_and_dynamic_draws_use_it` reads the GML and fails when the name plate, the pause
+item rows or the shop rows stop using it. A new dynamic one-row draw adds a line to that test.

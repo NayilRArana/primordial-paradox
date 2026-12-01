@@ -183,8 +183,8 @@ def test_the_battle_band_and_the_card_are_measured_in_cells():
 def test_a_refused_row_is_ruled_through_and_a_selected_row_is_marked_by_position():
     director = read(DIRECTOR)
     menu = function_body(director, "pp_battle_draw_menu")
-    assert "pp_font_draw_struck(_entry.label" in menu, menu
-    assert "pp_font_draw(_entry.label" in menu, menu
+    assert "pp_font_draw_struck(pp_text_fit(_entry.label, 12)" in menu, menu
+    assert "pp_font_draw(pp_text_fit(_entry.label, 12)" in menu, menu
     card = function_body(director, "pp_battle_draw_gameover")
     assert "pp_font_draw_centre_struck(_label" in card, card
     assert "draw_rectangle(_x, _y + 9, _x + _w - 1, _y + 10, false)" in card, \

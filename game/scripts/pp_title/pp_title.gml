@@ -621,7 +621,7 @@ function pp_title_draw_slots(_s) {
         if (_s.slot_mode == "continue" && !pp_save_slot_used(i)) {
             pp_title_draw_disabled(_line, PP_FRAME_W / 2, _y);
         } else {
-            pp_font_draw(_line, 16, _y, 1);
+            pp_font_draw(pp_text_fit(_line, 28), 16, _y, 1);
         }
     }
     if (pp_art_has("spr_pp_menu_cursor")) {

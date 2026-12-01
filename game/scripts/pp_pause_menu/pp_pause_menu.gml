@@ -129,7 +129,7 @@ function pp_pause_menu_equip_step(_menu) {
 
 /// A string trimmed to at most _cols glyphs (the font has one fixed 8 px cell, so columns are the measure).
 function pp_pause_equip_fit(_text, _cols) {
-    return string_copy(string(_text), 1, _cols);
+    return pp_text_fit(_text, _cols);
 }
 
 /// Mean damage of one use of a weapon: the band's middle times its hits. The compare arrow reads this.
@@ -179,7 +179,7 @@ function pp_pause_menu_equip_draw(_menu) {
     var _id = _members[clamp(_menu.eq_member, 0, array_length(_members) - 1)];
     var _name = pp_pause_equip_fit(string_upper(_id), 10);
     pp_pause_equip_tri(112, 17, 3);
-    pp_font_draw(_name, 124, 16, 1);
+    pp_font_draw(pp_text_fit(_name, 16), 124, 16, 1);
     pp_pause_equip_tri(124 + string_length(_name) * 8 + 4, 17, 0);
 
     var _list = pp_equip_list(_id);
@@ -212,7 +212,7 @@ function pp_pause_menu_equip_draw(_menu) {
     var _rows = pp_equip_compare_rows(_cur, _sel);
     for (var r = 0; r < array_length(_rows); r++) {
         var _ry = 96 + r * 10;
-        pp_font_draw(_rows[r].label, 16, _ry, 1);
+        pp_font_draw(pp_text_fit(_rows[r].label, 10), 16, _ry, 1);
         pp_font_draw(pp_pause_equip_fit(_rows[r].now, PP_EQUIP_VAL_COLS - 2), PP_EQUIP_NOW_X, _ry, 1);
         if (_rows[r].cmp > 0) pp_pause_equip_tri(PP_EQUIP_SEL_X - 12, _ry + 1, 1);
         else if (_rows[r].cmp < 0) pp_pause_equip_tri(PP_EQUIP_SEL_X - 12, _ry + 1, 2);
@@ -273,7 +273,7 @@ function pp_pause_menu_draw(_menu) {
     var _hp = variable_struct_exists(_ledger, "hp") ? clamp(_ledger.hp, 0, _party.max_hp) : _party.max_hp;
     var _will = variable_struct_exists(_ledger, "will") ? _ledger.will : _party.will_max;
 
-    pp_font_draw(string_copy(string_upper(string(_party.name)), 1, 28), 16, 16, 1);
+    pp_font_draw(pp_text_fit(string_upper(string(_party.name)), 28), 16, 16, 1);
     pp_font_draw("HP " + string(_hp) + "/" + string(_party.max_hp), 16, 32, 1);
     pp_font_draw("WILL " + string(_will) + "/" + string(_party.will_max), 16, 40, 1);
     pp_font_draw("GOLD " + string(pp_ledger_gold(_ledger)), 16, 56, 1);
@@ -287,7 +287,7 @@ function pp_pause_menu_draw(_menu) {
         var _y = 112 + (i - _menu.top) * 8;
         var _count = "x" + string(_rows[i].count);
         if (i == _menu.cursor) pp_font_draw(">", 16, _y, 1);
-        pp_font_draw(string_copy(_rows[i].name, 1, 20), 24, _y, 1);
+        pp_font_draw(pp_text_fit(_rows[i].name, 20), 24, _y, 1);
         pp_font_draw(_count, 232 - string_length(_count) * 8, _y, 1);
     }
     if (_menu.top > 0) pp_font_draw("^", 232, 104, 1);

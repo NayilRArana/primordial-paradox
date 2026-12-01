@@ -894,7 +894,7 @@ function pp_talk_draw_options(_battle) {
             draw_set_colour(pp_role_colour("dim"));
             draw_rectangle(24, _y - 3, PP_FRAME_W - 24, _y - 3, false);
         }
-        pp_font_draw(_battle.talk_options[i].label, 24, _y, 1);
+        pp_font_draw(pp_text_fit(_battle.talk_options[i].label, 27), 24, _y, 1);
         if (i == _battle.talk_cursor) {
             draw_set_colour(pp_role_colour("text"));
             draw_triangle(14, _y, 14, _y + 8, 20, _y + 4, false);
