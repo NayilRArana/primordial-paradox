@@ -91,6 +91,7 @@ def macros():
 
 def gml_files():
     for dirpath, _dirnames, filenames in os.walk(os.path.join(ROOT, "game")):
+        _dirnames.sort()  # directory order is filesystem dependent (Linux CI vs Windows); sort so the walk is the same
         for name in sorted(filenames):
             if name.endswith(".gml"):
                 path = os.path.join(dirpath, name)
