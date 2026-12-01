@@ -29,7 +29,7 @@
   "checks": [
     {
       "check": "FAKE UP",
-      "detail": "GET /health at http://127.0.0.1:60633 answered ['muse-ember-1.0', 'muse-image-1.0', 'muse-voice-transcribe-1.0', 'sam-3.1']",
+      "detail": "GET /health at http://127.0.0.1:52104 answered ['muse-ember-1.0', 'muse-image-1.0', 'muse-voice-transcribe-1.0', 'sam-3.1']",
       "pass": true
     },
     {
@@ -75,7 +75,7 @@
   "records": [
     {
       "answer_b64_chars": 0,
-      "at": 1796077998.1335359,
+      "at": 1796094243.1849923,
       "body_bytes": 168,
       "body_sha256": "32205811a236284916790bf0c74c4e72485aa50be7e69efbed2b66bc531582b1",
       "kind": "chat",
@@ -87,7 +87,7 @@
     },
     {
       "answer_b64_chars": 0,
-      "at": 1796077998.16924,
+      "at": 1796094243.2162254,
       "body_bytes": 371,
       "body_sha256": "2480f7300a6ed6606296992ab40dbe92ce65eeb7a2b88af8ed33073f11b812e5",
       "kind": "chat",
@@ -99,7 +99,7 @@
     },
     {
       "answer_b64_chars": 96,
-      "at": 1796077998.171471,
+      "at": 1796094243.2178016,
       "body_bytes": 114,
       "body_sha256": "2cd3992592b21b9f05c064ef0428f26494f0bc421c07c8e982dd285ab406e91a",
       "kind": "image",
@@ -111,7 +111,7 @@
     },
     {
       "answer_b64_chars": 0,
-      "at": 1796077998.1748657,
+      "at": 1796094243.2329617,
       "body_bytes": 312,
       "body_sha256": "02eecc0c5e122d2a0e2acec8acf4454355a3235ca6d36c6073d3c382e5484794",
       "kind": "segment",
@@ -123,7 +123,7 @@
     },
     {
       "answer_b64_chars": 0,
-      "at": 1796077998.178518,
+      "at": 1796094243.236495,
       "body_bytes": 416,
       "body_sha256": "a1c71fd614bbf4ed629bf5e43d7f38daae25b22029f2e8f8cc6979ddb549686a",
       "kind": "transcribe",
@@ -136,7 +136,7 @@
   ],
   "refusals": [
     {
-      "at": 1796077998.1801639,
+      "at": 1796094243.2376566,
       "model": "muse-spark-0.9",
       "path": "/v1/chat/completions",
       "reason": "model is not pinned for chat (want muse-ember-1.0)"
@@ -147,6 +147,6 @@
   "sentinel_chars": 63,
   "sentinel_sha256": "76c085d2a112124765a26fbe9df574964900648331d39b9d778319424e8d3ee3",
   "spent_usd": 0.0,
-  "url": "http://127.0.0.1:60633/v1",
+  "url": "http://127.0.0.1:52104/v1",
   "would_have_cost_usd": 0.01307075
 }

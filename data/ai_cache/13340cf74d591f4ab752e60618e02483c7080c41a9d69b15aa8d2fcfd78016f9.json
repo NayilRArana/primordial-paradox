@@ -1,0 +1,33 @@
+{
+  "backend": "meta",
+  "key": "13340cf74d591f4ab752e60618e02483c7080c41a9d69b15aa8d2fcfd78016f9",
+  "kind": "chat",
+  "mode": "record",
+  "model": "muse-ember-1.0",
+  "network": true,
+  "recorded_at": "2026-12-01T02:39:28Z",
+  "request": {
+    "messages": [
+      {
+        "content": "<sha256:58bc6677cd24646d:24088 chars>",
+        "role": "user"
+      }
+    ],
+    "model": "muse-ember-1.0",
+    "reasoning_effort": "medium"
+  },
+  "response": {
+    "text": "Top 8 adversarial sequences and expected results\n\n1 Touch the Inspector then finish with interrupted. Expected the officer remains available for retry after grace, with no deletion or purge, because the battle never completed.\n2 Touch the Inspector, finish with defeat, then clear every other officer. Expected no immediate refight and no Inspector in the replacement wave until the rules explicitly allow a retry, but spawn checks only the done flag so the Inspector can return.\n3 Touch the Inspector, change map before the request drains or the battle finishes, then finish the old battle. Expected the old request and engaged index are cancelled or validated, leaving the new roster untouched.\n4 Touch the Inspector, decay or raise heat before finish so the roster respawns, then finish the old battle. Expected stale engaged data cannot delete an officer from the replacement roster.\n5 Touch two officers together while battle hold is active. Expected rejection changes neither engaged nor the return result, and exactly one officer wins when the hold clears.\n6 Finish a pedestrian battle while a police request is still pending. Expected pedestrian grace does not clear police engaged ownership or redirect the later police removal.\n7 Save after touch but before finish, then continue with a rebuilt roster and a restored engaged index. Expected engaged is cleared on load or matched by officer identity, never by roster position.\n8 Start a scripted regular police fight with engaged unset and several officers of the same type. Expected the nearest officer is removed, matching the GML rule, rather than the first roster entry used by the Python fallback.\n\nNot covered by the test: all eight exact sequences are uncovered. The test covers narrower variants only, including touched officers, an uncleared roster after defeat, map changes after finish, grace after pedestrian fights, and a scripted Inspector fight where the Inspector is unique.",
+    "usage": {
+      "completion_tokens": 5830,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5463
+      },
+      "prompt_tokens": 6989,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 12819
+    }
+  }
+}

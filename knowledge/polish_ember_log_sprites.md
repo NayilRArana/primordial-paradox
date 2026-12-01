@@ -406,3 +406,211 @@ Reply: {"A":8,"B":5,"C":7,"why":"A: clearest yellow cyclist + distinct bike, han
 Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: dockyard crane operator in an orange hi-vis jacket and hard hat holding a thermos flask and radio. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
 Reply: {"A":7,"B":9,"C":5,"why":"B: clearest silhouette, silver flask and radio separated, hi-vis stripes. A: good colors/pose but props blend. C: props overlap body, busy, blue pants distract."}
 
+## Muse Image police_pcso:c1 (2026-11-30 18:30)
+Prompt: community support officer in a blue hi-vis jacket and flat cap with a chequered band, holding a notebook, earnest, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_pcso_c1.png
+
+## Muse Image police_pcso:c2 (2026-11-30 18:30)
+Prompt: community support officer in a blue hi-vis jacket and flat cap with a chequered band, holding a notebook, earnest, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_pcso_c2.png
+
+## Muse Image police_pcso:c0 (2026-11-30 18:30)
+Prompt: community support officer in a blue hi-vis jacket and flat cap with a chequered band, holding a notebook, earnest, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_pcso_c0.png
+
+## Muse Image police_constable:c0 (2026-11-30 18:30)
+Prompt: British police constable in a dark uniform and tall custodian helmet holding a truncheon, stern, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_constable_c0.png
+
+## Muse Image police_constable:c1 (2026-11-30 18:30)
+Prompt: British police constable in a dark uniform and tall custodian helmet holding a truncheon, stern, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_constable_c1.png
+
+## Muse Image police_constable:c2 (2026-11-30 18:30)
+Prompt: British police constable in a dark uniform and tall custodian helmet holding a truncheon, stern, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_constable_c2.png
+
+## Muse Image police_dog_unit:c2 (2026-11-30 18:30)
+Prompt: police dog handler in a hi-vis vest holding a lead with a big alert german shepherd police dog beside him, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_dog_unit_c2.png
+
+## Muse Image police_armed:c0 (2026-11-30 18:30)
+Prompt: armed response officer in a black tactical vest and cap with a radio on the shoulder, holding a clipboard, serious, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_armed_c0.png
+
+## Muse Image police_dog_unit:c0 (2026-11-30 18:30)
+Prompt: police dog handler in a hi-vis vest holding a lead with a big alert german shepherd police dog beside him, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_dog_unit_c0.png
+
+## Muse Image police_dog_unit:c1 (2026-11-30 18:30)
+Prompt: police dog handler in a hi-vis vest holding a lead with a big alert german shepherd police dog beside him, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_dog_unit_c1.png
+
+## Muse Image police_armed:c2 (2026-11-30 18:30)
+Prompt: armed response officer in a black tactical vest and cap with a radio on the shoulder, holding a clipboard, serious, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_armed_c2.png
+
+## Muse Image police_armed:c1 (2026-11-30 18:30)
+Prompt: armed response officer in a black tactical vest and cap with a radio on the shoulder, holding a clipboard, serious, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_armed_c1.png
+
+## Muse Image police_inspector:c0 (2026-11-30 18:31)
+Prompt: detective inspector in a long grey mac and trilby hat with a magnifying glass and a notepad, suspicious frown, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_inspector_c0.png
+
+## Muse Image police_riot:c0 (2026-11-30 18:31)
+Prompt: riot police officer in a helmet with a visor holding a clear riot shield, padded black armour, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_riot_c0.png
+
+## Muse Image police_riot:c2 (2026-11-30 18:31)
+Prompt: riot police officer in a helmet with a visor holding a clear riot shield, padded black armour, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_riot_c2.png
+
+## Muse Image police_riot:c1 (2026-11-30 18:31)
+Prompt: riot police officer in a helmet with a visor holding a clear riot shield, padded black armour, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_riot_c1.png
+
+## Muse Image police_inspector:c2 (2026-11-30 18:31)
+Prompt: detective inspector in a long grey mac and trilby hat with a magnifying glass and a notepad, suspicious frown, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_inspector_c2.png
+
+## Muse Image police_inspector:c1 (2026-11-30 18:31)
+Prompt: detective inspector in a long grey mac and trilby hat with a magnifying glass and a notepad, suspicious frown, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_inspector_c1.png
+
+## Muse Image deck_hound:c0 (2026-11-30 18:31)
+Prompt: large scruffy ship deck dog with a spiked collar, growling, sailor cap, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: deck_hound_c0.png
+
+## Muse Image deck_hound:c2 (2026-11-30 18:31)
+Prompt: large scruffy ship deck dog with a spiked collar, growling, sailor cap, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: deck_hound_c2.png
+
+## Muse Image deck_hound:c1 (2026-11-30 18:31)
+Prompt: large scruffy ship deck dog with a spiked collar, growling, sailor cap, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: deck_hound_c1.png
+
+## Muse Image gull:c0 (2026-11-30 18:31)
+Prompt: angry seagull with wings spread and open beak, white and grey feathers, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: gull_c0.png
+
+## Muse Image deck_rat:c0 (2026-11-30 18:31)
+Prompt: big cartoon ship rat with a long tail wearing a tiny sailor hat, cheeky, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: deck_rat_c0.png
+
+## Muse Image deck_rat:c1 (2026-11-30 18:31)
+Prompt: big cartoon ship rat with a long tail wearing a tiny sailor hat, cheeky, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: deck_rat_c1.png
+
+## Muse Image deck_rat:c2 (2026-11-30 18:31)
+Prompt: big cartoon ship rat with a long tail wearing a tiny sailor hat, cheeky, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: deck_rat_c2.png
+
+## Muse Image gull:c1 (2026-11-30 18:31)
+Prompt: angry seagull with wings spread and open beak, white and grey feathers, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: gull_c1.png
+
+## Muse Image gull:c2 (2026-11-30 18:31)
+Prompt: angry seagull with wings spread and open beak, white and grey feathers, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: gull_c2.png
+
+## Muse Image bilge_slime:c2 (2026-11-30 18:32)
+Prompt: green blob of bilge slime with two eyes and a dripping grin, bits of rope in it, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: bilge_slime_c2.png
+
+## Muse Image bilge_slime:c0 (2026-11-30 18:32)
+Prompt: green blob of bilge slime with two eyes and a dripping grin, bits of rope in it, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: bilge_slime_c0.png
+
+## Muse Image rope_knot:c0 (2026-11-30 18:32)
+Prompt: living tangled rope knot with two angry eyes, coiled like a snake, frayed ends, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: rope_knot_c0.png
+
+## Muse Image bilge_slime:c1 (2026-11-30 18:32)
+Prompt: green blob of bilge slime with two eyes and a dripping grin, bits of rope in it, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: bilge_slime_c1.png
+
+## Muse Image rope_knot:c2 (2026-11-30 18:32)
+Prompt: living tangled rope knot with two angry eyes, coiled like a snake, frayed ends, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: rope_knot_c2.png
+
+## Muse Image petty_officer:c0 (2026-11-30 18:32)
+Prompt: ship petty officer in a navy uniform and peaked cap with a whistle and a clipboard, stern, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: petty_officer_c0.png
+
+## Muse Image rope_knot:c1 (2026-11-30 18:32)
+Prompt: living tangled rope knot with two angry eyes, coiled like a snake, frayed ends, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: rope_knot_c1.png
+
+## Muse Image rogue_wave:c0 (2026-11-30 18:32)
+Prompt: cartoon ocean wave with a face, white foam crest like teeth, blue water, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: rogue_wave_c0.png
+
+## Muse Image petty_officer:c1 (2026-11-30 18:32)
+Prompt: ship petty officer in a navy uniform and peaked cap with a whistle and a clipboard, stern, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: petty_officer_c1.png
+
+## Muse Image petty_officer:c2 (2026-11-30 18:32)
+Prompt: ship petty officer in a navy uniform and peaked cap with a whistle and a clipboard, stern, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: petty_officer_c2.png
+
+## Muse Image rogue_wave:c1 (2026-11-30 18:32)
+Prompt: cartoon ocean wave with a face, white foam crest like teeth, blue water, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: rogue_wave_c1.png
+
+## Muse Image rogue_wave:c2 (2026-11-30 18:32)
+Prompt: cartoon ocean wave with a face, white foam crest like teeth, blue water, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: rogue_wave_c2.png
+
+## Muse Ember vision police_pcso (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: community support officer in a blue hi-vis jacket and flat cap with a chequered band, holding a notebook, earnest. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":8,"B":6,"C":4,"why":"A clearest chequer band, hi-vis stripes, notebook, clean silhouette; B notebook/hi-vis read but grey face; C muddy, no chequer, earnest less clear"}
+
+## Muse Ember vision police_constable (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: British police constable in a dark uniform and tall custodian helmet holding a truncheon, stern. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":8,"B":7,"C":6,"why":"A tallest custodian helmet, badge and stern face reads best; B clearest truncheon but squat helmet and blank face; C muddier badge/details and unclear truncheon."}
+
+## Muse Ember vision police_dog_unit (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: police dog handler in a hi-vis vest holding a lead with a big alert german shepherd police dog beside him. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":9,"B":4,"C":7,"why":"A blue police uniform, orange hi-vis and tan/black shepherd clearest; C hi-vis good but brown uniform muted; B no hi-vis, grey dog, no lead"}
+
+## Muse Ember vision police_armed (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: armed response officer in a black tactical vest and cap with a radio on the shoulder, holding a clipboard, serious. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":3,"B":6,"C":7,"why":"All read as brown uniformed figures not black vest/cap/radio; A mask/white blob obscures face/clipboard, B serious face and cap clearer, C clipboard most readable but cap/vest detail weak at small size."}
+
+## Muse Ember vision police_inspector (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: detective inspector in a long grey mac and trilby hat with a magnifying glass and a notepad, suspicious frown. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":8,"B":6,"C":4,"why":"A clearest magnifier, hat and coat silhouette; B glass muddy, notepad pale; C washed-out face and items merge"}
+
+## Muse Ember vision police_riot (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: riot police officer in a helmet with a visor holding a clear riot shield, padded black armour. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":6,"B":7,"C":8,"why":"C shows helmet visor and side shield most clearly; B front visor clear but shield small; A shield clearest but no face/visor detail."}
+
+## Muse Ember vision deck_hound (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: large scruffy ship deck dog with a spiked collar, growling, sailor cap. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":6,"B":7,"C":9,"why":"C clearest snarling profile, teeth and cap read at small size; B clean front silhouette but less growl; A cluttered chest patch weakens silhouette"}
+
+## Muse Ember vision deck_rat (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: big cartoon ship rat with a long tail wearing a tiny sailor hat, cheeky. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":6,"B":7,"C":9,"why":"C's sailor stripes/hat, cheeky grin and long tail read best; B close second, A's pink tail/belly is clear but sailor details muddy"}
+
+## Muse Ember vision gull (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: angry seagull with wings spread and open beak, white and grey feathers. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":7,"B":8,"C":5,"why":"B has darkest open beak, clearest white face/body contrast and grey spread wings; A similar but beak/eyes weaker; C head and beak blend grey, losing seagull read."}
+
+## Muse Ember vision bilge_slime (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: green blob of bilge slime with two eyes and a dripping grin, bits of rope in it. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":9,"B":6,"C":5,"why":"A clearest eyes/grin, gooey silhouette, rope reads; B smaller weaker face; C grey eyes and tangled rope hurt readability"}
+
+## Muse Ember vision rope_knot (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: living tangled rope knot with two angry eyes, coiled like a snake, frayed ends. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":5,"B":3,"C":9,"why":"C clearly shows two angry eyes, coiled stripes and frayed ends; A has only one eye; B has no eyes."}
+
+## Muse Ember vision rogue_wave (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: cartoon ocean wave with a face, white foam crest like teeth, blue water. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":5,"B":9,"C":8,"why":"B clearest wave/foam-tooth silhouette and face; C readable but foam reads sharky; A cluttered dark/green, noisy silhouette."}
+
+## Muse Ember vision petty_officer (2026-11-30 18:33)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: ship petty officer in a navy uniform and peaked cap with a whistle and a clipboard, stern. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":8,"B":5,"C":6,"why":"A clipboard and cap clearest, stern flat mouth; C mustache and smaller clipboard; B beard muddies silhouette and face"}
+
