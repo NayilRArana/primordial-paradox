@@ -22,6 +22,7 @@ EXEMPT = [
     (r"^_d\.(prompt|hint_voice|hint_wait)$|^\"\* \" \+ _d\.|^\"\* \" \+ PP_|^\"\* \" \+ string\(_state\.live_reply|^_state\.(scene_plate|persona_name)$|^pp_talk_live_data\(\)\.will_label$|^_entry\.label|^_arena\.name_text$|^_slots|^_battle\.enemy\.name$",
      "fixed UI strings from data/talk_live or the layout, audited by tools/check_text_fit.py; the screen-edge net backs them"),
     (r"^pp_equip_ui_text\(\"held_tag\"", "a four letter tag from data/ui text"),
+    (r"^_num \+ _word$", "equip stat difference: a signed integer plus a fixed word from data/items.json equip_ui (harder, lower, higher, SAME), at most 12 glyphs in a 28 column row"),
     (r"^_pname$", "already fitted on the line above by pp_text_fit"),
     (r"^string_upper\(_rows\[i\]\)$", "talk rows are produced by pp_font_wrap at the box columns"),
     (r"^\"OVERWRITE SLOT \"", "fixed words plus one digit"),
