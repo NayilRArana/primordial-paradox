@@ -77,10 +77,13 @@ def test_dealer_look_differs_from_the_common_pedestrian_looks():
 def test_look_to_encounter_mapping_matches_the_authored_frame_order():
     src = gml(OWNED)
     assert "function pp_overworld_ped_encounter_for_look" in src
-    # the authored order is art/make_pedestrians.py LOOKS (look_index = 8 + roster index)
-    maker = (ROOT / "art/make_pedestrians.py").read_text(errors="ignore")
-    looks_block = maker.split("LOOKS = {")[1].split("}")[0]
-    authored = [line.split('"')[1] for line in looks_block.splitlines() if "ped_" in line]
+    # The authored order is the _ids table in pp_overworld_ped_encounter_for_look
+    # (look_index = 8 + roster index). It used to be read from art/make_pedestrians.py,
+    # but the Pine zip builder does not ship art/, so that read raised FileNotFoundError
+    # on Pine while passing locally (verify-r3). The GML table is shipped under game/.
+    body = src.split("function pp_overworld_ped_encounter_for_look")[1].split("function ")[0]
+    ids_block = body.split("var _ids = [")[1].split("]")[0]
+    authored = ["ped_" + tok.split('"')[1][len("walk_"):] for tok in ids_block.split(",") if "walk_" in tok]
     assert authored == ROSTER, authored
     encounters = {e["id"]: e for e in data("data/encounters/all.json")["encounters"]}
     for i, ped in enumerate(ROSTER):

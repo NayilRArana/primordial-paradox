@@ -66,7 +66,9 @@ TARGETS = {
 # image job id -> output png name in R2/art (from the jobs file).
 OUT_NAMES = {
     "r07-percy-ow": "r07_percy_ow.png",
-    "r07-morgan-navy": "r07_morgan_navy.png",
+    # Round 4: the navy source held a clipboard in the right hand. The wired
+    # source is the R4 edit job r4-morgan-navy-noclipboard (both hands empty).
+    "r07-morgan-navy": "r4_morgan_navy.png",
     "r07-morgan-pirate": "r07_morgan_pirate.png",
     "r14-boss-stance": "r14_boss_stance.png",
     "r10-bg-deck-night": "r10_bg_deck_night3.png",
@@ -175,12 +177,150 @@ def _enforce_local(image, limit=3):
     return img
 
 
+def detect_pixel_grid(image):
+    """Integer scale at which the source is block-constant, or None.
+
+    The R3 sources are rendered pixel art upscaled from a small grid. When a
+    scale exists where every block is one colour, downscaling by that scale
+    with nearest neighbour is lossless for the art. Antialiased edges mean no
+    scale is exact, so the test allows a small error fraction and picks the
+    scale with the least error under it.
+    """
+    from PIL import Image
+    rgba = image.convert("RGBA")
+    w, h = rgba.size
+    best = None
+    for scale in range(2, 25):
+        if w % scale or h % scale:
+            continue
+        small = rgba.resize((w // scale, h // scale), Image.Resampling.NEAREST)
+        back = small.resize((w, h), Image.Resampling.NEAREST)
+        a = list(rgba.getdata())
+        b = list(back.getdata())
+        mismatch = sum(1 for x, y in zip(a, b) if x != y)
+        frac = mismatch / float(len(a))
+        # Prefer the largest scale among near-equal errors: a 4x block image
+        # is also block constant at 2x, but 4x is its real grid.
+        if best is None or frac < best[1] - 1e-9 or (abs(frac - best[1]) <= 1e-9 and scale > best[0]):
+            best = (scale, frac)
+    if best and best[1] < 0.02:
+        return best[0]
+    return None
+
+
+def fit_frame_nearest(image, size, mask=None):
+    """sprite_pipe.fit_frame but nearest neighbour only, grid aware.
+
+    sprite_pipe.fit_frame resizes with LANCZOS, which blurs pixel art and
+    melts faces at 64x80. When detect_pixel_grid finds the source grid, the
+    crop is taken at grid resolution and scaled with nearest neighbour, so
+    block colours stay block constant. Otherwise it still crops and scales
+    with nearest neighbour, never LANCZOS.
+    """
+    import sprite_pipe
+    from PIL import Image
+    width, height = size
+    rgba = image.convert("RGBA")
+    if mask is None:
+        mask = rgba.getchannel("A")
+    bbox = mask.getbbox()
+    if bbox is None:
+        return Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    grid = detect_pixel_grid(rgba)
+    if grid:
+        # Work in grid cells: crop to bbox snapped to the grid, then resize.
+        x0 = (bbox[0] // grid) * grid
+        y0 = (bbox[1] // grid) * grid
+        x1 = min(rgba.width, ((bbox[2] + grid - 1) // grid) * grid)
+        y1 = min(rgba.height, ((bbox[3] + grid - 1) // grid) * grid)
+        cut = rgba.crop((x0, y0, x1, y1))
+        scale = min(width / float(cut.width), height / float(cut.height))
+        target = (max(1, int(round(cut.width * scale))), max(1, int(round(cut.height * scale))))
+        small = cut.resize(target, Image.Resampling.NEAREST)
+    else:
+        from PIL import ImageChops
+        cut = rgba.crop(bbox)
+        cut_mask = mask.crop(bbox)
+        cut.putalpha(ImageChops.multiply(cut.getchannel("A"), cut_mask))
+        scale = min(width / float(cut.width), height / float(cut.height))
+        target = (max(1, int(round(cut.width * scale))), max(1, int(round(cut.height * scale))))
+        small = cut.resize(target, Image.Resampling.NEAREST)
+    frame = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    frame.paste(small, ((width - target[0]) // 2, (height - target[1]) // 2))
+    px = frame.load()
+    for y in range(height):
+        for x in range(width):
+            r, g, b, a = px[x, y]
+            if a < sprite_pipe.ALPHA_CUT:
+                px[x, y] = (0, 0, 0, 0)
+    return frame
+
+
+def split_two_figures(image):
+    """Split a wide stance image into left and right figure crops.
+
+    Finds the widest fully transparent vertical band in the middle third of
+    the image. Returns (left, right) crops in original coordinates, or None
+    when no clean band exists.
+    """
+    import sprite_pipe
+    rgba = image.convert("RGBA")
+    alpha = rgba.getchannel("A")
+    w, h = rgba.size
+    px = alpha.load()
+    band = None
+    col = max(1, w // 3)
+    while col < (2 * w) // 3:
+        if all(px[col, y] < sprite_pipe.ALPHA_CUT for y in range(h)):
+            start = col
+            while col < w and all(px[col, y] < sprite_pipe.ALPHA_CUT for y in range(h)):
+                col += 1
+            if band is None or (col - start) > (band[1] - band[0]):
+                band = (start, col)
+            continue
+        col += 1
+    if not band or (band[1] - band[0]) < max(4, w // 40):
+        return None
+    mid = (band[0] + band[1]) // 2
+    left = rgba.crop((0, 0, mid, h))
+    right = rgba.crop((mid, 0, w, h))
+    return left, right
+
+
+def build_boss(image, size):
+    """Boss stance: convert each figure with its own palette, then composite.
+
+    Zander (left) must keep blond hair and light blue, Percy (right) must
+    keep navy and ginger beard. One palette for both figures is what made
+    Zander yellow and teal noise. When split_two_figures finds the gap,
+    each half is quantised with its own palette at full source resolution,
+    then both halves are fitted with nearest neighbour into their half of
+    the 256x112 frame. Falls back to a single-palette build if no gap.
+    """
+    import sprite_pipe
+    from PIL import Image
+    rgba = _transparent_bg(image)
+    split = split_two_figures(rgba)
+    if not split:
+        return make_frame(rgba, size, BOSS_PALETTE, max_colours=12)
+    left, right = split
+    frame = Image.new("RGBA", size, (0, 0, 0, 0))
+    for part, palette, box in ((left, ZANDER_PALETTE, (0, 0, size[0] // 2, size[1])),
+                               (right, PERCY_BOSS_PALETTE, (size[0] // 2, 0, size[0], size[1]))):
+        mask = sprite_pipe.segment(part, use_client=False)["mask"]
+        fitted = fit_frame_nearest(part, (box[2] - box[0], box[3] - box[1]), mask)
+        fitted, _info = sprite_pipe.quantise(fitted, palette, max_colours=8)
+        fitted = _enforce_local(fitted)
+        frame.paste(fitted, (box[0], box[1]), fitted)
+    return _enforce_local(frame)
+
+
 def make_frame(image, size, allowed, max_colours=5):
     """One pose image to one legal frame via sprite_pipe, no model calls."""
     import sprite_pipe
     image = _transparent_bg(image)
     mask = sprite_pipe.segment(image, use_client=False)["mask"]
-    frame = sprite_pipe.fit_frame(image, size, mask)
+    frame = fit_frame_nearest(image, size, mask)
     frame, _info = sprite_pipe.quantise(frame, allowed, max_colours)
     dominant_before = _dominant(frame)
     frame = _enforce_local(frame)
@@ -213,7 +353,7 @@ def _recolour(image, old, new):
     return rgba
 
 
-# Restricted palette for navy uniform figures: snaps antialiased navy to the
+# Restrict palette for navy uniform figures: snaps antialiased navy to the
 # navy of the accepted battle sprites instead of letting it drift to brown.
 CHARACTER_PALETTE = [
     (0x00, 0x40, 0x58), (0x00, 0x00, 0xBC), (0x00, 0x00, 0x00),
@@ -221,6 +361,47 @@ CHARACTER_PALETTE = [
     (0xFC, 0xFC, 0xFC), (0x00, 0x78, 0xF8), (0xBC, 0xBC, 0xBC),
     (0x68, 0x88, 0xFC),
 ]
+
+# Round 4 (coordinator verdict): one shared palette destroyed the pirate.
+# CHARACTER_PALETTE has no red, so the pirate red #AA0020 snapped to brown
+# #503000 and the red coat became brown. The NES palette has #A80020, a near
+# exact match for the source red. Each target now gets its own palette built
+# from its source colours, snapped to the NES palette (data/nes_palette.json).
+# Every entry below was checked against the NES allowed set.
+PIRATE_PALETTE = [
+    (0xA8, 0x00, 0x20), (0x00, 0x00, 0x00), (0xF8, 0xB8, 0x00),
+    (0x50, 0x30, 0x00), (0xF0, 0xD0, 0xB0), (0xFC, 0xFC, 0xFC),
+    (0xBC, 0xBC, 0xBC), (0x00, 0x40, 0x58),
+]
+NAVY_PALETTE = [
+    (0x00, 0x40, 0x58), (0x00, 0x00, 0xBC), (0x00, 0x00, 0x00),
+    (0xF8, 0xB8, 0x00), (0x50, 0x30, 0x00), (0xF0, 0xD0, 0xB0),
+    (0xFC, 0xFC, 0xFC), (0xBC, 0xBC, 0xBC),
+]
+# Boss stance, two figures. Zander layer: blond hair (gold), light blue
+# jacket (#6888FC, #0078F8), skin, black, white. Percy layer: navy uniform,
+# ginger beard (brown), gold trim, skin, white, black. One palette for both
+# is what turned Zander into yellow and teal noise, so the stance builder
+# converts each figure with its own palette and composites (build_boss).
+ZANDER_PALETTE = [
+    (0xF8, 0xB8, 0x00), (0x68, 0x88, 0xFC), (0x00, 0x78, 0xF8),
+    (0xF0, 0xD0, 0xB0), (0x00, 0x00, 0x00), (0xFC, 0xFC, 0xFC),
+    (0xBC, 0xBC, 0xBC), (0x00, 0x40, 0x58),
+]
+PERCY_BOSS_PALETTE = [
+    (0x00, 0x40, 0x58), (0x50, 0x30, 0x00), (0xF8, 0xB8, 0x00),
+    (0xF0, 0xD0, 0xB0), (0xFC, 0xFC, 0xFC), (0x00, 0x00, 0x00),
+    (0xBC, 0xBC, 0xBC), (0x00, 0x00, 0xBC),
+]
+BOSS_PALETTE = sorted(set(ZANDER_PALETTE) | set(PERCY_BOSS_PALETTE))
+
+# job id -> palette. battle_big previously shared CHARACTER_PALETTE, which
+# is how the pirate lost its red and the navy lost its face detail.
+JOB_PALETTES = {
+    "r07-morgan-navy": NAVY_PALETTE,
+    "r07-morgan-pirate": PIRATE_PALETTE,
+    "r14-boss-stance": BOSS_PALETTE,
+}
 
 # Percy overworld palette. The shared palette is a trap at 16x16: the raw
 # ginger beard is a big orange area, and the only palette entry near orange
@@ -269,8 +450,12 @@ def build_battle_big(image, allowed):
     """
     import sprite_pipe
     from PIL import Image
-    base = make_frame(image, (64, 80), allowed)
-    step, _ = sprite_pipe.quantise(sprite_pipe.bob(base), allowed)
+    # Round 4: 5 colours was too few. The pirate needs red, black, gold,
+    # skin, white, grey, brown to read as a pirate. nes_check sprite rule is
+    # per 8x8 tile (3 opaque colours), not per sheet, so 9 is legal if the
+    # local tile solver passes, and run() refuses to wire if it does not.
+    base = make_frame(image, (64, 80), allowed, max_colours=9)
+    step, _ = sprite_pipe.quantise(sprite_pipe.bob(base), allowed, max_colours=9)
     step = _enforce_local(step)
     hit = Image.new("RGBA", (64, 80), (0, 0, 0, 0))
     hit.paste(base.crop((0, 0, 62, 80)), (2, 0))
@@ -342,9 +527,7 @@ def run(check=False):
             skipped.append((job_id, "not accepted"))
             continue
         image = read_concept(art_path)
-        frame_allowed = allowed
-        if target["kind"] in ("battle_big", "single"):
-            frame_allowed = CHARACTER_PALETTE
+        frame_allowed = JOB_PALETTES.get(job_id, CHARACTER_PALETTE)
         if target["kind"] == "overworld":
             frame_allowed = OVERWORLD_PALETTE
         if target["kind"] == "overworld":
@@ -353,6 +536,8 @@ def run(check=False):
             sheet = build_battle_big(image, frame_allowed)
         elif target["kind"] == "background":
             sheet = build_background(image, allowed)
+        elif job_id == "r14-boss-stance":
+            sheet = build_boss(image, (target["frame_w"], target["frame_h"]))
         else:
             sheet = build_single(image, frame_allowed, (target["frame_w"], target["frame_h"]))
         beauty = check_image(sheet) if target["kind"] in ("overworld", "battle_big") else None
