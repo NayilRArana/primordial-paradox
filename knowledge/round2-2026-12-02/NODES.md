@@ -16,3 +16,4 @@
 ## Gates log (commands with output)
 
 - 21:20 (Claude): round 2 subagents had failed on Meta sign-in; spawn.py now queues launches via the driver and retries on fallback. Restart: spawn.py drive. Check lane logs for "[driver] attempt" lines.
+| Pine cloud | 2026-12-03 R7 | full suite shards 3 name r2-r7-final2 (first attempt r2-r7-final killed: zipped tree while percy_ow_r3 was clobbered by a stale make_r3_art target, restored and rerun clean) | exit 0, 3074 passed 0 failed (876+1208+990), compute 0.0462 USD plus LLM 0.3515 USD |

@@ -63,7 +63,14 @@ TARGETS = {
                          "note": "Battle background, quay at dusk, redrawn from bg_battle_quay_dusk."},
 }
 
-# image job id -> output png name in R2/art (from the jobs file).
+# Round 7: r07-percy-ow is owned by tools/make_r5_percy.py since Round 5
+# (16x24 sheet with hand placed face). This tool still holds the stale
+# 16x16 target, and rerunning it rewrote percy_ow_r3 back to 16 tall and
+# broke tests/test_quay_collision.py. Skip it here so a rerun can never
+# clobber the R5 sheet again.
+OWNED_ELSEWHERE = {"r07-percy-ow"}
+
+# job id -> output png name in R2/art (from the jobs file).
 OUT_NAMES = {
     "r07-percy-ow": "r07_percy_ow.png",
     # Round 4: the navy source held a clipboard in the right hand. The wired
@@ -309,7 +316,7 @@ def build_boss(image, size):
                                (right, PERCY_BOSS_PALETTE, (size[0] // 2, 0, size[0], size[1]))):
         mask = sprite_pipe.segment(part, use_client=False)["mask"]
         fitted = fit_frame_nearest(part, (box[2] - box[0], box[3] - box[1]), mask)
-        fitted, _info = sprite_pipe.quantise(fitted, palette, max_colours=8)
+        fitted, _info = sprite_pipe.quantise(fitted, palette, max_colours=9)
         fitted = _enforce_local(fitted)
         frame.paste(fitted, (box[0], box[1]), fitted)
     return _enforce_local(frame)
@@ -387,12 +394,83 @@ ZANDER_PALETTE = [
     (0xF8, 0xB8, 0x00), (0x68, 0x88, 0xFC), (0x00, 0x78, 0xF8),
     (0xF0, 0xD0, 0xB0), (0x00, 0x00, 0x00), (0xFC, 0xFC, 0xFC),
     (0xBC, 0xBC, 0xBC), (0x00, 0x40, 0x58),
+    # Round 7: pale blond hair is (247,212,146) in the source, which is
+    # closer to skin (240,208,176) than to gold, so hair speckled between
+    # skin and gold. A pale blond entry between the two keeps hair one
+    # solid colour, distinct from skin.
+    (0xF8, 0xD8, 0x78),
 ]
 PERCY_BOSS_PALETTE = [
     (0x00, 0x40, 0x58), (0x50, 0x30, 0x00), (0xF8, 0xB8, 0x00),
     (0xF0, 0xD0, 0xB0), (0xFC, 0xFC, 0xFC), (0x00, 0x00, 0x00),
     (0xBC, 0xBC, 0xBC), (0x00, 0x00, 0xBC),
+    # Round 7: Percy hair and beard source is ginger (173,80,35), which
+    # snapped to dark brown (80,48,0). Ginger (228,92,16) is the nearest
+    # NES entry, so beard and hair now read ginger, not dark brown.
+    (0xE4, 0x5C, 0x10),
 ]
+# Round 7 (lost black): a garment whose whole fill is black (Morgan pirate
+# tricorn) vanishes against the black areas of the real battle backgrounds
+# (ship deck, corridor), leaving only its white feather. The fix is a 1 px
+# light outline around large black components in the top third of a frame
+# (head garments), never touching eyes, boots or small outline detail.
+HAT_OUTLINE = (0xBC, 0xBC, 0xBC)
+BLACK = (0x00, 0x00, 0x00)
+
+
+def _black_components(frame):
+    """Large black 4-connected components in one frame, as pixel lists."""
+    from collections import deque
+    width, height = frame.size
+    px = frame.load()
+    unseen = {(x, y) for y in range(height) for x in range(width)
+              if px[x, y][3] > 128 and px[x, y][:3] == BLACK}
+    comps = []
+    while unseen:
+        start = unseen.pop()
+        queue = deque([start])
+        pts = [start]
+        while queue:
+            x, y = queue.popleft()
+            for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if nb in unseen:
+                    unseen.remove(nb)
+                    queue.append(nb)
+                    pts.append(nb)
+        comps.append(pts)
+    return comps
+
+
+def outline_black_garments(sheet, frame_w=64, frame_h=80, min_size=100):
+    """Outline large black head garments so they read on any battle bg.
+
+    Only components of at least min_size pixels whose top sits in the top
+    third of the frame are outlined, and only into transparent pixels, so
+    faces, feather and neighbouring colours are not eaten. Returns the
+    number of outline pixels added.
+    """
+    img = sheet.convert("RGBA")
+    px = img.load()
+    added = 0
+    frames = max(1, img.width // frame_w)
+    for index in range(frames):
+        x0 = index * frame_w
+        frame = img.crop((x0, 0, x0 + frame_w, frame_h))
+        for pts in _black_components(frame):
+            if len(pts) < min_size:
+                continue
+            if min(y for _x, y in pts) >= frame_h // 3:
+                continue
+            for x, y in pts:
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < frame_w and 0 <= ny < frame_h:
+                            if frame.getpixel((nx, ny))[3] <= 128:
+                                frame.putpixel((nx, ny), HAT_OUTLINE + (255,))
+                                added += 1
+        img.paste(frame, (x0, 0), frame)
+    return img, added
 BOSS_PALETTE = sorted(set(ZANDER_PALETTE) | set(PERCY_BOSS_PALETTE))
 
 # job id -> palette. battle_big previously shared CHARACTER_PALETTE, which
@@ -463,6 +541,11 @@ def build_battle_big(image, allowed):
     sheet = Image.new("RGBA", (192, 80), (0, 0, 0, 0))
     for index, frame in enumerate([base, step, hit]):
         sheet.paste(frame, (index * 64, 0))
+    # Round 7 lost-black fix: outline a large black head garment (the
+    # pirate tricorn) so it survives the dark battle backgrounds, then
+    # re-enforce the per-tile colour limit the outline may have broken.
+    sheet, _added = outline_black_garments(sheet)
+    sheet = _enforce_local(sheet)
     dominant_before = _dominant(sheet)
     sheet = _enforce_local(sheet)
     dominant_after = _dominant(sheet)
@@ -518,6 +601,10 @@ def run(check=False):
     wired, skipped = [], []
     for job_id, target in TARGETS.items():
         art_path = os.path.join(ART, OUT_NAMES[job_id])
+        if job_id in OWNED_ELSEWHERE:
+            print("%-18s owned elsewhere, skipped" % job_id)
+            skipped.append((job_id, "owned by tools/make_r5_percy.py"))
+            continue
         ok, meta, gemini = accepted(job_id, rows)
         print("%-18s art=%s meta=%s gemini=%s" % (job_id, os.path.exists(art_path), meta, gemini))
         if not os.path.exists(art_path):

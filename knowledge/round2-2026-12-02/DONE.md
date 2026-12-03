@@ -1,11 +1,12 @@
-# Round 2 DONE, round 6 run, 2026-12-03
+# Round 2 DONE, round 7 run, 2026-12-03
 
 Every row in TRACKER.md is DONE or DONE* with a recorded caveat. No row is TODO or PARTIAL.
 
-- R10 DONE*: the three R5 map defects fixed and replayed in game (REPORT-r6-maps.md, contact-r6.png). Battle backgrounds NOT PLAYED.
-- R07, R14, R23, R27 DONE*: face and palette caveats recorded in TRACKER.md.
+- R14 DONE: boss stance Percy ginger and Zander pale blond fixed, vision PASS on contact-r7.png.
+- R23 DONE: Morgan pirate tricorn outlined (#BCBCBC) so it reads on the real battle backgrounds, vision PASS on contact-r7.png.
+- R07, R27 DONE*: face and palette caveats recorded in TRACKER.md.
 - R28 DONE*: CI not run until Nayil pushes. External blocker, recorded.
 
-Close evidence: FINAL-REPORT-R6.md, pytest-r6.log (3 failed, 3249 passed, 3 baselines re-verified), pine-r6.log, build-r6.log (BUILD PASS), audits all pass.
+Close evidence: FINAL-REPORT-R7.md, contact-r7.png, pine-r7b.log (Pine r2-r7-final2 exit 0, 3074 passed 0 failed), build-r7.log (BUILD PASS, installed into output/PrimordialParadox), tests/test_r7_art.py.
 
-Nayil must do: push the local commit on branch ember-hackathon, then read CI.
+Nayil must do: push the local commit, then read CI.
