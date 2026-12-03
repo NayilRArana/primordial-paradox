@@ -256,6 +256,20 @@ function pp_battle_weapon(_party) {
 // FINAL-SCOPE D2 (2026-11-03): every party member holds a signature weapon and FIGHT rotates through them. The weapon
 // rows are data (data/items.json, kind weapon, `wielder` = the member's sheet id), so no member or weapon is named here.
 
+/// True when this weapon row can be wielded by _member. The row's `wielder` is the primary member; a `wielders`
+/// array (R2: knife and flintlock are shared by Zander and Percy) lists every member, and `pass_on_death_to`
+/// (R2: the trident is Percy only until a `pass_flag` such as percy_dead is set) hands the row to one member.
+function pp_equip_wields(_row, _member) {
+    var _m = string(_member);
+    if (variable_struct_exists(_row, "wielders") && is_array(_row.wielders)) {
+        for (var i = 0; i < array_length(_row.wielders); i++) if (string(_row.wielders[i]) == _m) return true;
+    }
+    if (variable_struct_exists(_row, "wielder") && string(_row.wielder) == _m) return true;
+    if (variable_struct_exists(_row, "pass_on_death_to") && variable_struct_exists(_row, "pass_flag")
+        && string(_row.pass_on_death_to) == _m && pp_equip_flag_set(string(_row.pass_flag))) return true;
+    return false;
+}
+
 /// The weapon row whose wielder is this member id, or undefined.
 function pp_battle_member_weapon(_member) {
     // Gun card: the equipped weapon (or the member's default) comes first; the scan below is the old fallback.
@@ -270,6 +284,7 @@ function pp_battle_member_weapon(_member) {
         var _row = _by[$ _names[i]];
         if (!is_struct(_row) || !variable_struct_exists(_row, "wielder")) continue;
         if (!variable_struct_exists(_row, "kind") || string(_row.kind) != "weapon") continue;
+        if (!pp_equip_wields(_row, _member)) continue;
         if (string(_row.wielder) == string(_member)) return _row;
     }
     return undefined;
@@ -303,7 +318,7 @@ function pp_equip_flag_set(_name) {
 
 /// True when the player holds this weapon: no own_flag means always, otherwise the flag.
 function pp_equip_owned(_row) {
-    // CORRUPT 2026-11-30: own_kill_tier (Master Bolt answers a crueler player) is owned from that kill tier up.
+    // R2: own_kill_tier stays as a generic owned-from-tier path; the Master Bolt now uses own_flag (own_master_bolt).
     if (variable_struct_exists(_row, "own_kill_tier") && pp_kill_tier() >= _row.own_kill_tier) return true;
     if (!variable_struct_exists(_row, "own_flag")) return !variable_struct_exists(_row, "own_kill_tier");
     return pp_equip_flag_set(_row.own_flag);
@@ -314,7 +329,7 @@ function pp_equip_list(_member) {
     var _out = [];
     var _rows = pp_equip_rows();
     for (var i = 0; i < array_length(_rows); i++) {
-        if (!variable_struct_exists(_rows[i], "wielder") || string(_rows[i].wielder) != string(_member)) continue;
+        if (!variable_struct_exists(_rows[i], "wielder") || !pp_equip_wields(_rows[i], _member)) continue;
         if (pp_equip_owned(_rows[i])) array_push(_out, _rows[i]);
     }
     return _out;
@@ -978,9 +993,12 @@ function pp_battle_member_power(_battle) {
 /// MORAL 2026-11-30: enemies grow afraid as the run's kill tier rises (data\project.json kill_tiers). Tier 2 and up: the
 /// regular enemy starts Frightened (hits at 70 percent); tier 3: it is also Terrified and loses its first attack.
 /// An enemy row may list both ids in immune_to, and every boss is skipped by its route kind.
+/// R2: police never feel fear at all (every police row lists terrified in immune_to, which pp_battle_apply_effect
+/// honours, and this skips them by id as well, so fear never reaches them from any road).
 function pp_battle_apply_fear(_battle) {
     var _kind = variable_struct_exists(_battle.enemy, "route_kind") ? _battle.enemy.route_kind : "regular";
     if (_kind != "regular") return;
+    if (string_pos("police_", string(_battle.enemy.id)) == 1) return;
     var _tier = pp_kill_tier();
     if (_tier >= 2) pp_battle_apply_effect(_battle, "enemy", "frightened");
     if (_tier >= 3) pp_battle_apply_effect(_battle, "enemy", "terrified");
@@ -1690,6 +1708,10 @@ function pp_battle_enter_result(_battle) {
     if (!_battle.defeated && variable_struct_exists(_battle, "unlock_line") && _battle.unlock_line != "") {
         array_push(_lines, _battle.unlock_line);
     }
+    // R2 (R25): the Master Bolt grant gets its own banner line on the closing board, so it cannot be missed.
+    if (!_battle.defeated && variable_struct_exists(_battle, "bolt_granted") && _battle.bolt_granted) {
+        array_push(_lines, "* YOU GOT THE MASTER BOLT. THE HERO ONLY. EQUIP IT IN THE PAUSE MENU.");
+    }
     if (!_battle.defeated && variable_struct_exists(_battle, "rise_id") && _battle.rise_id != "") {
         var _rise = pp_battle_dialogue_lines(_battle.rise_id);
         for (var _ri = 0; _ri < array_length(_rise); _ri++) array_push(_lines, _rise[_ri]);
@@ -1809,9 +1831,20 @@ function pp_battle_record(_battle) {
         // MORAL 2026-11-30: a kill is remembered per encounter, and the last kill that completes the set unlocks Sky Splitter.
         _battle.unlock_line = "";
         if (_battle.result == PPResult.kill) {
+            // WANTED (2026-12-02): only a civilian (pedestrian encounter) kill raises wanted level. Percy and
+            // every story enemy kill never do, and a spare never does. The ledger bit flags are the count.
+            if (is_struct(_battle.encounter) && variable_struct_exists(_battle.encounter, "pedestrian") && _battle.encounter.pedestrian) {
+                pp_ledger_add_civilian_kill(_battle.ledger);
+            }
             // Only a counted encounter is flagged: a flag not in datalags.json (Percy) would make the save refuse the file.
             if (pp_encounter_counts_for_unlock(_battle.encounter)) pp_ledger_set_flag(_battle.ledger, pp_encounter_kill_flag(_battle.encounter.id), true);
-            if (pp_all_encounters_killed_latch()) _battle.unlock_line = pp_battle_unlock_line();
+            // R2 (R16, R25): killing every counted storm encounter grants the Master Bolt itself, with a clear banner
+            // line on the closing board. The power unlock line alone was easy to miss, so the grant sets its own flag.
+            if (pp_all_encounters_killed_latch()) {
+                _battle.unlock_line = pp_battle_unlock_line();
+                pp_ledger_set_flag(_battle.ledger, "own_master_bolt", true);
+                _battle.bolt_granted = true;
+            }
             // CORRUPT 2026-11-30: the first time the kill tier rises, the magic speaks once (corrupt_seen_N marks it done).
             _battle.rise_id = "";
             var _rt = pp_kill_tier();
@@ -1846,6 +1879,14 @@ function pp_battle_record(_battle) {
     return _battle;
 }
 
+/// R2 (R17): how much damage the fight did to the enemy (max_hp minus what is left, never negative). The overworld
+/// reads it on a spare to tell a clean mercy (no damage, the NPC stays) from a damaged one (the NHS takes them).
+function pp_battle_damage_done(_battle) {
+    if (!variable_struct_exists(_battle, "enemy") || !is_struct(_battle.enemy)) return 0;
+    if (!variable_struct_exists(_battle.enemy, "max_hp")) return 0;
+    return max(0, _battle.enemy.max_hp - _battle.enemy_hp);
+}
+
 /// FINAL-SCOPE C1 (2026-11-03): tell the route how this fight ended. The record door runs exactly once per fight, on
 /// every road out of it (a kill, a spare, a defeat, an interruption), and it runs before control can return to the
 /// route, so one write here is always in place when the route looks. The enemy word is the enemy row's own id and the
@@ -1863,6 +1904,9 @@ function pp_battle_publish_outcome(_battle) {
         if (variable_struct_exists(_battle, "talk_mercy") && !is_undefined(_battle.talk_mercy)) {
             global.pp.last_battle.mercy = clamp(floor(_battle.talk_mercy), 0, 100);
         }
+        // R2 (R17): the damage this fight did travels with the outcome, for the mercy rules on the map.
+        global.pp.last_battle.damage_done = pp_battle_damage_done(_battle);
+        if (variable_struct_exists(_battle.enemy, "max_hp")) global.pp.last_battle.enemy_max_hp = _battle.enemy.max_hp;
     }
     show_debug_message("PP: battle outcome " + _enemy + " " + _outcome);
     return _outcome;
@@ -1979,7 +2023,7 @@ function pp_battle_continue(_battle) {
     _battle.gameover_choice = "continue";
     if (!pp_save_apply()) {
         _battle.gameover_choice = "";
-        _battle.gameover_note = "the save could not be put back";
+        _battle.gameover_note = "save could not be restored";
         _battle.gameover_note_steps = 90;
         show_debug_message("PP: game over, CONTINUE failed, nothing was restored");
         return;
@@ -3810,7 +3854,7 @@ function pp_battle_draw_telegraph_b(_text) {
     var _tiles = clamp(string_length(_text) + 2, 3, 32);
     var _x = (PP_FRAME_W - _tiles * 8) div 2;
     pp_battle_window_b(_x, 8, _tiles, 3);
-    pp_font_draw(_text, _x + 8, 12, 1);
+    pp_font_draw(pp_text_fit(_text, _tiles - 2), _x + 8, 12, 1);
 }
 
 /// A filled rectangle in a battle role: the swatch atlas on screen B, the text/ink role otherwise.

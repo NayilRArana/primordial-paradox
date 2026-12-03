@@ -27,17 +27,19 @@ def test_gun_row_is_a_reticle_weapon_with_flags_that_exist():
 
 def test_default_weapons_stay_default():
     items = _items()
-    for wid in ("dads_good_knife", "master_bolt"):
-        assert "own_flag" not in items[wid] and "action" not in items[wid]
+    assert "own_flag" not in items["dads_good_knife"] and "action" not in items["dads_good_knife"]
+    # R2: the Master Bolt is owned by its grant flag, not a kill tier any more.
+    assert items["master_bolt"]["own_flag"] == "own_master_bolt" and "own_kill_tier" not in items["master_bolt"]
+    assert "action" not in items["master_bolt"]
     assert json.loads(_read("data", "characters", "party.json"))["characters"][0]["weapon"] == "dads_good_knife"
 
 
 def test_percy_kill_scenes_give_the_gun_and_the_spare_route_does_not():
+    # R2 (2026-12-02): Percy now comes with his gun in his inventory on recruit, so the spare route gives it too.
     scenes = {s["id"]: s for s in json.loads(_read("data", "scenes", "all.json"))["scenes"]}
-    for sid in ("quay_percy_kill", "percy_aftermath_kill"):
+    for sid in ("quay_percy_kill", "percy_aftermath_kill", "quay_percy_spare"):
         cmds = [(c["cmd"], c.get("name")) for c in scenes[sid]["commands"]]
         assert ("setflag", "own_percys_flintlock") in cmds, sid
-    assert "own_percys_flintlock" not in json.dumps(scenes["quay_percy_spare"])
 
 
 def test_reticle_arithmetic_matches_the_gml():

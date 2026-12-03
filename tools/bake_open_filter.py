@@ -146,7 +146,8 @@ def main(argv=None):
     model = raw_doc.get("model") or "(unknown)"
     prompt_sha = raw_doc.get("system_local_sha256") or ""
     document = build_document(model, prompt_sha, accepted, cards)
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    if os.path.dirname(args.out):
+        os.makedirs(os.path.dirname(args.out), exist_ok=True)
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(document, fh, indent=2, sort_keys=True)

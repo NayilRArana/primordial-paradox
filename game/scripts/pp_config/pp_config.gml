@@ -57,9 +57,10 @@
 #macro PP_ARENA_WARN_STEPS 12
 #macro PP_ARENA_CAP_STEPS 900
 
-// Turn and message timing (spec 07).
-#macro PP_INTRO_FLASH_STEPS 30
-#macro PP_FRAME_SLIDE_STEPS 12
+// Turn and message timing (spec 07). R2 (R13): the battle transition was 42 intro steps plus a 45 step hold,
+// about two seconds of dead air. It is now 18 intro steps plus a 15 step hold, still a complete flash and slide.
+#macro PP_INTRO_FLASH_STEPS 12
+#macro PP_FRAME_SLIDE_STEPS 6
 #macro PP_MESSAGE_STEPS 20
 #macro PP_TELEGRAPH_STEPS 12
 #macro PP_RESULT_STEPS 30

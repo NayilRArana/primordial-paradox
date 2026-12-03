@@ -385,6 +385,11 @@ function pp_mode_battle() {
                 }
             }
             global.pp.battle = _battle;
+            if (is_undefined(_battle)) {
+                show_debug_message("PP: battle mode, unknown encounter or enemy " + string(_params.encounter_id));
+                pp_app_request(PPMode.overworld, { resumed: true });
+                return;
+            }
             // Card SFX-WIRE: the fight opens with the swoosh, whether or not the encounter data was found.
             pp_audio_play("encounter_swoosh");
             // Card MUSIC-EVERYWHERE: the fight cue the encounter row names (PP-04, or PP-06 for Percy), PP-04 when it names none.
@@ -1038,12 +1043,12 @@ function pp_slice_walk_step() {
     // and the row's `lose` edge is what takes the demo to the game over screen instead of the next step.
     if (!_app.slice_seen) {
         if (pp_slice_on_screen(_row)) _app.slice_seen = true;
-        if (pp_slice_kind(_row) == PPSliceKind.battle && is_struct(global.pp.battle)
-            && pp_battle_finished(global.pp.battle) && pp_battle_outcome(global.pp.battle) == "defeat") {
-            _app.slice_lose = true;
-        }
-        return true;
     }
+    if (pp_slice_kind(_row) == PPSliceKind.battle && is_struct(global.pp.battle)
+        && pp_battle_finished(global.pp.battle) && pp_battle_outcome(global.pp.battle) == "defeat") {
+        _app.slice_lose = true;
+    }
+    if (!_app.slice_seen) return true;
 
     if (!pp_slice_done(_row)) return true;
 

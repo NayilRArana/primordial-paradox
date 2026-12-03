@@ -91,12 +91,14 @@ def test_the_storm_draws_the_gate_and_the_meter_after_the_flash():
     assert tail.index("pp_storm_hud_draw(_s)") > tail.index("pp_storm_gate_draw(_world, _s)")
 
 
-def test_the_hud_shows_the_world_mercy_not_the_storm_clock():
+def test_the_hud_shows_no_overworld_mercy_mercy_is_in_battle_only():
+    # Mercy/wanted separation (2026-12-02): the overworld draws no mercy meter. Mercy is an in-battle
+    # meter only (pp_battle_director talk_mercy); wanted is the overworld value (pp_police_hud_draw).
     hud = body(read(STORM), "pp_storm_hud_draw")
-    assert "pp_world_mercy()" in hud and '"MERCY"' in hud
+    assert "MERCY" not in hud and "pp_world_mercy" not in hud
     assert "STORM " not in hud and "pp_storm_wind()" not in hud
-    world = body(read(STORM), "pp_world_mercy")
-    assert "bosses_spared * 3" in world and "regulars_killed" in world and "return -1;" in world
+    storm = read(STORM)
+    assert "function pp_world_mercy()" not in storm
 
 
 def test_the_wind_meter_is_the_mercy_the_fight_carried():

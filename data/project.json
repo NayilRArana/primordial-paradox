@@ -40,7 +40,7 @@
   },
   "substances_enabled": true,
   "heat": {
-    "note": "WANTED / HEAT 2026-12-01. Heat 0 to 5 = max(0, stars(kills) - floor(calm_steps / decay_steps)); stars(kills) counts the star_kills thresholds reached (kills = pp_ledger_kills). Heat comes from kills only; a kill resets calm_steps. Chase speed factors are of the hero walk speed and never above 1.0.",
+    "note": "WANTED / HEAT 2026-12-01, civilian kills only 2026-12-02. Heat 0 to 5 = max(0, stars(civilian_kills) - floor(calm_steps / decay_steps)); stars counts the star_kills thresholds reached by civilian (pedestrian encounter) kills only, kills only in that sense. Story, boss and police kills never raise heat, sparing a civilian never raises it, and the Percy fight ending resets heat to 0. A civilian kill resets calm_steps. Chase speed factors are of the hero walk speed and never above 1.0.",
     "star_kills": [
       1,
       2,
@@ -77,8 +77,8 @@
     ],
     "lose_steps": 150,
     "respawn_steps": 900,
-    "touch_grace_steps": 180,
-    "entry_grace_steps": 300,
+    "touch_grace_steps": 90,
+    "entry_grace_steps": 120,
     "scale": {
       "hp_per_extra": 0.12,
       "attack_per_extra": 1,

@@ -1153,6 +1153,7 @@ function pp_save_apply() {
     }
     _ledger.items = _items;
     global.pp_ledger = _ledger;
+    global.pp_heat = { kills: pp_ledger_civilian_kills(_ledger), calm: 0 };
 
     _s.ticks = _d.play_seconds * PP_STEPS_PER_SECOND;
 

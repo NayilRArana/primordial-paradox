@@ -1176,8 +1176,10 @@ def add_room_exit(text):
         '        "from_court": {\n          "x": 8,\n          "y": 10\n        }\n      }')
     if rows:
         # Append the missing rows after the last trigger row, keeping the existing rows untouched.
-        new_block = re.sub(r'(\n        \}\n      \])', "\n        },\n" + ",\n".join(rows) + "\n      ]",
+        new_block, _n = re.subn(r'(\n        \}\n      \])', "\n        },\n" + ",\n".join(rows) + "\n      ]",
                            new_block, count=1)
+        if _n != 1:
+            raise SystemExit("wessex trigger append pattern not found")
     return text[:match.start()] + new_block + text[match.end():]
 
 
@@ -1199,7 +1201,10 @@ def splice_block(text, block, begin, end_marker):
     nl = "\r\n" if "\r\n" in text else "\n"
     block = block.replace("\n", nl)
     if begin in text:
-        return re.sub(re.escape(begin) + r".*?" + re.escape(end_marker), lambda m: block, text, flags=re.S)
+        _new, _n = re.subn(re.escape(begin) + r".*?" + re.escape(end_marker), lambda m: block, text, flags=re.S)
+        if _n != 1:
+            raise SystemExit("wessex block replacement not found")
+        return _new
     anchor = "/// Build one set's lookup"
     if anchor not in text:
         raise SystemExit("pp_map_tile.gml has no anchor comment to insert the rows before")

@@ -116,9 +116,8 @@ def test_percy_ships_the_two_rows_spec_18_section_6_writes():
     thresholds = [phase["hp_at_or_below"] for phase in row["phases"]]
     assert thresholds == list(PERCY_BANDS), thresholds
     assert [phase["pattern_id"] for phase in row["phases"]] == ["percy_wall", "percy_fan"]
-    # Section 6's phase 1 is rain only; C18-1 is the delta that narrows this list, and the checker refuses the wall in
-    # both places at once, so the two cannot drift.
-    assert row["patterns"] == ["percy_rain"], row["patterns"]
+    # Section 6's phase 1 is rain plus the gun volley (R2: Percy has gun attacks in the boss fight).
+    assert row["patterns"] == ["percy_rain", "percy_gun_volley"], row["patterns"]
     assert row["max_hp"] == PERCY_MAX_HP and row["route_kind"] == "boss"
 
 
@@ -149,12 +148,12 @@ def test_the_attack_stays_inside_the_spec_07_band():
 
 def test_the_pool_and_the_attack_move_at_each_threshold():
     walk = {step["hp"]: step for step in phase_walk(percy_rows())}
-    assert walk[40]["pool"] == ("percy_rain",)
-    assert walk[29]["pool"] == ("percy_rain",), "29 hp is above 28, so nothing has crossed"
-    assert walk[28]["pool"] == ("percy_rain", "percy_wall"), "28 is the first crossing"
-    assert walk[17]["pool"] == ("percy_rain", "percy_wall"), "17 hp is above 16"
-    assert walk[16]["pool"] == ("percy_rain", "percy_wall", "percy_fan"), "16 is the second crossing"
-    assert walk[1]["pool"] == ("percy_rain", "percy_wall", "percy_fan")
+    assert walk[40]["pool"] == ("percy_rain", "percy_gun_volley")
+    assert walk[29]["pool"] == ("percy_rain", "percy_gun_volley"), "29 hp is above 28, so nothing has crossed"
+    assert walk[28]["pool"] == ("percy_rain", "percy_gun_volley", "percy_wall"), "28 is the first crossing"
+    assert walk[17]["pool"] == ("percy_rain", "percy_gun_volley", "percy_wall"), "17 hp is above 16"
+    assert walk[16]["pool"] == ("percy_rain", "percy_gun_volley", "percy_wall", "percy_fan"), "16 is the second crossing"
+    assert walk[1]["pool"] == ("percy_rain", "percy_gun_volley", "percy_wall", "percy_fan")
     # The attack is the number the player cannot name, so it moves with the same crossings and needs no label.
     assert (walk[29]["attack"], walk[28]["attack"], walk[16]["attack"]) == ((3, 5), (4, 5), (4, 6))
     # The TALK set follows the same door.
@@ -167,10 +166,10 @@ def test_the_breakpoint_is_a_percent_so_halving_max_hp_moves_nothing():
     row = json.loads(json.dumps(percy_rows()))
     row["max_hp"] = 60
     walk = {step["hp"]: step for step in phase_walk(row)}
-    assert walk[60]["pool"] == ("percy_rain",)
-    assert walk[43]["pool"] == ("percy_rain",), "43 of 60 is 71 percent, still phase 1"
-    assert walk[42]["pool"] == ("percy_rain", "percy_wall"), "42 of 60 is 70 percent"
-    assert walk[24]["pool"] == ("percy_rain", "percy_wall", "percy_fan"), "24 of 60 is 40 percent"
+    assert walk[60]["pool"] == ("percy_rain", "percy_gun_volley")
+    assert walk[43]["pool"] == ("percy_rain", "percy_gun_volley"), "43 of 60 is 71 percent, still phase 1"
+    assert walk[42]["pool"] == ("percy_rain", "percy_gun_volley", "percy_wall"), "42 of 60 is 70 percent"
+    assert walk[24]["pool"] == ("percy_rain", "percy_gun_volley", "percy_wall", "percy_fan"), "24 of 60 is 40 percent"
     assert crossing_hp(70, 60) == 42 and crossing_hp(40, 60) == 24
 
 

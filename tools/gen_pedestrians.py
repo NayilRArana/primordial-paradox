@@ -122,7 +122,7 @@ def clean(s, limit, star=False, upper=False, lower=False):
 
 def build(pid, row, a, b):
     g = lambda d, i, dflt: d.get(i) or dflt  # noqa: E731
-    n = lambda i, dflt="* It waits": clean(g(a, i, dflt), 28, star=True)  # noqa: E731
+    n = lambda i, dflt="* It waits": clean(g(a, i, dflt), 26, star=True)  # noqa: E731
     name, hp, amin, amax, pattern, element, inflicts, brief = row
     short = name.split()[-1].lower()
     d = {
@@ -134,7 +134,7 @@ def build(pid, row, a, b):
     react = {"warm": [up(30), up(31)], "nudge": [up(32), up(33)], "flat": [up(34), up(35)], "angry": [up(36), up(37)]}
     tele = up(38, 24)
     wait = up(39, 28)
-    refusal = clean(g(a, 40, "still wants a chat"), 28, lower=True)
+    refusal = clean(g(a, 40, "still wants a chat"), 24, lower=True)
     kwl = [w for w in re.findall(r"[a-z]{3,}", g(b, 16, "tea food friend nice").lower())][:5] or ["tea", "food"]
     kwl = (kwl + kwl + kwl)[:max(len(kwl), 4) + 2]
     lead = ("hello friend please", "thanks friend glad to", "kind friend please")

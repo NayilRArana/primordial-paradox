@@ -4,13 +4,17 @@
   "scenes": [
     {
       "id": "quay_arrival",
-      "name": "The Town Quay, arrival (no scene plays)",
+      "name": "The Town Quay, arrival",
       "map": "southampton_town_quay",
       "start": {
         "x": 24,
         "y": 1
       },
       "commands": [
+        {
+          "cmd": "say",
+          "id": "quay_arrival_horizon"
+        },
         {
           "cmd": "end"
         }
@@ -198,7 +202,23 @@
       "commands": [
         {
           "cmd": "setflag",
+          "name": "percy_resolved"
+        },
+        {
+          "cmd": "setflag",
           "name": "percy_recruited"
+        },
+        {
+          "cmd": "setflag",
+          "name": "own_percys_flintlock"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item_get"
+        },
+        {
+          "cmd": "say",
+          "id": "percy_gun_get"
         },
         {
           "cmd": "sfx",
@@ -230,6 +250,10 @@
         "y": 36
       },
       "commands": [
+        {
+          "cmd": "setflag",
+          "name": "percy_resolved"
+        },
         {
           "cmd": "setflag",
           "name": "own_percys_flintlock"

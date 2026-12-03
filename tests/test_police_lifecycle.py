@@ -23,7 +23,7 @@ DET = HEAT["detective"]
 ENCS = {e["id"]: e for e in load("data", "encounters", "all.json")["encounters"]}
 FLAGS = set(load("data", "flags.json")["flags"])
 MAPS = {m["id"]: m for m in load("data", "maps", "all.json")["maps"]}
-BATTLE_HOLD = 45  # PP_BATTLE_HOLD_STEPS in pp_overworld.gml
+BATTLE_HOLD = 15  # PP_BATTLE_HOLD_STEPS in pp_overworld.gml (R2: was 45, cut for a faster battle transition)
 PED_RESPAWN = 900  # PP_PED_RESPAWN_STEPS in pp_config.gml
 
 
@@ -80,7 +80,7 @@ class Model(object):
             return
         total = HEAT["count_by_heat"][min(heat, len(HEAT["count_by_heat"]) - 1)]
         for slot in range(total):
-            self.police.append({"id": type_for(heat, slot, total, self.done()), "state": "patrol", "touching": False})
+            self.police.append({"id": type_for(heat, slot, total, self.done()), "state": "patrol", "touching": False, "was": False})
         self.spawns.append((heat, [o["id"] for o in self.police]))
 
     def purge_done(self):
@@ -134,14 +134,20 @@ class Model(object):
             self.cool = HEAT["respawn_steps"]
             self.spawn(heat)
             self.purge_done()
+            self.grace = max(self.grace, HEAT.get("entry_grace_steps", 300))
         grace = self.grace > 0
         if grace:
             self.grace -= 1
         for i, o in enumerate(self.police):
-            if not grace and self.request == "" and o["touching"]:
+            # Contact edge (2026-12-02): a fight starts only on a fresh contact, overlap this step but not
+            # last step, after the grace and the battle hold. An officer already overlapping when the grace
+            # ends does not start a fight until the boxes come apart and a new contact happens.
+            overlap = o["touching"]
+            if overlap and not o["was"] and not grace and self.hold <= 0 and self.request == "":
                 self.engaged = i
                 if self.start_encounter(o["id"]):
                     return True
+            o["was"] = overlap
         return False
 
     def save(self):
@@ -158,17 +164,34 @@ class Model(object):
     def finish(self, enc, outcome, start_engaged=True):
         """pp_overworld_battle_finished: counters, flags, then pp_police_battle_finished."""
         row = ENCS.get(enc)
-        if outcome == "kill":
+        # Wanted (2026-12-02): only a civilian (pedestrian encounter) kill raises wanted. The model
+        # count self.kills is the civilian kill count that drives heat; Percy's ending resets it to 0.
+        if outcome == "kill" and row is not None and row.get("pedestrian"):
             self.kills += 1
+        if outcome == "kill":
             for f in row.get("flags_on_kill", []):
                 self.flags[f] = True
         if outcome == "spare":
             for f in row.get("flags_on_spare", []):
                 self.flags[f] = True
+        if outcome in ("kill", "spare") and row is not None and row.get("enemies") and row["enemies"][0] == "percy":
+            self.flags["percy_resolved"] = True
+            self.reset_wanted()
         self.hold = 0
         if not start_engaged:
             self.engaged = -1
         self.battle_finished(enc)
+
+    def reset_wanted(self):
+        """pp_police_reset_wanted: civilian kills and the calm clock cleared, roster stood down."""
+        self.kills = 0
+        self.calm = 0
+        self.seen_kills = 0
+        self.police = []
+        self.engaged = -1
+        self.cool = HEAT["respawn_steps"]
+        self.grace = HEAT["touch_grace_steps"]
+        self.police_heat = 0
 
     def battle_finished(self, enc):
         self.grace = HEAT["touch_grace_steps"]
@@ -191,7 +214,8 @@ class Model(object):
         self.engaged = -1
         for o in self.police:
             o["state"] = "patrol"
-            o["touching"] = False
+            # Latched as already touching if overlapping at the fight's end: no second fight on grace expiry.
+            o["was"] = o["touching"]
 
 
 def fight_through(m, enc, outcome, engaged=True):
@@ -321,11 +345,17 @@ def test_grace_after_any_battle_pedestrian_and_wild_included():
         m.touch(1)
         m.finish(enc, "kill")
         assert m.grace == HEAT["touch_grace_steps"]
-        m.touch(0)
-        for _ in range(HEAT["touch_grace_steps"]):
+        # Contact edge (2026-12-02): the officers are still overlapping when the grace runs out, so no
+        # second fight starts while the player stands still. A real separation and a real new contact
+        # after the grace does start one.
+        for _ in range(HEAT["touch_grace_steps"] + 5):
             assert not m.step()
-        assert m.step(), "the stand down must end"
-    assert HEAT["touch_grace_steps"] >= 120
+        m.touch(0, False)
+        m.touch(1, False)
+        assert not m.step()
+        m.touch(0)
+        assert m.step(), "a new contact after separation and the grace must start a fight"
+    assert HEAT["touch_grace_steps"] >= 90  # R2: was 120, cut for a faster chase loop
 
 
 def test_police_fight_removes_exactly_that_officer_and_stands_the_rest_down():
@@ -506,7 +536,7 @@ def test_fight_started_without_touch_with_duplicate_types_removes_one_of_that_ty
 
 def test_fresh_world_gives_entry_grace_so_continue_cannot_start_a_fight_on_the_first_steps():
     """Measured repro 2026-12-01: game over, CONTINUE, hero 4 tiles from a fresh roster, Inspector fights again at once."""
-    assert HEAT["entry_grace_steps"] >= 180
+    assert HEAT["entry_grace_steps"] >= 120  # R2: was 180, cut for a faster chase loop
     m = Model(kills=HEAT["star_kills"][-1])
     m.step()
     for o in m.police:
@@ -551,6 +581,13 @@ def test_defeat_by_inspector_then_continue_is_a_fresh_fight_only_after_the_entry
     for o in c.police:
         o["touching"] = True
     assert not any(c.step() for _ in range(HEAT["entry_grace_steps"] - 1))
+    # Contact edge (2026-12-02): still overlapping after the entry grace, no fight while the player
+    # stands still; separation plus a new contact starts the fresh fight.
+    assert not c.step()
+    for o in c.police:
+        o["touching"] = False
+    assert not c.step()
+    c.police[0]["touching"] = True
     assert c.step()
 
 

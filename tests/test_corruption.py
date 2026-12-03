@@ -98,8 +98,9 @@ def test_knife_is_zanders_default_and_master_bolt_follows_cruelty():
     assert knife["wielder"] == "zander" and "own_flag" not in knife and "own_kill_tier" not in knife
     order = [i["id"] for i in load("data", "items.json")["items"] if i.get("kind") == "weapon" and i.get("wielder") == "zander"]
     assert order[0] == "dads_good_knife", "the first wielder row is the default"
-    assert bolt["own_kill_tier"] == 2 and bolt["equip_flag"] in FLAGS
-    assert "own_kill_tier" in DIRECTOR[DIRECTOR.index("function pp_equip_owned"):DIRECTOR.index("function pp_equip_list")]
+    # R2: the Master Bolt is owned by its grant flag, read through the generic own_flag path.
+    assert "own_flag" in DIRECTOR[DIRECTOR.index("function pp_equip_owned"):DIRECTOR.index("function pp_equip_list")]
+    assert bolt["own_flag"] == "own_master_bolt" and "own_master_bolt" in FLAGS
 
 
 def test_flavor_lines_fit_and_have_no_dashes():

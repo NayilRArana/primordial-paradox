@@ -41,7 +41,8 @@ def test_latch_on_load_with_flags_set_makes_calm_and_markers():
     assert not mirror(0, all_flags[1:], 8, True, [])  # Percy's kill must not stand in for a missing one
     assert not mirror(1, all_flags, 8, False, [])
     quay = [m for m in load("data/maps/all.json")["maps"] if m["id"] == "southampton_town_quay"][0]
-    assert any(t.get("calm") == "only" and t.get("marker_kind") == "pedestrian" for t in quay["triggers"])
+    # WANTED 2026-12-02: pedestrian (civilian) markers appear after percy_resolved, not on the calm gate.
+    assert any(t.get("condition") == "percy_resolved" and t.get("marker_kind") == "pedestrian" for t in quay["triggers"])
 
 
 def test_calm_gml_wiring():
@@ -93,6 +94,6 @@ def test_kirin_rules():
     assert 'case "kirin":' in d and "PP_KIRIN_STRIKE" in d and "kirin_strike" in d
     assert k["power"] > pw["sky_splitter"]["power"]
     items = {i["id"]: i for i in load("data/items.json")["items"]}
-    assert items["master_bolt"]["own_kill_tier"] == 2
+    assert items["master_bolt"]["own_flag"] == "own_master_bolt"
     sfx = (ROOT / "tools" / "sfx.py").read_text(encoding="utf-8")
     assert "build_kirin_gather" in sfx and "build_kirin_strike" in sfx

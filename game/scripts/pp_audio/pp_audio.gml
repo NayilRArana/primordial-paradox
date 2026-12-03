@@ -322,9 +322,6 @@ function pp_audio_music(_cue, _fade_steps) {
 
     if (_fade_steps < 1) _fade_steps = PP_AUDIO_FADE_STEPS;
     var _fade_ms = _fade_steps * PP_AUDIO_STEP_MS;
-    // One music source: a live title theme goes to the same fade slot before this cue starts.
-    pp_audio_theme_release(_a, _fade_ms);
-
     var _file = "";
     var _name = pp_audio_music_file_name(_entry);
     var _paths = pp_audio_music_paths(_entry);
@@ -334,6 +331,7 @@ function pp_audio_music(_cue, _fade_steps) {
     if (_file == "") {
         _a.silent += 1;
         _a.music_cue = _cue;
+        if (_a.music_inst > -1) pp_audio_music_stop();
         show_debug_message("PP audio: music cue " + string(_cue) + " has no OGG yet, expected "
             + PP_AUDIO_MUSIC_DIR + _name + ", placeholder " + string(_entry.placeholder));
         // The sounds table stays as the stand-in behind the cue: if this cue names one, it is asked for here.
@@ -344,6 +342,7 @@ function pp_audio_music(_cue, _fade_steps) {
         return false;
     }
 
+    pp_audio_theme_release(_a, _fade_ms);
     var _priority = PP_AUDIO_PRI_MUSIC;
     if (variable_struct_exists(_entry, "boss") && _entry.boss) _priority = PP_AUDIO_PRI_BOSS;
     var _loop = true;
@@ -891,6 +890,7 @@ function pp_audio_play_theme(_a) {
             var _file = working_directory + _rel;
             if (!file_exists(_file)) continue;
             var _stream = audio_create_stream(_file);
+            if (_stream < 0) continue;
             _a.theme_stream = _stream;
             _a.theme_file = _rel;
             // The theme is music, so it starts at the music level, not the engine default of 1.0, and a duck

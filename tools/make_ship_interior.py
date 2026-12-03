@@ -620,7 +620,9 @@ def main():
     if check:
         have = open(SHEET, "rb").read() if os.path.exists(SHEET) else b""
         stale = [n for n, ok in (("sheet", have == png), ("classes", os.path.exists(CLASSES) and read(CLASSES) == cls_text),
-                                 ("maps", new_text == text), ("gml", new_gml == gml)) if not ok]
+                                 ("maps", new_text == text), ("gml", new_gml == gml),
+                                 ("sidecar", os.path.exists(SIDECAR) and read(SIDECAR) == side_text),
+                                 ("copy", os.path.exists(COPY) and open(COPY, "rb").read() == png)) if not ok]
         print("STALE: " + ", ".join(stale) if stale else "ship interior is current")
         return 1 if stale else 0
     for path in (SHEET, COPY):

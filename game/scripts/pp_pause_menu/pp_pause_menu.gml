@@ -61,6 +61,17 @@ function pp_pause_menu_item_rows(_menu) {
     return _rows;
 }
 
+/// The mercy number for the pause screen (R2, R06): the last fight's mercy, carried by
+/// pp_battle_publish_outcome on global.pp.last_battle, or "-" when no fight has happened yet.
+/// Mercy is a battle meter; this just stops it being invisible on the map.
+function pp_pause_menu_mercy_text(_menu) {
+    if (variable_global_exists("pp") && is_struct(global.pp) && variable_struct_exists(global.pp, "last_battle")
+        && is_struct(global.pp.last_battle) && variable_struct_exists(global.pp.last_battle, "mercy")) {
+        return string(global.pp.last_battle.mercy);
+    }
+    return "-";
+}
+
 /// The active status effect names as one string, "none" when the ledger carries no effects (always so in the overworld
 /// today; the field is read if a later card puts one on the ledger).
 function pp_pause_menu_status_text(_menu) {
@@ -227,7 +238,7 @@ function pp_pause_menu_equip_draw(_menu) {
     var _lines = pp_font_wrap(_d, PP_EQUIP_COLS - 4);
     for (var k = 0; k < min(4, array_length(_lines)); k++) pp_font_draw(pp_pause_equip_fit(_lines[k], PP_EQUIP_COLS - 4), 16, 142 + k * 8, 1);
     pp_font_draw(pp_pause_equip_fit(pp_equip_stat_text(_sel), PP_EQUIP_COLS - 4), 16, 180, 1);
-    pp_font_draw("Z EQUIP  L/R WHO  ESC BACK", 16, 196, 1);
+    pp_font_draw("Z EQUIP  LEFT/RIGHT WHO  ESC BACK", 16, 196, 1);
 }
 
 /// One step of the open menu. Returns true while it owns the screen, false once it has closed itself.
@@ -277,7 +288,10 @@ function pp_pause_menu_draw(_menu) {
     pp_font_draw("HP " + string(_hp) + "/" + string(_party.max_hp), 16, 32, 1);
     pp_font_draw("WILL " + string(_will) + "/" + string(_party.will_max), 16, 40, 1);
     pp_font_draw("GOLD " + string(pp_ledger_gold(_ledger)), 16, 56, 1);
-    pp_font_draw_wrapped("STATUS " + pp_pause_menu_status_text(_menu), 16, 72, 28, 8, 1);
+    // R2 (R06): heat and mercy are on the pause screen too, so the run's two meters are never hidden.
+    pp_font_draw(pp_text_fit("HEAT " + string(pp_police_heat()), 28), 16, 64, 1);
+    pp_font_draw(pp_text_fit("MERCY " + string(pp_pause_menu_mercy_text(_menu)), 28), 16, 72, 1);
+    pp_font_draw_wrapped("STATUS " + pp_pause_menu_status_text(_menu), 16, 80, 28, 8, 1);
 
     pp_font_draw("ITEMS", 16, 96, 1);
     var _rows = pp_pause_menu_item_rows(_menu);

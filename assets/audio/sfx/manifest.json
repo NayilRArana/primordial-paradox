@@ -651,6 +651,54 @@
       "edge_max_step": 0.504407
     },
     {
+      "name": "kirin_gather",
+      "voices": [
+        "pulse_25",
+        "triangle",
+        "noise_long",
+        "pulse_50"
+      ],
+      "purpose": "A rising pulse hum over a swelling triangle drone, distant noise rolls and four climbing blips.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "kirin_gather.wav",
+        "ogg": "kirin_gather.ogg"
+      },
+      "length_seconds": 1.4,
+      "length_samples": 61740,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -12.965,
+      "dc_offset": -0.00055,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.099034
+    },
+    {
+      "name": "kirin_strike",
+      "voices": [
+        "noise_long",
+        "pulse_50",
+        "triangle",
+        "pulse_12.5"
+      ],
+      "purpose": "A huge double crack with a falling pulse bite, a deep triangle rumble tail and two rolling echoes.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "kirin_strike.wav",
+        "ogg": "kirin_strike.ogg"
+      },
+      "length_seconds": 1.4,
+      "length_samples": 61740,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.688,
+      "dc_offset": -0.000465,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.472257
+    },
+    {
       "name": "splash",
       "voices": [
         "noise_long",

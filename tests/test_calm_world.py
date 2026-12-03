@@ -62,10 +62,30 @@ def test_pedestrian_roster_is_wide_complete_and_safe():
         assert must in names
 
 
-def test_pedestrian_markers_are_calm_only_and_respawn():
+def test_pedestrian_markers_appear_after_percy_resolved_and_respawn():
+    # WANTED 2026-12-02: civilians are present and fightable after the Percy fight on BOTH the spare route
+    # and the kill route. The marker gate is percy_resolved, never the calm gate and never
+    # all_encounters_killed. percy_resolved is set on both Percy endings and migrated from the older
+    # percy_killed / percy_spared flags for pre-existing saves.
     marks = [t for t in quay()["triggers"] if t.get("marker_kind") == "pedestrian"]
-    assert len(marks) >= 6 and all(t["calm"] == "only" and t["once"] is False for t in marks)
-    assert "PP_PED_RESPAWN_STEPS" in gml("pp_overworld") and "pp_pedestrian_pick" in gml("pp_overworld")
+    assert len(marks) >= 6
+    assert all(t["condition"] == "percy_resolved" and t["once"] is False for t in marks)
+    assert all("calm" not in t for t in marks)
+    flags = load("data/flags.json")["flags"]
+    for f in ("percy_resolved", "percy_killed", "percy_spared"):
+        assert f in flags, f
+    o = gml("pp_overworld")
+    hidden = o[o.index("function pp_overworld_marker_hidden"):o.index("function pp_overworld_marker_hidden") + 800]
+    ped = hidden[hidden.index("pedestrian"):hidden.index("if (!variable_struct_exists(_tr, \"calm\"))")]
+    for f in ("percy_resolved", "percy_killed", "percy_spared"):
+        assert f in ped, f
+    assert "all_encounters_killed" not in ped and "pp_world_calm()" not in ped
+    assert 'pp_ledger_set_flag(global.pp_ledger, "percy_resolved", true)' in o
+    new_world = o[o.index("function pp_overworld_new"):o.index("function pp_overworld_new") + 1200]
+    assert '"percy_killed"' in new_world and '"percy_spared"' in new_world and '"percy_resolved"' in new_world
+    finished = o[o.index("function pp_overworld_battle_finished"):o.index("function pp_overworld_battle_finished") + 3500]
+    assert '"percy"' in finished and "pp_police_reset_wanted" in finished
+    assert "PP_PED_RESPAWN_STEPS" in o and "pp_pedestrian_pick" in o
     assert (ROOT / "game" / "sprites_src" / "chars" / "ped_ow_v1.png").exists()
 
 

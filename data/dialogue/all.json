@@ -66,7 +66,7 @@
       "speaker": "narrator",
       "lines": [
         "* A sailor holds the hatch.",
-        "* \"Deck's closed. Orders.\"",
+        "* \"Deck's closed. Sod off.\"",
         "* Talk to him, or fight."
       ]
     },
@@ -74,7 +74,7 @@
       "id": "talk_navy_sailor",
       "speaker": "sailor",
       "lines": [
-        "* \"You're not on the list.\"",
+        "* \"Not on the list, git.\"",
         "* \"The bridge has cameras.\"",
         "* \"Go. My watch ends soon.\""
       ]
@@ -140,7 +140,7 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"YOU'RE ABOARD MY SHIP.\"",
+        "* \"THIS SHIP IS MINE, GIT.\"",
         "* \"STATE YOUR BUSINESS.\"",
         "* Percy lifts the trident."
       ]
@@ -150,7 +150,7 @@
       "speaker": "percy",
       "portrait": "percy",
       "lines": [
-        "* \"I HEAR YOU. CONTINUE.\"",
+        "* \"HEARD YOU. SOD OFF NOW.\"",
         "* \"ASK ME ABOUT THE VEIL.\"",
         "* \"AND DO IT PLAINLY.\""
       ]
@@ -182,7 +182,7 @@
       "lines": [
         "* \"I CAN'T HOLD IT BACK.\"",
         "* \"NAME ME, OR DROWN.\"",
-        "* \"SAY IT. QUICKLY.\""
+        "* \"SAY IT. BLOODY QUICKLY.\""
       ]
     },
     {
@@ -251,7 +251,7 @@
       "portrait": "percy",
       "lines": [
         "* \"All right. You win.\"",
-        "* \"I'm done fighting.\""
+        "* \"I'm done, bollocks this.\""
       ]
     },
     {
@@ -544,7 +544,7 @@
           "lines": [
             "* Rain blows in sideways.",
             "* A captain blocks the gate.",
-            "* His clipboard is bone dry."
+            "* His cap is bone dry."
           ]
         },
         {
@@ -601,7 +601,7 @@
           "speaker": "narrator",
           "lines": [
             "* Captain Morgan sits down.",
-            "* The clipboard slips away.",
+            "* His cap slips away.",
             "* The rain doesn't ease."
           ]
         }
@@ -702,10 +702,11 @@
           ]
         },
         {
-          "speaker": "narrator",
+          "speaker": "zander",
+          "portrait": "zander",
           "lines": [
-            "* The hurricane is his.",
-            "* Stop him. Bring him back."
+            "That's my brother. Older.",
+            "Dad, I can't fight him."
           ]
         }
       ]
@@ -714,6 +715,13 @@
       "id": "quay_percy_intro",
       "speaker": "narrator",
       "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* PERCY SKYE",
+            "* Reincarnation of Poseidon."
+          ]
+        },
         {
           "speaker": "narrator",
           "lines": [
@@ -784,9 +792,9 @@
           "speaker": "percy",
           "portrait": "percy",
           "lines": [
+            "* \"Dad. It's me.\"",
             "* \"I remember everything.\"",
-            "* \"Sorry about the roofs.\"",
-            "* \"And the weather.\""
+            "* \"Sorry about the roofs.\""
           ]
         },
         {
@@ -1348,7 +1356,7 @@
           "portrait": "zander",
           "lines": [
             "The storm's right on us.",
-            "Stay close, Konrad."
+            "Stay close, Dad."
           ]
         }
       ]
@@ -1374,8 +1382,8 @@
           "speaker": "zander",
           "portrait": "zander",
           "lines": [
-            "Konrad. Look at me.",
-            "Konrad? Are you with me?"
+            "Dad. Look at me.",
+            "Dad? Are you with me?"
           ]
         }
       ]
@@ -1880,7 +1888,7 @@
     },
     {
       "id": "talk_rogue_wave",
-      "speaker": "rogue_wave",
+      "speaker": "narrator",
       "lines": [
         "* You hear a low moan.",
         "* It wants the deck.",
@@ -2576,7 +2584,7 @@
     },
     {
       "id": "talk_bilge_slime__k2",
-      "speaker": "bilge_slime",
+      "speaker": "narrator",
       "lines": [
         "* The slime shivers hard.",
         "* It slides behind the pipe.",
@@ -2585,7 +2593,7 @@
     },
     {
       "id": "talk_bilge_slime__k3",
-      "speaker": "bilge_slime",
+      "speaker": "narrator",
       "lines": [
         "* The slime goes flat.",
         "* It tries to be a stain.",
@@ -4738,7 +4746,7 @@
       "speaker": "narrator",
       "lines": [
         "* A Constable steps forward.",
-        "* \"Evening, sir. A word.\"",
+        "* \"Evening. Sod off, mate.\"",
         "* He taps the truncheon."
       ]
     },
@@ -4774,14 +4782,14 @@
       "lines": [
         "* The Constable gets a book.",
         "* \"I have a list of names.\"",
-        "* \"You are on it, sir.\""
+        "* \"You are on it, git.\""
       ]
     },
     {
       "id": "talk_police_constable__k1",
       "speaker": "narrator",
       "lines": [
-        "* \"Easy now, sir.\"",
+        "* \"Easy, you pillock.\"",
         "* His hand moves low.",
         "* His notebook stays shut."
       ]
@@ -4916,7 +4924,7 @@
       "speaker": "narrator",
       "lines": [
         "* An armed officer arrives.",
-        "* \"Evening, sir. Stay put.\"",
+        "* \"Evening. Stay put, git.\"",
         "* A red dot finds you."
       ]
     },
@@ -4969,7 +4977,7 @@
       "speaker": "narrator",
       "lines": [
         "* The red dot is steady.",
-        "* \"Do not do anything fun.\"",
+        "* \"No funny stuff, pillock.\"",
         "* It is not a joke."
       ]
     },
@@ -5049,7 +5057,7 @@
       "speaker": "narrator",
       "lines": [
         "* He taps his shield.",
-        "* \"Do not test us.\"",
+        "* \"Do not test us, muppets.\"",
         "* The town rang already."
       ]
     },
@@ -5104,7 +5112,7 @@
       "lines": [
         "* You say hello. He sighs.",
         "* He notes your accent.",
-        "* I have a few questions."
+        "* \"Questions, you muppet.\""
       ]
     },
     {
@@ -5148,7 +5156,7 @@
       "lines": [
         "* The Inspector sighs.",
         "* \"I wanted a quiet life.\"",
-        "* \"You did not.\""
+        "* \"You did not, pillock.\""
       ]
     },
     {
@@ -5245,12 +5253,105 @@
     {
       "id": "morgan_phase2_line",
       "speaker": "guard",
+      "portrait": "morgan",
+      "pages": [
+        {
+          "speaker": "guard",
+          "lines": [
+            "* Cutlasses leave the rack.",
+            "* \"INSPECTION IS ONGOING.\"",
+            "* The paperwork bleeds."
+          ]
+        },
+        {
+          "speaker": "zander",
+          "portrait": "zander",
+          "lines": [
+            "What am I even witnessing?",
+            "He was a captain just now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fight_ask",
+      "speaker": "narrator",
       "lines": [
-        "* Cutlasses leave the rack.",
-        "* \"INSPECTION IS ONGOING.\"",
-        "* The paperwork bleeds."
+        "* You are talking to them.",
+        "* Do you want to fight?"
       ],
-      "portrait": "morgan"
+      "choices": [
+        {
+          "label": "YES",
+          "sets": [
+            "fight_ask_yes"
+          ],
+          "goto": "fight_ask_yes_line"
+        },
+        {
+          "label": "NO",
+          "sets": [
+            "fight_ask_no"
+          ],
+          "goto": "fight_ask_no_line"
+        }
+      ]
+    },
+    {
+      "id": "fight_ask_yes_line",
+      "speaker": "narrator",
+      "lines": [
+        "* Then it begins."
+      ]
+    },
+    {
+      "id": "fight_ask_no_line",
+      "speaker": "narrator",
+      "lines": [
+        "* You step back. They stay."
+      ]
+    },
+    {
+      "id": "mercy_nhs",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* An ambulance takes them.",
+            "* The NHS patches them up."
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* The police note it down."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_arrival_horizon",
+      "speaker": "konrad",
+      "portrait": "konrad",
+      "pages": [
+        {
+          "speaker": "konrad",
+          "portrait": "konrad",
+          "lines": [
+            "Look at the water.",
+            "Something is there."
+          ]
+        },
+        {
+          "speaker": "konrad",
+          "portrait": "konrad",
+          "lines": [
+            "That is Percy.",
+            "Then he is gone."
+          ]
+        }
+      ]
     }
   ]
 }

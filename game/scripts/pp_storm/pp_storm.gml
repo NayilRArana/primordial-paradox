@@ -214,43 +214,13 @@ function pp_storm_gate_draw(_world, _s) {
     pp_font_draw_plated_centre("WIND", pp_storm_gate_tag_x(_gx, _gw, "WIND"), _gy + 4, 1);
 }
 
-/// The world mercy meter (2026-11-29, Nayil: the meter should follow how many enemies were spared or killed). The old
-/// STORM clock and the wind bar are gone from the screen; the wind number still drives the wind sound and the gate.
-/// Value 0 to 100 = the weighted share of spared fights: a boss counts 3, a regular 1. Returns -1 before any fight has
-/// been decided, so the bar shows "--" instead of a false 0.
-function pp_world_mercy() {
-    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return -1;
-    if (!variable_struct_exists(global.pp_ledger, "counters")) return -1;
-    var _c = global.pp_ledger.counters;
-    var _spared = _c.bosses_spared * 3 + _c.regulars_spared;
-    var _killed = _c.bosses_killed * 3 + _c.regulars_killed;
-    if (_spared + _killed <= 0) return -1;
-    return round(100 * _spared / (_spared + _killed));
-}
-
+/// MERCY SEPARATION (2026-12-02): the overworld mercy meter is gone. Mercy is an in-battle meter only
+/// (pp_battle_director talk_mercy, drawn on the battle screen); wanted level is the overworld value only
+/// (pp_police_hud_draw). The world mercy number that used to be drawn here, the weighted share of spared
+/// fights from the ledger counters, conflated the two, so this draws nothing. The storm's own wind gate
+/// still reads the mercy the Morgan fight carried (pp_storm_mercy), and the storm ending is unchanged.
 function pp_storm_hud_draw(_s) {
-    var _y = PP_STORM_HUD_Y;
-    var _mercy = pp_world_mercy();
-    var _right = PP_FRAME_W - 8;
-    var _bar_w = PP_STORM_BAR_CELLS * PP_STORM_BAR_CELL_W;
-    var _num = (_mercy >= 0) ? string(_mercy) : "--";
-    // A fixed three digit field, so the bar does not jump sideways when the number changes width.
-    var _num_x = _right - PP_STORM_DIGIT_W * 3;
-    var _bar_x = _num_x - 4 - _bar_w;
-    var _label_x = _bar_x - 4 - pp_font_width("MERCY");
-    pp_font_draw("MERCY", _label_x, _y, 1);
-
-    draw_set_colour(pp_role_colour("ink"));
-    draw_rectangle(_bar_x - 1, _y - 1, _bar_x + _bar_w, _y + 5, false);
-    var _lit = (_mercy > 0) ? floor((_mercy * PP_STORM_BAR_CELLS + 99) / 100) : 0;
-    var _c = 0;
-    while (_c < PP_STORM_BAR_CELLS) {
-        draw_set_colour(pp_role_colour((_c < _lit) ? "text" : "dim"));
-        draw_rectangle(_bar_x + _c * PP_STORM_BAR_CELL_W, _y,
-                       _bar_x + _c * PP_STORM_BAR_CELL_W + PP_STORM_BAR_CELL_W - 2, _y + 4, false);
-        _c += 1;
-    }
-    pp_font_draw(_num, _num_x, _y, 1);
+    return;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -260,7 +230,7 @@ function pp_storm_hud_draw(_s) {
 function pp_possession_tint(_actor_id, _on) {
     if (!variable_global_exists("pp") || !is_struct(global.pp) || !variable_struct_exists(global.pp, "world")) return false;
     var _world = global.pp.world;
-    if (!is_struct(_world) || !variable_struct_exists(_world.actors, string(_actor_id))) return false;
+    if (!is_struct(_world) || !variable_struct_exists(_world, "actors") || !variable_struct_exists(_world.actors, string(_actor_id))) return false;
     _world.actors[$ string(_actor_id)].possessed = (_on == true);
     return true;
 }

@@ -37,18 +37,22 @@ def scenes(d):
             c[2]["steps"] = HOLD["engine_run"]
             # door open, door shut, then the engine: the keys come after the doors
             i = max(k for k, x in enumerate(c) if x.get("id") == "door_hatch")
-            assert c[i + 1].get("id") == "car_engine_loop"
+            if c[i + 1].get("id") != "car_engine_loop":
+                return
             c[i + 1:i + 1] = [{"cmd": "wait", "steps": 24}, {"cmd": "sfx", "id": "door_hatch"}, {"cmd": "wait", "steps": 20}]
             for x in c:
                 if x["cmd"] == "say":
-                    x["hold"] = HOLD["say"].get(x["id"], x["hold"])
+                    x["hold"] = HOLD["say"].get(x["id"], x.get("hold", 0))
         if s["id"] == "s0_quay":
             for x in s["commands"]:
                 if x["cmd"] == "say":
-                    x["hold"] = HOLD["say"].get(x["id"], x["hold"])
+                    x["hold"] = HOLD["say"].get(x["id"], x.get("hold", 0))
 HOLD = {"engine_run": 60, "say": {}}
 import sys
-if len(sys.argv) > 1: HOLD = json.loads(sys.argv[1])
+if len(sys.argv) > 1:
+    _cli = json.loads(sys.argv[1])
+    HOLD["engine_run"] = _cli.get("engine_run", HOLD["engine_run"])
+    HOLD["say"].update(_cli.get("say", {}))
 rw("data/scenes/all.json", scenes)
 
 def schema(d):

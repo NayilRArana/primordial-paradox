@@ -43,7 +43,8 @@
       "element": "sea",
       "route_kind": "boss",
       "patterns": [
-        "percy_rain"
+        "percy_rain",
+        "percy_gun_volley"
       ],
       "mercy_bands": [
         {
@@ -1018,7 +1019,10 @@
       "telegraph_line": "WHISTLE PEERS FROM",
       "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
-      "spare_refusal": "says he must file it"
+      "spare_refusal": "says he must file it",
+      "immune_to": [
+        "terrified"
+      ]
     },
     {
       "id": "police_constable",
@@ -1046,7 +1050,10 @@
       "telegraph_line": "TRUNCHEON RAISES SLOWLY",
       "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
-      "spare_refusal": "wants to note it first"
+      "spare_refusal": "wants to note it first",
+      "immune_to": [
+        "terrified"
+      ]
     },
     {
       "id": "police_dog_unit",
@@ -1074,7 +1081,10 @@
       "telegraph_line": "STRAP COMES LOOSE",
       "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
-      "spare_refusal": "wants one more walk"
+      "spare_refusal": "wants one more walk",
+      "immune_to": [
+        "terrified"
+      ]
     },
     {
       "id": "police_armed",
@@ -1120,6 +1130,9 @@
           "speed_mult": 1.2,
           "fx_power": 3
         }
+      ],
+      "immune_to": [
+        "terrified"
       ]
     },
     {
@@ -1166,6 +1179,9 @@
           "speed_mult": 1.2,
           "fx_power": 3
         }
+      ],
+      "immune_to": [
+        "terrified"
       ]
     },
     {
@@ -1243,6 +1259,9 @@
           "speed_mult": 1.2,
           "fx_power": 3
         }
+      ],
+      "immune_to": [
+        "terrified"
       ]
     }
   ]

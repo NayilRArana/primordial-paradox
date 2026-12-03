@@ -120,7 +120,18 @@ function pp_touch_pad_read(_t, _mx, _my, _pad) {
 /// finger keeps the control it pressed down on until it lifts, and the result is the held map pp_input merges in.
 function pp_touch_sample() {
     var _t = global.pp_touch;
-    if (!is_struct(_t) || !_t.enabled) return;
+    if (!is_struct(_t)) return;
+    if (!_t.enabled) {
+        var _held0 = _t.held;
+        _held0[$ "confirm"] = false;
+        _held0[$ "cancel"] = false;
+        _held0[$ "menu"] = false;
+        _held0[$ "up"] = false;
+        _held0[$ "down"] = false;
+        _held0[$ "left"] = false;
+        _held0[$ "right"] = false;
+        return;
+    }
 
     var _held = _t.held;
     _held[$ "confirm"] = false;

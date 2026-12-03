@@ -199,3 +199,4 @@ time_utc,backend,model,role,status,prompt_tokens,output_tokens,images,minute_cou
   ""error"": {
     ""code"": 429,
     ""message"": ""You exceeded your current quota, please check your plan and billing deta"
+2026-12-02T23:31:17Z,gemini,gemini-3.8-flash,chat,ok,8,1,0,1,0.00000975,paid_list_price,api,2729,retries=0

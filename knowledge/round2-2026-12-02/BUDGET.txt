@@ -1,0 +1,6 @@
+BUDGET (Nayil, 2026-12-02 evening; replaces the 120 USD cap in BRIEF.md):
+Keep going until all tasks are complete OR the Meta free credit left falls to 100 USD, whichever comes first.
+Last balance Nayil stated: 137.69 USD (about 16:40 today). Estimate spend since then from token usage, conservatively; stop adding work when the estimate reaches 32 USD.
+If Nayil writes a newer balance here, use it:  CURRENT_BALANCE_USD=
+
+COORDINATOR NOTE (21:20): git diff shows about 41000 lines changed across 63 files, which looks like LF turned into CRLF. Before any commit, restore LF endings on every file whose HEAD version is LF (this broke tests this afternoon), and check git diff --stat is sane. No tracker row is marked DONE yet: update TRACKER.md as you verify.

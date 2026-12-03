@@ -139,6 +139,41 @@ function pp_ledger_spares(_ledger) {
     return _ledger.counters.bosses_spared + _ledger.counters.regulars_spared;
 }
 
+/// WANTED (2026-12-02): civilian kills, the only input to wanted level (police heat). A civilian is a pedestrian
+/// encounter (data\\encounters\\all.json rows with pedestrian true, the walk_* rows). Story and boss kills never
+/// count here, and a spare never counts. The count is stored as bit flags (wanted_kill_1, _2, _4, _8, _16, _32,
+/// _64 in data\\flags.json) because the save document carries the four route counters and the named flags and
+/// nothing else (spec 11): flags survive a save and a game over CONTINUE, a fifth counter would be refused by
+/// pp_save validation. Exact for 0 to 127 kills, which is past every star threshold in data\\project.json heat.
+function pp_ledger_civilian_kills(_ledger) {
+    var _n = 0;
+    var _w = [1, 2, 4, 8, 16, 32, 64];
+    for (var i = 0; i < array_length(_w); i++) {
+        if (pp_ledger_flag(_ledger, "wanted_kill_" + string(_w[i]))) _n += _w[i];
+    }
+    return _n;
+}
+
+/// Write a civilian kill count as bit flags. Clamped to the exact range the flags encode.
+function pp_ledger_set_civilian_kills(_ledger, _n) {
+    var _v = clamp(floor(_n), 0, 127);
+    var _w = [1, 2, 4, 8, 16, 32, 64];
+    for (var i = 0; i < array_length(_w); i++) {
+        pp_ledger_set_flag(_ledger, "wanted_kill_" + string(_w[i]), (floor(_v / _w[i]) mod 2) == 1);
+    }
+    return _v;
+}
+
+/// One more civilian killed. Called once per civilian fight that ends in a kill (pp_battle_record).
+function pp_ledger_add_civilian_kill(_ledger) {
+    return pp_ledger_set_civilian_kills(_ledger, pp_ledger_civilian_kills(_ledger) + 1);
+}
+
+/// Clear the civilian kill count. The Percy fight ending resets wanted to 0 (pp_police_reset_wanted).
+function pp_ledger_reset_civilian_kills(_ledger) {
+    return pp_ledger_set_civilian_kills(_ledger, 0);
+}
+
 /// Flags are named booleans from data. An unknown name is created on first set, so a checker is what catches typos.
 function pp_ledger_flag(_ledger, _name) {
     if (variable_struct_exists(_ledger.flags, _name)) return _ledger.flags[$ _name];

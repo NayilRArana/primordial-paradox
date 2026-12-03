@@ -31,7 +31,7 @@ q['actors'].append({"id": "bloke_bins", "x": dx, "y": dy, "facing": "left", "kin
 open(p, 'wb').write((json.dumps(m, indent=2) + '\n').replace('\n', nl).encode())
 p = 'data/schemas/maps.schema.json'; b = open(p, 'rb').read().decode(); nl = '\r\n' if '\r\n' in b else '\n'
 old = '"calm_hide": {'
-assert b.count(old) == 1
+assert b.count(old) >= 1 and '"calm_only"' not in b
 b = b.replace(old, '"calm_only": { "type": "boolean", "description": "True: the actor is placed only once all_encounters_killed is set (the dealer)." },' + nl + '        "shop": { "type": "string", "minLength": 1, "description": "A shop id in data/shop.json this actor opens on confirm (location may be empty)." },' + nl + '        ' + old, 1)
 open(p, 'wb').write(b.encode())
 edit(G + 'pp_ledger/pp_ledger.gml', [("/// A power row is usable when it names no unlock_flag", """/// The calm quay (Nayil 2026-11-30): true once the player has killed every counted encounter (flag all_encounters_killed).
@@ -97,7 +97,7 @@ edit(G + 'pp_overworld/pp_overworld.gml', [
                 break;
             }
             pp_overworld_start_encounter(_world, _trigger.id);"""),
-("                _world.marker_off[$ _mkey] = PP_MARKER_RESPAWN_STEPS;", "                _world.marker_off[$ _mkey] = (variable_struct_exists(_here, \"marker_kind\") && string(_here.marker_kind) == \"pedestrian\") ? PP_PED_RESPAWN_STEPS : PP_MARKER_RESPAWN_STEPS;"),
+("                _world.marker_off[$ _mkey] = PP_MARKER_RESPAWN_STEPS;", "                _world.marker_off[$ _mkey] = (variable_struct_exists(_here, \"marker_kind\") && string(_trigger.marker_kind) == \"pedestrian\") ? PP_PED_RESPAWN_STEPS : PP_MARKER_RESPAWN_STEPS;"),
 ("""        if (_tr.kind == "marker") {
             var _key = string(_tr.x) + "_" + string(_tr.y);""", """        if (_tr.kind == "marker" && pp_overworld_marker_hidden(_tr)) {
             // Calm gated: a calm only marker is not there yet, a calm off one is gone.

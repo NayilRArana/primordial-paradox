@@ -454,11 +454,12 @@ def main() -> int:
     if args.check:
         print("check mode: nothing written")
         return 0
-    text = json.dumps(doc, indent=1, ensure_ascii=True)
+    text = json.dumps(doc, indent=1, ensure_ascii=False)
     for bad in ("\u2014", "\u2013"):
         if bad in text:
             raise SystemExit("long dash found in output")
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    if os.path.dirname(args.out):
+        os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
         fh.write("\n")

@@ -1,6 +1,7 @@
 /// pp_shop: the shop menu (data\shop.json, global.pp_data.shop). A plain list with a cursor: UP and DOWN move, confirm
-/// buys the row under the cursor, cancel leaves. No selling. Gold lives on the route ledger (pp_ledger_gold), and a
-/// purchase adds the item's data row to ledger.items, the same array the battle's ITEM menu reads.
+/// buys the row under the cursor, cancel leaves. LEFT and RIGHT switch between the BUY list and the SELL list (R2:
+/// shops need a sell option). Gold lives on the route ledger (pp_ledger_gold), and a purchase adds the item's data
+/// row to ledger.items, the same array the battle's ITEM menu reads.
 ///
 /// HOW TO TRIGGER IT: pp_overworld_step opens the shop when the player confirms on an actor whose id is PP_SHOP_NPC_ID.
 /// That actor is a map data edit, not a code edit: add to the actors list of the map the shop's `location` names
@@ -54,6 +55,7 @@ function pp_shop_open(_world, _shop = undefined) {
         shop: _shop,
         cursor: 0,
         top: 0,
+        mode: 0,
         message: string(_shop.npc_line)
     };
     show_debug_message("PP: shop open, " + string(_shop.id) + ", gold " + string(pp_ledger_gold(global.pp_ledger)));
@@ -97,6 +99,53 @@ function pp_shop_buy(_ledger, _line) {
     return "ok";
 }
 
+/// Sell one copy of an item the bag holds. _rate_percent is the shop row's sell_rate_percent (50 in data, so a
+/// thing bought for 4 gold sells for 2). Returns "ok", "none" (nothing to sell) or "unknown". Gold moves only on "ok".
+function pp_shop_sell(_ledger, _item_id, _rate_percent) {
+    if (!variable_struct_exists(_ledger, "items")) return "none";
+    var _idx = -1;
+    for (var i = 0; i < array_length(_ledger.items); i++) {
+        if (_ledger.items[i].id == _item_id) { _idx = i; break; }
+    }
+    if (_idx < 0) return "none";
+    var _row = undefined;
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "item_by_id")
+        && variable_struct_exists(global.pp_data.item_by_id, _item_id)) {
+        _row = global.pp_data.item_by_id[$ _item_id];
+    }
+    if (is_undefined(_row)) _row = _ledger.items[_idx];
+    var _price = 1;
+    if (variable_struct_exists(_row, "sell_price")) _price = max(1, _row.sell_price);
+    else if (variable_struct_exists(_row, "price")) _price = max(1, floor(_row.price * _rate_percent / 100));
+    else if (variable_struct_exists(_row, "value")) _price = max(1, floor(_row.value * _rate_percent / 100));
+    array_delete(_ledger.items, _idx, 1);
+    pp_ledger_add_gold(_ledger, _price);
+    return "ok";
+}
+
+/// The sell list: each distinct item in the bag once, in bag order, as shop lines { item, price } at the shop's rate.
+/// Weapons the party is holding through equip flags are still sellable; the buy side never sold them either way.
+function pp_shop_sell_list(_ledger, _shop) {
+    var _out = [];
+    if (!variable_struct_exists(_ledger, "items")) return _out;
+    var _rate = variable_struct_exists(_shop, "sell_rate_percent") ? _shop.sell_rate_percent : 50;
+    for (var i = 0; i < array_length(_ledger.items); i++) {
+        var _id = _ledger.items[i].id;
+        var _seen = false;
+        for (var j = 0; j < array_length(_out); j++) if (_out[j].item == _id) _seen = true;
+        if (_seen) continue;
+        var _line = { item: _id, price: 1 };
+        if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "item_by_id")
+            && variable_struct_exists(global.pp_data.item_by_id, _id)) {
+            var _row = global.pp_data.item_by_id[$ _id];
+            if (variable_struct_exists(_row, "sell_price")) _line.price = max(1, _row.sell_price);
+            else if (variable_struct_exists(_row, "price")) _line.price = max(1, floor(_row.price * _rate / 100));
+        }
+        array_push(_out, _line);
+    }
+    return _out;
+}
+
 /// One short effect line for an item row, read from the existing items.json fields (no schema change).
 function pp_shop_effect_text(_row) {
     if (is_undefined(_row)) return "";
@@ -105,16 +154,18 @@ function pp_shop_effect_text(_row) {
     if (variable_struct_exists(_row, "cures")) return "CURES " + string_upper(string(_row.cures));
     if (variable_struct_exists(_row, "damage")) return "HITS FOR " + string(_row.damage);
     if (variable_struct_exists(_row, "inflicts")) {
-        return (_row.target == "self" ? "YOU GET " : "FOE GETS ") + string_upper(string(_row.inflicts));
+        return (variable_struct_exists(_row, "target") && _row.target == "self" ? "YOU GET " : "FOE GETS ") + string_upper(string(_row.inflicts));
     }
     return "";
 }
 
 /// One step of the open shop. Returns true while the shop owns the screen, false once it has closed itself.
+/// mode 0 is BUY (the shop inventory), mode 1 is SELL (the bag, from pp_shop_sell_list). LEFT and RIGHT flip modes.
 function pp_shop_step(_world) {
     var _s = _world.shop;
     if (is_undefined(_s)) return false;
-    var _inv = _s.shop.inventory;
+    if (!variable_struct_exists(_s, "mode")) _s.mode = 0;
+    var _inv = (_s.mode == 1) ? pp_shop_sell_list(global.pp_ledger, _s.shop) : _s.shop.inventory;
     var _n = array_length(_inv);
 
     if (pp_pressed("cancel")) {
@@ -122,6 +173,13 @@ function pp_shop_step(_world) {
         pp_audio_play("menu_cancel");
         show_debug_message("PP: shop closed");
         return false;
+    }
+    if (pp_pressed("left") || pp_pressed("right")) {
+        _s.mode = 1 - _s.mode;
+        _s.cursor = 0;
+        _s.top = 0;
+        pp_audio_play("menu_move");
+        return true;
     }
     if (_n <= 0) return true;
 
@@ -135,6 +193,18 @@ function pp_shop_step(_world) {
         var _line = _inv[_s.cursor];
         var _row = pp_shop_item_row(_line);
         var _name = is_undefined(_row) ? string(_line.item) : _row.name;
+        if (_s.mode == 1) {
+            var _rate = variable_struct_exists(_s.shop, "sell_rate_percent") ? _s.shop.sell_rate_percent : 50;
+            if (pp_shop_sell(global.pp_ledger, string(_line.item), _rate) == "ok") {
+                _s.message = "Sold " + _name + " for " + string(_line.price);
+                pp_audio_play("menu_select");
+                show_debug_message("PP: shop sold " + string(_line.item) + " for " + string(_line.price));
+            } else {
+                _s.message = "Nothing to sell";
+                pp_audio_play("menu_cancel");
+            }
+            return true;
+        }
         switch (pp_shop_buy(global.pp_ledger, _line)) {
             case "ok":
                 _s.message = "Bought " + _name;
@@ -162,7 +232,8 @@ function pp_shop_step(_world) {
 function pp_shop_draw(_world) {
     var _s = _world.shop;
     if (is_undefined(_s)) return;
-    var _inv = _s.shop.inventory;
+    if (!variable_struct_exists(_s, "mode")) _s.mode = 0;
+    var _inv = (_s.mode == 1) ? pp_shop_sell_list(global.pp_ledger, _s.shop) : _s.shop.inventory;
 
     if (!pp_window_draw(PP_BOX_X, 8, 30, 19, 1)) {
         draw_set_colour(pp_role_colour("paper"));
@@ -171,6 +242,7 @@ function pp_shop_draw(_world) {
         draw_rectangle(PP_BOX_X, 8, PP_BOX_X + PP_BOX_W - 1, 159, true);
     }
     pp_font_draw(pp_text_fit(string_upper(string(_s.shop.name)), 17), 16, 16, 1);
+    if (_s.mode == 1) pp_font_draw("SELL", 16, 26, 1); else pp_font_draw("BUY", 16, 26, 1);
     var _gold_text = "GOLD " + string(pp_ledger_gold(global.pp_ledger));
     pp_font_draw(_gold_text, 224 - string_length(_gold_text) * 8, 16, 1);
 
@@ -219,6 +291,6 @@ function pp_shop_draw(_world) {
         draw_rectangle(PP_BOX_X, PP_BOX_Y, PP_BOX_X + PP_BOX_W - 1, PP_BOX_Y + PP_BOX_H - 1, true);
     }
     pp_font_draw_wrapped(_s.message, PP_TEXT_X, PP_TEXT_Y, pp_font_cols(PP_TEXT_RIGHT - PP_TEXT_X), 10, 1);
-    pp_font_draw("Z BUY  X LEAVE", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1);
+    if (_s.mode == 1) pp_font_draw("Z SELL LEFT/RIGHT BUY X LEAVE", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1); else pp_font_draw("Z BUY LEFT/RIGHT SELL X LEAVE", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1);
     draw_set_halign(fa_left);
 }

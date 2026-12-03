@@ -52,6 +52,10 @@
         "A little lighter than you remember.",
         "Warm. It hums when you hold it.",
         "It is not yours. It is not asking."
+      ],
+      "wielders": [
+        "zander",
+        "percy"
       ]
     },
     {
@@ -75,14 +79,14 @@
         3
       ],
       "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ.",
-      "own_kill_tier": 2,
       "equip_flag": "equip_master_bolt",
       "description_by_tier": [
         "The lightning bolt that ends arguments.",
         "The lightning bolt that ends arguments.",
         "It answers you now. You were crueler.",
         "It answers you now. It is not asking."
-      ]
+      ],
+      "own_flag": "own_master_bolt"
     },
     {
       "id": "percys_flintlock",
@@ -108,7 +112,11 @@
       "icon_frame": 0,
       "muzzle_frame": 1,
       "slash_frames": [],
-      "balance_note": "Gun card 2026-11-30, ring 2026-12-01: three shrinking ring shots per FIGHT; press as the outer ring meets the centre ring (within 2 px) for a CRIT worth 9, otherwise 1 to 6 by closeness (early = graze), no press = MISS (0). Best case 27 against the knife's 12, about 9 to 10 with fair timing; each ring is faster and the target drifts. Constants PP_RET_* in pp_battle_director.gml. Bar weapons crit at power 94 or more."
+      "balance_note": "Gun card 2026-11-30, ring 2026-12-01: three shrinking ring shots per FIGHT; press as the outer ring meets the centre ring (within 2 px) for a CRIT worth 9, otherwise 1 to 6 by closeness (early = graze), no press = MISS (0). Best case 27 against the knife's 12, about 9 to 10 with fair timing; each ring is faster and the target drifts. Constants PP_RET_* in pp_battle_director.gml. Bar weapons crit at power 94 or more.",
+      "wielders": [
+        "zander",
+        "percy"
+      ]
     },
     {
       "id": "adamantine_scythe",
@@ -171,7 +179,9 @@
         2,
         3
       ],
-      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ.",
+      "pass_on_death_to": "zander",
+      "pass_flag": "percy_dead"
     },
     {
       "id": "salve",

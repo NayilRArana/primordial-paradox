@@ -751,9 +751,8 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
           "look": 8
         },
         {
@@ -762,10 +761,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 9
         },
         {
           "x": 8,
@@ -773,10 +771,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 10
         },
         {
           "x": 34,
@@ -784,10 +781,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 11
         },
         {
           "x": 14,
@@ -795,10 +791,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 12
         },
         {
           "x": 30,
@@ -806,10 +801,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 13
         },
         {
           "x": 10,
@@ -817,10 +811,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 14
         },
         {
           "x": 20,
@@ -828,10 +821,9 @@
           "kind": "marker",
           "id": "walk_soton_student",
           "once": false,
-          "condition": "",
+          "condition": "percy_resolved",
           "marker_kind": "pedestrian",
-          "calm": "only",
-          "look": 8
+          "look": 15
         }
       ],
       "actors": [
@@ -940,7 +932,7 @@
         "10000000000000000001",
         "10000000000000000001",
         "10000000000000000001",
-        "11111111111111111111"
+        "11111101111111111111"
       ],
       "music": "PP-03",
       "story_flag": "",

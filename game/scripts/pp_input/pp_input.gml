@@ -380,6 +380,11 @@ function pp_input_text_step() {
 
     var _shift = keyboard_check(vk_shift);
 
+    // Punctuation keys send vk_* codes, not ASCII, so they are mapped before the ASCII loop.
+    var _punct = [ [vk_period, "."], [vk_comma, ","], [vk_semicolon, ";"], [vk_quote, "'"], [vk_slash, "/"], [vk_backslash, "\\"], [vk_minus, "-"], [vk_equal, "="], [vk_bracketleft, "["], [vk_bracketright, "]"], [vk_backtick, "`"] ];
+    for (var _pi = 0; _pi < array_length(_punct); _pi++) {
+        if (keyboard_check_pressed(_punct[_pi][0])) { _in.text_char = _punct[_pi][1]; return; }
+    }
     // Marks and digits first: every printable code that is not a letter.
     for (var _code = 32; _code <= 126; _code++) {
         if (_code >= 65 && _code <= 90) continue;                              // A to Z, handled below

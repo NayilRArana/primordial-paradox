@@ -4,7 +4,7 @@
   "characters": [
     {
       "id": "hero",
-      "name": "Aeson",
+      "name": "Zander",
       "max_hp": 20,
       "will_max": 3,
       "power_multiplier": 1.0,

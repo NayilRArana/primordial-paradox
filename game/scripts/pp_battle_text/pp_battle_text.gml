@@ -8,6 +8,9 @@
 
 /// Build a board from an array of lines. One line is one unit of the reveal, so the same text typed into the board and
 /// into the box reveals in the same order with the same pauses, because pp_text_items builds both item lists.
+/// R2 (R26): the board does NOT auto advance (auto false). It used to pass true, so every line rolled over by itself
+/// and the whole board could close before the player read it or confirmed anything. Now each line stays on screen
+/// until the crawl finishes and the player presses confirm; the battle step advances it with pp_text_board_skip_line.
 function pp_text_board(_lines) {
     var _copy = [];
     var _units = [];
@@ -17,7 +20,7 @@ function pp_text_board(_lines) {
     }
     return {
         lines: _copy,
-        reveal: pp_text_reveal_begin(_units, "", true)
+        reveal: pp_text_reveal_begin(_units, "", false)
     };
 }
 

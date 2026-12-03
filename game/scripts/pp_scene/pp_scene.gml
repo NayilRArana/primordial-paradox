@@ -172,6 +172,8 @@ function pp_scene_world_place(_world, _map_id, _start) {
     if (is_struct(_start) && variable_struct_exists(_start, "x") && variable_struct_exists(_start, "y")) {
         if (!pp_map_walkable(_world.map, _start.x, _start.y)) {
             show_debug_message("PP scene: start tile " + string(_start.x) + "," + string(_start.y) + " is not walkable on " + string(_want));
+            var _fallback = pp_map_spawn_point(_world.map, _world.spawn_name);
+            _start = { x: _fallback.x, y: _fallback.y };
         }
         _world.hero = pp_overworld_hero(_start.x, _start.y);
         _world.fade = undefined;
@@ -499,7 +501,7 @@ function pp_scene_command_start(_sc, _world) {
                 var _target = undefined;
                 if (variable_struct_exists(_cmd, "scene")) _target = pp_data_find(global.pp_data.scenes.scenes, _cmd.scene);
                 if (is_undefined(_target)) {
-                    show_debug_message("PP: branch target missing " + string(_cmd.scene));
+                    show_debug_message("PP: branch target missing " + string(variable_struct_exists(_cmd, "scene") ? _cmd.scene : "<none>"));
                     pp_scene_advance(_sc, _world);
                     return;
                 }
@@ -933,8 +935,9 @@ function pp_scene_debug_finish(_sc, _world) {
             return;
         case "battle":
             if (_world.battle_request == "") return;
+            var _done_encounter = _world.battle_request;
             _world.battle_request = "";
-            pp_overworld_battle_finished(_world, "", "spare", "");
+            pp_overworld_battle_finished(_world, _done_encounter, "spare", "");
             return;
         default:
             return;

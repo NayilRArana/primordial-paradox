@@ -37,7 +37,7 @@ def build():
             rats.append(fr(at, pt(X2 + 8, y), 2.0, 180, count=2, delay=12, life=100, amp=1.5, period=10))
         else:
             rats.append(fr(at, pt(X1 - 16, y), 2.0, 0, count=2, delay=12, life=100, amp=1.5, period=10))
-    out.append(pat("deck_rat_scurry", "Floor Scurry", "pincer", 400, 4, rats))
+    out.append(pat("deck_rat_scurry", "Floor Scurry", "pincer", 422, 4, rats))
 
     # Gull: a diving gull swoops in a wide arc (curve) and sheds two feathers that flutter down. Gulls start from
     # fixed points on opposite sides so the arc is readable; the dip stays in the upper two thirds.
@@ -63,13 +63,13 @@ def build():
     for at, yl, yr in ((30, 130, 104), (190, 108, 134), (350, 122, 110)):
         knot.append(fr(at, pt(X1 - 14, yl), 2.0, 270, accel=-0.006, curve=2.5, life=150))
         knot.append(fr(at + 24, pt(X2 + 6, yr), 2.0, 270, accel=-0.006, curve=-2.5, life=150))
-    out.append(pat("rope_knot_tighten", "Tightening Knot", "spiral", 520, 4, knot))
+    out.append(pat("rope_knot_tighten", "Tightening Knot", "spiral", 524, 4, knot))
 
     # Bilge slime: globs lob in, decelerate and splat; each leaves a puddle that lingers (speed 0, life runs on).
     slime = []
     for at, x, speed in ((30, 90, 1.6), (65, 160, 2.0), (100, 120, 2.4), (135, 70, 1.8), (170, 140, 1.5),
                          (205, 100, 2.2), (240, 175, 2.4), (275, 80, 2.0)):
-        slime.append(fr(at, pt(x, Y1 - 8), speed, 90, accel=-0.03, life=120))
+        slime.append(fr(at, pt(x, Y1 - 8), speed, 90, accel=0.0, life=120))
     out.append(pat("slime_splat", "Bilge Splat", "lob", 420, 4, slime))
 
     # Whistle: a ring of four whistle blasts bursts from a point and expands, turning a little as it grows.

@@ -51,6 +51,19 @@
     "equip_master_bolt",
     "save_point_yes",
     "save_point_no",
-    "police_inspector_done"
+    "police_inspector_done",
+    "percy_resolved",
+    "wanted_kill_1",
+    "wanted_kill_2",
+    "wanted_kill_4",
+    "wanted_kill_8",
+    "wanted_kill_16",
+    "wanted_kill_32",
+    "wanted_kill_64",
+    "own_master_bolt",
+    "percy_dead",
+    "fight_ask_yes",
+    "percy_healed_mystery",
+    "fight_ask_no"
   ]
 }

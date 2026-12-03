@@ -44,7 +44,15 @@ class Model:
         return row["own_flag"] in self.flags
 
     def lst(self, member):
-        return [r for r in WEAPONS if r.get("wielder") == member and self.owned(r)]
+        # R2: a row with a wielders array is shared; pass_on_death_to hands it over once its pass_flag is set.
+        out = []
+        for r in WEAPONS:
+            if r.get("wielder") == member or member in (r.get("wielders") or []):
+                if self.owned(r):
+                    out.append(r)
+            elif r.get("pass_on_death_to") == member and r.get("pass_flag") in self.flags and self.owned(r):
+                out.append(r)
+        return out
 
     def current(self, member):
         lst = self.lst(member)
@@ -122,14 +130,18 @@ def test_cancel_changes_nothing_and_a_lone_weapon_refuses_equip():
     m.move("zander", 1)
     m.cancel()
     assert m.current("zander")["id"] == "dads_good_knife" and m.turn_spent == 0
-    for member in ("konrad", "hadrian", "percy"):
+    for member in ("konrad", "hadrian"):
         assert not m.enabled(member)
+    # R2: knife and flintlock shared, trident is Percy's own, so Percy has three weapons when the gun is owned.
+    assert m.enabled("percy") and [r["id"] for r in m.lst("percy")] == ["dads_good_knife", "percys_flintlock", "trident"]
     assert not Model().enabled("zander"), "a new game holds only the knife"
     assert ITEMS["equip_ui"]["refused"] and len(ITEMS["equip_ui"]["refused"]) <= COLS
 
 
 def test_corruption_tier_adds_master_bolt_and_it_equips():
-    m = Model(tier=2)
+    # R2: the Master Bolt is no longer a kill tier reward. Killing every counted storm encounter grants its own
+    # flag (own_master_bolt, set by pp_battle_record), and that flag owns the bolt.
+    m = Model(flags={"own_master_bolt"})
     ids = [r["id"] for r in m.lst("zander")]
     assert ids == ["dads_good_knife", "master_bolt"]
     m.open("zander")
@@ -151,7 +163,7 @@ def test_corruption_tier_adds_master_bolt_and_it_equips():
 
 
 def test_all_three_weapons_equip_in_turn_and_only_one_flag_stays_on():
-    m = Model(flags={"own_percys_flintlock"}, tier=3)
+    m = Model(flags={"own_percys_flintlock", "own_master_bolt"})
     for i in range(3):
         m.open("zander")
         m.cursor = i

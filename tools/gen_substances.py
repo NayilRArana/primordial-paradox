@@ -122,7 +122,7 @@ def apply():
     # switch
     pj = D / "project.json"
     pr = json.loads(pj.read_text(encoding="utf-8"))
-    pr.setdefault("substances_enabled", True)
+    pr["substances_enabled"] = True
     nl = CRLF if CRLF in pj.read_bytes().decode("utf-8") else LF
     pj.write_bytes((json.dumps(pr, indent=2) + LF).replace(LF, nl).encode("utf-8"))
     print("nickname", nick)

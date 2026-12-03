@@ -62,7 +62,7 @@ function pp_talk_live_data() {
         chars_max: 120,
         cols: 28,
         rows_shown: 2,
-        shown_max: 60,
+        shown_max: 56,
         tries_max: 3,
         timeout_steps: 780,
         blink_steps: 30,
@@ -1602,13 +1602,16 @@ function pp_talk_live_hear_replay(_battle, _buffer) {
     // would then miss. A row that names nobody is the older shape and still answers by turn index.
     var _enemy = pp_talk_enemy_id(_battle);
     if (_enemy != "") {
+        var _matches = [];
         for (var i = 0; i < array_length(_tape.hear); i++) {
             var _named = _tape.hear[i];
             if (!is_struct(_named) || !variable_struct_exists(_named, "enemy")) continue;
-            if (string(_named.enemy) == _enemy) {
-                _index = i;
-                break;
-            }
+            if (string(_named.enemy) == _enemy) array_push(_matches, i);
+        }
+        if (array_length(_matches) == 0) return "";
+        _index = _matches[0];
+        if (is_struct(_battle) && variable_struct_exists(_battle, "live_tries")) {
+            _index = _matches[int(_battle.live_tries) mod array_length(_matches)];
         }
     }
     if (_index >= array_length(_tape.hear)) _index = array_length(_tape.hear) - 1;

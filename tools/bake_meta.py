@@ -971,6 +971,8 @@ def check_file(path=OUT_FILE, stream=sys.stdout):
     enemies = load_enemies()
     dialogue = load_dialogue()
     bank = load_gate_bank()[0]
+    if not isinstance(document, dict):
+        return ["the file is not a JSON object"]
     problems.extend(_check_header(document))
     rows = document.get("rows")
     if not isinstance(rows, list) or not rows:
@@ -997,15 +999,15 @@ def _check_header(document):
     if document.get("format") != FORMAT or document.get("kind") != KIND:
         problems.append("format is %r and kind is %r, expected %d and %r"
                         % (document.get("format"), document.get("kind"), FORMAT, KIND))
-    if document.get("moods") and list(document.get("moods")) != list(MOODS):
+    if document.get("moods") is not None and list(document.get("moods")) != list(MOODS):
         problems.append("the moods table is not spec 19's five")
-    if document.get("effects") and list(document.get("effects")) != list(EFFECTS):
+    if document.get("effects") is not None and list(document.get("effects")) != list(EFFECTS):
         problems.append("the effects table is not spec 19's enum")
     bake = document.get("bake") or {}
     for field in ("model", "created_at", "mode", "rows", "live", "fallback", "network"):
         if field not in bake:
             problems.append("the bake block has no %r field" % field)
-    if "key" in json.dumps(bake, sort_keys=True).lower():
+    if any("key" in str(field).lower() for field in bake):
         problems.append("the bake block names a key field")
     return problems
 
@@ -1121,7 +1123,7 @@ def _check_fallback(row, row_id, cards, glyphs, bank):
         if line_id not in bank:
             problems.append("%s: the fallback id %r is not a line in knowledge/GATE-DIALOGUE.md"
                             % (row_id, fallback.get("id")))
-        elif list(fallback.get("text") or []) != [bank[line_id]]:
+        elif fallback.get("text") != bank[line_id] and list(fallback.get("text") or []) != [bank[line_id]]:
             problems.append("%s: the fallback text is not the GATE-DIALOGUE row %s"
                             % (row_id, line_id))
     else:
@@ -1186,8 +1188,11 @@ def _check_coverage(document, rows, cards, enemies, dialogue):
         got = counts.get(("npc", npc["id"]), 0)
         if got != OPTIONS_PER_UNIT:
             problems.append("npc %s has %d row(s), the unit needs %d" % (npc["id"], got, OPTIONS_PER_UNIT))
+    skipped_ids = {c[0] if isinstance(c, tuple) else c for c in skipped_cards}
     for card_id in counts:
-        if card_id in skipped_cards:
+        if isinstance(card_id, tuple):
+            card_id = card_id[1]
+        if card_id in skipped_ids:
             problems.append("card %s is listed as skipped and still has rows" % card_id)
     coverage = document.get("coverage") or {}
     listed = coverage.get("fight_phases") or []

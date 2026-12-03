@@ -3408,6 +3408,24 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "kirin_gather.wav",
+      "CopyToMask": -1,
+      "filePath": "datafiles/sfx",
+      "name": "kirin_gather.wav",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kirin_strike.wav",
+      "CopyToMask": -1,
+      "filePath": "datafiles/sfx",
+      "name": "kirin_strike.wav",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "knife_slash.wav",
       "CopyToMask": -1,
       "filePath": "datafiles/sfx",
@@ -3772,6 +3790,24 @@
       "CopyToMask": -1,
       "filePath": "datafiles/streams",
       "name": "item_get.ogg",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kirin_gather.ogg",
+      "CopyToMask": -1,
+      "filePath": "datafiles/streams",
+      "name": "kirin_gather.ogg",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kirin_strike.ogg",
+      "CopyToMask": -1,
+      "filePath": "datafiles/streams",
+      "name": "kirin_strike.ogg",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },

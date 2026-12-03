@@ -64,7 +64,7 @@ function pp_font_draw(_text, _x, _y, _alpha) {
         // that fits shows a full stop so the clip is visible. Cells left of the frame are skipped.
         if (_cx + 8 > PP_FRAME_W) {
             var _dot = pp_font_glyph_index(".");
-            if (_cx >= 0 && _dot >= 0 && PP_FRAME_W - _cx >= 8) draw_sprite_part_ext(_info.sprite, 0, _dot * 8, 0, 8, 8, _cx, _y, 1, 1, PP_UNTINTED, _alpha);
+            if (_cx >= 0 && _dot >= 0) draw_sprite_part_ext(_info.sprite, 0, _dot * 8, 0, 8, 8, _cx, _y, 1, 1, PP_UNTINTED, _alpha);
             _cx += 8 * (string_length(_text) - i);
             break;
         }

@@ -522,9 +522,10 @@ def test_every_phase_pattern_id_exists_and_the_pool_is_three_shapes(story):
     shapes = {}
     for pattern_id in pool:
         shapes[pattern_id] = story.patterns[pattern_id].get("shape")
-    assert len(set(pool)) == 3, "spec 09: Percy's three attacks, data names %r" % sorted(set(pool))
-    assert sorted(shapes.values()) == ["fan", "rain", "wall"], \
-        "spec 09: Percy's three attacks are rain, wall and fan, data says %r" % sorted(shapes.values())
+    # R2: Percy's gun volley is a fourth attack in the pool, so the pool is four ids and four shapes incl. rain twice.
+    assert len(set(pool)) == 4, "spec 09 plus R2 gun volley: Percy's attacks, data names %r" % sorted(set(pool))
+    assert sorted(shapes.values()) == ["fan", "rain", "rain", "wall"], \
+        "Percy's attacks are rain, wall, fan and the R2 gun volley (rain shape), data says %r" % sorted(shapes.values())
 
 
 def test_the_phase_patterns_climb_the_spec_09_concurrency_ladder(story):

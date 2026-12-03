@@ -309,10 +309,10 @@ def build_room(base_room, grid, d, classes):
             collision[0][x] = "1"
     tiles = ["".join(r) for r in tiles]
     collision = ["".join(r) for r in collision]
-    used = sorted(set("".join(tiles)), key=lambda ch: classes[ch]["index"])
-    missing = [ch for ch in used if ch not in classes]
+    missing = [ch for ch in sorted(set("".join(tiles))) if ch not in classes]
     if missing:
         raise ValueError("glyphs not in tile_classes_quay_v2.json: %s" % missing)
+    used = sorted(set("".join(tiles)), key=lambda ch: classes[ch]["index"])
     legend = {ch: kind_of(classes[ch]["name"], classes[ch]) for ch in used}
     room = {}
     for key, value in base_room.items():

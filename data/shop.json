@@ -6,7 +6,7 @@
       "id": "bargain_booze",
       "name": "Booze and Bits",
       "location": "town_quay",
-      "npc_line": "Cash or card. No returns. No judgment.",
+      "npc_line": "Cash or card. No returns, git.",
       "currency": "gold",
       "inventory": [
         {
@@ -161,13 +161,14 @@
       "not_sold": [
         "brick"
       ],
-      "not_sold_note": "The brick is found in Wessex Lane, never bought."
+      "not_sold_note": "The brick is found in Wessex Lane, never bought.",
+      "sell_rate_percent": 50
     },
     {
       "id": "bloke_by_the_bins",
       "name": "Quayside Oddities",
       "location": "",
-      "npc_line": "One novelty, no receipt, no questions.",
+      "npc_line": "One novelty, no receipt, tosser.",
       "currency": "gold",
       "inventory": [
         {
@@ -204,7 +205,8 @@
         }
       ],
       "not_sold": [],
-      "not_sold_note": "Calm map only: the Bloke By The Bins stands on the quay after all_encounters_killed and only while project.json substances_enabled is true."
+      "not_sold_note": "Calm map only: the Bloke By The Bins stands on the quay after all_encounters_killed and only while project.json substances_enabled is true.",
+      "sell_rate_percent": 50
     }
   ],
   "starting_gold": 0,

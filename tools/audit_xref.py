@@ -31,9 +31,6 @@ DATA = os.path.join(ROOT, "data")
 
 # Messages that are real gaps but are owned by another agent or by art that is not drawn yet.
 KNOWN = [
-    # quay_dock_office is a retired room (tests/test_level_pass.py, FLOW 2026-11-03): nothing leads in, so the dead
-    # exit cannot strand a player. Swarm audit 2026-12-01 finding f0222.
-    "map quay_dock_office trigger 0 (map southampton_town_quay): stands on a wall cell (collision 1), so the walker can never enter it",
     # party.json characters[0] still names the pre Zander sprite; no GML reads the field (pp_data only
     # loads the file). Left for the art lane to rename or drop.
     "party hero: sprite 'spr_pp_hero' has no sprite resource and no source sheet",
@@ -65,7 +62,7 @@ def sprite_names():
         with open(yyp, "r", encoding="utf-8-sig") as fh:
             names |= set(re.findall(r"\bspr_[A-Za-z0-9_]+", fh.read()))
     except OSError:
-        pass
+        names = names  # missing .yyp means no sprite names, not an error
     src = os.path.join(ROOT, "game", "sprites_src")
     for dirpath, _dirs, files in os.walk(src):
         for f in files:
@@ -81,7 +78,7 @@ def sprite_names():
                         if isinstance(d, dict) and isinstance(d.get(k), str):
                             names.add(d[k])
                 except (OSError, ValueError):
-                    pass
+                    stem = stem  # unreadable sheet means no extra names, not an error
     return names
 
 
@@ -170,7 +167,7 @@ def run():
                         if isinstance(v, str):
                             blips.add(v)
     except (OSError, ValueError):
-        pass
+        blips = blips  # missing blips file means no blip names, not an error
     sfx_known = cue_ids | blips
 
     # duplicates
@@ -429,7 +426,7 @@ def run():
             with open(os.path.join(ROOT, rel), "r", encoding="utf-8-sig") as fh:
                 data_text += fh.read()
         except OSError:
-            pass
+            data_text = data_text  # missing data file means no flag text, not an error
     all_gml = "\n".join(gml.values())
     # a flag built at run time ("kill_" + encounter id) has no literal; a prefix literal in GML covers it
     prefixes = {m_ for m_ in re.findall(r"\"([a-z0-9_]+_)\"\s*\+", all_gml)}

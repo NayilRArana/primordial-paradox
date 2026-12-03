@@ -372,6 +372,7 @@ function pp_dialogue_closed(_d) {
 /// title marks a disabled row with a rule instead of a grey label). The set_colour calls below therefore colour the
 /// rectangles only, and pp_font_draw draws the letters exactly as the art lane authored them.
 function pp_dialogue_draw(_d) {
+    if (is_undefined(_d) || _d.closed) return;
     // Card t_769b545d: the box spends three roles and no others, ink, paper and text, and those three are roles every
     // set in data\room_palettes.json declares. The choice cursor and the page arrow used to ask for accent, and deck_day
     // (the set the small ship's deck draws in, the one room the demo talks in) declares no accent, so both drew as
@@ -387,8 +388,6 @@ function pp_dialogue_draw(_d) {
         draw_rectangle(PP_BOX_X, PP_BOX_Y, PP_BOX_X + PP_BOX_W - 1, PP_BOX_Y + PP_BOX_H - 1, true);
         draw_rectangle(PP_BOX_X + 1, PP_BOX_Y + 1, PP_BOX_X + PP_BOX_W - 2, PP_BOX_Y + PP_BOX_H - 2, true);
     }
-
-    if (is_undefined(_d) || _d.closed) return;
 
     var _page = _d.reveal.unit;
     var _page_data = _d.pages[_page];

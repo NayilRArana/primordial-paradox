@@ -1,8 +1,12 @@
-/// pp_police: the WANTED / HEAT system (2026-12-01). Heat 0 to 5 comes from the kill count only (data\project.json heat):
-/// heat = max(0, stars(kills) - floor(calm_steps / decay_steps)). At heat 1 or more, police roam the open maps, patrol,
-/// chase on sight and start a police fight (encounter id = the police enemy id) on touch. Every number is data. The pure
-/// functions (pp_police_stars, pp_police_heat_of, pp_police_ai, pp_police_los, pp_police_scale) are mirrored in
-/// tests\test_police.py. Never runs during a scene, dialogue, menu, shop or pending battle (pp_overworld_step returns first).
+/// pp_police: the WANTED / HEAT system (2026-12-01, wanted rules 2026-12-02). Heat 0 to 5 comes from the civilian
+/// (pedestrian) kill count only (data project.json heat): heat = max(0, stars(civilian_kills) - floor(calm_steps
+/// / decay_steps)). Story, boss and police kills never raise wanted, sparing a civilian never raises it, and the
+/// Percy fight ending resets wanted to exactly 0 (pp_police_reset_wanted). At heat 1 or more, police roam the open
+/// maps, patrol, chase on sight and start a police fight (encounter id = the police enemy id) on a fresh touch:
+/// an officer already overlapping the hero when a grace period ends does not start a fight, only a new contact
+/// after the grace does (the touch latch in pp_police_step). Every number is data. The pure functions
+/// (pp_police_stars, pp_police_heat_of, pp_police_ai, pp_police_los, pp_police_scale) are mirrored in
+/// tests test_police.py. Never runs during a scene, dialogue, menu, shop or pending battle (pp_overworld_step returns first).
 
 #macro PP_POLICE_SHEET "police_ow_v1"
 
@@ -24,24 +28,49 @@ function pp_police_heat_of(_kills, _calm_steps, _thresholds, _decay_steps) {
     return max(0, pp_police_stars(_kills, _thresholds) - floor(_calm_steps / max(1, _decay_steps)));
 }
 
-/// The heat now. Tracks the kill count in global.pp_heat; a new kill resets the calm clock.
+/// The heat now. Tracks the civilian kill count in global.pp_heat; a new civilian kill resets the calm clock.
+/// Wanted is an overworld value only: it reads the civilian kill count, never the mercy meter and never the
+/// total kill count, so an in-battle mercy reading cannot move it (wanted rules 2026-12-02).
 function pp_police_heat() {
     var _c = pp_police_cfg();
     if (is_undefined(_c) || !variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return 0;
     if (!variable_global_exists("pp_heat") || !is_struct(global.pp_heat)) global.pp_heat = { kills: -1, calm: 0 };
-    return pp_police_heat_of(pp_ledger_kills(global.pp_ledger), global.pp_heat.calm, _c.star_kills, _c.decay_steps);
+    return pp_police_heat_of(pp_ledger_civilian_kills(global.pp_ledger), global.pp_heat.calm, _c.star_kills, _c.decay_steps);
 }
 
 /// One overworld step of the heat clock (call once per free walk step).
 function pp_police_heat_tick() {
     if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return;
     if (!variable_global_exists("pp_heat") || !is_struct(global.pp_heat)) global.pp_heat = { kills: -1, calm: 0 };
-    var _k = pp_ledger_kills(global.pp_ledger);
+    var _k = pp_ledger_civilian_kills(global.pp_ledger);
     if (_k != global.pp_heat.kills) {
         if (_k > global.pp_heat.kills && global.pp_heat.kills >= 0) global.pp_heat.calm = 0;
         global.pp_heat.kills = _k;
     }
     global.pp_heat.calm += 1;
+}
+
+/// WANTED RESET (2026-12-02): the Percy fight ending puts wanted at exactly 0, whether Percy was killed or
+/// spared, whatever the mercy meter or the earlier kill count was. Heat is derived from the civilian kill
+/// count and a calm clock, so clearing both is the whole reset; the roster is cleared and stood down so no
+/// officer is left standing from before the fight. Called by pp_overworld_battle_finished on the Percy
+/// kill and spare paths only, never on a defeat or an interruption of the Percy fight.
+function pp_police_reset_wanted(_world) {
+    if (variable_global_exists("pp_ledger") && is_struct(global.pp_ledger)) pp_ledger_reset_civilian_kills(global.pp_ledger);
+    if (!variable_global_exists("pp_heat") || !is_struct(global.pp_heat)) {
+        global.pp_heat = { kills: 0, calm: 0 };
+    } else {
+        global.pp_heat.kills = 0;
+        global.pp_heat.calm = 0;
+    }
+    var _c = pp_police_cfg();
+    _world.police = [];
+    _world.police_engaged = -1;
+    _world.police_cool = is_undefined(_c) ? 900 : _c.respawn_steps;
+    _world.police_grace = is_undefined(_c) ? 180 : _c.touch_grace_steps;
+    _world.police_heat = 0;
+    if (variable_struct_exists(_world, "map") && is_struct(_world.map)) _world.police_map = _world.map.id;
+    show_debug_message("PP: wanted reset to 0 on the Percy fight ending");
 }
 
 /// The chase state machine. state "patrol" or "chase"; returns { state, lost }. Sight starts a chase; losing sight for
@@ -69,8 +98,9 @@ function pp_police_los(_map, _ax, _ay, _bx, _by) {
 /// takes the last slot at max heat until his done flag is set. Returns the type struct { id, tier, look, chase }.
 function pp_police_type_for(_heat, _slot, _total) {
     var _c = pp_police_cfg();
+    if (is_undefined(_c)) return undefined;
     var _d = _c.detective;
-    if (_heat >= _d.heat && _slot == _total - 1 && _total >= 3 && !pp_ledger_flag(global.pp_ledger, _d.done_flag)) {
+    if (!is_undefined(_d) && _heat >= _d.heat && _slot == _total - 1 && _total >= 3 && !pp_ledger_flag(global.pp_ledger, _d.done_flag)) {
         return { id: _d.id, tier: _d.heat, look: _d.look, chase: _d.chase };
     }
     var _tier = clamp(_heat - _slot, 1, array_length(_c.types));
@@ -133,8 +163,9 @@ function pp_police_spawn(_world, _heat) {
         if (max(abs(_tx - _world.hero.tx), abs(_ty - _world.hero.ty)) < _c.spawn_min_tiles) continue;
         if (!pp_police_walkable_px(_world, _tx * PP_TILE, _ty * PP_TILE)) continue;
         var _t = pp_police_type_for(_heat, _placed, _total);
+        if (is_undefined(_t)) continue;
         array_push(_world.police, { type: _t, px: _tx * PP_TILE, py: _ty * PP_TILE, hx: _tx, hy: _ty, goal_x: _tx * PP_TILE, goal_y: _ty * PP_TILE,
-                                    state: "patrol", lost: 0, wait: 0, bob: 0 });
+                                    state: "patrol", lost: 0, wait: 0, bob: 0, touch: false });
         _placed += 1;
     }
     var _ids = "";
@@ -197,6 +228,9 @@ function pp_police_step(_world) {
         _world.police_cool = _c.respawn_steps;
         pp_police_spawn(_world, _heat);
         pp_police_purge_done(_world);
+        // A fresh wave after a fight may not touch the hero for the entry grace either: the first contact after
+        // the wave arrives must be a new contact after the grace, never a leftover overlap.
+        _world.police_grace = max(_world.police_grace, variable_struct_exists(_c, "entry_grace_steps") ? _c.entry_grace_steps : 300);
     }
     var _grace = (variable_struct_exists(_world, "police_grace") && _world.police_grace > 0);
     if (_grace) _world.police_grace -= 1;
@@ -214,7 +248,13 @@ function pp_police_step(_world) {
         _o.lost = _next.lost;
         _o.bob = (_o.bob + 1) mod 16;
         if (_o.state == "chase") {
+            // R2 (R12): an officer stops at the hero's feet box instead of standing inside it. Without this the
+            // chase goal (the hero's exact pixel) put the officer on the hero's sprite.
+            var _cx = _o.px, _cy = _o.py;
             pp_police_move(_world, _o, _hero.px, _hero.py, _speed * _o.type.chase);
+            if (pp_world_boxes_overlap(pp_world_feet_box(_hero.px, _hero.py), pp_world_feet_box(_o.px, _o.py))) {
+                _o.px = _cx; _o.py = _cy;
+            }
         } else if (_o.wait > 0) {
             _o.wait -= 1;
         } else {
@@ -232,11 +272,22 @@ function pp_police_step(_world) {
             }
         }
         var _ob = pp_world_feet_box(_o.px, _o.py);
-        if (!_grace && _world.trigger_lock <= 0 && _world.battle_request == "" && pp_world_boxes_overlap(_hb, _ob)) {
+        // CONTACT EDGE (2026-12-02): a fight starts only on a fresh contact, an officer who was not touching the
+        // hero last step and is now, after the grace, the trigger lock and the battle hold. An officer who walked
+        // onto the hero during the grace, or was left overlapping by the fight that just ended, or was spawned
+        // near the hero on a CONTINUE, stays latched as touching and cannot start a fight until the boxes come
+        // apart and a real new contact happens. That is the double police fight fix: a level test fired the
+        // moment the grace ran out while the player never moved.
+        // R2 (R18): the old gate also waited on trigger_lock and battle_hold (45 + 20 steps), which is the "takes a
+        // bit of a sec" delay. Police already has its own grace, so those two locks no longer hold a police touch up.
+        var _overlap = pp_world_boxes_overlap(_hb, _ob);
+        var _was_touch = variable_struct_exists(_o, "touch") ? _o.touch : false;
+        if (_overlap && !_was_touch && !_grace && _world.battle_request == "") {
             _world.police_engaged = i;
             pp_overworld_start_encounter(_world, _o.type.id);
             return true;
         }
+        _o.touch = _overlap;
     }
     return false;
 }
@@ -268,7 +319,20 @@ function pp_police_battle_finished(_world, _encounter_id, _outcome) {
         if (!is_undefined(_c)) _world.police_cool = _c.respawn_steps;
     }
     _world.police_engaged = -1;
-    for (var i = 0; i < array_length(_world.police); i++) { _world.police[i].state = "patrol"; _world.police[i].lost = 0; }
+    var _hero_box = pp_world_feet_box(_world.hero.px, _world.hero.py);
+    for (var i = 0; i < array_length(_world.police); i++) {
+        _world.police[i].state = "patrol";
+        _world.police[i].lost = 0;
+        // R2 (R20): every officer goes home. A chase ends with the officer standing on the hero's tile; leaving him
+        // there made him follow the hero stuck behind the sprite when an NPC was near. Home is the spawn tile hx, hy.
+        _world.police[i].px = _world.police[i].hx * PP_TILE;
+        _world.police[i].py = _world.police[i].hy * PP_TILE;
+        _world.police[i].goal_x = _world.police[i].px;
+        _world.police[i].goal_y = _world.police[i].py;
+        // Latch any officer left overlapping the hero as already touching, so the grace expiring cannot start
+        // a second fight: he needs a real separation and a real new contact first (contact edge, pp_police_step).
+        _world.police[i].touch = pp_world_boxes_overlap(_hero_box, pp_world_feet_box(_world.police[i].px, _world.police[i].py));
+    }
     show_debug_message("PP: police battle over " + string(_encounter_id) + " " + string(_outcome) + " removed " + string(_removed)
         + " roster " + string(array_length(_world.police)) + " grace " + string(_world.police_grace));
 }
@@ -287,11 +351,12 @@ function pp_police_draw(_world, _ox, _oy) {
     }
 }
 
-/// The heat row: HEAT and five cells, lit by heat, drawn only when heat is above 0 (under the storm MERCY row on the quay).
+/// The heat and mercy rows: HEAT with five cells, then MERCY with the last fight's number. R2 (R06): both draw
+/// always, heat 0 included (empty cells), so the player can see both meters on the map and not only mid fight.
+/// Mercy is the last fight's number carried on global.pp.last_battle, "-" before any fight.
 function pp_police_hud_draw(_world) {
     var _heat = pp_police_heat();
-    if (_heat <= 0) return;
-    var _y = pp_storm_active(_world) ? PP_STORM_HUD_Y + 8 : PP_STORM_HUD_Y;
+    var _y = PP_STORM_HUD_Y;
     var _right = PP_FRAME_W - 8;
     var _x = _right - 5 * 6;
     pp_font_draw("HEAT", _x - 4 - pp_font_width("HEAT"), _y, 1);
@@ -299,4 +364,11 @@ function pp_police_hud_draw(_world) {
         draw_set_colour(pp_role_colour((c < _heat) ? "text" : "dim"));
         draw_rectangle(_x + c * 6, _y, _x + c * 6 + 4, _y + 4, false);
     }
+    var _mercy = "-";
+    if (variable_global_exists("pp") && is_struct(global.pp) && variable_struct_exists(global.pp, "last_battle")
+        && is_struct(global.pp.last_battle) && variable_struct_exists(global.pp.last_battle, "mercy")) {
+        _mercy = string(global.pp.last_battle.mercy);
+    }
+    var _mt = "MERCY " + _mercy;
+    pp_font_draw(pp_text_fit(_mt, 20), _right - pp_font_width(_mt), _y + 8, 1);
 }

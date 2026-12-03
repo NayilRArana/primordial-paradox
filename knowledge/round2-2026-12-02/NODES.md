@@ -1,0 +1,18 @@
+# Node usage log, round 2
+
+| node | when | what | result |
+|------|------|------|--------|
+| local subagents (4 max) | 2026-12-02 start | lane-combat, lane-ui, lane-world, lane-art via spawn.py muse-ember-1.0 | running |
+| spawn.py restart (continuation) | 2026-12-02 21:05 | queued 4 lanes, started driver proc_c56e8de80dcb | FAILED: all 4 logs show Primary auth failed, fallback nous stepfun 404, rc 1 in under 1 min. Driver killed. Nested hermes CLI in this terminal harness has no Meta sign-in (gamedev profile default is opencode-go/deepseek). Switching to native subagents (delegate_task) which use the orchestrator session backend. Spend on failed attempts: negligible, no model tokens burned except 404 fallback. |
+| Pine cloud | pending after lanes | full suite shards 3 name r2-final | not yet run |
+| Gemini | pending | second opinion via ai_client PP_AI_BACKEND=gemini | not yet run |
+| Kaggle GPU | pending | batch art candidates if needed | not yet run |
+| OpenCode Go | pending | try once, monthly quota was exhausted about 9 days on 2026-12-02 | not yet tried |
+| Astra | pending | was out of credit 2026-12-02 | not yet tried |
+| Hermes kanban | pending | backburner per REQUEST | not yet tried |
+| Continuation run 2 (2026-12-02 evening): delegate_task subagents unavailable (delegation budget 0/2 for this one-shot run), so the orchestrator did all lanes inline. Meta image/vision via tools/meta_client.py: no MODEL_API_KEY/META_API_KEY in this shell, generate_image fails MetaKeyMissing, nothing sent. Art lane (R07, R14 image, R23 sprites) blocked on key. Gemini via tools/ai_client.py PP_AI_BACKEND=gemini: key MISSING, dry-run only. OpenCode CLI present (v2.0.15), trivial prompt answered "ok" from home dir; native path from repo cwd fails on MSYS path conversion. Pine/Kaggle pending for gates.
+- Run 2 gates (this run): Pine r2-final exit 0, all 3 shards completed (2 needed an upload retry). Build PASS via tools/integration_build.py. Clean full suite 3189 passed, 2 failed (both known-baseline, pass in isolation and under system python, re-verified). Manual playtest: tools/play_quay_demo.py, 150 s, 74 frames in D:/Temp/probe_*.png, process closed code 0, HEAT/MERCY HUD seen by vision on 2 frames. Kaggle not run (no art batch possible without a key). Spend: no Meta credits used this run, estimate stays well under the 32 USD stop point. |
+
+## Gates log (commands with output)
+
+- 21:20 (Claude): round 2 subagents had failed on Meta sign-in; spawn.py now queues launches via the driver and retries on fallback. Restart: spawn.py drive. Check lane logs for "[driver] attempt" lines.

@@ -153,6 +153,8 @@ function pp_recipe_spawn(_emitter, _arena, _ev) {
     // Data angle to GameMaker direction, once. aim is different: point_direction already returns a GameMaker direction
     // from screen coordinates, so it is not converted again. jitter is symmetric, so adding it after the mirror leaves
     // the same spread of outcomes.
+    _pt = pp_arena_fit_spawn(_arena, _pt.x, _pt.y, _ev.size);
+
     var _dir = pp_angle_to_gm(_ev.angle);
     if (_ev.aim) {
         _dir = point_direction(_pt.x, _pt.y, _m.x, _m.y);
@@ -160,8 +162,6 @@ function pp_recipe_spawn(_emitter, _arena, _ev) {
     if (_ev.jitter > 0) {
         _dir += pp_rng_range(_rng, -_ev.jitter, _ev.jitter);
     }
-
-    _pt = pp_arena_fit_spawn(_arena, _pt.x, _pt.y, _ev.size);
 
     pp_arena_add_hazard(_arena, {
         x: _pt.x,
