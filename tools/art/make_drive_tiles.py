@@ -196,7 +196,7 @@ def grain(c, seed, count=9, top=0, bottom=15, role="dim", cover="asphalt"):
 
 def road(c, seed=1):
     c.fill("asphalt")
-    grain(c, seed)
+    grain(c, seed, count=3)
 
 
 def grass_blades(c, strokes, floor=15, tip="green_pale"):
@@ -227,9 +227,11 @@ def t_road_surface_worn(c):
 
 def t_road_lane_dash(c):
     road(c, 3)
-    # 2 m of paint at 4 px, then 12 px of tarmac: one 8 m tile is one cycle.
+    # 2 m of paint at 4 px, then 12 px of tarmac: one 8 m tile is one cycle. Two rows tall (1 m at the file's
+    # own scale, up from one) so the dash survives the game's upscaling; still one cycle, still 4 px long.
     c.hline(7, 0, DASH_PIXELS - 1, "bright")
-    c.hline(8, 0, DASH_PIXELS, "dim")
+    c.hline(8, 0, DASH_PIXELS - 1, "bright")
+    c.hline(9, 0, DASH_PIXELS, "dim")
 
 
 def t_road_edge_line(c):
@@ -293,9 +295,8 @@ def t_hedge_night(c):
     c.fill("green_deep")
     c.rect(0, 3, 16, 13, "green_mid")
     # The top of the hedge is the only edge the moon reaches.
-    for x in range(0, 16, 2):
+    for x in range(0, 16, 4):
         c.put(x, 3, "green_pale")
-    c.put(1, 2, "green_pale")
     c.put(9, 2, "green_pale")
     for (x0, y0, w, h) in ((2, 6, 2, 3), (9, 9, 3, 2), (13, 5, 2, 4), (5, 12, 2, 3)):
         c.rect(x0, y0, w, h, "green_deep")

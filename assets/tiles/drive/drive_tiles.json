@@ -212,10 +212,10 @@
           "grey_0"
         ],
         "lightest_role": "dim",
-        "lightest_share_percent": 15.6,
+        "lightest_share_percent": 9.0,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 27,
-        "interior_dark_pixels": 177
+        "horizontal_dark_runs": 19,
+        "interior_dark_pixels": 191
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -244,10 +244,10 @@
           "grey_0"
         ],
         "lightest_role": "dim",
-        "lightest_share_percent": 29.3,
+        "lightest_share_percent": 23.0,
         "rows_without_dark": 2,
-        "horizontal_dark_runs": 23,
-        "interior_dark_pixels": 150
+        "horizontal_dark_runs": 19,
+        "interior_dark_pixels": 157
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -278,10 +278,10 @@
           "grey_0"
         ],
         "lightest_role": "bright",
-        "lightest_share_percent": 1.6,
+        "lightest_share_percent": 3.1,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 27,
-        "interior_dark_pixels": 165
+        "horizontal_dark_runs": 18,
+        "interior_dark_pixels": 175
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -312,10 +312,10 @@
           "grey_0"
         ],
         "lightest_role": "bright",
-        "lightest_share_percent": 6.6,
+        "lightest_share_percent": 6.2,
         "rows_without_dark": 3,
-        "horizontal_dark_runs": 19,
-        "interior_dark_pixels": 161
+        "horizontal_dark_runs": 14,
+        "interior_dark_pixels": 168
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -348,8 +348,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 9.8,
         "rows_without_dark": 2,
-        "horizontal_dark_runs": 21,
-        "interior_dark_pixels": 122
+        "horizontal_dark_runs": 16,
+        "interior_dark_pixels": 131
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -382,8 +382,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 2.3,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 31,
-        "interior_dark_pixels": 110
+        "horizontal_dark_runs": 25,
+        "interior_dark_pixels": 123
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -416,8 +416,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 1.6,
         "rows_without_dark": 1,
-        "horizontal_dark_runs": 30,
-        "interior_dark_pixels": 160
+        "horizontal_dark_runs": 23,
+        "interior_dark_pixels": 172
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -450,8 +450,8 @@
         "lightest_role": "bright",
         "lightest_share_percent": 12.9,
         "rows_without_dark": 5,
-        "horizontal_dark_runs": 19,
-        "interior_dark_pixels": 130
+        "horizontal_dark_runs": 14,
+        "interior_dark_pixels": 136
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"
@@ -550,10 +550,10 @@
           "grey_0"
         ],
         "lightest_role": "green_pale",
-        "lightest_share_percent": 18.4,
+        "lightest_share_percent": 16.4,
         "rows_without_dark": 2,
-        "horizontal_dark_runs": 21,
-        "interior_dark_pixels": 70
+        "horizontal_dark_runs": 20,
+        "interior_dark_pixels": 73
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern, a structure or a light source, not a character silhouette"

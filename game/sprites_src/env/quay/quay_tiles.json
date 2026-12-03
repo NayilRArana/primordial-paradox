@@ -821,8 +821,8 @@
         "lightest_role": "blood_4",
         "lightest_share_percent": 10.9,
         "rows_without_dark": 0,
-        "horizontal_dark_runs": 30,
-        "interior_dark_pixels": 27
+        "horizontal_dark_runs": 61,
+        "interior_dark_pixels": 39
       },
       "blob_gated": false,
       "blob_verdict": "reported only: a pattern or a light source, not a character silhouette"
@@ -852,10 +852,10 @@
           "stone_2"
         ],
         "lightest_role": "blood_4",
-        "lightest_share_percent": 15.6,
+        "lightest_share_percent": 11.7,
         "rows_without_dark": 0,
-        "horizontal_dark_runs": 34,
-        "interior_dark_pixels": 79
+        "horizontal_dark_runs": 42,
+        "interior_dark_pixels": 84
       },
       "blob_gated": true,
       "blob_verdict": "pass"
@@ -879,9 +879,9 @@
   "rules": {
     "orphan_pixels": 0,
     "dither_patches": 0,
-    "light_direction_correct": 360,
+    "light_direction_correct": 362,
     "light_direction_wrong": 15,
-    "light_direction_ratio": 24.0,
+    "light_direction_ratio": 24.13,
     "off_palette_pixels": 0
   }
 }

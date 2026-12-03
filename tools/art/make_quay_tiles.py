@@ -554,18 +554,22 @@ def t_sign_board(c, storm=False):
 
 
 def t_office_floor(c, storm=False):
-    """Boards: a black joint every eight rows, a lit top edge on every board, nail heads where the joist is."""
+    """Boards: four vertical full height planks, the run the floor needs to stop reading as the wall's horizontal
+    courses at game size. Row checks still hold, each row carries the ink seams and the stone rims."""
     c.fill("blood_3")
-    for y in (0, 8):
-        c.hline(y, 0, 15, "ink")
-    for x in (0, 8):
+    for x in (0, 4, 8, 12):
         c.vline(x, 0, 15, "ink")
-    for y0 in (1, 9):
-        for x0 in (1, 9):
-            c.hline(y0, x0, x0 + 6, "blood_4")
-            c.hline(y0 + 6, x0 + 1, x0 + 6, "stone_2")
-    for (x, y) in ((4, 3), (12, 3), (6, 5), (10, 5), (4, 11), (12, 11), (6, 13), (10, 13)):
-        c.rect(x, y, 2, 2, "stone_2")
+    c.vline(1, 0, 5, "blood_4")
+    c.vline(5, 8, 15, "blood_4")
+    c.vline(9, 0, 5, "blood_4")
+    c.vline(13, 8, 15, "blood_4")
+    c.vline(3, 0, 15, "stone_2")
+    c.vline(7, 0, 15, "stone_2")
+    c.vline(11, 0, 15, "stone_2")
+    c.vline(15, 0, 15, "stone_2")
+    for (x, y) in ((2, 3), (6, 7), (10, 11), (14, 15), (4, 3), (12, 7), (8, 11), (2, 15)):
+        c.put(x, y, "stone_2")
+    c.vline(0, 0, 15, "ink")
 
 
 def t_office_desk(c, storm=False):

@@ -82,9 +82,11 @@ ROAD_ROW = 8
 # art loads still asks for a real colour (spec 13). The drive's film draws in ink and text today.
 DRAW_ROLES = ("ink", "paper", "dim", "text")
 
-# The slip road: the corridor narrows to one painted lane as it comes into Southampton, and camera tile x 141
-# is the shot that looks at it (shot 8, the cathedral on the skyline).
-SLIP_COLS = list(range(150, WIDTH))
+# Card R10 run 6: the slip road stamp (SLIP_COLS, cols 150 to 159) is removed. One tile of road_single_lane
+# at the east end means the per tile dashed middle line tile runs 10 tiles in a row, and a continuous dash
+# tile repeated with no gap reads as one long solid smeared white line in game, not as a lane. The corridor
+# now stays two lanes to the end of the map, so the dash tile keeps its gap inside every tile.
+SLIP_COLS = []
 
 # The four openings in the barrier, each with its own barrier end one column before it, so the near verge is
 # reachable from the road and the map is one walkable region rather than two (spec 04, no soft lock).
