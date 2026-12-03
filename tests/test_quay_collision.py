@@ -81,6 +81,15 @@ def test_a_walker_pushed_into_a_wall_leaves_at_most_half_of_him_over_it():
 
 
 def test_every_person_the_overworld_draws_is_as_tall_as_the_sailor():
+    """Height pin with the R5 Percy exception.
+
+    Every person sheet the overworld draws is 16 px tall, the sailors'
+    height, except percy_ow_r3, which is 24 px tall by exception (R07:
+    Percy's face, beard and trident prongs cannot survive 16 px; BRIEF
+    Round 4 authorised a larger frame with the code changes needed).
+    Percy is bottom anchored and drawn with PP_PERCY_DY -8, so his feet
+    land on the same row as the 16 tall people.
+    """
     src = read(OVERWORLD)
     sheets = re.findall(r'#macro PP_(?:HERO_SHEET8|HERO_SHEET|SAILOR_SHEET|PERCY_SHEET) "([a-z0-9_]+)"', src)
     assert set(sheets) >= {"zeus_ow_walk8", "zander_ow_v2", "sailor_ow_v2", "percy_ow_r3"}, sheets
@@ -90,8 +99,12 @@ def test_every_person_the_overworld_draws_is_as_tall_as_the_sailor():
         image = Image.open(os.path.join(CHARS, name + ".png"))
         assert image.height == meta["frame_h"], name
         heights[name] = meta["frame_h"]
-    assert set(heights.values()) == {16}, heights
+    # Percy exception: 24 by R5 authorisation. Everything else stays 16.
+    assert heights["percy_ow_r3"] == 24, heights
+    others = {name: h for name, h in heights.items() if name != "percy_ow_r3"}
+    assert set(others.values()) == {16}, others
     assert "#macro PP_HERO8_DY 0" in src
+    assert "#macro PP_PERCY_DY -8" in src
 
 
 def test_the_hero_sheet_keeps_eight_directions_of_two_frames():
