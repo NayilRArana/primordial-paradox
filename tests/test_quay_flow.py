@@ -168,8 +168,8 @@ def test_an_actor_stands_on_a_walkable_tile_the_hero_can_reach(actor_id):
     assert (scene["start"]["x"], scene["start"]["y"]) in reach_tiles(actor)
 
 
-def test_morgan_is_top_left_and_percy_is_on_the_bridge():
-    assert ACTORS["morgan"]["x"] <= 10 and ACTORS["morgan"]["y"] <= 14
+def test_morgan_is_on_the_bridge_corridor_at_the_wind_gate_and_percy_is_on_the_pier():
+    assert ACTORS["morgan"]["x"] == 23 and ACTORS["morgan"]["y"] == 31
     pier = [x for x in range(len(Q["collision"][34])) if Q["collision"][34][x] == "0"]
     assert ACTORS["percy"]["x"] in pier and ACTORS["percy"]["y"] >= 33
 

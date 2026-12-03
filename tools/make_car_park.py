@@ -145,12 +145,15 @@ def build_layout():
         span(y, 1, 30, ",")
         span(y, 0, 0, "H")
         span(y, 31, 31, "H")
-    for y in (10, 11, 12, 13):   # the way in from Wessex Crescent, west end, closed by the swing gate
-        rows[y][0] = ":"
+    # The west edge at rows 10 to 13 is the swing gate itself: post, leaf, leaf, post, matching x 1.
     rows[10][1] = "G"
     rows[11][1] = "I"
     rows[12][1] = "I"
     rows[13][1] = "G"
+    rows[10][0] = "G"
+    rows[11][0] = "I"
+    rows[12][0] = "I"
+    rows[13][0] = "G"
 
     # The bays: ten bays of three tiles (divider, then a two tile car or an empty bay), rows 15 to 17.
     bays = [3, 1, None, 2, 0, 1, 3, None, 2, 1]   # car design per bay; 0 is the green estate Konrad drove in

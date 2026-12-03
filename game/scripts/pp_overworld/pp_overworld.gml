@@ -842,13 +842,55 @@ function pp_overworld_marker_hidden(_tr) {
     return false;
 }
 
+/// R3 (R27): the deterministic pedestrian look. A look pinned in the trigger row wins only when it is inside the
+/// per type frame range 8 to 29; an out of range pin falls through to the hash below, so a bad data edit can never
+/// draw the dealer frame, frame 0 to 6, or past the last frame of the 30 frame sheet. Otherwise the look is a hash
+/// of the trigger id and its tile, in the per type frame range 8 to 29, so the same marker always draws the same
+/// frame. Frames 0 to 6 are the generic crowd and 7 is the dealer, and neither is ever handed out here:
+/// pp_overworld_draw_actors keeps the dealer on frame 7 and test_r2_round2 pins the quay looks to 8 to 15. No random
+/// or step count is read, so a reload cannot dress the same pedestrian differently.
+function pp_overworld_ped_look(_tr) {
+    if (variable_struct_exists(_tr, "look") && _tr.look >= 8 && _tr.look <= 29) return _tr.look;
+    var _id = string(_tr.id);
+    var _hash = 0;
+    var _i = 1;
+    while (_i <= string_length(_id)) {
+        _hash = (_hash * 31 + ord(string_char_at(_id, _i))) mod 1000003;
+        _i += 1;
+    }
+    _hash = (_hash + _tr.x * 7 + _tr.y * 13) mod 22;
+    return 8 + _hash;
+}
+
+/// R3 (R27): the encounter whose battle sprite matches a pedestrian frame. Frames 8 and up of ped_ow_v1
+/// are one frame per pedestrian type in the order of art/make_pedestrians.py LOOKS (look_index is 8 plus
+/// the roster index), so frame 8 is walk_soton_student and frame 29 is walk_crane_op. The cloth colour of
+/// each frame is the type's own colour from that table, which is why this is the closest frame to the
+/// battle sprite: it is the frame authored for that battle sprite. "" for any frame outside 8 to 29.
+function pp_overworld_ped_encounter_for_look(_look) {
+    var _ids = ["walk_soton_student", "walk_solent_student", "walk_chip_shop", "walk_landlord", "walk_foreman",
+        "walk_ladder", "walk_saints_fan", "walk_pompey_fan", "walk_cruise_tourist", "walk_greggs", "walk_warden",
+        "walk_gull_thief", "walk_spoons", "walk_hen_do", "walk_ferry", "walk_wi_lady", "walk_mudlark",
+        "walk_busker", "walk_dog_walker", "walk_sotonian", "walk_cyclist", "walk_crane_op"];
+    var _k = _look - 8;
+    if (_k < 0 || _k >= array_length(_ids)) return "";
+    return _ids[_k];
+}
+
+/// R3 (R27): the encounter a pedestrian marker starts. The drawn frame decides, so the battle sprite is
+/// the one the player saw on the map. A frame outside the per type range returns "", and the caller falls
+/// back to pp_pedestrian_pick, never to a random pick and never to an empty encounter id.
+function pp_overworld_ped_encounter(_tr) {
+    return pp_overworld_ped_encounter_for_look(pp_overworld_ped_look(_tr));
+}
+
 /// Draw a pedestrian marker from the generic pedestrian sheet. Returns true when it handled the marker (drawn, or
 /// respawning), false for any other marker or when the sheet is missing (the plain block then draws).
 function pp_overworld_ped_draw(_world, _tr, _ox, _oy) {
     if (!variable_struct_exists(_tr, "marker_kind") || string(_tr.marker_kind) != "pedestrian") return false;
     if (!pp_art_has(PP_PED_SHEET)) return false;
     if (variable_struct_exists(_world.marker_off, string(_tr.x) + "_" + string(_tr.y))) return true;
-    var _look = variable_struct_exists(_tr, "look") ? _tr.look : 0;
+    var _look = pp_overworld_ped_look(_tr);
     pp_art_draw(PP_PED_SHEET, _look, _tr.x * PP_TILE - floor(_world.cam_x) + _ox, _tr.y * PP_TILE - floor(_world.cam_y) + _oy, PP_UNTINTED, 1);
     return true;
 }
@@ -920,7 +962,12 @@ function pp_overworld_fire(_world, _trigger) {
 
         case "marker":
             if (variable_struct_exists(_trigger, "marker_kind") && string(_trigger.marker_kind) == "pedestrian") {
-                pp_overworld_start_encounter(_world, pp_pedestrian_pick(_world, _trigger));
+                // R3 (R27): the drawn frame picks the fight, so the battle sprite matches the pedestrian
+                // the player saw. pp_pedestrian_pick (pp_ledger.gml) stays as the fallback for a frame
+                // outside the per type range, but pp_overworld_ped_encounter never reaches it for 8 to 29.
+                var _enc = pp_overworld_ped_encounter(_trigger);
+                if (_enc == "") _enc = pp_pedestrian_pick(_world, _trigger);
+                pp_overworld_start_encounter(_world, _enc);
                 break;
             }
             pp_overworld_start_encounter(_world, _trigger.id);
@@ -1201,7 +1248,13 @@ function pp_overworld_step(_world) {
             // enemies, gulls, rats) still fires on touch, and Morgan and Percy never reach this branch.
             if (variable_struct_exists(_here, "marker_kind") && string(_here.marker_kind) == "pedestrian") {
                 if (!variable_struct_exists(_world.marker_off, _mkey) && _world.fight_ask == "" && pp_dialogue_closed(_world.dialogue)) {
-                    pp_overworld_fight_ask(_world, string(_here.id), _mkey, string(_here.id));
+                    // R3 (R27): the ask names the same encounter the drawn frame maps to, not the row's
+                    // generic id, so the YES fight is the pedestrian who was standing there. An out of
+                    // range frame returns "", and pp_pedestrian_pick is the fallback, so no ask starts
+                    // a fight with an empty encounter id.
+                    var _touch_enc = pp_overworld_ped_encounter(_here);
+                    if (_touch_enc == "") _touch_enc = pp_pedestrian_pick(_world, _here);
+                    pp_overworld_fight_ask(_world, _touch_enc, _mkey, string(_here.id));
                     pp_overworld_clock_step(_world);
                     return;
                 }
@@ -1279,7 +1332,11 @@ function pp_overworld_step(_world) {
             && variable_struct_exists(_target, "marker_kind") && string(_target.marker_kind) == "pedestrian") {
             var _pkey = string(_target.x) + "_" + string(_target.y);
             if (!variable_struct_exists(_world.marker_off, _pkey)) {
-                pp_overworld_fight_ask(_world, string(_target.id), _pkey, string(_target.id));
+                // R3 (R27): same rule as the touch ask above, the frame picks the encounter, and
+                // pp_pedestrian_pick is the fallback for an out of range frame.
+                var _confirm_enc = pp_overworld_ped_encounter(_target);
+                if (_confirm_enc == "") _confirm_enc = pp_pedestrian_pick(_world, _target);
+                pp_overworld_fight_ask(_world, _confirm_enc, _pkey, string(_target.id));
                 pp_overworld_clock_step(_world);
                 return;
             }
@@ -1968,7 +2025,7 @@ function pp_overworld_draw_hero(_world, _ox, _oy) {
 
 /// The sheet an actor is drawn from. Percy has his own figure (the trident); everyone else on a map is a sailor. Every
 /// sheet named here is 16 px tall, the hero's height (final scope 2026-11-03 item 3, pinned by tests/test_quay_collision.py).
-#macro PP_PERCY_SHEET "percy_ow_v2"
+#macro PP_PERCY_SHEET "percy_ow_r3"
 // Card PP-CUTSCENE-REAL (t_83c3840b): the intro's other walker. konrad_ow_v2 is an 8 frame 16x16 sheet at 6 fps,
 // the same layout as the hero's, so the actor that walks into Zander at the quay is drawn by the same frame
 // arithmetic and not by a stand-in block. Urien (ouranos_ow24) is a single 16x24 frame with no walk cycle, so the

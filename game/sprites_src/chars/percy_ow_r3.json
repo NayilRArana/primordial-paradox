@@ -1,0 +1,8 @@
+{
+  "fps": 6.0,
+  "frame_h": 16,
+  "frame_w": 16,
+  "frames": 8,
+  "name": "percy_ow_r3",
+  "note": "Percy overworld sheet in the accepted battle style. One generated pose per direction row, walk frame is the sprite_pipe bob, left mirrors right. Switch PP_PERCY_SHEET to this name in pp_overworld.gml to use it."
+}

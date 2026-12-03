@@ -126,12 +126,19 @@ def test_mercy_nhs_and_storm_spare():
 
 
 def test_every_enemy_has_a_reward():
-    # R2 R19: the engine reward field is rewards (schema enemies.schema.json). A chance drops field is not in the
-    # schema and is read nowhere in GML, so every enemy instead carries a rewards entry.
+    # R19 ships drops on every enemy (drops rows of id plus chance_percent) alongside rewards. The engine reward
+    # field is rewards (schema enemies.schema.json); both must be present, and each drop names a shipped item
+    # with a chance in the 1 to 100 band.
+    items = {i["id"] for i in data("data/items.json")["items"]}
     for e in data("data/enemies/all.json")["enemies"]:
         rewards = e.get("rewards") or []
         assert rewards and rewards[0].get("kind") in ("item", "power", "health"), e["id"]
-        assert "drops" not in e, e["id"]
+        drops = e.get("drops") or []
+        assert drops, e["id"]
+        for drop in drops:
+            assert drop.get("id") in items, (e["id"], drop)
+            chance = drop.get("chance_percent")
+            assert isinstance(chance, (int, float)) and 1 <= chance <= 100, (e["id"], drop)
 
 
 def test_faster_transition():

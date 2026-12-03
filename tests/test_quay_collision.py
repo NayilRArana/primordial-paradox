@@ -83,7 +83,7 @@ def test_a_walker_pushed_into_a_wall_leaves_at_most_half_of_him_over_it():
 def test_every_person_the_overworld_draws_is_as_tall_as_the_sailor():
     src = read(OVERWORLD)
     sheets = re.findall(r'#macro PP_(?:HERO_SHEET8|HERO_SHEET|SAILOR_SHEET|PERCY_SHEET) "([a-z0-9_]+)"', src)
-    assert set(sheets) >= {"zeus_ow_walk8", "zander_ow_v2", "sailor_ow_v2", "percy_ow_v2"}, sheets
+    assert set(sheets) >= {"zeus_ow_walk8", "zander_ow_v2", "sailor_ow_v2", "percy_ow_r3"}, sheets
     heights = {}
     for name in sheets:
         meta = json.loads(read(os.path.join(CHARS, name + ".json")))

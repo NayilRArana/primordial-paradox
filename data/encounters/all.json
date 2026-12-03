@@ -6,6 +6,7 @@
       "id": "tutorial_sailors",
       "unlock_exempt": true,
       "background": "ship_deck",
+      "bg_battle": "bg_battle_deck_night_r3",
       "name": "Deck Watch",
       "enemies": [
         "navy_sailor"
@@ -141,6 +142,7 @@
       "unlock_exempt": true,
       "interrupt_off": true,
       "background": "quay_town",
+      "bg_battle": "bg_battle_quay_dusk_r3",
       "name": "Percy, Town Quay",
       "enemies": [
         "percy"
@@ -172,6 +174,7 @@
     {
       "id": "morgan_gate",
       "background": "quay_town",
+      "bg_battle": "bg_battle_quay_dusk_r3",
       "name": "Captain Morgan, Town Quay",
       "enemies": [
         "morgan"

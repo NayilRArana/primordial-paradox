@@ -70,8 +70,12 @@ ENEMY_SRC = os.path.join(ROOT, "game", "sprites_src", "enemies")
 WEAPON_SRC = os.path.join(ROOT, "game", "sprites_src", "weapons")
 # Card BULLETS-AND-SOUL: dodge bullets and SOUL sheets, written by art\make_bullets_soul.py.
 BULLET_SRC = os.path.join(ROOT, "game", "sprites_src", "bullets")
+# Round 2 R14: the Percy boss intro stance image (boss_stance_r3) lives in game\sprites_src\boss\.
+# It is an AI image, not generator output, so it cannot sit in game\sprites_src\title\ (that folder
+# is rebuilt byte for byte by tools/art/rebuild_title.py). Mirrored here so pp_art_has finds it.
+BOSS_SRC = os.path.join(ROOT, "game", "sprites_src", "boss")
 SOURCES = (SRC, ENV_SRC, CHARS_SRC, ENV_QUAY_SRC, ENV_HALLS_SRC, ENV_STREET_SRC, ENV_QUAY_STORM_SRC,
-           DRIVE_SRC, BG_SRC, ENEMY_SRC, WEAPON_SRC, BULLET_SRC)
+           DRIVE_SRC, BG_SRC, ENEMY_SRC, WEAPON_SRC, BULLET_SRC, BOSS_SRC)
 DST = os.path.join(ROOT, "game", "datafiles", "art")
 INDEX = "title_manifest.json"
 

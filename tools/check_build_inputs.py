@@ -80,6 +80,9 @@ ART_SOURCES = (
     os.path.join(ROOT, "game", "sprites_src", "env", "halls"),
     os.path.join(ROOT, "game", "sprites_src", "env", "street"),
     os.path.join(ROOT, "game", "sprites_src", "env", "quay_storm"),
+    # Round 2 R14: the boss stance sheet is mirrored too (tools/sync_art.py BOSS_SRC, boss_stance_r3), and the
+    # same folder test holds it, so it is named here.
+    os.path.join(ROOT, "game", "sprites_src", "boss"),
 )
 SFX_FOLDER = "sfx"
 # Direction C's vocabulary. Kept apart from the two older words on purpose; see the docstring.

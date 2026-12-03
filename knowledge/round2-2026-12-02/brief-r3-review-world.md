@@ -1,0 +1,7 @@
+# Reviewer brief for lane r3-world. Repo is the cwd. READ ONLY except your report.
+
+Rules: No em or en dashes anywhere. Never edit any game, data or test file. Write script files, no inline python -c or heredocs. Python is .venv\Scripts\python.exe. Report: knowledge\round2-2026-12-02\REPORT-r3-review-world.md.
+
+Job: adversarially review the r3-world lane changes for R27 (deterministic NPC looks), R22 (Morgan moved to (23,31)) and R10 quay data fix. Read knowledge\round2-2026-12-02\REPORT-r3-world.md, then the actual diff (git diff on game\scripts\pp_overworld\pp_overworld.gml, data\maps\all.json, tests\test_r3_world.py). Check by running: tests\test_r3_world.py, tests\test_map_style.py, tests\test_calm_world.py, tools\map_audit.py on halls_car_park. Try to break it: does pp_overworld_ped_look ever return a frame outside 8 to 29 for a real actor? Does the fight ask on a frame outside that range fall back correctly? Is Morgan at (23,31) on a walkable tile and does his encounter still fire (scene, dialogue, flags unchanged in the diff)? Did the quay row 0 change alter collision anywhere (compare collision rows before and after from the diff)? Did any map size change? Report each finding as CONFIRMED BUG, SUSPECT, or CLEAN with file, line and the command output that proves it. Do not fix anything.
+
+End your report with: verdict per task (R27, R22, R10), the exact checks you ran, the results.

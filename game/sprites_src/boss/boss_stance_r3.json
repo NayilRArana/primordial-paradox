@@ -1,0 +1,8 @@
+{
+  "fps": 0.0,
+  "frame_h": 112,
+  "frame_w": 256,
+  "frames": 1,
+  "name": "boss_stance_r3",
+  "note": "Boss intro stance image. Consumed by the intro lane under this name."
+}

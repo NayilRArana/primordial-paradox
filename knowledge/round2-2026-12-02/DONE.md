@@ -1,11 +1,10 @@
-# Round 2 done state, 2026-12-02
+# Round 3 done state, 2026-12-03
 
-Run 2 orchestrator finished. Per R2/FINAL-REPORT.md: 20 of 30 rows DONE, 2 DONE with limitation, 8 PARTIAL or BLOCKED. Gates all run with output, manual playtest ran, local commit b67f256 made in the nested repo.
+Run 3 reopened run 2's PARTIAL rows and finished them except two recorded partials. See FINAL-REPORT-R3.md and TRACKER.md.
 
 Truly blocked on Nayil:
-- Meta API key for art lane (R07, R14 image, R23 sprites). No key in shell, nothing sent.
-- Push and CI (lane rule: this seat never publishes or uploads).
-- Morgan placement call (R22).
-- Visual makeover judgment (R10, R27 partial).
+- R07 Percy overworld sprite at 16x16: trident is subpixel at that scale, judge REJECT twice (REPORT-r3-art3.md). Needs Nayil to accept a larger sprite or the sheet as is. Morgan navy, Morgan pirate, boss stance and both new backgrounds are DONE with judge ACCEPT.
+- R10 frame by frame makeover judgment: data fixes and backgrounds done, visual judgment of every map incomplete. Contact sheets are in this folder for Nayil to look at.
+- Push and CI: local commit made, no GitHub login in this shell, Nayil pushes.
 
-Everything else is done or has a recorded limitation in TRACKER.md. Evidence logs are gitignored and stay on disk in this folder.
+Everything else: DONE or DONE* with a noted limitation in TRACKER.md. qa_gate3: 3226 passed, 2 failed (both known baselines, pass in isolation). Pine r3-final exit 0.

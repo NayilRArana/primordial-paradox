@@ -289,26 +289,28 @@ function pp_pause_menu_draw(_menu) {
     pp_font_draw("WILL " + string(_will) + "/" + string(_party.will_max), 16, 40, 1);
     pp_font_draw("GOLD " + string(pp_ledger_gold(_ledger)), 16, 56, 1);
     // R2 (R06): heat and mercy are on the pause screen too, so the run's two meters are never hidden.
-    pp_font_draw(pp_text_fit("HEAT " + string(pp_police_heat()), 28), 16, 64, 1);
-    pp_font_draw(pp_text_fit("MERCY " + string(pp_pause_menu_mercy_text(_menu)), 28), 16, 72, 1);
-    pp_font_draw_wrapped("STATUS " + pp_pause_menu_status_text(_menu), 16, 80, 28, 8, 1);
+    // R3 freeze: the HEAT row sat too close to the top of the frame and a vision judge read it clipped, so
+    // HEAT and MERCY and every line below them move down one font row (8 px), same 8 px font, same spacing.
+    pp_font_draw(pp_text_fit("HEAT " + string(pp_police_heat()), 28), 16, 72, 1);
+    pp_font_draw(pp_text_fit("MERCY " + string(pp_pause_menu_mercy_text(_menu)), 28), 16, 80, 1);
+    pp_font_draw_wrapped("STATUS " + pp_pause_menu_status_text(_menu), 16, 88, 28, 8, 1);
 
-    pp_font_draw("ITEMS", 16, 96, 1);
+    pp_font_draw("ITEMS", 16, 104, 1);
     var _rows = pp_pause_menu_item_rows(_menu);
     var _last = min(array_length(_rows), _menu.top + PP_PAUSE_ROWS);
-    if (array_length(_rows) == 0) pp_font_draw("(none)", 24, 112, 1);
+    if (array_length(_rows) == 0) pp_font_draw("(none)", 24, 120, 1);
     for (var i = _menu.top; i < _last; i++) {
-        var _y = 112 + (i - _menu.top) * 8;
+        var _y = 120 + (i - _menu.top) * 8;
         var _count = "x" + string(_rows[i].count);
         if (i == _menu.cursor) pp_font_draw(">", 16, _y, 1);
         pp_font_draw(pp_text_fit(_rows[i].name, 20), 24, _y, 1);
         pp_font_draw(_count, 232 - string_length(_count) * 8, _y, 1);
     }
-    if (_menu.top > 0) pp_font_draw("^", 232, 104, 1);
-    if (_last < array_length(_rows)) pp_font_draw("v", 232, 112 + (PP_PAUSE_ROWS - 1) * 8, 1);
+    if (_menu.top > 0) pp_font_draw("^", 232, 112, 1);
+    if (_last < array_length(_rows)) pp_font_draw("v", 232, 120 + (PP_PAUSE_ROWS - 1) * 8, 1);
 
     // CALM FIX 2026-11-30: hold K for the calm unlock progress ("KILLS 7/8"); a debug aid, nothing is drawn otherwise.
-    if (keyboard_check(ord("K"))) pp_font_draw(pp_pause_equip_fit(pp_calm_progress_text(), PP_EQUIP_COLS), 16, 176, 1);
-    pp_font_draw("Z EQUIP  ESC to close", 16, 192, 1);
+    if (keyboard_check(ord("K"))) pp_font_draw(pp_pause_equip_fit(pp_calm_progress_text(), PP_EQUIP_COLS), 16, 184, 1);
+    pp_font_draw("Z EQUIP  ESC to close", 16, 200, 1);
     draw_set_halign(fa_left);
 }

@@ -634,7 +634,7 @@ def test_the_arrival_leg_ends_beside_morgan_and_the_press_that_follows_starts_hi
     morgan_row = [actor for actor in quay_map["actors"] if actor.get("id") == "morgan"]
     assert morgan_row, "the quay carries no morgan actor, so S4 has nobody to walk up to"
     morgan = morgan_row[0]
-    assert (morgan["x"], morgan["y"]) == (6, 9), "morgan moved to %r, so the walk's end tile moved with him" % (
+    assert (morgan["x"], morgan["y"]) == (23, 31), "morgan moved to %r, so the walk's end tile moved with him" % (
         (morgan["x"], morgan["y"]),)
     assert morgan.get("scene") == "quay_morgan_encounter", (
         "morgan's scene is %r, not the route's morgan step" % (morgan.get("scene"),))

@@ -84,6 +84,11 @@
           "minLength": 1,
           "description": "Dialogue id the director plays once when the crossing happens."
         },
+        "sprite": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional art index name of the enemy big sheet from this crossing on. The director swaps the enemy battle sprite to this name when the phase is entered, so a transform reads as a new figure. Absent means the sprite the row already drew."
+        },
         "attack": {
           "$ref": "#/$defs/attack"
         }
@@ -226,6 +231,31 @@
         }
       ]
     },
+    "drop": {
+      "type": "object",
+      "description": "One chance item drop on a kill (R19). id names an item in data/items.json; chance_percent is the percent chance the item is granted when the enemy is killed; count is how many copies are granted and defaults to 1 when absent. This sits alongside rewards, which are granted by the existing reward paths and are not changed by this field.",
+      "required": [
+        "id",
+        "chance_percent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chance_percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      }
+    },
     "enemy": {
       "type": "object",
       "required": [
@@ -262,6 +292,11 @@
           "type": "string",
           "minLength": 1,
           "description": "Sprite resource name. Placeholder until the 8 bit look pass."
+        },
+        "battle_sprite": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional art index name of the enemy big sheet. pp_battle_enemy_big_name reads this first, else the enemy id plus the layout suffix. A phase sprite replaces it from that crossing on."
         },
         "element": {
           "type": "string",
@@ -327,6 +362,13 @@
           "minItems": 0,
           "items": {
             "$ref": "#/$defs/reward"
+          }
+        },
+        "drops": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/drop"
           }
         },
         "telegraph_line": {

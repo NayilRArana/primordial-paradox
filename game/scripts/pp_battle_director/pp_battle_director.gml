@@ -50,6 +50,10 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         // list keeps its own patterns, attack and talk dialogue for the whole fight, and a boss with four rows gets
         // four crossings from the same code.
         enemy_phase: 0,
+        // R3 wire: the big sheet this fight draws, once a phase row names a sprite. Battle local on purpose:
+        // the enemy row is the shared data struct, so writing its battle_sprite would leak the transform into
+        // the next fight. pp_battle_enemy_big_name reads this first, then the row.
+        enemy_battle_sprite: "",
         pattern_pool: pp_battle_pattern_pool(_enemy),
         attack_range: _enemy.attack,
         talk_set: "",
@@ -190,6 +194,9 @@ function pp_battle_enemy_phase_sync(_battle) {
         if (variable_struct_exists(_row, "attack")) _battle.attack_range = _row.attack;
         if (variable_struct_exists(_row, "talk_set")) _battle.talk_set = pp_morality_dialogue_id(_row.talk_set);
         if (variable_struct_exists(_row, "line_id")) _battle.phase_line = pp_morality_dialogue_id(_row.line_id);
+        // R3 wire: a phase row may name the big sheet from this crossing on. Swap the enemy battle_sprite
+        // to the phase sprite when present, battle local, so the transform figure replaces the old one.
+        if (variable_struct_exists(_row, "sprite")) _battle.enemy_battle_sprite = string(_row.sprite);
     }
     return _battle;
 }
@@ -347,10 +354,14 @@ function pp_equip_current(_member) {
 }
 
 /// Equip a weapon: its flag on, every other equip flag of the same wielder off. A default row (no equip flag) just
-/// clears the others, which hands the member back the default.
-function pp_equip_set(_row) {
+/// clears the others, which hands the member back the default. The wield gate is checked here as well as in
+/// pp_equip_list, so a caller that bypasses the list cannot equip a row its member cannot wield. _member is
+/// optional: existing callers pass one filtered row, so the row's own wielder is the member checked.
+function pp_equip_set(_row, _member = undefined) {
     if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
     if (!pp_equip_owned(_row)) return false;
+    var _who = is_undefined(_member) ? (variable_struct_exists(_row, "wielder") ? string(_row.wielder) : "") : string(_member);
+    if (_who == "" || !pp_equip_wields(_row, _who)) return false;
     var _rows = pp_equip_rows();
     for (var i = 0; i < array_length(_rows); i++) {
         if (!variable_struct_exists(_rows[i], "wielder") || !variable_struct_exists(_rows[i], "equip_flag")) continue;
@@ -1712,6 +1723,14 @@ function pp_battle_enter_result(_battle) {
     if (!_battle.defeated && variable_struct_exists(_battle, "bolt_granted") && _battle.bolt_granted) {
         array_push(_lines, "* YOU GOT THE MASTER BOLT. THE HERO ONLY. EQUIP IT IN THE PAUSE MENU.");
     }
+    // R3 (R19): the chance drop gets its own line, so a won roll cannot be missed.
+    if (!_battle.defeated && variable_struct_exists(_battle, "drop_item") && !is_undefined(_battle.drop_item)) {
+        array_push(_lines, "* FOUND A " + string(_battle.drop_item.name) + ". IT IS IN THE BAG.");
+    }
+    // R3 (R02): the trident pass is announced on the closing board, with no member named.
+    if (!_battle.defeated && variable_struct_exists(_battle, "percy_dead") && _battle.percy_dead) {
+        array_push(_lines, "* THE TRIDENT PASSES ON.");
+    }
     if (!_battle.defeated && variable_struct_exists(_battle, "rise_id") && _battle.rise_id != "") {
         var _rise = pp_battle_dialogue_lines(_battle.rise_id);
         for (var _ri = 0; _ri < array_length(_rise); _ri++) array_push(_lines, _rise[_ri]);
@@ -1821,6 +1840,51 @@ function pp_battle_unlock_line() {
     return "";
 }
 
+/// R3 (R19): roll the enemy row's chance drops on a kill and grant the winning item. The roll uses the fight's own
+/// seeded stream (pp_rng_int on _battle.rng, the same stream the command swap, the whiff roll and the attack roll
+/// use, seeded from the encounter in pp_battle_new), so a fight stays reproducible from its encounter seed and no
+/// second RNG is introduced. The row shape is data/enemies/all.json drops: id names an item in data/items.json and
+/// chance_percent is the percent chance, with count copies granted (default 1). Returns the granted item row, or
+/// undefined when no drop won or no drop row names a real item. Rewards are not read or changed here: they stay on
+/// their existing paths.
+function pp_battle_roll_drop(_battle) {
+    if (!variable_struct_exists(_battle.enemy, "drops") || !is_array(_battle.enemy.drops)) return undefined;
+    if (!variable_struct_exists(_battle.actor, "items") || !is_array(_battle.actor.items)) _battle.actor.items = [];
+    for (var i = 0; i < array_length(_battle.enemy.drops); i++) {
+        var _drop = _battle.enemy.drops[i];
+        if (!is_struct(_drop) || !variable_struct_exists(_drop, "id") || !variable_struct_exists(_drop, "chance_percent")) continue;
+        if (pp_rng_int(_battle.rng, 0, 99) >= _drop.chance_percent) continue;
+        var _item = undefined;
+        if (variable_global_exists("pp_data") && is_struct(global.pp_data)
+            && variable_struct_exists(global.pp_data, "items") && is_struct(global.pp_data.items)
+            && variable_struct_exists(global.pp_data.items, "items")) {
+            _item = pp_data_find(global.pp_data.items.items, _drop.id);
+        }
+        if (is_undefined(_item)) continue;
+        var _count = variable_struct_exists(_drop, "count") ? clamp(round(_drop.count), 1, 99) : 1;
+        // The bag cap the shop enforces (pp_shop_buy): a drop never pushes past the item row's max_carry.
+        var _max_carry = variable_struct_exists(_item, "max_carry") ? _item.max_carry : 99;
+        var _have = 0;
+        for (var k = 0; k < array_length(_battle.actor.items); k++) {
+            if (is_struct(_battle.actor.items[k]) && string(_battle.actor.items[k].id) == string(_item.id)) _have += 1;
+        }
+        var _granted = 0;
+        for (var n = 0; n < _count; n++) {
+            if (_have >= _max_carry) break;
+            array_push(_battle.actor.items, _item);
+            _have += 1;
+            _granted += 1;
+        }
+        if (_granted <= 0) continue;
+        // The bag the save reads is the ledger's (pp_save_snapshot_items reads _ledger.items), so point it at the
+        // actor's bag and the granted copies survive the fight into the save and the next fight's start items.
+        _battle.ledger.items = _battle.actor.items;
+        show_debug_message("PP: drop granted " + string(_item.id) + " from " + string(_battle.enemy.id));
+        return _item;
+    }
+    return undefined;
+}
+
 function pp_battle_record(_battle) {
     var _kind = "regular";
     if (variable_struct_exists(_battle.enemy, "route_kind")) _kind = _battle.enemy.route_kind;
@@ -1851,6 +1915,19 @@ function pp_battle_record(_battle) {
             if (_rt > 0 && !pp_ledger_flag(_battle.ledger, "corrupt_seen_" + string(_rt))) {
                 pp_ledger_set_flag(_battle.ledger, "corrupt_seen_" + string(_rt), true);
                 _battle.rise_id = "corrupt_rise_" + string(_rt);
+            }
+            // R3 (R19): the chance drop. One roll per kill on the fight's seeded stream; the fixed rewards above
+            // this block are untouched, since they are read on their own paths and not here.
+            _battle.drop_item = pp_battle_roll_drop(_battle);
+            // R3 (R02): Percy dead. There is no per member hp in the engine: the fight's only hp is the actor's
+            // (the hero row), party slots carry no hp field, and pp_ledger holds flags only. So Percy's death is
+            // tracked where it happens, the Percy boss fight ending in a kill, and that kill sets the trident's
+            // pass_flag (percy_dead, data/items.json trident row), the one flag pp_equip_wields reads. Zander can
+            // hold the trident only from this fight on. A spare recruits Percy instead (party.json roster), so a
+            // spare never sets this flag.
+            if (string(_battle.enemy.id) == "percy") {
+                pp_ledger_set_flag(_battle.ledger, "percy_dead", true);
+                _battle.percy_dead = true;
             }
         }
         // Gold (shop.json gold_drops): a kill or a spare pays once, here, because pp_battle_record runs once per fight.
@@ -2226,7 +2303,7 @@ function pp_battle_dialogue_lines(_id) {
 
 /// The four strips, spelled the way the art lane's own files and the scene palette sets spell them.
 function pp_battle_bg_strips() {
-    return ["corridor", "wardroom", "deck_night", "quay_dusk", "quay_town", "ship_deck", "ship_office"];
+    return ["corridor", "wardroom", "deck_night", "quay_dusk", "quay_town", "ship_deck", "ship_office", "deck_night_r3", "quay_dusk_r3"];
 }
 
 /// The field origin. One function so the probe and the draw cannot disagree about it.
@@ -2319,6 +2396,17 @@ function pp_battle_bg_sprite(_name) {
 /// Draw the field: the ground band, then the strip at the spec 07 origin. Returns the strip that was asked for, so
 /// the probe can prove the row really chose it.
 function pp_battle_draw_field(_battle) {
+    // R3 wire: the Percy boss intro. While the intro phase runs on the quay_percy_intro dialogue (PERCY SKYE,
+    // Reincarnation of Poseidon, in data/dialogue/all.json), the field is the stance image instead of a strip.
+    // Title text and timing are untouched: the dialogue still enters on the same step from pp_battle_step_intro
+    // and the message window still draws over the top of the field. Falls back to the strip when the art is absent.
+    if (_battle.phase == PPBattlePhase.intro && is_struct(_battle.encounter)
+        && variable_struct_exists(_battle.encounter, "intro_dialogue")
+        && string(_battle.encounter.intro_dialogue) == "quay_percy_intro"
+        && pp_art_has("boss_stance_r3")) {
+        pp_art_draw("boss_stance_r3", 0, pp_battle_bg_x(), pp_battle_bg_y(), PP_UNTINTED, 1);
+        return "boss_stance_r3";
+    }
     var _name = _battle.bg_name;
     if (_name == "") _name = pp_battle_bg_name(_battle);
 
@@ -3132,7 +3220,8 @@ function pp_battle_enemy_big_name(_battle) {
     var _lb = pp_battle_layout_b();
     if (is_undefined(_lb)) return "";
     var _name = "";
-    if (variable_struct_exists(_battle.enemy, "battle_sprite")) _name = string(_battle.enemy.battle_sprite);
+    if (variable_struct_exists(_battle, "enemy_battle_sprite") && string(_battle.enemy_battle_sprite) != "") _name = string(_battle.enemy_battle_sprite);
+    else if (variable_struct_exists(_battle.enemy, "battle_sprite")) _name = string(_battle.enemy.battle_sprite);
     else if (variable_struct_exists(_battle.enemy, "id")) _name = string(_battle.enemy.id) + string(_lb.enemy.suffix);
     if (_name == "" || !pp_art_has(_name)) return "";
     return _name;

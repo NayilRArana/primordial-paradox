@@ -465,6 +465,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "bg_battle_deck_night_r3.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "bg_battle_deck_night_r3.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "bg_battle_hud.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -478,6 +487,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "bg_battle_quay_dusk.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bg_battle_quay_dusk_r3.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "bg_battle_quay_dusk_r3.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -541,6 +559,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "bilge_slime_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "boss_stance_r3.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "boss_stance_r3.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -784,6 +811,24 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "morgan_big.png.bak-20261128-v5",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "morgan_navy_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "morgan_navy_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "morgan_pirate_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "morgan_pirate_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1216,6 +1261,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "percy_ow24.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "percy_ow_r3.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "percy_ow_r3.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },

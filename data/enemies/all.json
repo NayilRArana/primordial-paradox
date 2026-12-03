@@ -26,6 +26,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "salve",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "HE RAISES THE MOP",
       "spare_hint": "{n} MORE TALKS TO RELIEVE HIM",
       "spare_ready_hint": "HE LOWERS THE MOP. SPARE.",
@@ -71,6 +77,12 @@
           "kind": "power",
           "id": "tide_step",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "spiced_rum",
+          "chance_percent": 35
         }
       ],
       "phases": [
@@ -130,6 +142,12 @@
           "id": "salve",
           "count": 1
         }
+      ],
+      "drops": [
+        {
+          "id": "staffie_treat",
+          "chance_percent": 35
+        }
       ]
     },
     {
@@ -145,6 +163,7 @@
         "max": 3
       },
       "sprite": "spr_pp_petty_officer",
+      "battle_sprite": "morgan_navy_big",
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
@@ -185,6 +204,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "spiced_rum",
+          "chance_percent": 30
+        }
+      ],
       "spare_hint": "HEAR HIM OUT: {n} MORE TALKS.",
       "spare_ready_hint": "HE HAS HAD HIS SAY. SPARE.",
       "spare_refusal": "he is still writing",
@@ -194,7 +219,8 @@
           "pattern_id": "morgan_cutlass_lanes",
           "talk_set": "talk_morgan_phase2",
           "talk_phase": "morgan_phase2",
-          "line_id": "morgan_phase2_line"
+          "line_id": "morgan_phase2_line",
+          "sprite": "morgan_pirate_big"
         }
       ]
     },
@@ -219,6 +245,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "cornish_pasty",
+          "chance_percent": 25
         }
       ],
       "telegraph_line": "RATS SCURRY NEAR FEET",
@@ -249,6 +281,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "bag_of_chips",
+          "chance_percent": 35
+        }
+      ],
       "telegraph_line": "GULL DIVES IN ARCS",
       "spare_hint": "{n} MORE TALKS TO CALM IT",
       "spare_ready_hint": "IT WILL ACCEPT MERCY",
@@ -277,6 +315,12 @@
           "count": 2
         }
       ],
+      "drops": [
+        {
+          "id": "mystery_mushrooms",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "GLOBS LOBBED SLOWLY",
       "spare_hint": "{n} MORE TALKS FOR COMPANY",
       "spare_ready_hint": "IT WILL ACCEPT MERCY",
@@ -303,6 +347,12 @@
         {
           "kind": "health",
           "count": 2
+        }
+      ],
+      "drops": [
+        {
+          "id": "builders_tea",
+          "chance_percent": 28
         }
       ],
       "telegraph_line": "ROPE LOOPS TIGHTEN",
@@ -334,6 +384,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "parking_ticket",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "WHISTLE RINGS EXPAND",
       "spare_hint": "{n} MORE TALKS TO PASS HIM",
       "spare_ready_hint": "THE FORMS ARE IN ORDER",
@@ -363,6 +419,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "navy_grog",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "A WALL OF CRESTS RISES",
       "spare_hint": "{n} MORE TALKS TO CALM IT",
       "spare_ready_hint": "IT WILL ACCEPT MERCY",
@@ -389,6 +451,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "tote_bag",
+          "chance_percent": 30
         }
       ],
       "telegraph_line": "TOTE SWINGS WITH PRIDE",
@@ -420,6 +488,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "meal_deal",
+          "chance_percent": 35
+        }
+      ],
       "telegraph_line": "MEAL DEAL FLYING AT YOU",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -446,6 +520,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "chip_butty",
+          "chance_percent": 35
         }
       ],
       "telegraph_line": "FRYER LID FLIES UP",
@@ -477,6 +557,12 @@
           "count": 2
         }
       ],
+      "drops": [
+        {
+          "id": "cheap_lager",
+          "chance_percent": 32
+        }
+      ],
       "telegraph_line": "CRATE ROLLS FORWARD",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -504,6 +590,12 @@
         {
           "kind": "health",
           "count": 2
+        }
+      ],
+      "drops": [
+        {
+          "id": "builders_tea",
+          "chance_percent": 30
         }
       ],
       "telegraph_line": "LEVEL SWINGS SIDEWAYS",
@@ -534,6 +626,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "energy_drink",
+          "chance_percent": 28
+        }
+      ],
       "telegraph_line": "LADDER RUNG RATTLES HARD",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -560,6 +658,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "saints_scarf",
+          "chance_percent": 32
         }
       ],
       "telegraph_line": "SCARF SNAPS LIKE FLAG",
@@ -590,6 +694,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "commentary_radio",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "GULLS DIVE FOR CHIPS",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -616,6 +726,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "ferry_ticket",
+          "chance_percent": 30
         }
       ],
       "telegraph_line": "GULLS SWARM YOUR CHIPS",
@@ -647,6 +763,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "greggs_sausage_roll",
+          "chance_percent": 35
+        }
+      ],
       "telegraph_line": "QUEUE JUMPS IN FURY",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -674,6 +796,12 @@
         {
           "kind": "health",
           "count": 2
+        }
+      ],
+      "drops": [
+        {
+          "id": "parking_ticket",
+          "chance_percent": 32
         }
       ],
       "telegraph_line": "TABLET SLAMS DOWN HARD",
@@ -704,6 +832,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "bag_of_chips",
+          "chance_percent": 38
+        }
+      ],
       "telegraph_line": "WINGS WHACK THE TRAY",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -730,6 +864,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "spoons_pint",
+          "chance_percent": 30
         }
       ],
       "telegraph_line": "CHIPS BOWL SLAM DOWN",
@@ -761,6 +901,12 @@
           "count": 2
         }
       ],
+      "drops": [
+        {
+          "id": "prosecco_bottle",
+          "chance_percent": 32
+        }
+      ],
       "telegraph_line": "CONFETTI CANNON FIRES",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -788,6 +934,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "ferry_ticket",
+          "chance_percent": 35
         }
       ],
       "telegraph_line": "THERMOS SWINGS WILDLY",
@@ -819,6 +971,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "victoria_sponge",
+          "chance_percent": 35
+        }
+      ],
       "telegraph_line": "SPONGE RAISED TO STRIKE",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -847,6 +1005,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "pickled_egg",
+          "chance_percent": 28
+        }
+      ],
       "telegraph_line": "BUCKET SWINGS SIDEWAYS",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -873,6 +1037,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "sea_shanty_cd",
+          "chance_percent": 35
         }
       ],
       "telegraph_line": "CAPE SWEEPS THE PIER",
@@ -904,6 +1074,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "staffie_treat",
+          "chance_percent": 38
+        }
+      ],
       "telegraph_line": "TREAT BAG SWINGS WIDE",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -930,6 +1106,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "bag_of_chips",
+          "chance_percent": 30
         }
       ],
       "telegraph_line": "GULLS RISE FOR CHIPS",
@@ -960,6 +1142,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "energy_drink",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "BOTTLE FLYING AT YOU",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -988,6 +1176,12 @@
           "count": 2
         }
       ],
+      "drops": [
+        {
+          "id": "builders_tea",
+          "chance_percent": 32
+        }
+      ],
       "telegraph_line": "HOOK SWINGS PAST NOSE",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
@@ -1014,6 +1208,12 @@
         {
           "kind": "health",
           "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "black_coffee",
+          "chance_percent": 28
         }
       ],
       "telegraph_line": "WHISTLE PEERS FROM",
@@ -1047,6 +1247,12 @@
           "count": 1
         }
       ],
+      "drops": [
+        {
+          "id": "black_coffee",
+          "chance_percent": 30
+        }
+      ],
       "telegraph_line": "TRUNCHEON RAISES SLOWLY",
       "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
@@ -1076,6 +1282,12 @@
         {
           "kind": "health",
           "count": 2
+        }
+      ],
+      "drops": [
+        {
+          "id": "staffie_treat",
+          "chance_percent": 35
         }
       ],
       "telegraph_line": "STRAP COMES LOOSE",
@@ -1108,6 +1320,12 @@
         {
           "kind": "health",
           "count": 2
+        }
+      ],
+      "drops": [
+        {
+          "id": "energy_drink",
+          "chance_percent": 30
         }
       ],
       "telegraph_line": "LASER SWEEPS THE GULL",
@@ -1159,6 +1377,12 @@
           "count": 2
         }
       ],
+      "drops": [
+        {
+          "id": "full_english",
+          "chance_percent": 32
+        }
+      ],
       "telegraph_line": "SHIELDS MAKE A WALL",
       "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
@@ -1205,6 +1429,12 @@
         {
           "kind": "health",
           "count": 3
+        }
+      ],
+      "drops": [
+        {
+          "id": "black_coffee",
+          "chance_percent": 40
         }
       ],
       "telegraph_line": "MAC COAT SWINGS WIDE",

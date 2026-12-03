@@ -273,6 +273,11 @@ def dress(rows, plaza=None):
             if grid[y][x] == ":" and not in_plaza(x, y) and (x + 2 * y) % 7 == 0:
                 grid[y][x] = ","
     scatter(grid, ":", ",", 0.0, 6, in_plaza, 5)
+    # Row 0 is the map edge: the committed room carries the tree cycle across the whole row, so the
+    # paving the layout draws at the street mouth (x 22 to 25) is trees here and never paving.
+    for x in range(w):
+        if grid[0][x] in (":", ","):
+            grid[0][x] = "TYZ"[(x + 0) % 3]
     return ["".join(r) for r in grid]
 
 

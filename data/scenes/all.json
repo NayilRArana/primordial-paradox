@@ -25,8 +25,8 @@
       "name": "Captain Morgan: the words, the fight, the outcome",
       "map": "southampton_town_quay",
       "start": {
-        "x": 7,
-        "y": 9
+        "x": 23,
+        "y": 30
       },
       "commands": [
         {
