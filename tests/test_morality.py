@@ -164,7 +164,10 @@ def test_fear_statuses_and_tiers_are_data_driven():
     assert "immune_to" in ENEMIES["morgan"] and "frightened" in ENEMIES["morgan"]["immune_to"]
     body = DIRECTOR[DIRECTOR.index("function pp_battle_apply_fear"):]
     body = body[:body.index("\n}\n")]
-    assert '_kind != "regular"' in body and "_tier >= 2" in body and "_tier >= 3" in body
+    # R16 (2026-12-04): fear follows police HEAT, not the kill tier. No fear
+    # below heat 3, short scaling turns from heat 3 up, terrified at heat 4+.
+    assert "_kind != \"regular\"" in body and "pp_police_heat()" in body
+    assert "pp_battle_fear_turns(_heat)" in body and "_heat >= 4" in body
     assert "pp_battle_apply_fear(_battle);" in DIRECTOR
 
 

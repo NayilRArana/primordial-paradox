@@ -200,3 +200,12 @@ time_utc,backend,model,role,status,prompt_tokens,output_tokens,images,minute_cou
     ""code"": 429,
     ""message"": ""You exceeded your current quota, please check your plan and billing deta"
 2026-12-02T23:31:17Z,gemini,gemini-3.8-flash,chat,ok,8,1,0,1,0.00000975,paid_list_price,api,2729,retries=0
+2026-12-04T21:57:41Z,gemini,gemini-3.8-flash,vision,ok,1225,51,1,1,0.00111000,paid_list_price,api,86919,retries=1
+2026-12-04T22:04:27Z,gemini,gemini-3.8-flash,vision,error,0,0,0,1,0.00000000,not_applicable,none,0,"gemini answered 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. P"
+2026-12-04T22:10:16Z,gemini,gemini-3.8-flash,vision,ok,1305,48,1,1,0.00115875,paid_list_price,api,98249,retries=1
+2026-12-04T22:12:01Z,gemini,gemini-3.8-flash,vision,ok,1235,21,1,1,0.00100500,paid_list_price,api,65445,retries=0
+2026-12-04T22:15:26Z,gemini,gemini-3.8-flash,vision,ok,1305,37,1,1,0.00111750,paid_list_price,api,83723,retries=0
+2026-12-04T22:23:46Z,gemini,gemini-3.8-flash,vision,ok,1312,436,1,1,0.00261900,paid_list_price,api,66810,retries=0

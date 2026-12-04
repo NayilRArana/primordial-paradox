@@ -380,8 +380,8 @@ function pp_input_text_step() {
 
     var _shift = keyboard_check(vk_shift);
 
-    // Punctuation keys send vk_* codes, not ASCII, so they are mapped before the ASCII loop.
-    var _punct = [ [vk_period, "."], [vk_comma, ","], [vk_semicolon, ";"], [vk_quote, "'"], [vk_slash, "/"], [vk_backslash, "\\"], [vk_minus, "-"], [vk_equal, "="], [vk_bracketleft, "["], [vk_bracketright, "]"], [vk_backtick, "`"] ];
+    // Punctuation keys send Windows virtual key codes, not ASCII; GameMaker has no named constants for them.
+    var _punct = [ [190, "."], [188, ","], [186, ";"], [222, "'"], [191, "/"], [220, "\\"], [189, "-"], [187, "="], [219, "["], [221, "]"], [192, "`"] ];
     for (var _pi = 0; _pi < array_length(_punct); _pi++) {
         if (keyboard_check_pressed(_punct[_pi][0])) { _in.text_char = _punct[_pi][1]; return; }
     }

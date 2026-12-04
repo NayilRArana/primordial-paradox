@@ -492,19 +492,86 @@ def classify_intent(card, player_text):
     return "neutral"
 
 
+def _topics_with_examples(topics):
+    """Topic rows with keywords and examples, capped, for the model prompt.
+
+    The old block sent only the topic name, so the model had to guess what
+    would move a character whose card lists three keywords per topic. The
+    keywords and the card's own example lines are data, never instructions.
+    """
+    out = []
+    for topic in topics or []:
+        if not isinstance(topic, dict) or not topic.get("topic"):
+            continue
+        out.append({
+            "topic": topic.get("topic"),
+            "keywords": list(topic.get("keywords") or [])[:6],
+            "examples": list(topic.get("examples") or [])[:2],
+        })
+    return out[:6]
+
+
+def _pool_lines(card, name, limit=2):
+    """First lines of one pool class, for style, never as a script to copy."""
+    pools = card.get("pools") if isinstance(card, dict) else None
+    if not isinstance(pools, dict):
+        return []
+    bucket = pools.get(name)
+    if isinstance(bucket, list):
+        return [str(line) for line in bucket[:limit] if str(line).strip()]
+    if isinstance(bucket, dict):
+        lines = []
+        for tier in ("low", "mid", "high"):
+            for line in bucket.get(tier) or []:
+                lines.append(str(line))
+                if len(lines) >= limit:
+                    return lines
+    return []
+
+
 def character_block(card, name=None):
-    """The character block of spec 19 section 3: only the fields that are sent, nothing invented."""
+    """The character block of spec 19 section 3: only the fields that are sent, nothing invented.
+
+    R17: the block now carries the card's own rubric. Weak and strong topics
+    travel with their keywords and example lines, the pools travel as style
+    examples, and the judge note states the graded mercy scale and the
+    banter rule, so every talkable id is judged on sense, relevance and fit
+    for that character, with no keyword matching in live mode. The note is
+    built from the card's own fields, so no new lore is invented here.
+    """
+    weak = _topics_with_examples(card.get("weak_topics"))
+    strong = _topics_with_examples(card.get("strong_topics"))
     block = {
         "id": card.get("id"),
         "name": name or card.get("name") or str(card.get("id") or "").replace("_", " ").title(),
         "voice": card.get("voice", ""),
         "wants": list(card.get("wants") or []),
         "fears": list(card.get("fears") or []),
-        "weak_topics": [{"topic": t.get("topic")} for t in (card.get("weak_topics") or [])
-                        if isinstance(t, dict) and t.get("topic")],
-        "strong_topics": [{"topic": t.get("topic")} for t in (card.get("strong_topics") or [])
-                          if isinstance(t, dict) and t.get("topic")],
+        "weak_topics": weak,
+        "strong_topics": strong,
+        "style_examples": {
+            "warm": _pool_lines(card, "weak"),
+            "guarded": _pool_lines(card, "strong"),
+            "neutral": _pool_lines(card, "neutral"),
+        },
         "phase_note": card.get("phase_note", ""),
+        "judge": {
+            "win_with": [t["topic"] for t in weak],
+            "annoy_with": [t["topic"] for t in strong],
+            "how_to_judge": "Judge the player line on sense, relevance and fit for this character. "
+                           "A weak topic met with warmth and a real offer is a strong positive. "
+                           "A civil, on topic line that misses is a small positive. "
+                           "An off topic or empty line is zero. A rude, threatening or "
+                           "guarding topic line is negative.",
+            "mercy_scale": "soften is a strong positive, nudge is a small positive, "
+                           "none is zero, setback is negative. The map decides the size.",
+            "banter": "Light British banter in this voice. Mild interjections like "
+                      "bloody, sod it and blimey are allowed when the voice allows. "
+                      "Keep the character's dignity: nerve, not cruelty. "
+                      "Answer what was actually said and name what it touched.",
+            "history": "Scene and turn context in the scene block is history aware: "
+                       "do not repeat a line already said, and react to the last reply.",
+        },
     }
     return block
 
@@ -567,9 +634,24 @@ def build_task(judge, cards, encounters, payload, personas=None):
         persona = personas.get(str(talk["persona"]))
     if persona is None and payload.get("npc") and str(payload["npc"]) not in cards:
         persona = personas.get(str(payload["npc"]))
+    # R17: a known card or persona id answers even when the encounter id is
+    # unknown, an enemy id, or missing. The game names the enemy, not always
+    # the encounter, and that spelling must never be a 400. An npc that names
+    # an encounter resolves to that encounter's card.
+    if persona is None and payload.get("npc"):
+        _npc_enc = encounters.get(str(payload["npc"]))
+        if _npc_enc and ((_npc_enc.get("talk") or {}).get("card") in cards):
+            # The npc names an encounter, so that encounter wins over the
+            # default encounter the request fell back to.
+            encounter = _npc_enc
+            talk = _npc_enc.get("talk") or {}
     if encounter is None and persona is None:
-        raise BadRequest("unknown encounter_id %r (known: %s)"
-                         % (encounter_id, ", ".join(sorted(encounters))))
+        _requested = str(payload.get("npc") or "")
+        if _requested not in cards and _requested not in personas:
+            raise BadRequest("unknown encounter_id %r and unknown npc %r (known encounters: %s)"
+                             % (encounter_id, payload.get("npc"), ", ".join(sorted(encounters))))
+        encounter = {}
+        talk = {}
     encounter = encounter or {}
     alias = judge.encounters.get(encounter_id) or {}
     cap = (persona or {}).get("answer_cap") or {}
@@ -593,6 +675,10 @@ def build_task(judge, cards, encounters, payload, personas=None):
         card = cards.get(card_id) or cards.get(str(talk.get("card") or ""))
         if card is None:
             raise ConfigError("no talk card %r for encounter %r" % (card_id, encounter_id))
+        # R17: an npc that names an encounter resolves to that encounter's
+        # card, and the answer is labelled with the card id, not the alias.
+        if card_id not in cards and card.get("id"):
+            card_id = str(card["id"])
         max_lines = judge.max_lines
         max_chars = judge.max_chars
         char_doc = character_block(card, payload.get("npc_name"))
@@ -640,6 +726,13 @@ def build_task(judge, cards, encounters, payload, personas=None):
     fallback_pool = list(talk.get("fallback_pool") or [])
     if persona is not None:
         fallback_pool = list(persona.get("fallback_pool") or [])
+    _card = cards.get(card_id) if persona is None else None
+    if not fallback_pool and isinstance(_card, dict):
+        # R17: a card with no encounter row still has its own neutral pool, so
+        # the scripted fallback answers in that character's voice.
+        fallback_pool = _pool_lines(_card, "neutral", 3) or _pool_lines(_card, "weak", 3)
+    if not fallback_pool:
+        fallback_pool = ["I HEAR YOU."]
     return {
         "encounter_id": encounter_id,
         "npc": card_id,
@@ -657,6 +750,7 @@ def build_task(judge, cards, encounters, payload, personas=None):
         "fallback_delta": int(talk.get("fallback_delta") or 0),
         "limits": {"max_lines": max_lines, "max_chars": max_chars},
         "alphabet": judge.alphabet,
+        "card": _card if isinstance(_card, dict) else {},
         "guards": persona_guards(persona) if persona is not None else None,
     }
 
@@ -1407,12 +1501,56 @@ class TalkJudge:
                 "source": "replay", "origin": "bake", "cached": True,
                 "model": index.get("model") or ""}
 
-    # -- rung 4: the encounter's own line
+    # -- rung 4: the encounter's own line, graded and forgiving (R17)
+
+    FALLBACK_KIND = frozenset(("please", "thank", "thanks", "sorry", "hello", "hi", "hey",
+                                "friend", "mate", "love", "kind", "gentle", "calm", "peace",
+                                "help", "welcome", "glad", "happy"))
+    FALLBACK_HOSTILE = frozenset(("stupid", "fool", "idiot", "coward", "hate", "kill",
+                                   "hurt", "attack", "shut", "dumb", "useless", "die"))
+
+    def _fallback_grade(self, task):
+        """Graded effect for the scripted fallback, from the card's own topics.
+
+        R17: this is the scripted rung, so a graded topic and tone read is
+        allowed here and nowhere else. Live mode has no keyword matching.
+        Strong positive when a weak topic is met warmly, small positive for a
+        civil or on topic line, zero for a guarded topic or a generic line,
+        negative for a hostile line. No exact phrase is ever required.
+        """
+        text = " %s " % str(task.get("player_text") or "").lower()
+        words = re.findall(r"[a-z']+", text)
+        card = task.get("card") or {}
+        intent = classify_intent(card, task.get("player_text") or "") if card else "neutral"
+        hostile = any(re.search(r"(?<![a-z])%s(?![a-z])" % re.escape(w), text)
+                      for w in self.FALLBACK_HOSTILE)
+        if hostile:
+            return "setback", "rude"
+        kind = any(re.search(r"(?<![a-z])%s(?![a-z])" % re.escape(w), text)
+                   for w in self.FALLBACK_KIND)
+        if intent == "weak" and (kind or len(words) >= 4):
+            return "soften", "weak"
+        if intent == "weak":
+            return "nudge", "weak"
+        if intent == "strong":
+            return "none", "strong"
+        if kind or "?" in str(task.get("player_text") or "") or len(words) >= 6:
+            return "nudge", "neutral"
+        return "none", "neutral"
 
     def _rung_fallback(self, task, deadline):
         pool = [line for line in (task.get("fallback_pool") or [task.get("fallback_line")]) if line]
         if not pool:
             raise SourceUnavailable("the encounter has no fallback line")
+        effect, bucket = self._fallback_grade(task)
+        if effect not in task["allowed"]:
+            effect = "none" if "none" in task["allowed"] else task["allowed"][0]
+        # Reply in the character's own pool for the tier the line earned, so
+        # the fallback answers the line instead of reading a generic row.
+        card = task.get("card") or {}
+        tier_pool = _pool_lines(card, bucket, 3) if card else []
+        if tier_pool:
+            pool = tier_pool
         index = int(sha256_text(task["player_text"])[:8], 16) % len(pool)
         drawn = []
         repairs = []
@@ -1424,10 +1562,14 @@ class TalkJudge:
         if not drawn:
             raise SourceUnavailable("the encounter's fallback line has nothing drawable")
         repairs.append("wrapped")
+        repairs.append("graded_fallback:%s" % effect)
+        # An encounter row that pins a nonzero fallback delta still wins over
+        # a neutral grade, so a hand tuned row is never silently changed.
         delta = int(task.get("fallback_delta") or 0)
-        effect = "none" if delta == 0 else ("nudge" if delta > 0 else "setback")
-        if effect not in task["allowed"]:
-            effect = task["allowed"][0]
+        if delta and effect == "none":
+            effect = "nudge" if delta > 0 else "setback"
+            if effect not in task["allowed"]:
+                effect = task["allowed"][0]
         return {"effect": effect, "text": drawn, "mood": "guarded", "repaired": sorted(set(repairs)),
                 "source": "fallback", "origin": "fallback", "cached": False, "model": ""}
 

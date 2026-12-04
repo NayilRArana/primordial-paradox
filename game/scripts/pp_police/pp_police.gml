@@ -248,12 +248,15 @@ function pp_police_step(_world) {
         _o.lost = _next.lost;
         _o.bob = (_o.bob + 1) mod 16;
         if (_o.state == "chase") {
-            // R2 (R12): an officer stops at the hero's feet box instead of standing inside it. Without this the
-            // chase goal (the hero's exact pixel) put the officer on the hero's sprite.
+            // R16 (2026-12-04): the officer may step onto the hero's feet box on the very step a touch
+            // starts a fight. The old revert stopped him at the box edge, so only a hero who walked into
+            // the officer ever started a fight. Now the touch check below runs on the same step and the
+            // fight starts at once, whichever side moved. The revert stays only while a fight may not
+            // start this step (grace, or a battle already requested), so nobody stands inside the sprite.
             var _cx = _o.px, _cy = _o.py;
             pp_police_move(_world, _o, _hero.px, _hero.py, _speed * _o.type.chase);
             if (pp_world_boxes_overlap(pp_world_feet_box(_hero.px, _hero.py), pp_world_feet_box(_o.px, _o.py))) {
-                _o.px = _cx; _o.py = _cy;
+                if (_grace || _world.battle_request != "") { _o.px = _cx; _o.py = _cy; }
             }
         } else if (_o.wait > 0) {
             _o.wait -= 1;

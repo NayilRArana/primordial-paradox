@@ -103,7 +103,13 @@ def test_font_clip_dot_reachable():
 
 def test_input_punctuation_mapped():
     src = gml("game/scripts/pp_input/pp_input.gml")
-    assert "vk_period" in src and "vk_comma" in src
+    # R17: the old vk_period and vk_comma names do not exist in GameMaker and
+    # crash the build, so the map uses numeric Windows codes. 190 is period,
+    # 188 is comma, 186 semicolon, 222 quote.
+    assert "vk_period" not in src and "vk_comma" not in src
+    assert '[190, "."]' in src and '[188, ","]' in src
+    assert '[186, ";"]' in src and "[222, \"'\"]" in src
+    assert "keyboard_check_pressed(_punct[_pi][0])" in src
 
 
 def test_touch_disabled_resets_held():

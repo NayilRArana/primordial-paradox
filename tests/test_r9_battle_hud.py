@@ -94,7 +94,9 @@ def test_terrified_short_is_frozen_and_frightened_short_is_afraid():
 def test_terrified_lasts_one_turn_and_frightened_lasts_99_so_neither_is_stuck():
     rows = status_by_id()
     assert rows["terrified"]["duration_turns"] == 1
-    assert rows["frightened"]["duration_turns"] == 99
+    # R16 (2026-12-04): frightened duration is 4, not 99. Fear follows heat
+    # from heat 3 up and stays short, so foes keep fighting.
+    assert rows["frightened"]["duration_turns"] == 4
 
 
 def test_answers_section_matches_the_code():

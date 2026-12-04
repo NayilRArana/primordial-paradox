@@ -1,6 +1,7 @@
-BUDGET (Nayil, 2026-12-02 evening; replaces the 120 USD cap in BRIEF.md):
-Keep going until all tasks are complete OR the Meta free credit left falls to 100 USD, whichever comes first.
-Last balance Nayil stated: 137.69 USD (about 16:40 today). Estimate spend since then from token usage, conservatively; stop adding work when the estimate reaches 32 USD.
-If Nayil writes a newer balance here, use it:  CURRENT_BALANCE_USD=
+BUDGET (Nayil, 2026-12-04): "use as much meta as possible... use it, use it, use it." Spend free Meta credit up to 125 USD estimated since 2026-12-04 early morning. Up to 5 subagents. Record estimates in NODES.md.
+Nodes: Pine, Kaggle, Gemini, OpenCode, Hermes: try, use what works, log exact errors. Change no config, read no credentials.
+HOLDS: all earlier time based holds are lifted. Rule now: never open a game window while a PrimordialParadox process exists; otherwise only through the guarded drivers (they refuse while Nayil is at the PC). NEVER WAIT IDLE for a window or for him: if a play check is refused, record NOT PLAYED, carry on with all other work, and finish.
+NO STALLING: do not repeat long waits that return nothing new more than 3 times; inspect, kill your own stuck child, or move on.
+Disk rule in BRIEF applies.
 
-COORDINATOR NOTE (21:20): git diff shows about 41000 lines changed across 63 files, which looks like LF turned into CRLF. Before any commit, restore LF endings on every file whose HEAD version is LF (this broke tests this afternoon), and check git diff --stat is sane. No tracker row is marked DONE yet: update TRACKER.md as you verify.
+URGENT: Percy battle sprite (coordinator, 14:40): the 24x32 versions in contact-r15-percy.png are NOT acceptable (mud, rejected by judges too). Percy as the boss ENEMY must use the large enemy format like morgan_navy_big (64x80 or the size the best battle sprites use), converted with the per-character palette method that worked for Morgan and the boss stance, new art via ART-JOBS from the accepted boss stance Percy: ginger beard and hair, navy uniform, white shirt, gold stripes, trident in one hand, flintlock in the other, all clearly readable. The small party sprite for recruited Percy may stay 24x32 but must be clean. Check where pp_battle_director draws him and change the draw code if needed. Show source beside in-game 4x in contact-r15-percy2.png.

@@ -11,8 +11,8 @@
 ///      and a late answer is thrown away, so a dead bridge costs a beat and not a fight (spec 16 section 12).
 ///   2. It never lets the fight stall. Three free text tries, then the fifth entry closes and the authored options
 ///      carry the fight to SPARE exactly as they did before this card (spec 16 section 2's +20 per option).
-///   3. It never depends on the network in replay mode. Replay is the default; every exchange comes from
-///      data/talk_live_tape.json and no socket is opened at all.
+///   3. It never depends on the network in replay mode. Live is the default (R17); replay stays available as an
+///      explicit mode, and every exchange that comes from data/talk_live_tape.json opens no socket at all.
 ///
 /// Where the rules live. Every number and every string the player reads is in data/talk_live.json, loaded once
 /// through pp_data_json, which is the same door every other data file comes through. A missing or unreadable file
@@ -58,7 +58,7 @@ function pp_talk_live_data() {
         port: 8791,
         talk_path: "/talk",
         hear_path: "/hear",
-        mode_default: "replay",
+        mode_default: "live",
         chars_max: 120,
         cols: 28,
         rows_shown: 2,
@@ -1161,6 +1161,9 @@ function pp_talk_live_answer(_battle, _doc, _via) {
     // Card t_bdb645a5: an answer the Meta model gave says so on the row under the reply, the same line a baked row
     // adds, so the live door and the recorded door read alike on screen. The source word is the bridge's own, so a
     // local model's answer or a hand written fallback never borrows the Meta model's name.
+    // R17: every source now says so in the player's words, LIVE, LOCAL, RECORDED or FALLBACK.
+    var _source_label = pp_talk_live_source_label_for(_answer.source);
+    if (_source_label != "") array_push(_lines, "SOURCE: " + _source_label);
     if (_answer.source == "meta") {
         var _judge = pp_talk_judge_line(_battle.live_delta);
         if (_judge != "") array_push(_lines, _judge);
@@ -1397,13 +1400,22 @@ function pp_talk_live_offline_answer(_battle, _line) {
     var _verdict = "unmoved";
     var _effect = "none";
     var _mood = "guarded";
+    // R17: the offline judge is graded and forgiving, never an exact phrase
+    // match. A weak topic met with warmth or a real sentence is a strong
+    // positive, a weak topic alone or any coherent kind sentence is a small
+    // positive, gibberish or a two word fragment is zero, and a hostile line
+    // is negative. Live mode never uses this: the model judges there.
+    var _word_count = array_length(_words);
+    var _has_question = (string_pos("?", _line) > 0);
     if (_hostile > 0) {
         _tier = "angry"; _delta = _r.delta.angry; _verdict = "angered"; _effect = "setback"; _mood = "angry";
-    } else if (_weak >= 1 && (_kind > 0 || _calm || _weak >= 2)) {
+    } else if (_weak >= 1 && (_kind > 0 || _calm || _weak >= 2 || _word_count >= 5)) {
         _tier = "warm"; _delta = _r.delta.soften; _verdict = "persuaded"; _effect = "soften"; _mood = "warm";
     } else if (_weak >= 1) {
         _tier = "nudge"; _delta = _r.delta.nudge; _verdict = "persuaded"; _effect = "nudge"; _mood = "warm";
     } else if (_kind > 0 || _calm) {
+        _tier = "nudge"; _delta = _r.delta.kind_only; _verdict = "persuaded"; _effect = "nudge"; _mood = "warm";
+    } else if (_word_count >= 5 || (_has_question && _word_count >= 3)) {
         _tier = "nudge"; _delta = _r.delta.kind_only; _verdict = "persuaded"; _effect = "nudge"; _mood = "warm";
     }
 
@@ -1690,6 +1702,40 @@ function pp_talk_live_hint_y() { return 34; }
 function pp_talk_live_grid_y() { return 10; }
 function pp_talk_live_grid_pitch() { return 20; }
 
+/// R17: the on screen source label. The bridge answer carries a source field
+/// (meta, open-weights, replay, fallback) and the box must say where the last
+/// answer came from in the player's words: LIVE, LOCAL, RECORDED or FALLBACK.
+/// An empty or unknown source draws nothing, never a wrong word.
+function pp_talk_live_source_label_for(_source) {
+    switch (string(_source)) {
+        case "meta": return "LIVE";
+        case "open-weights": return "LOCAL";
+        case "replay": return "RECORDED";
+        case "fallback": return "FALLBACK";
+        case "offline": return "FALLBACK";
+    }
+    return "";
+}
+
+function pp_talk_live_source_label(_battle) {
+    if (!is_struct(_battle) || !variable_struct_exists(_battle, "live_source")) return "";
+    return pp_talk_live_source_label_for(_battle.live_source);
+}
+
+/// Draw the source label on the prompt row, left of the tries counter.
+function pp_talk_live_draw_source(_battle) {
+    var _label = pp_talk_live_source_label(_battle);
+    if (_label == "") return;
+    var _text = _label;
+    var _d = pp_talk_live_data();
+    var _right = PP_FRAME_W - 8;
+    if (!pp_talk_live_is_persona(_battle) && !pp_talk_live_is_scene(_battle)) {
+        var _counter = string(pp_talk_live_tries_left(_battle)) + "/" + string(_d.tries_max);
+        _right = _right - pp_font_width(_counter) - 8;
+    }
+    pp_font_draw(_text, _right - pp_font_width(_text), pp_talk_live_prompt_y(), 1);
+}
+
 function pp_talk_live_draw(_battle) {
     if (!is_struct(_battle) || _battle.live_stage == "") return;
     var _d = pp_talk_live_data();
@@ -1697,6 +1743,7 @@ function pp_talk_live_draw(_battle) {
 
     // The prompt and how many tries are left, on the window's first row.
     pp_font_draw("* " + _d.prompt, _x, pp_talk_live_prompt_y(), 1);
+    pp_talk_live_draw_source(_battle);
     if (!pp_talk_live_is_persona(_battle) && !pp_talk_live_is_scene(_battle)) {
         var _counter = string(pp_talk_live_tries_left(_battle)) + "/" + string(_d.tries_max);
         var _cw = pp_font_width(_counter);

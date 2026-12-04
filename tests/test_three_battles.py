@@ -140,7 +140,9 @@ def test_three_story_fights_plus_optional_once_only_quay_side_fights_and_the_hou
     row stay in the data and the director's forced_defeat read stays as inert engine support, but no trigger and no
     scene starts any of them, which is what this pin holds. The name is kept for the history of the pin.
     """
-    live = {e for e in sim.ENCOUNTERS if sim.start_points(e)} - set(SIDE) - {"walk_soton_student"}  # calm quay pedestrian seed (2026-11-30)
+    # R16 (2026-12-04): walk_solent_student is also a start visible
+    # pedestrian seed, like walk_soton_student.
+    live = {e for e in sim.ENCOUNTERS if sim.start_points(e)} - set(SIDE) - {"walk_soton_student", "walk_solent_student"}  # calm quay pedestrian seed (2026-11-30)
     assert live == set(THREE), live
     for side in SIDE:
         rows = [t for m in sim.MAPS.values() for t in m["triggers"] if t["id"] == side]

@@ -836,6 +836,11 @@ function pp_battle_step_intro(_battle) {
 }
 
 function pp_battle_step_menu(_battle) {
+    // R15: while the boss stance wipes out, no command can be picked under it.
+    if (variable_struct_exists(_battle, "intro_wipe") && _battle.intro_wipe) {
+        if (_battle.phase_steps >= PP_INTRO_WIPE_STEPS) _battle.intro_wipe = false;
+        else return;
+    }
     // Card t_27aa179e: the command list says once per entry that it is live, with the cursor it opened on. A driver
     // outside the game (tools\capture_talk_fight.py) needs to know when a press will land on the list and not on a
     // board, a telegraph or a dodge, and a log after the run needs to say which cursor a key was read against. Once
@@ -1004,18 +1009,25 @@ function pp_battle_member_power(_battle) {
     return undefined;
 }
 
-/// MORAL 2026-11-30: enemies grow afraid as the run's kill tier rises (data\project.json kill_tiers). Tier 2 and up: the
-/// regular enemy starts Frightened (hits at 70 percent); tier 3: it is also Terrified and loses its first attack.
-/// An enemy row may list both ids in immune_to, and every boss is skipped by its route kind.
-/// R2: police never feel fear at all (every police row lists terrified in immune_to, which pp_battle_apply_effect
-/// honours, and this skips them by id as well, so fear never reaches them from any road).
+/// R16 (2026-12-04): fear follows police HEAT (pp_police_heat), not the kill tier. No fear below heat 3.
+/// From heat 3 the Frightened turns are heat minus 1 (heat 3: 2 turns, heat 4: 3, heat 5: 4), short and
+/// growing, never the old 99 turn row. Terrified (loses its first attack) only at heat 4 and up, 1 turn,
+/// so foes keep fighting. An enemy row may list both ids in immune_to, and every boss is skipped by its
+/// route kind. Police never feel fear at all (every police row lists terrified in immune_to, which
+/// pp_battle_apply_effect honours, and this skips them by id as well, so fear never reaches them).
+function pp_battle_fear_turns(_heat) {
+    if (_heat < 3) return 0;
+    return max(0, _heat - 1);
+}
 function pp_battle_apply_fear(_battle) {
     var _kind = variable_struct_exists(_battle.enemy, "route_kind") ? _battle.enemy.route_kind : "regular";
     if (_kind != "regular") return;
     if (string_pos("police_", string(_battle.enemy.id)) == 1) return;
-    var _tier = pp_kill_tier();
-    if (_tier >= 2) pp_battle_apply_effect(_battle, "enemy", "frightened");
-    if (_tier >= 3) pp_battle_apply_effect(_battle, "enemy", "terrified");
+    var _heat = pp_police_heat();
+    var _turns = pp_battle_fear_turns(_heat);
+    if (_turns <= 0) return;
+    pp_battle_apply_effect(_battle, "enemy", "frightened", _turns);
+    if (_heat >= 4) pp_battle_apply_effect(_battle, "enemy", "terrified", 1);
 }
 
 /// True while a POWER animation is still playing in the message phase (the board waits for it).
@@ -1310,6 +1322,10 @@ function pp_battle_step_message(_battle) {
             }
             return;
         }
+        // R16 (2026-12-04): the intro board (after_message "menu") never closes on its own. It waits for a
+        // fresh Z press after the full crawl, so it cannot be skipped by a held key or a press that was
+        // spent finishing the crawl (skip_line above consumes that press on its own step).
+        if (_battle.after_message == "menu" && !pp_pressed("confirm")) return;
         // MERCY v2: a talk reply stays up for 2.5 seconds, or until Z, so the enemy's words can be read.
         if (_battle.talk_reply) {
             if (!variable_struct_exists(_battle, "reply_hold")) _battle.reply_hold = 0;
@@ -1326,7 +1342,12 @@ function pp_battle_after_message(_battle) {
     _battle.messages = undefined;
     // R8: the intro stance belongs to the intro dialogue only, so it leaves
     // with that board and never shows behind a later fight message.
+    // R15: the flag clears exactly here, when the board closes, and the
+    // stance then wipes out over PP_INTRO_WIPE_STEPS on the menu phase
+    // (pp_battle_draw_field slides it, pp_battle_step_menu holds input).
+    var _was_intro_stance = variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance;
     if (variable_struct_exists(_battle, "intro_stance")) _battle.intro_stance = false;
+    if (_was_intro_stance && _battle.after_message == "menu") _battle.intro_wipe = true;
     var _after = _battle.after_message;
     _battle.after_message = "";
 
@@ -2406,7 +2427,7 @@ function pp_battle_draw_field(_battle) {
     // Reincarnation of Poseidon, in data/dialogue/all.json), the field is the stance image instead of a strip.
     // Title text and timing are untouched: the dialogue still enters on the same step from pp_battle_step_intro
     // and the message window still draws over the top of the field. Falls back to the strip when the art is absent.
-    if (((_battle.phase == PPBattlePhase.intro) || (_battle.phase == PPBattlePhase.message && variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance))
+    if (((_battle.phase == PPBattlePhase.intro) || (_battle.phase == PPBattlePhase.message && variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance) || (_battle.phase == PPBattlePhase.menu && variable_struct_exists(_battle, "intro_wipe") && _battle.intro_wipe))
         && is_struct(_battle.encounter)
         && variable_struct_exists(_battle.encounter, "intro_dialogue")
         && string(_battle.encounter.intro_dialogue) == "quay_percy_intro"
@@ -2427,6 +2448,9 @@ function pp_battle_draw_field(_battle) {
         for (var _sl = 0; _sl < 6; _sl++) draw_rectangle(8 + _sl * 40, 64 + (_sl mod 2) * 40, 24 + _sl * 40, 67 + (_sl mod 2) * 40, false);
         var _slide = 0;
         if (_battle.phase == PPBattlePhase.intro) _slide = -PP_FRAME_W + min(PP_FRAME_W, _battle.phase_steps * 16);
+        // R15: the wipe out is the entry slide in reverse, the same 16 px
+        // per step, so the stance leaves the frame it entered from the other side.
+        if (_battle.phase == PPBattlePhase.menu) _slide = min(PP_FRAME_W, _battle.phase_steps * (PP_FRAME_W div PP_INTRO_WIPE_STEPS));
         pp_art_draw("boss_stance_r3", 0, _slide + 2, pp_battle_bg_y() + 94, pp_role_colour("ink"), 1);
         pp_art_draw("boss_stance_r3", 0, _slide, pp_battle_bg_y() + 92, PP_UNTINTED, 1);
         draw_set_colour(pp_role_colour("ink"));
@@ -2812,7 +2836,8 @@ function pp_battle_draw(_battle) {
         && variable_struct_exists(_battle.encounter, "intro_dialogue")
         && string(_battle.encounter.intro_dialogue) == "quay_percy_intro"
         && ((_battle.phase == PPBattlePhase.intro)
-            || (variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance));
+            || (variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance)
+            || (_battle.phase == PPBattlePhase.menu && variable_struct_exists(_battle, "intro_wipe") && _battle.intro_wipe));
     if (!_intro_stance_on) {
         pp_battle_draw_enemy(_battle, _enemy_slot);
         pp_battle_draw_party(_battle);
@@ -2911,7 +2936,7 @@ function pp_battle_draw(_battle) {
     }
 
     // Playtest fix: whose turn it is, named in a window at the top of the field while a command is being chosen.
-    if (!is_undefined(_layout_b) && _battle.phase == PPBattlePhase.menu && is_undefined(_battle.messages)
+    if (!is_undefined(_layout_b) && _battle.phase == PPBattlePhase.menu && is_undefined(_battle.messages) && !_intro_stance_on
         && !pp_talk_live_open_now(_battle)) {
         var _who = pp_battle_active_slot(_battle);
         if (!is_undefined(_who)) pp_battle_draw_turn_banner(string(_who.name) + "'S TURN");
@@ -2930,8 +2955,20 @@ function pp_battle_draw(_battle) {
         pp_font_draw_centre("PERCY SKYE", PP_FRAME_W * 0.5, 8, 1);
         pp_font_draw_centre("Reincarnation of Poseidon", PP_FRAME_W * 0.5, 24, 1);
         pp_font_draw_centre("PRESS Z", PP_FRAME_W * 0.5, 40, 1);
+        // R15: the intro dialogue is visible on the stance screen. The
+        // message box stays suppressed (it sits at y 0 to 48 and would
+        // cut the heads), so the board types in the gap between the
+        // banner at y 0 to 55 and the stance top at y 92, on its own
+        // paper plate at y 56 to 88. Three rows at the 10 px pitch fit.
+        if (!is_undefined(_battle.messages) && _battle.phase == PPBattlePhase.message) {
+            draw_set_colour(pp_role_colour("paper"));
+            draw_rectangle(8, 56, PP_FRAME_W - 8, 88, false);
+            draw_set_colour(pp_role_colour("dim"));
+            draw_rectangle(8, 56, PP_FRAME_W - 8, 88, true);
+            pp_text_board_draw(_battle.messages, 16, 60);
+        }
     }
-    if (_battle.phase == PPBattlePhase.menu || _battle.phase == PPBattlePhase.resolve) {
+    if ((_battle.phase == PPBattlePhase.menu || _battle.phase == PPBattlePhase.resolve) && !_intro_stance_on) {
         // Card R30: while a talk is open the band draws its three options instead of the command list, and the prompt
         // takes the message window. Both shapes are spec 16 section 1: the options are the enemy's own three lines.
         // Card t_ee178652: while the live entry box is up the band is drawn empty, so the screen does not jump a
@@ -3658,6 +3695,12 @@ function pp_battle_draw_sub(_battle) {
         else if (variable_struct_exists(_item, "damage")) _stat = "DAMAGE " + string(_item.damage);
         pp_font_draw(pp_text_fit(string(_item.name), 27), 24, _y, 1);
         pp_font_draw(pp_text_fit(_stat + "  LEFT " + string(array_length(_battle.actor.items)), 27), 24, _y + 14, 1);
+        // R16 (2026-12-04): looking at an item tells the player what it does. The row's own description
+        // (data/items.json description, or description_by_tier on a tiered row) is drawn under the stats.
+        var _desc = "";
+        if (variable_struct_exists(_item, "description")) _desc = string(_item.description);
+        else if (variable_struct_exists(_item, "description_by_tier")) _desc = string(_item.description_by_tier[clamp(pp_kill_tier(), 0, array_length(_item.description_by_tier) - 1)]);
+        if (_desc != "") pp_font_draw(pp_text_fit(_desc, 27), 24, _y + 24, 1);
     }
     pp_font_draw("Z USE   X BACK", 24, _y + 34, 1);
     return true;
@@ -3678,7 +3721,14 @@ function pp_battle_draw_equip(_battle) {
     for (var i = 0; i < _cap && _top + i < _n; i++) {
         var _w = _list[_top + i];
         var _yy = _y0 + i * 9;
-        if (!is_undefined(_cur) && string(_cur.id) == string(_w.id)) pp_font_draw(pp_equip_ui_text("held_tag", "HELD"), 188, _yy, 1);
+        // R16 (2026-12-04): the selected row gets a full width highlight bar behind it, so the weapon under
+        // the cursor is unambiguous at a glance. The held tag sits right after the name, not at the far
+        // edge of the band where it reads as a second cursor.
+        if (_top + i == _battle.equip_cursor) {
+            draw_set_colour(pp_role_colour("dim"));
+            draw_rectangle(10, _yy - 1, 232, _yy + 7, false);
+        }
+        if (!is_undefined(_cur) && string(_cur.id) == string(_w.id)) pp_font_draw(pp_equip_ui_text("held_tag", "HELD"), 28 + (string_length(pp_text_fit(_w.name, 20)) + 1) * 8, _yy, 1);
         pp_font_draw(pp_text_fit(_w.name, 20), 28, _yy, 1);
         if (_top + i == _battle.equip_cursor) {
             if (!is_undefined(_lb) && pp_art_has("spr_pp_menu_cursor")) {

@@ -1,7 +1,7 @@
 """Meta subagent spawner and orchestrator driver for round 2. Plain Python, no Claude needed.
   spawn.py start <name> <brief.md> [model] [max_turns] | wait <name>... | status | drive
 """
-import json, os, subprocess, sys, threading, time
+import json, os, shutil, subprocess, sys, threading, time
 
 R2 = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(R2))
@@ -71,8 +71,8 @@ def main():
         turns = sys.argv[5] if len(sys.argv) > 5 else "120"
         if "contributor" in model:
             sys.exit("that model is not allowed")
-        if len(alive()) >= 4:
-            sys.exit("4 subagents already running; wait first")
+        if len(alive()) >= 5:
+            sys.exit("5 subagents already running; wait first")
         # Queued, not launched here: a Hermes terminal strips the model sign-in, so only the driver can start one.
         write(name, status="running", since=time.time(), queued=[brief, model, turns])
         print("started", name, model, "(the driver launches it within 15 s)")
@@ -104,11 +104,27 @@ def main():
                         print("launched", n, flush=True)
                         time.sleep(45)
                 time.sleep(10)
+        def art():
+            jobs = os.path.join(R2, "ART-JOBS.json")
+            while True:
+                if os.path.exists(jobs):
+                    taken = os.path.join(R2, "ART-JOBS-%d.json" % int(time.time()))
+                    os.replace(jobs, taken)
+                    with open(os.path.join(LOGS, "art.txt"), "a") as f:
+                        subprocess.run([sys.executable, os.path.join(R2, "art_run.py"), taken], cwd=ROOT,
+                                       stdout=f, stderr=f, creationflags=NW)
+                time.sleep(10)
         threading.Thread(target=pump, daemon=True).start()
+        threading.Thread(target=art, daemon=True).start()
         log = os.path.join(LOGS, "orchestrator.log")
         done = os.path.join(R2, "DONE.md")
         for round_no in range(1, 13):
             if os.path.exists(done):
+                break
+            # pytest scratch filled D: on 2026-12-04 (50 GB): clear it before each run.
+            shutil.rmtree(r"D:\Temp\pp-tmp\pytest-of-naran", ignore_errors=True)
+            if shutil.disk_usage("D:\\").free < 15e9:
+                print("stopped: less than 15 GB free on D:", flush=True)
                 break
             started = time.time()
             rc = chat(f"Your repository is {ROOT}; cd there first. Read {R2}\\BRIEF.md and act as the round 2 orchestrator. "

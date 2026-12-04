@@ -207,6 +207,22 @@ function pp_scene_command_start(_sc, _world) {
         case "say":
             _sc.dialogue = pp_dialogue_open(_cmd.id);
             _sc.state = "dialogue";
+            // Card R15: a say beat opens with every placed speaker and the hero facing each other, from the tiles
+            // they stand on, so the data's last face command is never the only thing standing between the pair and
+            // a sideways box. Speakers with no placed actor (a voice off screen) are skipped, and the hero is the
+            // reference every placed speaker turns to. While the box is open the dialogue state returns before any
+            // actor walk, so nobody turns again until the next command.
+            if (is_struct(_sc.dialogue) && variable_struct_exists(_sc.dialogue, "pages")) {
+                var _sp = 0;
+                while (_sp < array_length(_sc.dialogue.pages)) {
+                    var _spk = string(_sc.dialogue.pages[_sp].speaker);
+                    if (_spk != "narrator" && _spk != "zander" && _spk != "hero") {
+                        var _spk_actor = pp_scene_actor(_world, _spk);
+                        if (!is_undefined(_spk_actor)) pp_overworld_face_each_other(_world.hero, _spk_actor);
+                    }
+                    _sp += 1;
+                }
+            }
             // Card PP-CUTSCENE-REAL (t_83c3840b): a page names itself in the run log. The capture that proves the
             // intro plays with no input has to cut its stills at the beats, and a beat is a page, so the page says
             // when it opened rather than the capture guessing an offset.
@@ -463,6 +479,11 @@ function pp_scene_command_start(_sc, _world) {
                 pp_scene_advance(_sc, _world);
                 return;
             }
+            // Card R15: the exchange opens facing each other, from the tiles they stand on, for the same reason the
+            // say beat above does. The npc's authored facing is whatever the map placed it with, and the hero's is
+            // whatever his last move left, so neither is trusted here.
+            var _talk_actor = pp_scene_actor(_world, _npc);
+            if (!is_undefined(_talk_actor)) pp_overworld_face_each_other(_world.hero, _talk_actor);
             // Card t_21951674: a beat whose words are already written (the gate, the checkpoint) carries the player's
             // line on the command, and the box asks it at once. It is the same send a typed line makes: live mode puts
             // it to the local bridge and the answer comes back through pp_talk_scene_async, so the verdict drawn in the

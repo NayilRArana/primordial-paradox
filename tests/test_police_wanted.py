@@ -461,7 +461,12 @@ def test_civilians_present_after_percy_on_both_routes():
     peds = [t for t in quay["triggers"] if t.get("kind") == "marker" and t.get("marker_kind") == "pedestrian"]
     assert len(peds) == 8
     for t in peds:
-        assert t.get("condition") == "percy_resolved", t
+        # R16 (2026-12-04): the Solent student is visible from the start so
+        # Nayil can find him; every other pedestrian still waits for Percy.
+        if t.get("id") == "walk_solent_student":
+            assert t.get("condition", "") == "", t
+        else:
+            assert t.get("condition") == "percy_resolved", t
         assert "calm" not in t, t  # not calm gated any more
     assert civilians_present({"percy_spared": True}) is True   # spare route, no all_encounters_killed
     assert civilians_present({"percy_killed": True}) is True   # kill route, no all_encounters_killed

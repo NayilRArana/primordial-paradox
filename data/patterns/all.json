@@ -3341,7 +3341,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3363,7 +3363,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3385,7 +3385,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3407,7 +3407,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3429,7 +3429,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3451,7 +3451,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3473,7 +3473,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3495,7 +3495,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3517,7 +3517,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -3540,7 +3540,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -3585,7 +3585,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3607,7 +3607,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3629,7 +3629,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3651,7 +3651,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3673,7 +3673,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -3696,7 +3696,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 110,
-          "size": 16,
+          "size": 8,
           "delay": 12,
           "jitter_angle": 0,
           "wobble": {
@@ -3800,7 +3800,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 10,
           "jitter_angle": 0,
           "wobble": {
@@ -3822,7 +3822,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 10,
           "jitter_angle": 0,
           "wobble": {
@@ -3844,7 +3844,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 10,
           "jitter_angle": 0,
           "wobble": {
@@ -3866,7 +3866,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -3889,7 +3889,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 10,
           "jitter_angle": 0,
           "wobble": {
@@ -3911,7 +3911,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 10,
           "jitter_angle": 0,
           "wobble": {
@@ -3933,7 +3933,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 10,
           "jitter_angle": 0,
           "wobble": {
@@ -3955,7 +3955,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 80,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4042,7 +4042,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4064,7 +4064,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4086,7 +4086,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4108,7 +4108,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4130,7 +4130,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4152,7 +4152,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4174,7 +4174,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4196,7 +4196,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4219,7 +4219,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4241,7 +4241,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4263,7 +4263,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4589,7 +4589,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4611,7 +4611,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4633,7 +4633,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4655,7 +4655,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4677,7 +4677,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4699,7 +4699,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4721,7 +4721,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4743,7 +4743,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4765,7 +4765,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4787,7 +4787,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4809,7 +4809,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4831,7 +4831,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4853,7 +4853,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4919,7 +4919,7 @@
           "accel": 0.0,
           "curve": 1.5,
           "life": 140,
-          "size": 32,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4941,7 +4941,7 @@
           "accel": 0.0,
           "curve": -1.5,
           "life": 140,
-          "size": 32,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4963,7 +4963,7 @@
           "accel": 0.0,
           "curve": 1.5,
           "life": 140,
-          "size": 32,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -4985,7 +4985,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 32,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5008,7 +5008,7 @@
           "accel": 0.0,
           "curve": -1.5,
           "life": 140,
-          "size": 32,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5080,7 +5080,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5102,7 +5102,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5124,7 +5124,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5146,7 +5146,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 70,
-          "size": 8,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5169,7 +5169,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 32,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5191,7 +5191,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5213,7 +5213,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5235,7 +5235,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5257,7 +5257,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 16,
+          "size": 8,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5329,7 +5329,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 85,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5351,7 +5351,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 85,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5373,7 +5373,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 85,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5395,7 +5395,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 85,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5417,7 +5417,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 85,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5439,7 +5439,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 65,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5461,7 +5461,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 65,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5483,7 +5483,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 65,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5505,7 +5505,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 65,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5527,7 +5527,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 65,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5549,7 +5549,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 50,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5571,7 +5571,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 50,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5593,7 +5593,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 50,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5615,7 +5615,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 50,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -5637,7 +5637,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 50,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 0,
           "wobble": {
@@ -6209,7 +6209,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 6,
           "wobble": {
@@ -6231,7 +6231,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 6,
           "wobble": {
@@ -6253,7 +6253,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 6,
           "wobble": {
@@ -6275,7 +6275,7 @@
           "accel": 0.0,
           "curve": 0,
           "life": 140,
-          "size": 32,
+          "size": 16,
           "delay": 0,
           "jitter_angle": 6,
           "wobble": {

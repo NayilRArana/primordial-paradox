@@ -4,5 +4,5 @@
   "frame_w": 16,
   "frames": 8,
   "name": "percy_ow_r3",
-  "note": "Percy overworld sheet in the accepted battle style. 16x24 frames (R5 exception to the 16 px pin: face, beard and trident prongs cannot survive 16 px). One generated pose per direction row, walk frame is the sprite_pipe bob, left mirrors right. Bottom anchored, drawn with PP_PERCY_DY -8 so feet line up with 16 tall people."
+  "note": "Percy overworld sheet in the accepted battle style. 16x24 frames (R5 exception to the 16 px pin: face, beard and trident prongs cannot survive 16 px). Frame order matches pp_world_dir_row: down idle, down walk, up idle, up walk, right idle, right walk, left idle, left walk. Down carries the hand placed face pixels, up is the back of head and shoulders with no face pixels, right is a side profile, left mirrors right. Walk frame is the sprite_pipe bob. Every frame opaque bbox keeps at least 1 px margin inside the 16x24 frame, feet bottom anchored one row above the frame edge, drawn with PP_PERCY_DY -8 so feet line up with 16 tall people."
 }

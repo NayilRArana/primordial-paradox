@@ -188,6 +188,37 @@ function pp_world_dir_vector(_dir) {
     return { x: 0, y: 0 };
 }
 
+/// The four way facing a figure standing at (_fx, _fy) uses to look at the tile (_tx, _ty). The dominant axis wins
+/// and a tie goes horizontal, the same rule the audit in tests/test_r15_facing.py checks the shipped data with.
+/// Returns "" when the two stand on the same tile, because there is no direction to turn to.
+function pp_world_face_toward(_fx, _fy, _tx, _ty) {
+    var _dx = _tx - _fx;
+    var _dy = _ty - _fy;
+    if (_dx == 0 && _dy == 0) return "";
+    if (abs(_dx) >= abs(_dy)) return (_dx > 0) ? "right" : "left";
+    return (_dy > 0) ? "down" : "up";
+}
+
+/// Turn the hero and one other figure to face each other, for a talk that is about to start (card R15). Both facings
+/// are set from the tiles they stand on, so a talk never opens sideways whatever the map actor's authored facing was
+/// and whatever way the hero walked in. The hero's drawn direction and input signs follow his new facing, so the
+/// next free walk reads a turn from the facing he was just given. Returns false and turns nobody when they already
+/// share a tile.
+function pp_overworld_face_each_other(_hero, _actor) {
+    if (!is_struct(_hero) || !is_struct(_actor)) return false;
+    var _hero_face = pp_world_face_toward(_hero.tx, _hero.ty, _actor.tx, _actor.ty);
+    var _actor_face = pp_world_face_toward(_actor.tx, _actor.ty, _hero.tx, _hero.ty);
+    if (_hero_face == "" || _actor_face == "") return false;
+    _hero.facing = _hero_face;
+    var _hd = pp_world_dir_vector(_hero_face);
+    _hero.dir_x = _hd.x;
+    _hero.dir_y = _hd.y;
+    _hero.face_x = _hd.x;
+    _hero.face_y = _hd.y;
+    _actor.facing = _actor_face;
+    return true;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // The feet, the walls and the walk (card PP-FREE-MOVE). Everything below is in PIXELS: the walker's own position is
 // `px` / `py` at the top left of his 16x16 figure, the tile he stands on is read off his feet, and the only thing the
@@ -754,6 +785,26 @@ function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_
     pp_police_battle_finished(_world, _encounter_id, _outcome);
     // Card FLOW: the D7 result line, the killed actor gone from the room, the spared one released from the storm.
     pp_flow_battle_result(_world, _encounter_id, _outcome);
+    // R16 (2026-12-04): a killed NPC or wild marker is gone for the run, not for a respawn window. Every
+    // marker that names this encounter, and every pedestrian marker whose drawn look is this encounter,
+    // goes on a permanent clock, and a map actor with this enemy id is destroyed now.
+    if (_outcome == "kill") {
+        var _killed_enemy = pp_flow_encounter_enemy(_encounter_id);
+        if (_killed_enemy != "") {
+            pp_ledger_set_flag(global.pp_ledger, string(_killed_enemy) + "_killed", true);
+            pp_world_destroy_actor(_world, _killed_enemy);
+        }
+        var _ktrs = _world.map.triggers;
+        for (var _ki = 0; _ki < array_length(_ktrs); _ki++) {
+            if (string(_ktrs[_ki].kind) != "marker") continue;
+            var _match = (string(_ktrs[_ki].id) == string(_encounter_id));
+            if (!_match && variable_struct_exists(_ktrs[_ki], "marker_kind") && string(_ktrs[_ki].marker_kind) == "pedestrian") {
+                _match = (pp_overworld_ped_encounter(_ktrs[_ki]) == string(_encounter_id));
+            }
+            if (_match) _world.marker_off[$ string(_ktrs[_ki].x) + "_" + string(_ktrs[_ki].y)] = 999999;
+        }
+        show_debug_message("PP: killed NPC gone " + string(_encounter_id));
+    }
     // R2 (R16, R17): what a spare does on the map, by who was spared.
     if (_outcome == "spare") pp_overworld_spare_effect(_world, _encounter_id);
     // Card t_009836b9: the route follows the fight out too, so the step after the demo's first fight is the save step
@@ -856,6 +907,9 @@ function pp_overworld_side_marker_draw(_world, _tr, _name, _ox, _oy) {
     var _sw = pp_art_info(_name).frame_w;
     var _sx = _tr.x * PP_TILE - floor(_world.cam_x) + ((PP_TILE - _sw) div 2) + _ox;
     var _sy = _tr.y * PP_TILE - floor(_world.cam_y) + ((PP_TILE - _sw) div 2) + _oy;
+    // R16 (2026-12-04): the quay gull bobs in place. Markers never move their tile (no code moves a
+    // marker), so without this the gull stood frozen; the bob is draw only, the trigger tile is unchanged.
+    if (string(_tr.id) == "quay_gull") _sy += (((_world.steps div 15) mod 3) - 1) * 2;
     pp_art_draw_plain(_name, pp_art_frame_at(_name, _world.steps) mod 2, _sx, _sy);
 }
 
@@ -865,6 +919,13 @@ function pp_overworld_side_marker_draw(_world, _tr, _name, _ox, _oy) {
 /// never tied to all_encounters_killed; ending the storm stays as it is.
 function pp_overworld_marker_hidden(_tr) {
     if (variable_struct_exists(_tr, "marker_kind") && string(_tr.marker_kind) == "pedestrian") {
+        // R16 (2026-12-04): a killed pedestrian is gone for the run. The kill flag is in the save, so the
+        // NPC stays gone after a load. The old respawn clock brought them back.
+        var _enc = pp_overworld_ped_encounter(_tr);
+        if (_enc != "" && pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_enc))) return true;
+        // R16: the Solent student (look 9) stands from the start, before Percy is resolved, so he can be
+        // found on the quay without finishing the Percy fight first. Every other pedestrian waits.
+        if (pp_overworld_ped_look(_tr) == 9) return false;
         return !(pp_ledger_flag(global.pp_ledger, "percy_resolved") || pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "percy_spared"));
     }
     if (!variable_struct_exists(_tr, "calm")) return false;
@@ -921,6 +982,9 @@ function pp_overworld_ped_draw(_world, _tr, _ox, _oy) {
     if (!variable_struct_exists(_tr, "marker_kind") || string(_tr.marker_kind) != "pedestrian") return false;
     if (!pp_art_has(PP_PED_SHEET)) return false;
     if (variable_struct_exists(_world.marker_off, string(_tr.x) + "_" + string(_tr.y))) return true;
+    // R16: a killed pedestrian is not drawn, even after the respawn clock runs out.
+    var _enc = pp_overworld_ped_encounter(_tr);
+    if (_enc != "" && pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_enc))) return true;
     var _look = pp_overworld_ped_look(_tr);
     pp_art_draw(PP_PED_SHEET, _look, _tr.x * PP_TILE - floor(_world.cam_x) + _ox, _tr.y * PP_TILE - floor(_world.cam_y) + _oy, PP_UNTINTED, 1);
     return true;
@@ -1313,6 +1377,12 @@ function pp_overworld_step(_world) {
     if (_world.trigger_lock <= 0 && pp_pressed("confirm")) {
         var _talk = pp_overworld_actor_ahead(_world);
         if (!is_undefined(_talk)) {
+            // Card R15: the talk opens facing each other, not sideways. The hero is already turned toward the actor
+            // by the reach that found them, but the actor keeps its authored facing until now; turning both here,
+            // before the shop, the scene, the fight ask and the dialogue all take their turns, means every one of
+            // those outcomes opens with the pair looking at each other. While the box is open the dialogue branch
+            // above returns before the walk, so nothing turns them again until it closes.
+            pp_overworld_face_each_other(_world.hero, _talk);
             // The dealer (calm quay) opens his own shop by id; a map actor row carries shop.
             if (variable_struct_exists(_talk, "shop") && string(_talk.shop) != "") {
                 var _dshop = pp_shop_by_id(string(_talk.shop));

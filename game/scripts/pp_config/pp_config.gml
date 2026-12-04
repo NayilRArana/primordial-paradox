@@ -5,12 +5,13 @@
 
 #macro PP_DEBUG false
 
-// The live TALK path's build switch (spec 21 section 1, card t_ee178652). "replay" is the demo's mode: every answer
-// comes from data/talk_live_tape.json and the game opens no socket at all. "live" asks tools/ai_bridge.py on
-// 127.0.0.1. F6 flips it at run time, so one recording can show both ways without a rebuild, and anything else
-// spelled here is ignored and the data file's own default is used, because a typo in a macro is not a reason to
-// reach for the network.
-#macro PP_TALK_LIVE_MODE "replay"
+// The live TALK path's build switch (spec 21 section 1, card t_ee178652). "live" is the default (R17): the game
+// asks tools/ai_bridge.py on 127.0.0.1 and the bridge ladder runs meta, then a local model, then the recorded
+// answer, then the scripted fallback. "replay" stays available as an explicit mode, not the default: every answer
+// comes from data/talk_live_tape.json and the game opens no socket at all. F6 flips it at run time, so one
+// recording can show both ways without a rebuild, and anything else spelled here is ignored and the data file's
+// own default is used, because a typo in a macro is not a reason to reach for the network.
+#macro PP_TALK_LIVE_MODE "live"
 
 // Frame and time (spec 03, spec 01).
 #macro PP_FRAME_W 256
@@ -61,6 +62,9 @@
 // about two seconds of dead air. It is now 18 intro steps plus a 15 step hold, still a complete flash and slide.
 #macro PP_INTRO_FLASH_STEPS 12
 #macro PP_FRAME_SLIDE_STEPS 6
+// R15: the boss stance wipe out. 16 steps at the entry slide speed of
+// 16 px per step crosses the 256 px frame, about a quarter second.
+#macro PP_INTRO_WIPE_STEPS 16
 #macro PP_MESSAGE_STEPS 20
 #macro PP_TELEGRAPH_STEPS 12
 #macro PP_RESULT_STEPS 30

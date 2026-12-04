@@ -31,12 +31,12 @@
       "commands": [
         {
           "cmd": "face",
-          "dir": "left"
+          "dir": "down"
         },
         {
           "cmd": "face",
           "actor": "morgan",
-          "dir": "right"
+          "dir": "up"
         },
         {
           "cmd": "sfx",
@@ -88,6 +88,15 @@
         "y": 30
       },
       "commands": [
+        {
+          "cmd": "face",
+          "dir": "down"
+        },
+        {
+          "cmd": "face",
+          "actor": "morgan",
+          "dir": "up"
+        },
         {
           "cmd": "say",
           "id": "quay_morgan_after_spare"
@@ -908,7 +917,7 @@
         {
           "cmd": "face",
           "actor": "hero",
-          "dir": "up"
+          "dir": "right"
         },
         {
           "cmd": "say",
@@ -1066,6 +1075,11 @@
           "dir": "right"
         },
         {
+          "cmd": "face",
+          "actor": "hero",
+          "dir": "left"
+        },
+        {
           "cmd": "say",
           "id": "c_carpark_engine",
           "hold": 75
@@ -1132,9 +1146,24 @@
           "hold": 140
         },
         {
+          "cmd": "face",
+          "actor": "hero",
+          "dir": "left"
+        },
+        {
+          "cmd": "face",
+          "actor": "konrad",
+          "dir": "right"
+        },
+        {
           "cmd": "say",
           "id": "c_konrad_flat",
           "hold": 60
+        },
+        {
+          "cmd": "face",
+          "actor": "hero",
+          "dir": "up"
         },
         {
           "cmd": "say",
@@ -1145,6 +1174,16 @@
           "cmd": "say",
           "id": "c_zander_helps",
           "hold": 90
+        },
+        {
+          "cmd": "face",
+          "actor": "hero",
+          "dir": "left"
+        },
+        {
+          "cmd": "face",
+          "actor": "konrad",
+          "dir": "right"
         },
         {
           "cmd": "say",
@@ -1231,6 +1270,11 @@
           "cmd": "face",
           "actor": "konrad",
           "dir": "right"
+        },
+        {
+          "cmd": "face",
+          "actor": "hero",
+          "dir": "left"
         },
         {
           "cmd": "say",

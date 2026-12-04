@@ -232,7 +232,7 @@
       "id": "frightened",
       "name": "Frightened",
       "description": "The enemy has heard what you do. It cowers and hits at 70 percent.",
-      "duration_turns": 99,
+      "duration_turns": 4,
       "stacking": "refresh",
       "tick_effect": "none",
       "tick_amount": 0,

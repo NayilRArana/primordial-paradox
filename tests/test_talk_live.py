@@ -489,7 +489,9 @@ def test_the_gml_refuses_a_host_that_is_not_loopback():
 def test_replay_is_the_default_and_the_live_branch_is_a_switch():
     source = read(GML)
     config = read(CONFIG_GML)
-    assert '#macro PP_TALK_LIVE_MODE "replay"' in config, "the shipped build starts in replay"
+    # R17 (2026-12-04, Nayil order): live is the default. Replay stays
+    # available as an explicit mode via the macro or F6.
+    assert '#macro PP_TALK_LIVE_MODE "live"' in config, "the shipped build starts in live"
     assert "if (pp_talk_live_is_live()) {" in source, "the send is behind the mode test"
     assert "pp_talk_live_send_talk(_battle);" in source
     assert "pp_data_json(\"talk_live_tape.json\")" in source, "replay reads the tape, not the network"
