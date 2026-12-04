@@ -199,7 +199,7 @@ def test_enemy_hp_drops_and_shows_at_once():
     assert 'pp_battle_hud_refresh(_battle, "enemy damage")' in hurt and "popup_enemy = true" in hurt
     draw = body("pp_battle_draw")
     # the plate is drawn in every phase but the dodge, before the message window, and the window no longer covers it
-    assert "_battle.phase != PPBattlePhase.dodge) {" in draw and "pp_battle_draw_plate_b(_battle, _layout_b)" in draw
+    assert "_battle.phase != PPBattlePhase.dodge && !_intro_stance_on) {" in draw and "pp_battle_draw_plate_b(_battle, _layout_b)" in draw
     layout = load("data", "ui_layouts.json")["battle_b"]
     plate, msg = layout["plate"], layout["message"]
     assert plate["y"] >= msg["y"] + msg["h"] * 8, "the message window would cover the enemy plate"

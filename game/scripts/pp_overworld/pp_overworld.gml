@@ -115,7 +115,10 @@ function pp_overworld_actors_refresh(_world) {
         var _key = string(_a.id);
         var _live = pp_overworld_actor_new(_a);
         var _has = variable_struct_exists(_world.actors, _key);
-        if (is_undefined(_live) && _has && variable_struct_exists(_a, "calm_hide") && _a.calm_hide) variable_struct_remove(_world.actors, _key);
+        // R8: any actor the placement rule now refuses (gone, calm, condition or recruited) leaves the live map, not
+        // only a calm_hide one. That is what takes Morgan off the bridge in the same session he is resolved, so the
+        // bridge he stood on is walkable without a map reload, and it is what lets a condition actor appear.
+        if (is_undefined(_live) && _has) variable_struct_remove(_world.actors, _key);
         if (!is_undefined(_live) && !_has) _world.actors[$ _key] = _live;
     }
 }
@@ -126,9 +129,12 @@ function pp_calm_world_sync(_world) {
     if (is_undefined(_world)) return;
     pp_calm_evaluate();
     var _calm = pp_world_calm();
+    // R8: refresh every sync (every 15 steps), not only on a calm change. A condition or gone flag set by a fight
+    // mid session (Morgan resolved, so the dealer appears and Morgan leaves the bridge) is a placement change too,
+    // and waiting for a map reload left both in the old state.
+    pp_overworld_actors_refresh(_world);
     if (_calm != _world.calm_state) {
         _world.calm_state = _calm;
-        pp_overworld_actors_refresh(_world);
     }
     if (_calm && !pp_ledger_flag(global.pp_ledger, "calm_announced")
         && !pp_scene_running(_world.scene) && is_undefined(_world.dialogue) && is_undefined(_world.shop)) {
@@ -212,6 +218,31 @@ function pp_world_feet_box(_px, _py) {
     return { x1: _x1, y1: _y1, x2: _x1 + PP_HERO_FEET_W - 1, y2: _y1 + PP_HERO_FEET_H - 1 };
 }
 
+/// True when a trigger is not there right now, by the same gates the draw and the fire use: a pedestrian marker
+/// before Percy is resolved (R12: this was the invisible wall in front of the blue house at the top left of the
+/// quay, where Morgan used to stand; the pedestrian at 10,9 was hidden but still solid), a calm gated trigger on
+/// the wrong side of calm, a condition flag that is not set (or is set, for a leading !), or a once trigger that
+/// already fired. A hidden trigger must never block the walker, because nothing visible stands at its tile.
+function pp_overworld_trigger_hidden(_world, _tr) {
+    if (is_undefined(_tr)) return true;
+    if (string(_tr.kind) == "marker" && pp_overworld_marker_hidden(_tr)) return true;
+    if (variable_struct_exists(_tr, "once") && _tr.once && pp_overworld_trigger_seen(_world, _tr)) return true;
+    if (variable_struct_exists(_tr, "calm")) {
+        if (string(_tr.calm) == "only" && !pp_world_calm()) return true;
+        if (string(_tr.calm) == "off" && pp_world_calm()) return true;
+    }
+    if (variable_struct_exists(_tr, "condition") && string(_tr.condition) != "") {
+        var _cond = string(_tr.condition);
+        var _want = true;
+        if (string_char_at(_cond, 1) == "!") {
+            _want = false;
+            _cond = string_delete(_cond, 1, 1);
+        }
+        if (pp_ledger_flag(global.pp_ledger, _cond) != _want) return true;
+    }
+    return false;
+}
+
 /// True when the feet box would overlap a blocked tile or an actor if the figure stood at this position. The map is
 /// asked per TILE (pp_map_walkable), which is the same collision grid every rail and every data checker already reads.
 /// R2 (R11, R12): a tile that fires on confirm (a door, a sign, a shop, a scene) is also solid, so the hero stops in
@@ -230,7 +261,7 @@ function pp_world_blocked(_world, _px, _py) {
             if (!pp_map_walkable(_world.map, _tx, _ty)) return true;
             if (!is_undefined(pp_overworld_actor_at(_world, _tx, _ty))) return true;
             var _tr = pp_map_trigger_at(_world.map, _tx, _ty);
-            if (!is_undefined(_tr)) {
+            if (!is_undefined(_tr) && !pp_overworld_trigger_hidden(_world, _tr)) {
                 if (string(_tr.kind) == "marker") {
                     if (variable_struct_exists(_tr, "marker_kind") && string(_tr.marker_kind) == "pedestrian") {
                         var _mkey = string(_tx) + "_" + string(_ty);
@@ -2116,8 +2147,19 @@ function pp_overworld_actor_new(_a) {
     if (pp_party_actor_recruited(string(_a.id))) return undefined;
     if (variable_struct_exists(_a, "gone_flag") && string(_a.gone_flag) != ""
         && pp_ledger_flag(global.pp_ledger, string(_a.gone_flag))) return undefined;
-    // Calm quay (2026-11-30): the navy of the storm is not placed once calm; the dealer exists only when calm and only
-    // while data\project.json substances_enabled is true.
+    // R8: an actor may name a condition flag (the dealer, after Morgan). A leading ! inverts it, the same rule a
+    // trigger condition uses in pp_overworld_fire, so one field carries both ways.
+    if (variable_struct_exists(_a, "condition") && string(_a.condition) != "") {
+        var _cond = string(_a.condition);
+        var _want = true;
+        if (string_char_at(_cond, 1) == "!") {
+            _want = false;
+            _cond = string_delete(_cond, 1, 1);
+        }
+        if (pp_ledger_flag(global.pp_ledger, _cond) != _want) return undefined;
+    }
+    // Calm quay (2026-11-30): the navy of the storm is not placed once calm; the dealer is placed by his condition
+    // flag (R8: morgan_resolved) and only while data\project.json substances_enabled is true.
     if (variable_struct_exists(_a, "calm_hide") && _a.calm_hide && pp_world_calm()) return undefined;
     if (variable_struct_exists(_a, "calm_only") && _a.calm_only && !pp_world_calm()) return undefined;
     if (string(_a.kind) == "dealer" && !pp_substances_enabled()) return undefined;

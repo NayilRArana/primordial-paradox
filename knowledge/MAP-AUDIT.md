@@ -21,18 +21,6 @@ Each room gets a walkability grid from its collision layer, then six checks:
 The score ranks rooms by total problem weight; a higher number is more janky. The overlay marks reachable, blocked,
 unreachable, snag and dead end tiles.
 
-## S3 HURRICANE: Town Quay, the storm block (southampton_town_quay_storm) - score 1561
-
-Overlay: output\map_audit\southampton_town_quay_storm.png
-
-- Unreachable walkable tiles: 230 (230 floor).
-- Pinch tiles (single tile gaps and one cell corridors): 77.
-- Dead ends with no reward: 38.
-- Snag corners: 4.
-- one_way_door: target 'quay_dock_office' has no door back to 'southampton_town_quay_storm' (tile [18, 25], target quay_dock_office).
-- one_way_door: target 'ship_small' has no door back to 'southampton_town_quay_storm' (tile [17, 38], target ship_small).
-- Longest walk without a point of interest: 51 tiles (threshold 8).
-
 ## The drive, London to Southampton: the M3 corridor (drive_m4_corridor) - score 369
 
 Overlay: output\map_audit\drive_m4_corridor.png
@@ -40,6 +28,14 @@ Overlay: output\map_audit\drive_m4_corridor.png
 - Pinch tiles (single tile gaps and one cell corridors): 16.
 - one_way_door: target 'southampton_town_quay' has no door back to 'drive_m4_corridor' (tile [0, 8], target southampton_town_quay).
 - Longest walk without a point of interest: 168 tiles (threshold 8).
+
+## Town Quay Offices, the dock office (quay_dock_office) - score 88
+
+Overlay: output\map_audit\quay_dock_office.png
+
+- Pinch tiles (single tile gaps and one cell corridors): 21.
+- one_way_door: target 'southampton_town_quay' has no door back to 'quay_dock_office' (tile [6, 14], target southampton_town_quay).
+- Longest walk without a point of interest: 20 tiles (threshold 8).
 
 ## Navy Ship, Lower Deck (ship_sample) - score 86
 
@@ -49,44 +45,55 @@ Overlay: output\map_audit\ship_sample.png
 - Dead ends with no reward: 5.
 - Longest walk without a point of interest: 13 tiles (threshold 8).
 
-## Town Quay Offices, the dock office (quay_dock_office) - score 84
+## B1 CAR PARK: Montefiore Halls reception forecourt (halls_car_park) - score 78
 
-Overlay: output\map_audit\quay_dock_office.png
+Overlay: output\map_audit\halls_car_park.png
 
-- Pinch tiles (single tile gaps and one cell corridors): 20.
-- Longest walk without a point of interest: 20 tiles (threshold 8).
+- Pinch tiles (single tile gaps and one cell corridors): 26.
 
-## Southampton, Town Quay, arrival (southampton_town_quay) - score 52
+## S1 APPROACH: Montefiore Halls, Wessex Lane (wessex_lane_montefiore_court) - score 73
+
+Overlay: output\map_audit\wessex_lane_montefiore_court.png
+
+- Pinch tiles (single tile gaps and one cell corridors): 7.
+- Dead ends with no reward: 2.
+- Snag corners: 2.
+- Longest walk without a point of interest: 28 tiles (threshold 8).
+
+## Small Ship, the deck and the three room corridor (ship_small) - score 68
+
+Overlay: output\map_audit\ship_small.png
+
+- Pinch tiles (single tile gaps and one cell corridors): 13.
+- Dead ends with no reward: 3.
+- Snag corners: 2.
+- one_way_door: target 'southampton_town_quay' has no door back to 'ship_small' (tile [1, 7], target southampton_town_quay).
+- Longest walk without a point of interest: 15 tiles (threshold 8).
+
+## S2 HIGH STREET: Southampton, rain getting serious (southampton_high_street) - score 50
+
+Overlay: output\map_audit\southampton_high_street.png
+
+- Longest walk without a point of interest: 33 tiles (threshold 8).
+
+## Southampton, Town Quay, arrival (southampton_town_quay) - score 44
 
 Overlay: output\map_audit\southampton_town_quay.png
 
 - Pinch tiles (single tile gaps and one cell corridors): 12.
-- Longest walk without a point of interest: 16 tiles (threshold 8).
+- Longest walk without a point of interest: 12 tiles (threshold 8).
 
-## Small Ship, the deck and the three room corridor (ship_small) - score 48
-
-Overlay: output\map_audit\ship_small.png
-
-- Pinch tiles (single tile gaps and one cell corridors): 10.
-- Dead ends with no reward: 2.
-- Longest walk without a point of interest: 15 tiles (threshold 8).
-
-## S1 MOVE-IN: Wessex Lane Halls, Montefiore (wessex_lane_montefiore) - score 30
+## S1 MOVE-IN: Wessex Lane Halls, Montefiore (wessex_lane_montefiore) - score 36
 
 Overlay: output\map_audit\wessex_lane_montefiore.png
 
 - Pinch tiles (single tile gaps and one cell corridors): 10.
+- Longest walk without a point of interest: 11 tiles (threshold 8).
 
-## Small Ship, Cabin (ship_cabin) - score 26
+## Small Ship, Percy's Office (ship_cabin) - score 26
 
 Overlay: output\map_audit\ship_cabin.png
 
 - Pinch tiles (single tile gaps and one cell corridors): 2.
 - Longest walk without a point of interest: 18 tiles (threshold 8).
-
-## S2 HIGH STREET: Southampton, rain getting serious (southampton_high_street) - score 0
-
-Overlay: output\map_audit\southampton_high_street.png
-
-- No findings.
 

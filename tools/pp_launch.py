@@ -242,7 +242,15 @@ def start_game(exe, win, log=None, log_path=None, policy=None, extra=None, base=
                                env=environment, creationflags=flags)
     run = Run(process, log_path=log_path, label=label, say=say)
     if wait_mute:
-        run.mute_evidence(mute_timeout_s)
+        if policy is not None and policy.sound:
+            # Visible sound run (brief-r9-driver, Nayil 2026-12-03): PP_MUTE is cleared, so the game
+            # must NOT write the muted line. Requiring it here would burn the timeout and print a
+            # false FAIL on every sound proof. Say the sound rule instead and let the caller count
+            # the game's own PP audio lines as the evidence.
+            say("PP: sound on for %s, PP_MUTE cleared in the child environment, so no PP: muted line "
+                "is expected; audio evidence is the game's own PP audio lines" % label)
+        else:
+            run.mute_evidence(mute_timeout_s)
     return run
 
 

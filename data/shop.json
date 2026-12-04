@@ -205,7 +205,7 @@
         }
       ],
       "not_sold": [],
-      "not_sold_note": "Calm map only: the Bloke By The Bins stands on the quay after all_encounters_killed and only while project.json substances_enabled is true.",
+      "not_sold_note": "The Bloke By The Bins stands on the quay at 41,18 after Morgan is resolved and only while project.json substances_enabled is true.",
       "sell_rate_percent": 50
     }
   ],

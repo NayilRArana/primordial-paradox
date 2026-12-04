@@ -435,7 +435,7 @@
       "x": 128,
       "y": 56,
       "w": 15,
-      "h": 4,
+      "h": 7,
       "name_y": 60,
       "hp_y": 69,
       "mercy_y": 77,
@@ -446,9 +446,9 @@
     },
     "panel": {
       "x": 0,
-      "y": 112,
+      "y": 136,
       "w": 32,
-      "h": 7,
+      "h": 4,
       "party_x": 12,
       "party_step": 56,
       "party_y": 120,
@@ -456,12 +456,12 @@
       "name_dx": 12,
       "rule_x": 172,
       "stat_x": 180,
-      "hp_y": 122,
-      "hp_bar_y": 131,
-      "will_y": 139,
-      "will_bar_y": 148,
+      "hp_y": 138,
+      "hp_bar_y": 147,
+      "will_y": 154,
+      "will_bar_y": 163,
       "bar_w": 60,
-      "bar_h": 6
+      "bar_h": 4
     },
     "message": {
       "x": 0,

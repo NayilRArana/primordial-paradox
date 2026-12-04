@@ -123,7 +123,8 @@
           "kind": "save",
           "id": "deck_save",
           "once": false,
-          "condition": ""
+          "condition": "",
+          "touch": true
         },
         {
           "x": 4,
@@ -139,7 +140,8 @@
           "kind": "flag",
           "id": "ship_deck_seen",
           "once": true,
-          "condition": ""
+          "condition": "",
+          "touch": true
         },
         {
           "x": 3,
@@ -672,7 +674,8 @@
           "kind": "save",
           "id": "quay_rest_pier",
           "once": false,
-          "condition": ""
+          "condition": "",
+          "touch": true
         },
         {
           "x": 5,
@@ -680,7 +683,8 @@
           "kind": "save",
           "id": "quay_rest_tower",
           "once": false,
-          "condition": ""
+          "condition": "",
+          "touch": true
         },
         {
           "x": 24,
@@ -836,7 +840,7 @@
           "dialogue": "quay_morgan_thanks",
           "scene": "quay_morgan_encounter",
           "done_flag": "morgan_spared",
-          "gone_flag": "morgan_killed",
+          "gone_flag": "morgan_resolved",
           "calm_hide": true
         },
         {
@@ -882,7 +886,7 @@
           "facing": "left",
           "kind": "dealer",
           "dialogue": "quay_bloke_idle",
-          "calm_only": true,
+          "condition": "morgan_resolved",
           "shop": "bloke_by_the_bins"
         }
       ],

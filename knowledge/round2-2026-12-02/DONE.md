@@ -1,12 +1,13 @@
-# Round 2 DONE, round 7 run, 2026-12-03
+Round 12 and Round 13 closed 2026-12-04.
 
-Every row in TRACKER.md is DONE or DONE* with a recorded caveat. No row is TODO or PARTIAL.
-
-- R14 DONE: boss stance Percy ginger and Zander pale blond fixed, vision PASS on contact-r7.png.
-- R23 DONE: Morgan pirate tricorn outlined (#BCBCBC) so it reads on the real battle backgrounds, vision PASS on contact-r7.png.
-- R07, R27 DONE*: face and palette caveats recorded in TRACKER.md.
-- R28 DONE*: CI not run until Nayil pushes. External blocker, recorded.
-
-Close evidence: FINAL-REPORT-R7.md, contact-r7.png, pine-r7b.log (Pine r2-r7-final2 exit 0, 3074 passed 0 failed), build-r7.log (BUILD PASS, installed into output/PrimordialParadox), tests/test_r7_art.py.
-
-Nayil must do: push the local commit, then read CI.
+Round 12 orders (invisible wall before the top left blue house, Zander
+Castlevania sprite fit): DONE in game and in tests. Round 13 orders (do
+Round 12 completely, commit into this repo too, verify guarded in game):
+DONE. Verify: VERIFY-R13.md, 10 items, 9 PASS, item 8 PARTIAL (music and
+hit cues proven in the log; kirin sounds NOT PLAYED, no kirin fought).
+Gates: full suite 3349 passed with 3 re-verified baselines, Pine
+r2-r13-final 3120 passed 0 failed, audits pass, BUILD PASS installed to
+output/PrimordialParadox. No row TODO or PARTIAL without a recorded
+external blocker. Push and CI are Nayil's; local commit only, no push.
+Evidence: FINAL-REPORT-R12.md, VERIFY-R13.md, r13-wall frames,
+r13-battle frames, pine-r13.log, build-r13.log, build/play-r13-verify.log.

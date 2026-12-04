@@ -445,7 +445,7 @@ def test_pedestrian_kill_adds_heat_but_spare_does_not():
 def test_dealer_is_a_shop_actor_not_an_encounter():
     q = MAPS["southampton_town_quay"]
     dealers = [a for a in q["actors"] if a.get("kind") == "dealer"]
-    assert dealers and all(a.get("shop") and a.get("calm_only") for a in dealers)
+    assert dealers and all(a.get("shop") and a.get("condition") == "morgan_resolved" for a in dealers)
     for a in dealers:
         assert a["id"] not in ENCS and "encounter" not in a
     trig_ids = {t["id"] for m in MAPS.values() for t in m.get("triggers", []) if t.get("kind") in ("battle", "marker")}

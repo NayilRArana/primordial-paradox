@@ -105,11 +105,17 @@ def test_percy_has_a_variant_for_every_tier_and_keeps_the_shape():
             src = DIALOGUE[base]
             assert row.get("speaker") == src.get("speaker")
             assert row.get("portrait") == src.get("portrait")
-            assert len(lines_of(row)) == len(lines_of(src)) if "lines" in src else len(lines_of(row)) == 3
+            # R8: the Percy intro variants now open with the same title page
+            # as the base row, so every variant matches the base shape.
+            if "pages" in src:
+                assert len(lines_of(row)) == len(lines_of(src))
+                assert len(row["pages"]) == len(src["pages"])
+            else:
+                assert len(lines_of(row)) == len(lines_of(src)) if "lines" in src else len(lines_of(row)) == 3
             for ln in lines_of(row):
                 assert len(ln) <= 28, (row["id"], ln)
                 assert ln.startswith("* "), (row["id"], ln)
-            if "pages" in src:
+            if "pages" in src and base != "quay_percy_intro":
                 assert len(row["pages"]) == 1
 
 

@@ -1,0 +1,84 @@
+== ship_small 20x15
+  confirm-solid trigger (1,7) kind=map id=southampton_town_quay tile='H' art=hatch col=0
+  confirm-solid trigger (2,13) kind=map id=ship_sample tile='H' art=hatch col=0
+  confirm-solid trigger (3,6) kind=scene id=ship_log tile='D' art=door col=0
+  confirm-solid trigger (4,7) kind=battle id=tutorial_sailors tile='.' art=floor col=0
+  confirm-solid trigger (18,7) kind=map id=ship_cabin tile='D' art=door col=2
+  actor navy_sailor at (11,7) tile=',' art=floor col=0
+  actor save_star_deck at (16,3) tile=':' art=floor col=0
+== ship_cabin 16x15
+  confirm-solid trigger (1,7) kind=map id=ship_small tile='d' art=door col=0
+  confirm-solid trigger (7,2) kind=scene id=percy_rematch tile='^' art=floor col=0
+  confirm-solid trigger (7,3) kind=scene id=percy_lore_stop tile='r' art=floor col=0
+== southampton_town_quay 48x45
+ WALKABLE+WALL/PROP/WATER-ART (ghost): [(39, 26, 'U', 'prop'), (40, 26, 'J', 'prop'), (41, 26, 'J', 'prop'), (42, 26, 'J', 'prop')] count 4
+  confirm-solid trigger (3,28) kind=say id=say_door_playhouse tile='D' art=door col=0
+  confirm-solid trigger (4,7) kind=say id=say_door_oceana tile='D' art=door col=0
+  confirm-solid trigger (4,14) kind=say id=say_door_dancing_man tile='D' art=door col=0
+  confirm-solid trigger (8,18) kind=marker id=walk_soton_student tile=':' art=floor col=0
+  confirm-solid trigger (9,7) kind=say id=say_door_register tile='D' art=door col=0
+  confirm-solid trigger (10,9) kind=marker id=walk_soton_student tile=',' art=floor col=0
+  confirm-solid trigger (10,29) kind=marker id=walk_soton_student tile=':' art=floor col=0
+  confirm-solid trigger (13,14) kind=say id=say_door_telephone tile='D' art=door col=0
+  confirm-solid trigger (14,20) kind=marker id=walk_soton_student tile=';' art=floor col=0
+  confirm-solid trigger (15,7) kind=say id=say_door_kuti tile='D' art=door col=0
+  confirm-solid trigger (20,17) kind=marker id=walk_soton_student tile=':' art=floor col=0
+  confirm-solid trigger (22,16) kind=say id=say_door_red_funnel tile='D' art=door col=0
+  confirm-solid trigger (22,33) kind=marker id=quay_rats tile='j' art=floor col=0
+  confirm-solid trigger (23,16) kind=say id=say_door_red_funnel tile='D' art=door col=0
+  confirm-solid trigger (23,33) kind=marker id=quay_rats tile='j' art=floor col=0
+  confirm-solid trigger (24,9) kind=marker id=quay_gull tile=',' art=floor col=0
+  confirm-solid trigger (24,16) kind=say id=say_door_red_funnel tile='D' art=door col=0
+  confirm-solid trigger (24,21) kind=marker id=quay_knot tile=':' art=floor col=0
+  confirm-solid trigger (24,33) kind=marker id=quay_rats tile='j' art=floor col=0
+  confirm-solid trigger (25,30) kind=marker id=quay_officer tile=':' art=floor col=0
+  confirm-solid trigger (27,31) kind=marker id=quay_wave tile='=' art=floor col=0
+  confirm-solid trigger (29,7) kind=say id=say_door_register tile='D' art=door col=0
+  confirm-solid trigger (30,20) kind=marker id=walk_soton_student tile=',' art=floor col=0
+  confirm-solid trigger (30,25) kind=say id=say_door_register tile='D' art=door col=0
+  confirm-solid trigger (34,14) kind=say id=say_door_dancing_man tile='D' art=door col=0
+  confirm-solid trigger (34,18) kind=marker id=walk_soton_student tile=';' art=floor col=0
+  confirm-solid trigger (36,9) kind=marker id=walk_soton_student tile=':' art=floor col=0
+  confirm-solid trigger (37,7) kind=say id=say_door_oceana tile='D' art=door col=0
+  confirm-solid trigger (37,25) kind=say id=say_door_playhouse tile='D' art=door col=0
+  confirm-solid trigger (38,25) kind=say id=say_door_playhouse tile='D' art=door col=0
+  confirm-solid trigger (41,14) kind=say id=say_door_kuti tile='D' art=door col=0
+  confirm-solid trigger (42,7) kind=say id=say_door_oceana tile='D' art=door col=0
+  actor save_star_bridge at (21,29) tile=',' art=floor col=0
+  actor morgan at (23,31) tile='j' art=floor col=0
+  actor percy at (23,37) tile='j' art=floor col=0
+  actor save_star_quay at (26,5) tile='.' art=floor col=0
+  actor shopkeeper at (27,9) tile=':' art=floor col=0
+  actor bloke_bins at (41,18) tile=',' art=floor col=0
+  ped marker (8,18) id=walk_soton_student cond=percy_resolved tile=':' art=floor col=0
+  ped marker (10,9) id=walk_soton_student cond=percy_resolved tile=',' art=floor col=0
+  ped marker (10,29) id=walk_soton_student cond=percy_resolved tile=':' art=floor col=0
+  ped marker (14,20) id=walk_soton_student cond=percy_resolved tile=';' art=floor col=0
+  ped marker (20,17) id=walk_soton_student cond=percy_resolved tile=':' art=floor col=0
+  ped marker (30,20) id=walk_soton_student cond=percy_resolved tile=',' art=floor col=0
+  ped marker (34,18) id=walk_soton_student cond=percy_resolved tile=';' art=floor col=0
+  ped marker (36,9) id=walk_soton_student cond=percy_resolved tile=':' art=floor col=0
+== quay_dock_office 20x15
+  confirm-solid trigger (6,12) kind=scene id=quay_dock_office_play tile='.' art=floor col=0
+  confirm-solid trigger (6,14) kind=map id=southampton_town_quay tile='D' art=door col=0
+  confirm-solid trigger (7,10) kind=marker id=office_slime tile='.' art=floor col=0
+  actor nye at (8,7) tile='.' art=floor col=0
+  actor dylan at (11,7) tile='.' art=floor col=0
+== drive_m4_corridor 160x24
+  confirm-solid trigger (0,8) kind=map id=southampton_town_quay tile='c' art=road_lane_dash col=0
+== wessex_lane_montefiore 16x15
+  confirm-solid trigger (6,13) kind=persona id=konrad tile='[' art=halls_floor col=0
+  confirm-solid trigger (7,12) kind=scene id=s1_room_play tile='!' art=halls_floor col=0
+  confirm-solid trigger (8,9) kind=map id=wessex_lane_montefiore_court tile='Q' art=halls_floor col=0
+== southampton_high_street 16x30
+  confirm-solid trigger (6,1) kind=persona id=urien tile='6' art=street_road col=0
+== wessex_lane_montefiore_court 32x24
+  confirm-solid trigger (5,5) kind=map id=wessex_lane_montefiore tile='j' art=door col=0
+  confirm-solid trigger (15,10) kind=scene id=s1_courtyard_play tile='n' art=floor col=0
+== halls_car_park 32x24
+== ship_sample 24x18
+  confirm-solid trigger (2,12) kind=save id=lower_deck_save tile='.' art=floor col=0
+  confirm-solid trigger (3,11) kind=map id=ship_small tile='H' art=hatch col=0
+  confirm-solid trigger (21,9) kind=flag id=ship_door_open tile='G' art=grate col=0
+  actor sailor_watch at (9,9) tile='.' art=floor col=0
+  actor sailor_galley at (20,13) tile='.' art=floor col=0

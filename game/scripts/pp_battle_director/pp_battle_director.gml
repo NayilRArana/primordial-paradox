@@ -827,6 +827,9 @@ function pp_battle_step_intro(_battle) {
     }
     if (_battle.phase_steps == PP_INTRO_FLASH_STEPS + PP_FRAME_SLIDE_STEPS) {
         var _intro = pp_battle_dialogue(pp_morality_dialogue_id(_battle.encounter.intro_dialogue));
+        // R8: boss intro stance stays behind the intro dialogue. It used to show
+        // for the 18 intro steps only (0.3 seconds), so nobody could read it.
+        if (is_array(_intro)) _battle.intro_stance = true;
         if (is_array(_intro)) pp_battle_say(_battle, _intro, "menu");
         else pp_battle_phase_set(_battle, PPBattlePhase.menu);
     }
@@ -1321,6 +1324,9 @@ function pp_battle_step_message(_battle) {
 function pp_battle_after_message(_battle) {
     pp_battle_strike_end(_battle);
     _battle.messages = undefined;
+    // R8: the intro stance belongs to the intro dialogue only, so it leaves
+    // with that board and never shows behind a later fight message.
+    if (variable_struct_exists(_battle, "intro_stance")) _battle.intro_stance = false;
     var _after = _battle.after_message;
     _battle.after_message = "";
 
@@ -2400,21 +2406,50 @@ function pp_battle_draw_field(_battle) {
     // Reincarnation of Poseidon, in data/dialogue/all.json), the field is the stance image instead of a strip.
     // Title text and timing are untouched: the dialogue still enters on the same step from pp_battle_step_intro
     // and the message window still draws over the top of the field. Falls back to the strip when the art is absent.
-    if (_battle.phase == PPBattlePhase.intro && is_struct(_battle.encounter)
+    if (((_battle.phase == PPBattlePhase.intro) || (_battle.phase == PPBattlePhase.message && variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance))
+        && is_struct(_battle.encounter)
         && variable_struct_exists(_battle.encounter, "intro_dialogue")
         && string(_battle.encounter.intro_dialogue) == "quay_percy_intro"
         && pp_art_has("boss_stance_r3")) {
-        pp_art_draw("boss_stance_r3", 0, pp_battle_bg_x(), pp_battle_bg_y(), PP_UNTINTED, 1);
+        // R10 boss v3: light paper backdrop over the WHOLE frame (not just to
+        // PP_MENU_TOP) so dark trousers read, an ink drop shadow offset 2 px
+        // behind the stance, stance at y 88 to 200, ink ground band from 200
+        // to the frame bottom with a paper top edge. The old frame had legs
+        // over a black triangle and an empty teal bottom third.
+        draw_set_colour(pp_role_colour("paper"));
+        draw_rectangle(0, 0, PP_FRAME_W, PP_FRAME_H, false);
+        draw_set_colour(pp_role_colour("dim"));
+        draw_triangle(0, 56, PP_FRAME_W, 56, PP_FRAME_W, 120, false);
+        draw_set_colour(pp_role_colour("ink"));
+        for (var _sl = 0; _sl < 6; _sl++) draw_rectangle(8 + _sl * 40, 64 + (_sl mod 2) * 40, 24 + _sl * 40, 67 + (_sl mod 2) * 40, false);
+        var _slide = 0;
+        if (_battle.phase == PPBattlePhase.intro) _slide = -PP_FRAME_W + min(PP_FRAME_W, _battle.phase_steps * 16);
+        pp_art_draw("boss_stance_r3", 0, _slide + 2, pp_battle_bg_y() + 90, pp_role_colour("ink"), 1);
+        pp_art_draw("boss_stance_r3", 0, _slide, pp_battle_bg_y() + 88, PP_UNTINTED, 1);
+        draw_set_colour(pp_role_colour("ink"));
+        draw_rectangle(0, 200, PP_FRAME_W, PP_FRAME_H, false);
+        draw_set_colour(pp_role_colour("paper"));
+        draw_rectangle(0, 200, PP_FRAME_W, 203, false);
+        draw_set_colour(pp_role_colour("dim"));
+        for (var _gd = 0; _gd < 16; _gd++) draw_rectangle(_gd * 16, 212, _gd * 16 + 7, 215, false);
         return "boss_stance_r3";
     }
     var _name = _battle.bg_name;
     if (_name == "") _name = pp_battle_bg_name(_battle);
 
-    // The ground band, 112 to the menu band in one role. dim is one of the four roles every set in
-    // data\room_palettes.json carries (the same four the game over card spends), so RULE 0 holds in every room and
-    // the band can never fall through to PP_COLOUR_MISSING.
-    draw_set_colour(pp_role_colour("dim"));
-    draw_rectangle(pp_battle_bg_x(), pp_battle_bg_h(), pp_battle_bg_x() + pp_battle_bg_w() - 1, PP_MENU_TOP - 1, false);
+    // The ground band, 112 to the menu band, as dithered dim and ink cells instead of one flat dim slab,
+    // so the strip's lower edge and the party panel share a texture rather than a blank band. The strip
+    // itself (168 rows when the new scene art is in the build) covers this band; the dither is what a
+    // fight with a missing strip draws on. Both roles are carried by every set in data\room_palettes.json,
+    // so RULE 0 holds in every room.
+    var _ground_y = pp_battle_bg_h();
+    for (var _gr = 0; _gr < (PP_MENU_TOP - _ground_y) div 8; _gr++) {
+        for (var _gc = 0; _gc < 32; _gc++) {
+            if ((_gr + _gc) mod 2 == 0) draw_set_colour(pp_role_colour("dim"));
+            else draw_set_colour(pp_role_colour("ink"));
+            draw_rectangle(_gc * 8, _ground_y + _gr * 8, _gc * 8 + 7, _ground_y + _gr * 8 + 7, false);
+        }
+    }
 
     var _sprite = pp_battle_bg_sprite(_name);
     if (pp_art_has(_sprite)) {
@@ -2766,8 +2801,19 @@ function pp_battle_draw(_battle) {
     var _layout_b = pp_battle_layout_b();
     var _enemy_slot = pp_battle_enemy_slot();
     if (!is_undefined(_layout_b)) _enemy_slot = pp_battle_enemy_rect_b(_layout_b);
-    pp_battle_draw_enemy(_battle, _enemy_slot);
-    pp_battle_draw_party(_battle);
+    // R8: during the boss intro the stance image is the screen. The battle
+    // sprites are the same two people drawn a second time over it, which hid
+    // the stance Nayil asked to see, so they (and the plate) wait until the
+    // intro board closes and the fight proper starts.
+    var _intro_stance_on = is_struct(_battle.encounter)
+        && variable_struct_exists(_battle.encounter, "intro_dialogue")
+        && string(_battle.encounter.intro_dialogue) == "quay_percy_intro"
+        && ((_battle.phase == PPBattlePhase.intro)
+            || (variable_struct_exists(_battle, "intro_stance") && _battle.intro_stance));
+    if (!_intro_stance_on) {
+        pp_battle_draw_enemy(_battle, _enemy_slot);
+        pp_battle_draw_party(_battle);
+    }
     // Card PP-KNIFE: the swing, over the enemy's own slot for the first steps of the message a FIGHT opens. It is
     // drawn after the party so the arc crosses in front of the actors, and before the HUD so the enemy's name and
     // bars stay readable over it.
@@ -2777,7 +2823,7 @@ function pp_battle_draw(_battle) {
     if (!is_undefined(_layout_b)) {
         // 2026-11-01 battle screen B: the enemy's plate (name, HP, MERCY) is one window. It steps aside while the
         // timing bar, the telegraph line and the arena own the top of the field.
-        if (_battle.phase != PPBattlePhase.dodge) {
+        if (_battle.phase != PPBattlePhase.dodge && !_intro_stance_on) {
             pp_battle_draw_plate_b(_battle, _layout_b);
         }
     }
@@ -2868,8 +2914,19 @@ function pp_battle_draw(_battle) {
         if (!is_undefined(_who)) pp_battle_draw_turn_banner(string(_who.name) + "'S TURN");
     }
 
-    if (!is_undefined(_layout_b) && _battle.phase != PPBattlePhase.menu && _battle.phase != PPBattlePhase.resolve) {
+    if (!is_undefined(_layout_b) && !_intro_stance_on && _battle.phase != PPBattlePhase.menu && _battle.phase != PPBattlePhase.resolve) {
         pp_battle_draw_band_frame();
+        if (_battle.phase==PPBattlePhase.message && !is_undefined(_battle.messages)) pp_font_draw(pp_text_fit(pp_text_board_done(_battle.messages) ? "PRESS Z TO CONTINUE" : "READING...", 20), 16, PP_MENU_TOP + 8, 1);
+    }
+    if (_intro_stance_on) {
+        draw_set_colour(pp_role_colour("ink"));
+        draw_rectangle(0, 0, PP_FRAME_W, 55, false);
+        draw_set_colour(pp_role_colour("paper"));
+        draw_rectangle(0, 0, PP_FRAME_W, 3, false);
+        draw_rectangle(0, 52, PP_FRAME_W, 55, false);
+        pp_font_draw_centre("PERCY SKYE", PP_FRAME_W * 0.5, 8, 1);
+        pp_font_draw_centre("Reincarnation of Poseidon", PP_FRAME_W * 0.5, 24, 1);
+        pp_font_draw_centre("PRESS Z", PP_FRAME_W * 0.5, 40, 1);
     }
     if (_battle.phase == PPBattlePhase.menu || _battle.phase == PPBattlePhase.resolve) {
         // Card R30: while a talk is open the band draws its three options instead of the command list, and the prompt
@@ -2892,7 +2949,7 @@ function pp_battle_draw(_battle) {
     if (pp_talk_live_open_now(_battle)) {
         pp_battle_draw_message_box();
         pp_talk_live_draw(_battle);
-    } else if (!is_undefined(_battle.messages)) {
+    } else if (!is_undefined(_battle.messages) && !_intro_stance_on) {
         pp_battle_draw_message_box();
         // Card R30: a baked reply draws at spec 19's 8 pixel pitch with the hint on the row under it (Q2 and Q9), and
         // every other line keeps spec 05's pitch. The window does not grow for either.
@@ -3699,7 +3756,7 @@ function pp_battle_draw_party_b(_battle, _lb) {
         pp_font_draw(_pname, max(4, _px + _q.name_dx - floor(pp_font_width(_pname) / 2)), _q.name_y, 1);
         _drawn += 1;
     }
-    pp_battle_swatch("grey", _q.rule_x, _q.party_y + 1, 1, 30);
+    pp_battle_swatch("grey", _q.rule_x, _q.y + 1, 1, _q.h * 8 - 2);
     // Card t_8dcd842f: the panel's two lines and two meters both come off pp_battle_hud_state, so the number a
     // player reads and the bar under it can never be one step apart.
     var _hud = pp_battle_hud_state(_battle);
@@ -3708,8 +3765,18 @@ function pp_battle_draw_party_b(_battle, _lb) {
                     _hud.hp_low ? "low" : "hp", _hud.hp_low ? "low_hi" : "hp_hi");
     pp_font_draw(_hud.will_text, _q.stat_x + _shake_x, _q.will_y, 1);
     pp_battle_bar_b(_q.stat_x + _shake_x, _q.will_bar_y, _q.bar_w, _q.bar_h, _hud.will_frac, "will", "will_hi");
-    // STATUS lane: the party's active effects and turns left, on the ground just above the panel.
-    pp_battle_draw_status_row(_battle, "actor", 136, _q.y - 11);
+    // R9 batt2: the party's active effects in their own window above the panel's right end, never bare
+    // on the scene as the old row at panel y minus 11 was. The portraits stand at party_y, so the window
+    // sits right of them from x 148; one badge per row there, two rows at most. A third party effect
+    // would leave the window, which no fight in the data reaches.
+    var _plist = pp_battle_effect_list(_battle, "actor");
+    var _pn = min(array_length(_plist), 5);
+    if (_pn > 0) {
+        var _prows = min(_pn, 2);
+        var _ph = 1 + _prows * 2;
+        pp_battle_window_b(148, _q.y - 2 - _ph * 8, 13, _ph);
+        pp_battle_draw_status_row(_battle, "actor", 152, _q.y - 2 - _ph * 8 + 3);
+    }
     return _drawn;
 }
 
@@ -3762,26 +3829,39 @@ function pp_battle_draw_status_badge(_inst, _x, _y) {
             if (string_char_at(_bits[r], c + 1) == "#") pp_battle_swatch(_flash ? "k" : _col, _x + 1 + c, _y + 1 + r, 1, 1);
         }
     }
-    pp_font_draw(string(min(9, _inst.turns_left)), _x + 11, _y + 1, 1);
+    // R9 batt2: the real turns left, not capped. Frightened lasts 99 turns and the cap to 9 read as a
+    // mystery 9 on the stray line; over 99 shows as 99+ so the number can never lie about the duration.
+    pp_font_draw(pp_text_fit((_inst.turns_left > 99) ? "99+" : string(_inst.turns_left), 3), _x + 11, _y + 1, 1);
 }
 
-/// A side's active effects as a row of badges (glyph and turns left), the newest status's name after them when there
-/// is room. 6 badges of 20 px fit the 120 px lane from x 136 to the frame's right edge.
+/// A side's active effects as badges (glyph, real turns left, the badge's own short label), wrapping to a
+/// second row inside the caller's window when the frame's right edge is reached. R9 batt2: every badge
+/// carries its own label (AFRAID for frightened, FROZEN for terrified), where the old row printed only
+/// the last effect's short, so the AFRAID badge sat on screen with no name. The caller owns the backing
+/// window: the enemy plate calls this at its own bottom rows, the party panel in a window above the panel.
+/// A row is capped at 5 badges; the plate and the party window each fit two rows, so a third row would
+/// leave its window, which no fight in the data reaches (the fear pair is the whole of it).
 function pp_battle_draw_status_row(_battle, _target, _x, _y) {
     var _list = pp_battle_effect_list(_battle, _target);
     var _n = min(array_length(_list), 5);
+    var _cx = _x;
+    var _cy = _y;
     for (var i = 0; i < _n; i++) {
         if (_list[i].flash > 0) _list[i].flash -= 1;
-        pp_battle_draw_status_badge(_list[i], _x + i * 21, _y);
-    }
-    if (_n > 0 && _n <= 2) {
-        var _last = _list[_n - 1];
-        var _lab = string_upper(string(_last.name));
-        var _ldef = pp_battle_status_def(_last.id);
+        var _turns_text = (_list[i].turns_left > 99) ? "99+" : string(_list[i].turns_left);
+        var _turns_w = pp_font_width(_turns_text);
+        var _lab = string_upper(string(_list[i].name));
+        var _ldef = pp_battle_status_def(_list[i].id);
         if (!is_undefined(_ldef) && variable_struct_exists(_ldef, "short")) _lab = string(_ldef.short);
-        // never wider than the columns left before the frame's right edge (8 px glyph cells)
-        _lab = pp_text_fit(_lab, min(6, pp_font_cols(PP_FRAME_W - 8 - (_x + _n * 21 + 2))));
-        pp_font_draw(_lab, _x + _n * 21 + 2, _y + 1, 1);
+        _lab = pp_text_fit(_lab, min(6, pp_font_cols(PP_FRAME_W - 16 - _x)));
+        var _need = 11 + _turns_w + 2 + pp_font_width(_lab);
+        if (_cx > _x && _cx + _need > PP_FRAME_W - 16) {
+            _cx = _x;
+            _cy += 14;
+        }
+        pp_battle_draw_status_badge(_list[i], _cx, _cy);
+        pp_font_draw(_lab, _cx + 11 + _turns_w + 2, _cy + 1, 1);
+        _cx += _need + 6;
     }
     return _n;
 }
@@ -3934,8 +4014,10 @@ function pp_battle_draw_plate_b(_battle, _lb) {
     var _lab_m = string(_hud.mercy_label) + " " + string(min(99, floor(_battle.live_mercy_shown * _spare_m / 100)));
     pp_font_draw(pp_text_fit(_lab_m, 8), _p.label_x, _p.mercy_y, 1);
     pp_battle_bar_b(_p.bar_x, _p.mercy_y + 1, _p.bar_w, _p.bar_h, _battle.live_mercy_shown / 100, "mercy", "mercy_hi");
-    // STATUS lane: the enemy's active effects and turns left, on the ground just under the plate.
-    pp_battle_draw_status_row(_battle, "enemy", _p.label_x, _p.y + _p.h * 8 + 2);
+    // R9 batt2: the enemy's active effects, inside the plate's own bottom rows (the plate is 7 tiles
+    // tall in data\ui_layouts.json), where the plate window is their backing. The row used to sit 2 px
+    // below the plate on the scene with no box at all.
+    pp_battle_draw_status_row(_battle, "enemy", _p.label_x, _p.y + _p.h * 8 - 27);
 }
 
 /// The enemy's telegraph line, in a window at the top of the field instead of text laid over the picture.

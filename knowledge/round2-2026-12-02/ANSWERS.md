@@ -6,12 +6,16 @@ It was the hero's name in data/characters/party.json. The pause menu draws the p
 
 ## Why everyone is frozen: afraid versus frozen
 
-There is no "frozen" status effect in this game. The word you saw is "Frightened", plus "Terrified". They are two different fear effects from data/status_effects.json, applied by kill tier in pp_battle_apply_fear:
+FROZEN is a real short label in this game, and the earlier version of this section was wrong to say there is no frozen status. In data/status_effects.json the effect with id terrified has short FROZEN, skip_attack true, duration 1 turn, inflict line "* {target} freezes." The effect with id frightened has short AFRAID, duration 99 turns, and no skip_attack. They are two different fear effects from data/status_effects.json, applied by kill tier in pp_battle_apply_fear in game/scripts/pp_battle_director/pp_battle_director.gml:
 
-- Frightened (tier 2 and up, the run's kill count at 3 or more): the enemy cowers and hits at 70 percent damage. It lasts 99 turns, so it looks permanent. That is the "everyone is frozen" feeling: enemies hit softly all fight.
-- Terrified (tier 3, kill count 6 or more): the enemy is too scared to attack on its first turn. One turn only.
+- Frightened, short AFRAID (tier 2 and up, the run's kill count at 3 or more): the enemy cowers and hits at 70 percent damage. It lasts 99 turns, so it looks permanent. That is the "everyone is frozen" feeling: enemies hit softly all fight.
+- Terrified, short FROZEN (tier 3, kill count 6 or more): the enemy is too scared to attack on its first turn. One turn only. Its badge glyph is shiver and its label is FROZEN.
 
-So: frightened = weakened for the whole fight, terrified = skips its first attack. Neither one freezes movement. Police are immune to terrified (every police enemy row lists it in immune_to, and pp_battle_apply_fear skips police by id). Morgan is immune to both. Bosses never get either from kill tier.
+The stray line in knowledge/round2-2026-12-02/vis-main-003-pier.png reads, left to right: a frightened badge (glyph drop, turns left capped to 9 by min(9, turns_left) in pp_battle_draw_status_badge, so 99 shows as 9), then a terrified badge (glyph shiver, 1 turn left), then the word FROZEN. FROZEN is only the last effect's short label: pp_battle_draw_status_row prints the short of the last effect in the list and no label for the earlier badge, so the AFRAID effect is on screen as a glyph and a 9 with its name missing. No badge in that line is a bottle. The bottle glyph in pp_battle_status_glyph belongs to drunk, which is not in that fight. The shiver glyph is a #..#..# pattern, which reads as a small checkered square at game scale, and the drop glyph is the other small icon.
+
+Nothing is stuck frozen. Terrified lasts 1 turn and pp_battle_tick_effects counts it down at the close of the round, so it expires after the enemy's first turn. Frightened lasts 99 turns, so the AFRAID badge stays for the whole fight, and the cap to 9 hides the real number. Neither one freezes movement. Police are immune to terrified (every police enemy row lists it in immune_to, and pp_battle_apply_fear skips police by id). Morgan is immune to both. Bosses never get either from kill tier.
+
+The draw path is pp_battle_draw_plate_b in game/scripts/pp_battle_director/pp_battle_director.gml, which calls pp_battle_draw_status_row for the enemy at the plate's y plus its height plus 2 pixels, with no backing box behind the badges or the label. The same row is called for the party in pp_battle_draw_party_b at the panel's y minus 11, also with no backing box. So every battle with an active effect on either side draws the same unboxed line over the field.
 
 ## Every status effect and what it does (data/status_effects.json, 22 effects)
 
@@ -24,8 +28,8 @@ So: frightened = weakened for the whole fight, terrified = skips its first attac
 - Drunk: tipsy plus stumbling. Half speed, commands may swap, enemy hits weaker and may whiff. 3 turns.
 - Poison: lose 2 HP at the end of every turn, never the last HP. Cured by Builders Tea. 3 turns.
 - Regen: recover 2 HP at the end of every turn. Party only. 2 turns.
-- Frightened: enemy cowers, hits at 70 percent. 99 turns.
-- Terrified: enemy skips its first attack. 1 turn.
+- Frightened (short AFRAID): enemy cowers, hits at 70 percent. 99 turns.
+- Terrified (short FROZEN): enemy skips its first attack. 1 turn.
 - Seasick: SOUL moves at 60 percent speed, commands may swap, enemy hits softer. 3 turns.
 - Full: SOUL at 70 percent speed, regain 2 HP a turn. 2 turns.
 - Saucy: SOUL slides at 130 percent speed, commands may swap. 3 turns.

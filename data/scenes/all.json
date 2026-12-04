@@ -84,8 +84,8 @@
       "name": "Captain Morgan comes to his senses",
       "map": "southampton_town_quay",
       "start": {
-        "x": 7,
-        "y": 9
+        "x": 23,
+        "y": 30
       },
       "commands": [
         {
@@ -102,8 +102,8 @@
       "name": "Captain Morgan is gone",
       "map": "southampton_town_quay",
       "start": {
-        "x": 7,
-        "y": 9
+        "x": 23,
+        "y": 30
       },
       "commands": [
         {

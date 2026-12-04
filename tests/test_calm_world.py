@@ -114,7 +114,10 @@ def test_substances_switch_gates_items_dealer_and_shop():
     assert "pp_substances_enabled()" in o and 'string(_a.kind) == "dealer"' in o
     assert re.search(r"function pp_substances_enabled\(\)[^}]*substances_enabled", gml("pp_ledger"), re.S)
     actor = [a for a in quay()["actors"] if a["id"] == "bloke_bins"][0]
-    assert actor["calm_only"] is True and actor["shop"] == "bloke_by_the_bins"
+    # R8: the dealer is placed by the morgan_resolved condition, so he is
+    # findable on the quay in a normal run, not only once calm.
+    assert actor.get("condition") == "morgan_resolved" and not actor.get("calm_only")
+    assert actor["shop"] == "bloke_by_the_bins"
     text = json.dumps(load("data/items.json")["items"]) 
     for word in ("how to", "mg ", "dose", "gram"):
         assert word not in text.lower()

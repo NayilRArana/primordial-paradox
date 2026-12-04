@@ -116,6 +116,7 @@ art/_v6_out/
 art/_v8/
 art/_rum_out/
 assets/**/*.wav
+!assets/audio/sfx/*.wav
 assets/**/*.mp3
 output/*.mp4.part
 out/

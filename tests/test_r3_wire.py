@@ -95,7 +95,12 @@ def test_stance_image_drawn_in_intro_file():
     assert "boss_stance_r3" in src
     assert "quay_percy_intro" in src
     field = fn_body(src, "pp_battle_draw_field")
-    assert 'pp_art_draw("boss_stance_r3"' in field
+    # R10 boss v3: drawn at whole scale below the banner (56 tall), whole instead of cropped.
+    # y is 88 not 56: feet at 200 stand on the ink ground band, the bottom
+    # third is used. The 56 pin left legs over a black triangle and an empty
+    # teal bottom third (coordinator, 2026-12-03 about 23:00).
+    assert '_battle.phase != PPBattlePhase.dodge' in src
+    assert 'pp_battle_bg_y() + 88' in field
     assert 'pp_art_has("boss_stance_r3")' in field
     # Title text and timing untouched: the intro dialogue step is still there.
     step = fn_body(src, "pp_battle_step_intro")

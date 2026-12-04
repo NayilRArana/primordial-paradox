@@ -546,15 +546,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "bilge_slime.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "bilge_slime.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "bilge_slime_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -600,15 +591,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "deck_rat.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "deck_rat.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "deck_rat_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -636,15 +618,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "gull.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "gull.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "gull_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -658,15 +631,6 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "hadrian_battle.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "hadrian_battle.png.bak-20261128-cv",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "hadrian_battle.png.bak-20261128-cv",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -717,15 +681,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "konrad_battle.png.bak-20261128-cv",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "konrad_battle.png.bak-20261128-cv",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "konrad_god_battle.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -771,51 +726,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "morgan_big.png.bak-20261128-cv",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "morgan_big.png.bak-20261128-cv",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "morgan_big.png.bak-20261128-ff",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "morgan_big.png.bak-20261128-ff",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "morgan_big.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "morgan_big.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "morgan_big.png.bak-20261128-rum",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "morgan_big.png.bak-20261128-rum",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "morgan_big.png.bak-20261128-v5",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "morgan_big.png.bak-20261128-v5",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "morgan_navy_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -843,46 +753,10 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "navy_sailor.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "navy_sailor.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "navy_sailor.png.bak-20261128-v5",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "navy_sailor.png.bak-20261128-v5",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "navy_sailor_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "navy_sailor_big.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "navy_sailor_big.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "navy_sailor_big.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "navy_sailor_big.png.bak-20261128-v5",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "navy_sailor_big.png.bak-20261128-v5",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1113,100 +987,10 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "percy_battle.png.bak-20261128-cv",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_battle.png.bak-20261128-cv",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_battle.png.bak-20261128-v6",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_battle.png.bak-20261128-v6",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_battle.png.bak-20261128-v7",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_battle.png.bak-20261128-v7",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_battle.png.bak-20261128-v8",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_battle.png.bak-20261128-v8",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_battle.png.bak-20261128-v9",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_battle.png.bak-20261128-v9",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "percy_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "percy_big.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_big.png.bak-20261128-ff",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_big.png.bak-20261128-ff",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_big.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_big.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_big.png.bak-20261128-v6",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_big.png.bak-20261128-v6",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_big.png.bak-20261128-v7",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_big.png.bak-20261128-v7",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "percy_big.png.bak-20261128-v8",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "percy_big.png.bak-20261128-v8",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1288,24 +1072,6 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "petty_officer.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "petty_officer.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "petty_officer.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "petty_officer.png.bak-20261128-v5",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "petty_officer.png.bak-20261128-v5",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1419,24 +1185,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "rogue_wave.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "rogue_wave.png.bak-20261128-ffv4",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "rogue_wave.png.bak-20261128-v5",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "rogue_wave.png.bak-20261128-v5",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "rogue_wave_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -1450,15 +1198,6 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "rope_knot.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "rope_knot.png.bak-20261128-ffv4",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "rope_knot.png.bak-20261128-ffv4",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1788,15 +1527,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "spr_pp_portrait_konrad.png.bak-20261128-realistic",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "spr_pp_portrait_konrad.png.bak-20261128-realistic",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "spr_pp_portrait_morgan.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -1806,37 +1536,10 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "spr_pp_portrait_morgan.png.bak-20261128-cartoon",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "spr_pp_portrait_morgan.png.bak-20261128-cartoon",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "spr_pp_portrait_morgan.png.bak-20261128-r2",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "spr_pp_portrait_morgan.png.bak-20261128-r2",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "spr_pp_portrait_percy.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "spr_pp_portrait_percy.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "spr_pp_portrait_percy.png.bak-20261128-realistic",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "spr_pp_portrait_percy.png.bak-20261128-realistic",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -1860,28 +1563,10 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "spr_pp_portrait_uriel.png.bak-20261128-cartoon",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "spr_pp_portrait_uriel.png.bak-20261128-cartoon",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "spr_pp_portrait_zander.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "spr_pp_portrait_zander.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "spr_pp_portrait_zander.png.bak-20261128-realistic",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "spr_pp_portrait_zander.png.bak-20261128-realistic",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -2661,24 +2346,6 @@
     },
     {
       "$GMIncludedFile": "",
-      "%Name": "title_manifest.json.bak-20261128-bullets",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "title_manifest.json.bak-20261128-bullets",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "title_manifest.json.bak-20261201-npcspr",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "title_manifest.json.bak-20261201-npcspr",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
       "%Name": "ts_exterior.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -2719,15 +2386,6 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "zander_battle.png",
-      "resourceType": "GMIncludedFile",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMIncludedFile": "",
-      "%Name": "zander_battle.png.bak-20261128-cv",
-      "CopyToMask": -1,
-      "filePath": "datafiles/art",
-      "name": "zander_battle.png.bak-20261128-cv",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },

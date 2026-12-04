@@ -147,6 +147,7 @@
         "scene": { "type": "string", "minLength": 1, "description": "A scene id a confirm starts while done_flag is not set." },
         "done_flag": { "type": "string", "minLength": 1, "description": "Once this flag is set the actor speaks dialogue instead of starting scene." },
         "calm_only": { "type": "boolean", "description": "True: the actor is placed only once all_encounters_killed is set (the dealer)." },
+        "condition": { "type": "string", "minLength": 1, "description": "A ledger flag that must be set, or with a leading ! must not be set, before the actor is placed. The dealer uses morgan_resolved so he is findable after Morgan in a normal run." },
         "shop": { "type": "string", "minLength": 1, "description": "A shop id in data/shop.json this actor opens on confirm (location may be empty)." },
         "calm_hide": { "type": "boolean", "description": "True: the actor is not placed once the all_encounters_killed flag is set (the navy of the storm, 2026-11-30)." },
         "gone_flag": { "type": "string", "minLength": 1, "description": "While this flag is set the actor is not placed on the map (killed)." }
