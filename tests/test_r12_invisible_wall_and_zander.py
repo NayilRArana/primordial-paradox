@@ -16,6 +16,13 @@ showed the c224e91 sheet is the flat monochrome silhouette Nayil complained
 about, while the detailed R9 sheet is the Castlevania one. So the R9 sheet
 is reinstated and fitted inside the box by tools/make_zander_battle_fit.py,
 and the r9 generator stays retired.
+R14 correction (2026-12-04, coordinator): Nayil complained while playing
+build 22:19, which already contained the R9 blond sheet, so the R9 sheet
+is the old terrible non Castlevania version. His accepted Castlevania
+sheet is the CVv9 sheet at c224e91. It is restored exactly (a77dcd50...),
+the R9 fit generator is retired too, and the box fit is fixed in the
+layout instead: the party panel moved to y 112 h 7 so a 24x32 sprite
+drawn at party_y sits wholly inside the panel box.
 """
 import hashlib
 import json
@@ -25,7 +32,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERWORLD = (ROOT / "game" / "scripts" / "pp_overworld" / "pp_overworld.gml").read_text(encoding="utf-8")
-ZANDER_SHA = "c54e364f6c6ee6d7bdae99ea2c3c2d90999627ceb118c0c7ec89e41340d738de"
+ZANDER_SHA = "a77dcd50b0004983b5fcc416d7de2bddd5dbae9dbc93dd19c91a8c2e91994d3c"
 
 
 def function_body(src, name):
@@ -90,3 +97,33 @@ def test_r9_generator_is_retired():
     retired = tools / "make_zander_battle_r9.py.retired"
     assert retired.exists()
     assert "RETIRED R12" in retired.read_text(encoding="utf-8")
+
+
+def test_r13_fit_generator_is_retired_r14():
+    tools = ROOT / "tools"
+    assert not (tools / "make_zander_battle_fit.py").exists()
+    retired = tools / "make_zander_battle_fit.py.retired"
+    assert retired.exists()
+    assert "RETIRED R14" in retired.read_text(encoding="utf-8")
+
+
+def test_party_drawn_rect_sits_wholly_inside_the_panel_box_r14():
+    # R14: r13-battle-zander2.png showed Zander standing on top of his
+    # party plate, head above it. The drawn rect is party_x/party_y with
+    # the sheet size 24x32, for every slot and party size (step is fixed).
+    layouts = json.loads((ROOT / "data" / "ui_layouts.json").read_text(encoding="utf-8"))
+    panel = layouts["battle_b"]["panel"]
+    top = panel["y"]
+    bottom = panel["y"] + panel["h"] * 8
+    assert panel["party_y"] >= top + 8, "sprite top is over the panel border"
+    assert panel["party_y"] + 32 <= bottom - 8, "sprite bottom is over the panel border"
+    assert panel["name_y"] >= panel["party_y"] + 32
+    assert panel["name_y"] + 8 <= bottom
+    assert bottom <= 168, "panel must not reach into the command band"
+    # HP and WILL text and bars must be inside the panel too, so they stay
+    # readable in the panel and in the dodge phase strip (test_battle_hud).
+    assert panel["hp_y"] >= top and panel["will_bar_y"] + panel["bar_h"] <= bottom
+    for i in range(4):
+        left = panel["party_x"] + i * panel["party_step"]
+        assert left >= 0 and left + 24 <= 256
+        assert left + 24 <= panel["rule_x"] or i >= 3

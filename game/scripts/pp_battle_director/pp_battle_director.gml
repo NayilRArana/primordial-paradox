@@ -2413,9 +2413,12 @@ function pp_battle_draw_field(_battle) {
         && pp_art_has("boss_stance_r3")) {
         // R10 boss v3: light paper backdrop over the WHOLE frame (not just to
         // PP_MENU_TOP) so dark trousers read, an ink drop shadow offset 2 px
-        // behind the stance, stance at y 88 to 200, ink ground band from 200
+        // behind the stance, stance at y 92 to 204, ink ground band from 200
         // to the frame bottom with a paper top edge. The old frame had legs
         // over a black triangle and an empty teal bottom third.
+        // R14: stance drawn 4 px lower so its feet overlap the ground band
+        // top edge instead of ending exactly on it, where black shoes on a
+        // black band read as floating.
         draw_set_colour(pp_role_colour("paper"));
         draw_rectangle(0, 0, PP_FRAME_W, PP_FRAME_H, false);
         draw_set_colour(pp_role_colour("dim"));
@@ -2424,8 +2427,8 @@ function pp_battle_draw_field(_battle) {
         for (var _sl = 0; _sl < 6; _sl++) draw_rectangle(8 + _sl * 40, 64 + (_sl mod 2) * 40, 24 + _sl * 40, 67 + (_sl mod 2) * 40, false);
         var _slide = 0;
         if (_battle.phase == PPBattlePhase.intro) _slide = -PP_FRAME_W + min(PP_FRAME_W, _battle.phase_steps * 16);
-        pp_art_draw("boss_stance_r3", 0, _slide + 2, pp_battle_bg_y() + 90, pp_role_colour("ink"), 1);
-        pp_art_draw("boss_stance_r3", 0, _slide, pp_battle_bg_y() + 88, PP_UNTINTED, 1);
+        pp_art_draw("boss_stance_r3", 0, _slide + 2, pp_battle_bg_y() + 94, pp_role_colour("ink"), 1);
+        pp_art_draw("boss_stance_r3", 0, _slide, pp_battle_bg_y() + 92, PP_UNTINTED, 1);
         draw_set_colour(pp_role_colour("ink"));
         draw_rectangle(0, 200, PP_FRAME_W, PP_FRAME_H, false);
         draw_set_colour(pp_role_colour("paper"));

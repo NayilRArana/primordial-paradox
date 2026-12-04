@@ -99,8 +99,10 @@ def test_stance_image_drawn_in_intro_file():
     # y is 88 not 56: feet at 200 stand on the ink ground band, the bottom
     # third is used. The 56 pin left legs over a black triangle and an empty
     # teal bottom third (coordinator, 2026-12-03 about 23:00).
+    # y is 92 not 88 (R14: feet overlap the ground band at 200 instead
+    # of ending exactly on it, where black shoes read as floating).
     assert '_battle.phase != PPBattlePhase.dodge' in src
-    assert 'pp_battle_bg_y() + 88' in field
+    assert 'pp_battle_bg_y() + 92' in field
     assert 'pp_art_has("boss_stance_r3")' in field
     # Title text and timing untouched: the intro dialogue step is still there.
     step = fn_body(src, "pp_battle_step_intro")

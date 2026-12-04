@@ -42,7 +42,9 @@ def test_stance_is_drawn_whole_below_the_banner():
     field = function_body(director(), "pp_battle_draw_field")
     # R10 v3: stance at y 88 to 200 so feet stand on the ground band and the
     # bottom third is used. The R9 pin was y 56 to 168 with an empty bottom.
-    assert 'pp_art_draw("boss_stance_r3", 0, _slide, pp_battle_bg_y() + 88' in field, "stance must draw whole at y 88, below the banner"
+    # R14: stance at y 92 to 204, 4 px overlap onto the ground band at 200,
+    # so black shoes do not read as floating on the black band.
+    assert 'pp_art_draw("boss_stance_r3", 0, _slide, pp_battle_bg_y() + 92' in field, "stance must draw whole at y 92, feet overlapping the ground band"
 
 
 def test_backdrop_covers_the_whole_frame_and_ground_band_fills_the_bottom():

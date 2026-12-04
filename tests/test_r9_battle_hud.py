@@ -190,21 +190,20 @@ def test_field_ground_band_is_not_a_flat_role_under_the_party_panel():
 
 
 def test_zander_battle_sheet_is_the_fitted_castlevania_sheet():
-    # R13 (2026-12-04) corrects the R12 pin: the c224e91 sheet is a flat
-    # monochrome silhouette, the exact failure Nayil called "an old terrible
-    # non Castlevania version" on 2026-12-03. The vision judge on
-    # contact-r12-zander-candidates.png reads the R9 detailed sheet as the
-    # only Castlevania style one (blond hair, blue tunic, scarf, skin).
-    # tools/make_zander_battle_fit.py reinstates it and fits every frame
-    # inside the 24x32 box. The full hash and box fit are pinned in
+    # R14 (2026-12-04, coordinator): Nayil complained while playing build
+    # 22:19, which already contained the R9 blond sheet, so the R9 sheet
+    # is the old terrible non Castlevania version. His accepted sheet is
+    # the CVv9 sheet at c224e91 (3 blues, sha256 a77dcd50...), restored
+    # exactly. The R13 vision judge preference for the R9 colours is
+    # superseded by Nayil's order and must not override this pin.
+    # The full hash and box fit are pinned in
     # tests/test_r12_invisible_wall_and_zander.py.
     image = Image.open(ZANDER).convert("RGB")
     colours = set(image.getdata())
-    assert (248, 216, 120) in colours, "blond hair must be in the sheet"
-    assert (240, 208, 176) in colours, "skin must be in the sheet"
-    assert (0, 120, 248) in colours, "blue tunic must be in the sheet"
-    assert (252, 252, 252) in colours, "scarf white must be in the sheet"
-    assert len(colours) > 3, colours
+    assert (0, 64, 88) in colours, "CVv9 dark blue must be in the sheet"
+    assert (60, 188, 252) in colours, "CVv9 mid blue must be in the sheet"
+    assert (164, 228, 252) in colours, "CVv9 light blue must be in the sheet"
+    assert len(colours) == 4, colours  # transparent black plus 3 blues
 
 
 def test_battle_b_geometry_does_not_crop_the_scene_to_56_pixels():
@@ -213,5 +212,8 @@ def test_battle_b_geometry_does_not_crop_the_scene_to_56_pixels():
     message_h = layout["message"]["h"] * 8
     panel_y = layout["panel"]["y"]
     visible = panel_y - message_h
-    assert visible >= 80, "only %d scene rows show between message and party panel" % visible
+    # R14: panel moved up to y 112 h 7 so the 24x32 party sprites sit wholly
+    # inside the panel interior (was y 136, sprites stood on top of it).
+    # The field between message and panel is now 56 rows, not 80.
+    assert visible >= 56, "only %d scene rows show between message and party panel" % visible
     assert scene_h == 168

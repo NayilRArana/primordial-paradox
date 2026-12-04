@@ -1,4 +1,15 @@
-"""make_zander_battle_fit.py (R13 correction of Round 12).
+"""make_zander_battle_fit.py.retired (RETIRED R14, do not run).
+
+R14 coordinator order (2026-12-04): Nayil complained while playing build
+22:19, which already contained the R9 blond sheet, so the R9 sheet is the
+old terrible non Castlevania version. His accepted Castlevania sheet is
+the art/make_cv_sprites_v9.py sheet at c224e91 (sha256 a77dcd50...).
+This R13 generator reinstated the R9 sheet and fitted it; it is retired
+so it cannot overwrite the restored CVv9 sheet again. The R13 vision
+judge preference for the R9 colours is superseded by Nayil's order.
+
+Original R13 header kept below for provenance.
+"""
 
 Nayil (2026-12-03 22:19): Zander battlesprite is an old terrible non
 Castlevania version, and he does not fit inside his textbox.
