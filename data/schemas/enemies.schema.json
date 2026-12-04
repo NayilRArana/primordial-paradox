@@ -84,6 +84,11 @@
           "minLength": 1,
           "description": "Dialogue id the director plays once when the crossing happens."
         },
+        "sprite": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional art index name of the enemy big sheet from this crossing on. The director swaps the enemy battle sprite to this name when the phase is entered, so a transform reads as a new figure. Absent means the sprite the row already drew."
+        },
         "attack": {
           "$ref": "#/$defs/attack"
         }
@@ -226,6 +231,31 @@
         }
       ]
     },
+    "drop": {
+      "type": "object",
+      "description": "One chance item drop on a kill (R19). id names an item in data/items.json; chance_percent is the percent chance the item is granted when the enemy is killed; count is how many copies are granted and defaults to 1 when absent. This sits alongside rewards, which are granted by the existing reward paths and are not changed by this field.",
+      "required": [
+        "id",
+        "chance_percent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chance_percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      }
+    },
     "enemy": {
       "type": "object",
       "required": [
@@ -263,10 +293,25 @@
           "minLength": 1,
           "description": "Sprite resource name. Placeholder until the 8 bit look pass."
         },
+        "battle_sprite": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional art index name of the enemy big sheet. pp_battle_enemy_big_name reads this first, else the enemy id plus the layout suffix. A phase sprite replaces it from that crossing on."
+        },
         "element": {
           "type": "string",
           "minLength": 1,
           "description": "Free form damage element tag, sea, fire, veil and so on."
+        },
+        "inflicts_on_hit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Status effect id the first dodge hit puts on the party (calm quay pedestrians, 2026-11-30)."
+        },
+        "immune_to": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "Status effect ids this enemy shrugs off (frightened and terrified for Morgan, MORAL 2026-11-30)."
         },
         "route_kind": {
           "enum": [
@@ -317,6 +362,13 @@
           "minItems": 0,
           "items": {
             "$ref": "#/$defs/reward"
+          }
+        },
+        "drops": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/drop"
           }
         },
         "telegraph_line": {
@@ -381,6 +433,38 @@
           "minLength": 1,
           "maxLength": 40,
           "description": "Card THREE-BATTLES: the stated spare condition shown in the TALK text, or the SPARE refusal reason."
+        },
+        "mercy_bands": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Mercy intensity bands, ascending min (percent of the meter). speed_mult scales hazard speed at spawn, fx_power scales shake and flash, extra frames and fx appear through min_band.",
+          "items": {
+            "type": "object",
+            "required": [
+              "min",
+              "speed_mult",
+              "fx_power"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "speed_mult": {
+                "type": "number",
+                "minimum": 1.0,
+                "maximum": 1.3
+              },
+              "fx_power": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            }
+          }
         }
       }
     }

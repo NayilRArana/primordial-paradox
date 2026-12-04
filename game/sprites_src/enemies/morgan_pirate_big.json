@@ -1,0 +1,15 @@
+{
+  "anchor": "bottom_centre",
+  "fps": 2.0,
+  "frame_h": 80,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "frame_w": 64,
+  "frames": 3,
+  "hit_frame": 2,
+  "name": "morgan_pirate_big",
+  "note": "Morgan pirate battle sheet at the morgan_big scale. Frames idle0, idle1 (bob), hit (shifted)."
+}

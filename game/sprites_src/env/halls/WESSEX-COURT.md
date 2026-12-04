@@ -2,7 +2,7 @@
 
 Drawn by `tools/make_wessex_court.py` for card PP-INTRO (t_def3d8fc). Do not edit by hand: rerun the tool.
 
-The sheet is `wessex_court_tiles.png`, 35 cells of 16 x 16 on a 16 wide grid, 35 tiles used.
+The sheet is `wessex_court_tiles.png`, 65 cells of 16 x 16 on a 16 wide grid, 65 tiles used.
 The layout it cuts is `tools/wessex_court_layout.txt`; the map is `wessex_lane_montefiore_court`.
 
 ## Basis
@@ -51,8 +51,8 @@ The sheet spends 14 of the 25 colours a screen may carry (spec 13).
 | 7 | `7` | `lawn_2` | ground | no | `moss_1` `moss_2` `moss_3` |
 | 8 | `8` | `lawn_0` | ground | no | `moss_1` `moss_2` `moss_3` |
 | 9 | `9` | `lawn_1` | ground | no | `moss_1` `moss_2` `moss_3` |
-| 10 | `a` | `roof_0` | ground | yes | `grey_3` `sea_1` |
-| 11 | `b` | `roof_1` | ground | yes | `grey_3` `sea_1` |
+| 10 | `a` | `roof_0` | ground | yes | `grey_3` `grey_4` `sea_1` |
+| 11 | `b` | `roof_1` | ground | yes | `grey_3` `grey_4` `sea_1` |
 | 12 | `c` | `bin_store_0` | ground | yes | `grey_3` `grey_4` `sea_1` |
 | 13 | `d` | `bin_0` | ground | yes | `grey_4` `moss_1` `moss_2` |
 | 14 | `e` | `tree_1` | above | yes | `moss_2` `moss_3` `stone_2` |
@@ -73,9 +73,39 @@ The sheet spends 14 of the 25 colours a screen may carry (spec 13).
 | 29 | `t` | `lamp_0` | above | yes | `grey_5` `moss_2` `paper` |
 | 30 | `u` | `tree_0` | above | yes | `moss_2` `moss_3` `stone_2` |
 | 31 | `v` | `bay_line_0` | ground | no | `grey_3` `grey_4` `paper` |
-| 32 | `w` | `tarmac_2` | ground | no | `grey_3` `grey_4` `sea_1` |
-| 33 | `x` | `tarmac_1` | ground | no | `grey_3` `grey_4` `sea_1` |
+| 32 | `w` | `tarmac_2` | ground | no | `grey_3` `grey_4` |
+| 33 | `x` | `tarmac_1` | ground | no | `grey_3` `grey_4` |
 | 34 | `y` | `tarmac_0` | ground | no | `grey_3` `grey_4` `sea_1` |
+| 35 | `z` | `bay_divider_0` | ground | no | `grey_3` `grey_4` `paper` |
+| 36 | `A` | `gate_post_0` | ground | yes | `blood_4` `grey_3` `paper` |
+| 37 | `B` | `gate_leaf_0` | ground | yes | `blood_4` `grey_3` `paper` |
+| 38 | `C` | `bollard_0` | ground | yes | `gold_4` `grey_3` `grey_5` |
+| 39 | `D` | `permit_sign_0` | ground | yes | `gold_4` `grey_5` `paper` |
+| 40 | `E` | `tactile_0` | ground | no | `gold_4` `grey_4` |
+| 41 | `F` | `car_green_estate_0_0_0` | ground | yes | `grey_3` `moss_2` `sea_1` |
+| 42 | `G` | `car_green_estate_1_0_0` | ground | yes | `grey_3` `moss_2` `sea_1` |
+| 43 | `H` | `car_green_estate_0_1_0` | ground | yes | `grey_3` `moss_2` `sea_1` |
+| 44 | `I` | `car_green_estate_1_1_0` | ground | yes | `grey_3` `moss_2` `sea_1` |
+| 45 | `J` | `car_green_estate_0_2_0` | ground | yes | `grey_3` `moss_2` `sea_1` |
+| 46 | `K` | `car_green_estate_1_2_0` | ground | yes | `grey_3` `moss_2` `sea_1` |
+| 47 | `L` | `car_white_hatch_0_0_0` | ground | yes | `grey_3` `paper` `sea_1` |
+| 48 | `M` | `car_white_hatch_1_0_0` | ground | yes | `grey_3` `paper` `sea_1` |
+| 49 | `N` | `car_white_hatch_0_1_0` | ground | yes | `grey_3` `paper` `sea_1` |
+| 50 | `O` | `car_white_hatch_1_1_0` | ground | yes | `grey_3` `paper` `sea_1` |
+| 51 | `P` | `car_white_hatch_0_2_0` | ground | yes | `grey_3` `paper` `sea_1` |
+| 52 | `Q` | `car_white_hatch_1_2_0` | ground | yes | `grey_3` `paper` `sea_1` |
+| 53 | `R` | `car_red_hatch_0_0_0` | ground | yes | `blood_4` `grey_3` `sea_1` |
+| 54 | `S` | `car_red_hatch_1_0_0` | ground | yes | `blood_4` `grey_3` `sea_1` |
+| 55 | `T` | `car_red_hatch_0_1_0` | ground | yes | `blood_4` `grey_3` `sea_1` |
+| 56 | `U` | `car_red_hatch_1_1_0` | ground | yes | `blood_4` `grey_3` `sea_1` |
+| 57 | `V` | `car_red_hatch_0_2_0` | ground | yes | `blood_4` `grey_3` `sea_1` |
+| 58 | `W` | `car_red_hatch_1_2_0` | ground | yes | `blood_4` `grey_3` `sea_1` |
+| 59 | `X` | `car_silver_saloon_0_0_0` | ground | yes | `grey_3` `grey_5` `sea_1` |
+| 60 | `Y` | `car_silver_saloon_1_0_0` | ground | yes | `grey_3` `grey_5` `sea_1` |
+| 61 | `Z` | `car_silver_saloon_0_1_0` | ground | yes | `grey_3` `grey_5` `sea_1` |
+| 62 | `.` | `car_silver_saloon_1_1_0` | ground | yes | `grey_3` `grey_5` `sea_1` |
+| 63 | `,` | `car_silver_saloon_0_2_0` | ground | yes | `grey_3` `grey_5` `sea_1` |
+| 64 | `:` | `car_silver_saloon_1_2_0` | ground | yes | `grey_3` `grey_5` `sea_1` |
 
 A tile draws at most three colours besides the backdrop; the cut refuses a fourth, so the
 NES attribute rule is a build error and not a review note.

@@ -560,6 +560,301 @@
       "edge_max_step": 0.35336
     },
     {
+      "name": "gun_shot",
+      "voices": [
+        "noise_short",
+        "triangle",
+        "pulse_12.5"
+      ],
+      "purpose": "A gun shot: a bright short noise crack, a falling triangle thump and a tiny pulse snap.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "gun_shot.wav",
+        "ogg": "gun_shot.ogg"
+      },
+      "length_seconds": 0.26,
+      "length_samples": 11466,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.809,
+      "dc_offset": -0.00115,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.375328
+    },
+    {
+      "name": "crit_star",
+      "voices": [
+        "noise_long",
+        "triangle",
+        "pulse_25"
+      ],
+      "purpose": "A critical hit for any weapon: a blast, a sub thump and a rising three note sparkle, longer and brighter than crit.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "crit_star.wav",
+        "ogg": "crit_star.ogg"
+      },
+      "length_seconds": 0.55,
+      "length_samples": 24255,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -14.919,
+      "dc_offset": 0.000308,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.045546
+    },
+    {
+      "name": "zap",
+      "voices": [
+        "noise_short",
+        "pulse_12.5"
+      ],
+      "purpose": "A small electric zap: a quick high pulse chirp over a short fizz.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "zap.wav",
+        "ogg": "zap.ogg"
+      },
+      "length_seconds": 0.16,
+      "length_samples": 7056,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -18.061,
+      "dc_offset": 0.002283,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.361209
+    },
+    {
+      "name": "thunder_crack",
+      "voices": [
+        "noise_long",
+        "triangle",
+        "pulse_12.5"
+      ],
+      "purpose": "A thunder crack: bright noise snap, falling pulse, long sub roll.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "thunder_crack.wav",
+        "ogg": "thunder_crack.ogg"
+      },
+      "length_seconds": 0.6,
+      "length_samples": 26460,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.807,
+      "dc_offset": -0.000702,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.504407
+    },
+    {
+      "name": "kirin_gather",
+      "voices": [
+        "pulse_25",
+        "triangle",
+        "noise_long",
+        "pulse_50"
+      ],
+      "purpose": "A rising pulse hum over a swelling triangle drone, distant noise rolls and four climbing blips.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "kirin_gather.wav",
+        "ogg": "kirin_gather.ogg"
+      },
+      "length_seconds": 1.4,
+      "length_samples": 61740,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -12.965,
+      "dc_offset": -0.00055,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.099034
+    },
+    {
+      "name": "kirin_strike",
+      "voices": [
+        "noise_long",
+        "pulse_50",
+        "triangle",
+        "pulse_12.5"
+      ],
+      "purpose": "A huge double crack with a falling pulse bite, a deep triangle rumble tail and two rolling echoes.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "kirin_strike.wav",
+        "ogg": "kirin_strike.ogg"
+      },
+      "length_seconds": 1.4,
+      "length_samples": 61740,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.688,
+      "dc_offset": -0.000465,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.472257
+    },
+    {
+      "name": "splash",
+      "voices": [
+        "noise_long",
+        "pulse_25"
+      ],
+      "purpose": "A splash: a noise wash that decays, with two little drop blips.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "splash.wav",
+        "ogg": "splash.ogg"
+      },
+      "length_seconds": 0.32,
+      "length_samples": 14112,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -14.67,
+      "dc_offset": 0.000947,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.049392
+    },
+    {
+      "name": "entropy",
+      "voices": [
+        "pulse_50",
+        "triangle"
+      ],
+      "purpose": "A falling stepped warble over a sinking triangle: time running down.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "entropy.wav",
+        "ogg": "entropy.ogg"
+      },
+      "length_seconds": 0.7,
+      "length_samples": 30870,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -13.547,
+      "dc_offset": -4.6e-05,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.468017
+    },
+    {
+      "name": "rumble",
+      "voices": [
+        "noise_long",
+        "triangle",
+        "pulse_50"
+      ],
+      "purpose": "An earth rumble: low noise, a deep triangle and three stone chips.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "rumble.wav",
+        "ogg": "rumble.ogg"
+      },
+      "length_seconds": 0.7,
+      "length_samples": 30870,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -10.89,
+      "dc_offset": -0.002618,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 1.069155
+    },
+    {
+      "name": "trident_thrust",
+      "voices": [
+        "noise_long",
+        "pulse_12.5"
+      ],
+      "purpose": "A trident thrust: a quick air rush and a ringing metal tip.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "trident_thrust.wav",
+        "ogg": "trident_thrust.ogg"
+      },
+      "length_seconds": 0.24,
+      "length_samples": 10584,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -17.897,
+      "dc_offset": 0.001069,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.190406
+    },
+    {
+      "name": "tidal_whoosh",
+      "voices": [
+        "noise_long",
+        "triangle"
+      ],
+      "purpose": "A tidal wall: a long noise sweep over a swelling low triangle.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "tidal_whoosh.wav",
+        "ogg": "tidal_whoosh.ogg"
+      },
+      "length_seconds": 0.7,
+      "length_samples": 30870,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -14.219,
+      "dc_offset": -0.001097,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.137588
+    },
+    {
+      "name": "whirlpool_swirl",
+      "voices": [
+        "pulse_25",
+        "noise_long"
+      ],
+      "purpose": "A whirlpool: a wobbling pulse run over a soft water noise.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "whirlpool_swirl.wav",
+        "ogg": "whirlpool_swirl.ogg"
+      },
+      "length_seconds": 0.7,
+      "length_samples": 30870,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -16.066,
+      "dc_offset": 0.000637,
+      "first_sample": 0.0,
+      "last_sample": -0.0,
+      "edge_max_step": 0.334968
+    },
+    {
+      "name": "finale_crash",
+      "voices": [
+        "noise_long",
+        "triangle",
+        "pulse_50"
+      ],
+      "purpose": "A finale crash: a long blast, a deep sub and a falling two stage ring.",
+      "groups": [],
+      "loop": false,
+      "files": {
+        "wav": "finale_crash.wav",
+        "ogg": "finale_crash.ogg"
+      },
+      "length_seconds": 0.9,
+      "length_samples": 39690,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -11.941,
+      "dc_offset": -0.003468,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "edge_max_step": 0.332876
+    },
+    {
       "name": "level_up",
       "voices": [
         "pulse_25",

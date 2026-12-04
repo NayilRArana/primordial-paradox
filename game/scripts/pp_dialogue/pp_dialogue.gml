@@ -372,6 +372,7 @@ function pp_dialogue_closed(_d) {
 /// title marks a disabled row with a rule instead of a grey label). The set_colour calls below therefore colour the
 /// rectangles only, and pp_font_draw draws the letters exactly as the art lane authored them.
 function pp_dialogue_draw(_d) {
+    if (is_undefined(_d) || _d.closed) return;
     // Card t_769b545d: the box spends three roles and no others, ink, paper and text, and those three are roles every
     // set in data\room_palettes.json declares. The choice cursor and the page arrow used to ask for accent, and deck_day
     // (the set the small ship's deck draws in, the one room the demo talks in) declares no accent, so both drew as
@@ -387,8 +388,6 @@ function pp_dialogue_draw(_d) {
         draw_rectangle(PP_BOX_X, PP_BOX_Y, PP_BOX_X + PP_BOX_W - 1, PP_BOX_Y + PP_BOX_H - 1, true);
         draw_rectangle(PP_BOX_X + 1, PP_BOX_Y + 1, PP_BOX_X + PP_BOX_W - 2, PP_BOX_Y + PP_BOX_H - 2, true);
     }
-
-    if (is_undefined(_d) || _d.closed) return;
 
     var _page = _d.reveal.unit;
     var _page_data = _d.pages[_page];
@@ -422,7 +421,7 @@ function pp_dialogue_draw(_d) {
         if (_bust != "") _plate_x = PP_PLATE_BUST_X;
         draw_set_colour(pp_role_colour("paper"));
         draw_rectangle(_plate_x, PP_BOX_Y - 6, _plate_x + PP_PLATE_W, PP_BOX_Y + 6, false);
-        pp_font_draw(string_upper(_plate), _plate_x + 4, PP_BOX_Y - 4, 1);
+        pp_font_draw(pp_text_fit(string_upper(_plate), pp_font_cols(PP_PLATE_W - 8)), _plate_x + 4, PP_BOX_Y - 4, 1);
     }
 
     // A page that offers choices does not share its three rows with the labels (spec 05, card t_01432e14): once the
@@ -439,7 +438,7 @@ function pp_dialogue_draw(_d) {
                     PP_CHOICE_ARROW_X + PP_CHOICE_ARROW_W - 1, _choice_y + PP_CHOICE_ARROW_W, false);
             }
             draw_set_colour(pp_role_colour("ink"));
-            pp_font_draw(_d.choices[_c].label, PP_CHOICE_LABEL_X, _choice_y, 1);
+            pp_font_draw(pp_text_fit(_d.choices[_c].label, pp_font_cols(PP_FRAME_W - 16 - PP_CHOICE_LABEL_X)), PP_CHOICE_LABEL_X, _choice_y, 1);
             _c += 1;
         }
         return;
@@ -449,7 +448,7 @@ function pp_dialogue_draw(_d) {
     var _r = 0;
     while (_r < array_length(_rows)) {
         var _text = pp_text_visible(_rows[_r], _budget);
-        pp_font_draw(_text, PP_TEXT_X, PP_TEXT_Y + _r * PP_TEXT_LINE_H, 1);
+        pp_font_draw(pp_text_fit(_text, 28), PP_TEXT_X, PP_TEXT_Y + _r * PP_TEXT_LINE_H, 1);
         _budget -= array_length(_rows[_r]);
         if (_budget < 0) _budget = 0;
         _r += 1;

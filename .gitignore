@@ -95,3 +95,48 @@ output/drive/*
 !output/drive/pp_drive_shot_??.png
 cache/
 .venv/
+
+# BEGIN git_split managed block
+# Backups and logs
+*.bak*
+*.log
+*.err
+# Python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.tmp-test/
+.hermes-tmp.*/
+node_modules/
+# Generated trees and binaries (tool outputs, art scratch dirs, rendered audio; ogg and mid stay)
+tools/output/
+art/_portrait_meta/
+art/_v6_out/
+art/_v8/
+art/_rum_out/
+assets/**/*.wav
+!assets/audio/sfx/*.wav
+assets/**/*.mp3
+output/*.mp4.part
+out/
+*.exe
+*.dll
+*.win
+*.zip
+*.7z
+*.apk
+*.obj
+*.pdb
+*.so
+# Credential-like names (never committed, never read)
+.env
+.env.*
+*token*
+*secret*
+*credential*
+auth.json
+*.pem
+*.key
+# Large audio and streams are also dropped by size (over 5 MB) in git_split.py
+# END git_split managed block

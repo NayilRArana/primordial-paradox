@@ -70,7 +70,7 @@
   },
 
   "strings": {
-    "prompt": "SAY IT YOURSELF",
+    "prompt": "OR TYPE YOUR OWN LINE",
     "hint_keys": "TYPE  ENTER SEND  ESC BACK",
     "hint_grid": "D PAD MOVE  A TYPE  B DEL",
     "hint_voice": "HOLD F5 TO SPEAK",

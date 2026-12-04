@@ -233,7 +233,8 @@ function pp_talk_persona_answer(_state, _doc, _via) {
     // The history the bridge keys the turn and the last reply on, never the player's earlier lines (spec 19 section 3).
     var _row = { player_text: "", reply: [], effect: "none" };
     _row.reply = _answer.reply;
-    if (is_array(_state.live_history) && array_length(_state.live_history) >= PP_TALK_LIVE_HISTORY_MAX) {
+    if (!is_array(_state.live_history)) _state.live_history = [];
+    if (array_length(_state.live_history) >= PP_TALK_LIVE_HISTORY_MAX) {
         array_delete(_state.live_history, 0, 1);
     }
     array_push(_state.live_history, _row);
@@ -313,8 +314,9 @@ function pp_talk_persona_async(_state) {
 function pp_talk_persona_reply_rows(_state) {
     var _rows = [];
     if (!is_array(_state.live_reply)) return _rows;
-    for (var i = 0; i < array_length(_state.live_reply); i++) {
-        array_push(_rows, "* " + string(_state.live_reply[i]));
+    var _cap = min(array_length(_state.live_reply), 3);
+    for (var i = 0; i < _cap; i++) {
+        array_push(_rows, pp_text_fit("* " + string(_state.live_reply[i]), 28));
     }
     return _rows;
 }
@@ -460,7 +462,7 @@ function pp_talk_scene_open(_state) {
 /// Cancel: put the box down and let the scene carry on. A conversation nobody wanted to have is not a stuck scene,
 /// so the exchange still resolves into the beat that follows it.
 function pp_talk_scene_abandon(_state) {
-    show_debug_message("PP: talk scene abandoned at " + string(string_length(_state.live_text)) + " characters");
+    show_debug_message("PP: talk scene abandoned at " + string(variable_struct_exists(_state, "live_text") && is_string(_state.live_text) ? string_length(_state.live_text) : 0) + " characters");
     pp_talk_live_close(_state);
     _state.live_hint = "";
     _state.finished = true;
@@ -565,7 +567,7 @@ function pp_talk_scene_rows(_state) {
             array_push(_rows, "* " + string(_state.live_reply[i]));
         }
     }
-    if (_state.live_stage == "" && array_length(_state.live_reply) > 0) {
+    if (_state.live_stage == "" && is_array(_state.live_reply) && array_length(_state.live_reply) > 0) {
         array_push(_rows, pp_talk_scene_verdict_line(_state));
     }
     if (is_string(_state.live_hint) && _state.live_hint != "") array_push(_rows, _state.live_hint);
@@ -818,7 +820,10 @@ function pp_talk_persona_mode() {
             if (is_struct(_params) && variable_struct_exists(_params, "persona")) _id = string(_params.persona);
             var _state = pp_talk_persona_new(_id);
             global.pp.talk_persona = _state;
-            pp_talk_persona_open(_state);
+            if (!pp_talk_persona_open(_state)) {
+                show_debug_message("PP: talk persona mode, unknown persona " + _id);
+                _state.finished = true;
+            }
         },
         step: function(_params) {
             var _state = global.pp.talk_persona;

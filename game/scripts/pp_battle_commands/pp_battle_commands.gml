@@ -12,7 +12,8 @@ function pp_command_table() {
         { id: PPCommand.power, key: "power", label: "POWER" },
         { id: PPCommand.talk,  key: "talk",  label: "TALK"  },
         { id: PPCommand.spare, key: "spare", label: "SPARE" },
-        { id: PPCommand.item,  key: "item",  label: "ITEM"  }
+        { id: PPCommand.item,  key: "item",  label: "ITEM"  },
+        { id: PPCommand.equip, key: "equip", label: "EQUIP" }
     ];
 }
 
@@ -57,6 +58,12 @@ function pp_command_state(_battle, _cmd) {
             if (pp_battle_usable_item_count(_battle) <= 0) _reason = "pockets empty";
             if (_reason != "") return { enabled: false, reason: _reason };
             return { enabled: true, reason: "" };
+
+        case PPCommand.equip:
+            // Equip from the battle menu (2026-12-01): live when the active member owns a second weapon to hold.
+            if (array_length(pp_battle_equip_list(_battle)) < 2) _reason = pp_equip_ui_text("refused", "nothing else to hold");
+            if (_reason != "") return { enabled: false, reason: _reason };
+            return { enabled: true, reason: "" };
     }
     return { enabled: false, reason: "unknown" };
 }
@@ -64,9 +71,16 @@ function pp_command_state(_battle, _cmd) {
 /// Move the cursor by one and wrap. Disabled entries are not skipped: the player must be able to see why (spec 07
 /// rule 1), so only the reason is drawn, and the cursor still lands on them.
 function pp_command_move(_battle, _dir) {
+    // Playtest fix 2026-11-25: the menu draws two columns, so UP and DOWN walk the rows of the cursor's own column
+    // (a step of two), wrapping inside that column. The old step of one jumped across columns and felt random.
     var _n = array_length(pp_command_table());
-    _battle.cursor = ((_battle.cursor + _dir) mod _n + _n) mod _n;
+    var _col = _battle.cursor mod 2;
+    var _rows = ((_n - 1 - _col) div 2) + 1;
+    var _row = _battle.cursor div 2;
+    _row = ((_row + _dir) mod _rows + _rows) mod _rows;
+    _battle.cursor = _row * 2 + _col;
     _battle.cursor_note = "";
+    pp_audio_play("menu_move");
     return _battle.cursor;
 }
 

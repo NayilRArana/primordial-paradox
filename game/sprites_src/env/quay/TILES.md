@@ -41,7 +41,7 @@ Colours are ROLES from `data/palette.json`, not hex. The role resolves to one Ri
 |---|---|
 | no orphan pixels | 0 |
 | no dithering unless deliberate | 0 patch(es) |
-| light from the top left | 360 correct / 15 wrong (ratio 24.0) |
+| light from the top left | 362 correct / 15 wrong (ratio 24.13) |
 | 2C02 only | 0 off palette pixel(s), and tools/nes_audit_all.py re-checks every entry |
 | at most 3 colours besides the backdrop in a 16 x 16 area | enforced while drawing: a tile that leaves its palette raises |
 
@@ -67,8 +67,8 @@ Colours are ROLES from `data/palette.json`, not hex. The role resolves to one Ri
 | 15 | `window_dark` | `O` | `bg2_brick_iron` | `blood_3` `blood_4` `ink` `stone_2` | PASS (light 10%, 0 rows no dark, 37 runs, 72 inner dark) | the same window with nobody home, glass in the dark ramp |
 | 16 | `lamp_base` | `L` | `bg3_lamp_glass` | `gold_4` `gold_5` `ink` `stone_2` | n/a (light 4%, 1 rows no dark, 30 runs, 137 inner dark) | a lamp post and the pool it throws on the stone, waived: it is a light |
 | 17 | `sign_board` | `S` | `bg3_lamp_glass` | `gold_4` `gold_5` `ink` `stone_2` | n/a (light 6%, 0 rows no dark, 33 runs, 62 inner dark) | a harbour sign board, lettering as dashes, waived: it is a light |
-| 18 | `office_floor` | `f` | `bg2_brick_iron` | `blood_3` `blood_4` `ink` `stone_2` | n/a (light 11%, 0 rows no dark, 30 runs, 27 inner dark) | the dock office boards, a black joint and a lit edge per board |
-| 19 | `office_desk` | `k` | `bg2_brick_iron` | `blood_3` `blood_4` `ink` `stone_2` | PASS (light 16%, 0 rows no dark, 34 runs, 79 inner dark) | the office desk Nye works behind, drawn on its own boards |
+| 18 | `office_floor` | `f` | `bg2_brick_iron` | `blood_3` `blood_4` `ink` `stone_2` | n/a (light 11%, 0 rows no dark, 61 runs, 39 inner dark) | the dock office boards, a black joint and a lit edge per board |
+| 19 | `office_desk` | `k` | `bg2_brick_iron` | `blood_3` `blood_4` `ink` `stone_2` | PASS (light 12%, 0 rows no dark, 42 runs, 84 inner dark) | the office desk Nye works behind, drawn on its own boards |
 
 ## How to wire it
 

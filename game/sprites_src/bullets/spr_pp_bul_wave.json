@@ -1,0 +1,13 @@
+{
+  "name": "spr_pp_bul_wave",
+  "file": "spr_pp_bul_wave.png",
+  "fps": 4.0,
+  "frame_w": 16,
+  "frame_h": 16,
+  "frames": 2,
+  "format": 1,
+  "kind": "dodge_sprite",
+  "title": "spr_pp_bul_wave",
+  "transparent": true,
+  "colour_count": 3
+}

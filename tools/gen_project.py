@@ -309,7 +309,7 @@ def background_layer(colour: int) -> dict:
 def room_yy(name: str, spec: dict) -> dict:
     width, height = spec["size"]
     view = {
-        "hborder": 32, "hport": height, "hspeed": -1, "hview": width, "inherit": False,
+        "hborder": 32, "hport": height, "hspeed": -1, "hview": height, "inherit": False,
         "objectId": None, "vborder": 32, "visible": False, "vspeed": -1, "wport": width,
         "wview": width, "xport": 0, "xview": 0, "yport": 0, "yview": 0,
     }

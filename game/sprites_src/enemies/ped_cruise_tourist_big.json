@@ -1,0 +1,25 @@
+{
+  "name": "ped_cruise_tourist_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    48,
+    55
+  ],
+  "sprite": "ped_cruise_tourist",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
+}

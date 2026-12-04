@@ -61,17 +61,17 @@ A tile draws from exactly one palette, so no 16x16 area can carry a fourth colou
 | 14 | `halls_14` | `e` | `bg0_hall_wall` | `grey_4` `grey_5` | 7,3 | light 56%, 0 rows no dark, 16 runs, 75 inner dark |
 | 15 | `halls_15` | `f` | `bg0_hall_wall` | `grey_4` `grey_5` `paper` | 8,3 | light 25%, 11 rows no dark, 5 runs, 48 inner dark |
 | 16 | `halls_16` | `g` | `bg0_hall_wall` | `grey_4` `grey_5` | 9,3 | light 56%, 0 rows no dark, 16 runs, 75 inner dark |
-| 17 | `halls_17` | `h` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 1,4 | light 24%, 4 rows no dark, 16 runs, 124 inner dark |
-| 18 | `halls_18` | `i` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 2,4 | light 11%, 4 rows no dark, 16 runs, 124 inner dark |
-| 19 | `halls_19` | `j` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 3,4 | light 13%, 4 rows no dark, 16 runs, 124 inner dark |
-| 20 | `halls_20` | `k` | `bg1_hall_glass` | `ink` `paper` `sea_3` `sea_4` | 5,4 | light 9%, 0 rows no dark, 20 runs, 130 inner dark |
+| 17 | `halls_17` | `h` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 1,4 | light 12%, 4 rows no dark, 14 runs, 150 inner dark |
+| 18 | `halls_18` | `i` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 2,4 | light 8%, 4 rows no dark, 14 runs, 150 inner dark |
+| 19 | `halls_19` | `j` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 3,4 | light 10%, 4 rows no dark, 14 runs, 150 inner dark |
+| 20 | `halls_20` | `k` | `bg1_hall_glass` | `ink` `paper` `sea_3` `sea_4` | 5,4 | light 6%, 0 rows no dark, 18 runs, 156 inner dark |
 | 21 | `halls_21` | `l` | `bg0_hall_wall` | `grey_4` `grey_5` `paper` | 7,4 | light 11%, 0 rows no dark, 16 runs, 42 inner dark |
 | 22 | `halls_22` | `m` | `bg0_hall_wall` | `grey_5` `paper` | 8,4 | light 12%, 16 rows no dark, 0 runs, 0 inner dark |
 | 23 | `halls_23` | `n` | `bg0_hall_wall` | `grey_4` `grey_5` `paper` | 9,4 | light 11%, 0 rows no dark, 16 runs, 42 inner dark |
-| 24 | `halls_24` | `o` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 1,5 | light 23%, 10 rows no dark, 10 runs, 52 inner dark |
-| 25 | `halls_25` | `p` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 2,5 | light 3%, 10 rows no dark, 10 runs, 52 inner dark |
-| 26 | `halls_26` | `q` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 3,5 | light 11%, 10 rows no dark, 10 runs, 52 inner dark |
-| 27 | `halls_27` | `r` | `bg1_hall_glass` | `ink` `paper` `sea_3` `sea_4` | 5,5 | light 3%, 0 rows no dark, 20 runs, 70 inner dark |
+| 24 | `halls_24` | `o` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 1,5 | light 17%, 10 rows no dark, 8 runs, 66 inner dark |
+| 25 | `halls_25` | `p` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 2,5 | light 2%, 10 rows no dark, 8 runs, 66 inner dark |
+| 26 | `halls_26` | `q` | `bg1_hall_glass` | `ink` `paper` `sea_4` | 3,5 | light 9%, 10 rows no dark, 8 runs, 66 inner dark |
+| 27 | `halls_27` | `r` | `bg1_hall_glass` | `ink` `paper` `sea_3` `sea_4` | 5,5 | light 2%, 0 rows no dark, 18 runs, 84 inner dark |
 | 28 | `halls_28` | `s` | `bg0_hall_wall` | `grey_4` `grey_5` `paper` | 7,5 | light 5%, 0 rows no dark, 17 runs, 48 inner dark |
 | 29 | `halls_29` | `t` | `bg0_hall_wall` | `grey_4` `grey_5` | 8,5 | light 94%, 15 rows no dark, 1 runs, 14 inner dark |
 | 30 | `halls_30` | `u` | `bg0_hall_wall` | `grey_4` `grey_5` `paper` | 9,5 | light 5%, 0 rows no dark, 17 runs, 48 inner dark |
@@ -143,9 +143,9 @@ A tile draws from exactly one palette, so no 16x16 area can carry a fourth colou
 | distinct_colours | 9 |
 | orphan_pixels | 0 |
 | dither_patches | 0 |
-| light_direction_correct | 5925 |
-| light_direction_wrong | 652 |
-| light_direction_ratio | 9.09 |
+| light_direction_correct | 5893 |
+| light_direction_wrong | 636 |
+| light_direction_ratio | 9.27 |
 | palette_groups_spent | 3 |
 
 ## How to wire it

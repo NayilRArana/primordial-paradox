@@ -118,6 +118,16 @@ function pp_text_reveal_step(_rv, _fast) {
     _rv.steps += 1;
     if (_rv.wait > 0) {
         _rv.wait -= 1;
+        if (_rv.wait == 0 && _rv.revealed >= pp_text_unit_length(_rv)) {
+            if (_rv.unit + 1 >= array_length(_rv.units)) {
+                _rv.done = true;
+            } else if (_rv.auto) {
+                _rv.unit += 1;
+                _rv.revealed = 0;
+                _rv.acc = 0;
+                _rv.wait = max(_rv.wait, _rv.gap);
+            }
+        }
         return;
     }
     if (_rv.revealed >= pp_text_unit_length(_rv)) return;

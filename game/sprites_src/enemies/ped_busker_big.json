@@ -1,0 +1,27 @@
+{
+  "name": "ped_busker_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    3,
+    8,
+    19,
+    24,
+    35,
+    45,
+    48,
+    54,
+    61
+  ],
+  "sprite": "ped_busker",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
+}

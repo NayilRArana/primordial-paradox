@@ -1,0 +1,13 @@
+{
+  "name": "spr_pp_bul_tsunami",
+  "file": "spr_pp_bul_tsunami.png",
+  "fps": 4.0,
+  "frame_w": 32,
+  "frame_h": 32,
+  "frames": 2,
+  "format": 1,
+  "kind": "dodge_sprite",
+  "title": "spr_pp_bul_tsunami",
+  "transparent": true,
+  "colour_count": 3
+}

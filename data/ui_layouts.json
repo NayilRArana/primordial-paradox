@@ -157,6 +157,15 @@
           "w": 3,
           "h": 4,
           "pixels": "24x32"
+        },
+        {
+          "member": "PERCY",
+          "name": "PERCY",
+          "x": 28,
+          "y": 16,
+          "w": 3,
+          "h": 4,
+          "pixels": "24x32"
         }
       ],
       "text": {
@@ -173,9 +182,9 @@
         ],
         "status_header": "NAME      HP",
         "status_rows": [
-          "ZANDER  HP 20",
-          "KONRAD  HP 20",
-          "HADRIAN HP 20"
+          "ZANDER  HP 18",
+          "KONRAD  HP 24",
+          "HADRIAN HP 21"
         ]
       },
       "cursors": [
@@ -204,6 +213,13 @@
         {
           "x": 224,
           "y": 96,
+          "w": 24,
+          "h": 32,
+          "role": "party"
+        },
+        {
+          "x": 224,
+          "y": 128,
           "w": 24,
           "h": 32,
           "role": "party"
@@ -409,43 +425,43 @@
       "h": 168
     },
     "enemy": {
-      "cx": 168,
+      "cx": 80,
       "feet": 112,
       "frame_w": 64,
       "frame_h": 80,
       "suffix": "_big"
     },
     "plate": {
-      "x": 8,
+      "x": 128,
       "y": 56,
       "w": 15,
-      "h": 4,
+      "h": 7,
       "name_y": 60,
       "hp_y": 69,
       "mercy_y": 77,
-      "label_x": 16,
-      "bar_x": 80,
-      "bar_w": 40,
+      "label_x": 136,
+      "bar_x": 204,
+      "bar_w": 36,
       "bar_h": 6
     },
     "panel": {
-      "x": 8,
-      "y": 116,
-      "w": 30,
-      "h": 6,
-      "party_x": 20,
+      "x": 0,
+      "y": 136,
+      "w": 32,
+      "h": 4,
+      "party_x": 12,
       "party_step": 56,
       "party_y": 120,
-      "name_y": 153,
+      "name_y": 152,
       "name_dx": 12,
-      "rule_x": 176,
+      "rule_x": 172,
       "stat_x": 180,
-      "hp_y": 122,
-      "hp_bar_y": 131,
-      "will_y": 139,
-      "will_bar_y": 148,
+      "hp_y": 138,
+      "hp_bar_y": 147,
+      "will_y": 154,
+      "will_bar_y": 163,
       "bar_w": 60,
-      "bar_h": 6
+      "bar_h": 4
     },
     "message": {
       "x": 0,

@@ -171,21 +171,27 @@ def check(root: str = ROOT) -> list[str]:
     # Included Files must match the mirror that sync_data.py builds.
     data_dir = os.path.join(root, "game", "datafiles")
     expected = set()
-    if os.path.isdir(data_dir):
+    have_mirror = os.path.isdir(data_dir)
+    if have_mirror:
         for dirpath, _dirnames, filenames in os.walk(data_dir):
             for fname in filenames:
                 expected.add(os.path.relpath(os.path.join(dirpath, fname), data_dir).replace("\\", "/"))
-    listed_files = set()
-    for entry in yyp.get("IncludedFiles", []):
-        file_path = entry.get("filePath", "")
-        rel = file_name = entry.get("name", "")
-        if file_path and file_path != "datafiles" and file_path.startswith("datafiles/"):
-            rel = file_path[len("datafiles/"):] + "/" + file_name
-        listed_files.add(rel)
-    for rel in sorted(expected - listed_files):
-        errors.append("PrimordialParadox.yyp: game/datafiles/%s is not listed as an Included File" % rel)
-    for rel in sorted(listed_files - expected):
-        errors.append("PrimordialParadox.yyp: lists Included File %s which is not in game/datafiles" % rel)
+    else:
+        # game/datafiles is a generated mirror (sync_data.py) and is gitignored, so a clean
+        # checkout (CI) does not have it. The Included Files comparison needs it: skip, say so.
+        print("check_project: game/datafiles absent (generated, gitignored); Included Files check skipped")
+    listed_files = set() if have_mirror else None
+    if have_mirror:
+        for entry in yyp.get("IncludedFiles", []):
+            file_path = entry.get("filePath", "")
+            rel = file_name = entry.get("name", "")
+            if file_path and file_path != "datafiles" and file_path.startswith("datafiles/"):
+                rel = file_path[len("datafiles/"):] + "/" + file_name
+            listed_files.add(rel)
+        for rel in sorted(expected - listed_files):
+            errors.append("PrimordialParadox.yyp: game/datafiles/%s is not listed as an Included File" % rel)
+        for rel in sorted(listed_files - expected):
+            errors.append("PrimordialParadox.yyp: lists Included File %s which is not in game/datafiles" % rel)
 
     # Nothing in the shipped tree may reach into the study copies (PLAN.md section 1).
     for dirpath, _dirnames, filenames in os.walk(os.path.join(root, "game")):

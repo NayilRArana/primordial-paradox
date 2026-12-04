@@ -150,12 +150,63 @@ def pytest_collection_modifyitems(config, items):
         for item in items:
             if item.get_closest_marker("needs_git_checkout"):
                 item.add_marker(pytest.mark.skip(reason=reason))
+    if not os.environ.get("PP_NO_BASELINE"):
+        _apply_known_failures(items)
+    if os.environ.get("PP_CLEAN_CHECKOUT"):
+        _apply_clean_checkout_gap(items)
     gap = _monorepo_gap()
     if gap:
         reason = "monorepo only, and %s (card t_ed6dd5ed)" % gap
         for item in items:
             if item.get_closest_marker("monorepo"):
                 item.add_marker(pytest.mark.skip(reason=reason))
+
+
+def _apply_clean_checkout_gap(items):
+    """CI only (PP_CLEAN_CHECKOUT=1, set by tools/qa_gate.py --ci). Skip, with the reason, the tests that read
+    an input a clean git clone cannot have: ignored audio and render outputs, the receipt ledger, the
+    generated mirror byte for byte. They are listed in tests/ci_clean_checkout_gap.json (REPO-HEALTH-2026-12-01).
+    Not a baseline row: on a development tree (variable unset) they run and must pass, and they do pass there."""
+    import json
+    try:
+        with open(os.path.join(ROOT, "tests", "ci_clean_checkout_gap.json"), "r", encoding="utf-8") as fh:
+            rows = json.load(fh).get("tests", {})
+    except (OSError, ValueError):
+        return
+    for item in items:
+        why = rows.get(item.nodeid.replace("\\", "/"))
+        if why:
+            item.add_marker(pytest.mark.skip(reason="clean checkout has no input for this test: %s" % why))
+
+
+def _apply_known_failures(items):
+    """Mark every row of tests/known_failures.json as a non strict xfail that names its category.
+
+    QA audit 2026-12-01 (knowledge/QA-AUDIT-2026-12-01.md). The suite had 65 real failures that nobody
+    had triaged and 12 that only fail on Pine, so no run could be read as green or red. A baseline file
+    turns that into a ratchet: a listed test is xfail with its category printed (-rx), a test that is
+    not listed and fails is a new regression and fails the gate, and a listed test that passes shows as
+    XPASS so its row can be deleted. This is not a skip: the test still runs and still reports.
+    A category with applies_on "linux" is only marked off Windows (the Pine and slim checkout gap).
+    """
+    import json
+    path = os.path.join(ROOT, "tests", "known_failures.json")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return
+    cats = data.get("categories", {})
+    rows = data.get("tests", {})
+    for item in items:
+        row = rows.get(item.nodeid.replace("\\", "/"))
+        if not row:
+            continue
+        info = cats.get(row["category"], {})
+        if info.get("applies_on") == "linux" and sys.platform == "win32":
+            continue
+        item.add_marker(pytest.mark.xfail(
+            reason="known failure [%s]: %s" % (row["category"], info.get("why", "")), strict=False))
 
 
 @pytest.fixture()

@@ -1,0 +1,8 @@
+{
+  "fps": 6.0,
+  "frame_h": 24,
+  "frame_w": 16,
+  "frames": 8,
+  "name": "percy_ow_r3",
+  "note": "Percy overworld sheet in the accepted battle style. 16x24 frames (R5 exception to the 16 px pin: face, beard and trident prongs cannot survive 16 px). One generated pose per direction row, walk frame is the sprite_pipe bob, left mirrors right. Bottom anchored, drawn with PP_PERCY_DY -8 so feet line up with 16 tall people."
+}

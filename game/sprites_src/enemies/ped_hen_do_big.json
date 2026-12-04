@@ -1,0 +1,26 @@
+{
+  "name": "ped_hen_do_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    8,
+    24,
+    32,
+    37,
+    45,
+    48,
+    53,
+    61
+  ],
+  "sprite": "ped_hen_do",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
+}

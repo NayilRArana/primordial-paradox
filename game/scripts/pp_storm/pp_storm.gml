@@ -50,12 +50,15 @@ function pp_storm_state() {
 
 /// True when this world is the quay.
 function pp_storm_active(_world) {
+    // Calm quay (2026-11-30): once every encounter is killed there is no storm: no flash, HUD, gate or wind sound.
+    if (pp_world_calm()) return false;
     return is_struct(_world) && is_struct(_world.map) && _world.map.id == PP_STORM_ROOM;
 }
 
 /// Is the block exit open? The flag is the one both Morgan outcomes set, so the gate opens for the spare and for the
 /// kill alike; the bar's number is what tells the spare from the kill, not the gate's state.
 function pp_storm_gate_open() {
+    if (pp_world_calm()) return true;
     if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
     return pp_ledger_flag(global.pp_ledger, PP_STORM_GATE_FLAG);
 }
@@ -75,6 +78,7 @@ function pp_storm_mercy() {
 /// Wind strength, 0 to 100: the complement of the mercy the Morgan fight reached, and zero once the exit is open, so
 /// the same bar that fell while the player talked empties when the world changes.
 function pp_storm_wind() {
+    if (pp_world_calm()) return 0;
     if (pp_storm_gate_open()) return 0;
     var _m = pp_storm_mercy();
     if (_m >= 0) return 100 - _m;
@@ -210,46 +214,13 @@ function pp_storm_gate_draw(_world, _s) {
     pp_font_draw_plated_centre("WIND", pp_storm_gate_tag_x(_gx, _gw, "WIND"), _gy + 4, 1);
 }
 
-/// The seeded clock and the wind meter. The clock is the storm's own step count read at 60 steps a second, so it
-/// visibly runs; the pip lights for the eight steps of a flash. The bar is the wind, which is the complement of the
-/// mercy the Morgan fight reached, and the row under it prints that mercy, so the two numbers are one value.
+/// MERCY SEPARATION (2026-12-02): the overworld mercy meter is gone. Mercy is an in-battle meter only
+/// (pp_battle_director talk_mercy, drawn on the battle screen); wanted level is the overworld value only
+/// (pp_police_hud_draw). The world mercy number that used to be drawn here, the weighted share of spared
+/// fights from the ledger counters, conflated the two, so this draws nothing. The storm's own wind gate
+/// still reads the mercy the Morgan fight carried (pp_storm_mercy), and the storm ending is unchanged.
 function pp_storm_hud_draw(_s) {
-    var _y = PP_STORM_HUD_Y;
-    var _secs = _s.steps div 60;
-    var _clock = "STORM " + string(_secs div 60) + ":" + string_format(_secs mod 60, 2, 0);
-    pp_font_draw_plated_centre(_clock, 8 + floor(pp_font_width(_clock) / 2), _y, 1);
-
-    var _pip_x = 14 + pp_font_width(_clock);
-    draw_set_colour(pp_role_colour("ink"));
-    draw_rectangle(_pip_x - 1, _y - 1, _pip_x + 6, _y + 6, false);
-    draw_set_colour(pp_role_colour((_s.flash_left > 0) ? "text" : "dim"));
-    draw_rectangle(_pip_x, _y, _pip_x + 5, _y + 5, false);
-
-    var _wind = pp_storm_wind();
-    var _mercy = pp_storm_mercy();
-    var _right = PP_FRAME_W - 8;
-    var _bar_w = PP_STORM_BAR_CELLS * PP_STORM_BAR_CELL_W;
-    var _num = string(_wind);
-    // A fixed three digit field, so the bar does not jump sideways the step the number drops from 100 to 0.
-    var _num_x = _right - PP_STORM_DIGIT_W * 3;
-    var _bar_x = _num_x - 4 - _bar_w;
-    var _wind_x = _bar_x - 4 - pp_font_width("WIND");
-    pp_font_draw("WIND", _wind_x, _y, 1);
-
-    draw_set_colour(pp_role_colour("ink"));
-    draw_rectangle(_bar_x - 1, _y - 1, _bar_x + _bar_w, _y + 5, false);
-    var _lit = floor((_wind * PP_STORM_BAR_CELLS + 99) / 100);
-    var _c = 0;
-    while (_c < PP_STORM_BAR_CELLS) {
-        draw_set_colour(pp_role_colour((_c < _lit) ? "warn" : "dim"));
-        draw_rectangle(_bar_x + _c * PP_STORM_BAR_CELL_W, _y,
-                       _bar_x + _c * PP_STORM_BAR_CELL_W + PP_STORM_BAR_CELL_W - 2, _y + 4, false);
-        _c += 1;
-    }
-    pp_font_draw(_num, _num_x, _y, 1);
-
-    var _label = "MERCY " + ((_mercy >= 0) ? string(_mercy) : "0");
-    pp_font_draw_plated_centre(_label, _right - floor(pp_font_width(_label) / 2), _y + 9, 1);
+    return;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -259,7 +230,7 @@ function pp_storm_hud_draw(_s) {
 function pp_possession_tint(_actor_id, _on) {
     if (!variable_global_exists("pp") || !is_struct(global.pp) || !variable_struct_exists(global.pp, "world")) return false;
     var _world = global.pp.world;
-    if (!is_struct(_world) || !variable_struct_exists(_world.actors, string(_actor_id))) return false;
+    if (!is_struct(_world) || !variable_struct_exists(_world, "actors") || !variable_struct_exists(_world.actors, string(_actor_id))) return false;
     _world.actors[$ string(_actor_id)].possessed = (_on == true);
     return true;
 }

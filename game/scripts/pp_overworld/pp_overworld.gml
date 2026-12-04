@@ -16,6 +16,15 @@
 
 /// A fresh overworld on a map and spawn point.
 function pp_overworld_new(_map_id, _spawn_name) {
+    // CALM FIX 2026-11-30: every map load (and so every save load) checks the unlock first, so a ledger that already holds the
+    // kills latches the calm before the actors and markers are placed.
+    pp_calm_evaluate();
+    // WANTED (2026-12-02): a save written before percy_resolved existed still carries percy_killed or
+    // percy_spared, so the civilians-after-Percy gate is migrated here, once, on the new world.
+    if (variable_global_exists("pp_ledger") && is_struct(global.pp_ledger)
+        && (pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "percy_spared"))) {
+        pp_ledger_set_flag(global.pp_ledger, "percy_resolved", true);
+    }
     var _map = pp_map_load(_map_id);
     if (is_undefined(_map)) return undefined;
     var _spawn = pp_map_spawn_point(_map, _spawn_name);
@@ -52,15 +61,28 @@ function pp_overworld_new(_map_id, _spawn_name) {
         music: "",
         sfx: "",
         battle_request: "",
+        // LIFECYCLE 2026-12-01: steps left in which no new fight may start after one was handed to the app (the app needs a few
+        // steps to swap modes, and the world kept stepping and re-touched the same officer 7 times).
+        battle_hold: 0,
         battle_done: "",
         talk_request: "",
+        // R2 (R01): a pending fight ask. While a fight_ask dialogue is open this holds the encounter id the YES
+        // answer will start ("" when no ask is open), and fight_ask_marker holds the respawn key of a pedestrian
+        // marker that asked, so declining leaves the pedestrian standing.
+        fight_ask: "",
+        fight_ask_marker: "",
+        // The open shop menu (pp_shop.gml), undefined while closed. Declared at birth because the step and draw read it.
+        shop: undefined,
+        // The pause menu (pp_pause_menu.gml); closed until the menu key opens it. Declared at birth because step and draw read it.
+        pause: pp_pause_menu_new(),
         // The walk state's step events (card t_bba01b96). A step boundary pushes one event here and plays nothing
         // itself; pp_audio_walk_events drains the queue once per step and plays the cue the event names, so a sound
         // is no longer started from inside the walk. Declared at birth because the drain reads it on the first step
         // of the game, and a key a struct does not carry is a crash on that step.
         walk_events: [],
         spawn_name: _spawn_name,
-        map_changes: 0
+        map_changes: 0,
+        calm_state: pp_world_calm()
     };
     pp_overworld_camera_follow(_world);
 
@@ -82,6 +104,43 @@ function pp_overworld_new(_map_id, _spawn_name) {
         }
     }
     return _world;
+}
+
+/// CALM FIX 2026-11-30: bring a LIVE world in line with the calm state without a map reload. The calm actors (the dealer) are
+/// placed and the storm's actors (calm_hide) removed; the calm markers and the storm read pp_world_calm live every frame.
+function pp_overworld_actors_refresh(_world) {
+    if (is_undefined(_world) || !is_struct(_world.map) || !is_array(_world.map.actors)) return;
+    for (var _i = 0; _i < array_length(_world.map.actors); _i += 1) {
+        var _a = _world.map.actors[_i];
+        var _key = string(_a.id);
+        var _live = pp_overworld_actor_new(_a);
+        var _has = variable_struct_exists(_world.actors, _key);
+        // R8: any actor the placement rule now refuses (gone, calm, condition or recruited) leaves the live map, not
+        // only a calm_hide one. That is what takes Morgan off the bridge in the same session he is resolved, so the
+        // bridge he stood on is walkable without a map reload, and it is what lets a condition actor appear.
+        if (is_undefined(_live) && _has) variable_struct_remove(_world.actors, _key);
+        if (!is_undefined(_live) && !_has) _world.actors[$ _key] = _live;
+    }
+}
+
+/// CALM FIX 2026-11-30: the live calm check. Runs on entering the overworld, after a fight, and every 15 steps. When the calm
+/// begins it refreshes the actors and, once ever (flag calm_announced), shows the deadpan box.
+function pp_calm_world_sync(_world) {
+    if (is_undefined(_world)) return;
+    pp_calm_evaluate();
+    var _calm = pp_world_calm();
+    // R8: refresh every sync (every 15 steps), not only on a calm change. A condition or gone flag set by a fight
+    // mid session (Morgan resolved, so the dealer appears and Morgan leaves the bridge) is a placement change too,
+    // and waiting for a map reload left both in the old state.
+    pp_overworld_actors_refresh(_world);
+    if (_calm != _world.calm_state) {
+        _world.calm_state = _calm;
+    }
+    if (_calm && !pp_ledger_flag(global.pp_ledger, "calm_announced")
+        && !pp_scene_running(_world.scene) && is_undefined(_world.dialogue) && is_undefined(_world.shop)) {
+        pp_ledger_set_flag(global.pp_ledger, "calm_announced", true);
+        _world.dialogue = pp_dialogue_open("calm_begins");
+    }
 }
 
 function pp_overworld_hero(_tx, _ty) {
@@ -161,6 +220,11 @@ function pp_world_feet_box(_px, _py) {
 
 /// True when the feet box would overlap a blocked tile or an actor if the figure stood at this position. The map is
 /// asked per TILE (pp_map_walkable), which is the same collision grid every rail and every data checker already reads.
+/// R2 (R11, R12): a tile that fires on confirm (a door, a sign, a shop, a scene) is also solid, so the hero stops in
+/// front of it instead of clipping a step into the door art; confirm still reaches it from the tile ahead
+/// (pp_overworld_confirm_target). A pedestrian marker is solid too, so the hero stops beside a pedestrian and talks
+/// to them instead of standing on them; wild markers stay walkable so that is how they fire on touch. Touch triggers
+/// stay walkable, because stepping onto them is how they fire.
 function pp_world_blocked(_world, _px, _py) {
     var _b = pp_world_feet_box(_px, _py);
     var _tx1 = floor(_b.x1 / PP_TILE);
@@ -171,6 +235,17 @@ function pp_world_blocked(_world, _px, _py) {
         for (var _tx = _tx1; _tx <= _tx2; _tx += 1) {
             if (!pp_map_walkable(_world.map, _tx, _ty)) return true;
             if (!is_undefined(pp_overworld_actor_at(_world, _tx, _ty))) return true;
+            var _tr = pp_map_trigger_at(_world.map, _tx, _ty);
+            if (!is_undefined(_tr)) {
+                if (string(_tr.kind) == "marker") {
+                    if (variable_struct_exists(_tr, "marker_kind") && string(_tr.marker_kind) == "pedestrian") {
+                        var _mkey = string(_tx) + "_" + string(_ty);
+                        if (!variable_struct_exists(_world.marker_off, _mkey)) return true;
+                    }
+                } else if (!pp_trigger_is_touch(_tr)) {
+                    return true;
+                }
+            }
         }
     }
     return false;
@@ -569,9 +644,11 @@ function pp_overworld_start_scene(_world, _scene_id) {
     return _world.scene;
 }
 
+#macro PP_BATTLE_HOLD_STEPS 15
+
 /// Start an encounter: the app owns the mode swap, the world only asks.
 function pp_overworld_start_encounter(_world, _encounter_id) {
-    if (_world.battle_request != "") return false;
+    if (_world.battle_request != "" || _world.battle_hold > 0) return false;
     _world.battle_request = _encounter_id;
     // The proof line FIRST-FIGHT-WIRE asks for: one unconditional line naming the encounter, the map and the tile the
     // hero stood on when the trigger fired, so a run that reached the fight and a run that never did can be told apart
@@ -580,6 +657,28 @@ function pp_overworld_start_encounter(_world, _encounter_id) {
         + " " + string(_world.hero.tx) + "," + string(_world.hero.ty));
     // Card t_009836b9: a fight the route names puts the route on that row, whichever door started it.
     pp_route_battle_started(_encounter_id);
+    return true;
+}
+
+/// R2 (R01): the encounter a talkable actor fights, or "" when talking to them never starts a fight. Morgan and
+/// Percy are storm map bosses and never asked (they carry scenes, so pp_flow_actor_scene_due owns them first);
+/// the shopkeeper, the dealer and the save stars are not fighters either. Only actors with a mapped encounter ask.
+function pp_overworld_actor_encounter(_actor) {
+    var _id = string(_actor.name);
+    if (_id == "morgan" || _id == "percy") return "";
+    if (variable_struct_exists(_actor, "scene") && string(_actor.scene) != "") return "";
+    if (_id == "navy_sailor") return "tutorial_sailors";
+    return "";
+}
+
+/// R2 (R01): open the fight ask for an encounter. The fight_ask dialogue carries YES and NO choices; YES sets the
+/// fight_ask_yes flag and the close of that dialogue starts the fight (see the dialogue branch of
+/// pp_overworld_step). _marker_key is the pedestrian marker respawn key, "" for an actor ask.
+function pp_overworld_fight_ask(_world, _encounter_id, _marker_key, _name) {
+    _world.fight_ask = string(_encounter_id);
+    _world.fight_ask_marker = string(_marker_key);
+    _world.dialogue = pp_dialogue_open("fight_ask");
+    show_debug_message("PP dialogue: fight_ask with " + string(_name) + " encounter " + string(_encounter_id));
     return true;
 }
 
@@ -618,8 +717,20 @@ function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_
         }
     }
     _world.trigger_lock = PP_TRIGGER_LOCK_STEPS;
+    _world.battle_hold = 0;
+    // WANTED (2026-12-02): the Percy fight ending marks Percy resolved on both routes, so the civilians are
+    // present and fightable after Percy on the spare route and the kill route alike, and puts wanted at
+    // exactly 0 whether Percy was killed or spared (pp_police_reset_wanted). A defeat or an interruption
+    // of the Percy fight does neither.
+    if ((_outcome == "kill" || _outcome == "spare") && pp_flow_encounter_enemy(_encounter_id) == "percy") {
+        pp_ledger_set_flag(global.pp_ledger, "percy_resolved", true);
+        pp_police_reset_wanted(_world);
+    }
+    pp_police_battle_finished(_world, _encounter_id, _outcome);
     // Card FLOW: the D7 result line, the killed actor gone from the room, the spared one released from the storm.
     pp_flow_battle_result(_world, _encounter_id, _outcome);
+    // R2 (R16, R17): what a spare does on the map, by who was spared.
+    if (_outcome == "spare") pp_overworld_spare_effect(_world, _encounter_id);
     // Card t_009836b9: the route follows the fight out too, so the step after the demo's first fight is the save step
     // the route authors. The call sits before the handoff branch because an interrupted fight hands a scene over and
     // the route still has to move on from the fight row.
@@ -639,6 +750,57 @@ function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_
     show_debug_message("PP: fight handed over to scene " + string(_handoff_scene) + " with no press");
 }
 
+/// R2 (R16, R17): what a spare does on the map. Percy the map boss mysteriously heals (a flag and a log line; he
+/// was never destroyed by a spare). A spared storm enemy (a wild marker, not Morgan) goes away for the run: its
+/// marker clock is set past any respawn, because the wild respawn is only 30 steps. A spared NPC with no damage
+/// done stays on the map. A spared NPC who took damage disappears, the NHS takes them (a dialogue line), mercy
+/// falls by the damage share, and damage at or over half their max also counts as one wanted incident (heat),
+/// which is less than a kill breaking the same rules. Morgan is never touched here; his own spare flow owns him.
+function pp_overworld_spare_effect(_world, _encounter_id) {
+    var _enemy = pp_flow_encounter_enemy(_encounter_id);
+    var _damage = 0;
+    var _max_hp = 0;
+    var _mercy = -1;
+    if (is_struct(global.pp) && variable_struct_exists(global.pp, "last_battle") && is_struct(global.pp.last_battle)) {
+        if (variable_struct_exists(global.pp.last_battle, "damage_done")) _damage = global.pp.last_battle.damage_done;
+        if (variable_struct_exists(global.pp.last_battle, "enemy_max_hp")) _max_hp = global.pp.last_battle.enemy_max_hp;
+        if (variable_struct_exists(global.pp.last_battle, "mercy")) _mercy = global.pp.last_battle.mercy;
+    }
+    if (_enemy == "percy") {
+        pp_ledger_set_flag(global.pp_ledger, "percy_healed_mystery", true);
+        show_debug_message("PP: Percy mysteriously healed after the spare");
+        return;
+    }
+    if (_enemy == "morgan") return;
+    var _enc = pp_data_find(global.pp_data.encounters.encounters, _encounter_id);
+    var _ped = is_struct(_enc) && variable_struct_exists(_enc, "pedestrian") && _enc.pedestrian;
+    if (!_ped) {
+        // A storm enemy spared: gone for the run. Every marker that names this encounter is put on a long clock.
+        var _trs = _world.map.triggers;
+        for (var i = 0; i < array_length(_trs); i++) {
+            if (string(_trs[i].kind) == "marker" && string(_trs[i].id) == string(_encounter_id)) {
+                _world.marker_off[$ string(_trs[i].x) + "_" + string(_trs[i].y)] = 999999;
+            }
+        }
+        show_debug_message("PP: storm enemy spared and gone " + string(_encounter_id));
+        return;
+    }
+    if (_damage <= 0) {
+        show_debug_message("PP: NPC spared clean, stays on the map " + string(_encounter_id));
+        return;
+    }
+    // Damaged mercy: the NHS takes them. Mercy falls by the share of their max HP the fight took.
+    if (_mercy >= 0 && _max_hp > 0) {
+        global.pp.last_battle.mercy = clamp(floor(_mercy * (1 - clamp(_damage / _max_hp, 0, 1))), 0, 100);
+    }
+    if (_max_hp > 0 && _damage * 2 >= _max_hp) {
+        pp_ledger_add_civilian_kill(global.pp_ledger);
+        show_debug_message("PP: damaged mercy counted as one wanted incident");
+    }
+    _world.dialogue = pp_dialogue_open("mercy_nhs");
+    show_debug_message("PP: NPC taken to hospital by the NHS " + string(_encounter_id) + " damage " + string(_damage));
+}
+
 /// A once trigger is remembered in the ledger so a door stays open across a save and load (spec 04 rule 3).
 function pp_overworld_trigger_seen(_world, _trigger) {
     return pp_ledger_flag(global.pp_ledger, pp_overworld_trigger_flag(_world, _trigger));
@@ -648,10 +810,106 @@ function pp_overworld_trigger_flag(_world, _trigger) {
     return "trig_" + string(_world.map.id) + "_" + string(_trigger.x) + "_" + string(_trigger.y);
 }
 
+/// The sprite a side fight's marker is drawn as, or "" for any other marker (which keeps the plain block).
+function pp_overworld_marker_sprite(_encounter_id) {
+    var _name = "";
+    switch (_encounter_id) {
+        case "quay_gull": _name = "spr_pp_bul_gull"; break;
+        case "quay_rats": _name = "spr_pp_bul_rat"; break;
+        case "quay_knot": _name = "spr_pp_bul_knot"; break;
+        case "quay_officer": _name = "spr_pp_bul_stamp"; break;
+        case "quay_wave": _name = "spr_pp_bul_wave"; break;
+        case "office_slime": _name = "spr_pp_bul_slime"; break;
+    }
+    if (_name != "" && !pp_art_has(_name)) return "";
+    return _name;
+}
+
+/// Draw a side fight's marker: the bullet art of its attack, centred on its tile, so the player sees a gull, a rat or a
+/// puddle and not a block (the wave is 16 wide). Frames 0 and 1 only; the second pair of a sheet is for bullets.
+function pp_overworld_side_marker_draw(_world, _tr, _name, _ox, _oy) {
+    var _sw = pp_art_info(_name).frame_w;
+    var _sx = _tr.x * PP_TILE - floor(_world.cam_x) + ((PP_TILE - _sw) div 2) + _ox;
+    var _sy = _tr.y * PP_TILE - floor(_world.cam_y) + ((PP_TILE - _sw) div 2) + _oy;
+    pp_art_draw_plain(_name, pp_art_frame_at(_name, _world.steps) mod 2, _sx, _sy);
+}
+
+/// True when the calm gate hides this marker: calm only before calm, calm off after it. Pedestrian (civilian)
+/// markers are not calm gated at all (2026-12-02): they are hidden until Percy is resolved on either route,
+/// and present and fightable after Percy on the spare route and the kill route alike. Their presence is
+/// never tied to all_encounters_killed; ending the storm stays as it is.
+function pp_overworld_marker_hidden(_tr) {
+    if (variable_struct_exists(_tr, "marker_kind") && string(_tr.marker_kind) == "pedestrian") {
+        return !(pp_ledger_flag(global.pp_ledger, "percy_resolved") || pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "percy_spared"));
+    }
+    if (!variable_struct_exists(_tr, "calm")) return false;
+    if (string(_tr.calm) == "only") return !pp_world_calm();
+    if (string(_tr.calm) == "off") return pp_world_calm();
+    return false;
+}
+
+/// R3 (R27): the deterministic pedestrian look. A look pinned in the trigger row wins only when it is inside the
+/// per type frame range 8 to 29; an out of range pin falls through to the hash below, so a bad data edit can never
+/// draw the dealer frame, frame 0 to 6, or past the last frame of the 30 frame sheet. Otherwise the look is a hash
+/// of the trigger id and its tile, in the per type frame range 8 to 29, so the same marker always draws the same
+/// frame. Frames 0 to 6 are the generic crowd and 7 is the dealer, and neither is ever handed out here:
+/// pp_overworld_draw_actors keeps the dealer on frame 7 and test_r2_round2 pins the quay looks to 8 to 15. No random
+/// or step count is read, so a reload cannot dress the same pedestrian differently.
+function pp_overworld_ped_look(_tr) {
+    if (variable_struct_exists(_tr, "look") && _tr.look >= 8 && _tr.look <= 29) return _tr.look;
+    var _id = string(_tr.id);
+    var _hash = 0;
+    var _i = 1;
+    while (_i <= string_length(_id)) {
+        _hash = (_hash * 31 + ord(string_char_at(_id, _i))) mod 1000003;
+        _i += 1;
+    }
+    _hash = (_hash + _tr.x * 7 + _tr.y * 13) mod 22;
+    return 8 + _hash;
+}
+
+/// R3 (R27): the encounter whose battle sprite matches a pedestrian frame. Frames 8 and up of ped_ow_v1
+/// are one frame per pedestrian type in the order of art/make_pedestrians.py LOOKS (look_index is 8 plus
+/// the roster index), so frame 8 is walk_soton_student and frame 29 is walk_crane_op. The cloth colour of
+/// each frame is the type's own colour from that table, which is why this is the closest frame to the
+/// battle sprite: it is the frame authored for that battle sprite. "" for any frame outside 8 to 29.
+function pp_overworld_ped_encounter_for_look(_look) {
+    var _ids = ["walk_soton_student", "walk_solent_student", "walk_chip_shop", "walk_landlord", "walk_foreman",
+        "walk_ladder", "walk_saints_fan", "walk_pompey_fan", "walk_cruise_tourist", "walk_greggs", "walk_warden",
+        "walk_gull_thief", "walk_spoons", "walk_hen_do", "walk_ferry", "walk_wi_lady", "walk_mudlark",
+        "walk_busker", "walk_dog_walker", "walk_sotonian", "walk_cyclist", "walk_crane_op"];
+    var _k = _look - 8;
+    if (_k < 0 || _k >= array_length(_ids)) return "";
+    return _ids[_k];
+}
+
+/// R3 (R27): the encounter a pedestrian marker starts. The drawn frame decides, so the battle sprite is
+/// the one the player saw on the map. A frame outside the per type range returns "", and the caller falls
+/// back to pp_pedestrian_pick, never to a random pick and never to an empty encounter id.
+function pp_overworld_ped_encounter(_tr) {
+    return pp_overworld_ped_encounter_for_look(pp_overworld_ped_look(_tr));
+}
+
+/// Draw a pedestrian marker from the generic pedestrian sheet. Returns true when it handled the marker (drawn, or
+/// respawning), false for any other marker or when the sheet is missing (the plain block then draws).
+function pp_overworld_ped_draw(_world, _tr, _ox, _oy) {
+    if (!variable_struct_exists(_tr, "marker_kind") || string(_tr.marker_kind) != "pedestrian") return false;
+    if (!pp_art_has(PP_PED_SHEET)) return false;
+    if (variable_struct_exists(_world.marker_off, string(_tr.x) + "_" + string(_tr.y))) return true;
+    var _look = pp_overworld_ped_look(_tr);
+    pp_art_draw(PP_PED_SHEET, _look, _tr.x * PP_TILE - floor(_world.cam_x) + _ox, _tr.y * PP_TILE - floor(_world.cam_y) + _oy, PP_UNTINTED, 1);
+    return true;
+}
+
 /// Fire one trigger. Unknown kinds are reported and skipped rather than silently ignored.
 function pp_overworld_fire(_world, _trigger) {
     if (is_undefined(_trigger)) return;
     if (_trigger.once && pp_overworld_trigger_seen(_world, _trigger)) return;
+    // Calm quay (2026-11-30): calm only triggers exist after all_encounters_killed; calm off ones (the bridge wind) stop.
+    if (variable_struct_exists(_trigger, "calm")) {
+        if (string(_trigger.calm) == "only" && !pp_world_calm()) return;
+        if (string(_trigger.calm) == "off" && pp_world_calm()) return;
+    }
     if (_trigger.condition != "") {
         // Card FLOW: a leading ! says the flag must NOT be set (the bridge wind while Morgan is unresolved).
         var _cond = string(_trigger.condition);
@@ -709,6 +967,15 @@ function pp_overworld_fire(_world, _trigger) {
             break;
 
         case "marker":
+            if (variable_struct_exists(_trigger, "marker_kind") && string(_trigger.marker_kind) == "pedestrian") {
+                // R3 (R27): the drawn frame picks the fight, so the battle sprite matches the pedestrian
+                // the player saw. pp_pedestrian_pick (pp_ledger.gml) stays as the fallback for a frame
+                // outside the per type range, but pp_overworld_ped_encounter never reaches it for 8 to 29.
+                var _enc = pp_overworld_ped_encounter(_trigger);
+                if (_enc == "") _enc = pp_pedestrian_pick(_world, _trigger);
+                pp_overworld_start_encounter(_world, _enc);
+                break;
+            }
             pp_overworld_start_encounter(_world, _trigger.id);
             break;
 
@@ -834,6 +1101,8 @@ function pp_overworld_step(_world) {
     // steps of its own, so this is the only clock it has (card t_531bc76c, spec 06).
     if (_world.flash_steps > 0) _world.flash_steps -= 1;
     if (_world.trigger_lock > 0) _world.trigger_lock -= 1;
+    if (_world.battle_hold > 0) _world.battle_hold -= 1;
+    if (_world.steps mod 15 == 0) pp_calm_world_sync(_world);
 
     // The entry autosave (spec 11 rule 4) is asked every step and fires exactly once per entry, on a settled screen.
     // It sits before the scene branch below, because that branch returns; the save itself refuses while a scene runs.
@@ -851,6 +1120,7 @@ function pp_overworld_step(_world) {
         if (_world.battle_request != "") {
             var _scene_battle = _world.battle_request;
             _world.battle_request = "";
+            _world.battle_hold = PP_BATTLE_HOLD_STEPS;
             pp_app_request(PPMode.battle, { encounter_id: _scene_battle, from_world: true });
             return;
         }
@@ -868,6 +1138,20 @@ function pp_overworld_step(_world) {
     }
     _world.scene = undefined;
 
+    // An open shop owns the screen and the input until cancel closes it (pp_shop.gml).
+    if (!is_undefined(_world.shop)) {
+        pp_shop_step(_world);
+        pp_overworld_clock_step(_world);
+        return;
+    }
+
+    // An open pause menu owns the screen and the input until cancel or the menu key closes it (pp_pause_menu.gml).
+    if (_world.pause.is_open) {
+        pp_pause_menu_step(_world.pause);
+        pp_overworld_clock_step(_world);
+        return;
+    }
+
     // Card t_bba01b96: the routing decision, taken before the box's own branch and in one function. Without the
     // environment switch it returns false on the first line, so this step is exactly the step it was. With
     // PP_FIELD_LEAVE_ON_DIR set, a held direction closes a plain box here and the walk below runs on the same step
@@ -881,16 +1165,40 @@ function pp_overworld_step(_world) {
     if (!pp_dialogue_closed(_world.dialogue)) {
         if (pp_pressed("confirm")) pp_dialogue_advance(_world.dialogue);
         pp_dialogue_step(_world.dialogue);
-        if (pp_dialogue_closed(_world.dialogue)) _world.dialogue = undefined;
+        if (pp_dialogue_closed(_world.dialogue)) {
+            _world.dialogue = undefined;
+            pp_savepoint_after_dialogue(_world);
+            // R2 (R01): the fight ask answered. YES starts the asked fight now (and puts a pedestrian marker on its
+            // respawn clock); NO clears the pending ask and the NPC stays on the map, harmless.
+            if (variable_struct_exists(_world, "fight_ask") && _world.fight_ask != "") {
+                var _asked_id = _world.fight_ask;
+                var _asked_marker = variable_struct_exists(_world, "fight_ask_marker") ? _world.fight_ask_marker : "";
+                _world.fight_ask = "";
+                _world.fight_ask_marker = "";
+                if (pp_ledger_flag(global.pp_ledger, "fight_ask_yes")) {
+                    pp_ledger_set_flag(global.pp_ledger, "fight_ask_yes", false);
+                    if (_asked_marker != "") _world.marker_off[$ _asked_marker] = PP_PED_RESPAWN_STEPS;
+                    _world.battle_hold = 0;
+                    pp_overworld_start_encounter(_world, _asked_id);
+                }
+            }
+        }
         pp_overworld_clock_step(_world);
         return;
     }
     _world.dialogue = undefined;
 
+    // The menu key opens the pause menu on the free walk only: scene, dialogue, shop and a pending battle all returned above or are empty here.
+    if (pp_pressed("menu") && _world.battle_request == "") {
+        pp_pause_menu_open(_world.pause, global.pp_ledger, global.pp_data.party.characters[0]);
+        return;
+    }
+
     // Ask for the battle once per request; the app performs the swap.
     if (_world.battle_request != "") {
         var _id = _world.battle_request;
         _world.battle_request = "";
+        _world.battle_hold = PP_BATTLE_HOLD_STEPS;
         pp_app_request(PPMode.battle, { encounter_id: _id, from_world: true });
         return;
     }
@@ -942,7 +1250,21 @@ function pp_overworld_step(_world) {
         var _here = pp_map_trigger_at(_world.map, _world.hero.tx, _world.hero.ty);
         if (!is_undefined(_here) && _here.kind == "marker") {
             var _mkey = string(_here.x) + "_" + string(_here.y);
-            if (!variable_struct_exists(_world.marker_off, _mkey)) {
+            // R2 (R01): a pedestrian is talked to first and asked, never fought on touch. A wild marker (storm
+            // enemies, gulls, rats) still fires on touch, and Morgan and Percy never reach this branch.
+            if (variable_struct_exists(_here, "marker_kind") && string(_here.marker_kind) == "pedestrian") {
+                if (!variable_struct_exists(_world.marker_off, _mkey) && _world.fight_ask == "" && pp_dialogue_closed(_world.dialogue)) {
+                    // R3 (R27): the ask names the same encounter the drawn frame maps to, not the row's
+                    // generic id, so the YES fight is the pedestrian who was standing there. An out of
+                    // range frame returns "", and pp_pedestrian_pick is the fallback, so no ask starts
+                    // a fight with an empty encounter id.
+                    var _touch_enc = pp_overworld_ped_encounter(_here);
+                    if (_touch_enc == "") _touch_enc = pp_pedestrian_pick(_world, _here);
+                    pp_overworld_fight_ask(_world, _touch_enc, _mkey, string(_here.id));
+                    pp_overworld_clock_step(_world);
+                    return;
+                }
+            } else if (!variable_struct_exists(_world.marker_off, _mkey)) {
                 _world.marker_off[$ _mkey] = PP_MARKER_RESPAWN_STEPS;
                 pp_overworld_fire(_world, _here);
                 pp_overworld_clock_step(_world);
@@ -957,15 +1279,42 @@ function pp_overworld_step(_world) {
         }
     }
 
+    // WANTED / HEAT (pp_police.gml): roaming police patrol, chase and start a police fight on touch.
+    if (pp_police_step(_world)) {
+        pp_overworld_clock_step(_world);
+        return;
+    }
+
     if (_world.trigger_lock <= 0 && pp_pressed("confirm")) {
         var _talk = pp_overworld_actor_ahead(_world);
         if (!is_undefined(_talk)) {
+            // The dealer (calm quay) opens his own shop by id; a map actor row carries shop.
+            if (variable_struct_exists(_talk, "shop") && string(_talk.shop) != "") {
+                var _dshop = pp_shop_by_id(string(_talk.shop));
+                if (!is_undefined(_dshop) && !is_undefined(pp_shop_open(_world, _dshop))) {
+                    pp_overworld_clock_step(_world);
+                    return;
+                }
+            }
+            // The shopkeeper opens the shop instead of a dialogue box (pp_shop.gml); a map with no shop falls through.
+            if (pp_shop_actor_is_keeper(_talk) && !is_undefined(pp_shop_open(_world))) {
+                pp_overworld_clock_step(_world);
+                return;
+            }
             // Card R30 (spec 19 section 2, Q5 and Q10): an actor whose id the bake carries a conversation for talks
             // from data/meta_bake.json, and any other actor keeps its authored dialogue id. One door, in
             // pp_talk_actor_open, so the map data decides who speaks and this branch decides nothing by name.
             // Card FLOW: an actor with a scene starts it; a spared one speaks its own line, never the gate bake.
             if (pp_flow_actor_scene_due(_talk)) {
                 pp_flow_actor_scene_start(_talk, _world);
+                pp_overworld_clock_step(_world);
+                return;
+            }
+            // R2 (R01): a talkable NPC with a mapped fight is asked first. NO leaves them harmless and talking
+            // normally next time; Morgan, Percy, the shopkeeper, the dealer and save stars never reach this ask.
+            var _asked = pp_overworld_actor_encounter(_talk);
+            if (_asked != "") {
+                pp_overworld_fight_ask(_world, _asked, "", string(_talk.name));
                 pp_overworld_clock_step(_world);
                 return;
             }
@@ -983,6 +1332,21 @@ function pp_overworld_step(_world) {
             return;
         }
         var _target = pp_overworld_confirm_target(_world);
+        // R2 (R01, R12): a pedestrian marker is solid, so the hero talks to them from the tile beside them. The ask
+        // opens here on confirm; YES starts the fight from the dialogue close, NO leaves them standing.
+        if (!is_undefined(_target) && string(_target.kind) == "marker"
+            && variable_struct_exists(_target, "marker_kind") && string(_target.marker_kind) == "pedestrian") {
+            var _pkey = string(_target.x) + "_" + string(_target.y);
+            if (!variable_struct_exists(_world.marker_off, _pkey)) {
+                // R3 (R27): same rule as the touch ask above, the frame picks the encounter, and
+                // pp_pedestrian_pick is the fallback for an out of range frame.
+                var _confirm_enc = pp_overworld_ped_encounter(_target);
+                if (_confirm_enc == "") _confirm_enc = pp_pedestrian_pick(_world, _target);
+                pp_overworld_fight_ask(_world, _confirm_enc, _pkey, string(_target.id));
+                pp_overworld_clock_step(_world);
+                return;
+            }
+        }
         if (!is_undefined(_target) && _target.kind != "marker" && !pp_trigger_is_touch(_target)) {
             pp_overworld_fire(_world, _target);
             pp_overworld_clock_step(_world);
@@ -1052,9 +1416,18 @@ function pp_overworld_draw(_world) {
     var _t = 0;
     while (_t < array_length(_world.map.triggers)) {
         var _tr = _world.map.triggers[_t];
-        if (_tr.kind == "marker") {
+        if (_tr.kind == "marker" && pp_overworld_marker_hidden(_tr)) {
+            // Calm gated: a calm only marker is not there yet, a calm off one is gone.
+        } else if (_tr.kind == "marker" && pp_overworld_ped_draw(_world, _tr, _ox, _oy)) {
+            // A pedestrian drawn from ped_ow_v1 (or hidden while it respawns).
+        } else if (_tr.kind == "marker") {
             var _key = string(_tr.x) + "_" + string(_tr.y);
-            if (!variable_struct_exists(_world.marker_off, _key)) {
+            var _side_art = pp_overworld_marker_sprite(_tr.id);
+            if (_side_art != "" && (pp_overworld_trigger_seen(_world, _tr) || pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_tr.id)))) {
+                // A once-only side fight already fought leaves nothing standing on its tile.
+            } else if (_side_art != "") {
+                pp_overworld_side_marker_draw(_world, _tr, _side_art, _ox, _oy);
+            } else if (!variable_struct_exists(_world.marker_off, _key)) {
                 draw_set_colour(pp_role_colour("hazard"));
                 // The camera is a float and is floored once here, on the same value the map and the figures are drawn
                 // against, so a marker cannot land a fraction of a pixel inside its own tile (card PP-FREE-MOVE rule 5).
@@ -1065,6 +1438,9 @@ function pp_overworld_draw(_world) {
         _t += 1;
     }
 
+    // WANTED / HEAT: the police walk under the hero's layer order like any figure.
+    pp_police_draw(_world, _ox, _oy);
+
     // The hero, 12x12 in a 16x16 tile, centred, with the walk cycle.
     pp_overworld_draw_hero(_world, _ox, _oy);
 
@@ -1074,6 +1450,7 @@ function pp_overworld_draw(_world) {
 
     // The hurricane over everything in the world and under the dialogue box (quay only, pp_storm.gml).
     pp_storm_draw(_world);
+    pp_police_hud_draw(_world);
 
     // Card FLOW: the box a scene's `say` command opens lives on the runner, and nothing drew it before the quay.
     if (pp_scene_running(_world.scene) && variable_struct_exists(_world.scene, "dialogue")
@@ -1096,12 +1473,23 @@ function pp_overworld_draw(_world) {
         draw_set_halign(fa_left);
     }
 
+    // The shop list and its line box, over the world and under any flash or fade.
+    pp_shop_draw(_world);
+    pp_pause_menu_draw(_world.pause);
+
     // Card t_009836b9: the skip a player can press on a long scene. One line in the sheet's own ink, only while the
     // hold is still zero, so the words disappear the moment the player starts holding instead of sitting there through
     // the count. A scene that does not ask to be skippable draws nothing.
     if (pp_scene_running(_world.scene) && variable_struct_exists(_world.scene, "skippable")
         && _world.scene.skippable == true && _world.scene.skip_hold == 0) {
         pp_font_draw("hold X to skip", 8, 8, 1);
+    }
+
+    // Card INTRO-SKIP: the opening's scenes carry the one press skip, so they say so, from the end of the grace until
+    // the scene ends. One quiet row at the top, the same place as the drive's hint.
+    if (pp_scene_running(_world.scene) && variable_struct_exists(_world.scene, "intro")
+        && _world.scene.intro == true && _world.scene.alive > PP_SCENE_INTRO_SKIP_GRACE) {
+        pp_font_draw("START (TAB) OR ESC: SKIP", 8, 8, 1);
     }
 
     // A flash is the whole frame flooded in one role the room's own palette set declares (card t_531bc76c): a palette
@@ -1240,7 +1628,13 @@ function pp_fight_tour_on() {
             var _paths = ["spare", "kill"];
             for (var _p = 0; _p < 2; _p += 1) {
                 for (var _i = 0; _i < array_length(_ids); _i += 1) {
-                    array_push(_jobs, { id: string_trim(_ids[_i]), path: _paths[_p] });
+                    // LIFECYCLE 2026-12-01: "id:kill" or "id:spare" runs that one path only (a repeat of an id queues it again).
+                    var _parts = string_split(string_trim(_ids[_i]), ":");
+                    if (array_length(_parts) > 1) {
+                        if (_parts[1] == _paths[_p]) array_push(_jobs, { id: _parts[0], path: _paths[_p] });
+                    } else {
+                        array_push(_jobs, { id: string_trim(_ids[_i]), path: _paths[_p] });
+                    }
                 }
             }
             global.pp_ft = {
@@ -1636,16 +2030,27 @@ function pp_overworld_draw_hero(_world, _ox, _oy) {
 }
 
 /// The sheet an actor is drawn from. Percy has his own figure (the trident); everyone else on a map is a sailor. Every
-/// sheet named here is 16 px tall, the hero's height (final scope 2026-11-03 item 3, pinned by tests/test_quay_collision.py).
-#macro PP_PERCY_SHEET "percy_ow_v2"
+/// sheet named here is 16 px tall, the hero's height (final scope 2026-11-03 item 3, pinned by tests/test_quay_collision.py),
+/// except Percy, who is 16x24 by the R5 exception (face and beard cannot survive 16 px) and is drawn with PP_PERCY_DY.
+#macro PP_PERCY_SHEET "percy_ow_r3"
+// R5: Percy is 16x24 by exception, bottom anchored, so he is drawn 8 px higher
+// than the 16 tall frame top to keep his feet on the same row as everyone else.
+#macro PP_PERCY_DY -8
 // Card PP-CUTSCENE-REAL (t_83c3840b): the intro's other walker. konrad_ow_v2 is an 8 frame 16x16 sheet at 6 fps,
 // the same layout as the hero's, so the actor that walks into Zander at the quay is drawn by the same frame
 // arithmetic and not by a stand-in block. Urien (ouranos_ow24) is a single 16x24 frame with no walk cycle, so the
 // intro never puts him on the floor: he calls out from the reception door with his own plate.
 #macro PP_KONRAD_SHEET "konrad_ow_v2"
+#macro PP_URIEL_SHEET "uriel_ow_v2"
+#macro PP_SAVE_STAR_SHEET "save_star_ow"
 function pp_world_actor_sheet(_actor) {
+    if (variable_struct_exists(_actor, "kind") && string(_actor.kind) == "save_point" && pp_art_has(PP_SAVE_STAR_SHEET)) return PP_SAVE_STAR_SHEET;
     if (_actor.name == "percy" && pp_art_has(PP_PERCY_SHEET)) return PP_PERCY_SHEET;
     if (_actor.name == "konrad" && pp_art_has(PP_KONRAD_SHEET)) return PP_KONRAD_SHEET;
+    // 2026-11-29 (ART-OSM-CARPARK): Urien, the old man with the walking stick, stands at the reception door in the car park
+    // scene; uriel_ow_v2 is an 8 frame 16x16 sheet like the others (art/make_uriel_ow.py), drawn facing down while he is still.
+    if ((_actor.name == "urien" || _actor.name == "uriel") && pp_art_has(PP_URIEL_SHEET)) return PP_URIEL_SHEET;
+    if (variable_struct_exists(_actor, "kind") && string(_actor.kind) == "dealer" && pp_art_has(PP_PED_SHEET)) return PP_PED_SHEET;
     return PP_SAILOR_SHEET;
 }
 
@@ -1659,7 +2064,11 @@ function pp_overworld_draw_actors(_world, _ox, _oy) {
         var _sy = floor(_a.py) - floor(_world.cam_y) + _oy;
         var _sheet = pp_world_actor_sheet(_a);
         var _frame = pp_world_sheet_frame(_sheet, _a.facing, false, 0);
-        if (pp_art_draw(_sheet, _frame, _sx, _sy, PP_UNTINTED, 1)) {
+        // The save star is not a walker: it pulses through its own four frames.
+        if (_sheet == PP_SAVE_STAR_SHEET) _frame = pp_art_frame_at(_sheet, _world.steps);
+        if (_sheet == PP_PED_SHEET) _frame = 7;
+        var _dy = (_sheet == PP_PERCY_SHEET) ? PP_PERCY_DY : 0;
+        if (pp_art_draw(_sheet, _frame, _sx, _sy + _dy, PP_UNTINTED, 1)) {
             pp_possession_draw(_a, _sx, _sy, _world.steps);
         } else {
             // Blocks: navy jacket with a white collar, cap, so a sailor does not read as the hero.
@@ -1691,12 +2100,46 @@ function pp_flow_state(_id) {
     return "";
 }
 
+/// True when the roster names this map actor as a party member whose recruit flag is set.
+function pp_party_actor_recruited(_actor_id) {
+    if (!is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "party")) return false;
+    var _party = global.pp_data.party;
+    if (!is_struct(_party) || !variable_struct_exists(_party, "roster") || !is_array(_party.roster)) return false;
+    for (var i = 0; i < array_length(_party.roster); i++) {
+        var _row = _party.roster[i];
+        if (!variable_struct_exists(_row, "actor") || string(_row.actor) != _actor_id) continue;
+        if (!variable_struct_exists(_row, "recruit_flag")) return false;
+        return pp_ledger_flag(global.pp_ledger, string(_row.recruit_flag));
+    }
+    return false;
+}
+
 /// A live actor from a map row, or undefined when the row's gone_flag is set (a killed person is not placed, which is
 /// what keeps them gone after a save and a load: the flag is in the save).
 function pp_overworld_actor_new(_a) {
+    // PARTY lane 2026-11-28: an actor the roster names (party.json roster[].actor) is not placed once that member
+    // has been recruited, so Percy is gone from the bridge for good (the flag is in the save).
+    if (pp_party_actor_recruited(string(_a.id))) return undefined;
     if (variable_struct_exists(_a, "gone_flag") && string(_a.gone_flag) != ""
         && pp_ledger_flag(global.pp_ledger, string(_a.gone_flag))) return undefined;
+    // R8: an actor may name a condition flag (the dealer, after Morgan). A leading ! inverts it, the same rule a
+    // trigger condition uses in pp_overworld_fire, so one field carries both ways.
+    if (variable_struct_exists(_a, "condition") && string(_a.condition) != "") {
+        var _cond = string(_a.condition);
+        var _want = true;
+        if (string_char_at(_cond, 1) == "!") {
+            _want = false;
+            _cond = string_delete(_cond, 1, 1);
+        }
+        if (pp_ledger_flag(global.pp_ledger, _cond) != _want) return undefined;
+    }
+    // Calm quay (2026-11-30): the navy of the storm is not placed once calm; the dealer is placed by his condition
+    // flag (R8: morgan_resolved) and only while data\project.json substances_enabled is true.
+    if (variable_struct_exists(_a, "calm_hide") && _a.calm_hide && pp_world_calm()) return undefined;
+    if (variable_struct_exists(_a, "calm_only") && _a.calm_only && !pp_world_calm()) return undefined;
+    if (string(_a.kind) == "dealer" && !pp_substances_enabled()) return undefined;
     return {
+        shop: (variable_struct_exists(_a, "shop") ? string(_a.shop) : ""),
         name: _a.id,
         kind: _a.kind,
         dialogue: _a.dialogue,
@@ -1736,6 +2179,9 @@ function pp_flow_actor_scene_start(_actor, _world) {
 /// The box an actor opens when it has no scene due. An actor that carries a scene speaks its authored dialogue row, so
 /// the baked gate conversation that shares the id "morgan" never answers; every other actor keeps the old door.
 function pp_flow_actor_talk(_actor, _world) {
+    if (is_struct(_actor) && variable_struct_exists(_actor, "kind") && string(_actor.kind) == "save_point") {
+        return pp_dialogue_open(_actor.dialogue);
+    }
     if (is_struct(_actor) && variable_struct_exists(_actor, "scene") && string(_actor.scene) != "") {
         return pp_dialogue_open(_actor.dialogue);
     }
@@ -1789,9 +2235,53 @@ function pp_flow_battle_result(_world, _encounter_id, _outcome) {
     return true;
 }
 
+/// A save star (map actor kind save_point). YES in its box sets save_point_yes; when the box has closed this heals the
+/// hero, plays the cue and writes the current slot. Any failure is logged and never stops play.
+function pp_savepoint_after_dialogue(_world) {
+    if (!variable_global_exists("pp_ledger")) return false;
+    // NO sets save_point_no only because a choice must set a flag; it is dropped here so it never reaches a save.
+    pp_ledger_set_flag(global.pp_ledger, "save_point_no", false);
+    if (!pp_ledger_flag(global.pp_ledger, "save_point_yes")) return false;
+    pp_ledger_set_flag(global.pp_ledger, "save_point_yes", false);
+    try {
+        var _party = global.pp_data.party.characters[0];
+        global.pp_ledger.hp = _party.max_hp;
+        if (variable_struct_exists(_party, "will_max")) global.pp_ledger.will = _party.will_max;
+        if (variable_struct_exists(global.pp_ledger, "effects")) global.pp_ledger.effects = [];
+        pp_audio_play("save_jingle");
+        var _wrote = pp_save_write("save star", false);
+        show_debug_message("PP: save star, " + (_wrote ? "saved" : "refused") + " slot " + string(global.pp.save.slot)
+            + " on " + string(_world.map.id) + " " + string(_world.hero.tx) + "," + string(_world.hero.ty));
+    } catch (_err) {
+        show_debug_message("PP: save star failed: " + string(_err.message));
+    }
+    return true;
+}
+
 /// Start the credits for a variant ("spare" or "kill"). pp_credits_start is CREDITS' door; when the build has no such
 /// script the player is sent to the title instead of being left on a map with nothing to do.
 function pp_flow_credits_start(_variant) {
+    // PARTY lane 2026-11-28: the credits return to the title, and no map entry follows, so the flags the ending set
+    // (percy_recruited) would never reach the slot. Write them now, before the credits take the screen.
+    // The save must never stop the credits: a failure is logged to pp_recruit_save_error.txt and the roll goes on.
+    // 2026-11-30: the kill route saves too (Percy dead, the flintlock owned, the kill and corruption flags), so Continue
+    // after the kill credits lands on the quay after Percy with the party and equipment intact.
+    var _spare_save = (string(_variant) == "spare" && variable_global_exists("pp_ledger") && pp_ledger_flag(global.pp_ledger, "percy_recruited"));
+    var _kill_save = (string(_variant) == "kill" && variable_global_exists("pp_ledger") && pp_ledger_flag(global.pp_ledger, "own_percys_flintlock"));
+    if (_spare_save || _kill_save) {
+        try {
+            var _wrote = pp_save_write(_kill_save ? "percy killed" : "percy recruited", true, true);
+            show_debug_message("PP: " + (_kill_save ? "kill" : "recruit") + " save " + (_wrote ? "written" : "refused"));
+        } catch (_err) {
+            show_debug_message("PP: recruit save failed: " + string(_err.message));
+            var _f = file_text_open_append(game_save_id + "pp_recruit_save_error.txt");
+            if (_f >= 0) {
+                file_text_write_string(_f, string(_err.message) + " | " + string(_err.longMessage));
+                file_text_writeln(_f);
+                file_text_close(_f);
+            }
+        }
+    }
     // pp_credits_start prints the D7 line "PP: credits start <variant>" itself, once.
     var _fn = asset_get_index("pp_credits_start");
     if (_fn >= 0 && script_exists(_fn)) {

@@ -90,7 +90,10 @@ function pp_app_boot() {
         // PP_SLICE run takes every handoff itself and must never be moved twice.
         route_step: "",
         route_scene: "",
-        route_armed: false
+        route_armed: false,
+        // Card INTRO-SKIP: true from the moment the player skips anything in the opening (the crawl or an intro scene)
+        // until the first scene that is not part of the opening starts. Every intro scene reads it and fast forwards.
+        intro_skip: false
     };
     global.pp.app = _app;
 
@@ -377,10 +380,16 @@ function pp_mode_battle() {
                 var _enemy = pp_data_find(global.pp_data.enemies.enemies, _enemy_id);
                 var _party = global.pp_data.party.characters[0];
                 if (!is_undefined(_enemy) && !is_undefined(_party)) {
+                    _enemy = pp_police_scale(_enemy); // WANTED / HEAT: police fight harder as heat rises (pp_police.gml)
                     _battle = pp_battle_new(_enc, _enemy, _party, global.pp_ledger);
                 }
             }
             global.pp.battle = _battle;
+            if (is_undefined(_battle)) {
+                show_debug_message("PP: battle mode, unknown encounter or enemy " + string(_params.encounter_id));
+                pp_app_request(PPMode.overworld, { resumed: true });
+                return;
+            }
             // Card SFX-WIRE: the fight opens with the swoosh, whether or not the encounter data was found.
             pp_audio_play("encounter_swoosh");
             // Card MUSIC-EVERYWHERE: the fight cue the encounter row names (PP-04, or PP-06 for Percy), PP-04 when it names none.
@@ -440,6 +449,7 @@ function pp_mode_overworld() {
                 // Card MUSIC-EVERYWHERE: the way back from a fight (and the second half of a load) asks for the room's own cue,
                 // which takes the music over from the fight cue; a room cue that is already playing is not restarted.
                 pp_audio_room(global.pp.world.map);
+                pp_calm_world_sync(global.pp.world);   // CALM FIX 2026-11-30: calm shows the moment the latching fight returns
                 return;
             }
 
@@ -855,7 +865,39 @@ function pp_route_scene_finished(_scene_id) {
     _app.route_armed = false;
     var _row = pp_slice_route_row(_app.route_step);
     if (!is_struct(_row) || pp_slice_kind(_row) != PPSliceKind.scene) return false;
+    // Card INTRO-SKIP: a skip lives only as long as the opening. When the step this scene hands to is not another intro
+    // scene, the skip is over, so the player's first playable moment is a normal one.
+    if (!pp_route_next_is_intro(_row)) pp_intro_skip_set(false);
     return pp_route_take_next(_row);
+}
+
+/// Card INTRO-SKIP: does the step this row hands to play an opening scene? A step the player starts themselves, a map or
+/// a fight is not one.
+function pp_route_next_is_intro(_row) {
+    var _next_id = pp_slice_next_id(_row, false);
+    if (_next_id == "") return false;
+    var _next = pp_slice_route_row(_next_id);
+    if (!is_struct(_next) || pp_slice_kind(_next) != PPSliceKind.scene) return false;
+    if (variable_struct_exists(_next, "player") && _next.player == true) return false;
+    if (!variable_struct_exists(_next, "scene")) return false;
+    var _scene_row = pp_data_find(global.pp_data.scenes.scenes, string(_next.scene));
+    if (is_undefined(_scene_row)) return false;
+    return (variable_struct_exists(_scene_row, "intro") && _scene_row.intro == true);
+}
+
+/// Card INTRO-SKIP: is a skip of the opening in force? Read by every intro scene on its first step.
+function pp_intro_skip_active() {
+    if (!is_struct(global.pp) || !is_struct(global.pp.app)) return false;
+    if (!variable_struct_exists(global.pp.app, "intro_skip")) return false;
+    return (global.pp.app.intro_skip == true);
+}
+
+/// Card INTRO-SKIP: set or clear the skip. Set by the crawl's skip key and by an intro scene's; cleared by a new run,
+/// by the end of the opening, and by any scene that is not part of it.
+function pp_intro_skip_set(_on) {
+    if (!is_struct(global.pp) || !is_struct(global.pp.app)) return false;
+    global.pp.app.intro_skip = (_on == true);
+    return true;
 }
 
 /// A fight has started through the world's own trigger door. The route follows the row that names that encounter.
@@ -1001,12 +1043,12 @@ function pp_slice_walk_step() {
     // and the row's `lose` edge is what takes the demo to the game over screen instead of the next step.
     if (!_app.slice_seen) {
         if (pp_slice_on_screen(_row)) _app.slice_seen = true;
-        if (pp_slice_kind(_row) == PPSliceKind.battle && is_struct(global.pp.battle)
-            && pp_battle_finished(global.pp.battle) && pp_battle_outcome(global.pp.battle) == "defeat") {
-            _app.slice_lose = true;
-        }
-        return true;
     }
+    if (pp_slice_kind(_row) == PPSliceKind.battle && is_struct(global.pp.battle)
+        && pp_battle_finished(global.pp.battle) && pp_battle_outcome(global.pp.battle) == "defeat") {
+        _app.slice_lose = true;
+    }
+    if (!_app.slice_seen) return true;
 
     if (!pp_slice_done(_row)) return true;
 

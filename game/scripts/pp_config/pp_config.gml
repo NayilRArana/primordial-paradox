@@ -57,9 +57,10 @@
 #macro PP_ARENA_WARN_STEPS 12
 #macro PP_ARENA_CAP_STEPS 900
 
-// Turn and message timing (spec 07).
-#macro PP_INTRO_FLASH_STEPS 30
-#macro PP_FRAME_SLIDE_STEPS 12
+// Turn and message timing (spec 07). R2 (R13): the battle transition was 42 intro steps plus a 45 step hold,
+// about two seconds of dead air. It is now 18 intro steps plus a 15 step hold, still a complete flash and slide.
+#macro PP_INTRO_FLASH_STEPS 12
+#macro PP_FRAME_SLIDE_STEPS 6
 #macro PP_MESSAGE_STEPS 20
 #macro PP_TELEGRAPH_STEPS 12
 #macro PP_RESULT_STEPS 30
@@ -72,6 +73,7 @@
 
 // FINAL-SCOPE 2026-11-03: how long a member's POWER animation plays inside the message phase.
 #macro PP_POWER_FX_STEPS 54
+#macro PP_STATUS_FLASH_STEPS 45
 
 // Fight bar (spec 07 T7): power 100 at the bullseye, 0 at the ends, 60 steps end to end.
 #macro PP_FIGHT_SWEEP_STEPS 60
@@ -112,7 +114,8 @@ enum PPCommand {
     power = 1,
     talk = 2,
     spare = 3,
-    item = 4
+    item = 4,
+    equip = 5
 }
 
 /// Encounter result for one enemy (spec 10). Recorded once, never inferred afterwards.
@@ -196,6 +199,9 @@ enum PPElement {
 #macro PP_WALK_STEPS_RAIL 8
 #macro PP_TRIGGER_LOCK_STEPS 20
 #macro PP_MARKER_RESPAWN_STEPS 30
+// Calm quay: a pedestrian marker comes back after this many steps (about 15 seconds).
+#macro PP_PED_RESPAWN_STEPS 900
+#macro PP_PED_SHEET "ped_ow_v1"
 // The feet (card PP-FREE-MOVE rule 2): a 10x8 hitbox at the bottom middle of the 16x16 figure is what collides, what
 // fires a trigger and what a confirm reaches from. PP_CORNER_NUDGE is how far round a corner he slides when a push is
 // blocked by that much or less, and PP_REACH is how far in front of the feet a person or a door is still reachable.
@@ -295,6 +301,11 @@ enum PPElement {
 #macro PP_SAVE_GAME_VERSION "0.1.0-slice"
 #macro PP_SAVE_SLOT "pp_save_01.json"
 #macro PP_SAVE_BACKUP "pp_save_01.json.bak"
+// Three slots (2026-11-30). Slot 1 is the original file above, so an old save is never moved or lost; slots 2 and 3 are
+// pp_save_02.json and pp_save_03.json with their own .bak. The summary line must fit the 28 column text area of a
+// 30 tile window (8 px font, 256 px frame).
+#macro PP_SAVE_SLOTS 3
+#macro PP_SAVE_SUMMARY_COLS 28
 #macro PP_SAVE_BUFFER 65536
 #macro PP_SAVE_PANEL_STEPS 20
 #macro PP_SAVE_ERROR_STEPS 150

@@ -152,6 +152,8 @@ function pp_map_tile_set(_map) {
     // Card PP-INTRO (t_def3d8fc): the S1 courtyard and the Montefiore room name their own sheets the same way.
     if (_map.tileset == PP_TILE_SHEET_WESSEX_COURT) return PP_TILE_SET_WESSEX_COURT;
     if (_map.tileset == PP_TILE_SHEET_HALLS) return PP_TILE_SET_HALLS;
+    // Card R10 run 6: the high street names its own sheet the same way, so its characters never reach the ship table.
+    if (_map.tileset == PP_TILE_SHEET_STREET) return PP_TILE_SET_STREET;
     return pp_map_tile_set_for_room(_map.room_palette);
 }
 

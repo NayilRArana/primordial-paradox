@@ -58,7 +58,7 @@
 // reusing the effect level: 0.32 keeps the wind under the storm music (0.7) and under thunder, and the
 // storm's own wind number scales it from there.
 #macro PP_AUDIO_AMBIENCE_WIND "wind_quay"
-#macro PP_AUDIO_GAIN_WIND 0.32
+#macro PP_AUDIO_GAIN_WIND 0.10
 // The ramp the held hurricane is taken down over when the storm stops wanting it (card t_321826d8, the
 // reviewer's no-click point). A noise loop at 0.32 cut with audio_stop_sound is a step from full to nothing
 // on the one sound with no pitch to hide it, which is the cut spec 12 rule 5 forbids for the music.
@@ -90,6 +90,9 @@ function pp_audio_cues() {
         "text_blip_a", "text_blip_b", "text_blip_c",
         "footstep", "door_hatch", "encounter_swoosh", "thunder_soft",
         "item_get", "heal", "hit_light", "hit_heavy", "miss", "crit", "level_up",
+        "gun_shot", "crit_star",
+        "knife_slash",
+        "zap", "thunder_crack", "kirin_gather", "kirin_strike", "splash", "entropy", "rumble", "trident_thrust", "tidal_whoosh", "whirlpool_swirl", "finale_crash",
         "alarm", "wave_wash", "save_jingle", "game_over",
         // Card t_321826d8: the quay's hurricane. It is asked for by name, but it is held rather than fired:
         // pp_audio_wind_step starts it looping while the storm is up and follows the storm's own wind number.
@@ -319,9 +322,6 @@ function pp_audio_music(_cue, _fade_steps) {
 
     if (_fade_steps < 1) _fade_steps = PP_AUDIO_FADE_STEPS;
     var _fade_ms = _fade_steps * PP_AUDIO_STEP_MS;
-    // One music source: a live title theme goes to the same fade slot before this cue starts.
-    pp_audio_theme_release(_a, _fade_ms);
-
     var _file = "";
     var _name = pp_audio_music_file_name(_entry);
     var _paths = pp_audio_music_paths(_entry);
@@ -331,6 +331,7 @@ function pp_audio_music(_cue, _fade_steps) {
     if (_file == "") {
         _a.silent += 1;
         _a.music_cue = _cue;
+        if (_a.music_inst > -1) pp_audio_music_stop();
         show_debug_message("PP audio: music cue " + string(_cue) + " has no OGG yet, expected "
             + PP_AUDIO_MUSIC_DIR + _name + ", placeholder " + string(_entry.placeholder));
         // The sounds table stays as the stand-in behind the cue: if this cue names one, it is asked for here.
@@ -341,6 +342,7 @@ function pp_audio_music(_cue, _fade_steps) {
         return false;
     }
 
+    pp_audio_theme_release(_a, _fade_ms);
     var _priority = PP_AUDIO_PRI_MUSIC;
     if (variable_struct_exists(_entry, "boss") && _entry.boss) _priority = PP_AUDIO_PRI_BOSS;
     var _loop = true;
@@ -888,6 +890,7 @@ function pp_audio_play_theme(_a) {
             var _file = working_directory + _rel;
             if (!file_exists(_file)) continue;
             var _stream = audio_create_stream(_file);
+            if (_stream < 0) continue;
             _a.theme_stream = _stream;
             _a.theme_file = _rel;
             // The theme is music, so it starts at the music level, not the engine default of 1.0, and a duck

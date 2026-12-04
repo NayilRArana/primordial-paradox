@@ -609,10 +609,10 @@
       "blob": {
         "distinct_colours": 3,
         "lightest_role": "paper",
-        "lightest_share_percent": 24.2,
+        "lightest_share_percent": 12.5,
         "rows_without_dark": 4,
-        "horizontal_dark_runs": 16,
-        "interior_dark_pixels": 124
+        "horizontal_dark_runs": 14,
+        "interior_dark_pixels": 150
       }
     },
     {
@@ -633,10 +633,10 @@
       "blob": {
         "distinct_colours": 3,
         "lightest_role": "paper",
-        "lightest_share_percent": 10.9,
+        "lightest_share_percent": 7.8,
         "rows_without_dark": 4,
-        "horizontal_dark_runs": 16,
-        "interior_dark_pixels": 124
+        "horizontal_dark_runs": 14,
+        "interior_dark_pixels": 150
       }
     },
     {
@@ -657,10 +657,10 @@
       "blob": {
         "distinct_colours": 3,
         "lightest_role": "paper",
-        "lightest_share_percent": 13.3,
+        "lightest_share_percent": 10.2,
         "rows_without_dark": 4,
-        "horizontal_dark_runs": 16,
-        "interior_dark_pixels": 124
+        "horizontal_dark_runs": 14,
+        "interior_dark_pixels": 150
       }
     },
     {
@@ -682,10 +682,10 @@
       "blob": {
         "distinct_colours": 4,
         "lightest_role": "paper",
-        "lightest_share_percent": 8.6,
+        "lightest_share_percent": 6.2,
         "rows_without_dark": 0,
-        "horizontal_dark_runs": 20,
-        "interior_dark_pixels": 130
+        "horizontal_dark_runs": 18,
+        "interior_dark_pixels": 156
       }
     },
     {
@@ -777,10 +777,10 @@
       "blob": {
         "distinct_colours": 3,
         "lightest_role": "paper",
-        "lightest_share_percent": 23.4,
+        "lightest_share_percent": 17.2,
         "rows_without_dark": 10,
-        "horizontal_dark_runs": 10,
-        "interior_dark_pixels": 52
+        "horizontal_dark_runs": 8,
+        "interior_dark_pixels": 66
       }
     },
     {
@@ -801,10 +801,10 @@
       "blob": {
         "distinct_colours": 3,
         "lightest_role": "paper",
-        "lightest_share_percent": 3.1,
+        "lightest_share_percent": 1.6,
         "rows_without_dark": 10,
-        "horizontal_dark_runs": 10,
-        "interior_dark_pixels": 52
+        "horizontal_dark_runs": 8,
+        "interior_dark_pixels": 66
       }
     },
     {
@@ -825,10 +825,10 @@
       "blob": {
         "distinct_colours": 3,
         "lightest_role": "paper",
-        "lightest_share_percent": 10.9,
+        "lightest_share_percent": 9.4,
         "rows_without_dark": 10,
-        "horizontal_dark_runs": 10,
-        "interior_dark_pixels": 52
+        "horizontal_dark_runs": 8,
+        "interior_dark_pixels": 66
       }
     },
     {
@@ -850,10 +850,10 @@
       "blob": {
         "distinct_colours": 4,
         "lightest_role": "paper",
-        "lightest_share_percent": 3.1,
+        "lightest_share_percent": 1.6,
         "rows_without_dark": 0,
-        "horizontal_dark_runs": 20,
-        "interior_dark_pixels": 70
+        "horizontal_dark_runs": 18,
+        "interior_dark_pixels": 84
       }
     },
     {

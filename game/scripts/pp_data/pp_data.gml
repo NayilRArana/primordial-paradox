@@ -109,7 +109,9 @@ function pp_data_load() {
         dialogue: pp_data_json("dialogue/all.json"),
         items: pp_data_json("items.json"),
         powers: pp_data_json("powers.json"),
+        status_effects: pp_data_json("status_effects.json"),
         flags: pp_data_json("flags.json"),
+        shop: pp_data_json("shop.json"),
         audio: pp_data_json("audio.json"),
         slice: pp_data_json("slice.json"),
         // data\ui_layouts.json is the design file the battle screen's slots come from (card t_4275136f). It has
@@ -135,7 +137,8 @@ function pp_data_load() {
     _bundle.dialogue_by_id = pp_data_index(is_struct(_bundle.dialogue) ? _bundle.dialogue.dialogue : []);
     _bundle.item_by_id = pp_data_index(is_struct(_bundle.items) ? _bundle.items.items : []);
     _bundle.power_by_id = pp_data_index(is_struct(_bundle.powers) ? _bundle.powers.powers : []);
-    _bundle.scene_by_id = pp_data_index(is_struct(_bundle.scenes) ? _bundle.scenes.scenes : []);
+    _bundle.status_by_id = pp_data_index(is_struct(_bundle.status_effects) ? _bundle.status_effects.status_effects : []);
+    _bundle.scene_by_id =pp_data_index(is_struct(_bundle.scenes) ? _bundle.scenes.scenes : []);
     _bundle.map_by_id = pp_data_index(is_struct(_bundle.maps) ? _bundle.maps.maps : []);
     _bundle.audio_by_id = pp_data_index(is_struct(_bundle.audio) ? _bundle.audio.sounds : []);
     // A cue id is a music name too. A scene command writes the cue id into world.music and the save stores it, so the

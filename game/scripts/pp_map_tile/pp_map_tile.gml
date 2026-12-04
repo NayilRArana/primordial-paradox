@@ -43,6 +43,9 @@
 #macro PP_TILE_SET_HALLS "halls"
 #macro PP_TILE_SHEET_WESSEX_COURT "wessex_court_tiles"
 #macro PP_TILE_SHEET_HALLS "halls_tiles"
+#macro PP_TILE_SHEET_STREET "street_tiles"
+#macro PP_TILE_SET_STREET "street"
+#macro PP_TILE_COLUMNS_STREET 8
 #macro PP_TILE_COLUMNS_WESSEX_COURT 16
 #macro PP_TILE_COLUMNS_HALLS 8
 
@@ -77,6 +80,12 @@ function pp_map_tile_group_roles(_group) {
         case "bg1_verge":        return ["moss_1", "moss_2", "moss_5"];
         case "bg2_sign":         return ["moss_3", "moss_2", "grey_5"];
         case "bg3_lamp":         return ["gold_5", "stone_2", "moss_2"];
+        // street_tiles.json palettes: stone (grey_4, grey_5, sea_1), brick (blood_3, stone_2, blood_4),
+        // glass (sea_3, sea_4, paper), road (grey_3, grey_5, paper). All in street_rain's own roles.
+        case "bg0_street_stone": return ["grey_4", "grey_5", "sea_1"];
+        case "bg1_street_brick": return ["blood_3", "stone_2", "blood_4"];
+        case "bg2_street_glass": return ["sea_3", "sea_4", "paper"];
+        case "bg3_street_road":  return ["grey_3", "grey_5", "paper"];
     }
     return [];
 }
@@ -159,7 +168,58 @@ function pp_map_tile_rows_drive() {
     ];
 }
 
-/// The v2 Town Quay rows, in sheet order, exactly as data\tile_classes_quay_v2.json lists them: gid is the class index, plane is
+/// The high street rows, in sheet order, exactly as game\\sprites_src\\env\\street\\street_tiles.json lists them:
+/// the sheet is 8 cells across, 42 tiles, characters "0" to "9", "a" to "z", "A" to "F" in tile order.
+/// Card R10 run 6: without this table the room fell through to the ship set and every character drew the
+/// ship deck, so the street showed one striped tile edge to edge. tests\\test_r6_wire.py pins the rows to the manifest.
+function pp_map_tile_rows_street() {
+    return [
+        { ch: "0", gid: 0, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_00
+        { ch: "1", gid: 1, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_01
+        { ch: "2", gid: 2, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_02
+        { ch: "3", gid: 3, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_03
+        { ch: "4", gid: 4, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_04
+        { ch: "5", gid: 5, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_05
+        { ch: "6", gid: 6, plane: PP_TILE_PLANE_GROUND, group: "bg3_street_road", under: -1 },  // street_06
+        { ch: "7", gid: 7, plane: PP_TILE_PLANE_GROUND, group: "bg3_street_road", under: -1 },  // street_07
+        { ch: "8", gid: 8, plane: PP_TILE_PLANE_GROUND, group: "bg3_street_road", under: -1 },  // street_08
+        { ch: "9", gid: 9, plane: PP_TILE_PLANE_GROUND, group: "bg3_street_road", under: -1 },  // street_09
+        { ch: "a", gid: 10, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_10
+        { ch: "b", gid: 11, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_11
+        { ch: "c", gid: 12, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_12
+        { ch: "d", gid: 13, plane: PP_TILE_PLANE_GROUND, group: "bg2_street_glass", under: -1 },  // street_13
+        { ch: "e", gid: 14, plane: PP_TILE_PLANE_GROUND, group: "bg2_street_glass", under: -1 },  // street_14
+        { ch: "f", gid: 15, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_15
+        { ch: "g", gid: 16, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_16
+        { ch: "h", gid: 17, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_17
+        { ch: "i", gid: 18, plane: PP_TILE_PLANE_GROUND, group: "bg2_street_glass", under: -1 },  // street_18
+        { ch: "j", gid: 19, plane: PP_TILE_PLANE_GROUND, group: "bg2_street_glass", under: -1 },  // street_19
+        { ch: "k", gid: 20, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_20
+        { ch: "l", gid: 21, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_21
+        { ch: "m", gid: 22, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_22
+        { ch: "n", gid: 23, plane: PP_TILE_PLANE_GROUND, group: "bg3_street_road", under: -1 },  // street_23
+        { ch: "o", gid: 24, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_24
+        { ch: "p", gid: 25, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_25
+        { ch: "q", gid: 26, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_26
+        { ch: "r", gid: 27, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_27
+        { ch: "s", gid: 28, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_28
+        { ch: "t", gid: 29, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_29
+        { ch: "u", gid: 30, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_30
+        { ch: "v", gid: 31, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_31
+        { ch: "w", gid: 32, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_32
+        { ch: "x", gid: 33, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_33
+        { ch: "y", gid: 34, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_34
+        { ch: "z", gid: 35, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_35
+        { ch: "A", gid: 36, plane: PP_TILE_PLANE_GROUND, group: "bg0_street_stone", under: -1 },  // street_36
+        { ch: "B", gid: 37, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_37
+        { ch: "C", gid: 38, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_38
+        { ch: "D", gid: 39, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_39
+        { ch: "E", gid: 40, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 },  // street_40
+        { ch: "F", gid: 41, plane: PP_TILE_PLANE_GROUND, group: "bg1_street_brick", under: -1 }  // street_41
+    ];
+}
+
+/// The v2 Town Quay rows, in sheet order, exactly as data\\tile_classes_quay_v2.json lists them: gid is the class index, plane is
 /// the class plane. `under` is the tile laid on the ground plane first when the art is not a full square of colour (a lamp
 /// head, a tree crown, the crane jib, a sign): it is the paving, which is what the level renders put under every such tile,
 /// and -1 means the tile is opaque and needs nothing under it. group is empty: the v2 palette audit is
@@ -226,7 +286,8 @@ function pp_map_tile_rows_quay_v2() {
         { ch: "J", gid: 57, plane: PP_TILE_PLANE_ABOVE, group: "", under: 19 },  // crane_jib
         { ch: "U", gid: 58, plane: PP_TILE_PLANE_ABOVE, group: "", under: 19 },  // crane_hook
         { ch: "K", gid: 59, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // crane_base
-        { ch: chr(923), gid: 60, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // lighthouse_gallery
+        { ch: chr(923), gid: 60, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // lighthouse_gallery
+        { ch: "y", gid: 61, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // water_shelf
     ];
 }
 
@@ -326,7 +387,37 @@ function pp_map_tile_rows_wessex_court() {
         { ch: "v", gid: 31, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // bay_line_0
         { ch: "w", gid: 32, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tarmac_2
         { ch: "x", gid: 33, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tarmac_1
-        { ch: "y", gid: 34, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // tarmac_0
+        { ch: "y", gid: 34, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tarmac_0
+        { ch: "z", gid: 35, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // bay_divider_0
+        { ch: "A", gid: 36, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // gate_post_0
+        { ch: "B", gid: 37, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // gate_leaf_0
+        { ch: "C", gid: 38, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // bollard_0
+        { ch: "D", gid: 39, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // permit_sign_0
+        { ch: "E", gid: 40, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // tactile_0
+        { ch: "F", gid: 41, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_0_0_0
+        { ch: "G", gid: 42, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_1_0_0
+        { ch: "H", gid: 43, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_0_1_0
+        { ch: "I", gid: 44, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_1_1_0
+        { ch: "J", gid: 45, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_0_2_0
+        { ch: "K", gid: 46, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_green_estate_1_2_0
+        { ch: "L", gid: 47, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_0_0_0
+        { ch: "M", gid: 48, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_1_0_0
+        { ch: "N", gid: 49, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_0_1_0
+        { ch: "O", gid: 50, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_1_1_0
+        { ch: "P", gid: 51, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_0_2_0
+        { ch: "Q", gid: 52, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_white_hatch_1_2_0
+        { ch: "R", gid: 53, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_0_0_0
+        { ch: "S", gid: 54, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_1_0_0
+        { ch: "T", gid: 55, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_0_1_0
+        { ch: "U", gid: 56, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_1_1_0
+        { ch: "V", gid: 57, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_0_2_0
+        { ch: "W", gid: 58, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_red_hatch_1_2_0
+        { ch: "X", gid: 59, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_0_0_0
+        { ch: "Y", gid: 60, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_1_0_0
+        { ch: "Z", gid: 61, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_0_1_0
+        { ch: ".", gid: 62, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_1_1_0
+        { ch: ",", gid: 63, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 },  // car_silver_saloon_0_2_0
+        { ch: ":", gid: 64, plane: PP_TILE_PLANE_GROUND, group: "", under: -1 }   // car_silver_saloon_1_2_0
     ];
 }
 // WESSEX-COURT-ROWS END
@@ -443,6 +534,7 @@ function pp_map_tile_build(_set) {
     if (_set == PP_TILE_SET_SHIP_INTERIOR) _rows = pp_map_tile_rows_ship_interior();
     if (_set == PP_TILE_SET_WESSEX_COURT) _rows = pp_map_tile_rows_wessex_court();
     if (_set == PP_TILE_SET_HALLS) _rows = pp_map_tile_rows_halls();
+    if (_set == PP_TILE_SET_STREET) _rows = pp_map_tile_rows_street();
     var _table = {};
     var _i = 0;
     while (_i < array_length(_rows)) {
@@ -523,6 +615,7 @@ function pp_map_tile_default_gid(_set) {
         // Card PP-INTRO: the courtyard's plain paving is court_paving_0 (gid 21); the halls room's floor is its first tile.
         case PP_TILE_SET_WESSEX_COURT: return 21;
         case PP_TILE_SET_HALLS: return 0;
+        case PP_TILE_SET_STREET: return 24;
     }
     return 0;
 }
@@ -537,6 +630,7 @@ function pp_map_tile_sheet(_set) {
         case PP_TILE_SET_SHIP_INTERIOR: return PP_TILE_SHEET_SHIP_INTERIOR;
         case PP_TILE_SET_WESSEX_COURT: return PP_TILE_SHEET_WESSEX_COURT;
         case PP_TILE_SET_HALLS: return PP_TILE_SHEET_HALLS;
+        case PP_TILE_SET_STREET: return PP_TILE_SHEET_STREET;
     }
     return PP_TILE_SHEET_QUAY;
 }
@@ -549,6 +643,7 @@ function pp_map_tile_columns(_set) {
     if (_set == PP_TILE_SET_SHIP_INTERIOR) return PP_TILE_COLUMNS_SHIP_INTERIOR;
     if (_set == PP_TILE_SET_WESSEX_COURT) return PP_TILE_COLUMNS_WESSEX_COURT;
     if (_set == PP_TILE_SET_HALLS) return PP_TILE_COLUMNS_HALLS;
+    if (_set == PP_TILE_SET_STREET) return PP_TILE_COLUMNS_STREET;
     return PP_TILE_COLUMNS_QUAY;
 }
 
@@ -570,6 +665,8 @@ function pp_map_tile_set_for_room(_room_palette) {
     // Card t_16be17dc: the car park's own set draws the same sheet, so a row that names the palette and no tileset
     // still gets the Wessex table instead of the ship's.
     if (_id == "halls_carpark_day") return PP_TILE_SET_WESSEX_COURT;
+    // Card R10 run 6: the high street's own set, so its 42 characters draw the street sheet instead of the ship deck.
+    if (_id == "street_rain") return PP_TILE_SET_STREET;
     return PP_TILE_SET_SHIP;
 }
 
