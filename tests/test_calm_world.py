@@ -69,13 +69,21 @@ def test_pedestrian_markers_appear_after_percy_resolved_and_respawn():
     # percy_killed / percy_spared flags for pre-existing saves.
     marks = [t for t in quay()["triggers"] if t.get("marker_kind") == "pedestrian"]
     assert len(marks) >= 6
-    assert all(t["condition"] == "percy_resolved" and t["once"] is False for t in marks)
+    # R16 (2026-12-04): the Solent student (walk_solent_student) is visible
+    # from the start so Nayil can find him; all other pedestrians still
+    # wait for percy_resolved.
+    others = [t for t in marks if t.get("id") != "walk_solent_student"]
+    assert all(t["condition"] == "percy_resolved" and t["once"] is False for t in others)
     assert all("calm" not in t for t in marks)
     flags = load("data/flags.json")["flags"]
     for f in ("percy_resolved", "percy_killed", "percy_spared"):
         assert f in flags, f
     o = gml("pp_overworld")
-    hidden = o[o.index("function pp_overworld_marker_hidden"):o.index("function pp_overworld_marker_hidden") + 800]
+    # R16 (2026-12-04): the pedestrian branch grew (kill flag plus the Solent
+    # look 9 early return), so the 800 char window no longer reaches the calm
+    # line. Read the whole function instead.
+    hidden = o[o.index("function pp_overworld_marker_hidden"):]
+    hidden = hidden[:hidden.index("\n}\n")]
     ped = hidden[hidden.index("pedestrian"):hidden.index("if (!variable_struct_exists(_tr, \"calm\"))")]
     for f in ("percy_resolved", "percy_killed", "percy_spared"):
         assert f in ped, f
