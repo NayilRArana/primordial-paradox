@@ -70,6 +70,7 @@ ART_SOURCES = (
     # source, so both are named here, and tests/test_battle_draw.py fails when the two lists drift apart.
     os.path.join(ROOT, "game", "sprites_src", "bg"),
     os.path.join(ROOT, "game", "sprites_src", "enemies"),
+    os.path.join(ROOT, "game", "sprites_src", "bullets"),
     # Card PP-KNIFE (t_503707c8): the weapon sheet folder is mirrored too (tools/sync_art.py WEAPON_SRC), and the two
     # lists are held together by tests/test_battle_draw.py's folder test, so it is named here.
     os.path.join(ROOT, "game", "sprites_src", "weapons"),
@@ -79,6 +80,9 @@ ART_SOURCES = (
     os.path.join(ROOT, "game", "sprites_src", "env", "halls"),
     os.path.join(ROOT, "game", "sprites_src", "env", "street"),
     os.path.join(ROOT, "game", "sprites_src", "env", "quay_storm"),
+    # Round 2 R14: the boss stance sheet is mirrored too (tools/sync_art.py BOSS_SRC, boss_stance_r3), and the
+    # same folder test holds it, so it is named here.
+    os.path.join(ROOT, "game", "sprites_src", "boss"),
 )
 SFX_FOLDER = "sfx"
 # Direction C's vocabulary. Kept apart from the two older words on purpose; see the docstring.

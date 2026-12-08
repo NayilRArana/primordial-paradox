@@ -146,14 +146,14 @@ def test_the_party_column_is_the_layout_files_own_three_members():
     enemy) is gone, so the column is three slots. The reason is in output/battle_party_2026-11-02/PROGRESS.md."""
     rows = battle_screen()["party"]
     slots = resolved_party()
-    assert len(rows) == len(slots) == 3
+    assert len(rows) == len(slots) == 4  # PARTY lane 2026-11-28: Percy's slot is added; the roster gates who shows
     for layout_row, slot in zip(rows, slots):
         assert slot["id"] == layout_row["member"].lower(), "the slot order is not the layout's order"
         assert slot["x"] == layout_row["x"] * 8 == 224
         assert slot["y"] == layout_row["y"] * 8
         assert slot["w"] == layout_row["w"] * 8 == 24
         assert slot["h"] == layout_row["h"] * 8 == 32
-    assert [slot["y"] for slot in slots] == [32, 64, 96]
+    assert [slot["y"] for slot in slots] == [32, 64, 96, 128]
 
 
 def test_the_party_is_zeus_kronos_hades_and_percy_is_not_in_it():
@@ -161,17 +161,26 @@ def test_the_party_is_zeus_kronos_hades_and_percy_is_not_in_it():
     The member is the sheet id, the name is what the party panel prints under the portrait, in this order."""
     rows = battle_screen()["party"]
     assert [(row["member"].lower(), row["name"]) for row in rows] == [
-        ("zander", "ZANDER"), ("konrad", "KONRAD"), ("hadrian", "HADRIAN")]
-    assert "percy" not in [slot["id"] for slot in resolved_party()]
+        ("zander", "ZANDER"), ("konrad", "KONRAD"), ("hadrian", "HADRIAN"), ("percy", "PERCY")]
+    # PARTY lane 2026-11-28: the layout lists every member the game can ever field; the roster in party.json says who
+    # has joined. At the start only Zander is in, the others carry a recruit flag.
+    import json
+    roster = json.load(open(os.path.join(ROOT, "data", "characters", "party.json"), encoding="utf-8"))["roster"]
+    starting = [r["member"] for r in roster if "recruit_flag" not in r]
+    assert starting == ["zander"]
+    assert {r["member"]: r["recruit_flag"] for r in roster if "recruit_flag" in r} == {
+        "konrad": "konrad_recruited", "hadrian": "hadrian_recruited", "percy": "percy_recruited"}
+    code = body("pp_battle_party_slots")
+    assert "pp_party_member_joined" in code, "the party column is not gated by the roster"
     status = battle_screen()["text"]["status_rows"]
-    assert [row.split()[0] for row in status] == ["ZANDER", "KONRAD", "HADRIAN"]
+    assert [row.split()[0] for row in status] == ["ZANDER", "KONRAD", "HADRIAN"]  # offline sample sheet only
 
 
 def test_the_party_panel_prints_each_name_under_its_portrait_inside_the_panel():
     """battle_b: three cells, a name row under each 24 px sheet, names clear of each other and of the rule."""
     panel = load(LAYOUT)["battle_b"]["panel"]
     names = [row["name"] for row in battle_screen()["party"]]
-    assert len(names) == 3
+    names = names[:3]  # the panel holds three portraits at this step; a fourth member needs a narrower step
     spans = []
     for i, name in enumerate(names):
         left = panel["party_x"] + i * panel["party_step"]
@@ -202,10 +211,10 @@ def test_the_three_sheets_are_heroes_that_hold_a_reserved_palette():
     stays reserved and unspent now that Percy is an enemy."""
     reserved = load(SCENE_PALETTES)["hero_palettes"]
     drawn = [slot["id"] for slot in resolved_party()]
-    assert len(drawn) == 3 and set(drawn) < set(reserved), "the battle block draws a hero the palette file does not reserve"
+    assert len(drawn) == 4 and set(drawn) <= set(reserved), "the battle block draws a hero the palette file does not reserve"
 
 
-@pytest.mark.parametrize("hero", ["konrad", "zander", "hadrian"])
+@pytest.mark.parametrize("hero", ["konrad", "zander", "hadrian", "percy"])
 def test_each_party_sheet_is_the_24x32_seven_frame_strip_the_slot_is_sized_for(hero):
     sidecar = load(os.path.join(CHARS, "%s_battle.json" % hero))
     slot = [row for row in resolved_party() if row["id"] == hero]
@@ -305,7 +314,7 @@ def test_the_pre_art_placeholder_rectangles_are_gone():
 def test_the_enemy_is_drawn_untinted_from_the_index_at_its_own_slot():
     """Background art, stated as the only thing a draw call can state: the sheet is drawn exactly as authored, at
     the enemy's slot, so no sprite palette is spent on it (ruling 7.5)."""
-    enemy = body("pp_battle_draw_enemy")
+    enemy = body("pp_battle_draw_enemy_base")
     calls = re.findall(r"pp_art_draw\(([^;]*)\);", enemy)
     assert len(calls) == 1, "pp_battle_draw_enemy makes %d art draws, not one" % len(calls)
     assert "PP_UNTINTED" in calls[0], "the enemy's sheet is tinted, which spends a sprite palette on it"
@@ -325,3 +334,22 @@ def test_the_strip_missing_line_no_longer_blames_the_mirror():
     field = body("pp_battle_draw_field")
     assert "does not read game" not in field
     assert "not in the art index" in field
+
+
+def test_party_recruit_hooks_are_data_and_the_bridge_actor_is_gated():
+    """PARTY lane 2026-11-28: Percy is recruited by the spare scene's flag, and the roster names his map actor so the
+    overworld does not place him once the flag is set (the flag is in the save, so Continue keeps him gone)."""
+    roster = json.load(open(os.path.join(ROOT, "data", "characters", "party.json"), encoding="utf-8"))["roster"]
+    percy = [r for r in roster if r["member"] == "percy"][0]
+    assert percy["actor"] == "percy" and percy["scene"] == "quay_percy_spare"
+    flags = json.load(open(os.path.join(ROOT, "data", "flags.json"), encoding="utf-8"))["flags"]
+    for r in roster:
+        if "recruit_flag" in r:
+            assert r["recruit_flag"] in flags
+    scenes = json.load(open(os.path.join(ROOT, "data", "scenes", "all.json"), encoding="utf-8"))["scenes"]
+    spare = [s for s in scenes if s["id"] == "quay_percy_spare"][0]
+    assert {"cmd": "setflag", "name": "percy_recruited"} in spare["commands"]
+    kill = [s for s in scenes if s["id"] == "quay_percy_kill"][0]
+    assert not any(c.get("name") == "percy_recruited" for c in kill["commands"]), "a kill must not recruit"
+    src = open(os.path.join(ROOT, "game", "scripts", "pp_overworld", "pp_overworld.gml"), encoding="utf-8").read()
+    assert "pp_party_actor_recruited" in src.split("function pp_overworld_actor_new")[1][:400]

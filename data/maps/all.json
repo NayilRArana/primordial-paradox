@@ -763,9 +763,9 @@
           "x": 36,
           "y": 9,
           "kind": "marker",
-          "id": "walk_soton_student",
+          "id": "walk_solent_student",
           "once": false,
-          "condition": "percy_resolved",
+          "condition": "",
           "marker_kind": "pedestrian",
           "look": 9
         },
