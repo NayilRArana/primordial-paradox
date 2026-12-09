@@ -4,11 +4,11 @@
 Why: the author wants the front pages to read like a person wrote them (the model that the project is built to showcase), not like the
 house style of the coding assistants that wrote the code. So a README may only change through this tool.
 
-  python tools/readme_meta.py rewrite README.md      send each section to muse-spark-1.3 (Meta Model API), keep every fact, stamp the file
+  python tools/readme_meta.py rewrite README.md      send each section to muse-ember-1.0 (Meta Model API), keep every fact, stamp the file
   python tools/readme_meta.py check README.md ...    exit 1 unless each file's stamp matches its text (used by the tests and the git hook)
   python tools/readme_meta.py hash README.md         print the body hash
 
-The stamp is the last line: <!-- readme-author: muse-spark-1.3 body-sha256: HEX -->. Any hand edit changes the body hash and fails the check.
+The stamp is the last line: <!-- readme-author: muse-ember-1.0 body-sha256: HEX -->. Any hand edit changes the body hash and fails the check.
 Rewrite keeps numbers, backticked names, URLs, code fences and table rows (validated per section; a section the model garbles keeps its text).
 The key is read from META_API_KEY at call time and never printed.
 
@@ -30,7 +30,7 @@ import urllib.error
 import urllib.request
 
 BASE = os.environ.get("META_API_BASE", "https://api.meta.ai/v1").rstrip("/")
-MODEL = os.environ.get("README_META_MODEL", "muse-spark-1.3")
+MODEL = os.environ.get("README_META_MODEL", "muse-ember-1.0")
 STAMP_RX = re.compile(r"\n*<!-- readme-author: (\S+) body-sha256: ([0-9a-f]{64}) -->\s*$")
 
 # The generated region: markers from tools/readme_badges.py, and the one line that stands in for it
@@ -82,6 +82,16 @@ SYSTEM = ("You are a clear technical writer preparing a hackathon project page f
           "plain direct English, short paragraphs (three sentences at most), concrete verbs, short bullet lists where natural, explain only terms a game-jam judge could not know, and do not add glossary asides for well known words such as GameMaker, Python, NES, pixel or Meta, no hype words, keep the author's honest voice. "
           "HARD RULES: keep EVERY fact, number, date, file path, URL, command, code block and table row exactly as given (you may tighten the words around them). Keep any heading line unchanged. "
           "Add no new claims and no new numbers. Never use an em dash or an en dash; use commas, colons or periods. Output only the rewritten Markdown.")
+# 2026-12-09: the page is written in the project owner's voice. These are the distilled rules (the style notes themselves stay private
+# and are never sent anywhere). Applied on top of the clear-writer brief above; the HARD RULES still win.
+VOICE = (" VOICE: write as the project's owner and director, in the first person for his own decisions, goals and notes ('my notes', 'I wanted'). A fleet of AI agents and Meta models wrote the code, art, music, tests and most of the files, so never say 'I built', 'I wrote', 'I drew' or 'I made' for that work: keep the subject the text gives (the agents, the pipeline, Muse Ember, a script, the game) or use a neutral passive. "
+         "Short plain sentences, about 13 words on average, with the odd longer one that explains why something was done. Use contractions (it's, don't, I've). "
+         "Tell what happened and what was done, in the order it happened, with concrete nouns and numbers; prefer 'I did X, then Y' to sentences about qualities. "
+         "Dry, self-aware humour at most once or twice on the whole page, and admit a limit plainly when there is one. Explain the reason for a choice in one breath. "
+         "No slang, no swearing, no emoji. Banned: leverage, seamless, passionate, excited, thrilled, eager, dedicated, unlock (as a verb), delve, tapestry, journey, testament, "
+         "'not X but Y' constructions, three item lists of adjectives, rhetorical questions, a closing line that sums up the section. Never claim a result the facts do not show. "
+         "Keep every Markdown image line, link and table row exactly as given.")
+SYSTEM = SYSTEM + VOICE
 LIMIT = int(os.environ.get("README_CHUNK", "1200"))
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 TICK = re.compile(r"`[^`\n]+`")
@@ -112,6 +122,19 @@ def check_file(path):
 
 
 def call(text, extra=""):
+    # 2026-12-01: go through tools/meta_client.py, which reads the key itself, records the call and appends its token
+    # usage to knowledge/ember_usage.jsonl (the hackathon trace). The urllib path below is the fallback.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import meta_client
+        os.environ.setdefault("PP_TRACE_PURPOSE", "readme rewrite")
+        out = meta_client.chat([{"role": "system", "content": SYSTEM + extra}, {"role": "user", "content": text}],
+                               model=MODEL)
+        return out.strip()
+    except SystemExit:
+        raise
+    except Exception as exc:  # noqa: BLE001 - fall back to the direct call
+        print("readme_meta: meta_client failed (%s), using the direct call" % type(exc).__name__, file=sys.stderr)
     key = os.environ.get("META_API_KEY", "")
     if not key:
         raise SystemExit("META_API_KEY is not set in this environment")
