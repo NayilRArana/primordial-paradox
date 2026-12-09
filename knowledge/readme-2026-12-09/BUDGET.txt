@@ -1,0 +1,4 @@
+BUDGET (Nayil standing order 2026-12-03 and 2026-12-04): use Meta as much as useful (prepaid credit), as little Claude as possible, and Pine, Kaggle, OpenCode, Gemini and Hermes to their maximum. Up to 4 subagents alive at once. Record estimated spend and every node use in R\NODES.md.
+Nodes: try each, use what works, log the exact error when one fails. Change no config, read no credentials.
+GAME WINDOWS: only through the guarded drivers (tools/pp_launch.py, tools/play_visible.py and the play_r*.py drivers). They refuse while Nayil is at the PC or while codex.exe runs. NEVER stop, kill or pause Codex or the ChatGPT app. Never open a window while a PrimordialParadox process exists.
+NO STALLING: a refused capture is not a reason to sit still; do every other lane, then come back to the capture lane on the schedule in BRIEF.md.
