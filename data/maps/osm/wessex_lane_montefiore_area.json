@@ -146,7 +146,7 @@
 },
 {
   "type": "node",
-  "id": 1639139390,
+  "id": 163913939,
   "lat": 50.9381677,
   "lon": -1.3774308,
   "tags": {
@@ -385,7 +385,7 @@
     "payment:cryptocurrencies": "no",
     "payment:debit_cards": "no",
     "payment:electronic_purses": "no",
-    "phone": "+44 20 3003 5044",
+    "phone": "",
     "ref:gbfs": "beryl_southampton:5092",
     "rental": "city_bike;ebike",
     "website": "https://beryl.cc/scheme/southampton"
@@ -426,7 +426,7 @@
     "payment:cryptocurrencies": "no",
     "payment:debit_cards": "no",
     "payment:electronic_purses": "no",
-    "phone": "+44 20 3003 5044",
+    "phone": "",
     "rental": "city_bike;ebike",
     "website": "https://beryl.cc/scheme/southampton"
   }
@@ -2673,7 +2673,7 @@
     "designation": "Reception",
     "loc_ref": "76Z",
     "name": "Wessex Lane Reception",
-    "ref:GB:uprn": "10024437291",
+    "ref:GB:uprn": "",
     "roof:levels": "0",
     "roof:shape": "hipped",
     "url": "http://id.southampton.ac.uk/building/76Z"
@@ -2807,7 +2807,7 @@
     "building:levels": "4",
     "designation": "Student Accomodation",
     "loc_ref": "76B",
-    "ref:GB:uprn": "100062514945;100062514667",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/76B"
   }
 },
@@ -2983,7 +2983,7 @@
     "building:roof": "tile",
     "loc_ref": "76SC",
     "name": "The Boiler House",
-    "ref:GB:uprn": "10094531950",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/76SC"
   }
 },
@@ -3108,7 +3108,7 @@
     "building": "dormitory",
     "building:levels": "4",
     "loc_ref": "76W",
-    "ref:GB:uprn": "10034869887",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/76W"
   }
 },
@@ -3805,7 +3805,7 @@
     "building:levels": "4",
     "building:roof": "tile",
     "loc_ref": "76N",
-    "ref:GB:uprn": "10034869886",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/76N"
   }
 },
@@ -4199,7 +4199,7 @@
     "addr:postcode": "SO16 2JF",
     "addr:street": "High Road",
     "building": "retail",
-    "ref:GB:uprn": "100060703612"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -4530,7 +4530,7 @@
     "building": "yes",
     "fhrs:id": "219715",
     "name": "Top Chef",
-    "ref:GB:uprn": "10001307858"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -4569,7 +4569,7 @@
     "building": "retail",
     "check_date": "2024-04-21",
     "name": "Shell Select",
-    "ref:GB:uprn": "100062513601",
+    "ref:GB:uprn": "",
     "shop": "convenience"
   }
 },
@@ -4614,7 +4614,7 @@
     "building": "yes",
     "building:levels": "2",
     "name": "Swaythling Working Men's Club",
-    "ref:GB:uprn": "100062508151"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -4666,7 +4666,7 @@
     "fuel:octane_95": "yes",
     "layer": "1",
     "name": "Shell",
-    "phone": "+44 23 8055 2612",
+    "phone": "",
     "ref:navads": "NVDS353_10019053",
     "website": "https://find.shell.com/gb/fuel/10019053-shell-swaythling"
   }
@@ -5054,7 +5054,7 @@
     "check_date": "2025-07-22",
     "denomination": "anglican",
     "name": "St Marys Church",
-    "ref:GB:uprn": "10001315410",
+    "ref:GB:uprn": "",
     "ref:dove": "12022",
     "religion": "christian",
     "website": "https://www.swaythlingparish.org.uk/",
@@ -5164,7 +5164,7 @@
     "addr:street": "Wessex Lane",
     "building": "university",
     "loc_ref": "78A",
-    "ref:GB:uprn": "100062514668",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/78A",
     "wikidata": "Q7568553",
     "wikipedia": "en:South Stoneham House"
@@ -5399,7 +5399,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "yes",
-    "ref:GB:uprn": "10034868704"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -5944,7 +5944,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745357"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -5988,7 +5988,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745351"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6032,7 +6032,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745345"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6078,7 +6078,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745344"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6124,7 +6124,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745343"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6170,7 +6170,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745358;10034869612;10034869611;10034869610"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6218,7 +6218,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745359"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6266,7 +6266,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745360"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6314,7 +6314,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745353"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6362,7 +6362,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745354"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6412,7 +6412,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745352"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6462,7 +6462,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745346"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6512,7 +6512,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745349"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6568,7 +6568,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745356"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6628,7 +6628,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745355"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6668,7 +6668,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745348"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6708,7 +6708,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745347"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6748,7 +6748,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745350"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -6788,7 +6788,7 @@
     "addr:postcode": "SO18 2JJ",
     "addr:street": "Woodmill Lane",
     "building": "house",
-    "ref:GB:uprn": "100060745342"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7167,7 +7167,7 @@
     "building": "yes",
     "building:levels": "1",
     "name": "St Mary's Church Hall",
-    "ref:GB:uprn": "10001315411"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7204,7 +7204,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714917"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7241,7 +7241,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714934"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7278,7 +7278,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714915"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7315,7 +7315,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714932"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7352,7 +7352,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714921"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7391,7 +7391,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714936"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7430,7 +7430,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714937"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7469,7 +7469,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714935"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7512,7 +7512,7 @@
     "building": "house",
     "loc_ref": "1610",
     "operator": "University of Southampton",
-    "ref:GB:uprn": "100060714933",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/1610"
   }
 },
@@ -7554,7 +7554,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714929"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7595,7 +7595,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714923"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7636,7 +7636,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714927"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7677,7 +7677,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714919"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -7718,7 +7718,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714925"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8218,7 +8218,7 @@
   ],
   "tags": {
     "landuse": "grass",
-    "ref:GB:uprn": "10090586750"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8301,7 +8301,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714942"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8350,7 +8350,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714945"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8387,7 +8387,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714947"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8428,7 +8428,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714940"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8469,7 +8469,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714951"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8510,7 +8510,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714938"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8551,7 +8551,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714949"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8592,7 +8592,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714939"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8682,7 +8682,7 @@
     "addr:city": "Southampton",
     "addr:postcode": "SO18 2ST",
     "building": "house",
-    "ref:GB:uprn": "100060741907"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8715,7 +8715,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714962"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8752,7 +8752,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714953"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8789,7 +8789,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714955"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8826,7 +8826,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714958"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8863,7 +8863,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714961"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8900,7 +8900,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714957"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8941,7 +8941,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714960"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -8984,7 +8984,7 @@
     "addr:postcode": "SO18 2JL",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714959"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9017,7 +9017,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714931"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9050,7 +9050,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714926"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9085,7 +9085,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714914"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9122,7 +9122,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714922"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9159,7 +9159,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714918"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9196,7 +9196,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714924"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9237,7 +9237,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714928"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9278,7 +9278,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714920"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9319,7 +9319,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714916"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9360,7 +9360,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714930"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9405,7 +9405,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714952"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9450,7 +9450,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714954"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9501,7 +9501,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714950"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9552,7 +9552,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714956"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9589,7 +9589,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714948"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9626,7 +9626,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714941"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9667,7 +9667,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714944"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9708,7 +9708,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714943"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9749,7 +9749,7 @@
     "addr:postcode": "SO18 2JN",
     "addr:street": "Mead Crescent",
     "building": "house",
-    "ref:GB:uprn": "100060714946"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9790,7 +9790,7 @@
     "addr:postcode": "SO18 2JP",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721375"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9831,7 +9831,7 @@
     "addr:postcode": "SO18 2JP",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721377"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9872,7 +9872,7 @@
     "addr:postcode": "SO18 2JP",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721371"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9913,7 +9913,7 @@
     "addr:postcode": "SO18 2JP",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721373"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9954,7 +9954,7 @@
     "addr:postcode": "SO18 2JP",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721369"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -9996,7 +9996,7 @@
     "addr:city": "Southampton",
     "addr:postcode": "SO18 2JR",
     "building": "house",
-    "ref:GB:uprn": "100060745341"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10045,7 +10045,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721382"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10096,7 +10096,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721384"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10151,7 +10151,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721383"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10208,7 +10208,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721386"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10265,7 +10265,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721387"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10298,7 +10298,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721372"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10335,7 +10335,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721381"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10372,7 +10372,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721388"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10409,7 +10409,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721379"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10446,7 +10446,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721378"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10483,7 +10483,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721374"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10520,7 +10520,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721368"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10557,7 +10557,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721380"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10594,7 +10594,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721376"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10635,7 +10635,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721389"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10676,7 +10676,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721385"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -10719,7 +10719,7 @@
     "addr:postcode": "SO18 2JQ",
     "addr:street": "Oliver Road",
     "building": "house",
-    "ref:GB:uprn": "100060721370"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -11377,7 +11377,7 @@
     "addr:postcode": "SO18 2NS",
     "building": "yes",
     "loc_ref": "72G",
-    "ref:GB:uprn": "10090584603",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/72G"
   }
 },
@@ -11710,7 +11710,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100062033216;100062033215;100062508086"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -11837,8 +11837,8 @@
     "opening_hours": "24/7",
     "operator": "Bennett Restaurants Ltd",
     "outdoor_seating": "yes",
-    "phone": "+44 23 8058 4733",
-    "ref:GB:uprn": "100062508177",
+    "phone": "",
+    "ref:GB:uprn": "",
     "ref:store": "00739",
     "self_service": "yes",
     "takeaway": "yes",
@@ -11875,7 +11875,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "10034869686;10034869685;100060703599;10034869688;10034869687"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -11910,7 +11910,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100060703595"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -11947,7 +11947,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100060703611"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12366,7 +12366,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100060703597"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12438,7 +12438,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100060703610;100062508125;100062508126;100062508124;100062508129;100062508127;100062508128"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12546,7 +12546,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100060703608"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12583,7 +12583,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "200002135611;100060703600;100060703601;100062508176"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12620,7 +12620,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100062033217;100062033218;100062508087"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12657,7 +12657,7 @@
     "addr:postcode": "SO16 2JE",
     "addr:street": "High Road",
     "building": "house",
-    "ref:GB:uprn": "100060703606"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12689,7 +12689,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727016"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12721,7 +12721,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727013"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12753,7 +12753,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698573"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12785,7 +12785,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727014"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12846,7 +12846,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727015"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12878,7 +12878,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727005"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12910,7 +12910,7 @@
     "addr:postcode": "SO16 2JB",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698574"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12942,7 +12942,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100062508132;100060727009;100062508133"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -12974,7 +12974,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698575"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13006,7 +13006,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698569"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13038,7 +13038,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698568"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13070,7 +13070,7 @@
     "addr:postcode": "SO16 2JB",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698576"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13102,7 +13102,7 @@
     "addr:postcode": "SO16 2JB",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698570"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13134,7 +13134,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100062508084;100060698577;100060698578"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13166,7 +13166,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727002"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13198,7 +13198,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698571"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13230,7 +13230,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727004"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13262,7 +13262,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727003"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13294,7 +13294,7 @@
     "addr:postcode": "SO16 2JB",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698572"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13354,7 +13354,7 @@
     "building": "yes",
     "cuisine": "pizza",
     "name": "Chef Flames Italian Pizzeria",
-    "ref:GB:uprn": "100062508170;10024437422;10034871154"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13407,7 +13407,7 @@
     "check_date": "2025-07-22",
     "denomination": "baptist",
     "name": "Swaythling Baptist Church",
-    "ref:GB:uprn": "100062508135",
+    "ref:GB:uprn": "",
     "religion": "christian",
     "source:addr": "http://www.swaythlingbaptist.org.uk/",
     "website": "http://www.swaythlingbaptist.org.uk/"
@@ -13442,7 +13442,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722946"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13474,7 +13474,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722938"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13506,7 +13506,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722939"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13538,7 +13538,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722941"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13570,7 +13570,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722934"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13602,7 +13602,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722940"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13634,7 +13634,7 @@
     "addr:postcode": "SO16 2JD",
     "addr:street": "Fleming Road",
     "building": "house",
-    "ref:GB:uprn": "100060698579"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13666,7 +13666,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722943"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13700,7 +13700,7 @@
     "building": "yes",
     "check_date": "2023-06-10",
     "name": "The Racquet Centre",
-    "ref:GB:uprn": "100062508171;100062508123",
+    "ref:GB:uprn": "",
     "shop": "sports",
     "source:addr": "http://www.theracquetcentre.co.uk/",
     "sport": "racquet",
@@ -13736,7 +13736,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722937"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13768,7 +13768,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722949"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13800,7 +13800,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722942"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13832,7 +13832,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722935;100060722936"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13864,7 +13864,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722948"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13896,7 +13896,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722947"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -13968,7 +13968,7 @@
     "addr:street": "High Road",
     "building": "yes",
     "name": "Lotus",
-    "ref:GB:uprn": "100062508152;10034871324",
+    "ref:GB:uprn": "",
     "shop": "beauty"
   }
 },
@@ -14061,8 +14061,8 @@
     "opening_hours": "Mo-Fr 09:00-17:00",
     "opening_hours:covid19": "closed",
     "operator": "Abid Poswall",
-    "phone": "+44 2380 00 23 00",
-    "ref:GB:uprn": "100062651046;100062691462",
+    "phone": "",
+    "ref:GB:uprn": "",
     "source:addr": "http://www.sky-property.net/",
     "website": "https://jacreativestudio.com"
   }
@@ -14096,7 +14096,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722944"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14292,7 +14292,7 @@
     "addr:postcode": "SO16 3BL",
     "addr:street": "Burgess Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060685778"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14324,7 +14324,7 @@
     "addr:postcode": "SO16 3BP",
     "addr:street": "Honeysuckle Road",
     "building": "house",
-    "ref:GB:uprn": "100060705589",
+    "ref:GB:uprn": "",
     "source:addr:postcode": "ONSUD;OS Open UPRN"
   }
 },
@@ -14357,7 +14357,7 @@
     "addr:postcode": "SO16 3BL",
     "addr:street": "Burgess Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060685777"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14390,7 +14390,7 @@
     "addr:street": "Honeysuckle Road",
     "building": "house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060705585",
+    "ref:GB:uprn": "",
     "roof:levels": "1",
     "roof:shape": "gabled",
     "source:addr:postcode": "ONSUD;OS Open UPRN"
@@ -14425,7 +14425,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703636"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14457,7 +14457,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703633"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14489,7 +14489,7 @@
     "addr:postcode": "SO16 3BP",
     "addr:street": "Honeysuckle Road",
     "building": "house",
-    "ref:GB:uprn": "100060705588",
+    "ref:GB:uprn": "",
     "source:addr:postcode": "ONSUD;OS Open UPRN"
   }
 },
@@ -14522,7 +14522,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703632"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14554,7 +14554,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703635"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14586,7 +14586,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703639"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14618,7 +14618,7 @@
     "addr:postcode": "SO16 3BP",
     "addr:street": "Honeysuckle Road",
     "building": "house",
-    "ref:GB:uprn": "100060705586",
+    "ref:GB:uprn": "",
     "source:addr:postcode": "ONSUD;OS Open UPRN"
   }
 },
@@ -14651,7 +14651,7 @@
     "addr:postcode": "SO16 3BP",
     "addr:street": "Honeysuckle Road",
     "building": "house",
-    "ref:GB:uprn": "100060705587"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14683,7 +14683,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703638"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14715,7 +14715,7 @@
     "addr:postcode": "SO16 3BL",
     "addr:street": "Burgess Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060685779"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14749,7 +14749,7 @@
     "addr:postcode": "SO16 3BP",
     "addr:street": "Honeysuckle Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060705590",
+    "ref:GB:uprn": "",
     "source:addr:postcode": "ONSUD;OS Open UPRN"
   }
 },
@@ -14890,7 +14890,7 @@
     "addr:postcode": "SO16 2NJ",
     "addr:street": "Stoneham Lane",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060734667"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14930,7 +14930,7 @@
     "addr:street": "Laburnum Road",
     "building": "house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060709211"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14963,7 +14963,7 @@
     "addr:postcode": "SO16 3JF",
     "addr:street": "Carnation Road",
     "building": "house",
-    "ref:GB:uprn": "100060687763"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -14997,7 +14997,7 @@
     "addr:street": "Laburnum Road",
     "building": "house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060709210"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15031,7 +15031,7 @@
     "addr:street": "Stoneham Lane",
     "building": "semidetached_house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060734664"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15064,7 +15064,7 @@
     "addr:postcode": "SO16 3JF",
     "addr:street": "Carnation Road",
     "building": "house",
-    "ref:GB:uprn": "100060687765"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15097,7 +15097,7 @@
     "addr:postcode": "SO16 3LG",
     "addr:street": "Laburnum Road",
     "building": "house",
-    "ref:GB:uprn": "100060709212"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15130,7 +15130,7 @@
     "addr:postcode": "SO16 2NJ",
     "addr:street": "Stoneham Lane",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060734666"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15163,7 +15163,7 @@
     "addr:postcode": "SO16 3JF",
     "addr:street": "Carnation Road",
     "building": "house",
-    "ref:GB:uprn": "100060687764"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15196,7 +15196,7 @@
     "addr:postcode": "SO16 3JF",
     "addr:street": "Carnation Road",
     "building": "house",
-    "ref:GB:uprn": "100060687766"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15229,7 +15229,7 @@
     "addr:postcode": "SO16 3LG",
     "addr:street": "Laburnum Road",
     "building": "house",
-    "ref:GB:uprn": "100060709215"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15262,7 +15262,7 @@
     "addr:postcode": "SO16 3LG",
     "addr:street": "Laburnum Road",
     "building": "house",
-    "ref:GB:uprn": "100060709213;100060709214"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15296,7 +15296,7 @@
     "addr:street": "Stoneham Lane",
     "building": "semidetached_house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060734663",
+    "ref:GB:uprn": "",
     "roof:shape": "gabled"
   }
 },
@@ -15337,7 +15337,7 @@
     "addr:street": "Laburnum Road",
     "building": "house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060709209"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15370,7 +15370,7 @@
     "addr:postcode": "SO16 3LG",
     "addr:street": "Laburnum Road",
     "building": "house",
-    "ref:GB:uprn": "100060709216"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15402,7 +15402,7 @@
     "addr:postcode": "SO16 2HY",
     "addr:street": "High Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060703641"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15435,7 +15435,7 @@
     "addr:street": "Stoneham Lane",
     "building": "yes",
     "name": "Attitude Cycles",
-    "ref:GB:uprn": "100062508140;100062691464;100062508155;100062508141;100062508138;100062508139",
+    "ref:GB:uprn": "",
     "shop": "motorcycle"
   }
 },
@@ -15469,7 +15469,7 @@
     "addr:postcode": "SO16 2AB",
     "addr:street": "Stoneham Lane",
     "building": "yes",
-    "ref:GB:uprn": "100062508080"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15502,7 +15502,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724160"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15539,7 +15539,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724159"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15576,7 +15576,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724156"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15611,7 +15611,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724154"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15644,7 +15644,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724152"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15677,7 +15677,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724150"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15716,7 +15716,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724149"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15751,7 +15751,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724147"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15786,7 +15786,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724145"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15819,7 +15819,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724143"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15852,7 +15852,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "yes",
-    "ref:GB:uprn": "100060724141"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15885,7 +15885,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "yes",
-    "ref:GB:uprn": "10001318639;10001318636;10001318635;10001318638;10001318637;10001318634;10001318633;10001318640;100060724140"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15918,7 +15918,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724153"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15951,7 +15951,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724151"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -15984,7 +15984,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724161"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16021,7 +16021,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724165"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16054,7 +16054,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724167"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16087,7 +16087,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724169"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16120,7 +16120,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724146"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16225,7 +16225,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724144"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16262,7 +16262,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724142"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16300,7 +16300,7 @@
     "addr:street": "Phillimore Road",
     "building": "house",
     "note": "Changed door number from number3 to number1. there is no number 3 along this road.",
-    "ref:GB:uprn": "100060724139"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16333,7 +16333,7 @@
     "addr:postcode": "SO16 3JJ",
     "addr:street": "Carnation Road",
     "building": "house",
-    "ref:GB:uprn": "100060687759"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16368,7 +16368,7 @@
     "addr:postcode": "SO16 2NN",
     "addr:street": "Stoneham Lane",
     "building": "house",
-    "ref:GB:uprn": "100060734668"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16401,7 +16401,7 @@
     "addr:postcode": "SO16 2NJ",
     "addr:street": "Stoneham Lane",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060734665"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16438,7 +16438,7 @@
     "addr:postcode": "SO16 3BN",
     "addr:street": "Honeysuckle Road",
     "building": "semidetached_house",
-    "ref:GB:uprn": "100060705548"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16471,7 +16471,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100062508093;100060724163;100060724164;100060724162"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16504,7 +16504,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724166"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16537,7 +16537,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724168"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16570,7 +16570,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724170"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16603,7 +16603,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724171"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16640,7 +16640,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724172"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16682,7 +16682,7 @@
     "addr:street": "Phillimore Road",
     "building": "residential",
     "note": "Flats 1-5",
-    "ref:GB:uprn": "10034869762;100062690380;100062037085;100062037082;100062037083;100062037084"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16731,7 +16731,7 @@
     "addr:postcode": "SO16 2NR",
     "addr:street": "Phillimore Road",
     "building": "residential",
-    "ref:GB:uprn": "100062690381;100062037086;100062037087"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16764,7 +16764,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724155"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16797,7 +16797,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724157"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -16836,7 +16836,7 @@
     "addr:postcode": "SO16 2NQ",
     "addr:street": "Phillimore Road",
     "building": "house",
-    "ref:GB:uprn": "100060724158"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -17029,7 +17029,7 @@
     "loc_ref": "72C",
     "name": "Dining Room",
     "nohousenumber": "yes",
-    "ref:GB:uprn": "200002900679",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/72C"
   }
 },
@@ -17158,7 +17158,7 @@
     "building:levels": "4",
     "building:roof": "tile",
     "loc_ref": "76D",
-    "ref:GB:uprn": "10034869885",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/76D"
   }
 },
@@ -17217,7 +17217,7 @@
     "building:levels": "4",
     "building:roof": "tile",
     "loc_ref": "76G",
-    "ref:GB:uprn": "10090585580",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/76G"
   }
 },
@@ -17934,7 +17934,7 @@
     "building:levels": "6",
     "loc_ref": "169",
     "name": "City Gateway B",
-    "ref:GB:uprn": "10093564551",
+    "ref:GB:uprn": "",
     "url": "http://id.southampton.ac.uk/building/169"
   }
 },
@@ -18232,7 +18232,7 @@
     "addr:postcode": "SO16 2JG",
     "addr:street": "Rayners Gardens",
     "building": "house",
-    "ref:GB:uprn": "100060727011;100060727010"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -18268,7 +18268,7 @@
     "addr:postcode": "SO16 2JA",
     "addr:street": "Thomas Lewis Way",
     "building": "house",
-    "ref:GB:uprn": "100060722945"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -18306,7 +18306,7 @@
     "cuisine": "chinese",
     "fhrs:id": "220007",
     "name": "South Ocean",
-    "ref:GB:uprn": "100060703645;10034871156"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -18507,7 +18507,7 @@
     "addr:street": "High Road",
     "building": "yes",
     "name": "Ursu Carpatin",
-    "ref:GB:uprn": "100062651045;100062508081;100062508158",
+    "ref:GB:uprn": "",
     "shop": "convenience",
     "source:addr": "http://www.alpharesources.co.uk/"
   }
@@ -18614,7 +18614,7 @@
     "name": "A.S. & Co.",
     "note": "Also says \"Srilankan Food Store\" on the sign.",
     "office": "property_management",
-    "ref:GB:uprn": "100060703630;100062508168"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -18648,7 +18648,7 @@
     "building": "apartments",
     "check_date": "2026-03-29",
     "name": "Fishing Tackle Home Stores",
-    "ref:GB:uprn": "100062508167",
+    "ref:GB:uprn": "",
     "shop": "fishing"
   }
 },
@@ -18686,7 +18686,7 @@
     "addr:street": "High Road",
     "building": "apartments",
     "disused:shop": "yes",
-    "ref:GB:uprn": "200001518995;100062508169"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -18720,7 +18720,7 @@
     "amenity": "fast_food",
     "building": "apartments",
     "name": "Goa Indian Takeaway",
-    "ref:GB:uprn": "10034871152;100060703625",
+    "ref:GB:uprn": "",
     "source:addr": "http://spicecreation-swaythling.co.uk/"
   }
 },
@@ -18758,7 +18758,7 @@
     "addr:street": "High Road",
     "building": "apartments",
     "name": "XL Quality Crown & Bridge Laboratory",
-    "ref:GB:uprn": "100060703621;100062508075"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -18874,8 +18874,8 @@
     "check_date": "2023-05-20",
     "healthcare": "pharmacy",
     "name": "Lloyds Pharmacy",
-    "phone": "+44 23 8055 4299",
-    "ref:GB:uprn": "10024440241",
+    "phone": "",
+    "ref:GB:uprn": "",
     "ref:store": "6214"
   }
 },
@@ -18919,7 +18919,7 @@
     "addr:street": "Wessex Lane",
     "building": "train_station",
     "name": "Swaythling Railway Station",
-    "ref:GB:uprn": "100062514949"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19092,7 +19092,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741900"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19163,7 +19163,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10034864026"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19232,7 +19232,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741899"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19280,7 +19280,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "residential",
-    "ref:GB:uprn": "100062039154;100062691312;100062039155;100062691311"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19312,7 +19312,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741889"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19350,7 +19350,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741891"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19388,7 +19388,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741893"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19420,7 +19420,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741895"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19452,7 +19452,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741897"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19488,7 +19488,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741901"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19520,7 +19520,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741902"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19552,7 +19552,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741903"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19588,7 +19588,7 @@
     "addr:postcode": "SO18 2LB",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "100060741904"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19620,7 +19620,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317756"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19658,7 +19658,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317757"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19694,7 +19694,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317758"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19726,7 +19726,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317759"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19762,7 +19762,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317760"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19802,7 +19802,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317761"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19838,7 +19838,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317762"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19874,7 +19874,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317763"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19910,7 +19910,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317764"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19948,7 +19948,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317765"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -19980,7 +19980,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317766"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20016,7 +20016,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317767"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20054,7 +20054,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317768"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20098,7 +20098,7 @@
     "addr:postcode": "SO18 2HX",
     "addr:street": "Eric Meadus Close",
     "building": "house",
-    "ref:GB:uprn": "10001317769"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20131,7 +20131,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10024438561"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20164,7 +20164,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10024438560"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20208,7 +20208,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10034864027"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20252,7 +20252,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10034864028"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20337,7 +20337,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10024438183"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20381,7 +20381,7 @@
     "addr:postcode": "SO18 2JZ",
     "addr:street": "Wessex Lane",
     "building": "house",
-    "ref:GB:uprn": "10024438184"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20447,7 +20447,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702769"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20478,7 +20478,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702770"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20514,7 +20514,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702759"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20552,7 +20552,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702757"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20590,7 +20590,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702755"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20632,7 +20632,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702753"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20668,7 +20668,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702751"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20704,7 +20704,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702749"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20740,7 +20740,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702756"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20782,7 +20782,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702754"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20824,7 +20824,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702752"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20860,7 +20860,7 @@
     "addr:postcode": "SO18 2RA",
     "addr:street": "Havenstone Way",
     "building": "house",
-    "ref:GB:uprn": "100060702750"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20892,7 +20892,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "house",
-    "ref:GB:uprn": "100060742122"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20924,7 +20924,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "house",
-    "ref:GB:uprn": "100060742124"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20956,7 +20956,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "house",
-    "ref:GB:uprn": "100060742126"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -20993,7 +20993,7 @@
     "addr:street": "Westbrook Way",
     "building": "house",
     "building:levels": "2",
-    "ref:GB:uprn": "100060742128",
+    "ref:GB:uprn": "",
     "roof:levels": "1"
   }
 },
@@ -21228,7 +21228,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100062514919;100062514918;100062514917;100062514927;100062514926;100062514925;100062514924;100062514923;100062514922;100062514921;100062514920;100062514661;100062690709"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21260,7 +21260,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699280"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21292,7 +21292,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699279"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21324,7 +21324,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699278"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21356,7 +21356,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699277"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21388,7 +21388,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699276"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21420,7 +21420,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699275"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21452,7 +21452,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699274"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21529,7 +21529,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699256"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21561,7 +21561,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699257"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21593,7 +21593,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699258"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21627,7 +21627,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699259"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21661,7 +21661,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699260"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21693,7 +21693,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699261"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21729,7 +21729,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699262"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21761,7 +21761,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699263"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21793,7 +21793,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699264"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21827,7 +21827,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699265"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21861,7 +21861,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699266"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21901,7 +21901,7 @@
     "addr:postcode": "SO18 2JU",
     "addr:street": "Friars Way",
     "building": "residential",
-    "ref:GB:uprn": "100060699267"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21935,7 +21935,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698012"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -21969,7 +21969,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698013"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22003,7 +22003,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698014"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22037,7 +22037,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698015"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22073,7 +22073,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698016"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22105,7 +22105,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698017"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22137,7 +22137,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698018"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22169,7 +22169,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698019"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22201,7 +22201,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698020"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22233,7 +22233,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698021"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22264,7 +22264,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698029;100060698022"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22295,7 +22295,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698023"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22326,7 +22326,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698024"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22361,7 +22361,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "residential",
-    "ref:GB:uprn": "100060698025"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22392,7 +22392,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "house",
-    "ref:GB:uprn": "100060698028"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22429,7 +22429,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "house",
-    "ref:GB:uprn": "100060698027"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22460,7 +22460,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "house",
-    "ref:GB:uprn": "100060698026"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22491,7 +22491,7 @@
     "addr:postcode": "SO18 2JX",
     "addr:street": "Farmery Close",
     "building": "detached",
-    "ref:GB:uprn": "100060698030;100060698031"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22529,7 +22529,7 @@
     "addr:city": "Southampton",
     "addr:postcode": "SO18 2JT",
     "building": "detached",
-    "ref:GB:uprn": "100060741906"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22565,7 +22565,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308371"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22597,7 +22597,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308372"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22629,7 +22629,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308373"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22661,7 +22661,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308374"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22693,7 +22693,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308375"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22729,7 +22729,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308376"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22760,7 +22760,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001310667"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22791,7 +22791,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308382"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22822,7 +22822,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308381"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22855,7 +22855,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308377"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22886,7 +22886,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308378"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22917,7 +22917,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308379"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22950,7 +22950,7 @@
     "addr:postcode": "SO18 2JW",
     "addr:street": "Bankside",
     "building": "residential",
-    "ref:GB:uprn": "10001308380"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -22997,7 +22997,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100060742121"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -23028,7 +23028,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100060742123"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -23059,7 +23059,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100060742125"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -23092,7 +23092,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100060742127"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -23125,7 +23125,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100060742129"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -23160,7 +23160,7 @@
     "addr:postcode": "SO18 2JY",
     "addr:street": "Westbrook Way",
     "building": "residential",
-    "ref:GB:uprn": "100060742130"
+    "ref:GB:uprn": ""
   }
 },
 {
@@ -23267,7 +23267,7 @@
   ],
   "tags": {
     "landuse": "grass",
-    "ref:GB:uprn": "10034864388"
+    "ref:GB:uprn": ""
   }
 },
 {
