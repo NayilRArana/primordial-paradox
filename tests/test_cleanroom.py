@@ -1,6 +1,6 @@
 """Tests for the clean-room gate's two exceptions: downloaded OSM cache files, and generated geography cards.
 
-The gate refuses the names of the two games this project must never copy, anywhere under data\\ or game\\. A real
+The gate refuses the names of the two games this project must never reproduce, anywhere under data\\ or game\\. A real
 Overpass download carries real place names ("Queen's Park" in Southampton), so it would trip that scan as if we had
 written it. So does a generated real-places card, whose road, water, rail and landmark names were read out of
 OpenStreetMap: "Queen's Terrace" is a Southampton street, and "queen" is also a character name the gate refuses. The

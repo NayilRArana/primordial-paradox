@@ -96,7 +96,7 @@
     },
     "interrupt": {
       "type": "object",
-      "description": "The fight stops with no victory and no defeat and a scene takes over (spec 18 section 4). It fires on a REFUSED SPARE press, not on an hp crossing (spec 18 section 8 A18-1): an hp trigger above 9 percent of a 120 hp bar makes the boss unkillable with the biggest legal blow. Do not copy this block onto an encounter row; the enemy row owns it (refusal 10).",
+      "description": "The fight stops with no victory and no defeat and a scene takes over (spec 18 section 4). It fires on a REFUSED SPARE press, not on an hp crossing (spec 18 section 8 A18-1): an hp trigger above 9 percent of a 120 hp bar makes the boss unkillable with the biggest legal blow. Leave out this block onto an encounter row; the enemy row owns it (refusal 10).",
       "required": [
         "on",
         "hp_at_or_below",

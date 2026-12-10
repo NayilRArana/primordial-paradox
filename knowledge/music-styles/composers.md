@@ -373,7 +373,7 @@ Three habits to adopt.
    motivated [CO16].
 
 What not to copy. The Eight Melodies contour, which is the emotional climax of an entire franchise and
-is protected by more than copyright in players' memory [inference]. Also do not copy the trick of a
+is protected by more than copyright in players' memory [inference]. Also leave out the trick of a
 hummable tune with no harmonic motion at all: Mother gets away with it because the whole game is about
 childhood, and our title screen is not [inference].
 
@@ -576,7 +576,7 @@ Three habits to adopt.
 
 What not to copy. Do not try to reproduce sample-based textures on 2A03. The chip has no samples worth
 the name, and a pulse doing an impression of a breathy choir reads as a broken pulse [CO19, inference].
-Also do not copy the Aquatic Ambience chord progression, which the fan analysis spells out note by
+Also leave out the Aquatic Ambience chord progression, which the fan analysis spells out note by
 note [CO18].
 
 Quote. "As much as I'd wanted the relationship to work, I always felt as though I was drowning."
@@ -720,7 +720,7 @@ four more, each attributable:
 
 ### 16.7 What to avoid, in one list
 
-1. Do not copy a hook. Nine of the twelve sections above name the specific figure to leave alone; the
+1. Leave out a hook. Nine of the twelve sections above name the specific figure to leave alone; the
    guard is `tools/melody_guard.py` and it is not optional [PLAN-V2 section 6 item 5].
 2. Do not write a cue with no repeated note and no leap. Every house in section 2 uses at least one of
    those, most use both [CO31, CO32, CO34].

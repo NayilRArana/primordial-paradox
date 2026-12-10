@@ -6,7 +6,7 @@ into rules a program can follow. The machine readable twin is `data/dissonance_r
 contract is `data/schemas/dissonance_rules.schema.json`, and the gate is
 `tools/check_dissonance_rules.py`.
 
-Read PLAN-V2-2026-10-21.md section 0 first. The rule for this card: study and measure, never copy
+Read PLAN-V2-2026-10-21.md section 0 first. The rule for this card: study and measure, never reproduce
 or transcribe. This file contains no melodic transcriptions of anyone's music. It carries
 devices, intervals, beat positions and numbers. Every device is a technique, and technique is
 not owned by anyone; the tunes are.

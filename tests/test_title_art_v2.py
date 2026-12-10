@@ -112,7 +112,7 @@ def test_logo_is_two_nes_colours_two_frames():
     """The logo carries its outline again: three opaque colours, every one of them a real 2C02 entry.
 
     This pin said two, and two was the count the art had after card t_a1170172 moved the title onto one palette per
-    16 px band and gave the logo a row that was a copy of its band. That row was the mistake: sprites do not share the
+    16 px band and gave the logo a row that was a copy of its band. That row was the mistake: sprites do not use the
     background's palette on the chip, they carry their own three entries, so pinning the logo to its band's entries
     left the wordmark with $00 grey and $28 gold and no ink to outline the letters with. The reviewed frame was a
     gold wordmark with no outline, which specs/13-8bit-look.md:19 asks for. The row is now the logo's own (sp0, ink

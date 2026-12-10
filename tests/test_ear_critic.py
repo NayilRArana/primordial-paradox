@@ -381,7 +381,7 @@ def test_429_after_the_retries_is_reported_and_exits_3(monkeypatch, audio, capsy
 
 def test_the_gate_holds_the_call_until_the_minute_window_has_room(monkeypatch):
     sleeps = []
-    now = [1750000000.0]
+    now = [1.75e9]
 
     def fake_sleep(seconds):
         sleeps.append(seconds)
@@ -394,7 +394,7 @@ def test_the_gate_holds_the_call_until_the_minute_window_has_room(monkeypatch):
         ear_critic.append_ledger({"at": stamp, "role": "review", "status": "ok", "file": "a"})
     assert ear_critic.calls_in_last_minute(now=now[0]) == 2
     gate.before_call()  # waited out the window instead of firing a third call in it
-    assert sleeps and now[0] - 1750000000.0 >= 35
+    assert sleeps and now[0] - 1.75e9 >= 35
     assert len(sleeps) < 30
 
 

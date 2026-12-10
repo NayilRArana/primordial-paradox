@@ -432,7 +432,7 @@ def test_all_eight_directions_cost_the_same():
         walker = run(Walker(open_room(20, 20), start=(9, 9)), 30, tokens=lambda step, t=tokens: t)
         distances[name] = travelled(walker, 9 * TILE, 9 * TILE)
     low, high = min(distances.values()), max(distances.values())
-    assert high - low <= 1.0, "the eight directions do not share one speed: %s" % (
+    assert high - low <= 1.0, "the eight directions do not use one speed: %s" % (
         {name: round(value, 2) for name, value in distances.items()})
     assert abs(high - 30 * WALK_STEP) <= 1.0, distances
 

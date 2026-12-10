@@ -323,7 +323,7 @@ points, which still have to be authored at the density in section 5.
 
 ---
 
-## 8. What we deliberately do not copy
+## 8. What we deliberately leave out
 
 - Random encounters at a rate per tile. Refused, for the arithmetic in section 6.1.
 - A battle message speed the player has to find on the title screen, which is FF1's shipped patch for its own

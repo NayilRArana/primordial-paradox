@@ -13,7 +13,7 @@ Target: a deadpan supernatural comedy. Never stack jokes until the scene forgets
 7. After the jokes, allow one sincere beat. Then cut away. Never explain why it mattered.
 8. Running gags take three beats: establish, repeat, twist. Snacks vanish, return, then become evidence.
 9. Use cause and effect. Because the gate opens, the clerk runs out of excuses; never merely "and then".
-10. Give key choices distinct voices and real consequences. Politeness, bluff, and authority must not share a reply.
+10. Give key choices distinct voices and real consequences. Politeness, bluff, and authority may not hold a reply.
 11. Southampton is home, not a punchline. Use Portswood, the Itchen, Red Funnel, students, and rain with affection.
 12. Read every box aloud. If the rhythm sags or the joke needs a footnote, cut it.
 

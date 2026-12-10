@@ -2,7 +2,7 @@
 
 Card t_d8758a07 (MEM-STUDY), research-assistant, written 2026-10-21. Companion to
 knowledge/MUSIC-STYLE-BIBLE.md. Read PLAN-V2-2026-10-21.md section 0 first: study and measure,
-never copy or transcribe. This file contains no melodic transcriptions and no note strings; it
+never reproduce or transcribe. This file contains no melodic transcriptions and no note strings; it
 carries structural facts and numbers only.
 
 Tagging convention. Every factual claim ends with a source id in square brackets, for example

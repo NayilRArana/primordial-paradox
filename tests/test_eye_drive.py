@@ -110,7 +110,7 @@ def test_measure_never_asks_pillow_for_a_table_bigger_than_the_frame(tmp_path, p
     Pillow sizes the table behind getcolors() from maxcolors rather than from the picture, so the
     fixed `getcolors(1 << 24)` this tool used until card t_fb343601 asked for 16,777,216 entries on
     every 256x240 frame: +521.0 MB of peak working set against +10.0 MB for the bounded call,
-    measured on CitadelArana 2026-10-30 (539.1 MB on 2026-10-27), and a MemoryError from
+    measured on the dev machine in October 2026, and a MemoryError from
     PIL/Image.py on a box with less free memory (cards t_f4d1c2d1 and t_83a4acad). The same wrap
     proves the answer did not change: every pixel of this frame holds its own colour, so the count
     is the frame's pixel count either way.

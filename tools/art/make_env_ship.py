@@ -2,7 +2,7 @@
 """Generate the Map 2 tileset: the small Royal Navy ship interior, plus a harbour edge strip.
 
 Contract: the ENV-TILES card (t_4f58c88d), PLAN-V2-2026-10-21 section 0 (reference rule: study by looking,
-never copy or trace; our output is original) and knowledge/CHARACTER-BIBLE.md REVISION 2 (Percy is a 23 year old
+never reproduce or trace; our output is original) and knowledge/CHARACTER-BIBLE.md REVISION 2 (Percy is a 23 year old
 Royal Navy officer, so the ship interior is a real small warship: steel decks, riveted bulkheads, hatches,
 a wardroom in dark wood, an officer cabin with a bunk).
 
