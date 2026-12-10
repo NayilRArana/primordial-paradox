@@ -5,9 +5,8 @@ This file is the one place that answers "who else's work is in here, and what do
 It is read by a judge, by a redistributor and by the next contributor, so it states obligations as they are today, not
 as they were planned.
 
-The outbound licence is `LICENCE` at the root, beside this file. Today it records all rights reserved; the holder has
-not chosen a grant yet, and when he does only that file's section 2 changes. Nothing on this page changes with it,
-because nothing on this page is ours to licence.
+The outbound licence is MIT, in `LICENSE` at the root, beside this file. It covers the code and data this project wrote. Nothing on this page
+changes with it, because nothing on this page is ours to licence.
 
 ## 1. The rule this file is kept under
 
@@ -29,7 +28,7 @@ because nothing on this page is ours to licence.
 | GameMaker runtime and compiler, LTS2026 | YoYo Games Ltd | YoYo Games' own licence, not open source, not distributed here | GameMaker LTS2026, by YoYo Games Ltd, used under YoYo Games' own licence. | `data/credits.json`, screen row "GAMEMAKER LTS2026" and "BY YOYO GAMES LTD". The engine itself is not in the repository and is not redistributed with the source. |
 | Font, Press Start 2P, rasterised into `spr_pp_font8` and the title wordmark | Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), Reserved Font Name "Press Start 2P" | SIL Open Font License 1.1 | Copyright 2012 The Press Start 2P Project Authors, with Reserved Font Name "Press Start 2P". Licensed under the SIL Open Font License, Version 1.1. | The full licence text, byte for byte as published, is carried inside the build in `data/credits.json` (`notices`), and kept in the repository at `knowledge/licences/PressStart2P-OFL.txt`. The screen shows the holder line in the font's own alphabet. |
 | Street geometry derived from OpenStreetMap data (`data/maps/southampton_sample.json`, `westminster_sample.json`, `winchester_sample.json`, `data/maps/osm/`, `data/osm_cache/`) | (c) OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 | (c) OpenStreetMap contributors, Open Database Licence (ODbL) 1.0, https://www.openstreetmap.org/copyright | The line is a value inside every derived map file (`source.attribution`), inside each Overpass extract (`osm3s.copyright`), in `data/credits.json` (`notices`), and on the credits screen in the font's alphabet. Section 3 below is the same line, byte for byte. |
-| Music, sound effects, art, sprites, tiles, palettes, code, dialogue, data tables | Nayil Arana, with his agent lanes under his direction | His own work, copyright as in `LICENCE` | Copyright (c) 2026 Nayil Arana. All rights reserved. | The credits screen, first rows. Every commit names the card that produced it, so authorship is traceable from `git log`. |
+| Music, sound effects, art, sprites, tiles, palettes, code, dialogue, data tables | Nayil Arana, with his agent lanes under his direction | His own work, copyright and MIT licence as in `LICENSE` | Copyright (c) 2026 Nayil Arana. All rights reserved. | The credits screen, first rows. Every commit names the card that produced it, so authorship is traceable from `git log`. |
 
 Nothing else is shipped. There is no audio sample pack, no soundbank, no commercial chip instrument, no third party
 sprite, tile or font beyond the one font above, no stock image, and no imported GML library. The music and the effects
