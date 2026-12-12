@@ -317,7 +317,7 @@ def test_the_write_function_stores_names():
     """Map, spawn, item and power are stored as the id string, never as a position in a list."""
     body = function_body(read_code(SAVE_GML), "pp_save_snapshot")
     assert "map: _w.map.id" in body
-    assert "spawn: _w.spawn_name" in body
+    assert "spawn: pp_save_spawn_name(_w)" in body
     items = function_body(read_code(SAVE_GML), "pp_save_snapshot_items")
     assert "id: _row.id" in items
     assert "count:" in items

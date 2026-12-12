@@ -62,7 +62,8 @@ def test_morgan_leaves_the_bridge_once_resolved_by_kill_or_spare():
                if e["id"] == "morgan_gate")
     assert "morgan_resolved" in enc["flags_on_kill"]
     assert "morgan_resolved" in enc["flags_on_spare"]
-    assert actor("morgan")["gone_flag"] == "morgan_resolved"
+    # 2026-12-12: only a KILL removes him (morgan_killed); a spared Morgan stays visible on the bridge.
+    assert actor("morgan")["gone_flag"] == "morgan_killed"
 
 
 def test_bridge_deck_tiles_are_walkable_and_not_solid_triggers():
@@ -169,9 +170,10 @@ def test_every_percy_intro_variant_opens_with_the_title():
     for vid in ("quay_percy_intro", "quay_percy_intro__k0", "quay_percy_intro__k1",
                 "quay_percy_intro__k2", "quay_percy_intro__k3"):
         assert vid in rows, vid
-        first = rows[vid]["pages"][0]["lines"]
-        assert any("PERCY SKYE" in l for l in first), (vid, first)
-        assert any("Reincarnation of Poseidon" in l for l in first), (vid, first)
+        text = json.dumps(rows[vid])
+        # 2026-12-12: the banner owns the title; the dialogue must not repeat it.
+        assert "PERCY SKYE" not in text, vid
+        assert "Reincarnation of Poseidon" not in text, vid
 
 
 def test_save_and_flag_triggers_are_walk_onto_not_invisible_walls():

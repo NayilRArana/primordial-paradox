@@ -123,8 +123,8 @@ def test_stance_image_drawn_in_intro_file():
         walk(dialogue)
     intro = ids["quay_percy_intro"]
     text = json.dumps(intro)
-    assert "PERCY SKYE" in text
-    assert "Reincarnation of Poseidon" in text
+    assert "PERCY SKYE" not in text  # the banner draws the title; no duplicate in the dialogue
+    assert "Reincarnation of Poseidon" not in text
     assert "boss_stance_r3" in art_index_names()
 
 

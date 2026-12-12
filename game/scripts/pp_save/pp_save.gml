@@ -979,6 +979,22 @@ function pp_save_validate(_d) {
 // ---------------------------------------------------------------------------------------------------------------
 // The snapshot
 
+/// The spawn name a save may carry. A scene that moves the walker to another map (the Percy kill and spare endings do)
+/// sets world.spawn_name to "", and validation refuses a spawn the map does not have, so the file read back as
+/// DAMAGED. The saved tile is what a load restores; the spawn is only the fallback, so any real spawn of the map will do:
+/// the named one, else "start", else the first one the map lists.
+function pp_save_spawn_name(_w) {
+    var _spawns = _w.map.spawns;
+    var _name = _w.spawn_name;
+    if (is_string(_name) && is_struct(_spawns) && variable_struct_exists(_spawns, _name)) return _name;
+    if (is_struct(_spawns) && variable_struct_exists(_spawns, "start")) return "start";
+    if (is_struct(_spawns)) {
+        var _names = variable_struct_get_names(_spawns);
+        if (array_length(_names) > 0) return _names[0];
+    }
+    return "";
+}
+
 /// The live game as a save document, or undefined when there is no world to save. Nothing here reads the clock for
 /// gameplay, and nothing stores a route name: counters and flags only (spec 10). The ledger's story stage is not in the
 /// document either: spec 10 records the four counters and the flags and nothing else, so the stage stays memory only
@@ -998,7 +1014,7 @@ function pp_save_snapshot() {
         saved_at: date_datetime_string(date_current_datetime()),
         play_seconds: floor(global.pp.save.ticks / PP_STEPS_PER_SECOND),
         map: _w.map.id,
-        spawn: _w.spawn_name,
+        spawn: pp_save_spawn_name(_w),
         x: _w.hero.tx,
         y: _w.hero.ty,
         hp: _hp,

@@ -115,7 +115,7 @@ def test_morgan_stands_on_the_gate_path_with_his_row_untouched():
     assert (morgan["x"], morgan["y"]) == (23, 31), morgan
     assert morgan["dialogue"] == "quay_morgan_thanks"
     assert morgan["scene"] == "quay_morgan_encounter"
-    assert morgan["done_flag"] == "morgan_spared" and morgan["gone_flag"] == "morgan_resolved"
+    assert morgan["done_flag"] == "morgan_spared" and morgan["gone_flag"] == "morgan_killed"
     assert morgan["calm_hide"] is True and morgan["kind"] == "sailor"
     # his tile is a walkable path tile: floor class in the legend, collision 0
     assert quay["collision"][31][23] == "0"

@@ -2218,9 +2218,9 @@ function pp_party_actor_recruited(_actor_id) {
 /// A live actor from a map row, or undefined when the row's gone_flag is set (a killed person is not placed, which is
 /// what keeps them gone after a save and a load: the flag is in the save).
 function pp_overworld_actor_new(_a) {
-    // PARTY lane 2026-11-28: an actor the roster names (party.json roster[].actor) is not placed once that member
-    // has been recruited, so Percy is gone from the bridge for good (the flag is in the save).
-    if (pp_party_actor_recruited(string(_a.id))) return undefined;
+    // BUG FIX 2026-12-12 (Nayil playtest): a recruited roster member is no longer hidden here. Percy joins the party on the
+    // spare route and used to vanish from the quay; a spared character stays visible and only a killed one is not placed
+    // (gone_flag, set by the kill outcome alone: percy_killed, morgan_killed).
     if (variable_struct_exists(_a, "gone_flag") && string(_a.gone_flag) != ""
         && pp_ledger_flag(global.pp_ledger, string(_a.gone_flag))) return undefined;
     // R8: an actor may name a condition flag (the dealer, after Morgan). A leading ! inverts it, the same rule a

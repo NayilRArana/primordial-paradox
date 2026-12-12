@@ -840,7 +840,7 @@
           "dialogue": "quay_morgan_thanks",
           "scene": "quay_morgan_encounter",
           "done_flag": "morgan_spared",
-          "gone_flag": "morgan_resolved",
+          "gone_flag": "morgan_killed",
           "calm_hide": true
         },
         {

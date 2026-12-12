@@ -167,8 +167,9 @@ def test_boss_title_and_gun_pattern():
     dlg = data("data/dialogue/all.json")
     rows = dlg if isinstance(dlg, list) else dlg.get("dialogue", [])
     by = {r["id"]: r for r in rows}
-    assert "PERCY SKYE" in json.dumps(by["quay_percy_intro"])
-    assert "Reincarnation of Poseidon" in json.dumps(by["quay_percy_intro"])
+    # Bug fix 2026-12-12: the banner draws the title, so the dialogue must not say it a second time.
+    assert "PERCY SKYE" not in json.dumps(by["quay_percy_intro"])
+    assert "Reincarnation of Poseidon" not in json.dumps(by["quay_percy_intro"])
     pats = {p["id"] for p in data("data/patterns/all.json")["patterns"]}
     assert "percy_gun_volley" in pats
     percy = next(e for e in data("data/enemies/all.json")["enemies"] if e["id"] == "percy")
