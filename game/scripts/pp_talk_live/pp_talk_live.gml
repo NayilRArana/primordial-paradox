@@ -1036,7 +1036,9 @@ function pp_talk_live_async(_battle) {
         return true;
     }
 
-    var _doc = json_parse(_body);
+    // A body that is not JSON (an unrelated local service answering 200, an empty body) must never end the game: json_parse throws.
+    var _doc = undefined;
+    try { _doc = json_parse(_body); } catch (_parse_error) { _doc = undefined; }
     if (_pending == "hear") return pp_talk_live_hear_answer(_battle, _doc);
     if (!is_struct(_doc)) {
         show_debug_message("PP: talk live answer is not a JSON object, fallback answers");

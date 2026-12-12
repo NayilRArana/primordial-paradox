@@ -294,7 +294,8 @@ function pp_talk_persona_async(_state) {
         pp_talk_persona_answer(_state, pp_talk_persona_replay(_state), "transport_error");
         return true;
     }
-    var _doc = json_parse(_body);
+    var _doc = undefined;
+    try { _doc = json_parse(_body); } catch (_parse_error) { _doc = undefined; }
     // Card t_330b12ce: a transcript belongs in the box, not in the answer cleaner. The persona box sent a /hear
     // request, so the same one-field reader the fight uses fills the line the player edits.
     if (_pending == "hear") return pp_talk_live_hear_answer(_state, _doc);
