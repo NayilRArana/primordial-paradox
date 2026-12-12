@@ -484,7 +484,8 @@ def test_civilians_present_after_percy_on_both_routes():
 def test_gml_wiring_civilian_presence():
     o = io.open(os.path.join(ROOT, "game", "scripts", "pp_overworld", "pp_overworld.gml"), encoding="utf-8").read()
     body = o[o.index("function pp_overworld_marker_hidden"):o.index("function pp_overworld_fire")]
-    assert "pedestrian" in body and "percy_resolved" in body
+    gone = o[o.index("function pp_world_percy_gone"):o.index("function pp_overworld_marker_hidden")]
+    assert "pedestrian" in body and "pp_world_percy_gone()" in body and "percy_resolved" in gone
     assert "all_encounters_killed" not in body
 
 

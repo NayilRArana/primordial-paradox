@@ -194,7 +194,8 @@ def test_solent_student_placed_findable_with_correct_facts():
     assert row["id"] == "walk_solent_student" and row["condition"] == ""
     assert quay["collision"][9][36] == "0", "his tile is walkable"
     hidden = body(OVERWORLD, "pp_overworld_marker_hidden")
-    assert "pp_overworld_ped_look(_tr) == 9" in hidden, "Solent stands before Percy is resolved"
+    assert "pp_overworld_ped_look(_tr) == 9" not in hidden, "2026-12-12: Solent waits for Percy like every pedestrian"
+    assert "pp_world_percy_gone()" in hidden
     dlg = {d["id"]: d for d in load("data", "dialogue", "all.json")["dialogue"]}
     text = " ".join(ln for d in dlg.values() if "solent" in d["id"] for ln in d["lines"])
     assert "Post 1992" in text, "Solent is a post 1992 university, not redbrick"

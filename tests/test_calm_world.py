@@ -85,8 +85,11 @@ def test_pedestrian_markers_appear_after_percy_resolved_and_respawn():
     hidden = o[o.index("function pp_overworld_marker_hidden"):]
     hidden = hidden[:hidden.index("\n}\n")]
     ped = hidden[hidden.index("pedestrian"):hidden.index("if (!variable_struct_exists(_tr, \"calm\"))")]
+    assert "pp_world_percy_gone()" in ped
+    gone = o[o.index("function pp_world_percy_gone"):]
+    gone = gone[:gone.index(chr(10) + "}" + chr(10))]
     for f in ("percy_resolved", "percy_killed", "percy_spared"):
-        assert f in ped, f
+        assert f in gone, f
     assert "all_encounters_killed" not in ped and "pp_world_calm()" not in ped
     assert 'pp_ledger_set_flag(global.pp_ledger, "percy_resolved", true)' in o
     new_world = o[o.index("function pp_overworld_new"):o.index("function pp_overworld_new") + 1200]

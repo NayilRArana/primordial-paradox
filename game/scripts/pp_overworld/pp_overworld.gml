@@ -913,6 +913,13 @@ function pp_overworld_side_marker_draw(_world, _tr, _name, _ox, _oy) {
     pp_art_draw_plain(_name, pp_art_frame_at(_name, _world.steps) mod 2, _sx, _sy);
 }
 
+/// True once Percy is out of the story, killed, spared or resolved. Pedestrians and police do not exist before this.
+function pp_world_percy_gone() {
+    if (!variable_global_exists("pp_ledger")) return false;
+    return pp_ledger_flag(global.pp_ledger, "percy_resolved") || pp_ledger_flag(global.pp_ledger, "percy_killed")
+        || pp_ledger_flag(global.pp_ledger, "percy_spared");
+}
+
 /// True when the calm gate hides this marker: calm only before calm, calm off after it. Pedestrian (civilian)
 /// markers are not calm gated at all (2026-12-02): they are hidden until Percy is resolved on either route,
 /// and present and fightable after Percy on the spare route and the kill route alike. Their presence is
@@ -923,10 +930,9 @@ function pp_overworld_marker_hidden(_tr) {
         // NPC stays gone after a load. The old respawn clock brought them back.
         var _enc = pp_overworld_ped_encounter(_tr);
         if (_enc != "" && pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_enc))) return true;
-        // R16: the Solent student (look 9) stands from the start, before Percy is resolved, so he can be
-        // found on the quay without finishing the Percy fight first. Every other pedestrian waits.
-        if (pp_overworld_ped_look(_tr) == 9) return false;
-        return !(pp_ledger_flag(global.pp_ledger, "percy_resolved") || pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "percy_spared"));
+        // 2026-12-12 (Nayil): no pedestrian exists (no draw, no collision, no interaction, no fight) until Percy is
+        // resolved, the Solent student included; the old look 9 exception stood him on the quay before Percy.
+        return !pp_world_percy_gone();
     }
     if (!variable_struct_exists(_tr, "calm")) return false;
     if (string(_tr.calm) == "only") return !pp_world_calm();

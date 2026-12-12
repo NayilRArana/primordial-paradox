@@ -203,6 +203,8 @@ function pp_police_step(_world) {
     if (is_undefined(_c)) return false;
     pp_police_heat_tick();
     if (!pp_police_open_map(_world)) { _world.police = []; return false; }
+    // 2026-12-12 (Nayil): no officer exists (no spawn, draw, collision or touch fight) until Percy is out of the story.
+    if (!pp_world_percy_gone()) { _world.police = []; return false; }
     var _heat = pp_police_heat();
     if (!variable_struct_exists(_world, "police") || !variable_struct_exists(_world, "police_map") || _world.police_map != _world.map.id
         || (variable_struct_exists(_world, "police_heat") && _world.police_heat != _heat)) {
@@ -341,7 +343,7 @@ function pp_police_battle_finished(_world, _encounter_id, _outcome) {
 }
 
 function pp_police_draw(_world, _ox, _oy) {
-    if (!variable_struct_exists(_world, "police") || pp_police_heat() <= 0) return;
+    if (!variable_struct_exists(_world, "police") || pp_police_heat() <= 0 || !pp_world_percy_gone()) return;
     for (var i = 0; i < array_length(_world.police); i++) {
         var _o = _world.police[i];
         var _sx = floor(_o.px) - floor(_world.cam_x) + _ox;

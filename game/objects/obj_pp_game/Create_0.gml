@@ -46,6 +46,15 @@ exception_unhandled_handler(function(_ex) {
         file_text_close(_file);
     }
 
+    // 2026-12-12: a second copy next to the exe (a player can find it without knowing the save area), then the text on
+    // screen. show_message is modal and synchronous, so a laptop with no console shows what threw instead of vanishing.
+    var _file2 = file_text_open_write(working_directory + "pp_crash.log");
+    if (_file2 != -1) {
+        file_text_write_string(_file2, _text);
+        file_text_close(_file2);
+    }
+    show_message("Primordial Paradox hit an error and will close."+chr(10)+chr(10)+string_copy(_text, 1, 900)+chr(10)+chr(10)+"The same text is in pp_crash.log, next to the game and in the PrimordialParadox folder under LocalAppData.");
+
     game_end();
     return 0;
 });
