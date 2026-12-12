@@ -338,7 +338,7 @@ MIRROR_QUOTES = {
     "saved_at": "saved_at: date_datetime_string(date_current_datetime()),",
     "play_seconds": "play_seconds: floor(global.pp.save.ticks / PP_STEPS_PER_SECOND),",
     "map": "map: _w.map.id,",
-    "spawn": "spawn: _w.spawn_name,",
+    "spawn": "spawn: pp_save_spawn_name(_w),",
     "x": "x: _w.hero.tx,",
     "y": "y: _w.hero.ty,",
     "hp": "hp: _hp,",

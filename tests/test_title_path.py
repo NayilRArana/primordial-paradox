@@ -36,7 +36,7 @@ TITLE_DATA = os.path.join(ROOT, "data", "title.json")
 # new one; it never writes, reads or parses the file itself, because that is pp_save's own business (card R26).
 # 2026-11-30: three slots, so the picker also asks which slots hold a run, selects one and draws its summary line.
 ALLOWED_SAVE_CALLS = {"pp_save_title_start", "pp_save_ready", "pp_save_apply", "pp_save_new_game", "pp_save_any_ready",
-                      "pp_save_busy", "pp_save_slot_select", "pp_save_slot_summary", "pp_save_slot_used"}
+                      "pp_save_busy", "pp_save_slot_select", "pp_save_slot_summary", "pp_save_slot_used", "pp_save_slot_reason"}
 
 
 def code_of(path):

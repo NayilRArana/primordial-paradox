@@ -1,4 +1,4 @@
-/// pp_save: one save slot (spec 11). The game writes a versioned JSON document into a 64 KB buffer and hands it to the
+﻿/// pp_save: one save slot (spec 11). The game writes a versioned JSON document into a 64 KB buffer and hands it to the
 /// asynchronous buffer functions, so no step ever waits on the disk, and it reads it back the same way and validates
 /// every field before a single value is applied. The route ledger (spec 10) is saved as its four counters, its named
 /// flags and the last fight's exit rows; the route name and the fight verdict are never stored, they are derived on read
@@ -407,6 +407,7 @@ function pp_save_write(_purpose, _silent, _from_scene = false) {
 
     var _snapshot = pp_save_snapshot();
     if (is_undefined(_snapshot)) return false;
+    pp_save_repair(_snapshot, string(_purpose));
     var _json = json_stringify(_snapshot, true);
     if (!is_string(_json) || _json == "") {
         pp_save_fail("the save could not be written as text");
@@ -726,6 +727,7 @@ function pp_save_parse(_buf) {
     var _text = pp_save_payload_text(_buf);
     if (!is_string(_text)) {
         _s.error = "the save file is not whole";
+        pp_save_reject_log("read slot " + string(_s.io_slot) + " " + string(_s.source), _s.error);
         return false;
     }
     var _parsed = undefined;
@@ -733,6 +735,7 @@ function pp_save_parse(_buf) {
         _parsed = json_parse(_text);
     } catch (_e) {
         _s.error = "the save file is not readable text";
+        pp_save_reject_log("read slot " + string(_s.io_slot) + " " + string(_s.source), _s.error);
         return false;
     }
     if (!is_struct(_parsed)) {
@@ -742,6 +745,7 @@ function pp_save_parse(_buf) {
     var _problem = pp_save_validate(_parsed);
     if (_problem != "") {
         _s.error = _problem;
+        pp_save_reject_log("read slot " + string(_s.io_slot) + " " + string(_s.source), _problem);
         return false;
     }
     _s.data = _parsed;
@@ -1241,4 +1245,121 @@ function pp_save_draw_panel() {
     // three rows at the 10 px pitch still end above the panel's bottom edge at y 148.
     pp_font_draw_wrapped_centre(_text, PP_FRAME_W * 0.5, 101, pp_font_cols(PP_FRAME_W - 112), 10, 1);
     return true;
+}
+
+
+// ---------------------------------------------------------------------------------------------------------------
+// Diagnostics and repair before write (2026-12-12: a save after Percy read back DAMAGED and the cause was never shown)
+
+/// Append one line to pp_save_reject.log next to the save file and next to the exe. Never throws, never stops play.
+function pp_save_reject_log(_where, _reason) {
+    var _line = date_datetime_string(date_current_datetime()) + " | " + string(_where) + " | " + string(_reason);
+    var _paths = [game_save_id + "pp_save_reject.log", working_directory + "pp_save_reject.log"];
+    for (var i = 0; i < array_length(_paths); i++) {
+        try {
+            var _f = file_text_open_append(_paths[i]);
+            if (_f >= 0) {
+                file_text_write_string(_f, _line);
+                file_text_writeln(_f);
+                file_text_close(_f);
+            }
+        } catch (_err) {
+        }
+    }
+    show_debug_message("PP: save rejected, " + string(_where) + ": " + string(_reason));
+}
+
+/// The short reason a slot was refused, for the slot screen under the DAMAGED label. "" when the slot is not damaged.
+function pp_save_slot_reason(_slot) {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || _slot < 1 || _slot > PP_SAVE_SLOTS) return "";
+    var _e = _s.cache[_slot - 1];
+    if (!is_struct(_e) || _e.state == PPSaveState.absent || _e.state == PPSaveState.ready) return "";
+    var _r = string(_e.error);
+    if (_r == "") _r = "unknown";
+    return _r;
+}
+
+/// Make the document the validator accepts before it is written, so a stray value can never turn a save into a file the
+/// loader refuses. Every change is logged by name. A document that still fails afterwards is logged with the rule.
+function pp_save_repair(_d, _why) {
+    var _notes = [];
+    try {
+        var _map = pp_data_find(global.pp_data.maps.maps, _d.map);
+        if (is_undefined(_map)) { pp_save_reject_log("write " + _why, "map not in data: " + string(_d.map)); return false; }
+        var _num = function(_v, _lo, _hi, _def) {
+            if (!is_real(_v) || is_nan(_v) || _v == infinity || _v == -infinity) return _def;
+            return clamp(floor(_v), _lo, _hi);
+        };
+        var _checks = [["x", 0, _map.width - 1, 0], ["y", 0, _map.height - 1, 0], ["max_hp", 1, PP_SAVE_MAX_HP, 20],
+                       ["play_seconds", 0, PP_SAVE_MAX_PLAY_SECONDS, 0], ["gold", 0, PP_GOLD_MAX, 0]];
+        for (var i = 0; i < array_length(_checks); i++) {
+            var _c = _checks[i];
+            var _fixed = _num(_d[$ _c[0]], _c[1], _c[2], _c[3]);
+            if (_fixed != _d[$ _c[0]]) { array_push(_notes, _c[0] + " " + string(_d[$ _c[0]]) + " to " + string(_fixed)); _d[$ _c[0]] = _fixed; }
+        }
+        var _hp = _num(_d.hp, 0, _d.max_hp, _d.max_hp);
+        if (_hp != _d.hp) { array_push(_notes, "hp " + string(_d.hp) + " to " + string(_hp)); _d.hp = _hp; }
+        if (!is_string(_d.spawn) || !variable_struct_exists(_map.spawns, _d.spawn)) {
+            array_push(_notes, "spawn " + string(_d.spawn));
+            var _sn = variable_struct_get_names(_map.spawns);
+            _d.spawn = variable_struct_exists(_map.spawns, "start") ? "start" : _sn[0];
+        }
+        var _ck = pp_save_counter_keys();
+        for (var k = 0; k < array_length(_ck); k++) {
+            var _cv = _num(_d.counters[$ _ck[k]], 0, PP_SAVE_MAX_COUNTER, 0);
+            if (_cv != _d.counters[$ _ck[k]]) { array_push(_notes, "counter " + _ck[k]); _d.counters[$ _ck[k]] = _cv; }
+        }
+        var _powers = [];
+        for (var p = 0; p < array_length(_d.powers); p++) {
+            if (is_string(_d.powers[p]) && variable_struct_exists(global.pp_data.power_by_id, _d.powers[p])) array_push(_powers, _d.powers[p]);
+            else array_push(_notes, "power " + string(_d.powers[p]));
+        }
+        _d.powers = _powers;
+        var _items = [];
+        for (var t = 0; t < array_length(_d.items); t++) {
+            var _b = _d.items[t];
+            if (is_string(_b.id) && variable_struct_exists(global.pp_data.item_by_id, _b.id)) {
+                array_push(_items, { id: _b.id, count: _num(_b.count, 1, PP_SAVE_MAX_ITEM_COUNT, 1) });
+            } else array_push(_notes, "item " + string(_b.id));
+        }
+        _d.items = _items;
+        var _flags = {};
+        var _scenes = [];
+        var _fn = variable_struct_get_names(_d.flags);
+        for (var f = 0; f < array_length(_fn); f++) {
+            if (!pp_save_flag_allowed(_fn[f]) || !pp_save_boolish(_d.flags[$ _fn[f]])) { array_push(_notes, "flag " + string(_fn[f])); continue; }
+            _flags[$ _fn[f]] = _d.flags[$ _fn[f]];
+            var _sf = pp_save_scene_flag_id(_fn[f]);
+            if (_sf != "") array_push(_scenes, _sf);
+        }
+        _d.flags = _flags;
+        _d.seen_scenes = _scenes;
+        var _rows = [];
+        for (var e = 0; e < array_length(_d.fight_exits) && e < PP_SAVE_MAX_EXIT_ROWS; e++) {
+            var _r = _d.fight_exits[e];
+            if (is_struct(_r) && variable_struct_exists(_r, "round") && !is_real(_r.round)) _r.round = 0;
+            if (pp_save_exit_row_problem(_r) == "") array_push(_rows, _r);
+            else array_push(_notes, "exit row " + string(e) + ": " + pp_save_exit_row_problem(_r));
+        }
+        _d.fight_exits = _rows;
+        if (!is_string(_d.music) || (_d.music != "" && (!variable_struct_exists(global.pp_data.audio_by_id, _d.music)
+            || audio_kind_not_music(_d.music)))) { array_push(_notes, "music " + string(_d.music)); _d.music = ""; }
+        // The round trip through text is what the loader sees: numbers come back as reals, so validate that copy.
+        var _problem = pp_save_validate(json_parse(json_stringify(_d)));
+        if (_problem != "") array_push(_notes, "STILL REJECTED: " + _problem);
+    } catch (_err) {
+        array_push(_notes, "repair failed: " + string(_err.message));
+    }
+    if (array_length(_notes) > 0) {
+        var _txt = "";
+        for (var n = 0; n < array_length(_notes); n++) _txt += (n > 0 ? "; " : "") + string(_notes[n]);
+        pp_save_reject_log("write " + _why + " repaired", _txt);
+    }
+    return true;
+}
+
+function audio_kind_not_music(_id) {
+    var _tr = global.pp_data.audio_by_id[$ _id];
+    return !is_struct(_tr) || !variable_struct_exists(_tr, "kind") || _tr.kind != "music";
 }

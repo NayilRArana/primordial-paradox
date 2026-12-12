@@ -1,4 +1,4 @@
-/// pp_title: the title screen, the night drive and the menu (spec 14, its night drive addendum and plan v2 section 2).
+﻿/// pp_title: the title screen, the night drive and the menu (spec 14, its night drive addendum and plan v2 section 2).
 ///
 /// The screen is one scene drawn from the title art: seven seamless night layers that scroll at the speeds
 /// TITLE-COORD.md fixes, the battered hatchback with its two passengers, Zander's storm cloud, the counting down
@@ -623,6 +623,8 @@ function pp_title_draw_slots(_s) {
         } else {
             pp_font_draw(pp_text_fit(_line, 28), 16, _y, 1);
         }
+        var _why = pp_save_slot_reason(i);
+        if (_why != "") pp_font_draw(pp_text_fit(string_lower(_why), 28), 16, _y + 10, 1);
     }
     if (pp_art_has("spr_pp_menu_cursor")) {
         pp_art_draw("spr_pp_menu_cursor", floor(_s.steps / PP_TITLE_CURSOR_PERIOD) mod 2, 4, 88 + _s.slot_index * 24, PP_UNTINTED, 1);
