@@ -35,7 +35,10 @@
       "telegraph_line": "HE RAISES THE MOP",
       "spare_hint": "{n} MORE TALKS TO RELIEVE HIM",
       "spare_ready_hint": "HE LOWERS THE MOP. SPARE.",
-      "spare_refusal": "he holds the watch"
+      "spare_refusal": "he holds the watch",
+      "attack_names": [
+        "MOP DRIP"
+      ]
     },
     {
       "id": "percy",
@@ -148,6 +151,10 @@
           "id": "staffie_treat",
           "chance_percent": 35
         }
+      ],
+      "bullet_sprite": "spr_pp_bul_bone",
+      "attack_names": [
+        "BONE TOSS"
       ]
     },
     {
@@ -258,6 +265,9 @@
         "* You try small talk.",
         "* It sniffs for crisps.",
         "* It has opinions on rent."
+      ],
+      "attack_names": [
+        "CRUMB RUN"
       ]
     },
     {
@@ -294,6 +304,9 @@
         "* You mention the weather.",
         "* It checks the ferry board.",
         "* It takes a crumb politely."
+      ],
+      "attack_names": [
+        "SEAGULL STRAFE"
       ]
     },
     {
@@ -328,7 +341,10 @@
       "telegraph_line": "GLOBS LOBBED SLOWLY",
       "spare_hint": "{n} MORE TALKS FOR COMPANY",
       "spare_ready_hint": "IT WILL ACCEPT MERCY",
-      "spare_refusal": "still wants warm pals"
+      "spare_refusal": "still wants warm pals",
+      "attack_names": [
+        "BILGE BLOB"
+      ]
     },
     {
       "id": "rope_knot",
@@ -364,6 +380,9 @@
         "* You try to untie it.",
         "* It pulls tighter.",
         "* You let it win. It nods."
+      ],
+      "attack_names": [
+        "KNOT TIGHTENS"
       ]
     },
     {
@@ -396,7 +415,10 @@
           "chance_percent": 30
         }
       ],
-      "telegraph_line": "WHISTLE RINGS EXPAND"
+      "telegraph_line": "WHISTLE RINGS EXPAND",
+      "attack_names": [
+        "SHRILL BLAST"
+      ]
     },
     {
       "id": "rogue_wave",
@@ -433,6 +455,9 @@
         "* You hear a low sigh.",
         "* It rises, stalls, rises.",
         "* It apologises. Wetly."
+      ],
+      "attack_names": [
+        "DOUBLE TIDE WALL"
       ]
     },
     {
@@ -468,7 +493,10 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more posh bun",
-      "inflicts_on_hit": "smug"
+      "inflicts_on_hit": "smug",
+      "attack_names": [
+        "LECTURE FLURRY"
+      ]
     },
     {
       "id": "ped_solent_student",
@@ -502,7 +530,10 @@
       "telegraph_line": "MEAL DEAL FLYING AT YOU",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "keeps last chicken roll"
+      "spare_refusal": "keeps last chicken roll",
+      "attack_names": [
+        "MEAL DEAL LOB"
+      ]
     },
     {
       "id": "ped_chip_shop",
@@ -537,7 +568,11 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants extra gravy",
-      "inflicts_on_hit": "saucy"
+      "inflicts_on_hit": "saucy",
+      "bullet_sprite": "spr_pp_bul_chip",
+      "attack_names": [
+        "FRYER SPLATTER"
+      ]
     },
     {
       "id": "ped_landlord",
@@ -572,7 +607,10 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants extra quiz hint",
-      "inflicts_on_hit": "tipsy"
+      "inflicts_on_hit": "tipsy",
+      "attack_names": [
+        "LAST ORDERS"
+      ]
     },
     {
       "id": "ped_foreman",
@@ -606,7 +644,11 @@
       "telegraph_line": "LEVEL SWINGS SIDEWAYS",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants more grout lines"
+      "spare_refusal": "wants more grout lines",
+      "bullet_sprite": "spr_pp_bul_level",
+      "attack_names": [
+        "LEVEL BEST"
+      ]
     },
     {
       "id": "ped_ladder",
@@ -640,7 +682,10 @@
       "telegraph_line": "LADDER RUNG RATTLES HARD",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "stays up one more minute"
+      "spare_refusal": "stays up one more minute",
+      "attack_names": [
+        "RUNG DROP"
+      ]
     },
     {
       "id": "ped_saints_fan",
@@ -674,7 +719,11 @@
       "telegraph_line": "SCARF SNAPS LIKE FLAG",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants last warm pie"
+      "spare_refusal": "wants last warm pie",
+      "bullet_sprite": "spr_pp_bul_scarf",
+      "attack_names": [
+        "SCARF SNAP"
+      ]
     },
     {
       "id": "ped_pompey_fan",
@@ -708,7 +757,10 @@
       "telegraph_line": "GULLS DIVE FOR CHIPS",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants one more bun"
+      "spare_refusal": "wants one more bun",
+      "attack_names": [
+        "CHIP SNATCH"
+      ]
     },
     {
       "id": "ped_cruise_tourist",
@@ -743,7 +795,11 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants tea first please",
-      "inflicts_on_hit": "seasick"
+      "inflicts_on_hit": "seasick",
+      "bullet_sprite": "spr_pp_bul_luggage",
+      "attack_names": [
+        "WHEELIE CASE ROLL"
+      ]
     },
     {
       "id": "ped_greggs",
@@ -778,7 +834,11 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more warm bun",
-      "inflicts_on_hit": "full"
+      "inflicts_on_hit": "full",
+      "bullet_sprite": "spr_pp_bul_pastry",
+      "attack_names": [
+        "PASTRY RUSH"
+      ]
     },
     {
       "id": "ped_warden",
@@ -812,7 +872,10 @@
       "telegraph_line": "TABLET SLAMS DOWN HARD",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "stays stoic by bollard"
+      "spare_refusal": "stays stoic by bollard",
+      "attack_names": [
+        "PENALTY NOTICE"
+      ]
     },
     {
       "id": "ped_gull_thief",
@@ -846,7 +909,10 @@
       "telegraph_line": "WINGS WHACK THE TRAY",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants one more fry chip"
+      "spare_refusal": "wants one more fry chip",
+      "attack_names": [
+        "TRAY WHACK"
+      ]
     },
     {
       "id": "ped_spoons",
@@ -881,7 +947,10 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "keeps last chip hidden",
-      "inflicts_on_hit": "tipsy"
+      "inflicts_on_hit": "tipsy",
+      "attack_names": [
+        "HAPPY HOUR"
+      ]
     },
     {
       "id": "ped_hen_do",
@@ -916,7 +985,11 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more photo",
-      "inflicts_on_hit": "high"
+      "inflicts_on_hit": "high",
+      "bullet_sprite": "spr_pp_bul_confetti",
+      "attack_names": [
+        "CONFETTI CANNON"
+      ]
     },
     {
       "id": "ped_ferry",
@@ -951,7 +1024,11 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants the 7.45 first",
-      "inflicts_on_hit": "seasick"
+      "inflicts_on_hit": "seasick",
+      "bullet_sprite": "spr_pp_bul_thermos",
+      "attack_names": [
+        "FLASK FLING"
+      ]
     },
     {
       "id": "ped_wi_lady",
@@ -985,7 +1062,11 @@
       "telegraph_line": "SPONGE RAISED TO STRIKE",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants one more bun"
+      "spare_refusal": "wants one more bun",
+      "bullet_sprite": "spr_pp_bul_sponge",
+      "attack_names": [
+        "VICTORIA SPONGE"
+      ]
     },
     {
       "id": "ped_mudlark",
@@ -1019,7 +1100,11 @@
       "telegraph_line": "BUCKET SWINGS SIDEWAYS",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants to hide his coins"
+      "spare_refusal": "wants to hide his coins",
+      "bullet_sprite": "spr_pp_bul_mud",
+      "attack_names": [
+        "MUD BUCKET"
+      ]
     },
     {
       "id": "ped_busker",
@@ -1054,7 +1139,10 @@
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more bun",
-      "inflicts_on_hit": "charm"
+      "inflicts_on_hit": "charm",
+      "attack_names": [
+        "OFF KEY"
+      ]
     },
     {
       "id": "ped_dog_walker",
@@ -1088,7 +1176,11 @@
       "telegraph_line": "TREAT BAG SWINGS WIDE",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "hugs treat bag tight"
+      "spare_refusal": "hugs treat bag tight",
+      "bullet_sprite": "spr_pp_bul_ball",
+      "attack_names": [
+        "FETCH"
+      ]
     },
     {
       "id": "ped_sotonian",
@@ -1122,7 +1214,10 @@
       "telegraph_line": "GULLS RISE FOR CHIPS",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "saves last chip for gull"
+      "spare_refusal": "saves last chip for gull",
+      "attack_names": [
+        "SEAFRONT SHOWER"
+      ]
     },
     {
       "id": "ped_cyclist",
@@ -1156,7 +1251,11 @@
       "telegraph_line": "BOTTLE FLYING AT YOU",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants a fresh cheese bun"
+      "spare_refusal": "wants a fresh cheese bun",
+      "bullet_sprite": "spr_pp_bul_bottle",
+      "attack_names": [
+        "BOTTLE SPRINT"
+      ]
     },
     {
       "id": "ped_crane_op",
@@ -1190,7 +1289,11 @@
       "telegraph_line": "HOOK SWINGS PAST NOSE",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "wants one more bun"
+      "spare_refusal": "wants one more bun",
+      "bullet_sprite": "spr_pp_bul_hook",
+      "attack_names": [
+        "HOOK SWING"
+      ]
     },
     {
       "id": "police_pcso",
@@ -1544,7 +1647,11 @@
       "low_hp_line": "* Mollie: I am not Highfield",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "keeps her umbrella up"
+      "spare_refusal": "keeps her umbrella up",
+      "bullet_sprite": "spr_pp_bul_umbrella",
+      "attack_names": [
+        "BROLLY BRIGADE"
+      ]
     }
   ]
 }

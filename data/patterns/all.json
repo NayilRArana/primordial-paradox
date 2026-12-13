@@ -3322,7 +3322,7 @@
     },
     {
       "id": "police_siren_sweep",
-      "name": "Siren Sweep",
+      "name": "Blue Light Sweep",
       "shape": "sweep",
       "length": 560,
       "aim": "fixed",
@@ -3348,7 +3348,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 30,
@@ -3370,7 +3370,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 140,
@@ -3392,7 +3392,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 140,
@@ -3414,7 +3414,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 250,
@@ -3436,7 +3436,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 250,
@@ -3458,7 +3458,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 360,
@@ -3480,7 +3480,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 360,
@@ -3502,7 +3502,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_siren"
         },
         {
           "at": 500,
@@ -3524,7 +3524,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle",
+          "sprite": "spr_pp_bul_siren",
           "min_band": 1
         },
         {
@@ -3547,7 +3547,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle",
+          "sprite": "spr_pp_bul_siren",
           "min_band": 2
         }
       ],
@@ -3556,7 +3556,7 @@
           "at": 0,
           "kind": "name",
           "dur": 60,
-          "text": "WHISTLE BLOWS",
+          "text": "BLUE LIGHTS",
           "alt": [
             "SIREN SWEEP",
             "BEE BAW"
@@ -3566,7 +3566,7 @@
     },
     {
       "id": "police_truncheon_sweep",
-      "name": "Truncheon Sweep",
+      "name": "Baton Charge",
       "shape": "sweep",
       "length": 560,
       "aim": "fixed",
@@ -3592,7 +3592,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_prong"
+          "sprite": "spr_pp_bul_baton_spin"
         },
         {
           "at": 140,
@@ -3614,7 +3614,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_prong"
+          "sprite": "spr_pp_bul_baton_spin"
         },
         {
           "at": 240,
@@ -3636,7 +3636,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_prong"
+          "sprite": "spr_pp_bul_baton_spin"
         },
         {
           "at": 340,
@@ -3658,7 +3658,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_prong"
+          "sprite": "spr_pp_bul_baton_spin"
         },
         {
           "at": 340,
@@ -3680,7 +3680,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_prong",
+          "sprite": "spr_pp_bul_baton_spin",
           "min_band": 2
         },
         {
@@ -3703,7 +3703,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_prong"
+          "sprite": "spr_pp_bul_baton_spin"
         }
       ],
       "fx": [
@@ -3711,7 +3711,7 @@
           "at": 0,
           "kind": "name",
           "dur": 60,
-          "text": "TRUNCHEON",
+          "text": "BATON CHARGE",
           "alt": [
             "I MUST ASK YOU",
             "WORD, SIR"
@@ -3781,7 +3781,7 @@
     },
     {
       "id": "police_dog_charge",
-      "name": "Dog Charge",
+      "name": "K9 Charge",
       "shape": "pincer",
       "length": 520,
       "aim": "fixed",
@@ -3807,7 +3807,7 @@
             "amp": 1.5,
             "period": 10
           },
-          "sprite": "spr_pp_bul_rat"
+          "sprite": "spr_pp_bul_bone"
         },
         {
           "at": 130,
@@ -3829,7 +3829,7 @@
             "amp": 1.5,
             "period": 10
           },
-          "sprite": "spr_pp_bul_rat"
+          "sprite": "spr_pp_bul_bone"
         },
         {
           "at": 210,
@@ -3851,7 +3851,7 @@
             "amp": 1.5,
             "period": 10
           },
-          "sprite": "spr_pp_bul_rat"
+          "sprite": "spr_pp_bul_bone"
         },
         {
           "at": 210,
@@ -3873,7 +3873,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_rat",
+          "sprite": "spr_pp_bul_bone",
           "min_band": 1
         },
         {
@@ -3896,7 +3896,7 @@
             "amp": 1.5,
             "period": 10
           },
-          "sprite": "spr_pp_bul_rat"
+          "sprite": "spr_pp_bul_bone"
         },
         {
           "at": 370,
@@ -3918,7 +3918,7 @@
             "amp": 1.5,
             "period": 10
           },
-          "sprite": "spr_pp_bul_rat"
+          "sprite": "spr_pp_bul_bone"
         },
         {
           "at": 450,
@@ -3940,7 +3940,7 @@
             "amp": 1.5,
             "period": 10
           },
-          "sprite": "spr_pp_bul_rat"
+          "sprite": "spr_pp_bul_bone"
         },
         {
           "at": 450,
@@ -3962,7 +3962,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_rat",
+          "sprite": "spr_pp_bul_bone",
           "min_band": 2
         }
       ],
@@ -3971,7 +3971,7 @@
           "at": 0,
           "kind": "name",
           "dur": 60,
-          "text": "BARK BARK",
+          "text": "K9 CHARGE",
           "alt": [
             "OFF THE LEAD",
             "HEEL, BOY"
@@ -4049,7 +4049,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 130,
@@ -4071,7 +4071,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 200,
@@ -4093,7 +4093,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 200,
@@ -4115,7 +4115,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 290,
@@ -4137,7 +4137,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 290,
@@ -4159,7 +4159,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 370,
@@ -4181,7 +4181,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 370,
@@ -4203,7 +4203,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_beam_spin",
           "min_band": 1
         },
         {
@@ -4226,7 +4226,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 440,
@@ -4248,7 +4248,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_beam_spin"
         },
         {
           "at": 440,
@@ -4270,7 +4270,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_beam_spin",
           "min_band": 2
         }
       ],
@@ -4382,7 +4382,7 @@
     },
     {
       "id": "police_aimed_volley",
-      "name": "Aimed Volley",
+      "name": "Radio Call",
       "shape": "fan",
       "length": 480,
       "aim": "at_marker",
@@ -4408,7 +4408,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 110,
@@ -4430,7 +4430,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 180,
@@ -4452,7 +4452,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 180,
@@ -4475,7 +4475,7 @@
             "period": 60
           },
           "min_band": 1,
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 250,
@@ -4497,7 +4497,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 320,
@@ -4519,7 +4519,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 320,
@@ -4542,7 +4542,7 @@
             "period": 60
           },
           "min_band": 2,
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 390,
@@ -4564,7 +4564,15 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 60,
+          "text": "RADIO CALL"
         }
       ]
     },
@@ -4596,7 +4604,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 40,
@@ -4618,7 +4626,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 40,
@@ -4640,7 +4648,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 40,
@@ -4662,7 +4670,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 240,
@@ -4684,7 +4692,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 240,
@@ -4706,7 +4714,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 240,
@@ -4728,7 +4736,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 240,
@@ -4750,7 +4758,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 440,
@@ -4772,7 +4780,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 440,
@@ -4794,7 +4802,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 440,
@@ -4816,7 +4824,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 440,
@@ -4838,7 +4846,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp"
+          "sprite": "spr_pp_bul_shield"
         },
         {
           "at": 590,
@@ -4860,7 +4868,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_stamp",
+          "sprite": "spr_pp_bul_shield",
           "min_band": 2
         }
       ],
@@ -4900,7 +4908,7 @@
     },
     {
       "id": "police_spotlight",
-      "name": "Spotlight",
+      "name": "Searchlight Sweep",
       "shape": "rain",
       "length": 520,
       "aim": "fixed",
@@ -4917,8 +4925,8 @@
           "speed": 1.2,
           "angle": 90,
           "accel": 0.0,
-          "curve": 1.5,
-          "life": 140,
+          "curve": -0.3,
+          "life": 200,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -4926,7 +4934,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_torch"
         },
         {
           "at": 150,
@@ -4939,8 +4947,8 @@
           "speed": 1.2,
           "angle": 90,
           "accel": 0.0,
-          "curve": -1.5,
-          "life": 140,
+          "curve": 0.3,
+          "life": 200,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -4948,7 +4956,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_torch"
         },
         {
           "at": 250,
@@ -4961,8 +4969,8 @@
           "speed": 1.2,
           "angle": 90,
           "accel": 0.0,
-          "curve": 1.5,
-          "life": 140,
+          "curve": -0.3,
+          "life": 200,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -4970,7 +4978,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_torch"
         },
         {
           "at": 250,
@@ -4984,7 +4992,7 @@
           "angle": 90,
           "accel": 0.0,
           "curve": 0,
-          "life": 140,
+          "life": 200,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -4992,7 +5000,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle",
+          "sprite": "spr_pp_bul_torch",
           "min_band": 2
         },
         {
@@ -5006,8 +5014,8 @@
           "speed": 1.2,
           "angle": 90,
           "accel": 0.0,
-          "curve": -1.5,
-          "life": 140,
+          "curve": 0.3,
+          "life": 200,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -5015,7 +5023,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_torch"
         }
       ],
       "fx": [
@@ -5023,7 +5031,7 @@
           "at": 0,
           "kind": "name",
           "dur": 60,
-          "text": "SPOTLIGHT",
+          "text": "SEARCHLIGHT",
           "alt": [
             "EYE IN THE SKY",
             "IN THE LIGHT"
@@ -5087,7 +5095,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_cuffs_spin"
         },
         {
           "at": 140,
@@ -5109,7 +5117,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_cuffs_spin"
         },
         {
           "at": 230,
@@ -5131,7 +5139,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_cuffs_spin"
         },
         {
           "at": 230,
@@ -5153,7 +5161,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_cuffs_spin",
           "min_band": 1
         },
         {
@@ -5176,7 +5184,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_whistle"
+          "sprite": "spr_pp_bul_radio"
         },
         {
           "at": 440,

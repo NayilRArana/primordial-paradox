@@ -1,0 +1,13 @@
+{
+  "name": "spr_pp_bul_pastry",
+  "file": "spr_pp_bul_pastry.png",
+  "fps": 5.0,
+  "frame_w": 8,
+  "frame_h": 8,
+  "frames": 2,
+  "format": 1,
+  "kind": "dodge_sprite",
+  "title": "spr_pp_bul_pastry",
+  "transparent": true,
+  "colour_count": 3
+}

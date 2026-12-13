@@ -1842,6 +1842,13 @@ function pp_battle_after_message(_battle) {
     pp_battle_phase_set(_battle, PPBattlePhase.menu);
 }
 
+/// True when a pattern's fx list holds a name effect (the arena then shows that name itself, at its own time).
+function pp_pattern_has_name_fx(_pattern) {
+    if (!is_struct(_pattern) or !variable_struct_exists(_pattern, "fx")) return false;
+    for (var i = 0; i < array_length(_pattern.fx); i++) if (_pattern.fx[i].kind == "name") return true;
+    return false;
+}
+
 /// The enemy answer: telegraph, then a data pattern in the arena for as long as the recipe says.
 function pp_battle_step_telegraph(_battle) {
     if (_battle.phase_steps >= PP_TELEGRAPH_STEPS) {
@@ -1852,6 +1859,18 @@ function pp_battle_step_telegraph(_battle) {
         }
         _battle.arena = pp_arena_new(_pattern, floor(_battle.rng.state), _battle.attack_value, pp_battle_mercy_intensity(_battle));
         _battle.arena.soul_id = string(_battle.actor.id);   // card BULLETS-AND-SOUL: which SOUL sheet to draw
+        // PHASE J 2026-12-13: the enemy's own bullet sheet and an attack name for every enemy. A pattern that carries a name effect keeps it
+        // (Percy, the police); otherwise the enemy row's attack_names (one per turn) or, failing that, the pattern's own name is shown.
+        if (is_struct(_battle.enemy) and variable_struct_exists(_battle.enemy, "bullet_sprite")) _battle.arena.bullet_override = string(_battle.enemy.bullet_sprite);
+        if (_battle.arena.name_steps <= 0 and !pp_pattern_has_name_fx(_pattern)) {
+            var _an = "";
+            if (is_struct(_battle.enemy) and variable_struct_exists(_battle.enemy, "attack_names") and is_array(_battle.enemy.attack_names) and array_length(_battle.enemy.attack_names) > 0) {
+                _an = string(_battle.enemy.attack_names[_battle.turn mod array_length(_battle.enemy.attack_names)]);
+            } else if (is_struct(_pattern) and variable_struct_exists(_pattern, "name")) {
+                _an = string_upper(string(_pattern.name));
+            }
+            if (_an != "") { _battle.arena.name_text = pp_text_fit(_an, 24); _battle.arena.name_steps = 70; }
+        }
         pp_battle_phase_set(_battle, PPBattlePhase.dodge);
         // FX2 2026-11-30: the attack's own cue as the pattern starts (Percy: trident, tidal wall, whirlpool, finale).
         var _pcue = "";

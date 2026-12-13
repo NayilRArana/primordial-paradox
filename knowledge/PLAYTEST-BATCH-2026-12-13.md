@@ -57,3 +57,11 @@ that spends no turn. Tests: tests/test_conduit_crit.py. Phases B, C, D pending.
 - [x] 4 Mollie's sprite: root cause was tools/package_win.py, which only re-zipped the previous zip's file list, so any new file (mollie_dunn_big.png, spr_pp_trident_thrust.png) never shipped and the game drew the fallback. Fixed to ship every real build file; the new zip was unpacked and checked (see the report). Her pre fight text is now two short lines (intro, the three fear variants) and her own fight ask "Mollie grips her umbrella. Fight her?" (fight_ask_mollie_dunn; any encounter may word its own ask).
 - [x] 5 Master Bolt crit: bonus raised from 8 to 20, so four perfect pulses now land 36. Landed figures, same enemy, party multiplier 1.0, no defence: Master Bolt crit 36, flintlock three perfect rings 27, trident twisted crit 18, knife 11 or 12, bident and scythe (the bar) 12. Non crit expected value unchanged (about 7).
 - Unproven: nothing here was played in the engine; the objectives page scroll, the message waiting and the Mollie sprite on screen are checked by tests, mocks and the unpacked zip only.
+
+## Phase J: enemy bullets and attack names (ENEMY-ATTACK-AUDIT items 1 to 7, 9)
+- Police patterns throw their own art (baton spin, siren, bone, radio wave, torch, riot shield, cuffs, beam); trident stays Percy only. Names: Baton Charge, Blue Light Sweep, K9 Charge, Radio Call, Searchlight Sweep.
+- Enemy row `bullet_sprite` overrides the pattern sheet (foreman level, saints scarf, greggs pastry, dog walker ball, cyclist bottle, crane hook, deck hound bone, ferry thermos, WI sponge, hen do confetti, Mollie umbrella, chip shop chip, mudlark mud, tourist luggage). `attack_names` shows a name for every enemy.
+- No sizes, speeds or counts changed, so damage and difficulty are unchanged.
+- Sheets: D:\Remote-Inbox\pp-win\enemy-audit\after-*.png. Tests: tests/test_enemy_bullets.py.
+- NOT done: item 8 (Percy swirl swap), item 10 (knot, wave, crumb frame touch-ups). Unproven in the running game; only seen on contact sheets.
+- Full suite still has failures that are not Phase J: first_fight, look (make_colour_rgb already in HEAD), master_bolt_dealt, project cleanroom and dashes, readme_meta, xref (other agents' work).

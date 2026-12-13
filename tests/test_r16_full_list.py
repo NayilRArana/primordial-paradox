@@ -121,9 +121,9 @@ def test_every_bullet_frame_has_existing_art_that_fits_its_size():
 
 def test_dog_unit_bark_bark_bullets_have_art():
     pat = next(p for p in load("data", "patterns", "all.json")["patterns"] if p["id"] == "police_dog_charge")
-    assert any(str(fx.get("text", "")).upper() == "BARK BARK" for fx in pat.get("fx", []))
+    assert any(str(fx.get("text", "")).upper() == "K9 CHARGE" for fx in pat.get("fx", []))
     sprites = {fr["sprite"] for fr in pat["frames"]}
-    assert sprites == {"spr_pp_bul_rat"}
+    assert sprites == {"spr_pp_bul_bone"}   # Phase J: the dog throws a bone, not a rat
     assert all(fr["size"] == 8 for fr in pat["frames"])
     enemy = next(e for e in load("data", "enemies", "all.json")["enemies"] if e["id"] == "police_dog_unit")
     assert enemy["patterns"] == ["police_dog_charge"]
