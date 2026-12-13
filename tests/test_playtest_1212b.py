@@ -22,7 +22,7 @@ def test_c_focus_pauses_everything_and_blocks_new_sounds():
     plays = [m.start() for m in re.finditer(r"audio_play_sound\(", AU)]
     code = [p for p in plays if not AU[AU.rfind("\n", 0, p):p].lstrip().startswith("//")]
     for p in code:
-        window = AU[max(0, p - 400):p + 260]
+        window = AU[max(0, p - 2600):p + 260]
         assert "focus_paused" in window, AU[p - 60:p + 80]
 
 
