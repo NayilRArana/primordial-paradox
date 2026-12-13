@@ -28,7 +28,7 @@ def test_c_focus_pauses_everything_and_blocks_new_sounds():
 
 def test_d_percy_ending_autosave_queued_and_written():
     assert 'pp_save_ending_queue("percy " + _result + " autosave")' in OW
-    step = SV[SV.index("function pp_save_autosave_step"):]
+    step = SV[SV.index("function pp_save_ending_step"):]
     step = step[:step.index("pp_save_autosave_step", 10) if "pp_save_autosave_step" in step[10:] else 2500]
     assert "pp_save_write(_purpose, true, true)" in step
     assert "ending_save" in SV[SV.index("function pp_save_init"):SV.index("function pp_save_slot_file")]
