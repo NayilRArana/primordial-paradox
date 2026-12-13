@@ -222,7 +222,7 @@
     {
       "id": "quay_gull", "tier": "monster",
       "background": "quay_town",
-      "name": "Gull",
+      "name": "Quay Gull",
       "enemies": [
         "gull"
       ],
@@ -256,7 +256,7 @@
     {
       "id": "quay_rats", "tier": "monster",
       "background": "quay_town",
-      "name": "Deck Rat",
+      "name": "Woolhouse Rat",
       "enemies": [
         "deck_rat"
       ],
@@ -290,7 +290,7 @@
     {
       "id": "quay_knot", "tier": "monster",
       "background": "quay_town",
-      "name": "Rope Knot",
+      "name": "Pier Knot",
       "enemies": [
         "rope_knot"
       ],
@@ -324,7 +324,7 @@
     {
       "id": "quay_wave", "tier": "monster",
       "background": "quay_town",
-      "name": "Rogue Wave",
+      "name": "Double Tide",
       "enemies": [
         "rogue_wave"
       ],

@@ -303,6 +303,13 @@
           "minLength": 1,
           "description": "Free form damage element tag, sea, fire, veil and so on."
         },
+        "talk_reminder": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1, "maxLength": 28 },
+          "description": "Monsters (2026-12-13): the enemy's own lines before the rule that a monster cannot be talked down. Each line at most 28 characters."
+        },
         "inflicts_on_hit": {
           "type": "string",
           "minLength": 1,

@@ -1467,6 +1467,14 @@ function pp_battle_begin_action(_battle) {
             // PLAYTEST BATCH 2026-12-13: a monster cannot be talked down or spared. One deadpan line, no mercy effect, and the
             // turn is not spent (the board closes back to the menu).
             if (pp_encounter_is_monster(_battle.encounter)) {
+                // PLAYTEST BATCH 2026-12-13 (Southampton wave): a monster row may carry talk_reminder, its own three lines before the rule.
+                var _rem = [];
+                if (variable_struct_exists(_battle.enemy, "talk_reminder") && is_array(_battle.enemy.talk_reminder)) _rem = _battle.enemy.talk_reminder;
+                if (array_length(_rem) > 0) {
+                    var _rl = array_concat(_rem, ["* Monsters cannot be talked down or spared. Just kill it."]);
+                    pp_battle_say(_battle, _rl, "menu");
+                    break;
+                }
                 pp_battle_say(_battle, ["* " + string_upper(string(_battle.enemy.name)) + " is not listening.", "* Monsters cannot be talked down or spared. Just kill it."], "menu");
                 break;
             }

@@ -530,7 +530,7 @@
           "x": 29,
           "y": 7,
           "kind": "say",
-          "id": "say_door_register",
+          "id": "say_door_404",
           "once": false,
           "condition": ""
         },
@@ -562,7 +562,7 @@
           "x": 13,
           "y": 14,
           "kind": "say",
-          "id": "say_door_telephone",
+          "id": "say_public_terminal",
           "once": false,
           "condition": ""
         },
@@ -588,7 +588,8 @@
           "kind": "say",
           "id": "say_door_red_funnel",
           "once": false,
-          "condition": ""
+          "condition": "",
+          "calm_id": "say_door_red_funnel_calm"
         },
         {
           "x": 23,
@@ -596,7 +597,8 @@
           "kind": "say",
           "id": "say_door_red_funnel",
           "once": false,
-          "condition": ""
+          "condition": "",
+          "calm_id": "say_door_red_funnel_calm"
         },
         {
           "x": 24,
@@ -604,7 +606,8 @@
           "kind": "say",
           "id": "say_door_red_funnel",
           "once": false,
-          "condition": ""
+          "condition": "",
+          "calm_id": "say_door_red_funnel_calm"
         },
         {
           "x": 37,
@@ -819,6 +822,86 @@
           "condition": "percy_resolved",
           "marker_kind": "pedestrian",
           "look": 15
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "say",
+          "id": "say_notice_board",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 19,
+          "y": 23,
+          "kind": "say",
+          "id": "say_lamp_web",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 38,
+          "y": 28,
+          "kind": "say",
+          "id": "say_data_pod",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 21,
+          "y": 7,
+          "kind": "say",
+          "id": "say_web_science",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 31,
+          "y": 25,
+          "kind": "say",
+          "id": "say_plaque_berners_lee",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 26,
+          "y": 16,
+          "kind": "say",
+          "id": "say_hythe_board",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 26,
+          "y": 7,
+          "kind": "say",
+          "id": "say_no_ball_games",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 36,
+          "y": 15,
+          "kind": "say",
+          "id": "say_gull_bin",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 32,
+          "y": 15,
+          "kind": "say",
+          "id": "say_unilink_stop",
+          "once": false,
+          "condition": ""
+        },
+        {
+          "x": 21,
+          "y": 33,
+          "kind": "say",
+          "id": "say_woolston_chain",
+          "once": false,
+          "condition": ""
         }
       ],
       "actors": [

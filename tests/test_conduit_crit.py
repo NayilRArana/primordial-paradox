@@ -88,7 +88,7 @@ def test_every_weapon_path_lands_through_the_one_crit_helper():
 
 def test_talk_on_a_monster_is_a_reminder_that_costs_no_turn():
     i = GML.index("case PPCommand.talk:")
-    blk = GML[i:i + 900]
+    blk = GML[i:i + 2000]
     assert "pp_encounter_is_monster(_battle.encounter)" in blk and "Monsters cannot be talked down or spared. Just kill it." in blk
     assert '"menu");' in blk and blk.index("break;") < blk.index("_battle.trust += ")
 

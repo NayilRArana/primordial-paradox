@@ -315,7 +315,7 @@
       "pages": [
         {
           "lines": [
-            "* A pub, loud and warm.",
+            "* Soup of the day: rain.",
             "* Tempting, but not tonight."
           ]
         }
@@ -1699,9 +1699,9 @@
       "id": "battle_intro_deck_rat",
       "speaker": "narrator",
       "lines": [
-        "* A rat eyes your biscuits.",
-        "* It wants the hatch open.",
-        "* It fears the ship's cat."
+        "* A rat sniffs your crisps.",
+        "* It lived here first.",
+        "* It fears the brewery cat."
       ]
     },
     {
@@ -1726,8 +1726,8 @@
       "speaker": "narrator",
       "lines": [
         "* A gull eyes your chips.",
-        "* It thinks this is a cafe.",
-        "* It fears a closed lid."
+        "* It has a regular spot.",
+        "* It fears the lid."
       ]
     },
     {
@@ -1787,8 +1787,8 @@
       "speaker": "narrator",
       "lines": [
         "* A knot blocks the rope.",
-        "* It won't budge for anyone.",
-        "* It dreads a sharp knife."
+        "* It wants a ticket checked.",
+        "* It fears a sharp knife."
       ]
     },
     {
@@ -1838,9 +1838,10 @@
       "id": "battle_intro_rogue_wave",
       "speaker": "narrator",
       "lines": [
-        "* A huge wave rears up.",
-        "* It wants onto the deck.",
-        "* It fears the wind dying."
+        "* The tide comes in.",
+        "* Then hangs about.",
+        "* Then comes in again.",
+        "* It fears a quiet harbour."
       ]
     },
     {
@@ -2641,7 +2642,11 @@
       "lines": [
         "* You ask about lectures.",
         "* He sighs at attendance.",
-        "* Mum pays for oat lattes."
+        "* Mum pays for oat lattes.",
+        "* \"My dissertation is on the",
+        "* web. Supervisor says: link",
+        "* your sources. Everything",
+        "* links to something.\""
       ]
     },
     {
@@ -5297,6 +5302,214 @@
           "lines": [
             "That is Percy.",
             "Then he is gone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_door_red_funnel_calm",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* The last ferry is held.",
+            "* The tea is leaving anyway."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_notice_board",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* PUBLIC NOTICE BOARD",
+            "* Anyone may read this.",
+            "* Anyone may add to it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_lamp_web",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* A web address is taped to",
+            "* the post:",
+            "* web.is.for.everyone.test"
+          ]
+        },
+        {
+          "lines": [
+            "* It loads. Nobody asked",
+            "* why."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_door_404",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* ERROR 404: ROOM NOT",
+            "* FOUND. It has moved.",
+            "* Try the corridor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_data_pod",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* DATA POD. Your things,",
+            "* your key. Nobody else",
+            "* gets in."
+          ]
+        },
+        {
+          "lines": [
+            "* Worth more than it looks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_public_terminal",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Telephone House. Dark.",
+            "* A public terminal glows."
+          ]
+        },
+        {
+          "lines": [
+            "* PUBLIC TERMINAL",
+            "* No login needed."
+          ]
+        },
+        {
+          "lines": [
+            "* This page is",
+            "* intentionally open."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_web_science",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* WEB SCIENCE",
+            "* Where people and links",
+            "* are studied."
+          ]
+        },
+        {
+          "lines": [
+            "* Please be kind to both."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_plaque_berners_lee",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* A small plaque. Sir Tim",
+            "* Berners-Lee devised the",
+            "* web and wrote the"
+          ]
+        },
+        {
+          "lines": [
+            "* first browser and server",
+            "* at CERN."
+          ]
+        },
+        {
+          "lines": [
+            "* He has a Southampton",
+            "* connection. Please keep",
+            "* the doors open."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_hythe_board",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* HYTHE. 7.45. 8.15. 8.45.",
+            "* Someone added: 'ish'.",
+            "* The last is crossed out."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_no_ball_games",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* NO BALL GAMES.",
+            "* A ball sits underneath.",
+            "* The gulls have seen it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_gull_bin",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* A bin. The lid is held",
+            "* down by a brick.",
+            "* The lid is a suggestion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_unilink_stop",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* UNILINK stop. U1.",
+            "* Every few minutes.",
+            "* Currently nobody."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say_woolston_chain",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* The chain ferry ran here",
+            "* till 1977.",
+            "* The bridge took the toll."
           ]
         }
       ]

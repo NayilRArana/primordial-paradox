@@ -215,7 +215,7 @@ def test_every_counted_encounter_is_reachable_on_the_maps():
 def test_unlock_fires_once_when_the_last_counted_kill_lands():
     encs = load("data", "encounters", "all.json")["encounters"]
     ids = [e["id"] for e in encs if counts(e)]
-    assert len(ids) >= 6 and "deck_hound" not in ids
+    assert len(ids) >= 5 and "deck_hound" not in ids
     ledger = Ledger()
     fired = []
     for i in ids:

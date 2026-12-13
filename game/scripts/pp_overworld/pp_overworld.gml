@@ -1022,7 +1022,10 @@ function pp_overworld_fire(_world, _trigger) {
     switch (_trigger.kind) {
         case "say":
             if (!pp_dialogue_closed(_world.dialogue)) return;
-            _world.dialogue = pp_dialogue_open(_trigger.id);
+            // PLAYTEST BATCH 2026-12-13: a say trigger may carry calm_id, the text it says once the quay is calm.
+            var _say_id = _trigger.id;
+            if (variable_struct_exists(_trigger, "calm_id") && pp_world_calm()) _say_id = _trigger.calm_id;
+            _world.dialogue = pp_dialogue_open(_say_id);
             break;
 
         case "battle":

@@ -226,7 +226,7 @@
     },
     {
       "id": "deck_rat",
-      "name": "Deck Rat",
+      "name": "Woolhouse Rat",
       "max_hp": 12,
       "attack": {
         "min": 1,
@@ -253,11 +253,16 @@
           "chance_percent": 25
         }
       ],
-      "telegraph_line": "RATS SCURRY NEAR FEET"
+      "telegraph_line": "RATS SCURRY NEAR FEET",
+      "talk_reminder": [
+        "* You try small talk.",
+        "* It sniffs for crisps.",
+        "* It has opinions on rent."
+      ]
     },
     {
       "id": "gull",
-      "name": "Gull",
+      "name": "Quay Gull",
       "max_hp": 10,
       "attack": {
         "min": 1,
@@ -284,7 +289,12 @@
           "chance_percent": 35
         }
       ],
-      "telegraph_line": "GULL DIVES IN ARCS"
+      "telegraph_line": "GULL DIVES IN ARCS",
+      "talk_reminder": [
+        "* You mention the weather.",
+        "* It checks the ferry board.",
+        "* It takes a crumb politely."
+      ]
     },
     {
       "id": "bilge_slime",
@@ -322,7 +332,7 @@
     },
     {
       "id": "rope_knot",
-      "name": "Rope Knot",
+      "name": "Pier Knot",
       "max_hp": 18,
       "attack": {
         "min": 1,
@@ -349,7 +359,12 @@
           "chance_percent": 28
         }
       ],
-      "telegraph_line": "ROPE LOOPS TIGHTEN"
+      "telegraph_line": "ROPE LOOPS TIGHTEN",
+      "talk_reminder": [
+        "* You try to untie it.",
+        "* It pulls tighter.",
+        "* You let it win. It nods."
+      ]
     },
     {
       "id": "petty_officer",
@@ -385,7 +400,7 @@
     },
     {
       "id": "rogue_wave",
-      "name": "Rogue Wave",
+      "name": "Double Tide",
       "max_hp": 24,
       "attack": {
         "min": 2,
@@ -413,7 +428,12 @@
           "chance_percent": 30
         }
       ],
-      "telegraph_line": "A WALL OF CRESTS RISES"
+      "telegraph_line": "A WALL OF CRESTS RISES",
+      "talk_reminder": [
+        "* You hear a low sigh.",
+        "* It rises, stalls, rises.",
+        "* It apologises. Wetly."
+      ]
     },
     {
       "id": "ped_soton_student",
