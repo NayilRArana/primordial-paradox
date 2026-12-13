@@ -291,6 +291,6 @@ function pp_shop_draw(_world) {
         draw_rectangle(PP_BOX_X, PP_BOX_Y, PP_BOX_X + PP_BOX_W - 1, PP_BOX_Y + PP_BOX_H - 1, true);
     }
     pp_font_draw_wrapped(_s.message, PP_TEXT_X, PP_TEXT_Y, pp_font_cols(PP_TEXT_RIGHT - PP_TEXT_X), 10, 1);
-    if (_s.mode == 1) pp_font_draw("Z SELL LEFT/RIGHT BUY X LEAVE", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1); else pp_font_draw("Z BUY LEFT/RIGHT SELL X LEAVE", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1);
+    if (_s.mode == 1) pp_font_draw("Z SELL LEFT/RIGHT BUY X EXIT", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1); else pp_font_draw("Z BUY LEFT/RIGHT SELL X EXIT", PP_TEXT_X, PP_BOX_Y + PP_BOX_H - 22, 1);
     draw_set_halign(fa_left);
 }

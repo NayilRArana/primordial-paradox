@@ -133,8 +133,8 @@ def test_dog_unit_bark_bark_bullets_have_art():
 
 def test_intro_text_waits_for_a_z_press_after_the_full_crawl():
     step = body(DIRECTOR, "pp_battle_step_message")
-    gate = step.index('_battle.after_message == "menu"')
-    assert 'pp_pressed("confirm")' in step[gate:gate + 200]
+    # PHASE I 2026-12-13: the gate is now general: every board (the intro included) waits for a fresh press after the crawl.
+    gate = step.index('if (!pp_pressed("confirm")) return;')
     assert step.rindex("pp_battle_after_message(_battle)") > gate
     # Model of the gate: board done, no press, the board stays; a fresh press closes it.
     def advance(done, pressed, after):

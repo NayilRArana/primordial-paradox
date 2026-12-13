@@ -6,8 +6,8 @@ GML = (Path(__file__).resolve().parent.parent / "game" / "scripts" / "pp_shop" /
 
 def test_shop_draws_gold_header_and_hint_footer():
     assert '"GOLD "' in GML
-    assert '"Z BUY LEFT/RIGHT SELL X LEAVE"' in GML
-    assert '"Z SELL LEFT/RIGHT BUY X LEAVE"' in GML
+    assert '"Z BUY LEFT/RIGHT SELL X EXIT"' in GML
+    assert '"Z SELL LEFT/RIGHT BUY X EXIT"' in GML
 
 
 def test_shop_has_cursor_feedback_and_struck_rows():

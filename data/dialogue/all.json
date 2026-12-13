@@ -5251,6 +5251,30 @@
       ]
     },
     {
+      "id": "fight_ask_mollie_dunn",
+      "speaker": "narrator",
+      "lines": [
+        "* Mollie grips her umbrella.",
+        "* Fight her?"
+      ],
+      "choices": [
+        {
+          "label": "YES",
+          "sets": [
+            "fight_ask_yes"
+          ],
+          "goto": "fight_ask_yes_line"
+        },
+        {
+          "label": "NO",
+          "sets": [
+            "fight_ask_no"
+          ],
+          "goto": "fight_ask_no_line"
+        }
+      ]
+    },
+    {
       "id": "fight_ask_yes_line",
       "speaker": "narrator",
       "lines": [
@@ -5736,8 +5760,7 @@
       "speaker": "narrator",
       "lines": [
         "* Mollie Dunn, umbrella up.",
-        "* She wants no sigh today.",
-        "* She fears the pause."
+        "* Say Solent. No sigh."
       ]
     },
     {
@@ -5779,8 +5802,7 @@
       "speaker": "narrator",
       "lines": [
         "* Mollie steps back, wary.",
-        "* The umbrella is a shield.",
-        "* Say Solent. Just say it."
+        "* Just say Solent. No sigh."
       ]
     },
     {
@@ -5788,8 +5810,7 @@
       "speaker": "narrator",
       "lines": [
         "* Mollie's voice goes thin.",
-        "* She hides in the umbrella.",
-        "* No sigh. Please. No sigh."
+        "* No sigh. Please."
       ]
     },
     {
@@ -5797,8 +5818,7 @@
       "speaker": "narrator",
       "lines": [
         "* Mollie is shaking hard.",
-        "* She wants the bus home.",
-        "* She just wants it over."
+        "* She just wants the bus."
       ]
     },
     {

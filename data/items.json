@@ -71,7 +71,7 @@
       "damage_max": 12,
       "action": "conduit",
       "action_name": "CONDUCT",
-      "crit_damage": 24,
+      "crit_damage": 36,
       "hits": 1,
       "hit_chance": 100,
       "sprite": "spr_pp_master_bolt",
@@ -81,7 +81,7 @@
         2,
         3
       ],
-      "balance_note": "Playtest batch 2026-12-13: its own command, CONDUCT. Four pulses run to a gold node; press as each arrives: perfect 4, good 3, graze 1, miss 0 (16 at most), and four perfect arcs call the bolt down for a crit bonus of 8 (24 in all, which is the crit_damage the menu compares). Expected value with random presses about 7, the knife's 7.0; a perfect run 24, trident 18, flintlock 27. The 2 to 12 band is the old bar's and is kept for the menu.",
+      "balance_note": "Playtest batch 2026-12-13: its own command, CONDUCT. Four pulses run to a gold node; press as each arrives: perfect 4, good 3, graze 1, miss 0 (16 at most), and four perfect arcs call the bolt down for a crit bonus of 20 (36 in all, which is the crit_damage the menu compares; Phase I 2026-12-13 raised it from 8 and 24 so the storm god's crit is the hardest hit of any weapon). Expected value with random presses about 7, the knife's 7.0; a perfect run 36, flintlock 27, trident 18, knife bident scythe 12. The 2 to 12 band is the old bar's and is kept for the menu.",
       "equip_flag": "equip_master_bolt",
       "description_by_tier": [
         "The lightning bolt that ends arguments.",

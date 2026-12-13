@@ -1746,16 +1746,11 @@ function pp_battle_step_message(_battle) {
             }
             return;
         }
-        // R16 (2026-12-04): the intro board (after_message "menu") never closes on its own. It waits for a
-        // fresh Z press after the full crawl, so it cannot be skipped by a held key or a press that was
-        // spent finishing the crawl (skip_line above consumes that press on its own step).
-        if (_battle.after_message == "menu" && !pp_pressed("confirm")) return;
-        // MERCY v2: a talk reply stays up for 2.5 seconds, or until Z, so the enemy's words can be read.
-        if (_battle.talk_reply) {
-            if (!variable_struct_exists(_battle, "reply_hold")) _battle.reply_hold = 0;
-            _battle.reply_hold += 1;
-            if (_battle.reply_hold < 150 && !pp_pressed("confirm")) return;
-        }
+        // PHASE I 2026-12-13 (Nayil: the jittery explanation "went away too fast"): EVERY board, status, skipped turn, trip, jitter,
+        // damage, the intro and a talk reply alike, now waits for a fresh confirm press after the full crawl and never closes by
+        // itself. pp_pressed is an edge (released, then pressed), so a held key, or the press that finished the crawl (spent by
+        // skip_line above), cannot close it. Only the fight's own dissolve and power animations keep their timers.
+        if (!pp_pressed("confirm")) return;
         _battle.reply_hold = 0;
         pp_battle_after_message(_battle);
     }
@@ -4790,7 +4785,7 @@ function pp_battle_ret_ring(_key, _cx, _cy, _rad) {
 #macro PP_CDT_DMG_PERFECT 4
 #macro PP_CDT_DMG_GOOD 3
 #macro PP_CDT_DMG_GRAZE 1
-#macro PP_CDT_CRIT_BONUS 8
+#macro PP_CDT_CRIT_BONUS 20
 
 /// The grade of a press _err steps after (positive) or before (negative) the pulse reaches the node.
 function pp_cdt_grade(_err) {

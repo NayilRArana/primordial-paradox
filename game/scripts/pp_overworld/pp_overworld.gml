@@ -741,7 +741,10 @@ function pp_overworld_actor_encounter(_actor) {
 function pp_overworld_fight_ask(_world, _encounter_id, _marker_key, _name) {
     _world.fight_ask = string(_encounter_id);
     _world.fight_ask_marker = string(_marker_key);
-    _world.dialogue = pp_dialogue_open("fight_ask");
+    // PHASE I 2026-12-13: an encounter may word its own ask (fight_ask_<encounter id>, Mollie Dunn), the same YES and NO choices.
+    var _ask_id = "fight_ask";
+    if (!is_undefined(pp_data_find(global.pp_data.dialogue.dialogue, "fight_ask_" + string(_encounter_id)))) _ask_id = "fight_ask_" + string(_encounter_id);
+    _world.dialogue = pp_dialogue_open(_ask_id);
     show_debug_message("PP dialogue: fight_ask with " + string(_name) + " encounter " + string(_encounter_id));
     return true;
 }

@@ -18,7 +18,8 @@ function pp_pause_menu_new() {
         // Gun card: 0 is the item list, 1 is the EQUIP view (confirm opens it, cancel steps back).
         mode: 0,
         eq_member: 0,
-        eq_cursor: 0
+        eq_cursor: 0,
+        obj_scroll: 0
         // Objectives card: mode 2 is the OBJECTIVES view (RIGHT opens it, cancel or LEFT steps back). Nothing else is stored.
     };
 }
@@ -259,8 +260,9 @@ function pp_pause_menu_equip_draw(_menu) {
 //   so it has no counter and no done state: it stays OPEN.
 // The font sheet has no plus, greater than or percent sign: the texts below use only glyphs it has.
 #macro PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."
-#macro PP_OBJ_MONSTER_TEXT "Get rid of the monsters to calm the storm."
-#macro PP_OBJ_BOLT_TEXT "Deal with Morgan and kill every monster."
+#macro PP_OBJ_BOLT_TEXT "Defeat Morgan and every monster to earn it."
+#macro PP_OBJ_KILL_TEXT "Kill every monster."
+#macro PP_OBJ_ROWS 19
 #macro PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."
 
 /// How one target stands: "killed", "spared", "done" (resolved, the route not recorded) or "open".
@@ -287,32 +289,34 @@ function pp_objectives_list(_ledger) {
     var _out = [];
     var _morgan = pp_objectives_target_state(_ledger, ["morgan_killed", "kill_morgan_gate"], ["morgan_spared"], "morgan_resolved");
     var _percy = pp_objectives_target_state(_ledger, ["percy_killed", "percy_dead", "kill_percy"], ["percy_spared", "percy_recruited"], "percy_resolved");
-    if (pp_objectives_percy_gone(_ledger)) {
-        // TIERS 2026-12-13: after Percy the main quest is the monsters; the storm is calm when they are all dead.
+    // PHASE I 2026-12-13 (Nayil: kill every monster must be separate from Morgan and Percy, and never mention Morgan): main quest 1 is
+    // Morgan and Percy, shown until Percy is out of the story and then kept as one DONE line; main quest 2, from that moment, is
+    // the monsters alone. The Master Bolt side quest says once, plainly, that the bolt needs Morgan and every monster, and counts
+    // them together (pp_storm_dealt_count, the same count that grants it).
+    var _gone = pp_objectives_percy_gone(_ledger);
+    array_push(_out, {
+        id: "main", kind: "MAIN QUEST", text: PP_OBJ_MAIN_TEXT,
+        state: (_gone || (_morgan != "open" && _percy != "open")) ? "done" : "open",
+        targets: _gone ? [] : [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
+        progress: "", hint: (_morgan == "open") ? "NEXT: Morgan, at the gate." : "NEXT: Percy, on the bridge."
+    });
+    if (_gone) {
         var _m = pp_monster_count(_ledger);
         array_push(_out, {
-            id: "main", kind: "MAIN QUEST", text: PP_OBJ_MONSTER_TEXT,
+            id: "monsters", kind: "MAIN QUEST 2", text: PP_OBJ_KILL_TEXT,
             state: (_m.total > 0 && _m.have >= _m.total) ? "done" : "open",
             targets: [], progress: "KILLED " + string(_m.have) + " of " + string(_m.total),
             hint: "NEXT: clear the quay."
-        });
-    } else {
-        array_push(_out, {
-            id: "main", kind: "MAIN QUEST", text: PP_OBJ_MAIN_TEXT,
-            state: (_morgan != "open" && _percy != "open") ? "done" : "open",
-            targets: [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
-            progress: "", hint: (_morgan == "open") ? "NEXT: Morgan, at the gate." : "NEXT: Percy, on the bridge."
         });
     }
     var _k = pp_objectives_kill_count(_ledger);
     var _bolt_done = pp_ledger_flag(_ledger, "own_master_bolt");
     var _bolt_state = _bolt_done ? "done" : "open";
-    // TIERS 2026-12-13: the bolt row shows Morgan and points at the monster counter; the monsters are counted once, in the main quest.
     array_push(_out, {
         id: "bolt", kind: "SIDE: MASTER BOLT", text: PP_OBJ_BOLT_TEXT, state: _bolt_state,
-        targets: [ { label: "MORGAN", state: _morgan } ],
-        progress: "MONSTERS: SEE MAIN QUEST",
-        hint: (_morgan == "open") ? "NEXT: Morgan, at the gate." : "NEXT: the monsters."
+        targets: [],
+        progress: "DEALT WITH " + string(_k.have) + " of " + string(_k.total),
+        hint: ""
     });
     if (pp_objectives_percy_gone(_ledger)) {
         array_push(_out, {
@@ -339,50 +343,65 @@ function pp_pause_menu_objectives_step(_menu) {
     return true;
 }
 
-/// Draw the OBJECTIVES view inside the pause frame: 28 columns, 8 px rows, no overlaps. Rows run down the frame as
-/// MAIN QUEST (y 32 to 80), the Master Bolt side quest (y 96 to 128) and the town side quest (y 144 to 176).
-function pp_pause_menu_objectives_draw(_menu) {
-    pp_font_draw("OBJECTIVES", 16, 16, 1);
-    var _rows = pp_objectives_list(_menu.ledger);
-    var _tops = [32, 96, 144];
+/// The OBJECTIVES view as a list of display rows { t, right, arrow }: one block per goal (its title with the state at the right, its
+/// wrapped text, its targets, its counter, its hint) and a blank row between blocks, so the page has room to breathe.
+function pp_objectives_display_rows(_ledger) {
+    var _rows = pp_objectives_list(_ledger);
+    var _out = [];
     var _arrow_used = false;
     for (var i = 0; i < array_length(_rows); i++) {
         var _o = _rows[i];
-        var _y = _tops[i];
-        var _sw = pp_objectives_state_word(_o.state);
-        if (_o.id == "main") _sw = (_o.state == "done") ? "DONE" : "OPEN";
-        else if (_o.id == "town") _sw = "OPEN";
-        else if (_o.state == "open") _sw = "OPEN";
-        // PLAYTEST BATCH 2026-12-13: a dim rule between quests, and an arrow on the first one still open, so the page reads
-        // as a list with one thing to do next.
-        if (i > 0) { draw_set_colour(pp_role_colour("dim")); draw_rectangle(16, _y - 5, 240, _y - 4, false); }
+        var _sw = (_o.state == "done") ? "DONE" : "OPEN";
         var _arrow = (_o.state != "done" && !_arrow_used);
         if (_arrow) _arrow_used = true;
-        if (_arrow) pp_font_draw("*", 8, _y, 1);
-        pp_font_draw(pp_text_fit(_o.kind, 17), 16, _y, 1);
-        pp_font_draw(pp_text_fit(_sw, 8), 240 - string_length(_sw) * 8, _y, 1);
+        array_push(_out, { t: pp_text_fit(_o.kind, 17), right: _sw, arrow: _arrow, x: 16 });
         var _lines = pp_font_wrap(_o.text, PP_EQUIP_COLS);
-        _y += 8;
-        for (var k = 0; k < min(3, array_length(_lines)); k++) { pp_font_draw(_lines[k], 16, _y, 1); _y += 8; }
+        for (var k = 0; k < array_length(_lines); k++) array_push(_out, { t: _lines[k], right: "", arrow: false, x: 16 });
         for (var t = 0; t < array_length(_o.targets); t++) {
-            var _tw = pp_objectives_state_word(_o.targets[t].state);
-            pp_font_draw(pp_text_fit((_o.targets[t].state == "open" ? "[ ] " : "[X] ") + _o.targets[t].label, 14), 24, _y, 1);
-            pp_font_draw(pp_text_fit(_tw, 8), 240 - string_length(_tw) * 8, _y, 1);
-            _y += 8;
+            array_push(_out, { t: pp_text_fit((_o.targets[t].state == "open" ? "[ ] " : "[X] ") + _o.targets[t].label, 14),
+                               right: pp_objectives_state_word(_o.targets[t].state), arrow: false, x: 24 });
         }
-        if (_o.progress != "") { pp_font_draw(pp_text_fit(_o.progress, PP_EQUIP_COLS), 16, _y, 1); _y += 8; }
-        if (_o.hint != "" && _o.state != "done") pp_font_draw(pp_text_fit(_o.hint, PP_EQUIP_COLS), 16, _y, 1);
+        if (_o.progress != "") array_push(_out, { t: pp_text_fit(_o.progress, PP_EQUIP_COLS), right: "", arrow: false, x: 16 });
+        if (_o.hint != "" && _o.state != "done") array_push(_out, { t: pp_text_fit(_o.hint, PP_EQUIP_COLS), right: "", arrow: false, x: 16 });
+        if (i < array_length(_rows) - 1) array_push(_out, { t: "", right: "", arrow: false, x: 16 });
     }
-    pp_font_draw("LEFT or ESC back", 16, 192, 1);
+    return _out;
+}
+
+/// One step of the OBJECTIVES view: UP and DOWN scroll the list when it is longer than the frame.
+function pp_pause_menu_objectives_scroll(_menu) {
+    var _n = array_length(pp_objectives_display_rows(_menu.ledger));
+    var _max = max(0, _n - PP_OBJ_ROWS);
+    if (pp_pressed("down")) _menu.obj_scroll = min(_max, _menu.obj_scroll + 1);
+    if (pp_pressed("up")) _menu.obj_scroll = max(0, _menu.obj_scroll - 1);
+    _menu.obj_scroll = clamp(_menu.obj_scroll, 0, _max);
+}
+
+/// Draw the OBJECTIVES view inside the pause frame: 28 columns, 8 px rows, 19 rows from y 32, a blank row between goals, an arrow on the
+/// first goal still open, UP and DOWN to scroll, LEFT or ESC to go back.
+function pp_pause_menu_objectives_draw(_menu) {
+    pp_font_draw("OBJECTIVES", 16, 16, 1);
+    var _rows = pp_objectives_display_rows(_menu.ledger);
+    var _off = clamp(_menu.obj_scroll, 0, max(0, array_length(_rows) - PP_OBJ_ROWS));
+    for (var i = _off; i < min(array_length(_rows), _off + PP_OBJ_ROWS); i++) {
+        var _r = _rows[i];
+        var _y = 32 + (i - _off) * 8;
+        if (_r.arrow) pp_font_draw("*", 8, _y, 1);
+        if (_r.t != "") pp_font_draw(pp_text_fit(_r.t, PP_EQUIP_COLS), _r.x, _y, 1);
+        if (_r.right != "") pp_font_draw(pp_text_fit(_r.right, 8), 240 - string_length(_r.right) * 8, _y, 1);
+    }
+    var _more = (array_length(_rows) > PP_OBJ_ROWS);
+    pp_font_draw(pp_text_fit(_more ? "UP DOWN SCROLL  LEFT BACK" : "LEFT or ESC back", PP_EQUIP_COLS), 16, 192, 1);
 }
 
 /// One step of the open menu. Returns true while it owns the screen, false once it has closed itself.
 function pp_pause_menu_step(_menu) {
     if (!_menu.is_open) return false;
     if (_menu.mode == 1) return pp_pause_menu_equip_step(_menu);
-    if (_menu.mode == 2) return pp_pause_menu_objectives_step(_menu);
+    if (_menu.mode == 2) { pp_pause_menu_objectives_scroll(_menu); return pp_pause_menu_objectives_step(_menu); }
     if (pp_pressed("right")) {
         _menu.mode = 2;
+        _menu.obj_scroll = 0;
         pp_audio_play("menu_select");
         return true;
     }

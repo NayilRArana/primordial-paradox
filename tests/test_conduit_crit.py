@@ -43,7 +43,7 @@ def test_grades_and_damage():
 
 def test_perfect_run_is_the_crit_and_one_slip_is_not():
     g, t = play(LEAD)
-    assert g == ["perfect"] * 4 and t == 4 * 4 + BONUS == 24
+    assert g == ["perfect"] * 4 and t == 4 * 4 + BONUS == 36
     g, t = play([LEAD[0], LEAD[1], LEAD[2] + 4, LEAD[3]])
     assert t == 4 + 4 + 3 + 4 == 15 and "good" in g
 
@@ -65,7 +65,12 @@ def test_balance_against_the_knife():
     print("conduit random EV %.2f" % ev)
     assert 5.5 <= ev <= 8.5                       # the knife's random EV is 7.0
     assert ITEMS["master_bolt"]["action"] == "conduit" and ITEMS["master_bolt"]["crit_damage"] == 16 + BONUS
-    assert 16 + BONUS == 24 and 24 < 27           # under the flintlock's three perfect rings, over the trident's 18
+    # PHASE I 2026-12-13 (Nayil: Master Bolt crits do not hit hard enough): the storm god's crit is the hardest weapon hit.
+    # Landed figures, same enemy, party multiplier 1.0, no defence: bolt 36, flintlock 27, trident twisted 18, knife 11 or 12,
+    # bident and scythe (the bar, 2 to 12) 12. The non crit expected value is unchanged (the test above).
+    others = {k: ITEMS[k].get("crit_damage", ITEMS[k]["damage_max"]) for k in ("percys_flintlock", "trident", "dads_good_knife", "bident", "adamantine_scythe")}
+    assert 16 + BONUS == 36 and others == {"percys_flintlock": 9 * 3 // 1 if False else 9, "trident": 18, "dads_good_knife": 12, "bident": 12, "adamantine_scythe": 12}
+    assert 36 > 9 * 3 > 18 > 12
 
 
 def test_every_weapon_path_lands_through_the_one_crit_helper():

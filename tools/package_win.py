@@ -7,6 +7,21 @@ DEST = r"D:\Remote-Inbox\pp-win"
 label = sys.argv[1]
 prev = sorted(glob.glob(os.path.join(DEST, "PrimordialParadox-*-win.zip")), key=os.path.getmtime)[-1]
 names = [i.filename for i in zipfile.ZipFile(prev).infolist() if not i.filename.endswith("/")]
+# Phase I 2026-12-13 (Nayil: Mollie's battle sprite and the trident frames were missing in his build): the zip used to mirror the
+# previous zip's file list ONLY, so a new art sheet or data file never shipped. Every real file the build output holds now ships too:
+# anything not a backup, a log, a cache, the nested output folder, the debug file or the user's own options.
+_prefix = names[0].split("/", 1)[0]
+_junk_dirs = ("output/", "cache/")
+_have = set(n.split("/", 1)[1] for n in names)
+extras = []
+for _r, _d, _f in os.walk(OUT):
+    for _x in _f:
+        _rel = os.path.relpath(os.path.join(_r, _x), OUT).replace("\\", "/")
+        if _rel in _have or _rel.startswith(_junk_dirs) or ".bak" in _x or _x.endswith((".yydebug", ".log", ".win")) or _x == "options.ini":
+            continue
+        extras.append(_rel)
+names = names + [_prefix + "/" + e for e in sorted(extras)]
+print("extra files shipped:", ", ".join(sorted(extras)) or "none")
 zp = os.path.join(DEST, f"PrimordialParadox-{label}-win.zip")
 with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
     for n in names:

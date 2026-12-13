@@ -111,7 +111,7 @@ def test_gml_pins():
     ow = gml("game/scripts/pp_overworld/pp_overworld.gml")
     assert "_world.calm_state = _calm;\n        // TIERS 2026-12-13" in ow
     pm = gml("game/scripts/pp_pause_menu/pp_pause_menu.gml")
-    assert 'PP_OBJ_MONSTER_TEXT "Get rid of the monsters to calm the storm."' in pm and "pp_monster_count(_ledger)" in pm
+    assert 'PP_OBJ_KILL_TEXT "Kill every monster."' in pm and "pp_monster_count(_ledger)" in pm
 
 
 def test_calm_cue_is_a_finished_cue():
@@ -136,6 +136,6 @@ def test_monsters_have_no_spare_text_and_the_bolt_row_points_at_the_main_quest()
         assert not [k for k in ("spare_hint", "spare_ready_hint", "spare_refusal") if k in row]
     assert (ROOT / "game/datafiles/dialogue/all.json").read_text(encoding="utf-8") == (ROOT / "data/dialogue/all.json").read_text(encoding="utf-8")
     pm = gml("game/scripts/pp_pause_menu/pp_pause_menu.gml")
-    assert 'progress: "MONSTERS: SEE MAIN QUEST"' in pm and 'targets: [ { label: "MORGAN", state: _morgan } ]' in pm
-    assert "DEALT WITH" not in pm.split("// OBJECTIVES card")[1].split("/// One step of the open menu")[0].replace("DEALT WITH N of M", "")
+    # PHASE I: the bolt row counts the storm foes itself (Morgan and every monster, the count that grants it); it no longer points at the main quest
+    assert 'progress: "DEALT WITH " + string(_k.have)' in pm and "SEE MAIN QUEST" not in pm
     assert "win_dialogue_spare" in gml("tools/check_data.py") and "a monster cannot be spared" in gml("tools/check_data.py")
