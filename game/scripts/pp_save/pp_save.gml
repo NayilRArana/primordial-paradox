@@ -1196,6 +1196,7 @@ function pp_save_party_problem(_rows) {
 /// One row per joined member, from the ledger: hp, will and the weapon they hold now.
 function pp_save_snapshot_party(_ledger) {
     var _out = [];
+    pp_equip_enforce(_ledger, "", "write fix");
     var _rows = global.pp_data.party.characters;
     for (var i = 0; i < array_length(_rows); i++) {
         var _c = _rows[i];
@@ -1334,6 +1335,9 @@ function pp_save_apply() {
     } else {
         pp_save_migrate_party(_ledger, _d.hp);
     }
+    // BUG FIX 2026-12-12 (Percy and Zander both holding dad's good knife): whatever the save recorded, no member holds a weapon
+    // they cannot wield and no unique weapon is held twice. The one rule is pp_equip_resolve; a change is logged.
+    pp_equip_enforce(_ledger, "", "load slot " + string(_s.io_slot));
     // Old saves have no gold key and start with 0.
     _ledger.gold = variable_struct_exists(_d, "gold") ? _d.gold : 0;
 
@@ -1575,6 +1579,11 @@ function pp_save_repair(_d, _why) {
                                         will: _num(variable_struct_exists(_x, "will") ? _x.will : undefined, 0, _wx, _wx), will_max: _wx, weapon: _wp });
                 }
             } else array_push(_notes, "party list");
+            // The same ownership rule as the loader, on the document, so a bad file is repaired before it is written.
+            if (is_struct(_d.flags)) {
+                var _own_notes = pp_equip_resolve(_prow, _d.flags);
+                for (var on = 0; on < array_length(_own_notes); on++) array_push(_notes, "equip ownership: " + string(_own_notes[on]));
+            }
             _d.party = _prow;
         }
         // The round trip through text is what the loader sees: numbers come back as reals, so validate that copy.

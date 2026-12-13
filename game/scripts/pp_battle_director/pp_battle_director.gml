@@ -99,13 +99,17 @@ function pp_battle_members_build(_party, _ledger, _legacy_hp) {
     var _out = [];
     var _slots = pp_battle_party_slots();
     var _bag = undefined;
+    // Percy-holds-the-knife fix: every fight starts from a ledger where nobody shares a unique weapon.
+    pp_equip_enforce(_ledger);
     for (var i = 0; i < array_length(_slots); i++) {
         var _id = string(_slots[i].id);
         var _c = pp_party_character(_id);
         var _m = pp_battle_member_make(_id, _c, _ledger, pp_party_member_hp(_ledger, _id, _c.max_hp));
         if (is_undefined(_bag)) _bag = pp_battle_start_items(_c, _ledger);
         _m.items = _bag;
-        _m.weapon = pp_battle_weapon(_c);
+        // The member's OWN weapon (record, else their own default), never the party row of whoever is first.
+        var _own = pp_battle_member_weapon(_id);
+        _m.weapon = is_undefined(_own) ? pp_battle_weapon(_c) : _own;
         array_push(_out, _m);
     }
     if (array_length(_out) == 0) {
@@ -173,6 +177,7 @@ function pp_battle_members_commit(_battle) {
         if (is_struct(_m.weapon)) _st.weapon = string(_m.weapon.id);
         if (string(_m.id) == pp_party_lead_id()) _battle.ledger.hp = _st.hp;
     }
+    pp_equip_enforce(_battle.ledger);
     if (!variable_struct_exists(_battle.ledger, "hp") || array_length(_battle.party) == 0) _battle.ledger.hp = _battle.actor.hp;
 }
 
@@ -433,15 +438,37 @@ function pp_battle_weapon(_party) {
 /// True when this weapon row can be wielded by _member. The row's `wielder` is the primary member; a `wielders`
 /// array (R2: knife and flintlock are shared by Zander and Percy) lists every member, and `pass_on_death_to`
 /// (R2: the trident is Percy only until a `pass_flag` such as percy_dead is set) hands the row to one member.
-function pp_equip_wields(_row, _member) {
+function pp_equip_wields(_row, _member, _flags = undefined) {
     var _m = string(_member);
+    if (is_undefined(_flags)) _flags = pp_equip_live_flags();
     if (variable_struct_exists(_row, "wielders") && is_array(_row.wielders)) {
         for (var i = 0; i < array_length(_row.wielders); i++) if (string(_row.wielders[i]) == _m) return true;
     }
     if (variable_struct_exists(_row, "wielder") && string(_row.wielder) == _m) return true;
     if (variable_struct_exists(_row, "pass_on_death_to") && variable_struct_exists(_row, "pass_flag")
-        && string(_row.pass_on_death_to) == _m && pp_equip_flag_set(string(_row.pass_flag))) return true;
+        && string(_row.pass_on_death_to) == _m && pp_equip_flag_in(_flags, string(_row.pass_flag))) return true;
     return false;
+}
+
+/// The flag table of the live ledger, or undefined.
+function pp_equip_live_flags() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return undefined;
+    if (!variable_struct_exists(global.pp_ledger, "flags") || !is_struct(global.pp_ledger.flags)) return undefined;
+    return global.pp_ledger.flags;
+}
+
+/// True when a flag table (ledger flags, or the flags of a save document where 1 means set) has this flag on.
+function pp_equip_flag_in(_flags, _name) {
+    if (!is_struct(_flags) || !variable_struct_exists(_flags, string(_name))) return false;
+    var _v = _flags[$ string(_name)];
+    return ((is_real(_v) || is_bool(_v)) && _v >= 0.5);
+}
+
+/// BUG FIX 2026-12-12 (Percy held dad's good knife while Zander did too): a UNIQUE weapon exists once. Single copy rows
+/// are marked `unique` in data/items.json, and every row with an own_flag (found once in the story) counts as unique.
+function pp_equip_unique(_row) {
+    if (variable_struct_exists(_row, "unique") && _row.unique) return true;
+    return variable_struct_exists(_row, "own_flag");
 }
 
 /// The weapon row whose wielder is this member id, or undefined.
@@ -490,21 +517,53 @@ function pp_equip_flag_set(_name) {
     return pp_ledger_flag(global.pp_ledger, string(_name)) ? true : false;
 }
 
-/// True when the player holds this weapon: no own_flag means always, otherwise the flag.
-function pp_equip_owned(_row) {
+/// True when the player holds this weapon: no own_flag means always, otherwise the flag. _flags is optional (a save
+/// document or another ledger); the live ledger is read when it is left out.
+function pp_equip_owned(_row, _flags = undefined) {
+    if (is_undefined(_flags)) _flags = pp_equip_live_flags();
     // R2: own_kill_tier stays as a generic owned-from-tier path; the Master Bolt now uses own_flag (own_master_bolt).
     if (variable_struct_exists(_row, "own_kill_tier") && pp_kill_tier() >= _row.own_kill_tier) return true;
     if (!variable_struct_exists(_row, "own_flag")) return !variable_struct_exists(_row, "own_kill_tier");
-    return pp_equip_flag_set(_row.own_flag);
+    return pp_equip_flag_in(_flags, _row.own_flag);
 }
 
-/// The owned weapon rows one member can hold, default first (data order).
+/// The weapon row with this id, or undefined.
+function pp_equip_row_by_id(_id) {
+    var _rows = pp_equip_rows();
+    for (var i = 0; i < array_length(_rows); i++) if (string(_rows[i].id) == string(_id)) return _rows[i];
+    return undefined;
+}
+
+/// The id of this member's OWN default weapon: the weapon named in their data\characters\party.json row (Zander: dad's
+/// good knife, Percy: the trident) when they can wield and own it, else the first owned row they wield. "" for none.
+/// Never another member's signature weapon: a row the member cannot wield is never a default.
+function pp_equip_default_id(_member, _flags = undefined) {
+    if (is_undefined(_flags)) _flags = pp_equip_live_flags();
+    if (pp_party_character_exists(_member)) {
+        var _c = pp_party_character(_member);
+        if (variable_struct_exists(_c, "weapon")) {
+            var _r = pp_equip_row_by_id(string(_c.weapon));
+            if (!is_undefined(_r) && pp_equip_wields(_r, _member, _flags) && pp_equip_owned(_r, _flags)) return string(_r.id);
+        }
+    }
+    var _rows = pp_equip_rows();
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (!variable_struct_exists(_rows[i], "wielder") || pp_equip_unique(_rows[i])) continue;
+        if (pp_equip_wields(_rows[i], _member, _flags) && pp_equip_owned(_rows[i], _flags)) return string(_rows[i].id);
+    }
+    return "";
+}
+
+/// The owned weapon rows one member can hold, their own default first.
 function pp_equip_list(_member) {
     var _out = [];
     var _rows = pp_equip_rows();
+    var _def = pp_equip_default_id(_member);
     for (var i = 0; i < array_length(_rows); i++) {
         if (!variable_struct_exists(_rows[i], "wielder") || !pp_equip_wields(_rows[i], _member)) continue;
-        if (pp_equip_owned(_rows[i])) array_push(_out, _rows[i]);
+        if (!pp_equip_owned(_rows[i])) continue;
+        if (_def != "" && string(_rows[i].id) == _def) array_insert(_out, 0, _rows[i]);
+        else array_push(_out, _rows[i]);
     }
     return _out;
 }
@@ -534,41 +593,112 @@ function pp_equip_flag_weapon(_ledger, _member) {
     if (string(_member) != pp_party_lead_id()) return "";
     var _rows = pp_equip_rows();
     for (var i = 0; i < array_length(_rows); i++) {
-        if (!variable_struct_exists(_rows[i], "equip_flag") || !pp_equip_wields(_rows[i], _member)) continue;
+        if (!variable_struct_exists(_rows[i], "equip_flag") || !pp_equip_wields(_rows[i], _member, _ledger.flags)) continue;
         if (pp_ledger_flag(_ledger, string(_rows[i].equip_flag))) return string(_rows[i].id);
     }
     return "";
 }
 
-/// Equip a weapon: its flag on, every other equip flag of the same wielder off. A default row (no equip flag) just
-/// clears the others, which hands the member back the default. The wield gate is checked here as well as in
-/// pp_equip_list, so a caller that bypasses the list cannot equip a row its member cannot wield. _member is
-/// optional: existing callers pass one filtered row, so the row's own wielder is the member checked.
+/// THE ONE OWNERSHIP RULE (bug fix 2026-12-12). _recs is an array of structs { id, weapon } (weapon "" or missing means
+/// the member's own default). Two passes, both writing the loser's `weapon` to their own default:
+///  1. a weapon the member cannot wield or does not own (Percy holding dad's good knife) goes back to their default;
+///  2. a unique weapon held by two members stays with _keeper, else its primary wielder, else the first holder.
+/// Returns an array of note strings, one per change. Used by equip, battle build, load, write and repair.
+function pp_equip_resolve(_recs, _flags, _keeper = "") {
+    var _notes = [];
+    for (var i = 0; i < array_length(_recs); i++) {
+        var _r = _recs[i];
+        var _w = (variable_struct_exists(_r, "weapon") && is_string(_r.weapon)) ? _r.weapon : "";
+        if (_w == "") continue;
+        var _row = pp_equip_row_by_id(_w);
+        if (is_undefined(_row) || !pp_equip_wields(_row, _r.id, _flags) || !pp_equip_owned(_row, _flags)) {
+            var _d = pp_equip_default_id(_r.id, _flags);
+            array_push(_notes, string(_r.id) + " cannot hold " + _w + ", back to " + (_d == "" ? "nothing" : _d));
+            _r.weapon = _d;
+        }
+    }
+    var _rows = pp_equip_rows();
+    for (var u = 0; u < array_length(_rows); u++) {
+        if (!pp_equip_unique(_rows[u])) continue;
+        var _id = string(_rows[u].id);
+        var _holders = [];
+        for (var h = 0; h < array_length(_recs); h++) {
+            var _hw = (variable_struct_exists(_recs[h], "weapon") && is_string(_recs[h].weapon) && _recs[h].weapon != "") ? _recs[h].weapon : pp_equip_default_id(_recs[h].id, _flags);
+            if (_hw == _id) array_push(_holders, h);
+        }
+        if (array_length(_holders) < 2) continue;
+        var _keep = _holders[0];
+        var _pri = variable_struct_exists(_rows[u], "wielder") ? string(_rows[u].wielder) : "";
+        for (var k = 0; k < array_length(_holders); k++) {
+            if (_pri != "" && string(_recs[_holders[k]].id) == _pri) { _keep = _holders[k]; break; }
+        }
+        for (var k2 = 0; k2 < array_length(_holders); k2++) {
+            if (_keeper != "" && string(_recs[_holders[k2]].id) == string(_keeper)) { _keep = _holders[k2]; break; }
+        }
+        for (var l = 0; l < array_length(_holders); l++) {
+            if (_holders[l] == _keep) continue;
+            var _lr = _recs[_holders[l]];
+            var _ld = pp_equip_default_id(_lr.id, _flags);
+            if (_ld == _id) _ld = "";
+            array_push(_notes, string(_lr.id) + " shared " + _id + " with " + string(_recs[_keep].id) + ", back to " + (_ld == "" ? "nothing" : _ld));
+            _lr.weapon = _ld;
+        }
+    }
+    return _notes;
+}
+
+/// Run the ownership rule over a ledger's member records. _log names a reject log line when something changed (the load
+/// and write paths pass one; an equip swap does not, it is a normal action). Returns the number of changes.
+function pp_equip_enforce(_ledger, _keeper = "", _log = "") {
+    if (!is_struct(_ledger) || !variable_struct_exists(_ledger, "members") || !is_struct(_ledger.members)) return 0;
+    var _recs = [];
+    var _rows = global.pp_data.party.characters;
+    for (var i = 0; i < array_length(_rows); i++) {
+        var _id = variable_struct_exists(_rows[i], "member") ? string(_rows[i].member) : string(_rows[i].id);
+        var _st = pp_party_state(_ledger, _id);
+        if (!is_struct(_st)) continue;
+        var _w = variable_struct_exists(_st, "weapon") ? string(_st.weapon) : pp_equip_flag_weapon(_ledger, _id);
+        array_push(_recs, { id: _id, weapon: _w, was: _w, st: _st });
+    }
+    var _notes = pp_equip_resolve(_recs, _ledger.flags, _keeper);
+    for (var r = 0; r < array_length(_recs); r++) {
+        if (_recs[r].weapon != _recs[r].was) _recs[r].st.weapon = _recs[r].weapon;
+    }
+    if (array_length(_notes) > 0) {
+        // The old shared flags mirror the lead, so a build that reads them agrees with the record.
+        var _lead = pp_party_lead_id();
+        var _lw = pp_party_state(_ledger, _lead);
+        var _er = pp_equip_rows();
+        for (var f = 0; f < array_length(_er); f++) {
+            if (!variable_struct_exists(_er[f], "equip_flag") || !pp_equip_wields(_er[f], _lead, _ledger.flags)) continue;
+            pp_ledger_set_flag(_ledger, string(_er[f].equip_flag), is_struct(_lw) && variable_struct_exists(_lw, "weapon") && string(_lw.weapon) == string(_er[f].id));
+        }
+        if (_log != "") {
+            var _txt = "";
+            for (var n = 0; n < array_length(_notes); n++) _txt += (n > 0 ? "; " : "") + string(_notes[n]);
+            pp_save_reject_log(_log, "equip ownership fixed: " + _txt);
+        }
+    }
+    return array_length(_notes);
+}
+
+/// Equip a weapon on one member. Only that member's record changes; anyone else holding the same unique weapon is
+/// handed THEIR OWN default back (never another member's weapon). _member is optional: the row's own wielder is then
+/// the member checked.
 function pp_equip_set(_row, _member = undefined) {
     if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
     if (!pp_equip_owned(_row)) return false;
     var _who = is_undefined(_member) ? (variable_struct_exists(_row, "wielder") ? string(_row.wielder) : "") : string(_member);
     if (_who == "" || !pp_equip_wields(_row, _who)) return false;
-    // PARTY-INDEPENDENCE: the choice is written to this member's own record. A row with an own_flag exists once, so
-    // taking it from another member hands that member their default back (nobody holds one gun in two hands).
-    var _lead = pp_party_lead_id();
-    pp_party_state_ensure(global.pp_ledger, _lead);
+    pp_party_state_ensure(global.pp_ledger, pp_party_lead_id());
     var _st = pp_party_state_ensure(global.pp_ledger, _who);
-    var _names = variable_struct_get_names(global.pp_ledger.members);
-    for (var m = 0; m < array_length(_names); m++) {
-        if (_names[m] == _who) continue;
-        var _other = global.pp_ledger.members[$ _names[m]];
-        if (variable_struct_exists(_row, "own_flag") && variable_struct_exists(_other, "weapon") && string(_other.weapon) == string(_row.id)) {
-            var _olist = pp_equip_list(_names[m]);
-            _other.weapon = (array_length(_olist) > 0) ? string(_olist[0].id) : "";
-        }
-    }
     _st.weapon = string(_row.id);
-    // The old shared flags still mirror the lead, so a build that reads them (and an old save) agree with the record.
-    var _lw = global.pp_ledger.members[$ _lead];
+    pp_equip_enforce(global.pp_ledger, _who);
+    // The old shared flags still mirror the lead (also when the lead had nothing to fix above).
+    var _lw = global.pp_ledger.members[$ pp_party_lead_id()];
     var _rows = pp_equip_rows();
     for (var i = 0; i < array_length(_rows); i++) {
-        if (!variable_struct_exists(_rows[i], "equip_flag") || !pp_equip_wields(_rows[i], _lead)) continue;
+        if (!variable_struct_exists(_rows[i], "equip_flag") || !pp_equip_wields(_rows[i], pp_party_lead_id())) continue;
         pp_ledger_set_flag(global.pp_ledger, string(_rows[i].equip_flag), variable_struct_exists(_lw, "weapon") && string(_lw.weapon) == string(_rows[i].id));
     }
     return true;

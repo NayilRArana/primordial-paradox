@@ -31,7 +31,7 @@ def test_police_immune_to_terrified():
 
 def test_equip_sharing_and_trident_pass():
     items = {i["id"]: i for i in data("data/items.json")["items"]}
-    assert items["dads_good_knife"]["wielders"] == ["zander", "percy"]
+    assert items["dads_good_knife"]["wielders"] == ["zander"]  # 2026-12-12: dad's good knife is Zander's alone
     assert items["percys_flintlock"]["wielders"] == ["zander", "percy"]
     assert items["trident"]["wielder"] == "percy"
     assert items["trident"]["pass_on_death_to"] == "zander"

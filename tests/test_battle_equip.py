@@ -52,6 +52,10 @@ class Model:
                     out.append(r)
             elif r.get("pass_on_death_to") == member and r.get("pass_flag") in self.flags and self.owned(r):
                 out.append(r)
+        # Bug fix 2026-12-12: the member's own default (party.json weapon) leads the list.
+        party = json.loads(read("data", "characters", "party.json"))["characters"]
+        dflt = next((c.get("weapon") for c in party if c.get("member", c["id"]) == member), None)
+        out.sort(key=lambda r: 0 if r["id"] == dflt else 1)
         return out
 
     def current(self, member):
@@ -132,8 +136,8 @@ def test_cancel_changes_nothing_and_a_lone_weapon_refuses_equip():
     assert m.current("zander")["id"] == "dads_good_knife" and m.turn_spent == 0
     for member in ("konrad", "hadrian"):
         assert not m.enabled(member)
-    # R2: knife and flintlock shared, trident is Percy's own, so Percy has three weapons when the gun is owned.
-    assert m.enabled("percy") and [r["id"] for r in m.lst("percy")] == ["dads_good_knife", "percys_flintlock", "trident"]
+    # 2026-12-12: the knife is Zander's alone, the trident is Percy's own default, the flintlock is shared (held once).
+    assert m.enabled("percy") and [r["id"] for r in m.lst("percy")] == ["trident", "percys_flintlock"]
     assert not Model().enabled("zander"), "a new game holds only the knife"
     assert ITEMS["equip_ui"]["refused"] and len(ITEMS["equip_ui"]["refused"]) <= COLS
 

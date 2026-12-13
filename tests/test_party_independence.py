@@ -100,6 +100,10 @@ LEAD = "zander"
 
 
 def default_weapon(member):
+    # Bug fix 2026-12-12: a member's own default is the weapon their party.json row names (Percy: the trident).
+    for c in PARTY["characters"]:
+        if c.get("member", c["id"]) == member and c.get("weapon") in ITEM_BY_ID and wields(ITEM_BY_ID[c["weapon"]], member):
+            return c["weapon"]
     for r in ITEMS:
         if r.get("kind") == "weapon" and (r.get("wielder") == member or member in r.get("wielders", [])):
             if "own_flag" not in r:
@@ -123,7 +127,9 @@ def owned(row, led):
 
 
 def equip_list(led, member):
-    return [r for r in ITEMS if r.get("kind") == "weapon" and wields(r, member) and owned(r, led)]
+    rows = [r for r in ITEMS if r.get("kind") == "weapon" and wields(r, member) and owned(r, led)]
+    d = default_weapon(member)
+    return sorted(rows, key=lambda r: 0 if r["id"] == d else 1)  # the member's own default leads
 
 
 def flag_weapon(led, member):
@@ -307,15 +313,16 @@ def test_lone_member_draws_no_rng():
 def test_weapons_are_per_member_and_one_gun_has_one_holder():
     led = Ledger()
     led.flags["own_percys_flintlock"] = True
-    assert current_weapon(led, "zander") == "dads_good_knife" == current_weapon(led, "percy")
+    assert current_weapon(led, "zander") == "dads_good_knife" and current_weapon(led, "percy") == "trident"
     assert equip_set(led, "zander", "percys_flintlock")
     assert current_weapon(led, "zander") == "percys_flintlock"
-    assert current_weapon(led, "percy") == "dads_good_knife"
+    assert current_weapon(led, "percy") == "trident"
     assert led.flags["equip_percys_flintlock"] is True
     assert equip_set(led, "percy", "percys_flintlock")
     assert current_weapon(led, "percy") == "percys_flintlock"
     assert current_weapon(led, "zander") == "dads_good_knife"
     assert led.flags["equip_percys_flintlock"] is False
+    assert not equip_set(led, "percy", "dads_good_knife"), "the knife is Zander's alone"
     assert not equip_set(led, "percy", "master_bolt")
 
 
@@ -421,7 +428,7 @@ def test_old_save_without_party_migrates_shared_values():
     assert member_hp(led, "zander") == 11
     assert current_weapon(led, "zander") == "percys_flintlock"
     assert member_hp(led, "percy") == CH["percy"]["max_hp"]
-    assert current_weapon(led, "percy") == "dads_good_knife"
+    assert current_weapon(led, "percy") == "trident"
     again = json.loads(json.dumps(snapshot(led, ["zander", "percy"])))
     assert party_problem(again["party"]) == ""
 
