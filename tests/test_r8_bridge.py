@@ -62,8 +62,8 @@ def test_morgan_leaves_the_bridge_once_resolved_by_kill_or_spare():
                if e["id"] == "morgan_gate")
     assert "morgan_resolved" in enc["flags_on_kill"]
     assert "morgan_resolved" in enc["flags_on_spare"]
-    # 2026-12-12: only a KILL removes him (morgan_killed); a spared Morgan stays visible on the bridge.
-    assert actor("morgan")["gone_flag"] == "morgan_killed"
+    # 2026-12-12 (laptop playtest): Morgan is gone after ANY resolution, killed or spared (morgan_resolved).
+    assert actor("morgan")["gone_flag"] == "morgan_resolved"
 
 
 def test_bridge_deck_tiles_are_walkable_and_not_solid_triggers():

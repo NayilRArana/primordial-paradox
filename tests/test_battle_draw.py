@@ -352,5 +352,5 @@ def test_party_recruit_hooks_are_data_and_the_bridge_actor_is_gated():
     kill = [s for s in scenes if s["id"] == "quay_percy_kill"][0]
     assert not any(c.get("name") == "percy_recruited" for c in kill["commands"]), "a kill must not recruit"
     src = open(os.path.join(ROOT, "game", "scripts", "pp_overworld", "pp_overworld.gml"), encoding="utf-8").read()
-    # 2026-12-12: a recruited (spared) Percy stays visible; only a killed actor is not placed.
-    assert "pp_party_actor_recruited" not in src.split("function pp_overworld_actor_new")[1][:400]
+    # 2026-12-12 (laptop playtest): once percy_recruited he is gone from the overworld; before that a spared Percy stays.
+    assert "pp_party_actor_recruited" in src.split("function pp_overworld_actor_new")[1][:900]

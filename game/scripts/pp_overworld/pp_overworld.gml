@@ -118,7 +118,9 @@ function pp_overworld_actors_refresh(_world) {
         // R8: any actor the placement rule now refuses (gone, calm, condition or recruited) leaves the live map, not
         // only a calm_hide one. That is what takes Morgan off the bridge in the same session he is resolved, so the
         // bridge he stood on is walkable without a map reload, and it is what lets a condition actor appear.
-        if (is_undefined(_live) && _has) variable_struct_remove(_world.actors, _key);
+        // 2026-12-12: while a scene runs, nobody who is already standing there is taken away (Morgan thanks the player after
+        // morgan_resolved, Percy speaks after percy_recruited); the next sync after the scene ends removes them.
+        if (is_undefined(_live) && _has && !pp_scene_running(_world.scene)) variable_struct_remove(_world.actors, _key);
         if (!is_undefined(_live) && !_has) _world.actors[$ _key] = _live;
     }
 }
@@ -2222,9 +2224,11 @@ function pp_party_actor_recruited(_actor_id) {
 /// A live actor from a map row, or undefined when the row's gone_flag is set (a killed person is not placed, which is
 /// what keeps them gone after a save and a load: the flag is in the save).
 function pp_overworld_actor_new(_a) {
-    // BUG FIX 2026-12-12 (Nayil playtest): a recruited roster member is no longer hidden here. Percy joins the party on the
-    // spare route and used to vanish from the quay; a spared character stays visible and only a killed one is not placed
-    // (gone_flag, set by the kill outcome alone: percy_killed, morgan_killed).
+    // 2026-12-12 (Nayil laptop playtest): a roster member the party has recruited (Percy, percy_recruited, set by the
+    // quay_percy_spare scene) is no longer a person on the map: he walks with the party, so his overworld actor is not placed.
+    // The flag is in the save, so Continue keeps him gone. A spared person who is not recruited (Percy before the spare scene)
+    // stays; only the live refresh waits for a running scene to end (pp_overworld_actors_refresh), so the scene is not cut.
+    if (pp_party_actor_recruited(string(_a.id))) return undefined;
     if (variable_struct_exists(_a, "gone_flag") && string(_a.gone_flag) != ""
         && pp_ledger_flag(global.pp_ledger, string(_a.gone_flag))) return undefined;
     // R8: an actor may name a condition flag (the dealer, after Morgan). A leading ! inverts it, the same rule a
