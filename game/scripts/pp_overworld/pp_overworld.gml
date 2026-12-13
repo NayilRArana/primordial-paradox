@@ -71,6 +71,10 @@ function pp_overworld_new(_map_id, _spawn_name) {
         // marker that asked, so declining leaves the pedestrian standing.
         fight_ask: "",
         fight_ask_marker: "",
+        // PLAYTEST BATCH 2026-12-13 (round 2): an actor with fight_encounter (Mollie Dunn) talks first; when her box closes the
+        // same fight ask every other NPC gives opens for this encounter ("" when none is pending).
+        talk_ask: "",
+        talk_ask_name: "",
         // The open shop menu (pp_shop.gml), undefined while closed. Declared at birth because the step and draw read it.
         shop: undefined,
         // The pause menu (pp_pause_menu.gml); closed until the menu key opens it. Declared at birth because step and draw read it.
@@ -1284,6 +1288,13 @@ function pp_overworld_step(_world) {
                 }
             }
         }
+        // Talk, then the choice to fight or not, then the battle: when the actor's own box has just closed and the actor offers a
+        // fight, the shared fight_ask opens now (an answered ask clears talk_ask first, so it cannot loop).
+        if (pp_dialogue_closed(_world.dialogue) && _world.talk_ask != "" && _world.fight_ask == "") {
+            var _ta = _world.talk_ask;
+            _world.talk_ask = "";
+            pp_overworld_fight_ask(_world, _ta, "", _world.talk_ask_name);
+        }
         pp_overworld_clock_step(_world);
         return;
     }
@@ -1427,6 +1438,10 @@ function pp_overworld_step(_world) {
             }
             _world.dialogue = pp_flow_actor_talk(_talk, _world);
             if (is_undefined(_world.dialogue)) _world.dialogue = undefined;
+            else if (variable_struct_exists(_talk, "fight_encounter") && string(_talk.fight_encounter) != "") {
+                _world.talk_ask = string(_talk.fight_encounter);
+                _world.talk_ask_name = string(_talk.name);
+            }
             // Card t_11f6a125: one unconditional line whenever a confirm opens a conversation, naming the box, the
             // person and the tile they stand on. It is the same kind of proof line as the battle start line above:
             // a recording can be read as "the press reached a talk entity" from the game's own log, instead of from
@@ -2178,7 +2193,8 @@ function pp_overworld_draw_actors(_world, _ox, _oy) {
         var _frame = pp_world_sheet_frame(_sheet, _a.facing, false, 0);
         // The save star is not a walker: it pulses through its own four frames.
         if (_sheet == PP_SAVE_STAR_SHEET) _frame = pp_art_frame_at(_sheet, _world.steps);
-        if (_sheet == PP_PED_SHEET) _frame = (string(_a.kind) == "student") ? 9 : 7;
+        if (_sheet == PP_PED_SHEET) _frame = 7;
+        if (_sheet == PP_PED_SHEET && string(_a.kind) == "student") _frame = 9;
         var _dy = (_sheet == PP_PERCY_SHEET) ? PP_PERCY_DY : 0;
         if (pp_art_draw(_sheet, _frame, _sx, _sy + _dy, PP_UNTINTED, 1)) {
             pp_possession_draw(_a, _sx, _sy, _world.steps);
@@ -2249,6 +2265,11 @@ function pp_overworld_actor_new(_a) {
     }
     // Calm quay (2026-11-30): the navy of the storm is not placed once calm; the dealer is placed by his condition
     // flag (R8: morgan_resolved) and only while data\project.json substances_enabled is true.
+    // PLAYTEST BATCH 2026-12-13 (round 2): an actor that offers a fight is gone once the enemy it fights is killed.
+    if (variable_struct_exists(_a, "fight_encounter") && string(_a.fight_encounter) != "") {
+        var _fe = pp_flow_encounter_enemy(string(_a.fight_encounter));
+        if (_fe != "" && pp_ledger_flag(global.pp_ledger, _fe + "_killed")) return undefined;
+    }
     if (variable_struct_exists(_a, "calm_hide") && _a.calm_hide && pp_world_calm()) return undefined;
     if (variable_struct_exists(_a, "calm_only") && _a.calm_only && !pp_world_calm()) return undefined;
     if (string(_a.kind) == "dealer" && !pp_substances_enabled()) return undefined;
@@ -2260,6 +2281,7 @@ function pp_overworld_actor_new(_a) {
         scene: (variable_struct_exists(_a, "scene") ? string(_a.scene) : ""),
         done_flag: (variable_struct_exists(_a, "done_flag") ? string(_a.done_flag) : ""),
         gone_flag: (variable_struct_exists(_a, "gone_flag") ? string(_a.gone_flag) : ""),
+        fight_encounter: (variable_struct_exists(_a, "fight_encounter") ? string(_a.fight_encounter) : ""),
         facing: _a.facing,
         tx: _a.x,
         ty: _a.y,

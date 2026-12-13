@@ -3410,6 +3410,7 @@ function pp_battle_draw(_battle) {
         // panel away from the player mid sentence and no command can be picked underneath a text box.
         if (pp_talk_live_open_now(_battle)) pp_battle_draw_band_empty();
         else if (_battle.talk_stage != "") pp_talk_draw_options(_battle);
+        else if (_battle.phase == PPBattlePhase.resolve) pp_battle_draw_howto(_battle);
         else if (_battle.sub_stage != "") pp_battle_draw_sub(_battle);
         else pp_battle_draw_menu(_battle);
     }
@@ -3593,6 +3594,46 @@ function pp_battle_draw_gameover(_battle) {
 /// pressed while the player is typing.
 function pp_battle_draw_band_empty() {
     pp_battle_draw_band_frame();
+}
+
+/// PLAYTEST BATCH 2026-12-13 (round 2): while a weapon command runs, the command band says in plain words what to do, every
+/// time, not only the first. Up to four rows of 28 characters; the title row names the weapon's move.
+function pp_battle_howto_lines(_battle) {
+    if (!is_undefined(_battle.cdt)) {
+        var _c = _battle.cdt;
+        var _n = min(_c.beat + 1, PP_CDT_BEATS);
+        var _l = ["MASTER BOLT: CONDUCT", "PRESS Z AS EACH PULSE HITS", "THE GOLD NODE. PULSE " + string(_n) + " OF " + string(PP_CDT_BEATS)];
+        if (array_length(_c.grades) > 0) array_push(_l, "LAST: " + pp_cdt_grade_word(_c.grades[array_length(_c.grades) - 1]));
+        return _l;
+    }
+    if (!is_undefined(_battle.thr)) {
+        var _t = _battle.thr;
+        var _step = "HOLD Z TO DRAW BACK";
+        if (_t.st == "draw") _step = "LET GO IN THE GOLD WINDOW";
+        else if (_t.st == "stab") _step = pp_thr_twist_in_window(_t.rel) ? "PRESS Z NOW TO TWIST!" : "PRESS Z AT IMPACT TO TWIST";
+        else if (_t.st == "hold") _step = _t.twisted ? "TWISTED! CRITICAL HIT" : "THAT WAS A " + string_upper(_t.grade) + " THRUST";
+        return ["TRIDENT: THRUST", _step, "HOLD, LET GO, THEN TWIST"];
+    }
+    if (!is_undefined(_battle.ret)) {
+        var _r = _battle.ret;
+        return ["FLINTLOCK: RINGS", "PRESS Z WHEN THE RING HITS", "THE GOLD RING. SHOT " + string(min(_r.shot + 1, _r.shots)) + " OF " + string(_r.shots)];
+    }
+    return ["KNIFE: STRIKE", "PRESS Z WHEN THE MARK IS", "IN THE GOLD."];
+}
+
+function pp_cdt_grade_word(_grade) {
+    switch (_grade) {
+        case "perfect": return "PERFECT";
+        case "good": return "GOOD";
+        case "graze": return "GRAZE";
+    }
+    return "MISS";
+}
+
+function pp_battle_draw_howto(_battle) {
+    pp_battle_draw_band_frame();
+    var _lines = pp_battle_howto_lines(_battle);
+    for (var i = 0; i < array_length(_lines); i++) pp_font_draw(pp_text_fit(_lines[i], 28), 16, PP_MENU_TOP + 8 + i * 12, 1);
 }
 
 function pp_battle_draw_menu(_battle) {
@@ -4795,8 +4836,10 @@ function pp_conduit_draw(_battle) {
         }
         _marks += _m + " ";
     }
-    var _text = (_c.st == "hold") ? (pp_cdt_is_crit(_c.grades) ? "THE BOLT FALLS" : "ARCS") : "Z AS IT HITS THE GOLD";
-    pp_font_draw(pp_text_fit(_text, 16), _bx, _by + 11, 1);
+    var _text = (_c.st == "hold") ? (pp_cdt_is_crit(_c.grades) ? "THE BOLT FALLS" : "ARCS") : "Z ON THE GOLD";
+    // per pulse feedback: the word of the last grade shows in the window until the next pulse runs
+    if (_c.st != "hold" && _c.st != "run" && array_length(_c.grades) > 0) _text = pp_cdt_grade_word(_c.grades[array_length(_c.grades) - 1]) + "!";
+    pp_font_draw(pp_text_fit(_text, 15), _bx, _by + 11, 1);
     pp_font_draw(_marks, _bx + 124, _by + 11, 1);
 
     if (is_undefined(_slot)) return;
@@ -4831,6 +4874,9 @@ function pp_conduit_draw(_battle) {
 #macro PP_THR_WAIT_TIMEOUT 240
 #macro PP_THR_TRAVEL 12
 #macro PP_THR_TWIST_SPAN 3
+// PLAYTEST 2026-12-13 (round 2): the twist window opens PP_THR_TWIST_LEAD steps before the impact, because players press early, not late.
+// 7 steps (116 ms) was too tight to ever see the crit; 12 steps (200 ms) is generous and still earned.
+#macro PP_THR_TWIST_LEAD 8
 #macro PP_THR_HOLD 16
 #macro PP_THR_CRIT_MULT 1.5
 #macro PP_THR_FULL_DAMAGE 12
@@ -4865,7 +4911,7 @@ function pp_thr_base_damage(_charge) {
 
 /// True when a press _rel steps after the release lands inside the twist window around the impact step.
 function pp_thr_twist_in_window(_rel) {
-    return _rel >= PP_THR_TRAVEL - PP_THR_TWIST_SPAN && _rel <= PP_THR_TRAVEL + PP_THR_TWIST_SPAN;
+    return _rel >= PP_THR_TRAVEL - PP_THR_TWIST_LEAD && _rel <= PP_THR_TRAVEL + PP_THR_TWIST_SPAN;
 }
 
 /// The hit before the actor's multiplier: a twisted full thrust is the crit (PP_THR_CRIT_MULT times 12, which is 18),
@@ -4986,9 +5032,9 @@ function pp_thrust_draw(_battle) {
     if (_t.st == "draw" || _t.st == "stab" || _t.st == "hold") {
         pp_battle_ret_rect("white", _bx + floor(_bw * _t.charge / 100) - 1, _by - 3, 3, 13);
     }
-    var _text = "HOLD Z";
+    var _text = "HOLD Z TO DRAW BACK";
     if (_t.st == "draw") _text = "LET GO IN THE GOLD";
-    if (_t.st == "stab") _text = "Z AT THE IMPACT TO TWIST";
+    if (_t.st == "stab") _text = pp_thr_twist_in_window(_t.rel) ? "Z NOW FOR THE TWIST!" : "Z AT THE IMPACT TO TWIST";
     if (_t.st == "hold") _text = _t.twisted ? "TWIST" : string_upper(_t.grade);
     pp_font_draw(pp_text_fit(_text, pp_font_cols(PP_FRAME_W - 8 - _bx)), _bx, _by + 11, 1);
 

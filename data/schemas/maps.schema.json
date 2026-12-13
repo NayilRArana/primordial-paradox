@@ -150,6 +150,7 @@
         "calm_only": { "type": "boolean", "description": "True: the actor is placed only once all_encounters_killed is set (the dealer)." },
         "condition": { "type": "string", "minLength": 1, "description": "A ledger flag that must be set, or with a leading ! must not be set, before the actor is placed. The dealer uses morgan_resolved so he is findable after Morgan in a normal run." },
         "shop": { "type": "string", "minLength": 1, "description": "A shop id in data/shop.json this actor opens on confirm (location may be empty)." },
+        "fight_encounter": { "type": "string", "minLength": 1, "description": "An encounter id (2026-12-13): after this actor's dialogue closes the fight ask (YES or NO) opens for it, the same ask every pedestrian gives; the actor is gone once that fight's enemy is killed." },
         "calm_hide": { "type": "boolean", "description": "True: the actor is not placed once the all_encounters_killed flag is set (the navy of the storm, 2026-11-30)." },
         "gone_flag": { "type": "string", "minLength": 1, "description": "While this flag is set the actor is not placed on the map (killed)." }
       }

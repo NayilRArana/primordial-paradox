@@ -230,6 +230,8 @@ function pp_dialogue_apply_flags(_names) {
     }
 }
 
+#macro PP_CHOICE_ARM_STEPS 12
+
 /// Open a dialogue by id: {id, speaker, pages, sets, choices, cursor, reveal, closed}. The reveal is the one in
 /// pp_text; this module holds no cursor of its own for the typing, only the choice cursor.
 function pp_dialogue_open(_dialogue_id) {
@@ -260,6 +262,7 @@ function pp_dialogue_open(_dialogue_id) {
         choices: pp_dialogue_choice_list(_row),
         cursor: 0,
         reveal: pp_text_reveal_begin(_units, _row.speaker, false),
+        choice_wait: -1,
         closed: false
     };
 }
@@ -301,6 +304,7 @@ function pp_dialogue_pick(_d, _index) {
             _d.sets = _next.sets;
             _d.choices = _next.choices;
             _d.cursor = 0;
+            _d.choice_wait = -1;
             _d.reveal = _next.reveal;
             _d.closed = false;
             return false;
@@ -317,9 +321,18 @@ function pp_dialogue_pick(_d, _index) {
 /// (D2.4). A pick that loads another entry continues in the same box, so the caller's handle stays good.
 function pp_dialogue_step(_d) {
     if (is_undefined(_d) || _d.closed) return;
-    pp_text_reveal_step(_d.reveal, pp_action("confirm"));
-    if (!pp_dialogue_on_choice_page(_d)) return;
-    if (_d.reveal.revealed < pp_text_unit_length(_d.reveal)) return;
+    // PLAYTEST BATCH 2026-12-13 (round 2): the press that turns a page never also fast forwards the new page.
+    pp_text_reveal_step(_d.reveal, pp_action("confirm") && !pp_pressed("confirm"));
+    if (!pp_dialogue_on_choice_page(_d)) { _d.choice_wait = -1; return; }
+    if (_d.reveal.revealed < pp_text_unit_length(_d.reveal)) { _d.choice_wait = -1; return; }
+    // The choice is armed only PP_CHOICE_ARM_STEPS after the page is fully shown, so the confirm that skipped the typing, or
+    // turned onto this page, can never also pick the first answer on the same press (it used to: the box vanished and the
+    // fight started or not before the player had read the question). The choice never times out.
+    if (variable_struct_exists(_d, "choice_wait") && _d.choice_wait != 0) {
+        if (_d.choice_wait < 0) _d.choice_wait = PP_CHOICE_ARM_STEPS;
+        else _d.choice_wait -= 1;
+        return;
+    }
     if (pp_pressed("up")) pp_dialogue_move_cursor(_d, -1);
     if (pp_pressed("down")) pp_dialogue_move_cursor(_d, 1);
     if (pp_pressed("confirm")) pp_dialogue_pick(_d, _d.cursor);

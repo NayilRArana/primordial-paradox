@@ -17,6 +17,7 @@ def macro(name):
 
 FULL, LO, HI = macro("PP_THR_FULL_STEPS"), macro("PP_THR_WIN_LO"), macro("PP_THR_WIN_HI")
 TRAVEL, SPAN, TIMEOUT = int(macro("PP_THR_TRAVEL")), int(macro("PP_THR_TWIST_SPAN")), int(macro("PP_THR_WAIT_TIMEOUT"))
+LEAD = int(macro("PP_THR_TWIST_LEAD"))
 CRIT_MULT, FULL_DMG = macro("PP_THR_CRIT_MULT"), int(macro("PP_THR_FULL_DAMAGE"))
 
 
@@ -42,7 +43,7 @@ def base(c):
 
 
 def twist_ok(rel):
-    return TRAVEL - SPAN <= rel <= TRAVEL + SPAN
+    return TRAVEL - LEAD <= rel <= TRAVEL + SPAN
 
 
 def hit(c, twisted):
@@ -82,8 +83,8 @@ def test_twist_crit_only_on_a_full_thrust():
 
 
 def test_twist_window_centres_on_impact():
-    assert [r for r in range(0, 30) if twist_ok(r)] == list(range(TRAVEL - SPAN, TRAVEL + SPAN + 1))
-    assert not twist_ok(TRAVEL - SPAN - 1) and not twist_ok(TRAVEL + SPAN + 1)
+    assert [r for r in range(0, 30) if twist_ok(r)] == list(range(TRAVEL - LEAD, TRAVEL + SPAN + 1))
+    assert not twist_ok(TRAVEL - LEAD - 1) and not twist_ok(TRAVEL + SPAN + 1)
 
 
 # ---------------------------------------------------------------- the state machine cannot soft lock
@@ -134,7 +135,7 @@ def test_perfect_run_twists_for_the_crit():
 
 def test_every_release_and_twist_timing_terminates():
     for hold_for in range(1, 90, 3):
-        for tw in (None, 0, TRAVEL - SPAN, TRAVEL, TRAVEL + SPAN, 40):
+        for tw in (None, 0, TRAVEL - LEAD, TRAVEL, TRAVEL + SPAN, 40):
             run(press_at=0, hold_for=hold_for, twist_rel=tw)
 
 
