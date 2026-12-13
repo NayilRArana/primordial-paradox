@@ -7,12 +7,12 @@
       "name": "Static Jab",
       "wielder": "zander",
       "cost": 1,
-      "power": 8,
+      "power": 10,
       "effect": "attack",
       "element": "storm",
       "anim": "spark_small",
       "sfx": "zap",
-      "note": "CORRUPT 2026-11-30: Zander's base lightning power (his god is Zeus). Small and deadpan; Sky Splitter outranks it once unlocked (the strongest unlocked power of a wielder is used)."
+      "note": "CORRUPT 2026-11-30: Zander's base lightning power (his god is Zeus). Small and deadpan (playtest 2026-12-12: 8 to 10, +25 percent); Sky Splitter outranks it once unlocked (the strongest unlocked power of a wielder is used)."
     },
     {
       "id": "tide_step",

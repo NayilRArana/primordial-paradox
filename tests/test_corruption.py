@@ -73,7 +73,7 @@ def test_gml_applies_scaling_to_every_player_damage_path():
 def test_zander_has_his_own_lightning_and_tide_step_is_percys():
     jab = POWERS["static_jab"]
     assert jab["wielder"] == "zander" and jab["element"] == "storm" and jab["cost"] == 1
-    assert 8 <= jab["power"] <= 9 and jab["power"] < POWERS["sky_splitter"]["power"]
+    assert jab["power"] == 10 and jab["power"] < POWERS["sky_splitter"]["power"]
     assert POWERS["tide_step"]["wielder"] == "percy"
     party = load("data", "characters", "party.json")
     hero = [c for c in party["characters"] if c["id"] == "hero"][0]

@@ -1558,14 +1558,31 @@ function pp_battle_begin_action(_battle) {
     return _battle;
 }
 
-/// The timing bar: 0 to 100 then back, 100/60 per step. Confirm anywhere; power is best at the middle.
+/// Trident card 2026-12-12: the bar's own cadence per weapon. A weapon row may carry sweep_steps (steps for one pass
+/// of the bar; the knife has none and uses PP_FIGHT_SWEEP_STEPS, 60) and crit_power (the power that counts as a CRIT;
+/// none means PP_CRIT_POWER, 94). The trident sweeps in 90 steps and crits only at 97 or more, for a bigger hit.
+function pp_battle_bar_sweep_steps(_battle) {
+    var _w = pp_battle_weapon_row(_battle);
+    if (!is_undefined(_w) && variable_struct_exists(_w, "sweep_steps")) return max(20, round(_w.sweep_steps));
+    return PP_FIGHT_SWEEP_STEPS;
+}
+
+/// The power at or above which the held weapon's bar hit is a CRIT (the weapon's crit_power, else PP_CRIT_POWER).
+function pp_battle_bar_crit_power(_battle) {
+    var _w = pp_battle_weapon_row(_battle);
+    if (!is_undefined(_w) && variable_struct_exists(_w, "crit_power")) return clamp(round(_w.crit_power), 50, 100);
+    return PP_CRIT_POWER;
+}
+
+/// The timing bar: 0 to 100 then back, 100/sweep per step. Confirm anywhere; power is best at the middle.
 function pp_battle_step_resolve(_battle) {
     if (!is_undefined(_battle.ret)) {
         pp_battle_step_reticle(_battle);
         return;
     }
+    var _sweep = pp_battle_bar_sweep_steps(_battle);
     _battle.bar_steps += 1;
-    _battle.bar_pos += _battle.bar_dir * (100 / PP_FIGHT_SWEEP_STEPS);
+    _battle.bar_pos += _battle.bar_dir * (100 / _sweep);
     if (_battle.bar_pos >= 100) {
         _battle.bar_pos = 100;
         _battle.bar_dir = -1;
@@ -1574,11 +1591,16 @@ function pp_battle_step_resolve(_battle) {
         _battle.bar_dir = 1;
     }
 
-    if (pp_pressed("confirm") || _battle.bar_steps >= PP_FIGHT_SWEEP_STEPS * 2) {
+    if (pp_pressed("confirm") || _battle.bar_steps >= _sweep * 2) {
         _battle.power = round(100 - abs(_battle.bar_pos - 50) * 2);
         var _damage = pp_battle_fight_damage(_battle, _battle.power);
         pp_battle_strike_begin(_battle);
-        _battle.crit_pending = (_battle.power >= PP_CRIT_POWER);
+        _battle.crit_pending = (_battle.power >= pp_battle_bar_crit_power(_battle));
+        // A weapon with its own crit_damage (the trident: 18) hits for that on a crit; the knife has none and keeps the bar's number.
+        var _bw = pp_battle_weapon_row(_battle);
+        if (_battle.crit_pending && !is_undefined(_bw) && variable_struct_exists(_bw, "crit_damage")) {
+            _damage = pp_corrupt_damage(max(1, round(_bw.crit_damage * _battle.actor.power_multiplier)), "weapon");
+        }
         pp_audio_play("knife_slash");   // FX2 2026-11-30: the timing bar swing is the blade
         pp_battle_hurt_enemy(_battle, _damage);
         pp_battle_say(_battle, pp_battle_fight_lines(_battle, _damage), "enemy_turn");
@@ -4548,7 +4570,9 @@ function pp_battle_draw_timing_b(_battle, _lb) {
     var _t = _lb.timing;
     pp_battle_window_b(_t.x, _t.y, _t.w, _t.h);
     pp_battle_bar_b(_t.bar_x, _t.bar_y, _t.bar_w, _t.bar_h, 0, "hp", "hp_hi");
-    pp_battle_swatch("gold", _t.bar_x + _t.bar_w div 2 - 3, _t.bar_y + 1, 6, _t.bar_h - 2);
+    // The gold sweet spot is as wide as the weapon's crit band in pixels: 6 for the knife (94 and up), 3 for the trident (97 and up).
+    var _gw = clamp(100 - pp_battle_bar_crit_power(_battle), 2, 12);
+    pp_battle_swatch("gold", _t.bar_x + _t.bar_w div 2 - _gw div 2, _t.bar_y + 1, _gw, _t.bar_h - 2);
     pp_battle_swatch("white", _t.bar_x + floor(1.6 * _battle.bar_pos) - 1, _t.bar_y - 3, 3, _t.bar_h + 6);
     pp_font_draw("Z", _t.bar_x, _t.bar_y + 11, 1);
 }

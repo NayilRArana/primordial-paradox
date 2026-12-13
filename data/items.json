@@ -78,7 +78,7 @@
         2,
         3
       ],
-      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ.",
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT. Playtest 2026-12-12: its own cadence. The bar sweeps in 90 steps (knife 60; slower, a longer wind-up), the gold crit band is 3 wide (power 97 or more; knife 6 wide, 94 or more) so a crit is rarer, and a crit hits for 18 (knife: no bonus, its crit is the 12 the bar already gives; flintlock crit 9 per ring).",
       "equip_flag": "equip_master_bolt",
       "description_by_tier": [
         "The lightning bolt that ends arguments.",
@@ -138,7 +138,7 @@
         2,
         3
       ],
-      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT. Playtest 2026-12-12: its own cadence. The bar sweeps in 90 steps (knife 60; slower, a longer wind-up), the gold crit band is 3 wide (power 97 or more; knife 6 wide, 94 or more) so a crit is rarer, and a crit hits for 18 (knife: no bonus, its crit is the 12 the bar already gives; flintlock crit 9 per ring)."
     },
     {
       "id": "bident",
@@ -159,12 +159,12 @@
         2,
         3
       ],
-      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ."
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT. Playtest 2026-12-12: its own cadence. The bar sweeps in 90 steps (knife 60; slower, a longer wind-up), the gold crit band is 3 wide (power 97 or more; knife 6 wide, 94 or more) so a crit is rarer, and a crit hits for 18 (knife: no bonus, its crit is the 12 the bar already gives; flintlock crit 9 per ring)."
     },
     {
       "id": "trident",
       "kind": "weapon",
-      "equip_blurb": "Timing bar",
+      "equip_blurb": "Slow bar, big crit",
       "name": "Trident",
       "wielder": "percy",
       "description": "The sea's own fork.",
@@ -172,6 +172,10 @@
       "damage_line": "* It lands for {damage}. Spray everywhere.",
       "damage_min": 2,
       "damage_max": 12,
+      "sweep_steps": 90,
+      "crit_power": 97,
+      "crit_damage": 18,
+      "crit_line": "* The prongs find the gap. CRIT!",
       "hits": 1,
       "hit_chance": 100,
       "sprite": "spr_pp_trident",
@@ -181,7 +185,7 @@
         2,
         3
       ],
-      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT; only the picture and the words differ.",
+      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT. Playtest 2026-12-12: its own cadence. The bar sweeps in 90 steps (knife 60; slower, a longer wind-up), the gold crit band is 3 wide (power 97 or more; knife 6 wide, 94 or more) so a crit is rarer, and a crit hits for 18 (knife: no bonus, its crit is the 12 the bar already gives; flintlock crit 9 per ring).",
       "pass_on_death_to": "zander",
       "pass_flag": "percy_dead",
       "unique": true

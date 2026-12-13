@@ -19,6 +19,7 @@ function pp_pause_menu_new() {
         mode: 0,
         eq_member: 0,
         eq_cursor: 0
+        // Objectives card: mode 2 is the OBJECTIVES view (RIGHT opens it, cancel or LEFT steps back). Nothing else is stored.
     };
 }
 
@@ -241,10 +242,140 @@ function pp_pause_menu_equip_draw(_menu) {
     pp_font_draw("Z EQUIP  LEFT/RIGHT WHO  ESC BACK", 16, 196, 1);
 }
 
+// OBJECTIVES card 2026-12-12 (Nayil's playtest). Three entries, every one derived on read from flags and counters the
+// save already carries, so an old save reads correctly and no save field was added.
+//   MAIN QUEST: "Calm the storm: defeat Morgan and Percy." Each target is KILLED, SPARED, DONE (resolved, how not
+//   recorded) or NOT YET. A SPARE COUNTS AS DEFEATING: the story's own wording is that a spared Morgan or Percy is
+//   released from the storm (pp_overworld, Card FLOW) and Percy then joins the party (README, quay_percy_spare), so the
+//   storm is calmed either way. The main quest is done when both targets are out of NOT YET.
+//   SIDE QUEST, Master Bolt: "Kill all storm enemies for the Master Bolt." N of M is the count of kill_<id> flags over
+//   the counted encounters (the same set pp_all_encounters_killed reads). Done when the Master Bolt is owned
+//   (own_master_bolt) or all_encounters_killed is latched. Any spare ever made loses it for good (pp_calm_first_missing
+//   returns "spared"), so that reads MISSED, and it stays listed.
+//   SIDE QUEST, town: appears once Percy is out of the story (percy_resolved, percy_killed or percy_spared, the gate
+//   pp_world_percy_gone reads for pedestrians and police). The game tracks neither NPCs talked to nor shops visited,
+//   so it has no counter and no done state: it stays OPEN.
+// The font sheet has no plus, greater than or percent sign: the texts below use only glyphs it has.
+#macro PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."
+#macro PP_OBJ_BOLT_TEXT "Kill all storm enemies for the Master Bolt."
+#macro PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."
+
+/// How one target stands: "killed", "spared", "done" (resolved, the route not recorded) or "open".
+function pp_objectives_target_state(_ledger, _killed_flags, _spared_flags, _resolved_flag) {
+    for (var i = 0; i < array_length(_killed_flags); i++) if (pp_ledger_flag(_ledger, _killed_flags[i])) return "killed";
+    for (var j = 0; j < array_length(_spared_flags); j++) if (pp_ledger_flag(_ledger, _spared_flags[j])) return "spared";
+    if (pp_ledger_flag(_ledger, _resolved_flag)) return "done";
+    return "open";
+}
+
+/// The Percy gate: the same three flags pp_world_percy_gone reads, on the ledger the menu holds.
+function pp_objectives_percy_gone(_ledger) {
+    return pp_ledger_flag(_ledger, "percy_resolved") || pp_ledger_flag(_ledger, "percy_killed") || pp_ledger_flag(_ledger, "percy_spared");
+}
+
+/// { have, total }: counted storm encounters with their kill flag, out of every counted encounter in the data.
+function pp_objectives_kill_count(_ledger) {
+    var _have = 0;
+    var _total = 0;
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "encounters")) {
+        var _list = global.pp_data.encounters.encounters;
+        for (var i = 0; i < array_length(_list); i++) {
+            if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+            _total += 1;
+            if (pp_ledger_flag(_ledger, pp_encounter_kill_flag(_list[i].id))) _have += 1;
+        }
+    }
+    return { have: _have, total: _total };
+}
+
+/// The objectives as rows { id, kind, text, state ("open", "done", "missed"), targets [{label, state}], progress, hint }.
+/// The town side quest is left out until Percy is gone.
+function pp_objectives_list(_ledger) {
+    var _out = [];
+    var _morgan = pp_objectives_target_state(_ledger, ["morgan_killed", "kill_morgan_gate"], ["morgan_spared"], "morgan_resolved");
+    var _percy = pp_objectives_target_state(_ledger, ["percy_killed", "percy_dead", "kill_percy"], ["percy_spared", "percy_recruited"], "percy_resolved");
+    array_push(_out, {
+        id: "main", kind: "MAIN QUEST", text: PP_OBJ_MAIN_TEXT,
+        state: (_morgan != "open" && _percy != "open") ? "done" : "open",
+        targets: [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
+        progress: "", hint: "Hint: gate, then the bridge."
+    });
+    var _k = pp_objectives_kill_count(_ledger);
+    var _bolt_done = pp_ledger_flag(_ledger, "own_master_bolt") || pp_ledger_flag(_ledger, "all_encounters_killed");
+    var _spares = _ledger.counters.bosses_spared + _ledger.counters.regulars_spared;
+    var _bolt_state = _bolt_done ? "done" : ((_spares > 0) ? "missed" : "open");
+    var _have = _bolt_done ? _k.total : _k.have;
+    array_push(_out, {
+        id: "bolt", kind: "SIDE QUEST", text: PP_OBJ_BOLT_TEXT, state: _bolt_state, targets: [],
+        progress: "KILLED " + string(_have) + " of " + string(_k.total),
+        hint: (_bolt_state == "missed") ? "Hint: a spare ended this." : "Hint: no spares allowed."
+    });
+    if (pp_objectives_percy_gone(_ledger)) {
+        array_push(_out, {
+            id: "town", kind: "SIDE QUEST", text: PP_OBJ_TOWN_TEXT, state: "open", targets: [],
+            progress: "", hint: "Hint: the quay has a shop."
+        });
+    }
+    return _out;
+}
+
+/// The word printed for a state.
+function pp_objectives_state_word(_state) {
+    switch (_state) {
+        case "killed": return "KILLED";
+        case "spared": return "SPARED";
+        case "done": return "DONE";
+        case "missed": return "MISSED";
+    }
+    return "NOT YET";
+}
+
+/// One step of the OBJECTIVES view: cancel, the menu key or LEFT goes back to the list.
+function pp_pause_menu_objectives_step(_menu) {
+    if (pp_pressed("cancel") || pp_pressed("menu") || pp_pressed("left")) _menu.mode = 0;
+    return true;
+}
+
+/// Draw the OBJECTIVES view inside the pause frame: 28 columns, 8 px rows, no overlaps. Rows run down the frame as
+/// MAIN QUEST (y 32 to 80), the Master Bolt side quest (y 96 to 128) and the town side quest (y 144 to 176).
+function pp_pause_menu_objectives_draw(_menu) {
+    pp_font_draw("OBJECTIVES", 16, 16, 1);
+    var _rows = pp_objectives_list(_menu.ledger);
+    var _tops = [32, 96, 144];
+    for (var i = 0; i < array_length(_rows); i++) {
+        var _o = _rows[i];
+        var _y = _tops[i];
+        var _sw = pp_objectives_state_word(_o.state);
+        if (_o.id == "main") _sw = (_o.state == "done") ? "DONE" : "OPEN";
+        else if (_o.id == "town") _sw = "OPEN";
+        else if (_o.state == "open") _sw = "OPEN";
+        pp_font_draw(pp_text_fit(_o.kind, 14), 16, _y, 1);
+        pp_font_draw(pp_text_fit(_sw, 8), 240 - string_length(_sw) * 8, _y, 1);
+        var _lines = pp_font_wrap(_o.text, PP_EQUIP_COLS);
+        _y += 8;
+        for (var k = 0; k < min(3, array_length(_lines)); k++) { pp_font_draw(_lines[k], 16, _y, 1); _y += 8; }
+        for (var t = 0; t < array_length(_o.targets); t++) {
+            var _tw = pp_objectives_state_word(_o.targets[t].state);
+            pp_font_draw(pp_text_fit((_o.targets[t].state == "open" ? "[ ] " : "[X] ") + _o.targets[t].label, 14), 24, _y, 1);
+            pp_font_draw(pp_text_fit(_tw, 8), 240 - string_length(_tw) * 8, _y, 1);
+            _y += 8;
+        }
+        if (_o.progress != "") { pp_font_draw(pp_text_fit(_o.progress, PP_EQUIP_COLS), 16, _y, 1); _y += 8; }
+        if (_o.hint != "" && _o.state != "done") pp_font_draw(pp_text_fit(_o.hint, PP_EQUIP_COLS), 16, _y, 1);
+    }
+    pp_font_draw("LEFT or ESC back", 16, 192, 1);
+}
+
 /// One step of the open menu. Returns true while it owns the screen, false once it has closed itself.
 function pp_pause_menu_step(_menu) {
     if (!_menu.is_open) return false;
     if (_menu.mode == 1) return pp_pause_menu_equip_step(_menu);
+    if (_menu.mode == 2) return pp_pause_menu_objectives_step(_menu);
+    if (pp_pressed("right")) {
+        _menu.mode = 2;
+        pp_audio_play("menu_select");
+        return true;
+    }
     if (pp_pressed("confirm") && array_length(pp_pause_menu_equip_members()) > 0) {
         _menu.mode = 1;
         _menu.eq_cursor = 0;
@@ -281,6 +412,11 @@ function pp_pause_menu_draw(_menu) {
         draw_set_halign(fa_left);
         return;
     }
+    if (_menu.mode == 2) {
+        pp_pause_menu_objectives_draw(_menu);
+        draw_set_halign(fa_left);
+        return;
+    }
     var _hp = variable_struct_exists(_ledger, "hp") ? clamp(_ledger.hp, 0, _party.max_hp) : _party.max_hp;
     var _will = variable_struct_exists(_ledger, "will") ? _ledger.will : _party.will_max;
 
@@ -311,6 +447,7 @@ function pp_pause_menu_draw(_menu) {
 
     // CALM FIX 2026-11-30: hold K for the calm unlock progress ("KILLS 7/8"); a debug aid, nothing is drawn otherwise.
     if (keyboard_check(ord("K"))) pp_font_draw(pp_pause_equip_fit(pp_calm_progress_text(), PP_EQUIP_COLS), 16, 184, 1);
-    pp_font_draw("Z EQUIP  ESC to close", 16, 200, 1);
+    pp_font_draw("ESC to close", 16, 192, 1);
+    pp_font_draw("Z EQUIP  RIGHT OBJECTIVES", 16, 200, 1);
     draw_set_halign(fa_left);
 }
