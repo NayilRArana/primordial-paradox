@@ -53,7 +53,7 @@ def migrate(flags, spares):       # pp_storm_migrate_legacy
 
 
 def test_tier_tag_is_one_field_on_the_five_quay_monsters():
-    assert MON == ["quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave"]
+    assert MON == ["quay_gull", "quay_rats", "quay_knot", "quay_wave"]
     assert not [e["id"] for e in ENC if "tier" in e and e["id"] not in MON]
     for i in ("morgan_gate", "percy"):
         assert next(e for e in ENC if e["id"] == i).get("tier", "human") == "human"
@@ -85,7 +85,7 @@ def test_old_save_with_a_spared_monster_is_counted_gone_and_never_stuck():
     f = {"kill_" + i: True for i in MON[:3]}
     f["percy_killed"] = True
     assert not calm(f)
-    assert migrate(f, spares=2) == 2 and calm(f)
+    assert migrate(f, spares=2) == 1 and calm(f)
     assert migrate(f, spares=9) == 0
     g = {"kill_quay_gull": True, "percy_spared": True}
     assert migrate(g, spares=1) == 0 and migrate({**g, "storm_dealt_migrated": False}, spares=2) == 1   # Percy accounts for one spare; only the rest is credited

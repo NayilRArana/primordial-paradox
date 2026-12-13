@@ -732,15 +732,6 @@
           "marker_kind": "wild"
         },
         {
-          "x": 25,
-          "y": 30,
-          "kind": "marker",
-          "id": "quay_officer",
-          "once": true,
-          "condition": "",
-          "marker_kind": "wild"
-        },
-        {
           "x": 27,
           "y": 31,
           "kind": "marker",

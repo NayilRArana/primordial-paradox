@@ -230,7 +230,7 @@ def test_reference_credit_story_kills_pairs():
 def test_real_counted_set_matches_declared_scope(encounters, counted):
     ids = [row["id"] for row in counted]
     # the six quay fights are the core of the unlock; new counted rows may be added, none of these may drop out
-    assert {"morgan_gate", "quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave"} <= set(ids)
+    assert {"morgan_gate", "quay_gull", "quay_rats", "quay_knot", "quay_wave"} <= set(ids)
     for row in counted:
         assert not row.get("forced_defeat")
         assert not row.get("unlock_exempt")

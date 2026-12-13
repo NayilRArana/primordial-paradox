@@ -322,40 +322,6 @@
       }
     },
     {
-      "id": "quay_officer", "tier": "monster",
-      "background": "quay_town",
-      "name": "Petty Officer",
-      "enemies": [
-        "petty_officer"
-      ],
-      "seed": 202611005,
-      "music": "PP-04",
-      "intro_dialogue": "battle_intro_petty_officer",
-      "win_dialogue_kill": "petty_officer_win_kill",
-      "lose_dialogue": "battle_lose",
-      "trust_per_talk": 1,
-      "flags_on_kill": [],
-      "flags_on_spare": [],
-      "talk": {
-        "card": "petty_officer",
-        "card_home": "data/talk_cards.json, id petty_officer",
-        "options_dialogue": "talk_petty_officer",
-        "option_count": 3,
-        "mercy_per_option": 20,
-        "mercy_to_spare": 60,
-        "talks_to_spare": 3,
-        "fallback_line": "Noted. Not approved.",
-        "fallback_delta": 0,
-        "fallback_mood": "guarded",
-        "fallback_pool": [
-          "Noted. Not approved.",
-          "Your handwriting, though.",
-          "Speak up. I am writing."
-        ],
-        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
-      }
-    },
-    {
       "id": "quay_wave", "tier": "monster",
       "background": "quay_town",
       "name": "Rogue Wave",

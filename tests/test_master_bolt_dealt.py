@@ -59,7 +59,7 @@ def migrate(flags, spares):
 
 
 def test_six_counted():
-    assert len(COUNTED) == 6
+    assert len(COUNTED) == 5
 
 
 def test_all_spared_grants():
@@ -70,7 +70,7 @@ def test_all_spared_grants():
 def test_mixed_grants():
     f = {"kill_" + c: True for c in COUNTED[:3]}
     f.update({"dealt_" + c: True for c in COUNTED[3:]})
-    assert dealt_count(f) == (6, 6) and latch(f)
+    assert dealt_count(f) == (5, 5) and latch(f)
 
 
 def test_morgan_story_flags_count():
@@ -81,8 +81,8 @@ def test_morgan_story_flags_count():
 
 
 def test_five_of_six_does_not_grant():
-    f = {"dealt_" + c: True for c in COUNTED[:5]}
-    assert dealt_count(f) == (5, 6) and not latch(f) and "own_master_bolt" not in f
+    f = {"dealt_" + c: True for c in COUNTED[:4]}
+    assert dealt_count(f) == (4, 5) and not latch(f) and "own_master_bolt" not in f
 
 
 def test_idempotent_on_reload():
@@ -95,7 +95,7 @@ def test_idempotent_on_reload():
 def test_old_save_all_dealt_gets_bolt_on_load():
     # an older save: three kills, Morgan spared (story flag), two more spares known only by the counter
     f = {"kill_quay_gull": True, "kill_quay_rats": True, "kill_quay_knot": True, "morgan_spared": True}
-    assert migrate(f, spares=3) == 2      # Morgan accounts for one of three; two are credited to the undealt
+    assert migrate(f, spares=3) == 1      # Morgan accounts for one of three; two are credited to the undealt
     assert latch(f) and f["own_master_bolt"]
     assert migrate(f, spares=9) == 0      # runs once only
 

@@ -109,7 +109,7 @@ def ids(o):
 
 
 def test_counted_set_is_the_six_storm_fights():
-    assert COUNTED == ["morgan_gate", "quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave"]
+    assert COUNTED == ["morgan_gate", "quay_gull", "quay_rats", "quay_knot", "quay_wave"]
     assert all(("kill_" + c) in FLAGS for c in COUNTED)
 
 
@@ -117,7 +117,7 @@ def test_fresh_game():
     o = objectives({})
     assert ids(o) == ["main", "bolt"]
     assert o[0] == {"id": "main", "state": "open", "targets": ["open", "open"]}
-    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("open", 0, 6)
+    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("open", 0, 5)
 
 
 def test_after_morgan_killed_and_spared():
@@ -130,7 +130,7 @@ def test_after_morgan_killed_and_spared():
 def test_after_percy_spared_sparing_counts_and_town_appears():
     f = {"morgan_resolved": True, "morgan_killed": True, "percy_spared": True, "percy_resolved": True, "percy_recruited": True}
     o = objectives(f, spares=1)
-    assert o[0]["state"] == "open" and o[0]["targets"] == [] and (o[0]["have"], o[0]["total"]) == (0, 5)   # post Percy: monsters
+    assert o[0]["state"] == "open" and o[0]["targets"] == [] and (o[0]["have"], o[0]["total"]) == (0, 4)   # post Percy: monsters
     assert ids(o) == ["main", "bolt", "town"] and o[1]["state"] == "open"
 
 
@@ -138,13 +138,13 @@ def test_after_percy_killed_with_and_without_all_storm_enemies():
     f = {"morgan_resolved": True, "morgan_killed": True, "percy_killed": True, "percy_dead": True, "percy_resolved": True}
     f.update({"kill_" + c: True for c in COUNTED[:4]})
     o = objectives(f)
-    assert o[0]["state"] == "open" and (o[0]["have"], o[0]["total"]) == (3, 5) and ids(o) == ["main", "bolt", "town"]
+    assert o[0]["state"] == "open" and (o[0]["have"], o[0]["total"]) == (3, 4) and ids(o) == ["main", "bolt", "town"]
     assert (o[1]["state"], o[1]["have"]) == ("open", 4)       # still listed after Percy while enemies remain
     f.update({"kill_" + c: True for c in COUNTED})
     f["all_encounters_killed"] = True
     f["own_master_bolt"] = True      # the latch grants it the moment the sixth is dealt with
     o = objectives(f)
-    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("done", 6, 6) and o[0]["state"] == "done"
+    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("done", 5, 5) and o[0]["state"] == "done"
 
 
 def test_master_bolt_owned_is_done():
@@ -203,7 +203,7 @@ def test_layout_fits_the_frame_and_font():
     lits = [s for s in lits if "_" not in s and s not in ("killed", "spared", "done", "open", "main", "bolt", "town")]
     for s in lits + ["ESC to close", "Z EQUIP  RIGHT OBJECTIVES", "LEFT or ESC back", "MONSTERS: SEE MAIN QUEST", "[X] PERCY"]:
         assert all(c in GLYPHS for c in s), s
-    for s in re.findall(r'"(Hint: [^"]+)"', PAUSE) + ["ESC to close", "Z EQUIP  RIGHT OBJECTIVES", "LEFT or ESC back"]:
+    for s in re.findall(r'"(NEXT: [^"]+)"', PAUSE) + ["ESC to close", "Z EQUIP  RIGHT OBJECTIVES", "LEFT or ESC back"]:
         assert len(s) <= 28, s
 
 

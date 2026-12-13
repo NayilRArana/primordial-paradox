@@ -897,7 +897,6 @@ function pp_overworld_marker_sprite(_encounter_id) {
         case "quay_gull": _name = "spr_pp_bul_gull"; break;
         case "quay_rats": _name = "spr_pp_bul_rat"; break;
         case "quay_knot": _name = "spr_pp_bul_knot"; break;
-        case "quay_officer": _name = "spr_pp_bul_stamp"; break;
         case "quay_wave": _name = "spr_pp_bul_wave"; break;
         case "office_slime": _name = "spr_pp_bul_slime"; break;
     }

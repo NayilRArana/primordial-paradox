@@ -294,14 +294,14 @@ function pp_objectives_list(_ledger) {
             id: "main", kind: "MAIN QUEST", text: PP_OBJ_MONSTER_TEXT,
             state: (_m.total > 0 && _m.have >= _m.total) ? "done" : "open",
             targets: [], progress: "KILLED " + string(_m.have) + " of " + string(_m.total),
-            hint: "Hint: they are on the quay."
+            hint: "NEXT: clear the quay."
         });
     } else {
         array_push(_out, {
             id: "main", kind: "MAIN QUEST", text: PP_OBJ_MAIN_TEXT,
             state: (_morgan != "open" && _percy != "open") ? "done" : "open",
             targets: [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
-            progress: "", hint: "Hint: gate, then the bridge."
+            progress: "", hint: (_morgan == "open") ? "NEXT: Morgan, at the gate." : "NEXT: Percy, on the bridge."
         });
     }
     var _k = pp_objectives_kill_count(_ledger);
@@ -309,15 +309,15 @@ function pp_objectives_list(_ledger) {
     var _bolt_state = _bolt_done ? "done" : "open";
     // TIERS 2026-12-13: the bolt row shows Morgan and points at the monster counter; the monsters are counted once, in the main quest.
     array_push(_out, {
-        id: "bolt", kind: "SIDE QUEST", text: PP_OBJ_BOLT_TEXT, state: _bolt_state,
+        id: "bolt", kind: "SIDE: MASTER BOLT", text: PP_OBJ_BOLT_TEXT, state: _bolt_state,
         targets: [ { label: "MORGAN", state: _morgan } ],
         progress: "MONSTERS: SEE MAIN QUEST",
-        hint: "Hint: kill or spare Morgan."
+        hint: (_morgan == "open") ? "NEXT: Morgan, at the gate." : "NEXT: the monsters."
     });
     if (pp_objectives_percy_gone(_ledger)) {
         array_push(_out, {
-            id: "town", kind: "SIDE QUEST", text: PP_OBJ_TOWN_TEXT, state: "open", targets: [],
-            progress: "", hint: "Hint: the quay has a shop."
+            id: "town", kind: "SIDE: TOWN", text: PP_OBJ_TOWN_TEXT, state: "open", targets: [],
+            progress: "", hint: "NEXT: try the quay shop."
         });
     }
     return _out;
@@ -345,6 +345,7 @@ function pp_pause_menu_objectives_draw(_menu) {
     pp_font_draw("OBJECTIVES", 16, 16, 1);
     var _rows = pp_objectives_list(_menu.ledger);
     var _tops = [32, 96, 144];
+    var _arrow_used = false;
     for (var i = 0; i < array_length(_rows); i++) {
         var _o = _rows[i];
         var _y = _tops[i];
@@ -352,7 +353,13 @@ function pp_pause_menu_objectives_draw(_menu) {
         if (_o.id == "main") _sw = (_o.state == "done") ? "DONE" : "OPEN";
         else if (_o.id == "town") _sw = "OPEN";
         else if (_o.state == "open") _sw = "OPEN";
-        pp_font_draw(pp_text_fit(_o.kind, 14), 16, _y, 1);
+        // PLAYTEST BATCH 2026-12-13: a dim rule between quests, and an arrow on the first one still open, so the page reads
+        // as a list with one thing to do next.
+        if (i > 0) { draw_set_colour(pp_role_colour("dim")); draw_rectangle(16, _y - 5, 240, _y - 4, false); }
+        var _arrow = (_o.state != "done" && !_arrow_used);
+        if (_arrow) _arrow_used = true;
+        if (_arrow) pp_font_draw("*", 8, _y, 1);
+        pp_font_draw(pp_text_fit(_o.kind, 17), 16, _y, 1);
         pp_font_draw(pp_text_fit(_sw, 8), 240 - string_length(_sw) * 8, _y, 1);
         var _lines = pp_font_wrap(_o.text, PP_EQUIP_COLS);
         _y += 8;

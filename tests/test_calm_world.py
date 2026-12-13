@@ -137,7 +137,7 @@ def test_substances_switch_gates_items_dealer_and_shop():
 # ---- GATE FIX 2026-11-30: tested against Nayil's REAL save and the REAL reachable route -----------------------------------
 
 REAL_SAVE_FLAGS = {  # decoded from the real pp_save_01.json (third bug report); counters: regulars_killed 5, bosses_killed 1, spared 0
-    "kill_quay_officer", "kill_morgan_gate", "morgan_killed", "kill_quay_gull", "kill_quay_knot", "kill_quay_wave",
+    "kill_morgan_gate", "morgan_killed", "kill_quay_gull", "kill_quay_knot", "kill_quay_wave",
     "percy_killed", "own_percys_flintlock", "corrupt_seen_1", "corrupt_seen_2", "corrupt_seen_3", "demo_complete",
     "trig_southampton_town_quay_25_30", "trig_southampton_town_quay_24_21", "trig_southampton_town_quay_27_31",
     "trig_southampton_town_quay_24_9",
@@ -164,7 +164,7 @@ def calm_mirror(flags, spared=0):
 
 
 def test_real_save_is_not_calm_and_names_the_rats_then_is_calm_with_them():
-    assert counted_ids() == ["morgan_gate", "quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave"]
+    assert counted_ids() == ["morgan_gate", "quay_gull", "quay_rats", "quay_knot", "quay_wave"]
     flags = set(REAL_SAVE_FLAGS)
     calm, missing = calm_mirror(flags)
     assert calm is False and missing == "quay_rats"

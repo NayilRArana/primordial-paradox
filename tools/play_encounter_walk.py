@@ -31,7 +31,6 @@ CASES = {
     "quay_gull": ("southampton_town_quay", "start", (24, 8), "down", 0.22),
     "quay_rats": ("southampton_town_quay", "start", (23, 32), "down", 0.22),
     "quay_knot": ("southampton_town_quay", "start", (24, 20), "down", 0.22),
-    "quay_officer": ("southampton_town_quay", "start", (25, 29), "down", 0.22),
     "quay_wave": ("southampton_town_quay", "start", (27, 30), "down", 0.22),
     "office_slime": ("quay_dock_office", "from_quay", (7, 9), "down", 0.22),
 }

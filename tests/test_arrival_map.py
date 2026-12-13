@@ -218,7 +218,7 @@ def door_tiles(row: dict) -> list:
             if legend.get(char) == "door"]
 
 
-SIDE_FIGHTS = ("quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave", "office_slime")
+SIDE_FIGHTS = ("quay_gull", "quay_rats", "quay_knot", "quay_wave", "office_slime")
 
 
 def markers_of(row: dict) -> list:

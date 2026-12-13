@@ -18,7 +18,7 @@ import pytest
 import battle_sim as sim
 
 ROOT = sim.ROOT
-SIDE = ("quay_gull", "quay_rats", "quay_knot", "quay_officer", "quay_wave", "office_slime")
+SIDE = ("quay_gull", "quay_rats", "quay_knot", "quay_wave", "office_slime")
 THREE = ("morgan_gate", "tutorial_sailors", "percy")
 ROOM = {"morgan_gate": "southampton_town_quay", "tutorial_sailors": "ship_small", "percy": "southampton_town_quay"}
 ROOM_MUSIC = {"southampton_town_quay": "PP-03", "ship_small": "PP-05", "ship_cabin": "PP-05"}

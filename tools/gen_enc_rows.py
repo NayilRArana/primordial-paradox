@@ -56,7 +56,6 @@ PLACE = {
  "quay_gull": ("gull", "southampton_town_quay", 24, 9),
  "quay_rats": ("deck_rat", "southampton_town_quay", 23, 33),
  "quay_knot": ("rope_knot", "southampton_town_quay", 24, 21),
- "quay_officer": ("petty_officer", "southampton_town_quay", 25, 30),
  "quay_wave": ("rogue_wave", "southampton_town_quay", 27, 31),
  "office_slime": ("bilge_slime", "quay_dock_office", 7, 10),
 }
