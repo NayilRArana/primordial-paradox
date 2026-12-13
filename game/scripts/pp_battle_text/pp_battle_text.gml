@@ -604,6 +604,8 @@ function pp_talk_apply(_battle, _record) {
         && _battle.trust >= _battle.enemy.trust_to_spare) {
         _battle.talk_mercy = 100;
     }
+    // TIERS 2026-12-13: a monster has no mercy meter. Talking to it is flavour; the meter neither gains nor loses.
+    if (pp_encounter_is_monster(_battle.encounter)) _battle.talk_mercy = _before;
     _battle.talk_effect = _record.effect;
     _battle.talk_mood = _record.mood;
     _battle.talk_delta = _battle.talk_mercy - _before;

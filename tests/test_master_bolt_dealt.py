@@ -124,6 +124,6 @@ def test_gml_pins():
     assert '"dealt_" + string(_battle.encounter.id)' in bd
     assert 'pp_ledger_set_flag(_battle.ledger, "own_master_bolt", true)' not in bd
     pm = gml("game/scripts/pp_pause_menu/pp_pause_menu.gml")
-    assert "pp_storm_dealt_count(_ledger)" in pm and '"DEALT WITH "' in pm
+    assert '"MONSTERS: SEE MAIN QUEST"' in pm and "pp_ledger_flag(_ledger, \"own_master_bolt\")" in pm
     assert "MISSED" not in pm.replace("There is no MISSED state", "") and '"missed"' not in pm
     assert "Kill all storm" not in pm and "no spares allowed" not in pm

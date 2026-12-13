@@ -149,14 +149,16 @@ def counted_ids():
             if not e.get("forced_defeat") and not e.get("unlock_exempt")]
 
 
+MONSTERS = [e["id"] for e in load("data/encounters/all.json")["encounters"] if e.get("tier") == "monster"]
+
+
 def calm_mirror(flags, spared=0):
     """Python mirror of pp_calm_first_missing / pp_calm_condition. Returns (calm, first_missing). Flags only, no counters."""
-    if spared > 0:
-        return False, "spared"
-    for eid in counted_ids():
-        if "kill_" + eid not in flags:
+    # TIERS 2026-12-13: only the monsters (tier "monster") decide it; a spare of a human never blocks it.
+    for eid in MONSTERS:
+        if "kill_" + eid not in flags and "dealt_" + eid not in flags:
             return False, eid
-    if "percy_killed" in flags or "kill_percy" in flags:
+    if "percy_killed" in flags or "kill_percy" in flags or "percy_spared" in flags or "percy_resolved" in flags:
         return True, ""
     return False, "percy"
 
@@ -168,7 +170,7 @@ def test_real_save_is_not_calm_and_names_the_rats_then_is_calm_with_them():
     assert calm is False and missing == "quay_rats"
     flags.add("kill_quay_rats")
     assert calm_mirror(flags) == (True, "")
-    assert calm_mirror(flags, spared=1)[0] is False
+    assert calm_mirror(flags, spared=1)[0] is True      # sparing a human never blocks the calm
     flags.discard("percy_killed")
     assert calm_mirror(flags) == (False, "percy")
 

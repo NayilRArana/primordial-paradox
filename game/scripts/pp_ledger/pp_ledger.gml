@@ -77,6 +77,9 @@ function pp_ledger_record_exit(_ledger, _enemy_id, _kind, _result, _round) {
     array_push(_ledger.exits, { id: _enemy_id, exit: _exit, round: _round });
     _ledger.verdict = pp_ledger_verdict_of(_ledger.exits);
 
+    // TIERS 2026-12-13: a monster leaves its row and nothing else; no kill or spare counter (so no route, no kill tier,
+    // no spare lock) ever hears of it.
+    if (_kind == "monster") return _ledger;
     if (_exit == PPExit.down) {
         if (_kind == "boss") _ledger.counters.bosses_killed += 1;
         else _ledger.counters.regulars_killed += 1;
@@ -264,119 +267,89 @@ function pp_encounter_counts_for_unlock(_enc) {
     return true;
 }
 
-/// GATE FIX 2026-11-30: the Sky Splitter set. True when nobody was ever spared and every counted encounter (all.json rows
-/// that are not unlock_exempt and not forced_defeat; Percy is exempt so it can help against him) has its kill_<id> flag.
-/// Flags only: the kill counter is NEVER used to credit a missing flag (it hid a real save that could not finish).
-function pp_all_encounters_killed() {
-    return pp_calm_first_missing() == "";
+/// TIERS 2026-12-13 (Nayil): two tiers of enemy. A MONSTER is a storm encounter that is not Morgan or Percy (the data row says
+/// tier "monster"); every other enemy is a human. Monsters always have to be killed: no spare, no mercy meter, no kill or spare
+/// counter. One field, one helper.
+function pp_encounter_is_monster(_enc) {
+    return is_struct(_enc) && variable_struct_exists(_enc, "tier") && string(_enc.tier) == "monster";
 }
 
-/// The id of the first counted encounter whose kill flag is missing, "" when none is (and nobody was spared).
-/// A spare returns "spared". Percy is not part of this set (see pp_calm_condition).
-function pp_calm_first_missing() {
-    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return "ledger";
-    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return "data";
-    var _c = global.pp_ledger.counters;
-    if (_c.bosses_spared + _c.regulars_spared > 0) return "spared";
+/// The encounter row of an id, or undefined.
+function pp_encounter_row(_id) {
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "encounters")) return undefined;
     var _list = global.pp_data.encounters.encounters;
-    var _counted = 0;
-    for (var i = 0; i < array_length(_list); i++) {
-        if (!pp_encounter_counts_for_unlock(_list[i])) continue;
-        _counted += 1;
-        if (!pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_list[i].id))) return string(_list[i].id);
-    }
-    if (_counted <= 0) return "data";
-    return "";
+    for (var i = 0; i < array_length(_list); i++) if (string(_list[i].id) == string(_id)) return _list[i];
+    return undefined;
 }
 
-/// MASTER BOLT 2026-12-13 (Nayil: storm enemies need only be killed, spared or dealt with). One source of truth for the
-/// bolt and the objectives screen. A counted storm encounter is DEALT WITH when its kill flag is set, or its dealt_<id>
-/// flag (written by pp_battle_record for a spare or any other exit that is not a kill), or the story flags of Morgan
-/// (morgan_killed, morgan_spared). Sky Splitter and the calm world still read kills only (pp_all_encounters_killed).
-function pp_storm_encounter_dealt(_ledger, _id) {
-    if (pp_ledger_flag(_ledger, pp_encounter_kill_flag(_id))) return true;
-    if (pp_ledger_flag(_ledger, "dealt_" + string(_id))) return true;
-    if (string(_id) == "morgan_gate" && (pp_ledger_flag(_ledger, "morgan_killed") || pp_ledger_flag(_ledger, "morgan_spared"))) return true;
-    return false;
+/// True when the encounter id names a monster.
+function pp_encounter_id_is_monster(_id) {
+    return pp_encounter_is_monster(pp_encounter_row(_id));
 }
 
-/// { have, total }: counted storm encounters that are dealt with, out of every counted encounter in the data.
-function pp_storm_dealt_count(_ledger) {
+/// GATE 2026-12-13: a monster is gone when its kill_<id> flag is set, or its dealt_<id> flag (an older save where it was
+/// spared before monsters could not be: counted gone, the kinder choice, so such a save never needs a monster back).
+function pp_monster_gone(_ledger, _id) {
+    return pp_ledger_flag(_ledger, pp_encounter_kill_flag(_id)) || pp_ledger_flag(_ledger, "dealt_" + string(_id));
+}
+
+/// { have, total }: monsters gone out of every monster in the data.
+function pp_monster_count(_ledger) {
     var _have = 0;
     var _total = 0;
     if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "encounters")) {
         var _list = global.pp_data.encounters.encounters;
         for (var i = 0; i < array_length(_list); i++) {
-            if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+            if (!pp_encounter_is_monster(_list[i])) continue;
             _total += 1;
-            if (pp_storm_encounter_dealt(_ledger, _list[i].id)) _have += 1;
+            if (pp_monster_gone(_ledger, _list[i].id)) _have += 1;
         }
     }
     return { have: _have, total: _total };
 }
 
-/// One time, on an older save: spares made before dealt_<id> existed left only the counters. Credit the first
-/// undealt counted encounters for each spare the flags do not account for, write their dealt_ flags, then set
-/// storm_dealt_migrated so it never runs again (so later spares of non counted enemies cannot leak credit).
-function pp_storm_migrate_legacy(_ledger) {
-    if (pp_ledger_flag(_ledger, "storm_dealt_migrated")) return 0;
-    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "encounters")) return 0;
+/// GATE FIX 2026-11-30, TIERS 2026-12-13: the Sky Splitter set. True when every monster is gone. Sparing a human never
+/// blocks it. Flags only: the kill counters are NEVER used to credit a missing flag.
+function pp_all_encounters_killed() {
+    return pp_calm_first_missing() == "";
+}
+
+/// The id of the first monster that is not gone yet, "" when none is. Humans are not part of this set (Morgan and
+/// Percy included; see pp_calm_condition).
+function pp_calm_first_missing() {
+    if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return "ledger";
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return "data";
     var _list = global.pp_data.encounters.encounters;
-    var _accounted = 0;
-    var _counted_ids = [];
+    var _counted = 0;
     for (var i = 0; i < array_length(_list); i++) {
-        if (!pp_encounter_counts_for_unlock(_list[i])) continue;
-        array_push(_counted_ids, string(_list[i].id));
-        if (pp_ledger_flag(_ledger, "dealt_" + string(_list[i].id))) _accounted += 1;
-        else if (string(_list[i].id) == "morgan_gate" && pp_ledger_flag(_ledger, "morgan_spared")) _accounted += 1;
+        if (!pp_encounter_is_monster(_list[i])) continue;
+        _counted += 1;
+        if (!pp_monster_gone(global.pp_ledger, _list[i].id)) return string(_list[i].id);
     }
-    var _others = ["percy_spared", "sailor_spared", "kronos_spared"];
-    for (var o = 0; o < array_length(_others); o++) if (pp_ledger_flag(_ledger, _others[o])) _accounted += 1;
-    var _credit = (_ledger.counters.bosses_spared + _ledger.counters.regulars_spared) - _accounted;
-    var _given = 0;
-    for (var k = 0; k < array_length(_counted_ids) && _credit > 0; k++) {
-        if (pp_storm_encounter_dealt(_ledger, _counted_ids[k])) continue;
-        pp_ledger_set_flag(_ledger, "dealt_" + _counted_ids[k], true);
-        _credit -= 1;
-        _given += 1;
-    }
-    pp_ledger_set_flag(_ledger, "storm_dealt_migrated", true);
-    return _given;
+    if (_counted <= 0) return "data";
+    return "";
 }
 
-/// Grant the Master Bolt once every counted storm encounter is dealt with. Idempotent: the flag is the item, so a second
-/// call, a reload or a second path cannot add a second one. True only the first time.
-function pp_storm_bolt_latch(_ledger) {
-    if (pp_ledger_flag(_ledger, "own_master_bolt")) return false;
-    var _c = pp_storm_dealt_count(_ledger);
-    if (_c.total <= 0 || _c.have < _c.total) return false;
-    pp_ledger_set_flag(_ledger, "own_master_bolt", true);
-    return true;
-}
-
-/// GATE FIX 2026-11-30: the calm rule. The Sky Splitter set is complete AND Percy is dead (percy_killed or kill_percy).
+/// The calm rule (Nayil 2026-12-13): every monster is gone AND Percy is out of the story (killed, spared or resolved; the same
+/// gate pp_world_percy_gone reads), so the storm is not calmed under Morgan and Percy's own scenes.
 function pp_calm_condition() {
     if (!pp_all_encounters_killed()) return false;
-    return pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "kill_percy");
+    return pp_ledger_flag(global.pp_ledger, "percy_killed") || pp_ledger_flag(global.pp_ledger, "kill_percy")
+        || pp_ledger_flag(global.pp_ledger, "percy_spared") || pp_ledger_flag(global.pp_ledger, "percy_resolved");
 }
 
-/// The name of what is still missing for the calm, with its tile: "RATS AT 23,33", "PERCY", "SPARED", "" when nothing.
+/// The name of what is still missing for the calm, with its tile: "RATS AT 23,33", "PERCY", "" when nothing.
 function pp_calm_missing_text() {
     var _id = pp_calm_first_missing();
     if (_id == "") {
         if (pp_calm_condition()) return "";
         return "PERCY";
     }
-    if (_id == "spared") return "SPARED";
     var _maps = global.pp_data.maps.maps;
     for (var m = 0; m < array_length(_maps); m++) {
         var _trs = _maps[m].triggers;
         for (var t = 0; t < array_length(_trs); t++) {
             if (_trs[t].kind == "marker" && string(_trs[t].id) == _id) return string_upper(string_replace(_id, "quay_", "")) + " AT " + string(_trs[t].x) + "," + string(_trs[t].y);
-        }
-        if (_id == "morgan_gate") {
-            var _as = _maps[m].actors;
-            for (var k = 0; k < array_length(_as); k++) if (string(_as[k].id) == "morgan") return "MORGAN AT " + string(_as[k].x) + "," + string(_as[k].y);
         }
     }
     return string_upper(_id);
@@ -414,14 +387,9 @@ function pp_calm_evaluate() {
 function pp_calm_progress_text() {
     if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return "";
     if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return "";
-    var _list = global.pp_data.encounters.encounters;
-    var _counted = 0;
-    var _have = 0;
-    for (var i = 0; i < array_length(_list); i++) {
-        if (!pp_encounter_counts_for_unlock(_list[i])) continue;
-        _counted += 1;
-        if (pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_list[i].id))) _have += 1;
-    }
+    var _mc = pp_monster_count(global.pp_ledger);
+    var _counted = _mc.total;
+    var _have = _mc.have;
     var _t = "KILLS " + string(_have) + "/" + string(_counted);
     if (pp_world_calm()) return "CALM " + _t;
     var _m = pp_calm_missing_text();
@@ -435,6 +403,75 @@ function pp_all_encounters_killed_latch() {
     if (pp_ledger_flag(global.pp_ledger, "all_encounters_killed")) return false;
     if (!pp_all_encounters_killed()) return false;
     pp_ledger_set_flag(global.pp_ledger, "all_encounters_killed", true);
+    return true;
+}
+
+/// MASTER BOLT 2026-12-13 (Nayil: storm enemies need only be killed, spared or dealt with). One source of truth for the
+/// bolt and the objectives screen. A counted storm encounter is DEALT WITH when its kill flag is set, or its dealt_<id>
+/// flag (written by pp_battle_record for a spare or any other exit that is not a kill), or the story flags of Morgan
+/// (morgan_killed, morgan_spared). Sky Splitter and the calm world still read kills only (pp_all_encounters_killed).
+function pp_storm_encounter_dealt(_ledger, _id) {
+    if (pp_ledger_flag(_ledger, pp_encounter_kill_flag(_id))) return true;
+    if (pp_ledger_flag(_ledger, "dealt_" + string(_id))) return true;
+    if (string(_id) == "morgan_gate" && (pp_ledger_flag(_ledger, "morgan_killed") || pp_ledger_flag(_ledger, "morgan_spared"))) return true;
+    return false;
+}
+
+/// { have, total }: counted storm encounters that are dealt with, out of every counted encounter in the data.
+function pp_storm_dealt_count(_ledger) {
+    var _have = 0;
+    var _total = 0;
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "encounters")) {
+        var _list = global.pp_data.encounters.encounters;
+        for (var i = 0; i < array_length(_list); i++) {
+            if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+            _total += 1;
+            if (pp_storm_encounter_dealt(_ledger, _list[i].id)) _have += 1;
+        }
+    }
+    return { have: _have, total: _total };
+}
+
+/// One time, on an older save: spares made before dealt_<id> existed left only the counters. Credit the first
+/// undealt counted encounters for each spare the flags do not account for, write their dealt_ flags, then set
+/// storm_dealt_migrated so it never runs again (so later spares of non counted enemies cannot leak credit).
+function pp_storm_migrate_legacy(_ledger) {
+    if (pp_ledger_flag(_ledger, "storm_dealt_migrated")) return 0;
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "encounters")) return 0;
+    var _list = global.pp_data.encounters.encounters;
+    var _accounted = 0;
+    var _monster_ids = [];
+    for (var i = 0; i < array_length(_list); i++) {
+        if (pp_encounter_is_monster(_list[i])) {
+            array_push(_monster_ids, string(_list[i].id));
+            if (pp_ledger_flag(_ledger, "dealt_" + string(_list[i].id))) _accounted += 1;
+        } else if (pp_encounter_counts_for_unlock(_list[i]) && pp_ledger_flag(_ledger, "dealt_" + string(_list[i].id))) {
+            _accounted += 1;
+        }
+    }
+    var _others = ["morgan_spared", "percy_spared", "sailor_spared", "kronos_spared"];
+    for (var o = 0; o < array_length(_others); o++) if (pp_ledger_flag(_ledger, _others[o])) _accounted += 1;
+    // TIERS 2026-12-13: monsters can no longer be spared, so a spare the flags do not account for is credited to a monster
+    // that was spared before the rule: that monster counts as gone (the kinder choice; nobody has to find it again).
+    var _credit = (_ledger.counters.bosses_spared + _ledger.counters.regulars_spared) - _accounted;
+    var _given = 0;
+    for (var k = 0; k < array_length(_monster_ids) && _credit > 0; k++) {
+        if (pp_monster_gone(_ledger, _monster_ids[k])) continue;
+        pp_ledger_set_flag(_ledger, "dealt_" + _monster_ids[k], true);
+        _credit -= 1;
+        _given += 1;
+    }
+    pp_ledger_set_flag(_ledger, "storm_dealt_migrated", true);
+    return _given;
+}
+
+/// Grant the Master Bolt once every counted storm encounter is dealt with. Idempotent: the flag is the item, so a second
+/// call, a reload or a second path cannot add a second one. True only the first time.
+function pp_storm_bolt_latch(_ledger) {
+    if (pp_ledger_flag(_ledger, "own_master_bolt")) return false;
+    var _c = pp_storm_dealt_count(_ledger);
+    if (_c.total <= 0 || _c.have < _c.total) return false;
+    pp_ledger_set_flag(_ledger, "own_master_bolt", true);
     return true;
 }
 

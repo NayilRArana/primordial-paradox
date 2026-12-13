@@ -1722,15 +1722,6 @@
       ]
     },
     {
-      "id": "deck_rat_win_spare",
-      "speaker": "narrator",
-      "lines": [
-        "* You share a biscuit.",
-        "* It leaves you a crumb.",
-        "* It trots off smug."
-      ]
-    },
-    {
       "id": "battle_intro_gull",
       "speaker": "narrator",
       "lines": [
@@ -1754,15 +1745,6 @@
       "lines": [
         "* The gull flaps off, loud.",
         "* Feathers drift down."
-      ]
-    },
-    {
-      "id": "gull_win_spare",
-      "speaker": "narrator",
-      "lines": [
-        "* You toss chips in the air.",
-        "* It catches one cleanly.",
-        "* It leaves you a shiny bit."
       ]
     },
     {
@@ -1827,15 +1809,6 @@
       ]
     },
     {
-      "id": "rope_knot_win_spare",
-      "speaker": "narrator",
-      "lines": [
-        "* You work at the knot.",
-        "* It loosens, then gives.",
-        "* The way is clear now."
-      ]
-    },
-    {
       "id": "battle_intro_petty_officer",
       "speaker": "narrator",
       "lines": [
@@ -1862,15 +1835,6 @@
       ]
     },
     {
-      "id": "petty_officer_win_spare",
-      "speaker": "narrator",
-      "lines": [
-        "* You sign the forms neatly.",
-        "* He gives a small nod.",
-        "* The papers are in order."
-      ]
-    },
-    {
       "id": "battle_intro_rogue_wave",
       "speaker": "narrator",
       "lines": [
@@ -1894,15 +1858,6 @@
       "lines": [
         "* The wave sighs and falls.",
         "* The deck stays dry."
-      ]
-    },
-    {
-      "id": "rogue_wave_win_spare",
-      "speaker": "narrator",
-      "lines": [
-        "* You let it touch the deck.",
-        "* The wave splashes gently.",
-        "* Then it rolls back out."
       ]
     },
     {
@@ -2346,7 +2301,7 @@
       "speaker": "narrator",
       "lines": [
         "* A rat holds up a biscuit.",
-        "* A gift. For your mercy.",
+        "* A gift. For your trouble.",
         "* Its legs are ready."
       ]
     },

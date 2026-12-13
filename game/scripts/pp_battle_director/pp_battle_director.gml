@@ -1465,7 +1465,9 @@ function pp_battle_begin_action(_battle) {
             // Card t_905a18ce (F4): a route may refuse this entry, and the menu refuses it before the press arrives
             // (pp_battle_spare_route_refused). The same read guards the action, so a caller that bypasses the menu
             // cannot turn a refusal the data wrote into a spare.
-            if (pp_battle_spare_allowed(_battle) && !pp_battle_spare_route_refused(_battle)) {
+            if (pp_encounter_is_monster(_battle.encounter)) {
+                // TIERS 2026-12-13: monsters cannot be spared; the menu refuses the entry and this guard backs it.
+            } else if (pp_battle_spare_allowed(_battle) && !pp_battle_spare_route_refused(_battle)) {
                 _battle.result = PPResult.spare;
                 _battle.enemy_hp = 0;
                 pp_battle_hud_refresh(_battle, "spare");
@@ -2298,6 +2300,7 @@ function pp_battle_roll_drop(_battle) {
 function pp_battle_record(_battle) {
     var _kind = "regular";
     if (variable_struct_exists(_battle.enemy, "route_kind")) _kind = _battle.enemy.route_kind;
+    if (pp_encounter_is_monster(_battle.encounter)) _kind = "monster";
     // One call, one door (spec 10 rule 1): the ledger writes the enemy's exit row, settles the fight verdict and
     // moves the counter itself. Nothing here reads or writes a counter, so the row and the counter cannot disagree.
     if (!_battle.defeated) {
@@ -2305,7 +2308,7 @@ function pp_battle_record(_battle) {
         // MASTER BOLT 2026-12-13: any exit that is not a kill (a spare, a turned enemy) still deals with a counted storm
         // encounter. The Master Bolt is granted when all of them are dealt with, by kill or otherwise.
         if (_battle.result != PPResult.kill && pp_ledger_exit_of_result(_battle.result) >= 0
-            && is_struct(_battle.encounter) && pp_encounter_counts_for_unlock(_battle.encounter)) {
+            && is_struct(_battle.encounter) && pp_encounter_counts_for_unlock(_battle.encounter) && !pp_encounter_is_monster(_battle.encounter)) {
             pp_ledger_set_flag(_battle.ledger, "dealt_" + string(_battle.encounter.id), true);
         }
         if (_battle.result != PPResult.kill && pp_storm_bolt_latch(_battle.ledger)) _battle.bolt_granted = true;

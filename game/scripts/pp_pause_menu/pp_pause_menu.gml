@@ -248,15 +248,19 @@ function pp_pause_menu_equip_draw(_menu) {
 //   recorded) or NOT YET. A SPARE COUNTS AS DEFEATING: the story's own wording is that a spared Morgan or Percy is
 //   released from the storm (pp_overworld, Card FLOW) and Percy then joins the party (README, quay_percy_spare), so the
 //   storm is calmed either way. The main quest is done when both targets are out of NOT YET.
-//   SIDE QUEST, Master Bolt: "Defeat or spare all storm enemies for the Master Bolt." DEALT WITH N of M comes from
-//   pp_storm_dealt_count (killed, spared or otherwise resolved; one source of truth with the grant). Done when the Master
-//   Bolt is owned (own_master_bolt). There is no MISSED state: a spare no longer loses the bolt (Nayil 2026-12-13).
+//   TIERS 2026-12-13: once Percy is out of the story (killed, spared or resolved) the main quest becomes "Get rid of the
+//   monsters to calm the storm." with KILLED N of M over the monsters (data tier "monster"; pp_monster_count). Monsters
+//   cannot be spared, so the count is kills (an older save's spared monster counts as gone).
+//   SIDE QUEST, Master Bolt: "Deal with Morgan and kill every monster." The grant is pp_storm_bolt_latch (every counted
+//   storm encounter dealt with, pp_storm_dealt_count); the row shows Morgan's state and points at the main quest for the
+//   monsters, so they are counted once. Done when the Master Bolt is owned (own_master_bolt). There is no MISSED state.
 //   SIDE QUEST, town: appears once Percy is out of the story (percy_resolved, percy_killed or percy_spared, the gate
 //   pp_world_percy_gone reads for pedestrians and police). The game tracks neither NPCs talked to nor shops visited,
 //   so it has no counter and no done state: it stays OPEN.
 // The font sheet has no plus, greater than or percent sign: the texts below use only glyphs it has.
 #macro PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."
-#macro PP_OBJ_BOLT_TEXT "Defeat or spare all storm enemies for the Master Bolt."
+#macro PP_OBJ_MONSTER_TEXT "Get rid of the monsters to calm the storm."
+#macro PP_OBJ_BOLT_TEXT "Deal with Morgan and kill every monster."
 #macro PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."
 
 /// How one target stands: "killed", "spared", "done" (resolved, the route not recorded) or "open".
@@ -283,20 +287,32 @@ function pp_objectives_list(_ledger) {
     var _out = [];
     var _morgan = pp_objectives_target_state(_ledger, ["morgan_killed", "kill_morgan_gate"], ["morgan_spared"], "morgan_resolved");
     var _percy = pp_objectives_target_state(_ledger, ["percy_killed", "percy_dead", "kill_percy"], ["percy_spared", "percy_recruited"], "percy_resolved");
-    array_push(_out, {
-        id: "main", kind: "MAIN QUEST", text: PP_OBJ_MAIN_TEXT,
-        state: (_morgan != "open" && _percy != "open") ? "done" : "open",
-        targets: [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
-        progress: "", hint: "Hint: gate, then the bridge."
-    });
+    if (pp_objectives_percy_gone(_ledger)) {
+        // TIERS 2026-12-13: after Percy the main quest is the monsters; the storm is calm when they are all dead.
+        var _m = pp_monster_count(_ledger);
+        array_push(_out, {
+            id: "main", kind: "MAIN QUEST", text: PP_OBJ_MONSTER_TEXT,
+            state: (_m.total > 0 && _m.have >= _m.total) ? "done" : "open",
+            targets: [], progress: "KILLED " + string(_m.have) + " of " + string(_m.total),
+            hint: "Hint: they are on the quay."
+        });
+    } else {
+        array_push(_out, {
+            id: "main", kind: "MAIN QUEST", text: PP_OBJ_MAIN_TEXT,
+            state: (_morgan != "open" && _percy != "open") ? "done" : "open",
+            targets: [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
+            progress: "", hint: "Hint: gate, then the bridge."
+        });
+    }
     var _k = pp_objectives_kill_count(_ledger);
     var _bolt_done = pp_ledger_flag(_ledger, "own_master_bolt");
     var _bolt_state = _bolt_done ? "done" : "open";
-    var _have = _bolt_done ? _k.total : _k.have;
+    // TIERS 2026-12-13: the bolt row shows Morgan and points at the monster counter; the monsters are counted once, in the main quest.
     array_push(_out, {
-        id: "bolt", kind: "SIDE QUEST", text: PP_OBJ_BOLT_TEXT, state: _bolt_state, targets: [],
-        progress: "DEALT WITH " + string(_have) + " of " + string(_k.total),
-        hint: "Hint: kill or spare them."
+        id: "bolt", kind: "SIDE QUEST", text: PP_OBJ_BOLT_TEXT, state: _bolt_state,
+        targets: [ { label: "MORGAN", state: _morgan } ],
+        progress: "MONSTERS: SEE MAIN QUEST",
+        hint: "Hint: kill or spare Morgan."
     });
     if (pp_objectives_percy_gone(_ledger)) {
         array_push(_out, {

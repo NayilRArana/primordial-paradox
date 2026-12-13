@@ -220,7 +220,7 @@
       }
     },
     {
-      "id": "quay_gull",
+      "id": "quay_gull", "tier": "monster",
       "background": "quay_town",
       "name": "Gull",
       "enemies": [
@@ -230,7 +230,6 @@
       "music": "PP-04",
       "intro_dialogue": "battle_intro_gull",
       "win_dialogue_kill": "gull_win_kill",
-      "win_dialogue_spare": "gull_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 1,
       "flags_on_kill": [],
@@ -255,7 +254,7 @@
       }
     },
     {
-      "id": "quay_rats",
+      "id": "quay_rats", "tier": "monster",
       "background": "quay_town",
       "name": "Deck Rat",
       "enemies": [
@@ -265,7 +264,6 @@
       "music": "PP-04",
       "intro_dialogue": "battle_intro_deck_rat",
       "win_dialogue_kill": "deck_rat_win_kill",
-      "win_dialogue_spare": "deck_rat_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 1,
       "flags_on_kill": [],
@@ -290,7 +288,7 @@
       }
     },
     {
-      "id": "quay_knot",
+      "id": "quay_knot", "tier": "monster",
       "background": "quay_town",
       "name": "Rope Knot",
       "enemies": [
@@ -300,7 +298,6 @@
       "music": "PP-04",
       "intro_dialogue": "battle_intro_rope_knot",
       "win_dialogue_kill": "rope_knot_win_kill",
-      "win_dialogue_spare": "rope_knot_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 1,
       "flags_on_kill": [],
@@ -325,7 +322,7 @@
       }
     },
     {
-      "id": "quay_officer",
+      "id": "quay_officer", "tier": "monster",
       "background": "quay_town",
       "name": "Petty Officer",
       "enemies": [
@@ -335,7 +332,6 @@
       "music": "PP-04",
       "intro_dialogue": "battle_intro_petty_officer",
       "win_dialogue_kill": "petty_officer_win_kill",
-      "win_dialogue_spare": "petty_officer_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 1,
       "flags_on_kill": [],
@@ -360,7 +356,7 @@
       }
     },
     {
-      "id": "quay_wave",
+      "id": "quay_wave", "tier": "monster",
       "background": "quay_town",
       "name": "Rogue Wave",
       "enemies": [
@@ -370,7 +366,6 @@
       "music": "PP-04",
       "intro_dialogue": "battle_intro_rogue_wave",
       "win_dialogue_kill": "rogue_wave_win_kill",
-      "win_dialogue_spare": "rogue_wave_win_spare",
       "lose_dialogue": "battle_lose",
       "trust_per_talk": 1,
       "flags_on_kill": [],

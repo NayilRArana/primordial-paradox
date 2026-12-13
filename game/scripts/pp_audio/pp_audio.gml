@@ -770,6 +770,9 @@ function pp_audio_status_step(_a) {
 /// The fight cue a fight falls back to when its encounter row names none: PP-04, the navy sailors take the ear gate scored.
 #macro PP_AUDIO_FIGHT_CUE "PP-04"
 
+#macro PP_AUDIO_STORM_ROOM_CUE "PP-03"
+#macro PP_AUDIO_CALM_QUAY_CUE "PP-18"
+
 /// Room music (card MUSIC-EVERYWHERE, spec 12 acceptance 1). Every map names its cue in its own `music` field and
 /// pp_map_load copies it onto the map; this is the one door that turns that field into sound. It is called by every path
 /// that makes a room the active one: a new overworld (first entry, a warp, a load from a save), a door
@@ -783,6 +786,9 @@ function pp_audio_room(_map) {
     if (variable_struct_exists(_map, "id")) _id = string(_map.id);
     var _cue = "";
     if (variable_struct_exists(_map, "music") && is_string(_map.music)) _cue = _map.music;
+    // TIERS 2026-12-13: once every monster is gone the Town Quay plays PP-18, Harbor, Calm (the finished harbor theme the
+    // storm theme replaced on 2026-11-03), and the storm's wind and thunder are off (pp_storm_active).
+    if (_cue == PP_AUDIO_STORM_ROOM_CUE && pp_world_calm()) _cue = PP_AUDIO_CALM_QUAY_CUE;
     if (_cue == "") {
         show_debug_message("PP audio: room " + _id + " names no music cue, the music in hand keeps playing");
         return false;

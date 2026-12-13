@@ -69,6 +69,7 @@ def test_static_jab_plus_25_percent():
 
 # ------------------------------------------------------------------ objectives mirror
 
+MONSTER_IDS = [e["id"] for e in ENC if e.get("tier") == "monster"]
 COUNTED = [e["id"] for e in ENC if not e.get("forced_defeat") and not e.get("unlock_exempt")]
 
 
@@ -88,7 +89,12 @@ def dealt(flags, c):
 def objectives(flags, spares=0):
     morgan = target(flags, ["morgan_killed", "kill_morgan_gate"], ["morgan_spared"], "morgan_resolved")
     percy = target(flags, ["percy_killed", "percy_dead", "kill_percy"], ["percy_spared", "percy_recruited"], "percy_resolved")
-    out = [{"id": "main", "state": "done" if "open" not in (morgan, percy) else "open", "targets": [morgan, percy]}]
+    gone = bool(flags.get("percy_resolved") or flags.get("percy_killed") or flags.get("percy_spared"))
+    if gone:   # TIERS 2026-12-13: after Percy the main quest is the monsters
+        mg = sum(1 for c in MONSTER_IDS if flags.get("kill_" + c) or flags.get("dealt_" + c))
+        out = [{"id": "main", "state": "done" if mg >= len(MONSTER_IDS) else "open", "targets": [], "have": mg, "total": len(MONSTER_IDS)}]
+    else:
+        out = [{"id": "main", "state": "done" if "open" not in (morgan, percy) else "open", "targets": [morgan, percy]}]
     have = sum(1 for c in COUNTED if dealt(flags, c))
     done = bool(flags.get("own_master_bolt"))
     state = "done" if done else "open"
@@ -124,7 +130,7 @@ def test_after_morgan_killed_and_spared():
 def test_after_percy_spared_sparing_counts_and_town_appears():
     f = {"morgan_resolved": True, "morgan_killed": True, "percy_spared": True, "percy_resolved": True, "percy_recruited": True}
     o = objectives(f, spares=1)
-    assert o[0]["state"] == "done" and o[0]["targets"] == ["killed", "spared"]
+    assert o[0]["state"] == "open" and o[0]["targets"] == [] and (o[0]["have"], o[0]["total"]) == (0, 5)   # post Percy: monsters
     assert ids(o) == ["main", "bolt", "town"] and o[1]["state"] == "open"
 
 
@@ -132,13 +138,13 @@ def test_after_percy_killed_with_and_without_all_storm_enemies():
     f = {"morgan_resolved": True, "morgan_killed": True, "percy_killed": True, "percy_dead": True, "percy_resolved": True}
     f.update({"kill_" + c: True for c in COUNTED[:4]})
     o = objectives(f)
-    assert o[0]["state"] == "done" and ids(o) == ["main", "bolt", "town"]
+    assert o[0]["state"] == "open" and (o[0]["have"], o[0]["total"]) == (3, 5) and ids(o) == ["main", "bolt", "town"]
     assert (o[1]["state"], o[1]["have"]) == ("open", 4)       # still listed after Percy while enemies remain
     f.update({"kill_" + c: True for c in COUNTED})
     f["all_encounters_killed"] = True
     f["own_master_bolt"] = True      # the latch grants it the moment the sixth is dealt with
     o = objectives(f)
-    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("done", 6, 6)
+    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("done", 6, 6) and o[0]["state"] == "done"
 
 
 def test_master_bolt_owned_is_done():
@@ -148,7 +154,7 @@ def test_master_bolt_owned_is_done():
 def test_old_save_uses_only_existing_flags():
     # a save from before percy_resolved existed carries percy_killed alone; the town quest still opens
     o = objectives({"morgan_killed": True, "percy_killed": True})
-    assert o[0]["state"] == "done" and "town" in ids(o)
+    assert o[0]["state"] == "open" and "town" in ids(o)
     assert not (set(["morgan_killed", "kill_morgan_gate", "morgan_spared", "morgan_resolved", "percy_killed", "percy_dead",
                      "percy_spared", "percy_recruited", "percy_resolved", "own_master_bolt", "all_encounters_killed"]) - FLAGS)
 
@@ -158,11 +164,11 @@ def test_old_save_uses_only_existing_flags():
 def test_gml_matches_the_mirror():
     for needle in ('["morgan_killed", "kill_morgan_gate"]', '["morgan_spared"]', '"morgan_resolved"',
                    '["percy_killed", "percy_dead", "kill_percy"]', '["percy_spared", "percy_recruited"]', '"percy_resolved"',
-                   'pp_ledger_flag(_ledger, "own_master_bolt")', "pp_storm_dealt_count(_ledger)", "pp_objectives_percy_gone(_ledger)",
+                   'pp_ledger_flag(_ledger, "own_master_bolt")', "pp_monster_count(_ledger)", "pp_objectives_percy_gone(_ledger)",
                    '_menu.mode == 2', 'pp_pressed("right")', "function pp_pause_menu_objectives_draw"):
         assert needle in PAUSE, needle
     assert 'PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."' in PAUSE
-    assert 'PP_OBJ_BOLT_TEXT "Defeat or spare all storm enemies for the Master Bolt."' in PAUSE
+    assert 'PP_OBJ_BOLT_TEXT "Deal with Morgan and kill every monster."' in PAUSE
     assert 'PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."' in PAUSE
     pw = DIR.index("function pp_battle_step_resolve")
     assert pw > 0 and re.search(r"pp_world_percy_gone", gml("game/scripts/pp_overworld/pp_overworld.gml"))
@@ -181,8 +187,8 @@ def wrap(text, cols=28):
 
 def test_layout_fits_the_frame_and_font():
     texts = re.findall(r'#macro PP_OBJ_\w+_TEXT "([^"]+)"', PAUSE)
-    assert len(texts) == 3
-    tops = [32, 96, 144]
+    assert len(texts) == 4          # main, monsters (the main quest after Percy), Master Bolt, town
+    tops = [32, 32, 96, 144]
     heights = []
     for top, t in zip(tops, texts):
         rows = wrap(t)
@@ -190,11 +196,12 @@ def test_layout_fits_the_frame_and_font():
         heights.append(len(rows))
     # main: kind row + 2 text rows + 2 targets + hint row, then the bolt block starts at 96
     assert 32 + 8 * (1 + heights[0] + 2 + 1) <= 96
-    assert 96 + 8 * (1 + heights[1] + 1 + 1) <= 144       # text, progress, hint
-    assert 144 + 8 * (1 + heights[2] + 1) <= 192          # text, hint, footer at 192
+    assert 32 + 8 * (1 + heights[1] + 1 + 1) <= 96        # the monsters quest: text, progress, hint
+    assert 96 + 8 * (1 + heights[2] + 1 + 1 + 1) <= 144   # text, the Morgan target, the pointer, hint
+    assert 144 + 8 * (1 + heights[3] + 1) <= 192          # text, hint, footer at 192
     lits = re.findall(r'"([^"\n]*)"', PAUSE[PAUSE.index("// OBJECTIVES card"):PAUSE.index("/// One step of the open menu")])
     lits = [s for s in lits if "_" not in s and s not in ("killed", "spared", "done", "open", "main", "bolt", "town")]
-    for s in lits + ["ESC to close", "Z EQUIP  RIGHT OBJECTIVES", "LEFT or ESC back", "DEALT WITH 6 of 6", "[X] PERCY"]:
+    for s in lits + ["ESC to close", "Z EQUIP  RIGHT OBJECTIVES", "LEFT or ESC back", "MONSTERS: SEE MAIN QUEST", "[X] PERCY"]:
         assert all(c in GLYPHS for c in s), s
     for s in re.findall(r'"(Hint: [^"]+)"', PAUSE) + ["ESC to close", "Z EQUIP  RIGHT OBJECTIVES", "LEFT or ESC back"]:
         assert len(s) <= 28, s

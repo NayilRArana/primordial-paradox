@@ -71,7 +71,7 @@ def test_unlock_helpers_exist_and_gate_the_power_list():
     for name in ("pp_all_encounters_killed", "pp_all_encounters_killed_latch", "pp_power_unlocked",
                  "pp_encounter_kill_flag", "pp_kill_tier", "pp_morality_dialogue_id"):
         assert re.search(r"function %s\(" % name, LEDGER), name
-    assert "bosses_spared + _c.regulars_spared > 0) return \"spared\"" in LEDGER, "zero spares is part of the rule"
+    assert "pp_monster_gone(global.pp_ledger, _list[i].id)" in LEDGER, "the gate is the monsters, spares of humans never block it"
     member = DIRECTOR[DIRECTOR.index("function pp_battle_member_power"):]
     member = member[:member.index("\n}\n")]
     assert "pp_power_unlocked(_row)" in member

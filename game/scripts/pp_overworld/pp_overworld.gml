@@ -137,6 +137,8 @@ function pp_calm_world_sync(_world) {
     pp_overworld_actors_refresh(_world);
     if (_calm != _world.calm_state) {
         _world.calm_state = _calm;
+        // TIERS 2026-12-13: the quay's theme follows the calm (PP-03 storm to PP-18 calm); other rooms keep their cue.
+        pp_audio_room(_world.map);
     }
     if (_calm && !pp_ledger_flag(global.pp_ledger, "calm_announced")
         && !pp_scene_running(_world.scene) && is_undefined(_world.dialogue) && is_undefined(_world.shop)) {

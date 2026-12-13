@@ -253,10 +253,7 @@
           "chance_percent": 25
         }
       ],
-      "telegraph_line": "RATS SCURRY NEAR FEET",
-      "spare_hint": "{n} MORE TALKS FOR A TRUCE",
-      "spare_ready_hint": "IT WILL ACCEPT MERCY",
-      "spare_refusal": "still wants biscuits"
+      "telegraph_line": "RATS SCURRY NEAR FEET"
     },
     {
       "id": "gull",
@@ -287,10 +284,7 @@
           "chance_percent": 35
         }
       ],
-      "telegraph_line": "GULL DIVES IN ARCS",
-      "spare_hint": "{n} MORE TALKS TO CALM IT",
-      "spare_ready_hint": "IT WILL ACCEPT MERCY",
-      "spare_refusal": "still wants warm chips"
+      "telegraph_line": "GULL DIVES IN ARCS"
     },
     {
       "id": "bilge_slime",
@@ -355,10 +349,7 @@
           "chance_percent": 28
         }
       ],
-      "telegraph_line": "ROPE LOOPS TIGHTEN",
-      "spare_hint": "{n} MORE TRIES TO UNTIE IT",
-      "spare_ready_hint": "IT WILL ACCEPT MERCY",
-      "spare_refusal": "not tangled enough yet"
+      "telegraph_line": "ROPE LOOPS TIGHTEN"
     },
     {
       "id": "petty_officer",
@@ -390,10 +381,7 @@
           "chance_percent": 30
         }
       ],
-      "telegraph_line": "WHISTLE RINGS EXPAND",
-      "spare_hint": "{n} MORE TALKS TO PASS HIM",
-      "spare_ready_hint": "THE FORMS ARE IN ORDER",
-      "spare_refusal": "forms still need checks"
+      "telegraph_line": "WHISTLE RINGS EXPAND"
     },
     {
       "id": "rogue_wave",
@@ -425,10 +413,7 @@
           "chance_percent": 30
         }
       ],
-      "telegraph_line": "A WALL OF CRESTS RISES",
-      "spare_hint": "{n} MORE TALKS TO CALM IT",
-      "spare_ready_hint": "IT WILL ACCEPT MERCY",
-      "spare_refusal": "still wants the deck"
+      "telegraph_line": "A WALL OF CRESTS RISES"
     },
     {
       "id": "ped_soton_student",

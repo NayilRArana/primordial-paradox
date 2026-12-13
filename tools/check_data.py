@@ -1431,7 +1431,13 @@ class Checker:
             music = self.want(row, "music", "str", filename, path)
             if music is not None:
                 self.check_music_ref(ids, music, filename, path + ".music")
+            # TIERS 2026-12-13: a monster (tier "monster") cannot be spared, so it has no spare dialogue.
+            is_monster = row.get("tier") == "monster"
             for field_name in ("intro_dialogue", "win_dialogue_kill", "win_dialogue_spare", "lose_dialogue"):
+                if is_monster and field_name == "win_dialogue_spare":
+                    if field_name in row:
+                        self.error(filename, path + "." + field_name, "a monster cannot be spared, so it has no spare dialogue")
+                    continue
                 self.ref(ids, "dialogue", self.want(row, field_name, "str", filename, path),
                          filename, path + "." + field_name)
             trust = self.require(row, "trust_per_talk", "int", filename, path)

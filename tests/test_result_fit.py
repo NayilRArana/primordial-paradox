@@ -82,6 +82,8 @@ def test_every_result_line_wraps_into_the_board():
     enc, d, unlock, gold_line, rises = result_strings()
     for e in enc:
         for key in ("win_dialogue_kill", "win_dialogue_spare", "lose_dialogue"):
+            if key == "win_dialogue_spare" and e.get("tier") == "monster":   # a monster cannot be spared, so it has no spare dialogue
+                continue
             for line in d[e[key]]:
                 assert len(wrap(line)) <= ROWS, (e["id"], line)
                 assert all(len(w) <= COLS for w in line.split(" ")), (e["id"], line)

@@ -37,6 +37,8 @@ function pp_command_state(_battle, _cmd) {
             return { enabled: true, reason: "" };
 
         case PPCommand.spare:
+            // TIERS 2026-12-13: a monster always has to be killed. No spare entry, not even the story exit.
+            if (pp_encounter_is_monster(_battle.encounter)) return { enabled: false, reason: "it will not stop" };
             // Card t_905a18ce (F1): a SPARE the enemy refuses inside its interrupt gate is the story exit (spec 18
             // section 4 rule 4), so the press has to LIVE in that window. Disabling the entry on the spare gate alone
             // made every hp from the interrupt threshold down to the spare line a press that never arrived: spare is
