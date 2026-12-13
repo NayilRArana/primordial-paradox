@@ -330,7 +330,7 @@ def test_the_gml_function_is_the_shape_this_file_reimplements(director_code, her
     assert "PP_FIGHT_DAMAGE_MIN + (PP_FIGHT_DAMAGE_MAX - PP_FIGHT_DAMAGE_MIN) * (_p / 100)" in body, body
     assert "max(1, round(_raw * _battle.actor.power_multiplier))" in body, body
     # The multiplier is the actor's, and the actor's comes from party data.
-    assert "power_multiplier: _party.power_multiplier" in director_code
+    assert "power_multiplier: _c.power_multiplier" in director_code
     assert isinstance(hero["power_multiplier"], (int, float))
     assert 0 < hero["power_multiplier"] <= 1.0, (
         "a multiplier above 1 would lift the whole band past the numbers spec 07 prints")

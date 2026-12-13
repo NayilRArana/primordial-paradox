@@ -1861,11 +1861,13 @@ function pp_battle_step_telegraph(_battle) {
         _battle.arena.soul_id = string(_battle.actor.id);   // card BULLETS-AND-SOUL: which SOUL sheet to draw
         // PHASE J 2026-12-13: the enemy's own bullet sheet and an attack name for every enemy. A pattern that carries a name effect keeps it
         // (Percy, the police); otherwise the enemy row's attack_names (one per turn) or, failing that, the pattern's own name is shown.
-        if (is_struct(_battle.enemy) and variable_struct_exists(_battle.enemy, "bullet_sprite")) _battle.arena.bullet_override = string(_battle.enemy.bullet_sprite);
+        var _ebul = _battle.enemy;
+        if (is_struct(_ebul) and variable_struct_exists(_ebul, "bullet_sprite")) _battle.arena.bullet_override = string(_ebul.bullet_sprite);
         if (_battle.arena.name_steps <= 0 and !pp_pattern_has_name_fx(_pattern)) {
             var _an = "";
-            if (is_struct(_battle.enemy) and variable_struct_exists(_battle.enemy, "attack_names") and is_array(_battle.enemy.attack_names) and array_length(_battle.enemy.attack_names) > 0) {
-                _an = string(_battle.enemy.attack_names[_battle.turn mod array_length(_battle.enemy.attack_names)]);
+            var _erow = _battle.enemy;
+            if (is_struct(_erow) and variable_struct_exists(_erow, "attack_names") and is_array(_erow.attack_names) and array_length(_erow.attack_names) > 0) {
+                _an = string(_erow.attack_names[_battle.turn mod array_length(_erow.attack_names)]);
             } else if (is_struct(_pattern) and variable_struct_exists(_pattern, "name")) {
                 _an = string_upper(string(_pattern.name));
             }
@@ -3115,13 +3117,13 @@ function pp_trip_wave_dx(_row, _steps) {
     return round(sin(_row * 0.28 + _steps * 0.06) * PP_TRIP_AMP);
 }
 
-/// The four tints, all colours of the NES palette (light pink $35, light green $2B, light cyan $3C, light gold $37 in the NES hexes).
+/// The four tints, the lightest step of four palette ramps (violet, moss, sea, gold), looked up by role so the palette decides them.
 function pp_trip_tint(_index) {
     switch (_index mod 4) {
-        case 0: return make_colour_rgb(248, 184, 248);
-        case 1: return make_colour_rgb(184, 248, 184);
-        case 2: return make_colour_rgb(164, 228, 252);
-        case 3: return make_colour_rgb(252, 224, 168);
+        case 0: return pp_role_colour("violet_5");
+        case 1: return pp_role_colour("moss_5");
+        case 2: return pp_role_colour("sea_5");
+        case 3: return pp_role_colour("gold_5");
     }
     return PP_UNTINTED;
 }

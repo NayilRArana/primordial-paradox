@@ -93,7 +93,7 @@ def test_every_enemy_shows_an_attack_name_within_28_columns():
         assert pats, eid
         for p in pats:       # the fallback: the pattern's own name effect or its display name
             assert any(f["kind"] == "name" for f in p.get("fx", [])) or 1 <= len(p["name"]) <= 24, (eid, p["id"])
-    assert "function pp_pattern_has_name_fx(_pattern)" in DIRECTOR and "bullet_override" in ARENA and "_battle.arena.bullet_override" in DIRECTOR
+    assert "function pp_pattern_has_name_fx(_pattern)" in DIRECTOR and "bullet_override" in ARENA and "_battle.arena.bullet_override = string(_ebul.bullet_sprite)" in DIRECTOR
 
 
 def test_no_behaviour_numbers_changed():
@@ -101,3 +101,31 @@ def test_no_behaviour_numbers_changed():
     p = PATTERNS["police_truncheon_sweep"]["frames"]
     assert len(p) == 6 and {g["size"] for g in p} == {8} and {g["speed"] for g in p} == {2.0}
     assert len(PATTERNS["police_laser_lanes"]["frames"]) == 11 and {g["size"] for g in PATTERNS["police_laser_lanes"]["frames"]} == {16}
+
+
+def test_phase_k_percy_swirl_inspector_and_touch_ups():
+    # Percy's lightning is gone from the sea fights: the 16 px swirl takes its place; sizes still match so no grey block falls back
+    for pid in ("percy_wall", "percy_fan"):
+        sprites = {g.get("sprite") for g in PATTERNS[pid]["frames"]}
+        assert "spr_pp_bul_bolt_spin" not in sprites and "spr_pp_bul_swirl16_spin" in sprites, pid
+        for g in PATTERNS[pid]["frames"]:
+            if g.get("sprite") == "spr_pp_bul_swirl16_spin":
+                assert g["size"] == 16
+    assert PATTERNS["percy_gun_volley"]["name"] == "Flintlock Volley"
+    assert [f["text"] for f in PATTERNS["percy_gun_volley"]["fx"] if f["kind"] == "name"] == ["FLINTLOCK VOLLEY"]
+    # the Inspector's finale: cuffs (16) and radio waves and stamps (8); no lightning, no whistle, no prong
+    fin = {(g["size"], g["sprite"]) for g in PATTERNS["police_inspector_finale"]["frames"]}
+    assert fin == {(16, "spr_pp_bul_cuffs_spin"), (8, "spr_pp_bul_radio"), (8, "spr_pp_bul_stamp")}, fin
+    # touch ups are idempotent and keep three colours
+    spec = importlib.util.spec_from_file_location("tub", ROOT / "tools/touch_up_bullets.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for name, size in (("knot", (16, 8)), ("wave", (32, 16)), ("rat", (16, 8))):
+        im, meta = sheet("spr_pp_bul_" + name)
+        assert im.size == size and len({p[:3] for p in im.getdata() if p[3]}) <= 3, name
+    knot, _ = sheet("spr_pp_bul_knot")
+    assert knot.getpixel((6, 7))[3] == 255          # the loose end
+    wave, _ = sheet("spr_pp_bul_wave")
+    assert wave.getpixel((7, 3))[:3] == (252, 252, 252)   # the foam cap
+    sw, meta = sheet("spr_pp_bul_swirl16_spin")
+    assert meta["frame_w"] == 16 and meta["frames"] == 4

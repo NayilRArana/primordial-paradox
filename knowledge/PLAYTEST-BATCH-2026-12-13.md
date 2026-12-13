@@ -65,3 +65,8 @@ that spends no turn. Tests: tests/test_conduit_crit.py. Phases B, C, D pending.
 - Sheets: D:\Remote-Inbox\pp-win\enemy-audit\after-*.png. Tests: tests/test_enemy_bullets.py.
 - NOT done: item 8 (Percy swirl swap), item 10 (knot, wave, crumb frame touch-ups). Unproven in the running game; only seen on contact sheets.
 - Full suite still has failures that are not Phase J: first_fight, look (make_colour_rgb already in HEAD), master_bolt_dealt, project cleanroom and dashes, readme_meta, xref (other agents' work).
+
+## Phase J leftovers (audit items 8 and 10, test repairs)
+- Percy's bolt_spin is now a 16 px swirl in percy_wall and percy_fan (14 groups); Percy Gun Volley is Flintlock Volley (FLINTLOCK VOLLEY). Knot has rope twist and a loose end, wave a foam cap and flecks, rat cheese crumb dots (tools/touch_up_bullets.py, idempotent). Gull chip drop frames not done.
+- Inspector finale: cuffs (16), radio wave and stamps (8), no lightning.
+- test_master_bolt_dealt: pin updated to the intended Phase I design (Master Bolt row reads DEALT WITH x of y; monsters are MAIN QUEST 2). test_xref: say triggers on wall cells are signs read by facing (pp_overworld_confirm_target), so audit_xref only errors when no open neighbour exists. test_look: my Phase H trip tints were raw RGB; now palette roles. test_first_fight: pin was stale since party independence (0c82622).

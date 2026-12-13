@@ -124,6 +124,8 @@ def test_gml_pins():
     assert '"dealt_" + string(_battle.encounter.id)' in bd
     assert 'pp_ledger_set_flag(_battle.ledger, "own_master_bolt", true)' not in bd
     pm = gml("game/scripts/pp_pause_menu/pp_pause_menu.gml")
-    assert '"MONSTERS: SEE MAIN QUEST"' in pm and "pp_ledger_flag(_ledger, \"own_master_bolt\")" in pm
+    # PHASE I 2026-12-13 (intended): the monsters are their own MAIN QUEST 2 row, so the Master Bolt row no longer says "SEE MAIN QUEST";
+    # it reads DEALT WITH x of y and is done by own_master_bolt.
+    assert 'progress: "DEALT WITH "' in pm and "PP_OBJ_KILL_TEXT" in pm and "pp_ledger_flag(_ledger, \"own_master_bolt\")" in pm
     assert "MISSED" not in pm.replace("There is no MISSED state", "") and '"missed"' not in pm
     assert "Kill all storm" not in pm and "no spares allowed" not in pm

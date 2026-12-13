@@ -617,7 +617,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 260,
@@ -639,7 +639,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 310,
@@ -661,7 +661,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 310,
@@ -683,7 +683,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 350,
@@ -705,7 +705,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_swirl16_spin",
           "min_band": 1
         },
         {
@@ -728,7 +728,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_swirl16_spin",
           "min_band": 1
         },
         {
@@ -1060,7 +1060,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 60,
@@ -1082,7 +1082,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 90,
@@ -1104,7 +1104,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 90,
@@ -1126,7 +1126,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 120,
@@ -1148,7 +1148,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 120,
@@ -1170,7 +1170,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin"
+          "sprite": "spr_pp_bul_swirl16_spin"
         },
         {
           "at": 170,
@@ -1192,7 +1192,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_swirl16_spin",
           "min_band": 1
         },
         {
@@ -1215,7 +1215,7 @@
             "amp": 0,
             "period": 60
           },
-          "sprite": "spr_pp_bul_bolt_spin",
+          "sprite": "spr_pp_bul_swirl16_spin",
           "min_band": 1
         },
         {
@@ -6086,7 +6086,7 @@
     },
     {
       "id": "percy_gun_volley",
-      "name": "Percy Gun Volley",
+      "name": "Flintlock Volley",
       "shape": "rain",
       "length": 620,
       "aim": "fixed",
@@ -6365,7 +6365,7 @@
           "at": 0,
           "kind": "name",
           "dur": 70,
-          "text": "GUN VOLLEY",
+          "text": "FLINTLOCK VOLLEY",
           "alt": [
             "FLINTLOCK RISES",
             "PERCY FIRES"

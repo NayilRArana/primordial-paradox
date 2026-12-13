@@ -292,7 +292,12 @@ def run():
             kind, tid = t.get("kind"), t.get("id")
             if (0 <= t.get("x", -1) < (w or 0) and 0 <= t.get("y", -1) < (h or 0) and kind in ("map", "scene", "battle", "say")
                     and coll[t["y"]][t["x"]] == "1"):
-                err("%s: stands on a wall cell (collision 1), so the walker can never enter it" % to)
+                # A sign or door text (say) may sit on a wall cell: the confirm key reads the cell the walker faces
+                # (pp_overworld_confirm_target), so it only needs an open neighbour to stand on. The other kinds fire on entering.
+                _open_nb = any(0 <= t["x"] + dx < (w or 0) and 0 <= t["y"] + dy < (h or 0) and coll[t["y"] + dy][t["x"] + dx] == "0"
+                               for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if kind != "say" or not _open_nb:
+                    err("%s: stands on a wall cell (collision 1), so the walker can never enter it" % to)
             if kind == "map":
                 need(to, "id", tid, map_ids, "maps")
                 if tid in by_map and t.get("spawn") and t["spawn"] not in (by_map[tid].get("spawns") or {}):
