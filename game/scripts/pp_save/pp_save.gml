@@ -291,6 +291,7 @@ function pp_save_scan_after() {
         return pp_save_scan_after();
     }
     _s.scan = 0;
+    pp_save_migrate_old();
     var _pick = _s.slot;
     if (!pp_save_slot_used(_pick)) {
         for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
@@ -299,6 +300,78 @@ function pp_save_scan_after() {
     }
     pp_save_slot_select(_pick);
     return true;
+}
+
+/// Folders (relative to the save area) where earlier builds or a different launch environment left saves: the normal
+/// "default" folder, and the copies nested under AppData/Local/<game> once and twice (the laptop layout, 2026-12-12).
+function pp_save_old_folders() {
+    var _nest = "AppData/Local/PrimordialParadox/";
+    return ["default/", "", _nest + "default/", _nest, _nest + _nest + "default/", _nest + _nest, _nest + _nest + _nest + "default/"];
+}
+
+/// A save buffer read to a validated document, or undefined. No state is touched and nothing is logged.
+function pp_save_peek(_buf) {
+    var _text = pp_save_payload_text(_buf);
+    if (!is_string(_text)) return undefined;
+    try {
+        var _doc = json_parse(_text);
+        if (!is_struct(_doc)) return undefined;
+        var _why = pp_save_validate(_doc);
+        if (_why != "") { show_debug_message("PP: save migrate, a candidate was refused: " + _why); return undefined; }
+        return _doc;
+    } catch (_e) {
+    }
+    return undefined;
+}
+
+/// For every slot the title scan found empty or damaged: look in the old folders, take the valid file with the most
+/// play time, show it to CONTINUE and copy it into the real slot folder. Synchronous, relative names only.
+function pp_save_migrate_old() {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s)) return 0;
+    var _moved = 0;
+    show_debug_message("PP: save migrate, scanning " + string(array_length(pp_save_old_folders())) + " folders");
+    var _folders = pp_save_old_folders();
+    for (var _slot = 1; _slot <= PP_SAVE_SLOTS; _slot++) {
+        if (pp_save_slot_used(_slot)) continue;
+        var _best = undefined;
+        var _best_buf = undefined;
+        var _best_from = "";
+        for (var f = 0; f < array_length(_folders); f++) {
+            var _name = _folders[f] + pp_save_slot_file(_slot);
+            for (var _b = 0; _b < 2; _b++) {
+                var _try = _name + (_b == 1 ? ".bak" : "");
+                try {
+                    if (!file_exists(_try)) continue;
+                    show_debug_message("PP: save migrate, candidate exists: " + _try);
+                    var _buf = buffer_load(_try);
+                    var _doc = pp_save_peek(_buf);
+                    if (is_undefined(_doc) || (!is_undefined(_best) && _doc.play_seconds < _best.play_seconds)) {
+                        buffer_delete(_buf);
+                        continue;
+                    }
+                    if (!is_undefined(_best_buf)) buffer_delete(_best_buf);
+                    _best = _doc;
+                    _best_buf = _buf;
+                    _best_from = _try;
+                } catch (_e) {
+                }
+            }
+        }
+        if (is_undefined(_best)) continue;
+        _s.cache[_slot - 1] = { state: PPSaveState.ready, data: _best, error: "", note: "loaded from an older save folder" };
+        _s.slot_present[_slot - 1] = true;
+        _moved += 1;
+        try {
+            if (!directory_exists("default")) directory_create("default");
+            buffer_save(_best_buf, "default/" + pp_save_slot_file(_slot));
+        } catch (_e) {
+            pp_save_reject_log("migrate slot " + string(_slot), "copy into place failed: " + string(_e.message));
+        }
+        buffer_delete(_best_buf);
+        show_debug_message("PP: save slot " + string(_slot) + " found in an older folder: " + _best_from);
+    }
+    return _moved;
 }
 
 /// True when the scan found a save that was read and validated in this slot.
@@ -786,7 +859,10 @@ function pp_save_parse(_buf) {
 /// A whole number in range, or undefined. Used for every number in the file, so a string "20" and a fraction are both
 /// refused rather than silently coerced.
 function pp_save_number(_value, _min, _max) {
-    if (!is_real(_value)) return undefined;
+    // is_real is false for an int64, and an enum member (PPExit.down is 0) is an int64 in this runtime, so the old
+    // is_real test refused a valid exit row of 0 on every write (2026-12-12, found in the laptop pp_save_reject.log).
+    // is_numeric is true for every number and for a bool, and a bool is not a count, so it is refused by name.
+    if (is_bool(_value) || !is_numeric(_value)) return undefined;
     if (_value != floor(_value)) return undefined;
     if (_value < _min || _value > _max) return undefined;
     return _value;
@@ -794,7 +870,7 @@ function pp_save_number(_value, _min, _max) {
 
 function pp_save_boolish(_value) {
     if (is_bool(_value)) return true;
-    if (!is_real(_value)) return false;
+    if (!is_numeric(_value)) return false;
     return _value == 0 || _value == 1;
 }
 
@@ -827,6 +903,12 @@ function pp_save_flag_allowed(_name) {
     // Trigger flags are derived from a map and a tile by pp_overworld_trigger_flag. Their exact set is a function of
     // the map data, so the name shape is checked here and the tile itself is not second guessed.
     if (string_copy(_name, 1, 5) == "trig_") return true;
+    // pp_overworld sets <enemy id>_killed when a pedestrian or field enemy dies (lines near pp_overworld_ped_encounter
+    // and the recruit kill), one flag per enemy in data\enemies, so the set is the enemy table and not a fixed list.
+    // The repair used to drop these on every write (laptop log 2026-12-12: "flag deck_rat_killed"), which raised the
+    // dead again after a load. The shape is checked, the id is not resolved, for the same reason as the exit rows.
+    var _n = string_length(_name);
+    if (_n > 7 && string_copy(_name, _n - 6, 7) == "_killed") return true;
     return false;
 }
 
@@ -1277,10 +1359,25 @@ function pp_save_draw_panel() {
 // ---------------------------------------------------------------------------------------------------------------
 // Diagnostics and repair before write (2026-12-12: a save after Percy read back DAMAGED and the cause was never shown)
 
-/// Append one line to pp_save_reject.log next to the save file and next to the exe. Never throws, never stops play.
+/// The ONE name builder for every file this game writes into its save area. GameMaker prefixes the save area itself
+/// (%LOCALAPPDATA%\<game id>), so a name must be relative: an absolute path (game_save_id, working_directory or an
+/// environment variable plus a name) is prefixed a second time and the file lands in a nested copy of the profile path
+/// (seen on the laptop, 2026-12-12). Anything that looks absolute is cut down to its last segment.
+function pp_save_area_path(_name) {
+    var _n = string_replace_all(string(_name), "\\", "/");
+    if (string_pos(":", _n) > 0 || string_char_at(_n, 1) == "/") {
+        var _last = string_last_pos("/", _n);
+        if (_last > 0) _n = string_copy(_n, _last + 1, string_length(_n) - _last);
+        _n = string_replace_all(_n, ":", "");
+    }
+    return _n;
+}
+
+/// Append one line to pp_save_reject.log in the save area. Never throws, never stops play. (The second copy next to
+/// the exe was removed: it went through working_directory, an absolute path, and landed in a nested folder.)
 function pp_save_reject_log(_where, _reason) {
     var _line = date_datetime_string(date_current_datetime()) + " | " + string(_where) + " | " + string(_reason);
-    var _paths = [game_save_id + "pp_save_reject.log", working_directory + "pp_save_reject.log"];
+    var _paths = [pp_save_area_path("pp_save_reject.log")];
     for (var i = 0; i < array_length(_paths); i++) {
         try {
             var _f = file_text_open_append(_paths[i]);
@@ -1314,7 +1411,7 @@ function pp_save_repair(_d, _why) {
         var _map = pp_data_find(global.pp_data.maps.maps, _d.map);
         if (is_undefined(_map)) { pp_save_reject_log("write " + _why, "map not in data: " + string(_d.map)); return false; }
         var _num = function(_v, _lo, _hi, _def) {
-            if (!is_real(_v) || is_nan(_v) || _v == infinity || _v == -infinity) return _def;
+            if (!is_numeric(_v) || is_nan(_v) || _v == infinity || _v == -infinity) return _def;
             return clamp(floor(_v), _lo, _hi);
         };
         var _checks = [["x", 0, _map.width - 1, 0], ["y", 0, _map.height - 1, 0], ["max_hp", 1, PP_SAVE_MAX_HP, 20],
@@ -1364,7 +1461,7 @@ function pp_save_repair(_d, _why) {
         var _rows = [];
         for (var e = 0; e < array_length(_d.fight_exits) && e < PP_SAVE_MAX_EXIT_ROWS; e++) {
             var _r = _d.fight_exits[e];
-            if (is_struct(_r) && variable_struct_exists(_r, "round") && !is_real(_r.round)) _r.round = 0;
+            if (is_struct(_r) && variable_struct_exists(_r, "round") && !is_numeric(_r.round)) _r.round = 0;
             if (pp_save_exit_row_problem(_r) == "") array_push(_rows, _r);
             else array_push(_notes, "exit row " + string(e) + ": " + pp_save_exit_row_problem(_r));
         }
@@ -1381,6 +1478,8 @@ function pp_save_repair(_d, _why) {
         var _txt = "";
         for (var n = 0; n < array_length(_notes); n++) _txt += (n > 0 ? "; " : "") + string(_notes[n]);
         pp_save_reject_log("write " + _why + " repaired", _txt);
+        // A repair means the save document was wrong before the write. It is a safety net, not a normal step.
+        show_debug_message("PP: !!! SAVE REPAIR FIRED, this is a bug in whatever built the document: " + _txt);
     }
     return true;
 }

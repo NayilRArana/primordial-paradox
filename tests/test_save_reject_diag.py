@@ -6,9 +6,10 @@ SAVE = (ROOT / "game/scripts/pp_save/pp_save.gml").read_text(encoding="utf-8-sig
 TITLE = (ROOT / "game/scripts/pp_title/pp_title.gml").read_text(encoding="utf-8-sig")
 
 
-def test_reject_log_goes_next_to_save_and_exe():
-    assert 'game_save_id + "pp_save_reject.log"' in SAVE
-    assert 'working_directory + "pp_save_reject.log"' in SAVE
+def test_reject_log_goes_to_the_save_area_by_a_relative_name_only():
+    assert 'pp_save_area_path("pp_save_reject.log")' in SAVE
+    assert 'game_save_id + "pp_save_reject.log"' not in SAVE
+    assert 'working_directory + "pp_save_reject.log"' not in SAVE
 
 
 def test_every_parse_refusal_logs_the_rule():

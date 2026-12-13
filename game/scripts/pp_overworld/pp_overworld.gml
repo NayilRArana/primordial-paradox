@@ -2387,7 +2387,7 @@ function pp_flow_credits_start(_variant) {
             show_debug_message("PP: " + (_kill_save ? "kill" : "recruit") + " save " + (_wrote ? "written" : "refused"));
         } catch (_err) {
             show_debug_message("PP: recruit save failed: " + string(_err.message));
-            var _f = file_text_open_append(game_save_id + "pp_recruit_save_error.txt");
+            var _f = file_text_open_append(pp_save_area_path("pp_recruit_save_error.txt"));
             if (_f >= 0) {
                 file_text_write_string(_f, string(_err.message) + " | " + string(_err.longMessage));
                 file_text_writeln(_f);

@@ -73,7 +73,10 @@ def test_quay_pedestrian_in_front_of_top_left_house_is_gated():
     ped = [t for t in quay["triggers"] if t.get("marker_kind") == "pedestrian"]
     assert any(t["x"] == 10 and t["y"] == 9 for t in ped)
     hidden = function_body(OVERWORLD, "pp_overworld_marker_hidden")
-    assert "percy_resolved" in hidden
+    # The gate is pp_world_percy_gone (percy_resolved, percy_killed or percy_spared), not a literal flag in the body.
+    assert "pp_world_percy_gone()" in hidden
+    gone = function_body(OVERWORLD, "pp_world_percy_gone")
+    assert "percy_resolved" in gone
 
 
 def test_zander_sheet_is_the_fitted_castlevania_sheet_pinned_by_hash():

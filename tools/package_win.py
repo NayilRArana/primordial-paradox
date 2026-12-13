@@ -14,7 +14,7 @@ with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         if rel == "data.win": src = os.path.join(OUT, "PrimordialParadox.win")
         elif rel == "PrimordialParadox.exe": src = RUNNER
         elif rel == "PLAYTEST.txt":
-            z.writestr(n, f"Primordial Paradox playtest build\nSource commit {label}; real compile 2026-12-12, runtime 2026.0.0.23 and its matching Runner.exe.\nIf the game closes on an error it shows the error text and writes pp_crash.log next to the exe.\nRun PrimordialParadox.exe. Windows may show a SmartScreen warning because the exe is unsigned: More info, Run anyway.\n")
+            z.writestr(n, f"Primordial Paradox playtest build\nSource commit {label}; real compile 2026-12-12, runtime 2026.0.0.23 and its matching Runner.exe.\nIf the game closes on an error it shows the error text and writes pp_crash.log in the PrimordialParadox folder under LocalAppData.\nRun PrimordialParadox.exe. Windows may show a SmartScreen warning because the exe is unsigned: More info, Run anyway.\n")
             continue
         else: src = os.path.join(OUT, rel.replace("/", os.sep))
         z.write(src, n)
