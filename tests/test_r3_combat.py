@@ -115,7 +115,7 @@ def test_trident_row_gates_zander_behind_percy_dead():
     # Before the flag: the direct wielder and wielders checks do not include zander for the trident, so the
     # only branch that can return true for zander is the pass branch, and it requires the flag to be set.
     assert "pass_on_death_to" in wields and "pass_flag" in wields
-    assert "pp_equip_flag_set(string(_row.pass_flag))" in wields
+    assert "pp_equip_flag_in(_flags, string(_row.pass_flag))" in wields
     assert 'string(_row.pass_on_death_to) == _m' in wields
     # After the flag: that same branch returns true for zander. This mirrors pp_equip_wields line by line for
     # the trident row, with the flag off and on.

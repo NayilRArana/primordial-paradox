@@ -1286,6 +1286,13 @@ function pp_battle_sub_step(_battle) {
 /// Start the chosen command, unless a High party swaps it first (data: command_swap_chance_percent, swap_pool). A swap
 /// says so on a board and the swapped command starts when the board closes (after_message "do_action").
 function pp_battle_commit_action(_battle) {
+    // PLAYTEST BATCH 2026-12-13: Tripping (data: lose_turn_chance_percent) can cost the whole turn. The command is not run;
+    // the board says so and the round goes on as if the member had acted.
+    var _trip = pp_battle_effect_max(_battle, "actor", "lose_turn_chance_percent");
+    if (_trip > 0 && pp_rng_int(_battle.rng, 0, 99) < _trip) {
+        pp_battle_say(_battle, ["* " + string(_battle.actor.name) + " trips over a seagull.", "* The turn is lost."], "enemy_turn");
+        return;
+    }
     var _swap = pp_battle_high_swap(_battle);
     if (_swap.swapped) {
         var _from = "";
@@ -1536,7 +1543,7 @@ function pp_battle_begin_action(_battle) {
                         if (_applied > 0 && !_has_use_lines) array_push(_lines, pp_battle_effect_line(_inflicts, "inflict_line", _who_name));
                         else if (_applied == 0) array_push(_lines, "* It has no effect.");
                         // The first time it lands, say what it does so the tag on the plate makes sense.
-                        if (_applied == 2) {
+                        if (_applied > 0) {
                             var _hint = pp_battle_effect_hint(_inflicts, _who_side);
                             if (_hint != "") array_push(_lines, "* " + _hint);
                         }
@@ -1549,7 +1556,7 @@ function pp_battle_begin_action(_battle) {
                     if (_inflicts2 != "") {
                         var _applied2 = pp_battle_apply_effect(_battle, "enemy", _inflicts2, _item_turns);
                         if (_applied2 > 0 && !_has_use_lines && _battle.enemy_hp > 0) array_push(_lines, pp_battle_effect_line(_inflicts2, "inflict_line", _battle.enemy.name));
-                        if (_applied2 == 2 && _battle.enemy_hp > 0) {
+                        if (_applied2 > 0 && _battle.enemy_hp > 0) {
                             var _hint2 = pp_battle_effect_hint(_inflicts2, "enemy");
                             if (_hint2 != "") array_push(_lines, "* " + _hint2);
                         }
@@ -1562,7 +1569,7 @@ function pp_battle_begin_action(_battle) {
                 var _also_side = (variable_struct_exists(_item, "also_target") && _item.also_target == "enemy") ? "enemy" : "actor";
                 var _also_turns = variable_struct_exists(_item, "also_duration_turns") ? _item.also_duration_turns : -1;
                 var _also_applied = pp_battle_apply_effect(_battle, _also_side, _item.also_inflicts, _also_turns);
-                if (_also_applied == 2) {
+                if (_also_applied > 0) {
                     var _also_hint = pp_battle_effect_hint(_item.also_inflicts, _also_side);
                     if (_also_hint != "") array_push(_lines, "* " + _also_hint);
                 }
@@ -1776,7 +1783,8 @@ function pp_battle_after_message(_battle) {
             return;
         }
         // Snow (data: actions_per_turn 2): the party has acted once this round, so it acts once more before the enemy answers.
-        if (!_battle.snow_used && pp_battle_has_effect(_battle, "actor", "snow")) {
+        // PLAYTEST BATCH 2026-12-13: any effect with actions_per_turn 2 (Snow, Jittery) gives the second round, not only Snow.
+        if (!_battle.snow_used && pp_battle_effect_max(_battle, "actor", "actions_per_turn") >= 2) {
             _battle.snow_used = true;
             pp_battle_say(_battle, ["* Wired! Act again."], "menu");
             return;
@@ -1981,6 +1989,8 @@ function pp_battle_effect_line(_effect_id, _field, _target_name) {
 /// What a status does, in one plain line for the side it landed on (data: hint_actor, hint_enemy), or "" when it has none.
 function pp_battle_effect_hint(_effect_id, _target) {
     var _def = pp_battle_status_def(_effect_id);
+    // PLAYTEST BATCH 2026-12-13: every status carries a plain sentence of what it does (data: plain), said whenever it is applied.
+    if (!is_undefined(_def) && variable_struct_exists(_def, "plain") && string(_def.plain) != "") return string(_def.plain);
     var _field = (_target == "actor") ? "hint_actor" : "hint_enemy";
     if (is_undefined(_def) || !variable_struct_exists(_def, _field)) return "";
     return string(_def[$ _field]);
@@ -3617,6 +3627,8 @@ function pp_battle_draw_menu(_battle) {
         // line holds.
         var _held = pp_battle_weapon_name(_battle);
         if (_held != "") pp_font_draw(pp_text_fit("HELD: " + _held, 28), 16, PP_FRAME_H - (is_undefined(_lb) ? 16 : 20), 1);
+        var _insp = pp_battle_status_inspect_line(_battle);
+        if (_insp != "") pp_font_draw(pp_text_fit(_insp, 28), 16, PP_FRAME_H - (is_undefined(_lb) ? 16 : 20) - 9, 1);
     }
 }
 
@@ -4109,25 +4121,76 @@ function pp_battle_draw_sub(_battle) {
         pp_font_draw(pp_text_fit(string(is_struct(_who) ? _who.name : "") + ": " + string(_power.name), 27), 24, _y, 1);
         pp_font_draw("DAMAGE " + string(_power.power) + "  COST " + string(_power.cost), 24, _y + 14, 1);
     } else {
-        // Minimal read of the item under the cursor so non-heal rows (no heal field) cannot crash the band; the full
-        // item picker is a separate task.
-        var _ic = clamp(_battle.item_cursor, 0, max(0, array_length(_battle.actor.items) - 1));
-        var _item = (array_length(_battle.actor.items) > 0) ? _battle.actor.items[_ic] : undefined;
-        if (is_undefined(_item)) return false;
-        var _stat = "";
-        if (variable_struct_exists(_item, "heal")) _stat = "HEAL " + string(_item.heal);
-        else if (variable_struct_exists(_item, "will_heal")) _stat = "WILL " + string(_item.will_heal);
-        else if (variable_struct_exists(_item, "damage")) _stat = "DAMAGE " + string(_item.damage);
-        pp_font_draw(pp_text_fit(string(_item.name), 27), 24, _y, 1);
-        pp_font_draw(pp_text_fit(_stat + "  LEFT " + string(array_length(_battle.actor.items)), 27), 24, _y + 14, 1);
-        // R16 (2026-12-04): looking at an item tells the player what it does. The row's own description
-        // (data/items.json description, or description_by_tier on a tiered row) is drawn under the stats.
-        var _desc = "";
-        if (variable_struct_exists(_item, "description")) _desc = string(_item.description);
-        else if (variable_struct_exists(_item, "description_by_tier")) _desc = string(_item.description_by_tier[clamp(pp_kill_tier(), 0, array_length(_item.description_by_tier) - 1)]);
-        if (_desc != "") pp_font_draw(pp_text_fit(_desc, 27), 24, _y + 24, 1);
+        return pp_battle_draw_item_list(_battle);
     }
     pp_font_draw("Z USE   X BACK", 24, _y + 34, 1);
+    return true;
+}
+
+/// The plain sentence of what an item does, for the item menu: "Restores 6 HP.", "Throw at the enemy: Tipsy for 3 turns."
+function pp_item_plain_text(_item) {
+    var _kind = variable_struct_exists(_item, "kind") ? string(_item.kind) : "heal";
+    var _t = "";
+    var _turns = variable_struct_exists(_item, "duration_turns") ? string(_item.duration_turns) : "";
+    switch (_kind) {
+        case "heal": _t = "Restores " + string(variable_struct_exists(_item, "heal") ? _item.heal : 0) + " HP."; break;
+        case "will_heal": _t = "Restores " + string(variable_struct_exists(_item, "will_heal") ? _item.will_heal : 0) + " WILL."; break;
+        case "cure":
+            var _cd = pp_battle_status_def(variable_struct_exists(_item, "cures") ? _item.cures : "");
+            _t = "Cures " + (is_undefined(_cd) ? "a status" : string(_cd.name)) + "."; break;
+        case "attack": _t = "Hits the enemy for " + string(variable_struct_exists(_item, "damage") ? _item.damage : 0) + "."; break;
+        case "inflict":
+            var _id = pp_battle_status_def(variable_struct_exists(_item, "inflicts") ? _item.inflicts : "");
+            var _nm = is_undefined(_id) ? "a status" : string(_id.name);
+            _t = ((variable_struct_exists(_item, "target") && _item.target == "self") ? "You get " : "The enemy gets ") + _nm + (_turns != "" ? " for " + _turns + " turns." : ".");
+            break;
+    }
+    if (_kind == "attack" && variable_struct_exists(_item, "inflicts") && _item.inflicts != "") {
+        var _ad = pp_battle_status_def(_item.inflicts);
+        if (!is_undefined(_ad)) _t += " Then " + string(_ad.name) + ".";
+    }
+    if (variable_struct_exists(_item, "also_inflicts") && _item.also_inflicts != "") {
+        var _bd = pp_battle_status_def(_item.also_inflicts);
+        var _side = (variable_struct_exists(_item, "also_target") && _item.also_target == "enemy") ? "the enemy gets " : "you get ";
+        if (!is_undefined(_bd)) _t += " But " + _side + string(_bd.name) + ".";
+    }
+    return _t;
+}
+
+/// How many of this item the party holds (the bag lists one entry per item).
+function pp_item_count_owned(_battle, _item) {
+    var _n = 0;
+    for (var i = 0; i < array_length(_battle.actor.items); i++) if (string(_battle.actor.items[i].id) == string(_item.id)) _n += 1;
+    return _n;
+}
+
+/// The item menu in the command band: up to three rows around the cursor (a clear arrow on the chosen one, the full name,
+/// the count owned), then the plain sentence of what it does and who it lands on, then the keys.
+function pp_battle_draw_item_list(_battle) {
+    var _items = _battle.actor.items;
+    var _n = array_length(_items);
+    if (_n <= 0) return false;
+    var _cur = clamp(_battle.item_cursor, 0, _n - 1);
+    var _cap = 3;
+    var _top = clamp(_cur - (_cap - 1), 0, max(0, _n - _cap));
+    var _y0 = PP_MENU_TOP + 4;
+    pp_font_draw("ITEMS   Z USE  X BACK", 16, _y0, 1);
+    for (var i = 0; i < _cap && _top + i < _n; i++) {
+        var _it = _items[_top + i];
+        var _yy = _y0 + 9 + i * 8;
+        if (_top + i == _cur) {
+            draw_set_colour(pp_role_colour("dim"));
+            draw_rectangle(10, _yy - 1, 232, _yy + 7, false);
+            pp_font_draw(">", 14, _yy, 1);
+        }
+        pp_font_draw(pp_text_fit(string(_it.name), 20), 24, _yy, 1);
+        var _cnt = "x" + string(pp_item_count_owned(_battle, _it));
+        pp_font_draw(_cnt, 232 - pp_font_width(_cnt), _yy, 1);
+    }
+    var _sel = _items[_cur];
+    var _tgt = (variable_struct_exists(_sel, "kind") && (_sel.kind == "attack" || (_sel.kind == "inflict" && !(variable_struct_exists(_sel, "target") && _sel.target == "self")))) ? "ON THE ENEMY" : "ON YOU";
+    var _lines = pp_font_wrap(_tgt + ". " + pp_item_plain_text(_sel), 28);
+    for (var k = 0; k < min(3, array_length(_lines)); k++) pp_font_draw(_lines[k], 16, _y0 + 9 + 3 * 8 + 3 + k * 8, 1);
     return true;
 }
 
@@ -4210,6 +4273,32 @@ function pp_battle_marker_index(_battle) {
     return pp_battle_next_striker(_battle);
 }
 
+/// A member's status mark: the first active effect's boxed icon with its turns left, and +N when there are more. Any member,
+/// not only the one choosing (a member who is not choosing keeps their effects in their party record).
+function pp_battle_member_effects(_battle, _i) {
+    if (_i == _battle.party_index) return _battle.actor_effects;
+    if (_i < array_length(_battle.party) && variable_struct_exists(_battle.party[_i], "effects") && is_array(_battle.party[_i].effects)) return _battle.party[_i].effects;
+    return [];
+}
+
+function pp_battle_draw_member_status(_battle, _i, _x, _y) {
+    var _list = pp_battle_member_effects(_battle, _i);
+    if (array_length(_list) <= 0) return false;
+    pp_battle_draw_status_badge(_list[0], _x, _y);
+    if (array_length(_list) > 1) pp_font_draw("+" + string(array_length(_list) - 1), _x + 18, _y + 1, 1);
+    return true;
+}
+
+/// The one line the menu shows for the effects on the member choosing: what the first one does, cycling every 100 steps.
+function pp_battle_status_inspect_line(_battle) {
+    var _list = _battle.actor_effects;
+    if (array_length(_list) <= 0) return "";
+    var _e = _list[(_battle.phase_steps div 100) mod array_length(_list)];
+    var _def = pp_battle_status_def(_e.id);
+    var _txt = (!is_undefined(_def) && variable_struct_exists(_def, "plain")) ? string(_def.plain) : string(_e.name);
+    return string_upper(string(_e.name)) + ": " + _txt;
+}
+
 /// The party panel: the layout's party members as portraits with their own two thin meters, then the HP and WILL bars of the member whose turn it is.
 function pp_battle_draw_party_b(_battle, _lb) {
     var _q = _lb.panel;
@@ -4237,6 +4326,8 @@ function pp_battle_draw_party_b(_battle, _lb) {
             }
         }
         if (i == _battle.party_index) pp_battle_draw_status_fx(_battle, "actor", _px, _q.party_y, 24, 32, 2);
+        // PLAYTEST BATCH 2026-12-13: every member shows their own status mark on the portrait (icon, turns left, +N more).
+        pp_battle_draw_member_status(_battle, i, _px, _q.party_y + 22);
         // The member's name under the portrait (the layout's own `name`), centred on the 24 px sheet.
         var _pname = pp_text_fit(_slots[i].name, 8);
         pp_font_draw(_pname, max(4, _px + _q.name_dx - floor(pp_font_width(_pname) / 2)), _q.name_y, 1);

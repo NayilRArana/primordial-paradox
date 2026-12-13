@@ -162,8 +162,10 @@ def test_equip_selection_is_unambiguous_and_reequip_is_visible():
 
 
 def test_battle_item_shows_its_description():
-    draw = body(DIRECTOR, "pp_battle_draw_sub")
-    assert '_item.description' in draw and "description_by_tier" in draw
+    # PLAYTEST BATCH 2026-12-13: the item menu now shows a plain sentence of the effect (pp_item_plain_text); the flavour
+    # description stays in the data row and the shop.
+    draw = body(DIRECTOR, "pp_battle_draw_item_list")
+    assert "pp_item_plain_text(_sel)" in draw
     items = load("data", "items.json")["items"]
     for row in items:
         if row.get("kind") in ("consumable", "heal", "status", "food"):

@@ -23,6 +23,7 @@ EXEMPT = [
      "fixed UI strings from data/talk_live or the layout, audited by tools/check_text_fit.py; the screen-edge net backs them"),
     (r"^pp_equip_ui_text\(\"held_tag\"", "a four letter tag from data/ui text"),
     (r"^_num \+ _word$", "equip stat difference: a signed integer plus a fixed word from data/items.json equip_ui (harder, lower, higher, SAME), at most 12 glyphs in a 28 column row"),
+    (r"^_cnt$|^\"\+\" \+ string\(array_length\(_list\) - 1\)$|^_marks$", "item count xN, the +N status count and the conduit marks: a few glyphs, bounded by data"),
     (r"^_pname$", "already fitted on the line above by pp_text_fit"),
     (r"^string_upper\(_rows\[i\]\)$", "talk rows are produced by pp_font_wrap at the box columns"),
     (r"^\"OVERWRITE SLOT \"", "fixed words plus one digit"),

@@ -4,6 +4,7 @@
   "status_effects": [
     {
       "id": "tipsy",
+      "plain": "Slower SOUL. A tipsy enemy hits softer.",
       "name": "Tipsy",
       "description": "Speed halved. The SOUL moves at half speed; a tipsy enemy hits at half damage.",
       "duration_turns": 3,
@@ -30,6 +31,7 @@
     },
     {
       "id": "high",
+      "plain": "Commands may swap. A high enemy may whiff.",
       "name": "High",
       "description": "Commands get swapped at random; a high enemy may whiff its attack.",
       "duration_turns": 3,
@@ -60,6 +62,7 @@
     },
     {
       "id": "hungover",
+      "plain": "Lose 2 HP each turn. Builders Tea cures it.",
       "name": "Hungover",
       "description": "Lose 2 HP at the end of every turn. Builders Tea cures it.",
       "duration_turns": 4,
@@ -91,6 +94,7 @@
     },
     {
       "id": "snow",
+      "plain": "Act twice this turn.",
       "name": "Snow",
       "description": "Wired. The party acts twice this turn.",
       "duration_turns": 1,
@@ -113,6 +117,7 @@
     },
     {
       "id": "charm",
+      "plain": "Cannot attack while it lasts.",
       "name": "Charm",
       "description": "Target skips its next attacks (one per turn left).",
       "duration_turns": 2,
@@ -134,6 +139,7 @@
     },
     {
       "id": "blind",
+      "plain": "Misses its next attack.",
       "name": "Blind",
       "description": "Target misses its next attack.",
       "duration_turns": 1,
@@ -155,6 +161,7 @@
     },
     {
       "id": "drunk",
+      "plain": "Slower SOUL, commands may swap. Enemy hits softer.",
       "name": "Drunk",
       "description": "Tipsy plus stumbling: SOUL at half speed, commands may swap; a drunk enemy hits weaker and may whiff.",
       "duration_turns": 3,
@@ -182,6 +189,7 @@
     },
     {
       "id": "poison",
+      "plain": "Lose 2 HP each turn, never the last.",
       "name": "Poison",
       "description": "Lose 2 HP at the end of every turn (never the last HP). Builders Tea cures it.",
       "duration_turns": 3,
@@ -209,6 +217,7 @@
     },
     {
       "id": "regen",
+      "plain": "Recover 2 HP each turn.",
       "name": "Regen",
       "description": "Recover 2 HP at the end of every turn. Party only.",
       "duration_turns": 2,
@@ -230,6 +239,7 @@
     },
     {
       "id": "frightened",
+      "plain": "The enemy hits at 70 percent.",
       "name": "Frightened",
       "description": "The enemy has heard what you do. It cowers and hits at 70 percent.",
       "duration_turns": 4,
@@ -251,6 +261,7 @@
     },
     {
       "id": "terrified",
+      "plain": "Too scared to attack this turn.",
       "name": "Terrified",
       "description": "The enemy is too scared to attack on its first turn.",
       "duration_turns": 1,
@@ -272,6 +283,7 @@
     },
     {
       "id": "seasick",
+      "plain": "Slower SOUL, commands may swap.",
       "name": "Seasick",
       "description": "Wobbly: the SOUL moves at 60 percent speed and commands may swap; a seasick enemy hits softer.",
       "duration_turns": 3,
@@ -297,6 +309,7 @@
     },
     {
       "id": "full",
+      "plain": "Slower SOUL, but regain 2 HP each turn.",
       "name": "Full",
       "description": "Slow but mending: SOUL at 70 percent speed, regain 2 HP at the end of every turn.",
       "duration_turns": 2,
@@ -322,6 +335,7 @@
     },
     {
       "id": "saucy",
+      "plain": "Faster SOUL, commands may swap.",
       "name": "Saucy",
       "description": "Slippery: the SOUL slides at 130 percent speed and commands may swap.",
       "duration_turns": 3,
@@ -345,6 +359,7 @@
     },
     {
       "id": "smug",
+      "plain": "The enemy hits at 85 percent.",
       "name": "Smug",
       "description": "The target rolls its eyes: it hits at 85 percent damage.",
       "duration_turns": 3,
@@ -366,6 +381,7 @@
     },
     {
       "id": "pride",
+      "plain": "Regain 1 HP each turn.",
       "name": "Pride",
       "description": "Scarf up: regain 1 HP at the end of every turn.",
       "duration_turns": 4,
@@ -389,6 +405,7 @@
     },
     {
       "id": "puffed",
+      "plain": "Faster SOUL, commands may swap.",
       "name": "Puffed",
       "description": "Cloud cover: the SOUL moves at 115 percent speed, but commands may swap.",
       "duration_turns": 3,
@@ -413,6 +430,7 @@
     },
     {
       "id": "wheezy",
+      "plain": "Lose 1 HP each turn.",
       "name": "Wheezy",
       "description": "A noir cough: lose 1 HP at the end of every turn.",
       "duration_turns": 3,
@@ -437,6 +455,7 @@
     },
     {
       "id": "mellow",
+      "plain": "Slower SOUL, commands may swap, regain 1 HP a turn.",
       "name": "Mellow",
       "description": "Slow and easily amused: SOUL at 60 percent speed, commands may swap, regain 1 HP a turn.",
       "duration_turns": 3,
@@ -462,6 +481,7 @@
     },
     {
       "id": "jittery",
+      "plain": "Act twice, then lose 2 HP each turn.",
       "name": "Jittery",
       "description": "Wired: act twice, then pay for it. Lose 2 HP at the end of every turn.",
       "duration_turns": 2,
@@ -487,16 +507,18 @@
     },
     {
       "id": "tripping",
+      "plain": "May trip and lose the turn. Commands may swap.",
       "name": "Technicolour",
-      "description": "The quay looks like a screensaver: commands swap 40 percent of the time, SOUL at 90 percent speed.",
+      "description": "The quay looks like a screensaver: 30 percent of the time you trip and lose the turn, commands swap 20 percent of the time, SOUL at 90 percent speed.",
       "duration_turns": 3,
       "stacking": "refresh",
       "tick_effect": "none",
       "tick_amount": 0,
-      "command_swap_chance_percent": 40,
+      "lose_turn_chance_percent": 30,
+      "command_swap_chance_percent": 20,
       "arena_move_multiplier_percent": 90,
       "self_only": true,
-      "hint_actor": "The seagulls are in colour.",
+      "hint_actor": "You may trip and lose the turn.",
       "applied_by": [
         "technicolour_blotter"
       ],
@@ -510,6 +532,7 @@
     },
     {
       "id": "shroomed",
+      "plain": "Commands may swap. Slower SOUL.",
       "name": "Shroomed",
       "description": "The carpet breathes: commands swap 30 percent of the time, SOUL at 80 percent speed.",
       "duration_turns": 3,
