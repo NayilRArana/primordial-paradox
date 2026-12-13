@@ -1842,6 +1842,13 @@ function pp_battle_after_message(_battle) {
     pp_battle_phase_set(_battle, PPBattlePhase.menu);
 }
 
+/// Phase L: the enemy row's title_line (a short place or role line shown with its name, "SOLENT" for Mollie Dunn), or "".
+function pp_battle_enemy_title(_battle) {
+    var _e = _battle.enemy;
+    if (!is_struct(_e) or !variable_struct_exists(_e, "title_line")) return "";
+    return string_upper(string(_e.title_line));
+}
+
 /// True when a pattern's fx list holds a name effect (the arena then shows that name itself, at its own time).
 function pp_pattern_has_name_fx(_pattern) {
     if (!is_struct(_pattern) or !variable_struct_exists(_pattern, "fx")) return false;
@@ -3438,6 +3445,8 @@ function pp_battle_draw(_battle) {
         // outside the frame, so the name is centred on x 48, the nearest 8 px cell boundary that holds the longest
         // name whole (x 4 to x 92) and still reads as the enemy's own label.
         pp_font_draw_centre(pp_text_fit(string(_battle.enemy.name), 13), 48, 56, 1);
+        var _title_a = pp_battle_enemy_title(_battle);   // Phase L: a row's own title line (Mollie Dunn: SOLENT) under the name
+        if (_title_a != "") pp_font_draw_centre(pp_text_fit(_title_a, 13), 48, 65, 1);
 
         // Enemy health bar, twice the slot's width, under the enemy's own body: on the deck that is x 8 to 71,
         // y 100 to 103, inside the strip's lower band and clear of the party column.
@@ -4786,6 +4795,8 @@ function pp_battle_draw_plate_b(_battle, _lb) {
     var _p = _lb.plate;
     pp_battle_window_b(_p.x, _p.y, _p.w, _p.h);
     pp_font_draw_centre(pp_text_fit(string(_battle.enemy.name), 13), _p.x + _p.w * 4, _p.name_y, 1);
+    var _title_b = pp_battle_enemy_title(_battle);   // Phase L: the title line sits on the plate's top edge, above the name
+    if (_title_b != "") pp_font_draw_centre(pp_text_fit(_title_b, 13), _p.x + _p.w * 4, _p.y - 9, 1);
     // Card t_8dcd842f: the plate's two meters read the same struct as the party's, so the MERCY bar the TALK
     // options move is drawn from the value the fight holds and not from a second clamp at the draw call.
     var _hud = pp_battle_hud_state(_battle);

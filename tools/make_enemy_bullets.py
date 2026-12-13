@@ -131,10 +131,66 @@ def sheets():
     return s
 
 
+def hourglass(k):
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    Y, N, W = C["Y"] + (255,), C["N"] + (255,), C["W"] + (255,)
+    d.rectangle((3, 0, 28, 3), fill=Y)
+    d.rectangle((3, 28, 28, 31), fill=Y)
+    d.polygon([(6, 4), (25, 4), (16, 15)], outline=Y)
+    d.polygon([(6, 27), (25, 27), (16, 16)], outline=Y)
+    top = 10 + 3 * k            # sand drains from the top bulb into the bottom one
+    for y in range(top, 15):
+        half = int((15 - y) * 0.95)
+        d.line((16 - half + 1, y, 16 + half, y), fill=N)
+    for y in range(27 - (6 + 3 * k), 27):
+        half = int((y - 16) * 0.95)
+        d.line((16 - half + 1, y, 16 + half, y), fill=N)
+    d.line((8, 6, 12, 10), fill=W)
+    d.line((8, 25, 12, 21), fill=W)
+    d.point((16, 16), fill=N)
+    return im
+
+
+def cutlass16(k):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    W, G, Y = C["W"] + (255,), C["G"] + (255,), C["Y"] + (255,)
+    d.arc((1, 0, 15, 14), 200, 340, fill=W, width=2)       # the curved blade
+    d.arc((2, 2, 14, 13), 205, 335, fill=G, width=1)       # its back edge
+    d.rectangle((6, 12, 9, 13), fill=Y)                    # the guard
+    d.rectangle((7, 14, 8, 15), fill=Y)                    # the grip
+    return rot(im, k)
+
+
+def more_sheets(s):
+    s["clipboard"] = two([".WWYYWW.", "GGGGGGGG", "GWWWWWWG", "GWGGGGWG", "GWWWWWWG", "GWGGGWWG", "GWWWWWWG", ".GGGGGG."],
+                         [".WWYYWW.", "GGGGGGGG", "GWWWWWWG", "GWGGGGWG", "GWWWWWWG", "GWGGWWWG", "GWWWWWWG", ".GGGGGG."])
+    s["ball"] = two(["..SSSS..", ".SSWSSS.", "SSWSSSSS", "SWSSSSDS", "SWSSSSDS", "SSWSSDSS", ".SSSDDS.", "..SSSS.."],
+                    ["..SSSS..", ".SSSSWS.", "SSSSSWSS", "SDSSSSWS", "SDSSSSWS", "SSDSSWSS", ".SDDSSS.", "..SSSS.."])
+    s["shield"] = two([".UUUUUU.", "UWWWWWWU", "UWGGGGWU", "UWWWWWWU", "UWUUUUWU", ".UWUUWU.", "..UWWU..", "...UU..."],
+                      [".UUUUUU.", "UWWWWWWU", "UWWGGGWU", "UWWWWWWU", "UWUUUUWU", ".UWUUWU.", "..UWWU..", "...UU..."])
+    s["rung"] = two(["........", "TT....TT", "TTKKKKTT", "TNNNNNNT", "TTKKKKTT", "TT....TT", "........", "........"],
+                    ["........", "TT....TT", "TTKKKKTT", "TNNNNNNT", "TTKKKKTT", "TT....TT", "TT....TT", "........"])
+    s["note"] = two(["...WWW..", "...WYYW.", "...W..W.", "...W....", ".WWW....", "WYYW....", "WYYW....", ".WW....."],
+                    ["...WWW..", "...WYYW.", "...W..W.", "...W....", "WWW.....", "YYW.....", "YYW.....", "WW......"])
+    s["flag"] = two(["W.......", "WBBBBBB.", "WBWWWWB.", "WBWRRWB.", "WBWRRWB.", "WBBBBBB.", "W.......", "W......."],
+                    ["W.......", "WBBBBB..", "WBWWWBB.", "WBWRRWB.", "WBWRRWB.", "WBBBBBB.", "W.......", "W......."])
+    s["ticket"] = two(["YYYYYYYY", "YWWWWWWY", "YWKKKKWY", "YWWWWWWY", "YWKKKWWY", "YWWWWWWY", "YYYYYYYY", "........"],
+                      ["YYYYYYYY", "YWWWWWWY", "YWKKKKWY", "YWWWWWWY", "YWWKKKWY", "YWWWWWWY", "YYYYYYYY", "........"])
+    s["tray"] = two(["........", ".GGGGGG.", "GGNNNNGG", "GDDDDDDG", ".GGGGGG.", "........", "........", "........"],
+                    ["........", ".GGGGGG.", "GGNNNGGG", "GDDDDDDG", ".GGGGGG.", "........", "........", "........"])
+    s["pint"] = two(["..WWWW..", ".WWWWWW.", ".NYYYYN.", ".NYYYYN.", ".NYYYYNN", ".NYYYYN.", ".NYYYYN.", "..NNNN.."],
+                    ["..WWWW..", ".WWWWWW.", ".NYYYYN.", ".NYWYYN.", ".NYYYYNN", ".NYYYYN.", ".NYYYYN.", "..NNNN.."])
+    s["hourglass"] = strip([hourglass(0), hourglass(1)])
+    s["cutlass16_spin"] = strip([cutlass16(k) for k in range(4)])
+    return s
+
+
 def main():
     out = OUT
     wrote = []
-    for name, im in sheets().items():
+    for name, im in more_sheets(sheets()).items():
         fw = im.height
         frames = im.width // fw
         cols = {p[:3] for p in im.getdata() if p[3]}

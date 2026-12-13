@@ -126,7 +126,7 @@ def test_dog_unit_bark_bark_bullets_have_art():
     assert sprites == {"spr_pp_bul_bone"}   # Phase J: the dog throws a bone, not a rat
     assert all(fr["size"] == 8 for fr in pat["frames"])
     enemy = next(e for e in load("data", "enemies", "all.json")["enemies"] if e["id"] == "police_dog_unit")
-    assert enemy["patterns"] == ["police_dog_charge"]
+    assert [p for p in enemy["patterns"] if not p.startswith("sig_")] == ["police_dog_charge"]   # Phase L adds a signature pattern after it
 
 
 # Intro text

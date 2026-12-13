@@ -55,7 +55,7 @@ def test_new_sheets_are_three_colours_and_deterministic():
     spec = importlib.util.spec_from_file_location("meb", ROOT / "tools/make_enemy_bullets.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    for name, im in mod.sheets().items():
+    for name, im in mod.more_sheets(mod.sheets()).items():
         assert len({p[:3] for p in im.getdata() if p[3]}) <= 3 or name == "mud", name
         on_disk, meta = sheet("spr_pp_bul_" + name)
         assert on_disk.tobytes() == im.tobytes(), name
@@ -79,7 +79,7 @@ def test_enemy_bullet_overrides_fit_the_pattern_they_ride_on():
                    ("ped_cyclist", "bottle"), ("deck_hound", "bone"), ("mollie_dunn", "umbrella")):
         assert ENEMIES[eid]["bullet_sprite"] == "spr_pp_bul_" + b
     # the civilians that shared a pattern no longer share a bullet
-    assert ENEMIES["ped_saints_fan"]["patterns"] == ENEMIES["ped_greggs"]["patterns"]
+    assert [p for p in ENEMIES["ped_saints_fan"]["patterns"] if not p.startswith("sig_")] == [p for p in ENEMIES["ped_greggs"]["patterns"] if not p.startswith("sig_")]
     assert ENEMIES["ped_saints_fan"]["bullet_sprite"] != ENEMIES["ped_greggs"]["bullet_sprite"]
 
 

@@ -308,6 +308,12 @@
           "minLength": 1,
           "description": "Phase J 2026-12-13: this enemy's own bullet sheet (spr_pp_bul_*), used for every hazard of its pattern that names no sprite of its own, so enemies that share a pattern no longer share a bullet. The sheet must be as wide as the hazard (8, 16 or 32)."
         },
+        "title_line": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 13,
+          "description": "Phase L 2026-12-13: a short line shown with the enemy's name on the battle screen (Mollie Dunn: Solent)."
+        },
         "attack_names": {
           "type": "array",
           "minItems": 1,

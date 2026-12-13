@@ -14,7 +14,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "tutorial_slow_rain"
+        "tutorial_slow_rain",
+        "sig_navy_sailor"
       ],
       "talk_dialogue": "talk_navy_sailor",
       "trust_to_spare": 3,
@@ -134,7 +135,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "tutorial_slow_rain"
+        "tutorial_slow_rain",
+        "sig_deck_hound"
       ],
       "talk_dialogue": "talk_deck_hound",
       "trust_to_spare": 3,
@@ -243,7 +245,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "deck_rat_scurry"
+        "deck_rat_scurry",
+        "sig_deck_rat"
       ],
       "talk_dialogue": "talk_deck_rat",
       "trust_to_spare": 3,
@@ -282,7 +285,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "gull_dive"
+        "gull_dive",
+        "sig_gull"
       ],
       "talk_dialogue": "talk_gull",
       "trust_to_spare": 3,
@@ -321,7 +325,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "slime_splat"
+        "slime_splat",
+        "sig_bilge_slime"
       ],
       "talk_dialogue": "talk_bilge_slime",
       "trust_to_spare": 3,
@@ -358,7 +363,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "rope_knot_tighten"
+        "rope_knot_tighten",
+        "sig_rope_knot"
       ],
       "talk_dialogue": "talk_rope_knot",
       "trust_to_spare": 3,
@@ -397,7 +403,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "whistle_rings"
+        "whistle_rings",
+        "sig_petty_officer"
       ],
       "talk_dialogue": "talk_petty_officer",
       "trust_to_spare": 3,
@@ -432,7 +439,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "wave_crest"
+        "wave_crest",
+        "sig_rogue_wave"
       ],
       "talk_dialogue": "talk_rogue_wave",
       "trust_to_spare": 3,
@@ -472,7 +480,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "officer_clipboard"
+        "officer_clipboard",
+        "sig_ped_soton_student"
       ],
       "talk_dialogue": "talk_ped_soton_student",
       "trust_to_spare": 3,
@@ -510,7 +519,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "slime_splat"
+        "slime_splat",
+        "sig_ped_solent_student"
       ],
       "talk_dialogue": "talk_ped_solent_student",
       "trust_to_spare": 3,
@@ -547,7 +557,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "slime_splat"
+        "slime_splat",
+        "sig_ped_chip_shop"
       ],
       "talk_dialogue": "talk_ped_chip_shop",
       "trust_to_spare": 3,
@@ -586,7 +597,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "rum_bottle_lob"
+        "rum_bottle_lob",
+        "sig_ped_landlord"
       ],
       "talk_dialogue": "talk_ped_landlord",
       "trust_to_spare": 3,
@@ -624,7 +636,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "cutlass_sweep"
+        "cutlass_sweep",
+        "sig_ped_foreman"
       ],
       "talk_dialogue": "talk_ped_foreman",
       "trust_to_spare": 3,
@@ -662,7 +675,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "rope_knot_tighten"
+        "rope_knot_tighten",
+        "sig_ped_ladder"
       ],
       "talk_dialogue": "talk_ped_ladder",
       "trust_to_spare": 3,
@@ -699,7 +713,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "tutorial_slow_rain"
+        "tutorial_slow_rain",
+        "sig_ped_saints_fan"
       ],
       "talk_dialogue": "talk_ped_saints_fan",
       "trust_to_spare": 3,
@@ -737,7 +752,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "gull_dive"
+        "gull_dive",
+        "sig_ped_pompey_fan"
       ],
       "talk_dialogue": "talk_ped_pompey_fan",
       "trust_to_spare": 3,
@@ -774,7 +790,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "wave_crest"
+        "wave_crest",
+        "sig_ped_cruise_tourist"
       ],
       "talk_dialogue": "talk_ped_cruise_tourist",
       "trust_to_spare": 3,
@@ -813,7 +830,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "tutorial_slow_rain"
+        "tutorial_slow_rain",
+        "sig_ped_greggs"
       ],
       "talk_dialogue": "talk_ped_greggs",
       "trust_to_spare": 3,
@@ -852,7 +870,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "officer_stamp"
+        "officer_stamp",
+        "sig_ped_warden"
       ],
       "talk_dialogue": "talk_ped_warden",
       "trust_to_spare": 3,
@@ -889,7 +908,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "gull_dive"
+        "gull_dive",
+        "sig_ped_gull_thief"
       ],
       "talk_dialogue": "talk_ped_gull_thief",
       "trust_to_spare": 3,
@@ -926,7 +946,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "rum_bottle_lob"
+        "rum_bottle_lob",
+        "sig_ped_spoons"
       ],
       "talk_dialogue": "talk_ped_spoons",
       "trust_to_spare": 3,
@@ -964,7 +985,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "whistle_rings"
+        "whistle_rings",
+        "sig_ped_hen_do"
       ],
       "talk_dialogue": "talk_ped_hen_do",
       "trust_to_spare": 3,
@@ -1003,7 +1025,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "wave_crest"
+        "wave_crest",
+        "sig_ped_ferry"
       ],
       "talk_dialogue": "talk_ped_ferry",
       "trust_to_spare": 3,
@@ -1042,7 +1065,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "officer_paperwork"
+        "officer_paperwork",
+        "sig_ped_wi_lady"
       ],
       "talk_dialogue": "talk_ped_wi_lady",
       "trust_to_spare": 3,
@@ -1080,7 +1104,8 @@
       "element": "sea",
       "route_kind": "regular",
       "patterns": [
-        "slime_splat"
+        "slime_splat",
+        "sig_ped_mudlark"
       ],
       "talk_dialogue": "talk_ped_mudlark",
       "trust_to_spare": 3,
@@ -1118,7 +1143,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "whistle_rings"
+        "whistle_rings",
+        "sig_ped_busker"
       ],
       "talk_dialogue": "talk_ped_busker",
       "trust_to_spare": 3,
@@ -1156,7 +1182,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "deck_rat_scurry"
+        "deck_rat_scurry",
+        "sig_ped_dog_walker"
       ],
       "talk_dialogue": "talk_ped_dog_walker",
       "trust_to_spare": 3,
@@ -1194,7 +1221,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "tutorial_slow_rain"
+        "tutorial_slow_rain",
+        "sig_ped_sotonian"
       ],
       "talk_dialogue": "talk_ped_sotonian",
       "trust_to_spare": 3,
@@ -1231,7 +1259,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "deck_rat_scurry"
+        "deck_rat_scurry",
+        "sig_ped_cyclist"
       ],
       "talk_dialogue": "talk_ped_cyclist",
       "trust_to_spare": 3,
@@ -1269,7 +1298,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "cutlass_sweep"
+        "cutlass_sweep",
+        "sig_ped_crane_op"
       ],
       "talk_dialogue": "talk_ped_crane_op",
       "trust_to_spare": 3,
@@ -1307,7 +1337,8 @@
       "element": "air",
       "route_kind": "regular",
       "patterns": [
-        "police_siren_sweep"
+        "police_siren_sweep",
+        "sig_police_pcso"
       ],
       "talk_dialogue": "talk_police_pcso",
       "trust_to_spare": 3,
@@ -1330,6 +1361,9 @@
       "spare_refusal": "says he must file it",
       "immune_to": [
         "terrified"
+      ],
+      "attack_names": [
+        "WARNING SHOTS"
       ]
     },
     {
@@ -1344,7 +1378,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "police_truncheon_sweep"
+        "police_truncheon_sweep",
+        "sig_police_constable"
       ],
       "talk_dialogue": "talk_police_constable",
       "trust_to_spare": 3,
@@ -1367,6 +1402,9 @@
       "spare_refusal": "wants to note it first",
       "immune_to": [
         "terrified"
+      ],
+      "attack_names": [
+        "BATON ROUNDS"
       ]
     },
     {
@@ -1381,7 +1419,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "police_dog_charge"
+        "police_dog_charge",
+        "sig_police_dog_unit"
       ],
       "talk_dialogue": "talk_police_dog_unit",
       "trust_to_spare": 3,
@@ -1404,6 +1443,9 @@
       "spare_refusal": "wants one more walk",
       "immune_to": [
         "terrified"
+      ],
+      "attack_names": [
+        "ZIGZAG DASH"
       ]
     },
     {
@@ -1419,7 +1461,8 @@
       "route_kind": "regular",
       "patterns": [
         "police_laser_lanes",
-        "police_aimed_volley"
+        "police_aimed_volley",
+        "sig_police_armed"
       ],
       "talk_dialogue": "talk_police_armed",
       "trust_to_spare": 3,
@@ -1459,6 +1502,9 @@
       ],
       "immune_to": [
         "terrified"
+      ],
+      "attack_names": [
+        "TURRET SWEEP"
       ]
     },
     {
@@ -1474,7 +1520,8 @@
       "route_kind": "regular",
       "patterns": [
         "police_shield_wall",
-        "police_spotlight"
+        "police_spotlight",
+        "sig_police_riot"
       ],
       "talk_dialogue": "talk_police_riot",
       "trust_to_spare": 3,
@@ -1514,6 +1561,9 @@
       ],
       "immune_to": [
         "terrified"
+      ],
+      "attack_names": [
+        "SHIELD VOLLEY"
       ]
     },
     {
@@ -1528,7 +1578,8 @@
       "element": "air",
       "route_kind": "boss",
       "patterns": [
-        "officer_paperwork"
+        "officer_paperwork",
+        "sig_police_inspector"
       ],
       "talk_dialogue": "talk_police_inspector",
       "trust_to_spare": 3,
@@ -1600,6 +1651,9 @@
       ],
       "immune_to": [
         "terrified"
+      ],
+      "attack_names": [
+        "EVIDENCE BAGS"
       ]
     },
     {
@@ -1614,7 +1668,8 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "slime_splat"
+        "slime_splat",
+        "sig_mollie_dunn"
       ],
       "talk_dialogue": "talk_mollie_dunn",
       "trust_to_spare": 3,
@@ -1651,7 +1706,8 @@
       "bullet_sprite": "spr_pp_bul_umbrella",
       "attack_names": [
         "BROLLY BRIGADE"
-      ]
+      ],
+      "title_line": "Solent"
     }
   ]
 }

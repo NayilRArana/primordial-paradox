@@ -120,6 +120,77 @@ def battle():
     return strip
 
 
+# PHASE L 2026-12-13 (item 4): the battle figure redrawn in the style of the other _big sheets (Percy, the Solent student): a tall figure
+# painted at the sheet's own resolution (no 4x scaled overworld sprite), a one pixel dark brown outline, two tone shading, eight
+# palette colours or fewer, feet on the bottom rows, the umbrella above her.
+P = {"K": (80, 48, 0), "S": (240, 208, 176), "B": (0, 88, 248), "D": (0, 64, 88), "R": (248, 56, 0), "G": (124, 124, 124), "W": (252, 252, 252), "H": (172, 124, 0)}
+
+
+def draw_big(bob=0, hit=False):
+    from PIL import ImageDraw
+    f = Image.new("RGBA", (64, 80), (0, 0, 0, 0))
+    d = ImageDraw.Draw(f)
+    c = lambda k: P[k] + (255,)
+    y0 = bob
+    # umbrella: a shallow dome, ribs, white scalloped hem
+    d.pieslice((8, 2 + y0, 56, 32 + y0), 180, 360, fill=c("B"))
+    for x in (15, 23, 32, 41, 49):
+        d.line((x, 16 + y0, 32 + (x - 32) // 3, 4 + y0), fill=c("D"))
+    d.line((9, 17 + y0, 55, 17 + y0), fill=c("D"))
+    for x in range(10, 55, 6):
+        d.rectangle((x, 17 + y0, x + 2, 18 + y0), fill=c("W"))
+    d.line((32, 4 + y0, 32, 2 + y0), fill=c("D"))
+    d.line((32, 18 + y0, 45, 41 + y0), fill=c("G"), width=1)
+    # head: a bob with a fringe
+    d.ellipse((23, 21 + y0, 41, 36 + y0), fill=c("H"))
+    d.rectangle((25, 27 + y0, 39, 39 + y0), fill=c("S"))
+    d.rectangle((24, 23 + y0, 40, 28 + y0), fill=c("H"))
+    d.rectangle((22, 28 + y0, 25, 41 + y0), fill=c("H"))
+    d.rectangle((39, 28 + y0, 42, 41 + y0), fill=c("H"))
+    d.point((29, 32 + y0), fill=c("K"))
+    d.point((35, 32 + y0), fill=c("K"))
+    d.line((31, 36 + y0, 33, 36 + y0), fill=c("R"))
+    d.point((27, 34 + y0), fill=c("R"))
+    d.point((37, 34 + y0), fill=c("R"))
+    # scarf, hoodie with a white stripe
+    d.rectangle((26, 39 + y0, 38, 42 + y0), fill=c("R"))
+    d.rectangle((22, 42 + y0, 42, 58 + y0), fill=c("B"))
+    d.rectangle((22, 42 + y0, 25, 58 + y0), fill=c("D"))
+    d.rectangle((31, 44 + y0, 33, 58 + y0), fill=c("W"))
+    # arms: left hangs with a hand, right is raised to the shaft
+    d.rectangle((17, 43 + y0, 22, 56 + y0), fill=c("B"))
+    d.rectangle((17, 56 + y0, 22, 59 + y0), fill=c("S"))
+    d.rectangle((42, 38 + y0, 47, 50 + y0), fill=c("B"))
+    d.rectangle((43, 35 + y0, 47, 39 + y0), fill=c("S"))
+    # long legs in jeans, white trainers
+    d.rectangle((24, 58, 31, 74), fill=c("D"))
+    d.rectangle((33, 58, 40, 74), fill=c("D"))
+    d.line((24, 58, 40, 58), fill=c("K"))
+    d.rectangle((22, 74, 31, 78), fill=c("W"))
+    d.rectangle((33, 74, 42, 78), fill=c("W"))
+    d.line((22, 78, 31, 78), fill=c("G"))
+    d.line((33, 78, 42, 78), fill=c("G"))
+    px = f.load()
+    ring = [(x, y) for x in range(64) for y in range(80) if px[x, y][3] == 0
+            and any(0 <= x + dx < 64 and 0 <= y + dy < 80 and px[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    for xy in ring:
+        px[xy] = c("K")
+    if hit:
+        for x in range(64):
+            for y in range(80):
+                r, g, b, a = px[x, y]
+                if a and (r, g, b) != P["K"]:
+                    px[x, y] = (252, 252, 252, 255)
+    return f
+
+
+def battle():
+    strip = Image.new("RGBA", (192, 80), (0, 0, 0, 0))
+    for i, f in enumerate((draw_big(0), draw_big(1), draw_big(0, True))):
+        strip.paste(f, (i * 64, 0), f)
+    return strip
+
+
 def build_ow():
     sheet = Image.open(OW).convert("RGBA")
     base = sheet.crop((0, 0, 30 * 16, 16))

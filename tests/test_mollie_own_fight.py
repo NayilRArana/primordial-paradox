@@ -20,8 +20,10 @@ def test_separate_enemy_and_encounter():
 
 def test_she_is_a_human_in_line_with_the_other_pedestrians():
     e, ref = EN["mollie_dunn"], EN["ped_solent_student"]
-    for k in ("max_hp", "attack", "patterns", "route_kind", "trust_to_spare", "spare_hp_percent"):
+    for k in ("max_hp", "attack", "route_kind", "trust_to_spare", "spare_hp_percent"):
         assert e[k] == ref[k], k
+    # Phase L: each enemy ends with its own signature pattern; the shared ones before it are the same
+    assert [p for p in e["patterns"] if not p.startswith("sig_")] == [p for p in ref["patterns"] if not p.startswith("sig_")]
     enc = ENC["mollie_dunn"]
     assert "tier" not in enc and enc["pedestrian"] is True and enc["actor_only"] is True       # human: spare allowed, mercy as a human
     assert e["route_kind"] == "regular" and enc["talk"]["mercy_to_spare"] == 60
