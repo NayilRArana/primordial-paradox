@@ -2028,9 +2028,21 @@ function pp_battle_effect_line(_effect_id, _field, _target_name) {
     return string_replace(string(_def[$ _field]), "{target}", string(_target_name));
 }
 
-/// What a status does, in one plain line for the side it landed on (data: hint_actor, hint_enemy), or "" when it has none.
+/// PHASE L 2026-12-13: what a status does, worded for WHO has it. Every status row carries line_actor ("You act twice.") for a party
+/// target and line_enemy ("It acts twice.") for an enemy target; only the one for this side is ever shown. "" when the row has neither.
+function pp_battle_status_line(_effect_id, _target) {
+    var _def = pp_battle_status_def(_effect_id);
+    if (is_undefined(_def)) return "";
+    var _field = (_target == "actor") ? "line_actor" : "line_enemy";
+    if (!variable_struct_exists(_def, _field)) return "";
+    return string(_def[$ _field]);
+}
+
+/// What a status does, in one plain line for the side it landed on (data: line_actor, line_enemy), or "" when it has none.
 function pp_battle_effect_hint(_effect_id, _target) {
     var _def = pp_battle_status_def(_effect_id);
+    var _own = pp_battle_status_line(_effect_id, _target);
+    if (_own != "") return _own;
     // PLAYTEST BATCH 2026-12-13: every status carries a plain sentence of what it does (data: plain), said whenever it is applied.
     if (!is_undefined(_def) && variable_struct_exists(_def, "plain") && string(_def.plain) != "") return string(_def.plain);
     var _field = (_target == "actor") ? "hint_actor" : "hint_enemy";
@@ -4485,6 +4497,9 @@ function pp_battle_status_inspect_line(_battle) {
     if (array_length(_list) <= 0) return "";
     var _e = _list[(_battle.phase_steps div 100) mod array_length(_list)];
     var _def = pp_battle_status_def(_e.id);
+    // PHASE L: the sentence for a party target, whole (the old "NAME: plain" row ran past 28 columns and was cut mid word).
+    var _own = pp_battle_status_line(_e.id, "actor");
+    if (_own != "") return _own;
     var _txt = (!is_undefined(_def) && variable_struct_exists(_def, "plain")) ? string(_def.plain) : string(_e.name);
     return string_upper(string(_e.name)) + ": " + _txt;
 }

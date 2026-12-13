@@ -23,6 +23,8 @@
       "enemy_attack_multiplier_percent": 75,
       "hint_actor": "Your SOUL is at half speed.",
       "hint_enemy": "Its hits land softer.",
+      "line_actor": "Your SOUL moves half speed.",
+      "line_enemy": "Its hits deal 75 percent.",
       "indicator": {
         "glyph": "cup",
         "colour": "gold"
@@ -54,6 +56,8 @@
       "expire_line": "* {target} comes down.",
       "hint_actor": "Commands may swap.",
       "hint_enemy": "It may whiff its attack.",
+      "line_actor": "Your commands may swap.",
+      "line_enemy": "It may whiff its attack.",
       "indicator": {
         "glyph": "leaf",
         "colour": "mercy_hi"
@@ -86,6 +90,8 @@
       ],
       "hint_actor": "You lose HP every turn.",
       "hint_enemy": "It loses HP every turn.",
+      "line_actor": "You lose 2 HP each turn.",
+      "line_enemy": "It loses 2 HP each turn.",
       "indicator": {
         "glyph": "zzz",
         "colour": "grey"
@@ -109,6 +115,8 @@
       "inflict_line": "* You are wired.",
       "expire_line": "* The shakes wear off.",
       "hint_actor": "You act twice this turn.",
+      "line_actor": "You act twice this turn.",
+      "line_enemy": "It acts twice this turn.",
       "indicator": {
         "glyph": "flake",
         "colour": "white"
@@ -131,6 +139,8 @@
       "inflict_line": "* {target} is overwhelmed.",
       "expire_line": "* {target} recovers.",
       "hint_enemy": "It will skip its attack.",
+      "line_actor": "You cannot attack.",
+      "line_enemy": "It will skip its attack.",
       "indicator": {
         "glyph": "heart",
         "colour": "hp_hi"
@@ -153,6 +163,8 @@
       "inflict_line": "* {target} cannot see.",
       "expire_line": "* {target} blinks it clear.",
       "hint_enemy": "It will miss its attack.",
+      "line_actor": "You miss your next attack.",
+      "line_enemy": "It misses its next attack.",
       "indicator": {
         "glyph": "eye",
         "colour": "will"
@@ -181,6 +193,8 @@
       "expire_line": "* {target} sobers up. Mostly.",
       "hint_actor": "SOUL wobbles, commands swap.",
       "hint_enemy": "It stumbles. Weaker hits.",
+      "line_actor": "You are slow and swap moves.",
+      "line_enemy": "It stumbles and hits weaker.",
       "indicator": {
         "glyph": "bottle",
         "colour": "low_hi"
@@ -209,6 +223,8 @@
       "expire_line": "* The poison fades.",
       "hint_actor": "You lose HP every turn.",
       "hint_enemy": "It loses HP every turn.",
+      "line_actor": "You lose 2 HP each turn.",
+      "line_enemy": "It loses 2 HP each turn.",
       "indicator": {
         "glyph": "skull",
         "colour": "mercy"
@@ -231,6 +247,8 @@
       "tick_line": "* {target} recovers a little.",
       "expire_line": "* The glow fades.",
       "hint_actor": "You recover HP every turn.",
+      "line_actor": "You regain 2 HP each turn.",
+      "line_enemy": "It regains 2 HP each turn.",
       "indicator": {
         "glyph": "plus",
         "colour": "will_hi"
@@ -253,6 +271,8 @@
       "inflict_line": "* {target} cowers.",
       "expire_line": "* {target} steadies.",
       "hint_enemy": "It is afraid. Weaker hits.",
+      "line_actor": "You hit weaker.",
+      "line_enemy": "It hits 30 percent weaker.",
       "indicator": {
         "glyph": "drop",
         "colour": "grey"
@@ -275,6 +295,8 @@
       "inflict_line": "* {target} freezes.",
       "expire_line": "* {target} bolts up again.",
       "hint_enemy": "It is too scared to attack.",
+      "line_actor": "You will not attack.",
+      "line_enemy": "It will not attack.",
       "indicator": {
         "glyph": "shiver",
         "colour": "white"
@@ -295,6 +317,8 @@
       "enemy_attack_multiplier_percent": 80,
       "hint_actor": "The deck keeps moving.",
       "hint_enemy": "Its hits land softer.",
+      "line_actor": "Your SOUL is slow and swaps.",
+      "line_enemy": "Its hits deal 80 percent.",
       "applied_by": [
         "red_funnel_ticket",
         "enemy_attack"
@@ -321,6 +345,8 @@
       "tick_line": "* {target} digests happily.",
       "self_only": true,
       "hint_actor": "You are slow, and healing.",
+      "line_actor": "You heal 2 HP, SOUL is slow.",
+      "line_enemy": "It heals 2 HP each turn.",
       "applied_by": [
         "greggs_sausage_roll",
         "enemy_attack"
@@ -346,6 +372,8 @@
       "command_swap_chance_percent": 15,
       "self_only": true,
       "hint_actor": "You slide too far.",
+      "line_actor": "Your SOUL is fast, may swap.",
+      "line_enemy": "It speeds up, may swap.",
       "applied_by": [
         "curry_sauce_sachet"
       ],
@@ -368,6 +396,8 @@
       "tick_amount": 0,
       "enemy_attack_multiplier_percent": 85,
       "hint_enemy": "Distracted by its own smirk.",
+      "line_actor": "You hit at 85 percent.",
+      "line_enemy": "It hits at 85 percent.",
       "applied_by": [
         "tote_bag"
       ],
@@ -392,6 +422,8 @@
       "tick_line": "* {target} sings quietly.",
       "self_only": true,
       "hint_actor": "You hum the Saints song.",
+      "line_actor": "You regain 1 HP each turn.",
+      "line_enemy": "It regains 1 HP each turn.",
       "applied_by": [
         "saints_scarf"
       ],
@@ -416,6 +448,8 @@
       "command_swap_chance_percent": 10,
       "self_only": true,
       "hint_actor": "You float, slightly.",
+      "line_actor": "Your SOUL is fast, may swap.",
+      "line_enemy": "It speeds up, may swap.",
       "applied_by": [
         "fruity_disposable",
         "nicotine_pouch"
@@ -442,6 +476,8 @@
       "tick_line": "* {target} coughs, nobly.",
       "self_only": true,
       "hint_actor": "You cough, with style.",
+      "line_actor": "You lose 1 HP each turn.",
+      "line_enemy": "It loses 1 HP each turn.",
       "applied_by": [
         "roll_up"
       ],
@@ -468,6 +504,8 @@
       "tick_line": "* {target} giggles at nothing.",
       "self_only": true,
       "hint_actor": "Everything is hilarious.",
+      "line_actor": "You are slow, swap, heal 1.",
+      "line_enemy": "It heals 1 HP each turn.",
       "applied_by": [
         "suspicious_roll"
       ],
@@ -495,6 +533,8 @@
       "tick_line": "* {target} twitches, then dips.",
       "self_only": true,
       "hint_actor": "Act twice next two turns.",
+      "line_actor": "You act twice next 2 turns.",
+      "line_enemy": "It acts twice next 2 turns.",
       "applied_by": [
         "snow_day_powder"
       ],
@@ -520,6 +560,8 @@
       "arena_move_multiplier_percent": 90,
       "self_only": true,
       "hint_actor": "You may trip, losing a turn.",
+      "line_actor": "You may trip, losing a turn.",
+      "line_enemy": "It may trip, losing a turn.",
       "applied_by": [
         "technicolour_blotter"
       ],
@@ -544,6 +586,8 @@
       "arena_move_multiplier_percent": 80,
       "self_only": true,
       "hint_actor": "Chance of anything.",
+      "line_actor": "Your SOUL is slow, may swap.",
+      "line_enemy": "It is slow and may swap.",
       "applied_by": [
         "mystery_mushrooms"
       ],
