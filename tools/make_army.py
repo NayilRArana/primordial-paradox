@@ -217,6 +217,25 @@ def outline(im, col):
     return im
 
 
+def tile_quantise(im):
+    """NES rule: a sprite tile (8x8) carries at most 3 opaque colours. Per tile, keep the 3 most used colours and map the rest to the nearest kept one."""
+    from collections import Counter
+    px = im.load()
+    for ty in range(0, im.height, 8):
+        for tx in range(0, im.width, 8):
+            cells = [(x, y) for x in range(tx, tx + 8) for y in range(ty, ty + 8) if px[x, y][3]]
+            cnt = Counter(px[c][:3] for c in cells)
+            if len(cnt) <= 3:
+                continue
+            keep = [c for c in ((80, 48, 0), (0, 0, 0)) if c in cnt]
+            keep += [c for c, _ in cnt.most_common() if c not in keep][:3 - len(keep)]
+            for c in cells:
+                col = px[c][:3]
+                if col not in keep:
+                    px[c] = min(keep, key=lambda k: sum((a - b) ** 2 for a, b in zip(k, col))) + (255,)
+    return im
+
+
 def pal(k):
     return C[k] + (255,)
 
@@ -378,6 +397,7 @@ def write_ow_and_big():
     for k in range(4):
         f = ow(k)
         out.paste(f, ((6 + k) * 16, 0), f)
+    tile_quantise(out)
     out.save(ART / "chars" / "police_ow_v1.png")
     meta = json.loads((ART / "chars" / "police_ow_v1.json").read_text(encoding="utf-8"))
     meta["frames"] = 10
@@ -386,6 +406,7 @@ def write_ow_and_big():
         strip = Image.new("RGBA", (192, 80), (0, 0, 0, 0))
         for n, f in enumerate((big_frame(k, 0), big_frame(k, 1), big_frame(k, 0, True))):
             strip.paste(f, (n * 64, 0), f)
+        tile_quantise(strip)
         strip.save(ART / "enemies" / (i + "_big.png"))
         (ART / "enemies" / (i + "_big.json")).write_text(json.dumps({"name": i + "_big", "frame_w": 64, "frame_h": 80, "frames": 3, "fps": 2.0,
                                                                      "frame_names": ["idle0", "idle1", "hit"], "hit_frame": 2, "anchor": "bottom_centre",

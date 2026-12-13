@@ -89,3 +89,10 @@ def test_overworld_and_battle_art():
         assert im.size == (192, 80)
         cols = {p[:3] for p in im.getdata() if p[3]}
         assert len(cols) <= 12 and (252, 252, 252) in cols or len(cols) <= 12
+
+
+def test_phase_l_sheets_obey_the_three_colours_per_tile_rule():
+    import subprocess
+    for rel in ["enemies/police_army_%s_big.png" % n for n in ("squad", "sniper", "car", "tank")] + ["chars/police_ow_v1.png", "enemies/mollie_dunn_big.png"]:
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "nes_check.py"), str(ROOT / "game" / "sprites_src" / rel), "--type", "sprite"], capture_output=True, text=True)
+        assert r.returncode == 0, rel + r.stdout[-300:]

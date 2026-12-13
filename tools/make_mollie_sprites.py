@@ -207,7 +207,10 @@ def main():
     meta["frames"] = 31
     OWJ.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     BIG.parent.mkdir(parents=True, exist_ok=True)
-    battle().save(BIG)
+    sys.path.insert(0, str(Path(__file__).parent))
+    import make_army
+    make_army.tile_quantise(_b := battle())
+    _b.save(BIG)
     BIGJ.write_text(json.dumps({"name": "mollie_dunn_big", "frame_w": 64, "frame_h": 80, "frames": 3, "fps": 2.0,
                                 "note": "Phase H 2026-12-13. Her own sheet. Built by tools/make_mollie_sprites.py."}, indent=2) + "\n", encoding="utf-8")
     if "--sheet" in sys.argv:
