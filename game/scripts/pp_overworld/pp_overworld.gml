@@ -1551,7 +1551,11 @@ function pp_overworld_draw(_world) {
 
     // The hurricane over everything in the world and under the dialogue box (quay only, pp_storm.gml).
     pp_storm_draw(_world);
-    pp_police_hud_draw(_world);
+    // Playtest 2026-12-12: the intro's skip prompt shares the top rows with the HEAT and MERCY meters, so the meters stay
+    // hidden while an intro scene runs (they are meaningless before the first fight anyway).
+    if (!(pp_scene_running(_world.scene) && variable_struct_exists(_world.scene, "intro") && _world.scene.intro == true)) {
+        pp_police_hud_draw(_world);
+    }
 
     // Card FLOW: the box a scene's `say` command opens lives on the runner, and nothing drew it before the quay.
     if (pp_scene_running(_world.scene) && variable_struct_exists(_world.scene, "dialogue")
@@ -2332,6 +2336,14 @@ function pp_flow_battle_result(_world, _encounter_id, _outcome) {
         pp_ledger_set_flag(global.pp_ledger, _enemy + "_spared", true);
         var _tint = asset_get_index("pp_possession_tint");
         if (_tint >= 0 && script_exists(_tint)) script_execute(_tint, _enemy, false);
+    }
+    // Playtest 2026-12-12: the Percy fight is the game's last story beat, so the autosave is written here, the point where
+    // the ending scenes begin (kill or spare). CONTINUE reads this slot, so it is enabled from now on. The write goes
+    // through pp_save_write (snapshot, pp_save_repair, validate) and a failure only logs; it never stops the ending.
+    if (_enemy == "percy") {
+        // The mode is still battle in this call, so the write is queued; pp_save_autosave_step writes it on the first
+        // overworld step (a scene may already be running, which the queued write allows).
+        pp_save_ending_queue("percy " + _result + " autosave");
     }
     return true;
 }

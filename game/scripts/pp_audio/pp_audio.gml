@@ -359,6 +359,7 @@ function pp_audio_music(_cue, _fade_steps) {
     // did (it starts at its level), and the one thing every proof run skipped because every proof ran muted. A ramp that does
     // not land leaves a cue "playing" in the log and silent in the room, so nothing here depends on one landing.
     var _inst = audio_play_sound(_stream, _priority, _loop, PP_AUDIO_GAIN_MUSIC);
+    if (_inst > -1 && _a.focus_paused) audio_pause_sound(_inst); // started while unfocused: it waits for focus
     if (_inst < 0) {
         _a.silent += 1;
         audio_destroy_stream(_stream);
@@ -422,6 +423,7 @@ function pp_audio_sfx(_kind, _id) {
         _a.asked += 1;
         return -1;
     }
+    if (_a.focus_paused) return -1; // nothing new starts while the window is unfocused
     var _inst = audio_play_sound(_sound, _priority, false, PP_AUDIO_GAIN_SFX);
     _a.asked += 1;
     _a.played += 1;
@@ -465,9 +467,12 @@ function pp_audio_focus(_paused) {
             if (audio_is_playing(_a.sfx_insts[i])) audio_stop_sound(_a.sfx_insts[i]);
         }
         _a.sfx_insts = [];
+        // Everything else (ambience loops, a fade's outgoing music, any custom path): the engine pauses it all.
+        audio_pause_all();
         show_debug_message("PP audio: focus lost, music paused (cue and theme) and every effect stopped");
         return true;
     }
+    audio_resume_all();
     if (_a.music_inst > -1) audio_resume_sound(_a.music_inst);
     if (variable_struct_exists(_a, "theme_inst") && _a.theme_inst > -1) audio_resume_sound(_a.theme_inst);
     if (_a.wind_inst > -1) audio_resume_sound(_a.wind_inst);
@@ -590,6 +595,7 @@ function pp_audio_ambience(_cue, _gain) {
     // Loop ON, the same way the wind is held: the OGG carries its own loop points (spec 12 rule 3), so the bed
     // repeats on its own seam instead of restarting on a click.
     var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, true, _level);
+    if (_inst > -1 && _a.focus_paused) audio_pause_sound(_inst);
     if (_inst < 0) {
         show_debug_message("PP audio: ambience " + _want + " silent, no audio channel for it");
         return false;
@@ -898,6 +904,7 @@ function pp_audio_play_theme(_a) {
             var _gain = PP_AUDIO_GAIN_MUSIC;
             if (variable_struct_exists(_a, "duck_db")) _gain *= power(10, _a.duck_db / 20);
             _a.theme_inst = audio_play_sound(_stream, PP_AUDIO_PRI_MUSIC, true, _gain);
+            if (_a.theme_inst > -1 && _a.focus_paused) audio_pause_sound(_a.theme_inst);
             show_debug_message("PP audio: title_theme streaming " + _rel + ", instance "
                 + string(_a.theme_inst) + ", gain " + string(_gain));
             _a.played += 1;
@@ -941,6 +948,7 @@ function pp_audio_play(_cue) {
         _a.silent += 1;
         return false;
     }
+    if (_a.focus_paused) return false; // nothing new starts while the window is unfocused
     var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, false, PP_AUDIO_GAIN_SFX);
     _a.played += 1;
     show_debug_message("PP audio: " + string(_cue) + " played, instance " + string(_inst));

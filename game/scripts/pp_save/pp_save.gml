@@ -53,6 +53,7 @@ function pp_save_init() {
         // The entry autosave (spec 11 rule 4). autosave_map is the map a fresh entry armed and "" when nothing is
         // armed; silent marks a save the player did not ask for, so the panel stays off the screen.
         autosave_map: "",
+        ending_save: "",
         silent: false,
         // Three slots (2026-11-30). slot is the one the run plays on (CONTINUE and NEW GAME choose it, the pause point
         // and the autosave write to it); io_slot is the slot the transfer in flight belongs to. cache holds what the
@@ -177,12 +178,30 @@ function pp_save_screen_free() {
     return true;
 }
 
+/// Queue the ending autosave (called while the mode is still battle); pp_save_autosave_step writes it.
+function pp_save_ending_queue(_purpose) {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s)) return false;
+    _s.ending_save = string(_purpose);
+    return true;
+}
+
 /// One step of the entry autosave. Fires once for the armed map, only after the fade and only on a settled screen,
 /// and it is silent: the panel is for a save the player asked for. A transfer already in flight keeps it armed for
 /// the next step instead of losing the save.
 function pp_save_autosave_step(_world) {
     var _s = global.pp.save;
     if (is_undefined(_s) || !is_struct(_s)) return false;
+    // The ending autosave (Percy killed or spared) queued by pp_flow_battle_result; written once the world is on screen.
+    if (variable_struct_exists(_s, "ending_save") && is_string(_s.ending_save) && _s.ending_save != ""
+        && is_struct(_world) && !pp_save_busy() && pp_app_mode() == PPMode.overworld) {
+        var _purpose = _s.ending_save;
+        _s.ending_save = "";
+        var _ok = false;
+        try { _ok = pp_save_write(_purpose, true, true); } catch (_end_err) { show_debug_message("PP: ending autosave failed: " + string(_end_err.message)); }
+        show_debug_message("PP: ending autosave " + (_ok ? "written" : "refused") + " (" + _purpose + ") slot " + string(_s.slot));
+        return _ok;
+    }
     var _map = _s.autosave_map;
     if (!is_string(_map) || _map == "") return false;
     // The arm belongs to one world. A throwaway world built by the scene self test arms a map the player is not
