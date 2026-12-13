@@ -259,7 +259,52 @@ function pp_talk_live_mode() {
 }
 
 function pp_talk_live_is_live() {
+    // After the first failed answer in a session the bridge is treated as absent: no request is tried again.
+    if (variable_global_exists("pp_talk_bridge_down") && global.pp_talk_bridge_down) return false;
     return (pp_talk_live_mode() == "live");
+}
+
+/// Mark the bridge unreachable for the rest of the session (fast path to the offline answers).
+function pp_talk_bridge_mark_down(_why) {
+    if (!variable_global_exists("pp_talk_bridge_down") || !global.pp_talk_bridge_down) {
+        show_debug_message("PP: talk bridge unavailable (" + string(_why) + "), offline answers from now on");
+    }
+    global.pp_talk_bridge_down = true;
+}
+
+/// json_parse that can never throw and never sees a truncated or non-JSON text. The runtime reports "JSON parse error :
+/// unexpected end of data" as a fatal error on some builds even inside try/catch, so the text is checked structurally
+/// first (object or array, balanced brackets, no open string) and only then parsed, still inside a try/catch.
+/// Returns undefined for anything that is not a complete JSON object or array.
+function pp_json_safe_parse(_text) {
+    if (!is_string(_text)) return undefined;
+    var _t = string_trim(_text);
+    var _n = string_length(_t);
+    if (_n < 2) return undefined;
+    var _first = string_char_at(_t, 1);
+    var _last = string_char_at(_t, _n);
+    if (!((_first == "{" && _last == "}") || (_first == "[" && _last == "]"))) return undefined;
+    var _depth = 0;
+    var _in_str = false;
+    var _esc = false;
+    for (var i = 1; i <= _n; i++) {
+        var _c = string_char_at(_t, i);
+        if (_in_str) {
+            if (_esc) _esc = false;
+            else if (_c == "\\") _esc = true;
+            else if (_c == "\"") _in_str = false;
+        } else if (_c == "\"") _in_str = true;
+        else if (_c == "{" || _c == "[") _depth++;
+        else if (_c == "}" || _c == "]") {
+            _depth--;
+            if (_depth < 0) return undefined;
+            if (_depth == 0 && i < _n) return undefined;
+        }
+    }
+    if (_in_str || _depth != 0) return undefined;
+    var _doc = undefined;
+    try { _doc = json_parse(_t); } catch (_parse_error) { _doc = undefined; }
+    return _doc;
 }
 
 /// F6 in a debug build flips the mode and says so. The line names the mode, never the address (see the header).
@@ -805,6 +850,10 @@ function pp_talk_live_whom(_state) {
 function pp_talk_live_send_talk(_battle) {
     var _d = pp_talk_live_data();
     if (!is_real(_battle.live_handle)) _battle.live_handle = -1;
+    if (!pp_talk_live_is_live()) {
+        pp_talk_live_answer(_battle, pp_talk_live_tape_miss(_battle), "send_failed");
+        return false;
+    }
     if (_battle.live_handle >= 0) {
         show_debug_message("PP: talk live send refused, a request is already in flight");
         return false;
@@ -1025,6 +1074,7 @@ function pp_talk_live_async(_battle) {
     _battle.live_pending = "";
 
     if (!_ok) {
+        pp_talk_bridge_mark_down("http " + string(_http));
         show_debug_message("PP: talk live answer not ok, status " + string(_status) + ", http " + string(_http));
         if (_pending == "hear") {
             _battle.live_note = pp_talk_live_data().voice_note;
@@ -1037,8 +1087,8 @@ function pp_talk_live_async(_battle) {
     }
 
     // A body that is not JSON (an unrelated local service answering 200, an empty body) must never end the game: json_parse throws.
-    var _doc = undefined;
-    try { _doc = json_parse(_body); } catch (_parse_error) { _doc = undefined; }
+    var _doc = pp_json_safe_parse(_body);
+    if (!is_struct(_doc)) pp_talk_bridge_mark_down("bad body");
     if (_pending == "hear") return pp_talk_live_hear_answer(_battle, _doc);
     if (!is_struct(_doc)) {
         show_debug_message("PP: talk live answer is not a JSON object, fallback answers");

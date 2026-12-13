@@ -284,6 +284,7 @@ function pp_talk_persona_async(_state) {
     var _pending = _state.live_pending;
     _state.live_pending = "";
     if (!_ok) {
+        pp_talk_bridge_mark_down("http " + string(_http));
         show_debug_message("PP: talk persona answer not ok, status " + string(_status) + ", http " + string(_http));
         if (_pending == "hear") {
             _state.live_note = pp_talk_live_data().voice_note;
@@ -295,7 +296,8 @@ function pp_talk_persona_async(_state) {
         return true;
     }
     var _doc = undefined;
-    try { _doc = json_parse(_body); } catch (_parse_error) { _doc = undefined; }
+    _doc = pp_json_safe_parse(_body);
+    if (!is_struct(_doc)) pp_talk_bridge_mark_down("bad body");
     // Card t_330b12ce: a transcript belongs in the box, not in the answer cleaner. The persona box sent a /hear
     // request, so the same one-field reader the fight uses fills the line the player edits.
     if (_pending == "hear") return pp_talk_live_hear_answer(_state, _doc);
