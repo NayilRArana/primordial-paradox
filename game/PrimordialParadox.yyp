@@ -726,6 +726,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "mollie_dunn_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "mollie_dunn_big.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "morgan_big.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",
@@ -1639,6 +1648,15 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "spr_pp_trident.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "spr_pp_trident_thrust.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "spr_pp_trident_thrust.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },

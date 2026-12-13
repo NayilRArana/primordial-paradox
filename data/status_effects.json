@@ -4,7 +4,7 @@
   "status_effects": [
     {
       "id": "tipsy",
-      "plain": "Slower SOUL. A tipsy enemy hits softer.",
+      "plain": "Slow SOUL, soft hits.",
       "name": "Tipsy",
       "description": "Speed halved. The SOUL moves at half speed; a tipsy enemy hits at half damage.",
       "duration_turns": 3,
@@ -21,7 +21,7 @@
       "inflict_line": "* {target} is Tipsy.",
       "expire_line": "* {target} sobers up.",
       "enemy_attack_multiplier_percent": 75,
-      "hint_actor": "Your SOUL wobbles at half speed.",
+      "hint_actor": "Your SOUL is at half speed.",
       "hint_enemy": "Its hits land softer.",
       "indicator": {
         "glyph": "cup",
@@ -31,7 +31,7 @@
     },
     {
       "id": "high",
-      "plain": "Commands may swap. A high enemy may whiff.",
+      "plain": "Commands may swap.",
       "name": "High",
       "description": "Commands get swapped at random; a high enemy may whiff its attack.",
       "duration_turns": 3,
@@ -52,7 +52,7 @@
       ],
       "inflict_line": "* {target} is High.",
       "expire_line": "* {target} comes down.",
-      "hint_actor": "Commands may swap for another.",
+      "hint_actor": "Commands may swap.",
       "hint_enemy": "It may whiff its attack.",
       "indicator": {
         "glyph": "leaf",
@@ -62,7 +62,7 @@
     },
     {
       "id": "hungover",
-      "plain": "Lose 2 HP each turn. Builders Tea cures it.",
+      "plain": "Lose 2 HP a turn.",
       "name": "Hungover",
       "description": "Lose 2 HP at the end of every turn. Builders Tea cures it.",
       "duration_turns": 4,
@@ -108,7 +108,7 @@
       ],
       "inflict_line": "* You are wired.",
       "expire_line": "* The shakes wear off.",
-      "hint_actor": "You get a second round before it acts.",
+      "hint_actor": "You act twice this turn.",
       "indicator": {
         "glyph": "flake",
         "colour": "white"
@@ -117,7 +117,7 @@
     },
     {
       "id": "charm",
-      "plain": "Cannot attack while it lasts.",
+      "plain": "Cannot attack.",
       "name": "Charm",
       "description": "Target skips its next attacks (one per turn left).",
       "duration_turns": 2,
@@ -139,7 +139,7 @@
     },
     {
       "id": "blind",
-      "plain": "Misses its next attack.",
+      "plain": "Misses next attack.",
       "name": "Blind",
       "description": "Target misses its next attack.",
       "duration_turns": 1,
@@ -161,7 +161,7 @@
     },
     {
       "id": "drunk",
-      "plain": "Slower SOUL, commands may swap. Enemy hits softer.",
+      "plain": "Slow SOUL, may swap.",
       "name": "Drunk",
       "description": "Tipsy plus stumbling: SOUL at half speed, commands may swap; a drunk enemy hits weaker and may whiff.",
       "duration_turns": 3,
@@ -179,8 +179,8 @@
       ],
       "inflict_line": "* {target} is Drunk.",
       "expire_line": "* {target} sobers up. Mostly.",
-      "hint_actor": "Your SOUL wobbles and commands may swap.",
-      "hint_enemy": "It stumbles: weaker hits, sometimes none.",
+      "hint_actor": "SOUL wobbles, commands swap.",
+      "hint_enemy": "It stumbles. Weaker hits.",
       "indicator": {
         "glyph": "bottle",
         "colour": "low_hi"
@@ -189,7 +189,7 @@
     },
     {
       "id": "poison",
-      "plain": "Lose 2 HP each turn, never the last.",
+      "plain": "Lose 2 HP a turn.",
       "name": "Poison",
       "description": "Lose 2 HP at the end of every turn (never the last HP). Builders Tea cures it.",
       "duration_turns": 3,
@@ -217,7 +217,7 @@
     },
     {
       "id": "regen",
-      "plain": "Recover 2 HP each turn.",
+      "plain": "Recover 2 HP a turn.",
       "name": "Regen",
       "description": "Recover 2 HP at the end of every turn. Party only.",
       "duration_turns": 2,
@@ -239,7 +239,7 @@
     },
     {
       "id": "frightened",
-      "plain": "The enemy hits at 70 percent.",
+      "plain": "Hits weaker.",
       "name": "Frightened",
       "description": "The enemy has heard what you do. It cowers and hits at 70 percent.",
       "duration_turns": 4,
@@ -252,7 +252,7 @@
       ],
       "inflict_line": "* {target} cowers.",
       "expire_line": "* {target} steadies.",
-      "hint_enemy": "It is afraid. Its hits land softer.",
+      "hint_enemy": "It is afraid. Weaker hits.",
       "indicator": {
         "glyph": "drop",
         "colour": "grey"
@@ -261,7 +261,7 @@
     },
     {
       "id": "terrified",
-      "plain": "Too scared to attack this turn.",
+      "plain": "Will not attack.",
       "name": "Terrified",
       "description": "The enemy is too scared to attack on its first turn.",
       "duration_turns": 1,
@@ -283,7 +283,7 @@
     },
     {
       "id": "seasick",
-      "plain": "Slower SOUL, commands may swap.",
+      "plain": "Slow, may swap.",
       "name": "Seasick",
       "description": "Wobbly: the SOUL moves at 60 percent speed and commands may swap; a seasick enemy hits softer.",
       "duration_turns": 3,
@@ -293,7 +293,7 @@
       "arena_move_multiplier_percent": 60,
       "command_swap_chance_percent": 20,
       "enemy_attack_multiplier_percent": 80,
-      "hint_actor": "The deck will not hold still.",
+      "hint_actor": "The deck keeps moving.",
       "hint_enemy": "Its hits land softer.",
       "applied_by": [
         "red_funnel_ticket",
@@ -309,7 +309,7 @@
     },
     {
       "id": "full",
-      "plain": "Slower SOUL, but regain 2 HP each turn.",
+      "plain": "Slow, heal 2 a turn.",
       "name": "Full",
       "description": "Slow but mending: SOUL at 70 percent speed, regain 2 HP at the end of every turn.",
       "duration_turns": 2,
@@ -335,7 +335,7 @@
     },
     {
       "id": "saucy",
-      "plain": "Faster SOUL, commands may swap.",
+      "plain": "Fast SOUL, may swap.",
       "name": "Saucy",
       "description": "Slippery: the SOUL slides at 130 percent speed and commands may swap.",
       "duration_turns": 3,
@@ -345,7 +345,7 @@
       "arena_move_multiplier_percent": 130,
       "command_swap_chance_percent": 15,
       "self_only": true,
-      "hint_actor": "You slide further than you meant.",
+      "hint_actor": "You slide too far.",
       "applied_by": [
         "curry_sauce_sachet"
       ],
@@ -359,7 +359,7 @@
     },
     {
       "id": "smug",
-      "plain": "The enemy hits at 85 percent.",
+      "plain": "Hits at 85 percent.",
       "name": "Smug",
       "description": "The target rolls its eyes: it hits at 85 percent damage.",
       "duration_turns": 3,
@@ -367,7 +367,7 @@
       "tick_effect": "none",
       "tick_amount": 0,
       "enemy_attack_multiplier_percent": 85,
-      "hint_enemy": "It is distracted by its own smirk.",
+      "hint_enemy": "Distracted by its own smirk.",
       "applied_by": [
         "tote_bag"
       ],
@@ -381,7 +381,7 @@
     },
     {
       "id": "pride",
-      "plain": "Regain 1 HP each turn.",
+      "plain": "Regain 1 HP a turn.",
       "name": "Pride",
       "description": "Scarf up: regain 1 HP at the end of every turn.",
       "duration_turns": 4,
@@ -405,7 +405,7 @@
     },
     {
       "id": "puffed",
-      "plain": "Faster SOUL, commands may swap.",
+      "plain": "Fast SOUL, may swap.",
       "name": "Puffed",
       "description": "Cloud cover: the SOUL moves at 115 percent speed, but commands may swap.",
       "duration_turns": 3,
@@ -455,7 +455,7 @@
     },
     {
       "id": "mellow",
-      "plain": "Slower SOUL, commands may swap, regain 1 HP a turn.",
+      "plain": "Slow, swap, heal 1.",
       "name": "Mellow",
       "description": "Slow and easily amused: SOUL at 60 percent speed, commands may swap, regain 1 HP a turn.",
       "duration_turns": 3,
@@ -467,7 +467,7 @@
       "tick_timing": "end_of_turn",
       "tick_line": "* {target} giggles at nothing.",
       "self_only": true,
-      "hint_actor": "Everything is mildly hilarious.",
+      "hint_actor": "Everything is hilarious.",
       "applied_by": [
         "suspicious_roll"
       ],
@@ -481,7 +481,7 @@
     },
     {
       "id": "jittery",
-      "plain": "Act twice, then lose 2 HP each turn.",
+      "plain": "Two acts, then dip.",
       "name": "Jittery",
       "description": "Wired: act twice, then pay for it. Lose 2 HP at the end of every turn.",
       "duration_turns": 2,
@@ -507,7 +507,7 @@
     },
     {
       "id": "tripping",
-      "plain": "May trip and lose the turn. Commands may swap.",
+      "plain": "Turn may skip.",
       "name": "Technicolour",
       "description": "The quay looks like a screensaver: 30 percent of the time you trip and lose the turn, commands swap 20 percent of the time, SOUL at 90 percent speed.",
       "duration_turns": 3,
@@ -518,7 +518,7 @@
       "command_swap_chance_percent": 20,
       "arena_move_multiplier_percent": 90,
       "self_only": true,
-      "hint_actor": "You may trip and lose the turn.",
+      "hint_actor": "You may trip, losing a turn.",
       "applied_by": [
         "technicolour_blotter"
       ],
@@ -532,7 +532,7 @@
     },
     {
       "id": "shroomed",
-      "plain": "Commands may swap. Slower SOUL.",
+      "plain": "Slow, may swap.",
       "name": "Shroomed",
       "description": "The carpet breathes: commands swap 30 percent of the time, SOUL at 80 percent speed.",
       "duration_turns": 3,

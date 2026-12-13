@@ -48,7 +48,7 @@ def test_twist_window_is_generous_and_pinned():
     lead, span, travel = int(macro("PP_THR_TWIST_LEAD")), int(macro("PP_THR_TWIST_SPAN")), int(macro("PP_THR_TRAVEL"))
     width = lead + span + 1
     assert width >= 12 and travel - lead >= 1          # 12 steps (200 ms at 60 fps), never before the stab starts
-    assert "pp_thr_twist_in_window(_t.rel)" in GML and "Z NOW FOR THE TWIST!" in GML
+    assert "pp_thr_twist_in_window(_t.rel)" in GML and "Z NOW TO TWIST!" in GML
     assert "_rel >= PP_THR_TRAVEL - PP_THR_TWIST_LEAD && _rel <= PP_THR_TRAVEL + PP_THR_TWIST_SPAN" in GML
 
 # ------------------------------------------------------------------ 2. choice boxes arm late and never time out

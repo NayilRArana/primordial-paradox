@@ -86,7 +86,7 @@ def test_police_contact_starts_from_either_side():
     # The chase revert now only holds while a fight may not start this step.
     assert 'if (_grace || _world.battle_request != "") { _o.px = _cx; _o.py = _cy; }' in step
     assert "pp_overworld_start_encounter(_world, _o.type.id)" in step
-    assert "_overlap && !_was_touch && !_grace" in step
+    assert "pp_police_fires(_overlap, _was_touch, _age, _hero_moving, _grace" in step
     # Model: officer one tile away, hero still, chase step closes the gap and the touch fires.
     hero = (10, 10)
     officer = [10, 7]

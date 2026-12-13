@@ -1529,10 +1529,22 @@
         }
       ],
       "telegraph_line": "MOLLIE SWINGS HER UMBRELLA",
+      "telegraph_lines": [
+        "MOLLIE SWINGS HER UMBRELLA",
+        "THE NO SIGH SWING",
+        "SOLENT MEAL DEAL SPLAT",
+        "RUSSELL GROUP RAIN CHECK"
+      ],
+      "hit_lines": [
+        "* Mollie: Solent hits back.",
+        "* Mollie: That was a sigh.",
+        "* Mollie: Meal deal, mate.",
+        "* Mollie: Fair. Heard worse."
+      ],
+      "low_hp_line": "* Mollie: I am not Highfield",
       "spare_hint": "{n} MORE TALKS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
-      "spare_refusal": "keeps her umbrella up",
-      "battle_sprite": "ped_solent_student_big"
+      "spare_refusal": "keeps her umbrella up"
     }
   ]
 }

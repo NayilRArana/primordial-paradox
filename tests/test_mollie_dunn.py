@@ -46,7 +46,7 @@ def test_placement_and_visibility():
     assert a["mollie_dunn_again"]["condition"] == "mollie_3" and a["mollie_dunn_again"]["dialogue"] == "quay_mollie_again"
     assert all(a[i]["calm_hide"] for i in ids[:4]) and a["mollie_dunn_calm"]["calm_only"] and "calm_hide" not in a["mollie_dunn_calm"]
     ov = (ROOT / "game/scripts/pp_overworld/pp_overworld.gml").read_text(encoding="utf-8")
-    assert '"student"' in ov and "_frame = 9;" in ov
+    assert '"student"' in ov and "_frame = 30;" in ov
 
 def test_no_shop_use_and_datafiles_match():
     assert "shop" not in QUAY["actors"][-1]

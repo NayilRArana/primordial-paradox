@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "kind": "weapon_frames",
+  "name": "spr_pp_trident_thrust",
+  "size": "288x32",
+  "frame_w": 32,
+  "frame_h": 32,
+  "frames": 9,
+  "fps": 8.0,
+  "transparent": true,
+  "layer": true,
+  "frame_roles": {
+    "ready": 0,
+    "draw": [
+      1,
+      2,
+      3
+    ],
+    "stab": 4,
+    "impact": 5,
+    "twist": [
+      6,
+      7,
+      8
+    ]
+  },
+  "colour_count": 3,
+  "sprite_palettes_used": [
+    "percy"
+  ],
+  "colours_used": [
+    {
+      "index": 15,
+      "role": "ink"
+    },
+    {
+      "index": 18,
+      "role": "body"
+    },
+    {
+      "index": 40,
+      "role": "accent"
+    }
+  ],
+  "note": "Phase H 2026-12-13. The thrust command's own frames. Built by tools/make_trident_thrust.py."
+}

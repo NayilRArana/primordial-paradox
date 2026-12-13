@@ -58,3 +58,38 @@ def test_kill_and_spare_handling_in_the_world():
     blk = blk[:blk.index("function pp_overworld_spare_effect")]
     assert 'string(_fa_actor.fight_encounter) != string(_encounter_id)' in blk
     assert 'pp_world_destroy_actor(_world, _fa_names[_fa])' in blk and '_fa_actor.fight_encounter = ""' in blk
+
+
+def test_her_banter_runs_through_the_whole_fight():
+    import json, pathlib, re
+    root = pathlib.Path(__file__).resolve().parents[1]
+    rows = json.loads((root / "data/enemies/all.json").read_text(encoding="utf-8"))["enemies"]
+    row = next(r for r in rows if r["id"] == "mollie_dunn")
+    assert len(row["telegraph_lines"]) == 4 and len(row["hit_lines"]) == 4 and row["low_hp_line"]
+    for line in row["telegraph_lines"] + row["hit_lines"] + [row["low_hp_line"]]:
+        assert len(line) <= 28 and "\u2013" not in line and "\u2014" not in line, line
+    text = " ".join(row["telegraph_lines"] + row["hit_lines"] + [row["low_hp_line"]])
+    assert "Solent" in text.title() or "SOLENT" in text
+    assert "Highfield" in row["low_hp_line"] and "RUSSELL" in " ".join(row["telegraph_lines"])
+    gml = (root / "game/scripts/pp_battle_director/pp_battle_director.gml").read_text(encoding="utf-8")
+    for needle in ("_battle.enemy.telegraph_lines[_battle.turn mod", "variable_struct_exists(_e, \"low_hp_line\")", "_e.hit_lines[_battle.turn mod"):
+        assert needle in gml, needle
+
+
+def test_she_has_her_own_sprites_not_the_solent_students():
+    import json, pathlib
+    from PIL import Image
+    root = pathlib.Path(__file__).resolve().parents[1]
+    big = Image.open(root / "game/sprites_src/enemies/mollie_dunn_big.png").convert("RGBA")
+    old = Image.open(root / "game/sprites_src/enemies/ped_solent_student_big.png").convert("RGBA")
+    assert big.size == (192, 80) and big.tobytes() != old.tobytes()
+    rows = json.loads((root / "data/enemies/all.json").read_text(encoding="utf-8"))["enemies"]
+    row = next(r for r in rows if r["id"] == "mollie_dunn")
+    assert "battle_sprite" not in row          # the sheet is found by her id plus _big
+    ow = Image.open(root / "game/sprites_src/chars/ped_ow_v1.png").convert("RGBA")
+    meta = json.loads((root / "game/sprites_src/chars/ped_ow_v1.json").read_text(encoding="utf-8"))
+    assert meta["frames"] == 31 and ow.size == (31 * 16, 16)
+    mine = ow.crop((30 * 16, 0, 31 * 16, 16)).tobytes()
+    assert all(mine != ow.crop((i * 16, 0, i * 16 + 16, 16)).tobytes() for i in range(30))
+    gml = (root / "game/scripts/pp_overworld/pp_overworld.gml").read_text(encoding="utf-8")
+    assert '"student") _frame = 30;' in gml

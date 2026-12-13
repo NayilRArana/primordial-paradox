@@ -303,6 +303,26 @@
           "minLength": 1,
           "description": "Free form damage element tag, sea, fire, veil and so on."
         },
+        "telegraph_lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1, "maxLength": 28 },
+          "description": "Phase H 2026-12-13: the enemy's attack names, one shown per turn (turn modulo the list) in place of telegraph_line. At most 28 characters."
+        },
+        "hit_lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1, "maxLength": 28 },
+          "description": "Phase H: a line the enemy says after each hit it survives, picked by turn. At most 28 characters."
+        },
+        "low_hp_line": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28,
+          "description": "Phase H: said after a hit that leaves the enemy at 30 percent HP or less, instead of a hit line."
+        },
         "talk_reminder": {
           "type": "array",
           "minItems": 1,

@@ -2204,7 +2204,7 @@ function pp_overworld_draw_actors(_world, _ox, _oy) {
         // The save star is not a walker: it pulses through its own four frames.
         if (_sheet == PP_SAVE_STAR_SHEET) _frame = pp_art_frame_at(_sheet, _world.steps);
         if (_sheet == PP_PED_SHEET) _frame = 7;
-        if (_sheet == PP_PED_SHEET && string(_a.kind) == "student") _frame = 9;
+        if (_sheet == PP_PED_SHEET && string(_a.kind) == "student") _frame = 30;
         var _dy = (_sheet == PP_PERCY_SHEET) ? PP_PERCY_DY : 0;
         if (pp_art_draw(_sheet, _frame, _sx, _sy + _dy, PP_UNTINTED, 1)) {
             pp_possession_draw(_a, _sx, _sy, _world.steps);

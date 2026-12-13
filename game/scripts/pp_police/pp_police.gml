@@ -197,6 +197,44 @@ function pp_police_move(_world, _o, _gx, _gy, _speed) {
     if (pp_police_walkable_px(_world, _o.px, _o.py + _vy)) _o.py += _vy;
 }
 
+/// PHASE H 2026-12-13 (Nayil: a policeman trails behind me and contact sometimes does nothing). Root cause: chase speeds are
+/// 0.7 to 0.95 of the hero's walk (data heat note: never above 1.0), so a walking hero is never caught and the officer simply
+/// trails; and the fight needed a strict feet box overlap on a fresh contact, so an officer who did overlap during a grace
+/// stayed latched as touching for as long as the boxes stayed together and could never start the fight. These pure
+/// functions (mirrored in tests/test_police_contact.py) replace the strict test.
+#macro PP_POLICE_REACH_PX 16
+#macro PP_POLICE_NEAR_PX 32
+#macro PP_POLICE_NEAR_STEPS 45
+#macro PP_POLICE_LATCH_STEPS 45
+#macro PP_POLICE_STALE_MS 250
+
+/// Contact: the officer is within about one tile of the hero (the larger of the two pixel offsets), or within two tiles
+/// for PP_POLICE_NEAR_STEPS steps, the short grace a trailing officer needs to close in.
+function pp_police_contact(_dx, _dy, _near_steps) {
+    var _d = max(abs(_dx), abs(_dy));
+    if (_d <= PP_POLICE_REACH_PX) return true;
+    return _d <= PP_POLICE_NEAR_PX && _near_steps >= PP_POLICE_NEAR_STEPS;
+}
+
+/// Chase speed factor: the data factor, lifted to the hero's own speed (1.0, never above) once the officer is within three tiles.
+function pp_police_chase_factor(_base, _dist_px) {
+    return (_dist_px <= PP_TILE * 3) ? max(_base, 1.0) : _base;
+}
+
+/// True when a contact starts the fight: a fresh contact as before, or a latched one that has lasted PP_POLICE_LATCH_STEPS steps
+/// while the hero keeps walking (the trailing officer), never in the grace and never with a battle already requested.
+function pp_police_fires(_contact, _was_touch, _touch_age, _hero_moving, _grace, _requested) {
+    if (!_contact || _grace || _requested) return false;
+    if (!_was_touch) return true;
+    return _hero_moving && _touch_age >= PP_POLICE_LATCH_STEPS;
+}
+
+/// A step gap longer than PP_POLICE_STALE_MS means the overworld did not run (a scene, a menu, a battle, a load): every
+/// chase then ends, so a chase left over from before never resumes as a sprite trailing the hero.
+function pp_police_stale(_last_ms, _now_ms) {
+    return _last_ms >= 0 && (_now_ms - _last_ms) > PP_POLICE_STALE_MS;
+}
+
 /// One step of all police. Returns true when a touch started a police fight (the caller then ends its step).
 function pp_police_step(_world) {
     var _c = pp_police_cfg();
@@ -215,7 +253,19 @@ function pp_police_step(_world) {
         // hero for entry_grace_steps. The measured repro: CONTINUE put the hero 4 tiles from a fresh Inspector, who started the fight again.
         _world.police_grace = max(variable_struct_exists(_world, "police_grace") ? _world.police_grace : 0, variable_struct_exists(_c, "entry_grace_steps") ? _c.entry_grace_steps : 300);
     }
-    if (_heat <= 0) return false;
+    // PHASE H: heat at zero ends everything now: no officer stays on the map and none chases.
+    if (_heat <= 0) {
+        if (array_length(_world.police) > 0) _world.police = [];
+        return false;
+    }
+    // PHASE H: the overworld did not run for a while (scene, menu, battle, load): stand every chase down.
+    var _now = current_time;
+    var _last = variable_struct_exists(_world, "police_last_ms") ? _world.police_last_ms : -1;
+    _world.police_last_ms = _now;
+    if (pp_police_stale(_last, _now)) {
+        for (var s = 0; s < array_length(_world.police); s++) { _world.police[s].state = "patrol"; _world.police[s].lost = 0; _world.police[s].near = 0; }
+        _world.police_grace = max(variable_struct_exists(_world, "police_grace") ? _world.police_grace : 0, 30);
+    }
     pp_police_purge_done(_world);
     // LIFECYCLE: the Inspector's done flag has to survive a game over CONTINUE, which reloads the last SAVE, not the live ledger.
     // So once the flag is set the run is saved (silently) as soon as the overworld is settled; a refused write retries next step.
@@ -239,6 +289,9 @@ function pp_police_step(_world) {
     var _hero = _world.hero;
     var _hb = pp_world_feet_box(_hero.px, _hero.py);
     var _speed = PP_WALK_STEP_PX;
+    var _hero_moving = (!variable_struct_exists(_world, "police_hpx") || _world.police_hpx != _hero.px || _world.police_hpy != _hero.py);
+    _world.police_hpx = _hero.px;
+    _world.police_hpy = _hero.py;
     for (var i = 0; i < array_length(_world.police); i++) {
         var _o = _world.police[i];
         var _tx = floor((_o.px + PP_TILE * 0.5) / PP_TILE);
@@ -256,7 +309,7 @@ function pp_police_step(_world) {
             // fight starts at once, whichever side moved. The revert stays only while a fight may not
             // start this step (grace, or a battle already requested), so nobody stands inside the sprite.
             var _cx = _o.px, _cy = _o.py;
-            pp_police_move(_world, _o, _hero.px, _hero.py, _speed * _o.type.chase);
+            pp_police_move(_world, _o, _hero.px, _hero.py, _speed * pp_police_chase_factor(_o.type.chase, max(abs(_o.px - _hero.px), abs(_o.py - _hero.py))));
             if (pp_world_boxes_overlap(pp_world_feet_box(_hero.px, _hero.py), pp_world_feet_box(_o.px, _o.py))) {
                 if (_grace || _world.battle_request != "") { _o.px = _cx; _o.py = _cy; }
             }
@@ -285,13 +338,22 @@ function pp_police_step(_world) {
         // moment the grace ran out while the player never moved.
         // R2 (R18): the old gate also waited on trigger_lock and battle_hold (45 + 20 steps), which is the "takes a
         // bit of a sec" delay. Police already has its own grace, so those two locks no longer hold a police touch up.
-        var _overlap = pp_world_boxes_overlap(_hb, _ob);
+        // PHASE H: contact is within about one tile (pp_police_contact), not a strict box overlap; a trailing officer within two
+        // tiles for 45 steps counts too, and a latch no longer holds a fight back forever while the hero keeps walking.
+        var _ddx = _o.px - _hero.px;
+        var _ddy = _o.py - _hero.py;
+        var _near = variable_struct_exists(_o, "near") ? _o.near : 0;
+        _near = (_o.state == "chase" && max(abs(_ddx), abs(_ddy)) <= PP_POLICE_NEAR_PX) ? _near + 1 : 0;
+        _o.near = _near;
+        var _overlap = pp_police_contact(_ddx, _ddy, _near);
         var _was_touch = variable_struct_exists(_o, "touch") ? _o.touch : false;
-        if (_overlap && !_was_touch && !_grace && _world.battle_request == "") {
+        var _age = variable_struct_exists(_o, "touch_age") ? _o.touch_age : 0;
+        if (pp_police_fires(_overlap, _was_touch, _age, _hero_moving, _grace, _world.battle_request != "")) {
             _world.police_engaged = i;
             pp_overworld_start_encounter(_world, _o.type.id);
             return true;
         }
+        _o.touch_age = (_overlap && _was_touch) ? _age + 1 : 0;
         _o.touch = _overlap;
     }
     return false;

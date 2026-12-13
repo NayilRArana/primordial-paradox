@@ -1,0 +1,8 @@
+{
+  "name": "mollie_dunn_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "note": "Phase H 2026-12-13. Her own sheet. Built by tools/make_mollie_sprites.py."
+}

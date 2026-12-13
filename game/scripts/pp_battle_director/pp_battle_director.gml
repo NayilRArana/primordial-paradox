@@ -1033,6 +1033,10 @@ function pp_battle_weapon_name(_battle) {
 /// data may hold a plain sentence where a line does not need one.
 function pp_battle_line_fill(_text, _battle, _damage) {
     var _out = string(_text);
+    // PHASE H 2026-12-13: {who} is whoever is acting, in capitals as the turn banner shows them (Nayil: "Zander levels
+    // Percy's flintlock" when Percy fired it). The row never names a member itself.
+    var _who = (is_struct(_battle) and variable_struct_exists(_battle, "actor") and is_struct(_battle.actor) and variable_struct_exists(_battle.actor, "name")) ? string_upper(string(_battle.actor.name)) : "YOU";
+    _out = string_replace_all(_out, "{who}", _who);
     _out = string_replace_all(_out, "{name}", pp_battle_weapon_name(_battle));
     _out = string_replace_all(_out, "{damage}", string(_damage));
     return _out;
@@ -1051,6 +1055,11 @@ function pp_battle_fight_lines(_battle, _damage) {
 
     // CORRUPT 2026-11-30: a weapon may carry attack_line_by_tier / damage_line_by_tier (index = kill tier 1 to 3).
     var _atk = _w.attack_line;
+    // PHASE H: a row may word the line differently for one member (the flintlock is not Zander's to keep, but it is Percy's own).
+    if (variable_struct_exists(_w, "attack_line_by_member") and is_struct(_w.attack_line_by_member) and variable_struct_exists(_battle.actor, "id")) {
+        var _mk = string(_battle.actor.id);
+        if (variable_struct_exists(_w.attack_line_by_member, _mk)) _atk = string(variable_struct_get(_w.attack_line_by_member, _mk));
+    }
     var _dmg = variable_struct_exists(_w, "damage_line") ? _w.damage_line : "";
     if (variable_struct_exists(_w, "attack_line_by_tier")) { var _ta = pp_corruption_pick(_w.attack_line_by_tier); if (is_string(_ta)) _atk = _ta; }
     if (variable_struct_exists(_w, "damage_line_by_tier")) { var _td = pp_corruption_pick(_w.damage_line_by_tier); if (is_string(_td)) _dmg = _td; }
@@ -1063,6 +1072,15 @@ function pp_battle_fight_lines(_battle, _damage) {
         // PLAYTEST BATCH 2026-12-13: every weapon says CRITICAL HIT, then adds its own flavour line when it has one.
         array_insert(_lines, 1, "* CRITICAL HIT!");
         if (variable_struct_exists(_w, "crit_line") && is_string(_w.crit_line) && _w.crit_line != "") array_insert(_lines, 2, _w.crit_line);
+    }
+    // PHASE H: an enemy that survives the hit answers in its own voice (hit_lines by turn, low_hp_line at 30 percent or less).
+    if (is_struct(_battle.enemy) and _battle.enemy_hp > 0) {
+        var _e = _battle.enemy;
+        if (variable_struct_exists(_e, "low_hp_line") and _battle.enemy_hp / max(1, _e.max_hp) <= 0.3) {
+            array_push(_lines, string(_e.low_hp_line));
+        } else if (variable_struct_exists(_e, "hit_lines") and is_array(_e.hit_lines) and array_length(_e.hit_lines) > 0) {
+            array_push(_lines, string(_e.hit_lines[_battle.turn mod array_length(_e.hit_lines)]));
+        }
     }
     return _lines;
 }
@@ -2914,7 +2932,8 @@ function pp_battle_draw_field(_battle) {
 
     var _sprite = pp_battle_bg_sprite(_name);
     if (pp_art_has(_sprite)) {
-        pp_art_draw(_sprite, 0, pp_battle_bg_x(), pp_battle_bg_y(), PP_UNTINTED, 1);
+        if (pp_battle_trip_active(_battle)) pp_battle_trip_draw(_battle, _sprite, 0, pp_battle_bg_x(), pp_battle_bg_y(), 7);
+        else pp_art_draw(_sprite, 0, pp_battle_bg_x(), pp_battle_bg_y(), PP_UNTINTED, 1);
         // A 168 row scene fills the field down to the command band; what is left of the frame is black.
         var _scene_h = pp_art_info(_sprite).frame_h;
         if (_scene_h > pp_battle_bg_h()) pp_battle_swatch("k", 0, _scene_h, PP_FRAME_W, PP_FRAME_H - _scene_h);
@@ -3044,6 +3063,68 @@ function pp_battle_actor_frame(_battle, _name) {
     return pp_art_frame_at(_name, _battle.turn * 120 + _battle.phase_steps);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// PHASE H 2026-12-13 (Nayil): TRIPPING looks like it. On the turn of a combatant who is tripping, the enemy sprite and the battle
+// background warp with a slow wave and step through four light NES tints. The turn skip and the command swap rolls are untouched
+// (this is only a picture). Photosensitivity: the tint changes at most twice a second (PP_TRIP_CYCLE_STEPS is half a second of
+// steps or more), the wave is a slow sine (0.06 rad a step, about 0.6 Hz), nothing flashes, and the menus, the boards and the
+// party panel are never drawn through it. The pure functions are mirrored in tests/test_tripping_visual.py.
+#macro PP_TRIP_CYCLE_STEPS 30
+#macro PP_TRIP_AMP 3
+
+/// True when _effects holds the tripping status.
+function pp_trip_has(_effects) {
+    if (!is_array(_effects)) return false;
+    for (var i = 0; i < array_length(_effects); i++) if (string(_effects[i].id) == "tripping") return true;
+    return false;
+}
+
+/// Whose turn the picture runs on: a tripping party member's turn (the menu and the resolve) or a tripping enemy's turn (the telegraph and the dodge).
+function pp_trip_turn_of(_phase, _actor_trip, _enemy_trip) {
+    if (_actor_trip and (_phase == PPBattlePhase.menu or _phase == PPBattlePhase.resolve)) return true;
+    if (_enemy_trip and (_phase == PPBattlePhase.telegraph or _phase == PPBattlePhase.dodge)) return true;
+    return false;
+}
+
+function pp_battle_trip_active(_battle) {
+    if (!is_struct(_battle) or !variable_struct_exists(_battle, "actor_effects")) return false;
+    return pp_trip_turn_of(_battle.phase, pp_trip_has(_battle.actor_effects), pp_trip_has(_battle.enemy_effects));
+}
+
+/// Which of the four tints is showing: one index per PP_TRIP_CYCLE_STEPS steps, so a change at most every half second.
+function pp_trip_cycle_index(_steps) {
+    return (max(0, _steps) div PP_TRIP_CYCLE_STEPS) mod 4;
+}
+
+/// The sideways shift of one sprite row: a slow sine down the rows that drifts with time.
+function pp_trip_wave_dx(_row, _steps) {
+    return round(sin(_row * 0.28 + _steps * 0.06) * PP_TRIP_AMP);
+}
+
+/// The four tints, all colours of the NES palette (light pink $35, light green $2B, light cyan $3C, light gold $37 in the NES hexes).
+function pp_trip_tint(_index) {
+    switch (_index mod 4) {
+        case 0: return make_colour_rgb(248, 184, 248);
+        case 1: return make_colour_rgb(184, 248, 184);
+        case 2: return make_colour_rgb(164, 228, 252);
+        case 3: return make_colour_rgb(252, 224, 168);
+    }
+    return PP_UNTINTED;
+}
+
+/// Draw a sheet frame row by row with the wave and the tint of the moment (the acid picture).
+function pp_battle_trip_draw(_battle, _name, _frame, _x, _y, _shift) {
+    var _info = pp_art_info(_name);
+    if (is_undefined(_info)) return false;
+    var _f = clamp(_frame, 0, _info.frames - 1);
+    var _tint = pp_trip_tint(pp_trip_cycle_index(_battle.phase_steps + _shift));
+    for (var _r = 0; _r < _info.frame_h; _r++) {
+        draw_sprite_part_ext(_info.sprite, 0, _f * _info.frame_w, _r, _info.frame_w, 1,
+                             _x + pp_trip_wave_dx(_r + _shift, _battle.phase_steps), _y + _r, 1, 1, _tint, 1);
+    }
+    return true;
+}
+
 /// The enemy, as background art in the battle screen's own enemy slot. PP_UNTINTED is the whole palette argument this
 /// call makes: the sheet is drawn exactly as authored, in the three colours its sidecar names ($0F $02 $30), so no
 /// sprite palette is spent on it and the strip keeps its four for the party.
@@ -3069,7 +3150,8 @@ function pp_battle_draw_enemy_base(_battle, _slot) {
 
     var _name = pp_battle_enemy_sprite(_battle);
     if (_name != "") {
-        pp_art_draw(_name, pp_battle_actor_frame(_battle, _name), _slot.x, _slot.y, PP_UNTINTED, 1);
+        if (pp_battle_trip_active(_battle)) pp_battle_trip_draw(_battle, _name, pp_battle_actor_frame(_battle, _name), _slot.x, _slot.y, 0);
+        else pp_art_draw(_name, pp_battle_actor_frame(_battle, _name), _slot.x, _slot.y, PP_UNTINTED, 1);
         return true;
     }
 
@@ -3471,6 +3553,10 @@ function pp_battle_draw(_battle) {
     if (_battle.phase == PPBattlePhase.telegraph) {
         var _warn = "here it comes";
         if (variable_struct_exists(_battle.enemy, "telegraph_line")) _warn = _battle.enemy.telegraph_line;
+        // PHASE H: an enemy may carry several attack names, one per turn (Mollie Dunn).
+        if (variable_struct_exists(_battle.enemy, "telegraph_lines") and is_array(_battle.enemy.telegraph_lines) and array_length(_battle.enemy.telegraph_lines) > 0) {
+            _warn = _battle.enemy.telegraph_lines[_battle.turn mod array_length(_battle.enemy.telegraph_lines)];
+        }
         if (is_undefined(_layout_b)) pp_font_draw_centre(_warn, PP_FRAME_W * 0.5, 96, 1);
         else pp_battle_draw_telegraph_b(_warn);
     }
@@ -3825,6 +3911,11 @@ function pp_battle_draw_enemy_big(_battle) {
     var _hit = pp_battle_enemy_hit_now(_battle);
     var _shake = 0;
     if (_hit) _shake = ((_battle.phase_steps div 2) mod 2 == 0) ? 2 : -2;
+    // PHASE H: the trident's landing knocks the enemy back and flashes its hit frame for the first 8 steps of the hold.
+    if (is_struct(_battle.thr) and _battle.thr.st == "hold") {
+        _shake += pp_thr_enemy_dx(_battle.thr);
+        if (PP_THR_HOLD - _battle.thr.hold < 8) _hit = true;
+    }
     if (pp_battle_fx_running(_battle) && _battle.power_anim == "quake") _shake = ((_battle.phase_steps div 2) mod 2 == 0) ? 3 : -3;
     if (pp_battle_fx_running(_battle) && _battle.power_anim == "tide" && _battle.phase_steps >= 26 && _battle.phase_steps < 40) {
         _shake = ((_battle.phase_steps div 2) mod 2 == 0) ? 2 : -2;
@@ -3852,14 +3943,16 @@ function pp_battle_draw_enemy_big(_battle) {
     if (_name != "") {
         var _f = (_battle.phase_steps div 30) mod 2;
         if ((_hit || _glow) && pp_art_frames(_name) > 2) _f = 2;
-        pp_art_draw(_name, _f, _e.cx - _e.frame_w div 2 + _shake, _e.feet - _e.frame_h + 1 + _dy, PP_UNTINTED, 1);
+        if (pp_battle_trip_active(_battle)) pp_battle_trip_draw(_battle, _name, _f, _e.cx - _e.frame_w div 2 + _shake, _e.feet - _e.frame_h + 1 + _dy, 0);
+        else pp_art_draw(_name, _f, _e.cx - _e.frame_w div 2 + _shake, _e.feet - _e.frame_h + 1 + _dy, PP_UNTINTED, 1);
         return true;
     }
     // An enemy with no big sheet keeps its small one, at the same anchor and the same scale.
     var _old = pp_battle_enemy_sprite(_battle);
     if (_old != "") {
         var _info = pp_art_info(_old);
-        pp_art_draw(_old, pp_battle_actor_frame(_battle, _old), _e.cx - _info.frame_w div 2 + _shake,
+        if (pp_battle_trip_active(_battle)) pp_battle_trip_draw(_battle, _old, pp_battle_actor_frame(_battle, _old), _e.cx - _info.frame_w div 2 + _shake, _e.feet - _info.frame_h + 1, 0);
+        else pp_art_draw(_old, pp_battle_actor_frame(_battle, _old), _e.cx - _info.frame_w div 2 + _shake,
                     _e.feet - _info.frame_h + 1, PP_UNTINTED, 1);
         return true;
     }
@@ -4834,13 +4927,15 @@ function pp_conduit_draw(_battle) {
             var _g = _c.grades[i];
             _m = (_g == "perfect") ? "!" : ((_g == "good") ? "o" : ((_g == "graze") ? "." : "x"));
         }
-        _marks += _m + " ";
+        _marks += _m + ((i < PP_CDT_BEATS - 1) ? " " : "");
     }
-    var _text = (_c.st == "hold") ? (pp_cdt_is_crit(_c.grades) ? "THE BOLT FALLS" : "ARCS") : "Z ON THE GOLD";
+    // PHASE H: the timing window's inner row is 19 columns (window x 40, 22 tiles wide, an 8 pixel border each side, from the bar at 56:
+    // 152 pixels). The text takes 11 columns, the four marks 7 and sit flush right, so nothing crosses the border.
+    var _text = (_c.st == "hold") ? (pp_cdt_is_crit(_c.grades) ? "BOLT FALLS" : "ARCS") : "Z ON GOLD";
     // per pulse feedback: the word of the last grade shows in the window until the next pulse runs
     if (_c.st != "hold" && _c.st != "run" && array_length(_c.grades) > 0) _text = pp_cdt_grade_word(_c.grades[array_length(_c.grades) - 1]) + "!";
-    pp_font_draw(pp_text_fit(_text, 15), _bx, _by + 11, 1);
-    pp_font_draw(_marks, _bx + 124, _by + 11, 1);
+    pp_font_draw(pp_text_fit(_text, 11), _bx, _by + 11, 1);
+    pp_font_draw(_marks, _bx + 152 - string_length(_marks) * 8, _by + 11, 1);
 
     if (is_undefined(_slot)) return;
     var _cx = _slot.x + _slot.w div 2;
@@ -5007,6 +5102,24 @@ function pp_thrust_step(_battle) {
     }
 }
 
+/// The frame of spr_pp_trident_thrust for the thrust's state: 0 waiting, 1 to 3 as the draw climbs (under a third, under
+/// two thirds, then the full coil), 4 in flight, 5 the impact, 6 to 8 rolling on a twist.
+function pp_thr_frame(_t) {
+    if (_t.st == "draw") return (_t.charge < 34) ? 1 : ((_t.charge < 67) ? 2 : 3);
+    if (_t.st == "stab") return 4;
+    if (_t.st == "hold") return _t.twisted ? 6 + ((_t.hold div 2) mod 3) : 5;
+    return 0;
+}
+
+/// How far the enemy is knocked back along x while the thrust's hold runs: a push that eases off (6 pixels for a full
+/// thrust, 9 for the twist, 2 for any other grade) with a two pixel shake over the first 10 steps.
+function pp_thr_enemy_dx(_t) {
+    if (!is_struct(_t) or _t.st != "hold") return 0;
+    var _age = PP_THR_HOLD - _t.hold;
+    var _push = (_t.grade == "full") ? (_t.twisted ? 9 : 6) : 2;
+    return max(0, _push - (_age div 2) * 2) + ((_age < 10) ? ((((_age div 2) mod 2) == 0) ? 2 : -2) : 0);
+}
+
 /// The thrust's picture: the charge window over the enemy, the trident drawn back, sliding in, spinning on a twist.
 /// Only swatch colours and the weapon sheet (frame 0 icon, 1 to 3 the strike).
 function pp_thrust_draw(_battle) {
@@ -5034,13 +5147,18 @@ function pp_thrust_draw(_battle) {
     }
     var _text = "HOLD Z TO DRAW BACK";
     if (_t.st == "draw") _text = "LET GO IN THE GOLD";
-    if (_t.st == "stab") _text = pp_thr_twist_in_window(_t.rel) ? "Z NOW FOR THE TWIST!" : "Z AT THE IMPACT TO TWIST";
+    if (_t.st == "stab") _text = pp_thr_twist_in_window(_t.rel) ? "Z NOW TO TWIST!" : "Z AT IMPACT: TWIST";
     if (_t.st == "hold") _text = _t.twisted ? "TWIST" : string_upper(_t.grade);
-    pp_font_draw(pp_text_fit(_text, pp_font_cols(PP_FRAME_W - 8 - _bx)), _bx, _by + 11, 1);
+    pp_font_draw(pp_text_fit(_text, 19), _bx, _by + 11, 1);
 
     if (is_undefined(_slot)) return;
-    var _wrow = pp_battle_weapon_row(_battle);
-    var _spr = (!is_undefined(_wrow) and variable_struct_exists(_wrow, "sprite")) ? string(_wrow.sprite) : "";
+    // PHASE H 2026-12-13: the thrust has its own nine frame sheet (ready, three draw frames, thrust, impact, three twist
+    // frames). It used to draw frame 0 of the weapon sheet, the upright inventory icon, all the way in: a still picture.
+    var _spr = "spr_pp_trident_thrust";
+    if (!pp_art_has(_spr)) {
+        var _wrow = pp_battle_weapon_row(_battle);
+        _spr = (!is_undefined(_wrow) and variable_struct_exists(_wrow, "sprite")) ? string(_wrow.sprite) : "";
+    }
     if (_spr == "" or !pp_art_has(_spr)) return;
     var _cx = _slot.x + _slot.w div 2;
     var _cy = _slot.y + _slot.h div 2;
@@ -5054,8 +5172,9 @@ function pp_thrust_draw(_battle) {
         var _back = _home - floor(_t.charge * 0.22);
         var _p = clamp(_t.st == "hold" ? 1 : _t.rel / PP_THR_TRAVEL, 0, 1);
         _x = floor(_back + (_cx - 10 - _back) * _p * _p);
-        if (_p >= 1) _frame = _t.twisted ? 1 + ((_t.hold div 2) mod 3) : 1;
     }
+    _frame = pp_thr_frame(_t);
+    if (_spr != "spr_pp_trident_thrust") _frame = (_t.st == "hold" and _t.twisted) ? 1 + ((_t.hold div 2) mod 3) : ((_t.st == "hold") ? 1 : 0);
     pp_art_draw(_spr, _frame, _x - 8, _cy - 8, PP_UNTINTED, 1);
 }
 
@@ -5086,12 +5205,12 @@ function pp_battle_draw_reticle(_battle) {
     var _frac = clamp((_r.pos - PP_RET_CENTER_R) / _span, 0, 1);
     var _mx = _centre + floor((_bw div 2) * _frac);
     pp_battle_ret_rect("white", _mx - 1, _by - 3, 3, 13);
-    var _text = "SHOT " + string(min(_r.shot + 1, _r.shots)) + "/" + string(_r.shots) + "  Z FIRE";
+    var _text = string(min(_r.shot + 1, _r.shots)) + "/" + string(_r.shots) + " Z FIRE";
     var _list = "";
     for (var i = 0; i < array_length(_r.results); i++) _list += " " + (_r.results[i].miss ? "x" : string(_r.results[i].dmg) + (_r.results[i].crit ? "!" : ""));
-    if (!global.pp_ret_howto_seen) _text = "Z when the ring hits the gold";
-    pp_font_draw(pp_text_fit(_text, pp_font_cols(PP_FRAME_W - 8 - _bx)), _bx, _by + 11, 1);
-    if (_list != "") pp_font_draw(_list, _bx + 112, _by + 11, 1);
+    if (!global.pp_ret_howto_seen) _text = "Z ON THE GOLD RING";
+    pp_font_draw(pp_text_fit(_text, 19), _bx, _by + 11, 1);
+    if (_list != "") pp_font_draw(_list, _bx + 152 - string_length(_list) * 8, _by + 11, 1);
 
     if (is_undefined(_slot)) return;
     var _idx = min(_r.shot, _r.shots - 1);

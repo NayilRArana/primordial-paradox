@@ -210,5 +210,5 @@ def test_no_new_save_fields_and_no_dashes():
     assert "pp_ledger_set_flag" not in block and "global.pp_ledger" not in block
     assert "\u2013" not in block and "\u2014" not in block
     glyphs = set(" !\"'()*,-./0123456789:?ABCDEFGHIJKLMNOPQRSTUVWXYZ[]abcdefghijklmnopqrstuvwxyz")
-    for s in ("HOLD Z", "LET GO IN THE GOLD", "Z AT THE IMPACT TO TWIST", "TWIST", "TAP", "WEAK", "PART", "FULL", "OVER"):
+    for s in ("HOLD Z", "LET GO IN THE GOLD", "Z AT IMPACT: TWIST", "TWIST", "TAP", "WEAK", "PART", "FULL", "OVER"):
         assert set(s) <= glyphs, s
