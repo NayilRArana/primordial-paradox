@@ -164,7 +164,7 @@
     {
       "id": "trident",
       "kind": "weapon",
-      "equip_blurb": "Slow bar, big crit",
+      "equip_blurb": "Hold, release, twist",
       "name": "Trident",
       "wielder": "percy",
       "description": "The sea's own fork.",
@@ -172,8 +172,8 @@
       "damage_line": "* It lands for {damage}. Spray everywhere.",
       "damage_min": 2,
       "damage_max": 12,
-      "sweep_steps": 90,
-      "crit_power": 97,
+      "action": "thrust",
+      "action_name": "THRUST",
       "crit_damage": 18,
       "crit_line": "* The prongs find the gap. CRIT!",
       "hits": 1,
@@ -185,7 +185,7 @@
         2,
         3
       ],
-      "balance_note": "FINAL-SCOPE D2 (2026-11-03): the same 2 to 12 band as every FIGHT. Playtest 2026-12-12: its own cadence. The bar sweeps in 90 steps (knife 60; slower, a longer wind-up), the gold crit band is 3 wide (power 97 or more; knife 6 wide, 94 or more) so a crit is rarer, and a crit hits for 18 (knife: no bonus, its crit is the 12 the bar already gives; flintlock crit 9 per ring).",
+      "balance_note": "Trident card 2026-12-13: its own command, THRUST. Hold confirm to draw back (charge 0 to 100 in 75 steps), let go in the gold window (60 to 85) for 12 (the same top as the knife), twist with a press at the impact for the crit (12 times 1.5, 18). Early release 1 to 9 by charge, overdrawn 4. Expected value with random release: knife 7.0, flintlock 12.2, trident 6.0 plain, 6.7 with half the twists, 18 when played perfectly. Replaces the 90 step bar of 2026-12-12.",
       "pass_on_death_to": "zander",
       "pass_flag": "percy_dead",
       "unique": true

@@ -601,8 +601,8 @@ class Checker:
                 # was; the reticle weapon names its shot count and its crit damage, and the two flags that make it
                 # ownable and equippable are story flags from data/flags.json, so a typo is a checker error.
                 action = self.want(row, "action", "str", filename, path)
-                if action is not None and action not in ("bar", "reticle"):
-                    self.error(filename, path + ".action", "must be bar or reticle")
+                if action is not None and action not in ("bar", "reticle", "thrust"):
+                    self.error(filename, path + ".action", "must be bar, reticle or thrust")
                 if action == "reticle":
                     shots = self.require(row, "shots", "int", filename, path)
                     if shots is not None:

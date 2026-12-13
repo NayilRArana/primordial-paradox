@@ -41,30 +41,21 @@ def bar_hit(row, power, mult=1.0):
     return dmg, crit
 
 
-def test_trident_has_its_own_cadence_and_crit():
+def test_trident_has_its_own_command_and_crit():
+    # 2026-12-13: the trident left the timing bar for its own thrust command (tests/test_trident_thrust.py holds the maths)
     t, k, f = ITEMS["trident"], ITEMS["dads_good_knife"], ITEMS["percys_flintlock"]
-    assert (t["sweep_steps"], t["crit_power"], t["crit_damage"]) == (90, 97, 18)
+    assert t["action"] == "thrust" and "sweep_steps" not in t and "crit_power" not in t and t["crit_damage"] == 18
     assert "sweep_steps" not in k and "crit_power" not in k and "crit_damage" not in k
     assert f["crit_damage"] == 9 and f["shots"] == 3
-    # slower bar, narrower crit band, bigger crit, same 2 to 12 plain band
-    assert t["sweep_steps"] > 60 and t["crit_power"] > 94 and t["crit_damage"] > 12
-    assert (t["damage_min"], t["damage_max"]) == (k["damage_min"], k["damage_max"]) == (2, 12)
     # knife unchanged: a perfect press is 12 and a crit
     assert bar_hit(k, 100) == (12, True)
-    # trident: 96 is a plain hit (12 band), 97 and 100 crit for 18
-    assert bar_hit(t, 96) == (round(2 + 10 * .96), False)
-    assert bar_hit(t, 97) == (18, True) and bar_hit(t, 100) == (18, True)
-    # time spent inside the crit band per half sweep, in steps: rarer than the knife
-    knife_steps = (100 - 94) / (100 / 60)
-    trident_steps = (100 - 97) / (100 / 90)
-    assert trident_steps < knife_steps
 
 
 def test_trident_wiring_in_gml():
     for needle in ("function pp_battle_bar_sweep_steps", "function pp_battle_bar_crit_power", "_w.sweep_steps",
                    "_w.crit_power", "_bw.crit_damage", "_sweep * 2", "100 / _sweep", "var _gw = clamp(100 - pp_battle_bar_crit_power"):
         assert needle in DIR, needle
-    assert "return PP_FIGHT_SWEEP_STEPS;" in DIR and "return PP_CRIT_POWER;" in DIR
+    assert "return PP_FIGHT_SWEEP_STEPS;" in DIR  # the bar helpers stay for any weapon row that names them and "return PP_CRIT_POWER;" in DIR
     # the knife path is untouched: the fight damage line is still the macro sum
     assert "PP_FIGHT_DAMAGE_MIN + (PP_FIGHT_DAMAGE_MAX - PP_FIGHT_DAMAGE_MIN) * (_p / 100)" in DIR
 

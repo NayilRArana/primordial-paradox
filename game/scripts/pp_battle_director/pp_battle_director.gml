@@ -296,6 +296,8 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         last_crit: false,
         crit_pending: false,
         ret: undefined,
+        // Trident card 2026-12-13: the thrust command's live state (hold to draw back, release in the window, press at impact).
+        thr: undefined,
         skip_enemy_turn: false,
         // Card R27 (spec 07 acceptance 4, spec 11 rule 5): the game over. A defeat never becomes PPBattlePhase.ended
         // by itself. The result phase holds the fade to black, then the game over frame, then the two ways out.
@@ -1425,7 +1427,9 @@ function pp_battle_begin_action(_battle) {
             _battle.last_crit = false;
             _battle.popup_crit = false;
             _battle.ret = undefined;
+            _battle.thr = undefined;
             if (pp_battle_weapon_action(_battle) == "reticle") pp_battle_reticle_begin(_battle);
+            if (pp_battle_weapon_action(_battle) == "thrust") pp_thrust_begin(_battle);
             pp_battle_phase_set(_battle, PPBattlePhase.resolve);
             break;
 
@@ -1578,6 +1582,10 @@ function pp_battle_bar_crit_power(_battle) {
 function pp_battle_step_resolve(_battle) {
     if (!is_undefined(_battle.ret)) {
         pp_battle_step_reticle(_battle);
+        return;
+    }
+    if (!is_undefined(_battle.thr)) {
+        pp_thrust_step(_battle);
         return;
     }
     var _sweep = pp_battle_bar_sweep_steps(_battle);
@@ -3591,6 +3599,10 @@ function pp_battle_draw_bar(_battle) {
         pp_battle_draw_reticle(_battle);
         return;
     }
+    if (!is_undefined(_battle.thr)) {
+        pp_thrust_draw(_battle);
+        return;
+    }
     var _lb = pp_battle_layout_b();
     if (!is_undefined(_lb) && pp_art_has("spr_pp_window")) {
         pp_battle_draw_timing_b(_battle, _lb);
@@ -4493,6 +4505,206 @@ function pp_battle_ret_ring(_key, _cx, _cy, _rad) {
         var _a = k * 2 * pi / _n;
         pp_battle_ret_rect(_key, round(_cx + cos(_a) * _rad) - 1, round(_cy + sin(_a) * _rad) - 1, 2, 2);
     }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The trident's thrust (Trident card 2026-12-13, Nayil: it must not feel like the knife's bar).
+//   1. Press and HOLD the confirm key (Z, space, enter or the pad's face button): Percy draws the trident back and the
+//      charge meter builds, 0 to 100 in PP_THR_FULL_STEPS steps.
+//   2. LET GO inside the gold window (PP_THR_WIN_LO to PP_THR_WIN_HI) for the full thrust. Too early is a weak prod
+//      (the grade names it), too late is an overdrawn slip; holding to 100 lets go by itself.
+//   3. Press confirm again as the prongs land (the TWIST window, PP_THR_TWIST_SPAN steps either side of the impact)
+//      and a full thrust twists for the CRIT (PP_THR_CRIT_MULT times). A twist on any other grade does nothing.
+// It cannot soft lock: with no press at all the wait ends by itself (PP_THR_WAIT_TIMEOUT) as a fumbled tap, a hold
+// ends at full charge, and the stab and the result hold are fixed lengths. All the numbers are the pure functions
+// below; tests/test_trident_thrust.py mirrors them and pins the GML text. The sounds are the shipped cues
+// (tidal_whoosh, trident_thrust, splash, crit_star, hit_light); nothing new is generated.
+#macro PP_THR_FULL_STEPS 75
+#macro PP_THR_WIN_LO 60
+#macro PP_THR_WIN_HI 85
+#macro PP_THR_WAIT_TIMEOUT 240
+#macro PP_THR_TRAVEL 12
+#macro PP_THR_TWIST_SPAN 3
+#macro PP_THR_HOLD 16
+#macro PP_THR_CRIT_MULT 1.5
+#macro PP_THR_FULL_DAMAGE 12
+
+/// The charge (0 to 100) after _steps steps of holding.
+function pp_thr_charge(_steps) {
+    return min(100, max(0, _steps) * 100 / PP_THR_FULL_STEPS);
+}
+
+/// The grade of a release at _charge: "tap" (under 8, a fumble), "weak" (under 25), "part" (under the window), "full"
+/// (in the gold window, edges included) or "over" (past it, an overdrawn slip).
+function pp_thr_grade(_charge) {
+    if (_charge < 8) return "tap";
+    if (_charge < 25) return "weak";
+    if (_charge < PP_THR_WIN_LO) return "part";
+    if (_charge <= PP_THR_WIN_HI) return "full";
+    return "over";
+}
+
+/// The base damage of a grade before the actor's multiplier and the corruption cap: tap 1, weak 2, part 2 to 9 climbing
+/// with the charge, full 12, over 4.
+function pp_thr_base_damage(_charge) {
+    switch (pp_thr_grade(_charge)) {
+        case "tap": return 1;
+        case "weak": return 2;
+        case "part": return 2 + round((_charge - 25) / (PP_THR_WIN_LO - 25) * 7);
+        case "full": return PP_THR_FULL_DAMAGE;
+        case "over": return 4;
+    }
+    return 1;
+}
+
+/// True when a press _rel steps after the release lands inside the twist window around the impact step.
+function pp_thr_twist_in_window(_rel) {
+    return _rel >= PP_THR_TRAVEL - PP_THR_TWIST_SPAN && _rel <= PP_THR_TRAVEL + PP_THR_TWIST_SPAN;
+}
+
+/// The hit before the actor's multiplier: a twisted full thrust is the crit (PP_THR_CRIT_MULT times 12, which is 18),
+/// every other case is the grade's base damage.
+function pp_thr_hit_damage(_charge, _twisted) {
+    var _d = pp_thr_base_damage(_charge);
+    if (_twisted && pp_thr_grade(_charge) == "full") return round(_d * PP_THR_CRIT_MULT);
+    return _d;
+}
+
+/// The box line for a grade that was not a clean full thrust, "" for full.
+function pp_thr_grade_line(_grade) {
+    switch (_grade) {
+        case "tap": return "* A fumble. The prongs barely touch.";
+        case "weak": return "* Too soon. A limp prod.";
+        case "part": return "* Not a full draw. It glances.";
+        case "over": return "* Held too long. The thrust slips.";
+    }
+    return "";
+}
+
+/// Open the thrust: it waits for a fresh press, so the press that chose FIGHT can never count as the draw.
+function pp_thrust_begin(_battle) {
+    _battle.thr = { st: "wait", steps: 0, charge: 0, rel: 0, twisted: false, grade: "", dmg: 0, hold: 0 };
+    return _battle.thr;
+}
+
+/// Let go: the grade is fixed from the charge and the stab begins.
+function pp_thrust_release(_battle) {
+    var _t = _battle.thr;
+    _t.grade = pp_thr_grade(_t.charge);
+    _t.st = "stab";
+    _t.rel = 0;
+    pp_audio_play("trident_thrust");
+}
+
+/// The prongs land: damage with the actor's multiplier and the corruption cap, the crit flag, the hit pause (a freeze
+/// frame, longer for a full thrust and longest for the twisted crit) and a shake.
+function pp_thrust_land(_battle) {
+    var _t = _battle.thr;
+    var _crit = _t.twisted && _t.grade == "full";
+    var _dmg = pp_corrupt_damage(max(1, round(pp_thr_hit_damage(_t.charge, _t.twisted) * _battle.actor.power_multiplier)), "weapon");
+    _t.dmg = _dmg;
+    pp_battle_strike_begin(_battle);
+    _battle.crit_pending = _crit;
+    pp_battle_hurt_enemy(_battle, _dmg);
+    _battle.freeze = max(_battle.freeze, _crit ? 10 : ((_t.grade == "full") ? 7 : 3));
+    _battle.shake = max(_battle.shake, _crit ? 26 : ((_t.grade == "full") ? 14 : 4));
+    _t.st = "hold";
+    _t.hold = PP_THR_HOLD;
+}
+
+/// One step of the thrust (the resolve phase while a trident FIGHT runs).
+function pp_thrust_step(_battle) {
+    var _t = _battle.thr;
+    if (_t.st == "wait") {
+        _t.steps += 1;
+        if (pp_pressed("confirm")) {
+            _t.st = "draw";
+            _t.steps = 0;
+            pp_audio_play("tidal_whoosh");
+        } else if (_t.steps >= PP_THR_WAIT_TIMEOUT) {
+            _t.charge = 0;
+            pp_thrust_release(_battle);
+        }
+        return;
+    }
+    if (_t.st == "draw") {
+        _t.steps += 1;
+        _t.charge = pp_thr_charge(_t.steps);
+        if (pp_released("confirm") || !pp_action("confirm") || _t.charge >= 100) pp_thrust_release(_battle);
+        return;
+    }
+    if (_t.st == "stab") {
+        _t.rel += 1;
+        if (!_t.twisted && pp_pressed("confirm") && pp_thr_twist_in_window(_t.rel)) {
+            _t.twisted = true;
+            pp_audio_play("splash");
+        }
+        if (_t.rel >= PP_THR_TRAVEL + PP_THR_TWIST_SPAN) pp_thrust_land(_battle);
+        return;
+    }
+    if (_t.st == "hold") {
+        _t.hold -= 1;
+        if (_t.hold <= 0) {
+            var _dmg = _t.dmg;
+            var _line = pp_thr_grade_line(_t.grade);
+            _battle.thr = undefined;
+            var _lines = pp_battle_fight_lines(_battle, _dmg);
+            if (_line != "") array_insert(_lines, 1, _line);
+            pp_battle_say(_battle, _lines, "enemy_turn");
+        }
+    }
+}
+
+/// The thrust's picture: the charge window over the enemy, the trident drawn back, sliding in, spinning on a twist.
+/// Only swatch colours and the weapon sheet (frame 0 icon, 1 to 3 the strike).
+function pp_thrust_draw(_battle) {
+    var _t = _battle.thr;
+    var _lb = pp_battle_layout_b();
+    var _slot = is_undefined(_lb) ? pp_battle_enemy_slot() : pp_battle_enemy_rect_b(_lb);
+    var _bx = 48;
+    var _by = 120;
+    var _bw = 160;
+    if (!is_undefined(_lb)) {
+        var _w = _lb.timing;
+        pp_battle_window_b(_w.x, _w.y, _w.w, _w.h);
+        pp_battle_bar_b(_w.bar_x, _w.bar_y, _w.bar_w, _w.bar_h, 0, "hp", "hp_hi");
+        _bx = _w.bar_x;
+        _by = _w.bar_y;
+        _bw = _w.bar_w;
+    } else {
+        pp_battle_ret_rect("ink", _bx, _by, _bw, 6);
+    }
+    var _gx = _bx + floor(_bw * PP_THR_WIN_LO / 100);
+    var _gw = max(2, floor(_bw * (PP_THR_WIN_HI - PP_THR_WIN_LO) / 100));
+    pp_battle_ret_rect("gold", _gx, _by + 1, _gw, 5);
+    if (_t.st == "draw" || _t.st == "stab" || _t.st == "hold") {
+        pp_battle_ret_rect("white", _bx + floor(_bw * _t.charge / 100) - 1, _by - 3, 3, 13);
+    }
+    var _text = "HOLD Z";
+    if (_t.st == "draw") _text = "LET GO IN THE GOLD";
+    if (_t.st == "stab") _text = "Z AT THE IMPACT TO TWIST";
+    if (_t.st == "hold") _text = _t.twisted ? "TWIST" : string_upper(_t.grade);
+    pp_font_draw(pp_text_fit(_text, pp_font_cols(PP_FRAME_W - 8 - _bx)), _bx, _by + 11, 1);
+
+    if (is_undefined(_slot)) return;
+    var _wrow = pp_battle_weapon_row(_battle);
+    var _spr = (!is_undefined(_wrow) and variable_struct_exists(_wrow, "sprite")) ? string(_wrow.sprite) : "";
+    if (_spr == "" or !pp_art_has(_spr)) return;
+    var _cx = _slot.x + _slot.w div 2;
+    var _cy = _slot.y + _slot.h div 2;
+    var _home = _slot.x - 34;
+    var _x = _home;
+    var _frame = 0;
+    if (_t.st == "draw") {
+        _x = _home - floor(_t.charge * 0.22);
+        if (_t.charge >= PP_THR_WIN_LO && _t.charge <= PP_THR_WIN_HI) _x += ((_t.steps div 2) mod 2 == 0) ? 1 : -1;   // the shaft trembles in the window
+    } else if (_t.st == "stab" || _t.st == "hold") {
+        var _back = _home - floor(_t.charge * 0.22);
+        var _p = clamp(_t.st == "hold" ? 1 : _t.rel / PP_THR_TRAVEL, 0, 1);
+        _x = floor(_back + (_cx - 10 - _back) * _p * _p);
+        if (_p >= 1) _frame = _t.twisted ? 1 + ((_t.hold div 2) mod 3) : 1;
+    }
+    pp_art_draw(_spr, _frame, _x - 8, _cy - 8, PP_UNTINTED, 1);
 }
 
 /// The reticle command (gun, shrinking ring): over the enemy a gold centre ring with crosshair ticks and a white outer
