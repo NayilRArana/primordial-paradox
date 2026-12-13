@@ -2060,7 +2060,10 @@ function pp_battle_effect_max(_battle, _target, _field) {
     var _v = 0;
     for (var i = 0; i < array_length(_list); i++) {
         var _def = pp_battle_status_def(_list[i].id);
-        if (!is_undefined(_def) && variable_struct_exists(_def, _field)) _v = max(_v, _def[$ _field]);
+        // PHASE K 2026-12-13: an effect that has just been applied this turn (fresh, a defer_first_tick row such as Jittery) has not started
+        // yet: the turn that used the item is the one it costs, and the extra action begins on the next turn.
+        if (_field == "actions_per_turn" and variable_struct_exists(_list[i], "fresh") and _list[i].fresh) continue;
+        if (!is_undefined(_def) and variable_struct_exists(_def, _field)) _v = max(_v, _def[$ _field]);
     }
     return _v;
 }
@@ -2083,6 +2086,20 @@ function pp_battle_enemy_skips_attack(_battle) {
 /// Returns 0 when nothing was applied (unknown id, or a self_only effect aimed at the enemy), 1 when an existing effect
 /// was refreshed, 2 when it is new. The id may be an alias. _turns above 0 overrides the row's duration_turns (an item
 /// names how long its own dose lasts).
+/// PHASE K 2026-12-13 (Nayil: "consume one turn, then attack twice on turn 2 and twice on turn 3"): a status row with defer_first_tick
+/// does nothing on the turn it was applied (no tick, no count down, no extra action); its duration then runs over the NEXT turns.
+function pp_status_defers_first_tick(_def) {
+    return is_struct(_def) and variable_struct_exists(_def, "defer_first_tick") and _def.defer_first_tick;
+}
+
+/// The pure turn step of one effect instance at the end of a turn (either side). _turns_left and _fresh in; out: whether it ticks (the hp
+/// change and the count down), the turns left after, whether it has expired, and whether it grants its extra action on the turn that just ended.
+function pp_status_end_of_turn(_turns_left, _fresh) {
+    if (_fresh) return { ticks: false, turns_left: _turns_left, expired: false, extra_action: false };
+    var _left = _turns_left - 1;
+    return { ticks: true, turns_left: _left, expired: (_left <= 0), extra_action: true };
+}
+
 function pp_battle_apply_effect(_battle, _target, _effect_id, _turns = -1) {
     var _effect = pp_battle_status_def(_effect_id);
     if (is_undefined(_effect)) {
@@ -2101,10 +2118,11 @@ function pp_battle_apply_effect(_battle, _target, _effect_id, _turns = -1) {
         if (_list[i].id == _effect.id) {
             _list[i].turns_left = (_turns > 0) ? _turns : _effect.duration_turns;
             _list[i].flash = PP_STATUS_FLASH_STEPS;
+            _list[i].fresh = pp_status_defers_first_tick(_effect);
             return 1;
         }
     }
-    array_push(_list, { id: _effect.id, name: _effect.name, turns_left: (_turns > 0) ? _turns : _effect.duration_turns, flash: PP_STATUS_FLASH_STEPS });
+    array_push(_list, { id: _effect.id, name: _effect.name, turns_left: (_turns > 0) ? _turns : _effect.duration_turns, flash: PP_STATUS_FLASH_STEPS, fresh: pp_status_defers_first_tick(_effect) });
     return 2;
 }
 
@@ -2156,6 +2174,9 @@ function pp_battle_tick_effects(_battle, _target) {
             array_delete(_list, i, 1);
             continue;
         }
+        // PHASE K: the turn the effect was applied on only starts it (see pp_status_end_of_turn).
+        var _plan = pp_status_end_of_turn(_inst.turns_left, variable_struct_exists(_inst, "fresh") and _inst.fresh);
+        if (!_plan.ticks) { _inst.fresh = false; continue; }
         var _tick = variable_struct_exists(_def, "tick_effect") ? _def.tick_effect : "none";
         var _amt = variable_struct_exists(_def, "tick_amount") ? _def.tick_amount : 1;
         if (_tick == "hp_loss" || _tick == "hp_gain") {
@@ -2334,7 +2355,18 @@ function pp_battle_unlock_line() {
 /// chance_percent is the percent chance, with count copies granted (default 1). Returns the granted item row, or
 /// undefined when no drop won or no drop row names a real item. Rewards are not read or changed here: they stay on
 /// their existing paths.
+/// PHASE K 2026-12-13 (Nayil: "why are we finding multiple black coffees per policeman?"): a patrol officer's encounter row has ONE fixed
+/// seed, so every fight of that type started the same random stream and, for the same play, drew the same numbers: the drop roll came out
+/// the same every time, and when it won (28 to 40 percent) EVERY officer of that type dropped a coffee. The roll now runs on its own stream
+/// seeded from the encounter seed, the number of exits the ledger holds (one more after every kill or spare) and the turn the fight ended on,
+/// so each defeated officer rolls independently, once, and a win stays a 28 to 40 percent chance.
+function pp_drop_seed(_seed, _exits, _turn) {
+    return _seed + 7919 * (_exits + 1) + 104729 * (_turn + 1);
+}
+
 function pp_battle_roll_drop(_battle) {
+    // One roll per defeated enemy, on a stream of its own (see pp_drop_seed); the grant below is at most one stack of count (default 1).
+    _battle.rng = pp_rng_new(pp_drop_seed(_battle.encounter.seed, array_length(_battle.ledger.exits), _battle.turn));
     if (!variable_struct_exists(_battle.enemy, "drops") || !is_array(_battle.enemy.drops)) return undefined;
     if (!variable_struct_exists(_battle.actor, "items") || !is_array(_battle.actor.items)) _battle.actor.items = [];
     for (var i = 0; i < array_length(_battle.enemy.drops); i++) {

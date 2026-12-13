@@ -70,3 +70,17 @@ that spends no turn. Tests: tests/test_conduit_crit.py. Phases B, C, D pending.
 - Percy's bolt_spin is now a 16 px swirl in percy_wall and percy_fan (14 groups); Percy Gun Volley is Flintlock Volley (FLINTLOCK VOLLEY). Knot has rope twist and a loose end, wave a foam cap and flecks, rat cheese crumb dots (tools/touch_up_bullets.py, idempotent). Gull chip drop frames not done.
 - Inspector finale: cuffs (16), radio wave and stamps (8), no lightning.
 - test_master_bolt_dealt: pin updated to the intended Phase I design (Master Bolt row reads DEALT WITH x of y; monsters are MAIN QUEST 2). test_xref: say triggers on wall cells are signs read by facing (pp_overworld_confirm_target), so audit_xref only errors when no open neighbour exists. test_look: my Phase H trip tints were raw RGB; now palette roles. test_first_fight: pin was stale since party independence (0c82622).
+
+## Checklist: Phase J leftovers and Phase K (updated 2026-12-13)
+Phase J leftovers (commit cd16d34, zip PrimordialParadox-cd16d34-win.zip, curl 200):
+- [x] test_master_bolt_dealt fixed (pin follows the intended Phase I objectives design)
+- [x] test_xref_integrity fixed (audit_xref: signs on wall cells are legal when an open neighbour exists)
+- [x] test_look fixed (trip tints by palette role); test_first_fight pin repaired (stale since 0c82622)
+- [x] Percy bolt_spin to a 16 px swirl in percy_wall and percy_fan; Percy Gun Volley renamed Flintlock Volley
+- [x] knot rope twist and loose end; wave foam cap; rat cheese crumb dots (gull chip drop frames NOT done)
+- [x] Inspector finale sprite checked: cuffs 16, radio wave 8, stamps 8, no lightning
+- [x] pytest scratch under D:\Remote-Inbox\pytest-tmp emptied (other agents' files in D:\Remote-Inbox left alone)
+Phase K (own commit and zip):
+- [x] 2 Jittery: the turn that uses the item is spent (no double, no dip, no count down), then two actions on each of the next two turns, normal on turn 4; defer_first_tick row flag, pp_status_end_of_turn, effect_max skips a fresh effect; status text updated. Enemies cannot be Jittery (self_only); the tick is side agnostic.
+- [x] 3 Black coffee: patrol officers use one fixed encounter seed, so the drop roll came out the same for every officer of a type and a winning roll dropped for all of them. The drop now rolls once per defeat on its own stream (pp_drop_seed). Chances 28, 30, 40 percent and count 1 unchanged.
+- [~] 1 Crit flash and jingle: traced, every weapon path (knife, scythe, bident, flintlock, trident, Master Bolt) already ends in pp_battle_hurt_enemy then pp_battle_crit_feedback (crit_star cue, white flash 14 steps, freeze, shake); I found no weapon that skips it, and added a test. Static Jab is a POWER, which has no crit roll, so it never flashes. Cue and wav are in the zip. NOT proven in the running game why Nayil saw none.

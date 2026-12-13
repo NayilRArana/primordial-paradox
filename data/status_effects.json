@@ -481,19 +481,20 @@
     },
     {
       "id": "jittery",
-      "plain": "Two acts, then dip.",
+      "plain": "Act twice, next two",
       "name": "Jittery",
-      "description": "Wired: act twice, then pay for it. Lose 2 HP at the end of every turn.",
+      "description": "Wired: the turn you use it is spent; then act twice on each of your next two turns. Lose 2 HP after each of them.",
       "duration_turns": 2,
       "stacking": "refresh",
       "tick_effect": "hp_loss",
       "tick_amount": 2,
       "actions_per_turn": 2,
       "tick_timing": "end_of_turn",
+      "defer_first_tick": true,
       "can_kill": false,
       "tick_line": "* {target} twitches, then dips.",
       "self_only": true,
-      "hint_actor": "Two rounds, then the crash.",
+      "hint_actor": "Act twice next two turns.",
       "applied_by": [
         "snow_day_powder"
       ],
