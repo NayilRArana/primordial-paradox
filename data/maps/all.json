@@ -962,6 +962,57 @@
           "dialogue": "quay_bloke_idle",
           "condition": "morgan_resolved",
           "shop": "bloke_by_the_bins"
+        },
+        {
+          "id": "mollie_dunn_1",
+          "dialogue": "quay_mollie_1a",
+          "calm_hide": true,
+          "x": 39,
+          "y": 9,
+          "facing": "left",
+          "kind": "student",
+          "condition": "!mollie_1"
+        },
+        {
+          "id": "mollie_dunn_2",
+          "dialogue": "quay_mollie_2a",
+          "calm_hide": true,
+          "x": 39,
+          "y": 9,
+          "facing": "left",
+          "kind": "student",
+          "condition": "mollie_1",
+          "gone_flag": "mollie_2"
+        },
+        {
+          "id": "mollie_dunn_3",
+          "dialogue": "quay_mollie_3a",
+          "calm_hide": true,
+          "x": 39,
+          "y": 9,
+          "facing": "left",
+          "kind": "student",
+          "condition": "mollie_2",
+          "gone_flag": "mollie_3"
+        },
+        {
+          "id": "mollie_dunn_again",
+          "dialogue": "quay_mollie_again",
+          "condition": "mollie_3",
+          "calm_hide": true,
+          "x": 39,
+          "y": 9,
+          "facing": "left",
+          "kind": "student"
+        },
+        {
+          "id": "mollie_dunn_calm",
+          "dialogue": "quay_mollie_calm",
+          "calm_only": true,
+          "x": 39,
+          "y": 9,
+          "facing": "left",
+          "kind": "student"
         }
       ],
       "rails": [],

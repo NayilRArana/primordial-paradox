@@ -2161,7 +2161,8 @@ function pp_world_actor_sheet(_actor) {
     // 2026-11-29 (ART-OSM-CARPARK): Urien, the old man with the walking stick, stands at the reception door in the car park
     // scene; uriel_ow_v2 is an 8 frame 16x16 sheet like the others (art/make_uriel_ow.py), drawn facing down while he is still.
     if ((_actor.name == "urien" || _actor.name == "uriel") && pp_art_has(PP_URIEL_SHEET)) return PP_URIEL_SHEET;
-    if (variable_struct_exists(_actor, "kind") && string(_actor.kind) == "dealer" && pp_art_has(PP_PED_SHEET)) return PP_PED_SHEET;
+    // PLAYTEST BATCH 2026-12-13 (Phase D): kind "student" draws a pedestrian look (Mollie Dunn, frame 9, the Solent student).
+    if (variable_struct_exists(_actor, "kind") && (string(_actor.kind) == "dealer" || string(_actor.kind) == "student") && pp_art_has(PP_PED_SHEET)) return PP_PED_SHEET;
     return PP_SAILOR_SHEET;
 }
 
@@ -2177,7 +2178,7 @@ function pp_overworld_draw_actors(_world, _ox, _oy) {
         var _frame = pp_world_sheet_frame(_sheet, _a.facing, false, 0);
         // The save star is not a walker: it pulses through its own four frames.
         if (_sheet == PP_SAVE_STAR_SHEET) _frame = pp_art_frame_at(_sheet, _world.steps);
-        if (_sheet == PP_PED_SHEET) _frame = 7;
+        if (_sheet == PP_PED_SHEET) _frame = (string(_a.kind) == "student") ? 9 : 7;
         var _dy = (_sheet == PP_PERCY_SHEET) ? PP_PERCY_DY : 0;
         if (pp_art_draw(_sheet, _frame, _sx, _sy + _dy, PP_UNTINTED, 1)) {
             pp_possession_draw(_a, _sx, _sy, _world.steps);

@@ -5513,6 +5513,223 @@
           ]
         }
       ]
+    },
+    {
+      "id": "quay_mollie_1a",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Mollie Dunn. Solent",
+            "* lanyard, soaked bomber"
+          ]
+        },
+        {
+          "lines": [
+            "* jacket, one leaking",
+            "* umbrella."
+          ]
+        },
+        {
+          "lines": [
+            "* Which uni? Say it with a",
+            "* sigh. Everyone does."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "GO ON",
+          "sets": [
+            "mollie_1"
+          ],
+          "goto": "quay_mollie_1b"
+        },
+        {
+          "label": "BYE",
+          "sets": [
+            "mollie_1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_mollie_1b",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Solent. Yes. I heard the",
+            "* pause."
+          ]
+        },
+        {
+          "lines": [
+            "* Your lot say Russell Group",
+            "* like it is a middle name."
+          ]
+        },
+        {
+          "lines": [
+            "* Hello, Russell Group",
+            "* Zander."
+          ]
+        }
+      ],
+      "sets": [
+        "mollie_1"
+      ]
+    },
+    {
+      "id": "quay_mollie_2a",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Strangers think I am one",
+            "* of yours. I take it as a"
+          ]
+        },
+        {
+          "lines": [
+            "* compliment. Then I tell",
+            "* them. The face changes."
+          ]
+        },
+        {
+          "lines": [
+            "* Highfield calls itself red",
+            "* brick. Plaque says civic."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "GO ON",
+          "sets": [
+            "mollie_2"
+          ],
+          "goto": "quay_mollie_2b"
+        },
+        {
+          "label": "BYE",
+          "sets": [
+            "mollie_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_mollie_2b",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Charter says later. Still.",
+            "* Very brick. Very smug."
+          ]
+        },
+        {
+          "lines": [
+            "* Parents hear \"Solent\" and",
+            "* nod. Slowly. Politely.",
+            "* Like I said \"gap year\"."
+          ]
+        },
+        {
+          "lines": [
+            "* Same bus, same pubs, same",
+            "* rain. Your lot get the"
+          ]
+        }
+      ],
+      "sets": [
+        "mollie_2"
+      ]
+    },
+    {
+      "id": "quay_mollie_3a",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* good seats. We get the",
+            "* stories."
+          ]
+        },
+        {
+          "lines": [
+            "* We were the Institute",
+            "* once. Now we are the"
+          ]
+        },
+        {
+          "lines": [
+            "* practical one. Your lot",
+            "* write essays about boats."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "GO ON",
+          "sets": [
+            "mollie_3"
+          ],
+          "goto": "quay_mollie_3b"
+        },
+        {
+          "label": "BYE",
+          "sets": [
+            "mollie_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_mollie_3b",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Charger? Two quid. Hoodie?",
+            "* Five. Sold in the shadow"
+          ]
+        },
+        {
+          "lines": [
+            "* of a Russell Group. Great",
+            "* shadow. Very damp."
+          ]
+        }
+      ],
+      "sets": [
+        "mollie_3"
+      ]
+    },
+    {
+      "id": "quay_mollie_again",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Back again? The sigh is",
+            "* free today."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quay_mollie_calm",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Rain stopped. Ask me which",
+            "* uni."
+          ]
+        }
+      ]
     }
   ]
 }
