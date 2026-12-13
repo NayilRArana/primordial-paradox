@@ -216,7 +216,7 @@ def test_spec_11_lists_sixteen_named_keys_and_the_optional_one_separately():
     assert "format" in keys and "counters" in keys and "flags" in keys
     every = spec_save_keys()
     assert len(set(every)) == len(every), "the spec lists a key twice: %s" % every
-    assert spec_save_optional_keys() == ["fight_exits", "gold"], spec_save_optional_keys()
+    assert spec_save_optional_keys() == ["fight_exits", "gold", "party"], spec_save_optional_keys()
     assert "fight_exits" not in keys, "the exit rows must not be a required key, or an older save is refused"
     assert "gold" not in keys, "gold must not be a required key, or an older save is refused"
 

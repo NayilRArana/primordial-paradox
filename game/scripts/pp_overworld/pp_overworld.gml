@@ -2363,6 +2363,7 @@ function pp_savepoint_after_dialogue(_world) {
     try {
         var _party = global.pp_data.party.characters[0];
         global.pp_ledger.hp = _party.max_hp;
+        pp_party_heal_all(global.pp_ledger);
         if (variable_struct_exists(_party, "will_max")) global.pp_ledger.will = _party.will_max;
         if (variable_struct_exists(global.pp_ledger, "effects")) global.pp_ledger.effects = [];
         pp_audio_play("save_jingle");

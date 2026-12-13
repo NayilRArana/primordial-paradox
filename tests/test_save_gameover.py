@@ -349,6 +349,7 @@ MIRROR_QUOTES = {
     "counters": "counters: {",
     "fight_exits": "fight_exits: pp_save_snapshot_exits(_ledger),",
     "gold": "gold: pp_ledger_gold(_ledger),",
+    "party": "party: pp_save_snapshot_party(_ledger),",
     "seen_scenes": "seen_scenes: pp_save_snapshot_scenes(_ledger),",
     "music": "music: _w.music",
 }
@@ -753,9 +754,9 @@ def test_a_defeat_leaves_the_runs_health_to_the_save():
     # The first not-defeated guard is the example's record exit; the health guard is the last one.
     guarded = save_family.brace_block(record[record.rindex("if (!_battle.defeated) {"):],
                                       "if (!_battle.defeated) {")
-    assert "_battle.ledger.hp = _battle.actor.hp;" in guarded, \
+    assert "pp_battle_members_commit(_battle);" in guarded, \
         "the run's health is written outside the not-defeated guard"
-    assert record.count("_battle.ledger.hp") == 1, "a second place writes the run's health"
+    assert record.count("_battle.ledger.hp") == 0 and record.count("pp_battle_members_commit") == 1, "a second place writes the run's health"
     # The fight's own actor is still put back to full, which is not the run.
     assert "_battle.actor.hp = _battle.actor.max_hp;" in record
 

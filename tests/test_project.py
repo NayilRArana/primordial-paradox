@@ -391,5 +391,5 @@ def test_defeat_restores_health_before_it_reaches_the_ledger():
     body = body[:body.index("\n}")]
     assert "_battle.defeated" in body
     restore = body.index("_battle.actor.hp = _battle.actor.max_hp;")
-    write = body.index("_battle.ledger.hp = _battle.actor.hp;")
+    write = body.index("pp_battle_members_commit(_battle);")
     assert restore < write, "restore on defeat must happen before the ledger write"

@@ -19,7 +19,9 @@ function pp_ledger_new() {
         stage: 0,
         exits: [],
         verdict: PPFightVerdict.quiet,
-        gold: 0
+        gold: 0,
+        // PARTY-INDEPENDENCE 2026-12-12: per member { hp, max_hp, will, will_max, weapon }, keyed by member id.
+        members: {}
     };
 }
 

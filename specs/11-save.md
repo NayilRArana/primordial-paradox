@@ -17,7 +17,7 @@ https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Han
 (checked 2026-10-19).
 
 Optional keys: `fight_exits` (the last fight's exit rows from spec 10, each with an enemy id, the exit state and the
-round it left on), `gold` (the player's currency, integer, 0 when absent). A save written before these keys existed
+round it left on), `gold` (the player's currency, integer, 0 when absent), `party` (one row per joined member: id, hp, max_hp, will, will_max and weapon id; absent in an older save, which is migrated on load from the single hp and the equip flags). A save written before these keys existed
 does not carry them, so their absence means an empty record (or zero gold), never a damaged file; when present they are
 checked as strictly as every other record. The fight verdict itself is not a key: it is a function of these rows and is
 recomputed on load.

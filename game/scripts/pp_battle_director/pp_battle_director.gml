@@ -3,6 +3,179 @@
 /// pp_dodge_arena and waits (spec 07 rule 7).
 /// Provenance: knowledge\PROVENANCE.md, entry "battle state machine and turn loop".
 
+// ---------------------------------------------------------------------------------------------------------------
+// PARTY-INDEPENDENCE (2026-12-12): every member has their own hp, will, weapon and status effects. knowledge\PARTY-INDEPENDENCE-2026-12-12.md
+// The run keeps one small record per member in ledger.members[id] = { hp, max_hp, will, will_max, weapon }. A ledger
+// with none (a new run, an old save) derives them: the lead from ledger.hp and the equip flags, anyone else at full.
+
+/// The member the old single hp pool belonged to.
+function pp_party_lead_id() {
+    var _lead = global.pp_data.party.characters[0];
+    return variable_struct_exists(_lead, "member") ? string(_lead.member) : string(_lead.id);
+}
+
+/// The party.json characters row for a member id: the row whose `member` matches, then whose `id` matches, else the first.
+function pp_party_character(_member) {
+    var _rows = global.pp_data.party.characters;
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (variable_struct_exists(_rows[i], "member") && string(_rows[i].member) == string(_member)) return _rows[i];
+    }
+    for (var j = 0; j < array_length(_rows); j++) {
+        if (string(_rows[j].id) == string(_member)) return _rows[j];
+    }
+    return _rows[0];
+}
+
+/// True when party.json has a characters row of its own for this member id (not the first row standing in).
+function pp_party_character_exists(_member) {
+    var _rows = global.pp_data.party.characters;
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (variable_struct_exists(_rows[i], "member") && string(_rows[i].member) == string(_member)) return true;
+        if (string(_rows[i].id) == string(_member)) return true;
+    }
+    return false;
+}
+
+/// The saved record of one member, or undefined when the ledger has none for them.
+function pp_party_state(_ledger, _member) {
+    if (!is_struct(_ledger) || !variable_struct_exists(_ledger, "members") || !is_struct(_ledger.members)) return undefined;
+    if (!variable_struct_exists(_ledger.members, string(_member))) return undefined;
+    return _ledger.members[$ string(_member)];
+}
+
+/// The member's hp between fights: their record, else (the lead only) the old single ledger.hp, else full.
+function pp_party_member_hp(_ledger, _member, _max) {
+    var _st = pp_party_state(_ledger, _member);
+    if (is_struct(_st) && variable_struct_exists(_st, "hp")) return clamp(_st.hp, 0, _max);
+    if (string(_member) == pp_party_lead_id() && is_struct(_ledger) && variable_struct_exists(_ledger, "hp")) return clamp(_ledger.hp, 0, _max);
+    return _max;
+}
+
+/// The record of a member, made when the ledger has none. Never overwrites one that exists.
+function pp_party_state_ensure(_ledger, _member) {
+    if (!variable_struct_exists(_ledger, "members") || !is_struct(_ledger.members)) _ledger.members = {};
+    var _st = pp_party_state(_ledger, _member);
+    if (is_struct(_st)) return _st;
+    var _c = pp_party_character(_member);
+    _st = { hp: pp_party_member_hp(_ledger, _member, _c.max_hp), max_hp: _c.max_hp, will: _c.will_max, will_max: _c.will_max };
+    var _w = pp_equip_flag_weapon(_ledger, _member);
+    if (_w != "") _st.weapon = _w;
+    _ledger.members[$ string(_member)] = _st;
+    return _st;
+}
+
+/// A save star: every member back to full hp and will, the lead's old mirror field too.
+function pp_party_heal_all(_ledger) {
+    var _rows = global.pp_data.party.characters;
+    for (var i = 0; i < array_length(_rows); i++) {
+        var _id = variable_struct_exists(_rows[i], "member") ? string(_rows[i].member) : string(_rows[i].id);
+        var _st = pp_party_state_ensure(_ledger, _id);
+        _st.hp = _rows[i].max_hp;
+        _st.will = _rows[i].will_max;
+        if (_id == pp_party_lead_id()) _ledger.hp = _rows[i].max_hp;
+    }
+}
+
+/// One member's fight record.
+function pp_battle_member_make(_id, _c, _ledger, _hp) {
+    return {
+        id: _id,
+        name: _c.name,
+        hp: _hp,
+        max_hp: _c.max_hp,
+        power_multiplier: _c.power_multiplier,
+        will: _c.will_max,
+        will_max: _c.will_max,
+        powers: pp_battle_saved_powers(_ledger, _c),
+        items: [],
+        weapon: undefined,
+        effects: []
+    };
+}
+
+/// The fight's party: one record per joined slot in the layout's order (alternating turn order), falling back to a lone
+/// member built from the party row when the layout names no slot. The item bag is one shared array.
+function pp_battle_members_build(_party, _ledger, _legacy_hp) {
+    var _out = [];
+    var _slots = pp_battle_party_slots();
+    var _bag = undefined;
+    for (var i = 0; i < array_length(_slots); i++) {
+        var _id = string(_slots[i].id);
+        var _c = pp_party_character(_id);
+        var _m = pp_battle_member_make(_id, _c, _ledger, pp_party_member_hp(_ledger, _id, _c.max_hp));
+        if (is_undefined(_bag)) _bag = pp_battle_start_items(_c, _ledger);
+        _m.items = _bag;
+        _m.weapon = pp_battle_weapon(_c);
+        array_push(_out, _m);
+    }
+    if (array_length(_out) == 0) {
+        var _solo = pp_battle_member_make(string(_party.id), _party, _ledger, _legacy_hp);
+        _solo.items = pp_battle_start_items(_party, _ledger);
+        _solo.weapon = pp_battle_weapon(_party);
+        array_push(_out, _solo);
+    }
+    return _out;
+}
+
+/// How many members are still standing.
+function pp_battle_party_alive(_battle) {
+    var _n = 0;
+    for (var i = 0; i < array_length(_battle.party); i++) if (_battle.party[i].hp > 0) _n += 1;
+    return _n;
+}
+
+/// The slot index of the first member still standing, or 0 when nobody is.
+function pp_battle_first_alive(_battle) {
+    for (var i = 0; i < array_length(_battle.party); i++) if (_battle.party[i].hp > 0) return i;
+    return 0;
+}
+
+/// True when the member in slot _i is down. A fight with no party list reads the actor.
+function pp_battle_member_down(_battle, _i) {
+    if (!variable_struct_exists(_battle, "party") || _i < 0 || _i >= array_length(_battle.party)) return _battle.actor.hp <= 0;
+    return _battle.party[_i].hp <= 0;
+}
+
+/// Make member _i the actor. The status effects of the one leaving are kept on its record and the new one's loaded, so
+/// the effect list every reader uses (actor_effects) is always the actor's own.
+function pp_battle_set_actor(_battle, _i) {
+    if (_i < 0 || _i >= array_length(_battle.party)) return false;
+    _battle.party[_battle.party_index].effects = _battle.actor_effects;
+    _battle.party_index = _i;
+    _battle.actor = _battle.party[_i];
+    _battle.actor_effects = _battle.actor.effects;
+    return true;
+}
+
+/// The enemy answers one living member, chosen on the fight's own rng (a lone member draws nothing, so one member
+/// fights replay as before). The chosen member becomes the actor for the dodge.
+function pp_battle_pick_target(_battle) {
+    var _alive = [];
+    for (var i = 0; i < array_length(_battle.party); i++) if (_battle.party[i].hp > 0) array_push(_alive, i);
+    if (array_length(_alive) == 0) return -1;
+    var _pick = _alive[0];
+    if (array_length(_alive) > 1) _pick = _alive[pp_rng_int(_battle.rng, 0, array_length(_alive) - 1)];
+    pp_battle_set_actor(_battle, _pick);
+    _battle.target = _pick;
+    return _pick;
+}
+
+/// The fight is over without a defeat: every member's hp goes back to the ledger. A member who went down is back on
+/// their feet at 1 hp. ledger.hp keeps mirroring the lead, which is what the pause menu and old builds read.
+function pp_battle_members_commit(_battle) {
+    for (var i = 0; i < array_length(_battle.party); i++) {
+        var _m = _battle.party[i];
+        var _st = pp_party_state_ensure(_battle.ledger, _m.id);
+        _st.hp = clamp(_m.hp, 1, _m.max_hp);
+        _st.max_hp = _m.max_hp;
+        _st.will = _m.will_max;
+        _st.will_max = _m.will_max;
+        if (is_struct(_m.weapon)) _st.weapon = string(_m.weapon.id);
+        if (string(_m.id) == pp_party_lead_id()) _battle.ledger.hp = _st.hp;
+    }
+    if (!variable_struct_exists(_battle.ledger, "hp") || array_length(_battle.party) == 0) _battle.ledger.hp = _battle.actor.hp;
+}
+
 /// Build a fight. party is one character entry from data\characters\party.json, enemy and encounter are data entries.
 function pp_battle_new(_encounter, _enemy, _party, _ledger) {
     var _hp = _party.max_hp;
@@ -10,24 +183,18 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
 
     // A new fight starts with a clean exit record (spec 10 rule 6). The run's counters above it are untouched.
     pp_ledger_begin_fight(_ledger);
+    var _members = pp_battle_members_build(_party, _ledger, _hp);
 
     var _battle = {
         encounter: _encounter,
         enemy: _enemy,
-        actor: {
-            id: _party.id,
-            name: _party.name,
-            hp: _hp,
-            max_hp: _party.max_hp,
-            power_multiplier: _party.power_multiplier,
-            will: _party.will_max,
-            will_max: _party.will_max,
-            powers: pp_battle_saved_powers(_ledger, _party),
-            items: pp_battle_start_items(_party, _ledger),
-            // Card PP-KNIFE: the row the party's own data names as its weapon, resolved once at the top of the fight
-            // from data/items.json. Undefined when the party names none, and the director then prints its plain line.
-            weapon: pp_battle_weapon(_party)
-        },
+        // PARTY-INDEPENDENCE 2026-12-12: one record per joined member (own hp, will, weapon, powers, status effects).
+        // actor is a reference to the member whose command is being chosen, or who the enemy is hitting now, so
+        // every reader of actor.hp and actor.will lands on exactly one member. party_index says which one.
+        actor: _members[0],
+        party: _members,
+        party_index: 0,
+        target: -1,
         ledger: _ledger,
         phase: PPBattlePhase.intro,
         phase_steps: 0,
@@ -346,11 +513,31 @@ function pp_equip_list(_member) {
 /// wielder row), else undefined.
 function pp_equip_current(_member) {
     var _list = pp_equip_list(_member);
-    for (var i = 0; i < array_length(_list); i++) {
-        if (variable_struct_exists(_list[i], "equip_flag") && pp_equip_flag_set(_list[i].equip_flag)) return _list[i];
+    // PARTY-INDEPENDENCE: the member's own record names their weapon. Only the lead ever fell back on the shared
+    // equip flags (old saves); anyone else without a record holds the default.
+    var _st = variable_global_exists("pp_ledger") ? pp_party_state(global.pp_ledger, _member) : undefined;
+    if (is_struct(_st) && variable_struct_exists(_st, "weapon")) {
+        for (var w = 0; w < array_length(_list); w++) {
+            if (string(_list[w].id) == string(_st.weapon)) return _list[w];
+        }
+    } else if (string(_member) == pp_party_lead_id()) {
+        for (var i = 0; i < array_length(_list); i++) {
+            if (variable_struct_exists(_list[i], "equip_flag") && pp_equip_flag_set(_list[i].equip_flag)) return _list[i];
+        }
     }
     if (array_length(_list) > 0) return _list[0];
     return undefined;
+}
+
+/// The id of the weapon the old shared equip flags put in the lead's hand in this ledger, or "" (also for anyone else).
+function pp_equip_flag_weapon(_ledger, _member) {
+    if (string(_member) != pp_party_lead_id()) return "";
+    var _rows = pp_equip_rows();
+    for (var i = 0; i < array_length(_rows); i++) {
+        if (!variable_struct_exists(_rows[i], "equip_flag") || !pp_equip_wields(_rows[i], _member)) continue;
+        if (pp_ledger_flag(_ledger, string(_rows[i].equip_flag))) return string(_rows[i].id);
+    }
+    return "";
 }
 
 /// Equip a weapon: its flag on, every other equip flag of the same wielder off. A default row (no equip flag) just
@@ -362,13 +549,28 @@ function pp_equip_set(_row, _member = undefined) {
     if (!pp_equip_owned(_row)) return false;
     var _who = is_undefined(_member) ? (variable_struct_exists(_row, "wielder") ? string(_row.wielder) : "") : string(_member);
     if (_who == "" || !pp_equip_wields(_row, _who)) return false;
+    // PARTY-INDEPENDENCE: the choice is written to this member's own record. A row with an own_flag exists once, so
+    // taking it from another member hands that member their default back (nobody holds one gun in two hands).
+    var _lead = pp_party_lead_id();
+    pp_party_state_ensure(global.pp_ledger, _lead);
+    var _st = pp_party_state_ensure(global.pp_ledger, _who);
+    var _names = variable_struct_get_names(global.pp_ledger.members);
+    for (var m = 0; m < array_length(_names); m++) {
+        if (_names[m] == _who) continue;
+        var _other = global.pp_ledger.members[$ _names[m]];
+        if (variable_struct_exists(_row, "own_flag") && variable_struct_exists(_other, "weapon") && string(_other.weapon) == string(_row.id)) {
+            var _olist = pp_equip_list(_names[m]);
+            _other.weapon = (array_length(_olist) > 0) ? string(_olist[0].id) : "";
+        }
+    }
+    _st.weapon = string(_row.id);
+    // The old shared flags still mirror the lead, so a build that reads them (and an old save) agree with the record.
+    var _lw = global.pp_ledger.members[$ _lead];
     var _rows = pp_equip_rows();
     for (var i = 0; i < array_length(_rows); i++) {
-        if (!variable_struct_exists(_rows[i], "wielder") || !variable_struct_exists(_rows[i], "equip_flag")) continue;
-        if (string(_rows[i].wielder) != string(_row.wielder)) continue;
-        pp_ledger_set_flag(global.pp_ledger, string(_rows[i].equip_flag), false);
+        if (!variable_struct_exists(_rows[i], "equip_flag") || !pp_equip_wields(_rows[i], _lead)) continue;
+        pp_ledger_set_flag(global.pp_ledger, string(_rows[i].equip_flag), variable_struct_exists(_lw, "weapon") && string(_lw.weapon) == string(_rows[i].id));
     }
-    if (variable_struct_exists(_row, "equip_flag")) pp_ledger_set_flag(global.pp_ledger, string(_row.equip_flag), true);
     return true;
 }
 
@@ -500,7 +702,7 @@ function pp_battle_equip_step(_battle) {
     if (!pp_pressed("confirm")) return;
     var _old = pp_battle_weapon_row(_battle);
     var _oldid = is_undefined(_old) ? "none" : string(_old.id);
-    pp_equip_set(_list[_battle.equip_cursor]);
+    pp_equip_set(_list[_battle.equip_cursor], string(pp_battle_active_slot(_battle).id));
     // The HELD line reads actor.weapon, so put the new weapon in the actor's hand at once.
     pp_battle_strike_ready(_battle);
     _battle.sub_stage = "";
@@ -636,14 +838,15 @@ function pp_battle_active_slot(_battle) {
 /// Pass the turn to the next member. Returns true while another member still has to choose this round; at the end of
 /// the round the order starts over at the first member and the enemy answers.
 function pp_battle_member_advance(_battle) {
-    var _n = array_length(pp_battle_party_slots());
-    if (_n <= 1) return false;
-    if (_battle.active < _n - 1) {
-        _battle.active += 1;
+    var _n = array_length(_battle.party);
+    // PARTY-INDEPENDENCE: a member who is down has no turn; the next one standing chooses.
+    for (var k = _battle.active + 1; k < _n; k++) {
+        if (_battle.party[k].hp <= 0) continue;
+        _battle.active = k;
         pp_battle_strike_ready(_battle);
         return true;
     }
-    _battle.active = 0;
+    _battle.active = pp_battle_first_alive(_battle);
     pp_battle_strike_ready(_battle);
     return false;
 }
@@ -653,6 +856,8 @@ function pp_battle_member_advance(_battle) {
 function pp_battle_strike_ready(_battle) {
     var _slot = pp_battle_next_striker(_battle);
     if (_slot < 0) return false;
+    // PARTY-INDEPENDENCE: the member choosing now is the actor, with their own hp, will, weapon and effects.
+    if (_slot < array_length(_battle.party)) pp_battle_set_actor(_battle, _slot);
     var _row = pp_battle_member_weapon(pp_battle_party_slots()[_slot].id);
     if (is_undefined(_row)) return false;
     _battle.actor.weapon = _row;
@@ -820,6 +1025,7 @@ function pp_battle_step_intro(_battle) {
     // reaches the same step it always did, because the read is guarded by variable_struct_exists.
     if (_battle.phase_steps == 1 && variable_struct_exists(_battle.encounter, "forced_defeat")
         && _battle.encounter.forced_defeat) {
+        for (var _fd = 0; _fd < array_length(_battle.party); _fd++) _battle.party[_fd].hp = 0;
         _battle.actor.hp = 0;
         _battle.defeated = true;
         pp_battle_enter_result(_battle);
@@ -1410,6 +1616,8 @@ function pp_battle_after_message(_battle) {
         }
         // Tipsy and Drunk enemies hit weaker (enemy_attack_multiplier_percent); with none it is the plain roll.
         _battle.attack_value = max(1, round(pp_battle_roll_attack(_battle) * pp_battle_effect_mult(_battle, "enemy", "enemy_attack_multiplier_percent")));
+        // PARTY-INDEPENDENCE: the enemy picks which member it answers; their hp and effects take the hit.
+        pp_battle_pick_target(_battle);
         pp_battle_phase_set(_battle, PPBattlePhase.telegraph);
         return;
     }
@@ -1524,10 +1732,16 @@ function pp_battle_step_dodge(_battle) {
     if (_ev.ended) {
         _battle.arena = undefined;
         if (_battle.actor.hp <= 0) {
-            _battle.defeated = true;
-            pp_battle_enter_result(_battle);
-            return;
+            // The fight is lost only when every member is down; one down member sits out the rest of the fight.
+            if (pp_battle_party_alive(_battle) <= 0) {
+                _battle.defeated = true;
+                pp_battle_enter_result(_battle);
+                return;
+            }
+            _battle.actor_effects = [];
+            array_push(_battle.effect_log, "* " + string(_battle.actor.name) + " is down!");
         }
+        _battle.target = -1;
         pp_battle_end_round(_battle, []);
     }
 }
@@ -1539,7 +1753,16 @@ function pp_battle_end_round(_battle, _prefix) {
     // Lines an effect earned during the enemy's attack (a hit that inflicted something) come before the ticks.
     for (var k = 0; k < array_length(_battle.effect_log); k++) array_push(_lines, _battle.effect_log[k]);
     _battle.effect_log = [];
-    var _a = pp_battle_tick_effects(_battle, "actor");
+    // PARTY-INDEPENDENCE: every member still standing ticks their own effects; the next round opens on the first of them.
+    var _a = [];
+    for (var _m = 0; _m < array_length(_battle.party); _m++) {
+        if (_battle.party[_m].hp <= 0) continue;
+        pp_battle_set_actor(_battle, _m);
+        var _ml = pp_battle_tick_effects(_battle, "actor");
+        for (var _q = 0; _q < array_length(_ml); _q++) array_push(_a, _ml[_q]);
+    }
+    _battle.active = pp_battle_first_alive(_battle);
+    pp_battle_strike_ready(_battle);
     var _e = pp_battle_tick_effects(_battle, "enemy");
     for (var i = 0; i < array_length(_a); i++) array_push(_lines, _a[i]);
     for (var j = 0; j < array_length(_e); j++) array_push(_lines, _e[j]);
@@ -1972,10 +2195,11 @@ function pp_battle_record(_battle) {
     // may read a 0 that no one restores, but the run's ledger is left alone on a defeat instead of being written
     // with either the 0 the fight ended on or a full bar the player did not earn.
     if (_battle.defeated) {
+        for (var _dm = 0; _dm < array_length(_battle.party); _dm++) _battle.party[_dm].hp = _battle.party[_dm].max_hp;
         _battle.actor.hp = _battle.actor.max_hp;
     }
     if (!_battle.defeated) {
-        _battle.ledger.hp = _battle.actor.hp;
+        pp_battle_members_commit(_battle);
     }
     _battle.recorded = true;
     // FINAL-SCOPE C1 (2026-11-03): the route reads the fight's result from one place.
@@ -2710,6 +2934,7 @@ function pp_battle_hud_state(_battle) {
     var _enemy_hp = max(0, floor(_battle.enemy_hp));
     var _enemy_max = max(1, floor(_battle.enemy.max_hp));
     return {
+        member: string(_battle.actor.name),
         hp: _hp,
         hp_max: _hp_max,
         hp_frac: clamp(_hp / _hp_max, 0, 1),
@@ -3773,11 +3998,19 @@ function pp_battle_draw_plus(_cx, _cy) {
 
 /// True while this slot's marker is drawn: its command is being chosen, or its swing is playing.
 function pp_battle_turn_marker_now(_battle, _slot_index) {
+    // PARTY-INDEPENDENCE: while the enemy answers, the arrow sits on the member it is hitting.
+    if (_battle.phase == PPBattlePhase.telegraph || _battle.phase == PPBattlePhase.dodge) return true;
     if (_battle.phase == PPBattlePhase.menu || _battle.phase == PPBattlePhase.resolve) return true;
     return (_battle.phase == PPBattlePhase.message && _battle.striker == _slot_index);
 }
 
-/// The party panel: the layout's party members as portraits, then one shared HP bar and one shared WILL bar.
+/// The slot the arrow marks: the member being hit while the enemy answers, otherwise the one choosing.
+function pp_battle_marker_index(_battle) {
+    if ((_battle.phase == PPBattlePhase.telegraph || _battle.phase == PPBattlePhase.dodge) && _battle.target >= 0) return _battle.target;
+    return pp_battle_next_striker(_battle);
+}
+
+/// The party panel: the layout's party members as portraits with their own two thin meters, then the HP and WILL bars of the member whose turn it is.
 function pp_battle_draw_party_b(_battle, _lb) {
     var _q = _lb.panel;
     pp_battle_window_b(_q.x, _q.y, _q.w, _q.h);
@@ -3789,7 +4022,7 @@ function pp_battle_draw_party_b(_battle, _lb) {
         var _name = pp_battle_party_sprite(_slots[i].id);
         if (!pp_art_has(_name)) continue;
         var _f = 0;
-        if (_battle.actor.hp <= 0 && pp_art_frames(_name) > 6) _f = 6;
+        if (pp_battle_member_down(_battle, i) && pp_art_frames(_name) > 6) _f = 6;
         // FINAL-SCOPE D2: the member swinging shows the sheet's three attack frames, one every PP_SLASH_FRAME_STEPS.
         if (_battle.striker == i && _battle.phase == PPBattlePhase.message && pp_art_frames(_name) > 4) {
             _f = 2 + min(2, _battle.phase_steps div PP_SLASH_FRAME_STEPS);
@@ -3797,22 +4030,29 @@ function pp_battle_draw_party_b(_battle, _lb) {
         var _px = _q.party_x + i * _q.party_step + _shake_x;
         pp_art_draw(_name, _f, _px, _q.party_y, PP_UNTINTED, 1);
         // Playtest fix: the member whose command is being chosen carries a bobbing gold arrow above the portrait.
-        if (i == pp_battle_next_striker(_battle) && pp_battle_turn_marker_now(_battle, i)) {
+        if (i == pp_battle_marker_index(_battle) && pp_battle_turn_marker_now(_battle, i)) {
             var _bob = (_battle.phase_steps div 10) mod 2;
             for (var _r = 0; _r < 6; _r++) {
                 pp_battle_swatch("gold", _px + 12 - (11 - _r * 2) div 2, _q.party_y - 14 + _r + _bob, 11 - _r * 2, 1);
             }
         }
-        pp_battle_draw_status_fx(_battle, "actor", _px, _q.party_y, 24, 32, 2);
+        if (i == _battle.party_index) pp_battle_draw_status_fx(_battle, "actor", _px, _q.party_y, 24, 32, 2);
         // The member's name under the portrait (the layout's own `name`), centred on the 24 px sheet.
         var _pname = pp_text_fit(_slots[i].name, 8);
         pp_font_draw(_pname, max(4, _px + _q.name_dx - floor(pp_font_width(_pname) / 2)), _q.name_y, 1);
+        // PARTY-INDEPENDENCE: each member's own hp and will, two thin meters under the name (existing dim and text roles).
+        if (i < array_length(_battle.party)) {
+            var _mm = _battle.party[i];
+            pp_battle_draw_meter(_px, _q.name_y + 8, 24, 2, _mm.hp / max(1, _mm.max_hp));
+            pp_battle_draw_meter(_px, _q.name_y + 11, 24, 2, _mm.will / max(1, _mm.will_max));
+        }
         _drawn += 1;
     }
     pp_battle_swatch("grey", _q.rule_x, _q.y + 1, 1, _q.h * 8 - 2);
     // Card t_8dcd842f: the panel's two lines and two meters both come off pp_battle_hud_state, so the number a
     // player reads and the bar under it can never be one step apart.
     var _hud = pp_battle_hud_state(_battle);
+    pp_font_draw(pp_text_fit(string_upper(_hud.member), 9), _q.stat_x + _shake_x, _q.hp_y - 9, 1);
     pp_font_draw(_hud.hp_text, _q.stat_x + _shake_x, _q.hp_y, 1);
     pp_battle_bar_b(_q.stat_x + _shake_x, _q.hp_bar_y, _q.bar_w, _q.bar_h, _hud.hp_frac,
                     _hud.hp_low ? "low" : "hp", _hud.hp_low ? "low_hi" : "hp_hi");

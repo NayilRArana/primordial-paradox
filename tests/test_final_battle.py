@@ -156,7 +156,7 @@ def test_percy_enemy_sheet_shows_the_trident():
 def test_party_turn_order_is_real_and_visible():
     assert "clamp(_battle.active, 0, _n - 1)" in body("pp_battle_next_striker")
     advance = body("pp_battle_member_advance")
-    assert "_battle.active += 1" in advance and "_battle.active = 0" in advance
+    assert "_battle.active = k;" in advance and "_battle.active = pp_battle_first_alive(_battle);" in advance
     after = body("pp_battle_after_message")
     # the next member chooses before the enemy's telegraph, and the crossing line is still said first
     assert after.index("pp_battle_member_advance(_battle)") < after.index("pp_battle_roll_attack(_battle)")

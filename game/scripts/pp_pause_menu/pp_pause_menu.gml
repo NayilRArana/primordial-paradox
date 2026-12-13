@@ -120,7 +120,7 @@ function pp_pause_menu_equip_step(_menu) {
         if (pp_pressed("down")) _menu.eq_cursor = (_menu.eq_cursor + 1) mod _n;
         _menu.eq_cursor = clamp(_menu.eq_cursor, 0, _n - 1);
         if (pp_pressed("confirm")) {
-            pp_equip_set(_list[_menu.eq_cursor]);
+            pp_equip_set(_list[_menu.eq_cursor], _members[_menu.eq_member]);
             pp_audio_play("menu_select");
             show_debug_message("PP: equipped " + string(_list[_menu.eq_cursor].id) + " on " + string(_members[_menu.eq_member]));
         }

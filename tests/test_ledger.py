@@ -288,7 +288,7 @@ def test_the_save_key_is_optional_so_an_older_file_still_loads():
     save = read_code(SAVE_GML)
     assert '"fight_exits"' in function_body(save, "pp_save_key_list")
     optional = function_body(save, "pp_save_optional_keys")
-    assert 'return ["fight_exits", "gold"];' in optional
+    assert 'return ["fight_exits", "gold", "party"];' in optional
     validate = function_body(save, "pp_save_validate")
     assert "if (pp_save_strings_have(pp_save_optional_keys(), _keys[j])) continue;" in validate, \
         "a missing optional key must not be reported as a missing field"

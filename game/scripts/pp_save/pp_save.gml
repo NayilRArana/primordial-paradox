@@ -92,14 +92,14 @@ function pp_save_key_list() {
     return [
         "format", "game_version", "saved_at", "play_seconds", "map", "spawn", "x", "y",
         "hp", "max_hp", "powers", "items", "flags", "counters", "seen_scenes", "music",
-        "fight_exits", "gold"
+        "fight_exits", "gold", "party"
     ];
 }
 
 /// A key this build writes but a save written before it existed does not have (spec 10 rule 6). Absent means empty,
 /// not damaged, so a player's older save keeps loading and the ledger starts with no rows.
 function pp_save_optional_keys() {
-    return ["fight_exits", "gold"];
+    return ["fight_exits", "gold", "party"];
 }
 
 /// Play time as a plain clock, because the title shows it to the player (spec 11 goal).
@@ -1050,6 +1050,12 @@ function pp_save_validate(_d) {
         if (is_undefined(pp_save_number(_d.gold, 0, PP_GOLD_MAX))) return "the save gold is out of range";
     }
 
+    // PARTY-INDEPENDENCE: each member's own hp, will and weapon. Optional: an older save has none and is migrated on load.
+    if (variable_struct_exists(_d, "party")) {
+        var _party_problem = pp_save_party_problem(_d.party);
+        if (_party_problem != "") return _party_problem;
+    }
+
     if (!is_array(_d.seen_scenes)) return "the save seen scenes are not a list";
     for (var v = 0; v < array_length(_d.seen_scenes); v++) {
         if (!is_string(_d.seen_scenes[v])) return "a seen scene is not a name";
@@ -1142,9 +1148,79 @@ function pp_save_snapshot() {
         },
         fight_exits: pp_save_snapshot_exits(_ledger),
         gold: pp_ledger_gold(_ledger),
+        party: pp_save_snapshot_party(_ledger),
         seen_scenes: pp_save_snapshot_scenes(_ledger),
         music: _w.music
     };
+}
+
+/// The member ids party.json knows (the `member` of each characters row, else its id).
+function pp_save_party_ids() {
+    var _out = [];
+    var _rows = global.pp_data.party.characters;
+    for (var i = 0; i < array_length(_rows); i++) {
+        array_push(_out, variable_struct_exists(_rows[i], "member") ? string(_rows[i].member) : string(_rows[i].id));
+    }
+    return _out;
+}
+
+/// "" when the party rows are sound, else the first problem. Ids are known and unique, numbers in range, will not above
+/// its max, hp not above max_hp, weapon "" or a weapon row of the item data.
+function pp_save_party_problem(_rows) {
+    if (!is_array(_rows)) return "the save party is not a list";
+    if (array_length(_rows) > 8) return "the save party has too many members";
+    var _ids = pp_save_party_ids();
+    var _seen = [];
+    for (var i = 0; i < array_length(_rows); i++) {
+        var _r = _rows[i];
+        if (!is_struct(_r)) return "a save party row is not a table";
+        var _need = ["id", "hp", "max_hp", "will", "will_max", "weapon"];
+        for (var n = 0; n < array_length(_need); n++) {
+            if (!variable_struct_exists(_r, _need[n])) return "a save party row is missing " + _need[n];
+        }
+        if (!is_string(_r.id) || !pp_save_strings_have(_ids, _r.id)) return "the save names a party member this build does not have: " + string(_r.id);
+        if (pp_save_strings_have(_seen, _r.id)) return "the save lists a party member twice: " + string(_r.id);
+        array_push(_seen, _r.id);
+        var _max = pp_save_number(_r.max_hp, 1, PP_SAVE_MAX_HP);
+        if (is_undefined(_max)) return "the party max hp of " + _r.id + " is out of range";
+        if (is_undefined(pp_save_number(_r.hp, 0, _max))) return "the party hp of " + _r.id + " is out of range";
+        var _wmax = pp_save_number(_r.will_max, 1, 99);
+        if (is_undefined(_wmax)) return "the party max will of " + _r.id + " is out of range";
+        if (is_undefined(pp_save_number(_r.will, 0, _wmax))) return "the party will of " + _r.id + " is out of range";
+        if (!is_string(_r.weapon)) return "the party weapon of " + _r.id + " is not a name";
+        if (_r.weapon != "" && !variable_struct_exists(global.pp_data.item_by_id, _r.weapon)) return "the party weapon of " + _r.id + " is not an item this build has";
+    }
+    return "";
+}
+
+/// One row per joined member, from the ledger: hp, will and the weapon they hold now.
+function pp_save_snapshot_party(_ledger) {
+    var _out = [];
+    var _rows = global.pp_data.party.characters;
+    for (var i = 0; i < array_length(_rows); i++) {
+        var _c = _rows[i];
+        var _id = variable_struct_exists(_c, "member") ? string(_c.member) : string(_c.id);
+        if (!pp_party_member_joined(_id)) continue;
+        var _st = pp_party_state(_ledger, _id);
+        var _will = (is_struct(_st) && variable_struct_exists(_st, "will")) ? clamp(_st.will, 0, _c.will_max) : _c.will_max;
+        var _w = pp_equip_current(_id);
+        array_push(_out, { id: _id, hp: pp_party_member_hp(_ledger, _id, _c.max_hp), max_hp: _c.max_hp,
+                           will: _will, will_max: _c.will_max, weapon: is_undefined(_w) ? "" : string(_w.id) });
+    }
+    return _out;
+}
+
+/// Migration for a save with no party key (written before this build): the lead takes the old single hp and the weapon the
+/// shared equip flags named, every other member starts at full from data with the default weapon.
+function pp_save_migrate_party(_ledger, _hp) {
+    var _lead = pp_party_lead_id();
+    var _c = pp_party_character(_lead);
+    _ledger.members = {};
+    var _st = { hp: clamp(_hp, 0, _c.max_hp), max_hp: _c.max_hp, will: _c.will_max, will_max: _c.will_max };
+    var _w = pp_equip_flag_weapon(_ledger, _lead);
+    if (_w != "") _st.weapon = _w;
+    _ledger.members[$ _lead] = _st;
+    return _ledger;
 }
 
 /// The last fight's exit rows, as an id, an exit number and a round (spec 10 rule 6). The fight verdict is not written:
@@ -1245,6 +1321,19 @@ function pp_save_apply() {
         _ledger.flags[$ _name] = (_d.flags[$ _name] != 0);
     }
     _ledger.hp = _d.hp;
+    // PARTY-INDEPENDENCE: per member records come back as saved; an older save is migrated from its single hp and flags.
+    if (variable_struct_exists(_d, "party")) {
+        _ledger.members = {};
+        for (var pm = 0; pm < array_length(_d.party); pm++) {
+            var _pr = _d.party[pm];
+            var _rec = { hp: _pr.hp, max_hp: _pr.max_hp, will: _pr.will, will_max: _pr.will_max };
+            if (_pr.weapon != "") _rec.weapon = _pr.weapon;
+            _ledger.members[$ _pr.id] = _rec;
+            if (_pr.id == pp_party_lead_id()) _ledger.hp = _pr.hp;
+        }
+    } else {
+        pp_save_migrate_party(_ledger, _d.hp);
+    }
     // Old saves have no gold key and start with 0.
     _ledger.gold = variable_struct_exists(_d, "gold") ? _d.gold : 0;
 
@@ -1468,6 +1557,26 @@ function pp_save_repair(_d, _why) {
         _d.fight_exits = _rows;
         if (!is_string(_d.music) || (_d.music != "" && (!variable_struct_exists(global.pp_data.audio_by_id, _d.music)
             || audio_kind_not_music(_d.music)))) { array_push(_notes, "music " + string(_d.music)); _d.music = ""; }
+        if (variable_struct_exists(_d, "party")) {
+            var _prow = [];
+            var _pids = pp_save_party_ids();
+            var _pseen = [];
+            if (is_array(_d.party)) {
+                for (var pr = 0; pr < array_length(_d.party) && pr < 8; pr++) {
+                    var _x = _d.party[pr];
+                    if (!is_struct(_x) || !variable_struct_exists(_x, "id") || !is_string(_x.id) || !pp_save_strings_have(_pids, _x.id)
+                        || pp_save_strings_have(_pseen, _x.id)) { array_push(_notes, "party row " + string(pr)); continue; }
+                    array_push(_pseen, _x.id);
+                    var _pc = pp_party_character(_x.id);
+                    var _mx = _num(variable_struct_exists(_x, "max_hp") ? _x.max_hp : undefined, 1, PP_SAVE_MAX_HP, _pc.max_hp);
+                    var _wx = _num(variable_struct_exists(_x, "will_max") ? _x.will_max : undefined, 1, 99, _pc.will_max);
+                    var _wp = (variable_struct_exists(_x, "weapon") && is_string(_x.weapon) && variable_struct_exists(global.pp_data.item_by_id, _x.weapon)) ? _x.weapon : "";
+                    array_push(_prow, { id: _x.id, hp: _num(variable_struct_exists(_x, "hp") ? _x.hp : undefined, 0, _mx, _mx), max_hp: _mx,
+                                        will: _num(variable_struct_exists(_x, "will") ? _x.will : undefined, 0, _wx, _wx), will_max: _wx, weapon: _wp });
+                }
+            } else array_push(_notes, "party list");
+            _d.party = _prow;
+        }
         // The round trip through text is what the loader sees: numbers come back as reals, so validate that copy.
         var _problem = pp_save_validate(json_parse(json_stringify(_d)));
         if (_problem != "") array_push(_notes, "STILL REJECTED: " + _problem);
