@@ -103,8 +103,22 @@ function pp_police_type_for(_heat, _slot, _total) {
     if (!is_undefined(_d) && _heat >= _d.heat && _slot == _total - 1 && _total >= 3 && !pp_ledger_flag(global.pp_ledger, _d.done_flag)) {
         return { id: _d.id, tier: _d.heat, look: _d.look, chase: _d.chase };
     }
+    var _army = pp_police_army_type(_c, _heat, _slot);
+    if (!is_undefined(_army)) return _army;
     var _tier = clamp(_heat - _slot, 1, array_length(_c.types));
     return _c.types[_tier - 1];
+}
+
+/// ARMY TIER 2026-12-13: at heat 4 and 5 the first slots come from heat.army.slots[heat] (Soldier Squad, Armoured Car, Tank, Sniper).
+/// Returns the type struct or undefined when the heat has no army slot for this index.
+function pp_police_army_type(_c, _heat, _slot) {
+    if (!variable_struct_exists(_c, "army")) return undefined;
+    var _key = string(_heat);
+    if (!variable_struct_exists(_c.army.slots, _key)) return undefined;
+    var _list = variable_struct_get(_c.army.slots, _key);
+    if (_slot < 0 || _slot >= array_length(_list)) return undefined;
+    for (var i = 0; i < array_length(_c.army.types); i++) if (_c.army.types[i].id == _list[_slot]) return _c.army.types[i];
+    return undefined;
 }
 
 /// The heat scaled enemy: a copy with more hp, a higher attack, a faster base and a higher band, never a weaker one.
@@ -116,6 +130,7 @@ function pp_police_scale(_enemy) {
     var _tier = 1;
     for (var i = 0; i < array_length(_c.types); i++) if (_c.types[i].id == _enemy.id) _tier = _c.types[i].tier;
     if (_enemy.id == _c.detective.id) _tier = _c.detective.heat;
+    if (variable_struct_exists(_c, "army")) for (var j = 0; j < array_length(_c.army.types); j++) if (_c.army.types[j].id == _enemy.id) _tier = _c.army.types[j].tier;
     var _extra = max(0, _heat - _tier);
     if (_extra <= 0) return _enemy;
     var _e = variable_clone(_enemy);

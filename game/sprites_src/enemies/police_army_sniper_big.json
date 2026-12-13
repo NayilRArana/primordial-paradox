@@ -1,0 +1,15 @@
+{
+  "name": "police_army_sniper_big",
+  "frame_w": 64,
+  "frame_h": 80,
+  "frames": 3,
+  "fps": 2.0,
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "note": "Phase L 2026-12-13, army tier. Built by tools/make_army.py."
+}

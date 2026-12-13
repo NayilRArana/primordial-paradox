@@ -1708,6 +1708,242 @@
         "BROLLY BRIGADE"
       ],
       "title_line": "Solent"
+    },
+    {
+      "id": "police_army_squad",
+      "name": "Soldier Squad",
+      "max_hp": 56,
+      "attack": {
+        "min": 4,
+        "max": 5
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "army_squad_volley",
+        "army_squad_grenades"
+      ],
+      "talk_dialogue": "talk_police_army_squad",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 3
+        }
+      ],
+      "drops": [
+        {
+          "id": "full_english",
+          "chance_percent": 35
+        }
+      ],
+      "telegraph_line": "BOOTS HIT THE GROUND TOGETHER",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants the cordon",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ],
+      "immune_to": [
+        "terrified"
+      ],
+      "attack_names": [
+        "FIRE AT WILL",
+        "GRENADE OUT"
+      ]
+    },
+    {
+      "id": "police_army_sniper",
+      "name": "Sniper",
+      "max_hp": 44,
+      "attack": {
+        "min": 5,
+        "max": 6
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "army_sniper_dots",
+        "army_sniper_cross"
+      ],
+      "talk_dialogue": "talk_police_army_sniper",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 3
+        }
+      ],
+      "drops": [
+        {
+          "id": "full_english",
+          "chance_percent": 35
+        }
+      ],
+      "telegraph_line": "A RED DOT FINDS YOUR CHEST",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants a clear shot",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ],
+      "immune_to": [
+        "terrified"
+      ],
+      "attack_names": [
+        "RED DOT",
+        "CROSSHAIRS"
+      ]
+    },
+    {
+      "id": "police_army_car",
+      "name": "Armoured Car",
+      "max_hp": 68,
+      "attack": {
+        "min": 4,
+        "max": 5
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "army_car_ram",
+        "army_car_gun"
+      ],
+      "talk_dialogue": "talk_police_army_car",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 3
+        }
+      ],
+      "drops": [
+        {
+          "id": "full_english",
+          "chance_percent": 35
+        }
+      ],
+      "telegraph_line": "AN ENGINE REVS BEHIND THE GATE",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants a wider road",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ],
+      "immune_to": [
+        "terrified"
+      ],
+      "attack_names": [
+        "RAM RAID",
+        "TURRET CHATTER"
+      ]
+    },
+    {
+      "id": "police_army_tank",
+      "name": "Tank",
+      "max_hp": 84,
+      "attack": {
+        "min": 5,
+        "max": 6
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "army_tank_shell",
+        "army_tank_barrage"
+      ],
+      "talk_dialogue": "talk_police_army_tank",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 3
+        }
+      ],
+      "drops": [
+        {
+          "id": "full_english",
+          "chance_percent": 35
+        }
+      ],
+      "telegraph_line": "THE TURRET GRINDS AROUND",
+      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants more road",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ],
+      "immune_to": [
+        "terrified"
+      ],
+      "attack_names": [
+        "MAIN GUN",
+        "TRACK BARRAGE"
+      ]
     }
   ]
 }

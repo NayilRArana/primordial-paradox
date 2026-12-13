@@ -885,6 +885,78 @@
         "SHOUTS RUSSELL GROUP WRONG",
         "THE PAUSE WAS TOO LONG"
       ]
+    },
+    "police_army_squad": {
+      "warm": [
+        "STAND EASY, LADS",
+        "THAT WAS POLITE"
+      ],
+      "nudge": [
+        "EYES FRONT",
+        "NOTED, SIR"
+      ],
+      "flat": [
+        "HOLD THE LINE",
+        "AWAITING ORDERS"
+      ],
+      "angry": [
+        "DO NOT TEST US",
+        "ON YOUR HEAD"
+      ]
+    },
+    "police_army_sniper": {
+      "warm": [
+        "WIND IS CALMING",
+        "THAT WAS KIND"
+      ],
+      "nudge": [
+        "HOLD STILL, SIR",
+        "ONE MOMENT"
+      ],
+      "flat": [
+        "WATCHING, SIR",
+        "STEADY HERE"
+      ],
+      "angry": [
+        "I HAVE A SHOT",
+        "DO NOT MOVE"
+      ]
+    },
+    "police_army_car": {
+      "warm": [
+        "ENGINE PURRS",
+        "NICE DRIVING, SIR"
+      ],
+      "nudge": [
+        "MIND THE KERB",
+        "HORN SAYS HELLO"
+      ],
+      "flat": [
+        "IDLING HERE",
+        "GEARS TURN"
+      ],
+      "angry": [
+        "TYRES SQUEAL",
+        "BONNET IS HOT"
+      ]
+    },
+    "police_army_tank": {
+      "warm": [
+        "TRACKS SLOW DOWN",
+        "THE GUN LOWERS"
+      ],
+      "nudge": [
+        "MIND THE BOLLARDS",
+        "TURRET SAYS HELLO"
+      ],
+      "flat": [
+        "CLANK CLANK",
+        "ENGINE IDLES"
+      ],
+      "angry": [
+        "THE BARREL TWITCHES",
+        "STEEL IS JUDGING"
+      ]
     }
   },
   "waiting": {
@@ -929,7 +1001,11 @@
     "police_riot": "THE SPOTLIGHT LOSES INTEREST",
     "police_inspector": "THE DI SIGHS AT YOU",
     "morgan_phase2": "MORGAN FILES YOUR WORDS",
-    "mollie_dunn": "MOLLIE CHECKS HER CLIPBOARD"
+    "mollie_dunn": "MOLLIE CHECKS HER CLIPBOARD",
+    "police_army_squad": "THE SERGEANT CHECKS HIS WATCH",
+    "police_army_sniper": "THE DOT DRIFTS ACROSS THE QUAY",
+    "police_army_car": "THE ENGINE IDLES LOUDLY",
+    "police_army_tank": "THE TURRET TURNS SLOWLY"
   },
   "suggestions": {
     "navy_sailor": [
@@ -1141,6 +1217,26 @@
       "same bus same pubs same rain",
       "please tell me the practical institute stories",
       "thanks friend, the rain and the bus stories"
+    ],
+    "police_army_squad": [
+      "hello friend please tea and rest",
+      "thanks friend glad to stand down",
+      "kind friend please tea and biscuits"
+    ],
+    "police_army_sniper": [
+      "hello friend please wind and rest",
+      "thanks friend glad to hold still",
+      "kind friend please tea on the roof"
+    ],
+    "police_army_car": [
+      "hello friend please wide roads",
+      "thanks friend glad to park",
+      "kind friend please diesel and tea"
+    ],
+    "police_army_tank": [
+      "hello friend please open fields",
+      "thanks friend glad to back off",
+      "kind friend please tea and rest"
     ]
   },
   "strings": {

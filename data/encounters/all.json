@@ -220,7 +220,8 @@
       }
     },
     {
-      "id": "quay_gull", "tier": "monster",
+      "id": "quay_gull",
+      "tier": "monster",
       "background": "quay_town",
       "name": "Quay Gull",
       "enemies": [
@@ -254,7 +255,8 @@
       }
     },
     {
-      "id": "quay_rats", "tier": "monster",
+      "id": "quay_rats",
+      "tier": "monster",
       "background": "quay_town",
       "name": "Woolhouse Rat",
       "enemies": [
@@ -288,7 +290,8 @@
       }
     },
     {
-      "id": "quay_knot", "tier": "monster",
+      "id": "quay_knot",
+      "tier": "monster",
       "background": "quay_town",
       "name": "Pier Knot",
       "enemies": [
@@ -322,7 +325,8 @@
       }
     },
     {
-      "id": "quay_wave", "tier": "monster",
+      "id": "quay_wave",
+      "tier": "monster",
       "background": "quay_town",
       "name": "Double Tide",
       "enemies": [
@@ -1472,6 +1476,170 @@
         "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
       },
       "actor_only": true
+    },
+    {
+      "id": "police_army_squad",
+      "background": "quay_town",
+      "name": "Soldier Squad",
+      "enemies": [
+        "police_army_squad"
+      ],
+      "seed": 202612031,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_army_squad",
+      "win_dialogue_kill": "police_army_squad_win_kill",
+      "win_dialogue_spare": "police_army_squad_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "army_down_squad"
+      ],
+      "flags_on_spare": [
+        "army_down_squad"
+      ],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_army_squad",
+        "card_home": "data/talk_cards.json, id police_army_squad",
+        "options_dialogue": "talk_police_army_squad",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I hold this position",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_army_sniper",
+      "background": "quay_town",
+      "name": "Sniper",
+      "enemies": [
+        "police_army_sniper"
+      ],
+      "seed": 202612032,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_army_sniper",
+      "win_dialogue_kill": "police_army_sniper_win_kill",
+      "win_dialogue_spare": "police_army_sniper_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "army_down_sniper"
+      ],
+      "flags_on_spare": [
+        "army_down_sniper"
+      ],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_army_sniper",
+        "card_home": "data/talk_cards.json, id police_army_sniper",
+        "options_dialogue": "talk_police_army_sniper",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I hold this position",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_army_car",
+      "background": "quay_town",
+      "name": "Armoured Car",
+      "enemies": [
+        "police_army_car"
+      ],
+      "seed": 202612033,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_army_car",
+      "win_dialogue_kill": "police_army_car_win_kill",
+      "win_dialogue_spare": "police_army_car_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "army_down_car"
+      ],
+      "flags_on_spare": [
+        "army_down_car"
+      ],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_army_car",
+        "card_home": "data/talk_cards.json, id police_army_car",
+        "options_dialogue": "talk_police_army_car",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I hold this position",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
+    },
+    {
+      "id": "police_army_tank",
+      "background": "quay_town",
+      "name": "Tank",
+      "enemies": [
+        "police_army_tank"
+      ],
+      "seed": 202612034,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_police_army_tank",
+      "win_dialogue_kill": "police_army_tank_win_kill",
+      "win_dialogue_spare": "police_army_tank_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "army_down_tank"
+      ],
+      "flags_on_spare": [
+        "army_down_tank"
+      ],
+      "unlock_exempt": true,
+      "police": true,
+      "talk": {
+        "card": "police_army_tank",
+        "card_home": "data/talk_cards.json, id police_army_tank",
+        "options_dialogue": "talk_police_army_tank",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "I hold this position",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      }
     }
   ]
 }

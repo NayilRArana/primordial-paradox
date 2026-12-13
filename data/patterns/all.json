@@ -10808,6 +10808,1338 @@
           "sprite": "spr_pp_bul_stamp"
         }
       ]
+    },
+    {
+      "id": "army_squad_volley",
+      "name": "Fire At Will",
+      "shape": "fan",
+      "length": 450,
+      "aim": "at_marker",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 40,
+          "count": 3,
+          "spread": 0,
+          "origin": {
+            "x": 52,
+            "y": 62
+          },
+          "speed": 2.1,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 7,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 125,
+          "count": 3,
+          "spread": 0,
+          "origin": {
+            "x": 204,
+            "y": 62
+          },
+          "speed": 2.1,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 7,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 210,
+          "count": 3,
+          "spread": 0,
+          "origin": {
+            "x": 52,
+            "y": 62
+          },
+          "speed": 2.1,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 7,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 295,
+          "count": 3,
+          "spread": 0,
+          "origin": {
+            "x": 204,
+            "y": 62
+          },
+          "speed": 2.1,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 7,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "FIRE AT WILL"
+        },
+        {
+          "at": 22,
+          "kind": "column",
+          "dur": 16,
+          "x": 48,
+          "y": 70,
+          "w": 14,
+          "h": 100
+        },
+        {
+          "at": 40,
+          "kind": "shake",
+          "dur": 6,
+          "power": 1
+        },
+        {
+          "at": 107,
+          "kind": "column",
+          "dur": 16,
+          "x": 200,
+          "y": 70,
+          "w": 14,
+          "h": 100
+        },
+        {
+          "at": 125,
+          "kind": "shake",
+          "dur": 6,
+          "power": 1
+        },
+        {
+          "at": 192,
+          "kind": "column",
+          "dur": 16,
+          "x": 48,
+          "y": 70,
+          "w": 14,
+          "h": 100
+        },
+        {
+          "at": 210,
+          "kind": "shake",
+          "dur": 6,
+          "power": 1
+        },
+        {
+          "at": 277,
+          "kind": "column",
+          "dur": 16,
+          "x": 200,
+          "y": 70,
+          "w": 14,
+          "h": 100
+        },
+        {
+          "at": 295,
+          "kind": "shake",
+          "dur": 6,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "army_squad_grenades",
+      "name": "Grenade Out",
+      "shape": "lob",
+      "length": 486,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 36,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 64,
+            "y": 62
+          },
+          "speed": 1.8,
+          "angle": 90,
+          "accel": -0.03,
+          "curve": 0,
+          "life": 115,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 91,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 192,
+            "y": 62
+          },
+          "speed": 1.8,
+          "angle": 90,
+          "accel": -0.03,
+          "curve": 0,
+          "life": 115,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 146,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 60,
+            "y": 120
+          },
+          "speed": 1.8,
+          "angle": 0,
+          "accel": -0.03,
+          "curve": 0,
+          "life": 115,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 201,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 204,
+            "y": 120
+          },
+          "speed": 1.8,
+          "angle": 180,
+          "accel": -0.03,
+          "curve": 0,
+          "life": 115,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 256,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.8,
+          "angle": 90,
+          "accel": -0.03,
+          "curve": 0,
+          "life": 115,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 311,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 168
+          },
+          "speed": 1.8,
+          "angle": 270,
+          "accel": -0.03,
+          "curve": 0,
+          "life": 115,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_grenade"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "GRENADE OUT"
+        },
+        {
+          "at": 22,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 77,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 132,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 187,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 242,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 297,
+          "kind": "flash",
+          "dur": 4
+        }
+      ]
+    },
+    {
+      "id": "army_sniper_dots",
+      "name": "Red Dot",
+      "shape": "fan",
+      "length": 480,
+      "aim": "at_marker",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 60,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 56,
+            "y": 62
+          },
+          "speed": 3.0,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 150,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 200,
+            "y": 62
+          },
+          "speed": 3.0,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 240,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 56,
+            "y": 62
+          },
+          "speed": 3.0,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 330,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 200,
+            "y": 62
+          },
+          "speed": 3.0,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "RED DOT"
+        },
+        {
+          "at": 34,
+          "kind": "flash",
+          "dur": 5
+        },
+        {
+          "at": 40,
+          "kind": "ring",
+          "dur": 18,
+          "x": 64,
+          "y": 70,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "at": 124,
+          "kind": "flash",
+          "dur": 5
+        },
+        {
+          "at": 130,
+          "kind": "ring",
+          "dur": 18,
+          "x": 192,
+          "y": 70,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "at": 214,
+          "kind": "flash",
+          "dur": 5
+        },
+        {
+          "at": 220,
+          "kind": "ring",
+          "dur": 18,
+          "x": 64,
+          "y": 70,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "at": 304,
+          "kind": "flash",
+          "dur": 5
+        },
+        {
+          "at": 310,
+          "kind": "ring",
+          "dur": 18,
+          "x": 192,
+          "y": 70,
+          "w": 16,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "id": "army_sniper_cross",
+      "name": "Crosshairs",
+      "shape": "sweep",
+      "length": 444,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 44,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 88
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 110,
+          "size": 8,
+          "delay": 12,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_crosshair"
+        },
+        {
+          "at": 124,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 144
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 110,
+          "size": 8,
+          "delay": 12,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_crosshair"
+        },
+        {
+          "at": 204,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 88
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 110,
+          "size": 8,
+          "delay": 12,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_crosshair"
+        },
+        {
+          "at": 284,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 144
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 110,
+          "size": 8,
+          "delay": 12,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_crosshair"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "CROSSHAIRS"
+        },
+        {
+          "at": 26,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 86,
+          "w": 160,
+          "h": 12
+        },
+        {
+          "at": 106,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 142,
+          "w": 160,
+          "h": 12
+        },
+        {
+          "at": 186,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 86,
+          "w": 160,
+          "h": 12
+        },
+        {
+          "at": 266,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 142,
+          "w": 160,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "id": "army_car_ram",
+      "name": "Ram Raid",
+      "shape": "wall",
+      "length": 460,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 50,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 86
+          },
+          "speed": 2.2,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        },
+        {
+          "at": 130,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 132
+          },
+          "speed": 2.2,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        },
+        {
+          "at": 210,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 100
+          },
+          "speed": 2.2,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        },
+        {
+          "at": 290,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 148
+          },
+          "speed": 2.2,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "RAM RAID"
+        },
+        {
+          "at": 30,
+          "kind": "lane",
+          "dur": 18,
+          "x": 48,
+          "y": 84,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 50,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        },
+        {
+          "at": 110,
+          "kind": "lane",
+          "dur": 18,
+          "x": 48,
+          "y": 130,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 130,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        },
+        {
+          "at": 190,
+          "kind": "lane",
+          "dur": 18,
+          "x": 48,
+          "y": 98,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 210,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        },
+        {
+          "at": 270,
+          "kind": "lane",
+          "dur": 18,
+          "x": 48,
+          "y": 146,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 290,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        }
+      ]
+    },
+    {
+      "id": "army_car_gun",
+      "name": "Turret Chatter",
+      "shape": "fan",
+      "length": 406,
+      "aim": "at_marker",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 36,
+          "count": 3,
+          "spread": 16,
+          "origin": {
+            "x": 56,
+            "y": 62
+          },
+          "speed": 2.2,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 8,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 111,
+          "count": 3,
+          "spread": 16,
+          "origin": {
+            "x": 200,
+            "y": 62
+          },
+          "speed": 2.2,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 8,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 186,
+          "count": 3,
+          "spread": 16,
+          "origin": {
+            "x": 56,
+            "y": 62
+          },
+          "speed": 2.2,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 8,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        },
+        {
+          "at": 261,
+          "count": 3,
+          "spread": 16,
+          "origin": {
+            "x": 200,
+            "y": 62
+          },
+          "speed": 2.2,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 8,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_round"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "TURRET CHATTER"
+        },
+        {
+          "at": 24,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 99,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 174,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 249,
+          "kind": "flash",
+          "dur": 4
+        }
+      ]
+    },
+    {
+      "id": "army_tank_shell",
+      "name": "Main Gun",
+      "shape": "wall",
+      "length": 506,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 56,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 92
+          },
+          "speed": 2.4,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        },
+        {
+          "at": 146,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 140
+          },
+          "speed": 2.4,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        },
+        {
+          "at": 236,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 116
+          },
+          "speed": 2.4,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        },
+        {
+          "at": 326,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 216,
+            "y": 150
+          },
+          "speed": 2.4,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 130,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_shell"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "MAIN GUN"
+        },
+        {
+          "at": 28,
+          "kind": "lane",
+          "dur": 26,
+          "x": 48,
+          "y": 90,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 52,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 56,
+          "kind": "shake",
+          "dur": 12,
+          "power": 3
+        },
+        {
+          "at": 118,
+          "kind": "lane",
+          "dur": 26,
+          "x": 48,
+          "y": 138,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 142,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 146,
+          "kind": "shake",
+          "dur": 12,
+          "power": 3
+        },
+        {
+          "at": 208,
+          "kind": "lane",
+          "dur": 26,
+          "x": 48,
+          "y": 114,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 232,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 236,
+          "kind": "shake",
+          "dur": 12,
+          "power": 3
+        },
+        {
+          "at": 298,
+          "kind": "lane",
+          "dur": 26,
+          "x": 48,
+          "y": 148,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 322,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 326,
+          "kind": "shake",
+          "dur": 12,
+          "power": 3
+        }
+      ]
+    },
+    {
+      "id": "army_tank_barrage",
+      "name": "Track Barrage",
+      "shape": "rain",
+      "length": 462,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 36,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 64,
+            "y": 62
+          },
+          "speed": 1.9,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 8,
+          "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        },
+        {
+          "at": 92,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 160,
+            "y": 62
+          },
+          "speed": 1.9,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 8,
+          "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        },
+        {
+          "at": 148,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 100,
+            "y": 62
+          },
+          "speed": 1.9,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 8,
+          "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        },
+        {
+          "at": 204,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 192,
+            "y": 62
+          },
+          "speed": 1.9,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 8,
+          "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        },
+        {
+          "at": 260,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 76,
+            "y": 62
+          },
+          "speed": 1.9,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 8,
+          "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        },
+        {
+          "at": 316,
+          "count": 2,
+          "spread": 0,
+          "origin": {
+            "x": 148,
+            "y": 62
+          },
+          "speed": 1.9,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 80,
+          "size": 8,
+          "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "TRACK BARRAGE"
+        },
+        {
+          "at": 22,
+          "kind": "column",
+          "dur": 14,
+          "x": 62,
+          "y": 70,
+          "w": 12,
+          "h": 100
+        },
+        {
+          "at": 78,
+          "kind": "column",
+          "dur": 14,
+          "x": 158,
+          "y": 70,
+          "w": 12,
+          "h": 100
+        },
+        {
+          "at": 134,
+          "kind": "column",
+          "dur": 14,
+          "x": 98,
+          "y": 70,
+          "w": 12,
+          "h": 100
+        },
+        {
+          "at": 190,
+          "kind": "column",
+          "dur": 14,
+          "x": 190,
+          "y": 70,
+          "w": 12,
+          "h": 100
+        },
+        {
+          "at": 246,
+          "kind": "column",
+          "dur": 14,
+          "x": 74,
+          "y": 70,
+          "w": 12,
+          "h": 100
+        },
+        {
+          "at": 302,
+          "kind": "column",
+          "dur": 14,
+          "x": 146,
+          "y": 70,
+          "w": 12,
+          "h": 100
+        }
+      ]
     }
   ]
 }

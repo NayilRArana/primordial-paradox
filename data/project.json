@@ -122,6 +122,46 @@
       "look": 5,
       "chase": 0.85,
       "done_flag": "police_inspector_done"
+    },
+    "army": {
+      "note": "Phase L 2026-12-13: at heat 4 and 5 the first roster slots are army units (slot lists per heat); the rest of the roster follows the normal chain.",
+      "slots": {
+        "4": [
+          "police_army_squad",
+          "police_army_car"
+        ],
+        "5": [
+          "police_army_tank",
+          "police_army_squad",
+          "police_army_sniper"
+        ]
+      },
+      "types": [
+        {
+          "id": "police_army_squad",
+          "tier": 4,
+          "look": 6,
+          "chase": 0.8
+        },
+        {
+          "id": "police_army_sniper",
+          "tier": 5,
+          "look": 7,
+          "chase": 0.5
+        },
+        {
+          "id": "police_army_car",
+          "tier": 4,
+          "look": 8,
+          "chase": 0.75
+        },
+        {
+          "id": "police_army_tank",
+          "tier": 5,
+          "look": 9,
+          "chase": 0.55
+        }
+      ]
     }
   }
 }

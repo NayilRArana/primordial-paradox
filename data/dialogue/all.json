@@ -5847,6 +5847,366 @@
         "* She points at the bus.",
         "* She drops her clipboard."
       ]
+    },
+    {
+      "id": "battle_intro_police_army_squad",
+      "speaker": "narrator",
+      "lines": [
+        "* A soldier squad fans out.",
+        "* \"Clear the quay, please.\"",
+        "* Nobody is clearing."
+      ]
+    },
+    {
+      "id": "talk_police_army_squad",
+      "speaker": "narrator",
+      "lines": [
+        "* He eyes your shoes.",
+        "* He asks for a name.",
+        "* The radio wants one too."
+      ]
+    },
+    {
+      "id": "police_army_squad_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad scatters off.",
+        "* Boots go quiet.",
+        "* The quay is very still."
+      ]
+    },
+    {
+      "id": "police_army_squad_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad lowers rifles.",
+        "* \"Stand down, lads.\"",
+        "* They look relieved."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_squad__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad checks a list.",
+        "* \"You are the list, sir.\"",
+        "* Rifles come up slowly."
+      ]
+    },
+    {
+      "id": "talk_police_army_squad__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad watches your han",
+        "* The radio hisses orders.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_squad__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad lines the road.",
+        "* \"No more warnings, sir.\"",
+        "* The sergeant means it."
+      ]
+    },
+    {
+      "id": "talk_police_army_squad__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad does not blink.",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_squad__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad kneels as one.",
+        "* \"Hold fire. Hold fire.\"",
+        "* Then they do not."
+      ]
+    },
+    {
+      "id": "talk_police_army_squad__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The squad has gone quiet.",
+        "* The road is sealed off.",
+        "* You hear a helicopter."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_sniper",
+      "speaker": "narrator",
+      "lines": [
+        "* A red dot crosses you.",
+        "* \"Please hold still, sir.\"",
+        "* It is a long way off."
+      ]
+    },
+    {
+      "id": "talk_police_army_sniper",
+      "speaker": "narrator",
+      "lines": [
+        "* He breathes out slowly.",
+        "* He mentions the wind.",
+        "* He does not blink."
+      ]
+    },
+    {
+      "id": "police_army_sniper_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The rifle clatters flat.",
+        "* The dot goes out.",
+        "* Gulls return to the roof."
+      ]
+    },
+    {
+      "id": "police_army_sniper_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* The scope lifts away.",
+        "* \"Not today, sir.\"",
+        "* He packs up slowly."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_sniper__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The dot settles on you.",
+        "* \"It is nothing personal.\"",
+        "* Somebody checks wind."
+      ]
+    },
+    {
+      "id": "talk_police_army_sniper__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The sniper watches your ha",
+        "* The radio hisses orders.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_sniper__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Two dots now, sir.",
+        "* \"Please, do not run.\"",
+        "* You may run anyway."
+      ]
+    },
+    {
+      "id": "talk_police_army_sniper__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The sniper does not blink.",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_sniper__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The dot does not move.",
+        "* \"Last chance, sir.\"",
+        "* The scope glints."
+      ]
+    },
+    {
+      "id": "talk_police_army_sniper__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The sniper has gone quiet.",
+        "* The road is sealed off.",
+        "* You hear a helicopter."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_car",
+      "speaker": "narrator",
+      "lines": [
+        "* An armoured car rolls in.",
+        "* A hatch pops open.",
+        "* \"Mind the paintwork.\""
+      ]
+    },
+    {
+      "id": "talk_police_army_car",
+      "speaker": "narrator",
+      "lines": [
+        "* The hatch squeaks open.",
+        "* He asks about parking.",
+        "* The engine hums."
+      ]
+    },
+    {
+      "id": "police_army_car_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The engine coughs, stops.",
+        "* Smoke rises, politely.",
+        "* A tyre sighs flat."
+      ]
+    },
+    {
+      "id": "police_army_car_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* The car backs away.",
+        "* \"Mind how you go, sir.\"",
+        "* It reverses all night."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_car__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The car mounts the kerb.",
+        "* \"Sorry about the planter.\"",
+        "* The turret swings."
+      ]
+    },
+    {
+      "id": "talk_police_army_car__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The car watches your hands",
+        "* The radio hisses orders.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_car__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The car idles loudly.",
+        "* \"We have the whole road.\"",
+        "* Windows rattle."
+      ]
+    },
+    {
+      "id": "talk_police_army_car__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The car does not blink.",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_car__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The car does not slow.",
+        "* \"Last stop, sir.\"",
+        "* The horn is very loud."
+      ]
+    },
+    {
+      "id": "talk_police_army_car__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The car has gone quiet.",
+        "* The road is sealed off.",
+        "* You hear a helicopter."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_tank",
+      "speaker": "narrator",
+      "lines": [
+        "* A tank clanks onto quay.",
+        "* A hatch lifts. \"Evening.\"",
+        "* \"Sorry, the bollards.\""
+      ]
+    },
+    {
+      "id": "talk_police_army_tank",
+      "speaker": "narrator",
+      "lines": [
+        "* The hatch clangs open.",
+        "* He wipes his glasses.",
+        "* The tracks tick."
+      ]
+    },
+    {
+      "id": "police_army_tank_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The turret droops down.",
+        "* The tracks stop turning.",
+        "* It is a very large dent."
+      ]
+    },
+    {
+      "id": "police_army_tank_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank backs off.",
+        "* \"We never met, sir.\"",
+        "* Bollards are replaced."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_tank__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank turns its turret.",
+        "* \"Proportionate, sir.\"",
+        "* The quay shakes."
+      ]
+    },
+    {
+      "id": "talk_police_army_tank__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank watches your hand",
+        "* The radio hisses orders.",
+        "* Your file grows."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_tank__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank crushes a bench.",
+        "* \"We were asked, sir.\"",
+        "* The barrel finds you."
+      ]
+    },
+    {
+      "id": "talk_police_army_tank__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank does not blink.",
+        "* The cordon is closing.",
+        "* Nobody is surprised."
+      ]
+    },
+    {
+      "id": "battle_intro_police_army_tank__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank stops and sighs.",
+        "* \"No more of this, sir.\"",
+        "* The gun lowers a little."
+      ]
+    },
+    {
+      "id": "talk_police_army_tank__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* The tank has gone quiet.",
+        "* The road is sealed off.",
+        "* You hear a helicopter."
+      ]
     }
   ]
 }

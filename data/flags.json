@@ -76,6 +76,10 @@
     "percy_dead",
     "fight_ask_yes",
     "percy_healed_mystery",
-    "fight_ask_no"
+    "fight_ask_no",
+    "army_down_squad",
+    "army_down_sniper",
+    "army_down_car",
+    "army_down_tank"
   ]
 }

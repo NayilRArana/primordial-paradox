@@ -4167,6 +4167,382 @@
           "Strangers think I am yours"
         ]
       }
+    },
+    {
+      "id": "police_army_squad",
+      "enemy": "police_army_squad",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural calm grim understatement, army",
+      "wants": [
+        "a quiet barracks",
+        "tea at the mess"
+      ],
+      "fears": [
+        "paperwork from London",
+        "a bad review"
+      ],
+      "weak_topics": [
+        {
+          "topic": "hot chips nightly",
+          "keywords": [
+            "chips",
+            "gravy",
+            "tea",
+            "rest"
+          ],
+          "examples": [
+            "hello friend please chips and gravy"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and rest"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "crowds and noise",
+          "keywords": [
+            "crowds",
+            "noise",
+            "jostling",
+            "teasing"
+          ],
+          "examples": [
+            "thanks friend glad to gravy and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I will log that, sir.",
+          "That is quite fair, sir.",
+          "I will note that gladly"
+        ],
+        "strong": [
+          "That poked a sore spot",
+          "I prefer that stays quiet",
+          "I felt that one, thanks"
+        ],
+        "neutral": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "rude": [
+          "I heard that rude remark",
+          "I will remain calm still",
+          "I note your tone, sir"
+        ],
+        "cheat": [
+          "I saw that clever trick",
+          "I admire that dodge",
+          "I will counter it calmly"
+        ]
+      }
+    },
+    {
+      "id": "police_army_sniper",
+      "enemy": "police_army_sniper",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural calm grim understatement, army",
+      "wants": [
+        "a clear sight line",
+        "no wind at all"
+      ],
+      "fears": [
+        "gulls on the lens",
+        "a sneeze at range"
+      ],
+      "weak_topics": [
+        {
+          "topic": "hot chips nightly",
+          "keywords": [
+            "chips",
+            "gravy",
+            "tea",
+            "rest"
+          ],
+          "examples": [
+            "hello friend please chips and gravy"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and rest"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "crowds and noise",
+          "keywords": [
+            "crowds",
+            "noise",
+            "jostling",
+            "teasing"
+          ],
+          "examples": [
+            "thanks friend glad to gravy and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I will log that, sir.",
+          "That is quite fair, sir.",
+          "I will note that gladly"
+        ],
+        "strong": [
+          "That poked a sore spot",
+          "I prefer that stays quiet",
+          "I felt that one, thanks"
+        ],
+        "neutral": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "rude": [
+          "I heard that rude remark",
+          "I will remain calm still",
+          "I note your tone, sir"
+        ],
+        "cheat": [
+          "I saw that clever trick",
+          "I admire that dodge",
+          "I will counter it calmly"
+        ]
+      }
+    },
+    {
+      "id": "police_army_car",
+      "enemy": "police_army_car",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural calm grim understatement, army",
+      "wants": [
+        "a wide, empty road",
+        "a full tank of diesel"
+      ],
+      "fears": [
+        "narrow lanes",
+        "speed bumps"
+      ],
+      "weak_topics": [
+        {
+          "topic": "hot chips nightly",
+          "keywords": [
+            "chips",
+            "gravy",
+            "tea",
+            "rest"
+          ],
+          "examples": [
+            "hello friend please chips and gravy"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and rest"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "crowds and noise",
+          "keywords": [
+            "crowds",
+            "noise",
+            "jostling",
+            "teasing"
+          ],
+          "examples": [
+            "thanks friend glad to gravy and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I will log that, sir.",
+          "That is quite fair, sir.",
+          "I will note that gladly"
+        ],
+        "strong": [
+          "That poked a sore spot",
+          "I prefer that stays quiet",
+          "I felt that one, thanks"
+        ],
+        "neutral": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "rude": [
+          "I heard that rude remark",
+          "I will remain calm still",
+          "I note your tone, sir"
+        ],
+        "cheat": [
+          "I saw that clever trick",
+          "I admire that dodge",
+          "I will counter it calmly"
+        ]
+      }
+    },
+    {
+      "id": "police_army_tank",
+      "enemy": "police_army_tank",
+      "phase": "",
+      "version": 1,
+      "voice": "Dry polite procedural calm grim understatement, army",
+      "wants": [
+        "a big open field",
+        "a decent cuppa"
+      ],
+      "fears": [
+        "narrow bridges",
+        "parking tickets"
+      ],
+      "weak_topics": [
+        {
+          "topic": "hot chips nightly",
+          "keywords": [
+            "chips",
+            "gravy",
+            "tea",
+            "rest"
+          ],
+          "examples": [
+            "hello friend please chips and gravy"
+          ]
+        },
+        {
+          "topic": "a good cuppa",
+          "keywords": [
+            "tea",
+            "cuppa",
+            "biscuit",
+            "kettle"
+          ],
+          "examples": [
+            "kind friend please tea and rest"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "crowds and noise",
+          "keywords": [
+            "crowds",
+            "noise",
+            "jostling",
+            "teasing"
+          ],
+          "examples": [
+            "thanks friend glad to gravy and tea"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "I will log that, sir.",
+          "That is quite fair, sir.",
+          "I will note that gladly"
+        ],
+        "strong": [
+          "That poked a sore spot",
+          "I prefer that stays quiet",
+          "I felt that one, thanks"
+        ],
+        "neutral": [
+          "I hold this position",
+          "I wait for the order",
+          "I watch the quay calmly"
+        ],
+        "rude": [
+          "I heard that rude remark",
+          "I will remain calm still",
+          "I note your tone, sir"
+        ],
+        "cheat": [
+          "I saw that clever trick",
+          "I admire that dodge",
+          "I will counter it calmly"
+        ]
+      }
     }
   ]
 }
