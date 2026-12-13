@@ -30,7 +30,7 @@ def test_default_weapons_stay_default():
     assert "own_flag" not in items["dads_good_knife"] and "action" not in items["dads_good_knife"]
     # R2: the Master Bolt is owned by its grant flag, not a kill tier any more.
     assert items["master_bolt"]["own_flag"] == "own_master_bolt" and "own_kill_tier" not in items["master_bolt"]
-    assert "action" not in items["master_bolt"]
+    assert items["master_bolt"]["action"] == "conduit"   # batch 2026-12-13: its own command
     assert json.loads(_read("data", "characters", "party.json"))["characters"][0]["weapon"] == "dads_good_knife"
 
 
@@ -82,7 +82,7 @@ def test_gml_wiring():
     code = _read("game", "scripts", "pp_battle_director", "pp_battle_director.gml")
     for needle in ("function pp_equip_current", "function pp_equip_set", "function pp_battle_step_reticle",
                    "function pp_battle_draw_reticle", "function pp_battle_draw_crit_fx",
-                   'pp_audio_play("crit_star")', 'pp_audio_play("gun_shot")', "_battle.freeze = 5",
+                   'pp_audio_play("crit_star")', 'pp_audio_play("gun_shot")', "PP_CRIT_FREEZE",
                    "PP_CRIT_POWER", 'pp_battle_weapon_action(_battle) == "reticle"'):
         assert needle in code, needle
     menu = _read("game", "scripts", "pp_pause_menu", "pp_pause_menu.gml")

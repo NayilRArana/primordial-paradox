@@ -190,7 +190,7 @@ def test_diff_words_and_numbers():
     assert diff_text(knife, knife) == "IN HAND NOW"
     assert diff_text(knife, gun) == "ATK +4 harder CRIT -3 lower", diff_text(knife, gun)
     assert diff_text(gun, knife) == "ATK -4 softer CRIT +3 higher"
-    assert diff_text(knife, bolt) == "SAME ATK AND CRIT"
+    assert diff_text(knife, bolt) == "ATK 0 same CRIT +12 higher", diff_text(knife, bolt)   # the conduit crit is 24 (batch 2026-12-13)
 
 
 def test_every_ui_string_fits_28_columns_and_the_font():

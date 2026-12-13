@@ -298,6 +298,8 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         ret: undefined,
         // Trident card 2026-12-13: the thrust command's live state (hold to draw back, release in the window, press at impact).
         thr: undefined,
+        // Playtest batch 2026-12-13: the Master Bolt's conduit command (four pulses to meet), undefined otherwise.
+        cdt: undefined,
         skip_enemy_turn: false,
         // Card R27 (spec 07 acceptance 4, spec 11 rule 5): the game over. A defeat never becomes PPBattlePhase.ended
         // by itself. The result phase holds the fade to black, then the game over frame, then the two ways out.
@@ -1058,9 +1060,9 @@ function pp_battle_fight_lines(_battle, _damage) {
     }
     // Gun card: a crit says so in the box, in the weapon's own words when the row has them.
     if (variable_struct_exists(_battle, "last_crit") && _battle.last_crit) {
-        var _crit_line = "* CRITICAL HIT!";
-        if (variable_struct_exists(_w, "crit_line") && is_string(_w.crit_line) && _w.crit_line != "") _crit_line = _w.crit_line;
-        array_insert(_lines, 1, _crit_line);
+        // PLAYTEST BATCH 2026-12-13: every weapon says CRITICAL HIT, then adds its own flavour line when it has one.
+        array_insert(_lines, 1, "* CRITICAL HIT!");
+        if (variable_struct_exists(_w, "crit_line") && is_string(_w.crit_line) && _w.crit_line != "") array_insert(_lines, 2, _w.crit_line);
     }
     return _lines;
 }
@@ -1428,6 +1430,8 @@ function pp_battle_begin_action(_battle) {
             _battle.popup_crit = false;
             _battle.ret = undefined;
             _battle.thr = undefined;
+            _battle.cdt = undefined;
+            if (pp_battle_weapon_action(_battle) == "conduit") pp_conduit_begin(_battle);
             if (pp_battle_weapon_action(_battle) == "reticle") pp_battle_reticle_begin(_battle);
             if (pp_battle_weapon_action(_battle) == "thrust") pp_thrust_begin(_battle);
             pp_battle_phase_set(_battle, PPBattlePhase.resolve);
@@ -1453,6 +1457,12 @@ function pp_battle_begin_action(_battle) {
             break;
 
         case PPCommand.talk:
+            // PLAYTEST BATCH 2026-12-13: a monster cannot be talked down or spared. One deadpan line, no mercy effect, and the
+            // turn is not spent (the board closes back to the menu).
+            if (pp_encounter_is_monster(_battle.encounter)) {
+                pp_battle_say(_battle, ["* " + string_upper(string(_battle.enemy.name)) + " is not listening.", "* Monsters cannot be talked down or spared. Just kill it."], "menu");
+                break;
+            }
             _battle.trust += _battle.encounter.trust_per_talk;
             // Card R30 (spec 19 sections 2 to 11): TALK opens the option panel. The three options, their reply text,
             // their hint and the mercy each one moves all come from data/meta_bake.json through pp_talk_begin, with the
@@ -1590,6 +1600,10 @@ function pp_battle_step_resolve(_battle) {
         pp_thrust_step(_battle);
         return;
     }
+    if (!is_undefined(_battle.cdt)) {
+        pp_conduit_step(_battle);
+        return;
+    }
     var _sweep = pp_battle_bar_sweep_steps(_battle);
     _battle.bar_steps += 1;
     _battle.bar_pos += _battle.bar_dir * (100 / _sweep);
@@ -1625,6 +1639,24 @@ function pp_battle_fight_damage(_battle, _power) {
     return pp_corrupt_damage(max(1, round(_raw * _battle.actor.power_multiplier)), "weapon");
 }
 
+/// The one crit feedback (Nayil 2026-12-13: critical hits with every weapon always give the same satisfying feedback).
+/// Reads and clears crit_pending, which the weapon's command set. Returns true when it was a crit.
+function pp_battle_crit_feedback(_battle) {
+    _battle.popup_crit = _battle.crit_pending;
+    if (!_battle.crit_pending) return false;
+    _battle.last_crit = true;
+    _battle.freeze = max(_battle.freeze, PP_CRIT_FREEZE);
+    _battle.crit_flash = 14;
+    _battle.crit_fx = 50;
+    _battle.shake = max(_battle.shake, 24);
+    _battle.popup_steps = PP_DAMAGE_POPUP_STEPS + 44;
+    pp_audio_play("crit_star");
+    _battle.crit_pending = false;
+    return true;
+}
+
+#macro PP_CRIT_FREEZE 8
+
 function pp_battle_hurt_enemy(_battle, _damage) {
     _battle.enemy_hp = max(0, _battle.enemy_hp - _damage);
     if (_damage > 0) pp_audio_play("hit_light");   // FX2 2026-11-30: the enemy takes the blow
@@ -1633,19 +1665,10 @@ function pp_battle_hurt_enemy(_battle, _damage) {
     _battle.popup_value = _damage;
     _battle.popup_steps = PP_DAMAGE_POPUP_STEPS + 20;
     _battle.popup_enemy = true;
-    // Gun card 2026-11-30: a crit (set by the command that landed it) is louder: freeze frame, a screen flash, a
-    // shake, a sparkle on the enemy, its own cue and a bigger, longer number with a CRIT! tag.
-    _battle.popup_crit = _battle.crit_pending;
-    if (_battle.crit_pending) {
-        _battle.last_crit = true;
-        _battle.freeze = 5;
-        _battle.crit_flash = 14;
-        _battle.crit_fx = 50;
-        _battle.shake = 24;
-        _battle.popup_steps = PP_DAMAGE_POPUP_STEPS + 44;
-        pp_audio_play("crit_star");
-        _battle.crit_pending = false;
-    }
+    // PLAYTEST BATCH 2026-12-13: ONE crit helper. Every weapon path (the knife's bar, the flintlock's rings, the trident's
+    // thrust, the Master Bolt's conduit) sets crit_pending and lands through this function, so a crit always gives the same
+    // feedback: the cue, the freeze frame, the flash, the sparkle, the shake, the big number and the CRITICAL HIT line.
+    pp_battle_crit_feedback(_battle);
     if (_battle.enemy_hp <= 0 && _battle.result == PPResult.none) _battle.result = PPResult.kill;
     // Spec 18 section 1: rule 3 (the kill) beats rule 5 (a crossing), so a blow that ends the fight crosses nothing.
     if (_battle.enemy_hp > 0) pp_battle_enemy_phase_sync(_battle);
@@ -3606,6 +3629,10 @@ function pp_battle_draw_bar(_battle) {
         pp_thrust_draw(_battle);
         return;
     }
+    if (!is_undefined(_battle.cdt)) {
+        pp_conduit_draw(_battle);
+        return;
+    }
     var _lb = pp_battle_layout_b();
     if (!is_undefined(_lb) && pp_art_has("spr_pp_window")) {
         pp_battle_draw_timing_b(_battle, _lb);
@@ -4511,6 +4538,183 @@ function pp_battle_ret_ring(_key, _cx, _cy, _rad) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// The Master Bolt's conduit (Playtest batch 2026-12-13, Nayil: it must not feel like the knife).
+//   Four pulses run along the conduit toward the gold node, each a little quicker than the last. Press confirm as a pulse
+//   reaches the node: dead on is a PERFECT arc (4), near is a GOOD arc (3), any other press a GRAZE (1), and a pulse let
+//   go past the node is a MISS (0). Four perfect arcs call the bolt down for the CRIT (the bonus, PP_CDT_CRIT_BONUS).
+//   Numbers before the actor's multiplier: 4 pulses, 4 + 3 + 1 + 0 per pulse, 16 at most plain, 24 with the crit.
+//   Cannot soft lock: a pulse that is not answered times out by itself, the rests are fixed, the whole command is under
+//   250 steps. Existing cues only (zap, thunder_crack, crit_star, hit_light, miss). Percy's trident and the knife are not
+//   touched. tests/test_conduit.py mirrors these functions and pins the text.
+#macro PP_CDT_BEATS 4
+#macro PP_CDT_LEAD [26, 22, 18, 16]
+#macro PP_CDT_PERFECT 2
+#macro PP_CDT_GOOD 5
+#macro PP_CDT_LATE 9
+#macro PP_CDT_REST 10
+#macro PP_CDT_START_REST 14
+#macro PP_CDT_HOLD 14
+#macro PP_CDT_DMG_PERFECT 4
+#macro PP_CDT_DMG_GOOD 3
+#macro PP_CDT_DMG_GRAZE 1
+#macro PP_CDT_CRIT_BONUS 8
+
+/// The grade of a press _err steps after (positive) or before (negative) the pulse reaches the node.
+function pp_cdt_grade(_err) {
+    if (abs(_err) <= PP_CDT_PERFECT) return "perfect";
+    if (abs(_err) <= PP_CDT_GOOD) return "good";
+    return "graze";
+}
+
+/// The damage of a grade before the actor's multiplier.
+function pp_cdt_base_damage(_grade) {
+    switch (_grade) {
+        case "perfect": return PP_CDT_DMG_PERFECT;
+        case "good": return PP_CDT_DMG_GOOD;
+        case "graze": return PP_CDT_DMG_GRAZE;
+    }
+    return 0;
+}
+
+/// Steps a pulse takes to reach the node, by pulse number (0 to 3).
+function pp_cdt_lead(_beat) {
+    var _l = PP_CDT_LEAD;
+    return _l[clamp(_beat, 0, array_length(_l) - 1)];
+}
+
+/// The crit: every pulse answered dead on.
+function pp_cdt_is_crit(_grades) {
+    if (array_length(_grades) < PP_CDT_BEATS) return false;
+    for (var i = 0; i < array_length(_grades); i++) if (_grades[i] != "perfect") return false;
+    return true;
+}
+
+function pp_conduit_begin(_battle) {
+    _battle.cdt = { st: "rest", beat: 0, steps: 0, grades: [], total: 0, flash: 0, flash_x: 0, hold: 0, dead: false };
+    return _battle.cdt;
+}
+
+/// One pulse is answered (a press, or its time ran out): damage, the cue and the small freeze for a perfect arc.
+function pp_conduit_answer(_battle, _grade) {
+    var _c = _battle.cdt;
+    array_push(_c.grades, _grade);
+    var _d = pp_cdt_base_damage(_grade);
+    if (_d > 0) {
+        if (_c.beat == 0) pp_battle_strike_begin(_battle);
+        var _dmg = pp_corrupt_damage(max(1, round(_d * _battle.actor.power_multiplier)), "weapon");
+        _c.total += _dmg;
+        pp_audio_play("zap");
+        pp_battle_hurt_enemy(_battle, _dmg);
+        if (_grade == "perfect") _battle.freeze = max(_battle.freeze, 2);
+        _c.flash = 8;
+    } else {
+        pp_audio_play("miss");
+    }
+    if (_battle.enemy_hp <= 0) _c.dead = true;
+    _c.beat += 1;
+    _c.steps = 0;
+    _c.st = "rest";
+}
+
+function pp_conduit_step(_battle) {
+    var _c = _battle.cdt;
+    if (_c.flash > 0) _c.flash -= 1;
+    if (_c.st == "hold") {
+        _c.hold -= 1;
+        if (_c.hold <= 0) {
+            var _total = _c.total;
+            _battle.cdt = undefined;
+            pp_battle_say(_battle, pp_battle_fight_lines(_battle, _total), "enemy_turn");
+        }
+        return;
+    }
+    _c.steps += 1;
+    if (_c.st == "rest") {
+        var _rest = (_c.beat == 0) ? PP_CDT_START_REST : PP_CDT_REST;
+        if (_c.dead || _c.beat >= PP_CDT_BEATS) {
+            if (!_c.dead && pp_cdt_is_crit(_c.grades)) {
+                // Four perfect arcs: the bolt itself comes down. The same crit helper every weapon uses.
+                _battle.crit_pending = true;
+                var _b = pp_corrupt_damage(max(1, round(PP_CDT_CRIT_BONUS * _battle.actor.power_multiplier)), "weapon");
+                _c.total += _b;
+                pp_audio_play("thunder_crack");
+                pp_battle_hurt_enemy(_battle, _b);
+                _c.flash = 14;
+            }
+            _c.st = "hold";
+            _c.hold = PP_CDT_HOLD;
+            return;
+        }
+        if (_c.steps >= _rest) {
+            _c.st = "run";
+            _c.steps = 0;
+        }
+        return;
+    }
+    // run: a pulse travels to the node
+    var _lead = pp_cdt_lead(_c.beat);
+    if (pp_pressed("confirm")) {
+        pp_conduit_answer(_battle, pp_cdt_grade(_c.steps - _lead));
+    } else if (_c.steps > _lead + PP_CDT_LATE) {
+        pp_conduit_answer(_battle, "miss");
+    }
+}
+
+/// The conduit's picture: the pulse track and node in the timing window, the beat marks, and the bolt from the top of
+/// the screen onto the enemy on every arc.
+function pp_conduit_draw(_battle) {
+    var _c = _battle.cdt;
+    var _lb = pp_battle_layout_b();
+    var _slot = is_undefined(_lb) ? pp_battle_enemy_slot() : pp_battle_enemy_rect_b(_lb);
+    var _bx = 48;
+    var _by = 120;
+    var _bw = 160;
+    if (!is_undefined(_lb)) {
+        var _w = _lb.timing;
+        pp_battle_window_b(_w.x, _w.y, _w.w, _w.h);
+        pp_battle_bar_b(_w.bar_x, _w.bar_y, _w.bar_w, _w.bar_h, 0, "hp", "hp_hi");
+        _bx = _w.bar_x;
+        _by = _w.bar_y;
+        _bw = _w.bar_w;
+    } else {
+        pp_battle_ret_rect("ink", _bx, _by, _bw, 6);
+    }
+    var _node = _bx + _bw div 2;
+    pp_battle_ret_rect("gold", _node - 3, _by + 1, 6, 5);
+    if (_c.st == "run") {
+        var _lead = pp_cdt_lead(_c.beat);
+        var _speed = (_bw / 2) / _lead;
+        var _px = _node + floor((_c.steps - _lead) * _speed);
+        pp_battle_ret_rect("white", clamp(_px, _bx, _bx + _bw - 3) - 1, _by - 3, 3, 13);
+    }
+    var _marks = "";
+    for (var i = 0; i < PP_CDT_BEATS; i++) {
+        var _m = "-";
+        if (i < array_length(_c.grades)) {
+            var _g = _c.grades[i];
+            _m = (_g == "perfect") ? "!" : ((_g == "good") ? "o" : ((_g == "graze") ? "." : "x"));
+        }
+        _marks += _m + " ";
+    }
+    var _text = (_c.st == "hold") ? (pp_cdt_is_crit(_c.grades) ? "THE BOLT FALLS" : "ARCS") : "Z AS IT HITS THE GOLD";
+    pp_font_draw(pp_text_fit(_text, 16), _bx, _by + 11, 1);
+    pp_font_draw(_marks, _bx + 124, _by + 11, 1);
+
+    if (is_undefined(_slot)) return;
+    var _cx = _slot.x + _slot.w div 2;
+    var _cy = _slot.y + _slot.h div 2;
+    if (_c.flash > 0) {
+        // a jagged bolt from the top of the screen onto the enemy: three short gold bars that step sideways
+        pp_battle_ret_rect("gold", _cx - 1, 0, 3, _cy div 3);
+        pp_battle_ret_rect("white", _cx - 3, _cy div 3, 3, _cy div 3);
+        pp_battle_ret_rect("gold", _cx - 1, (_cy div 3) * 2, 3, _cy - (_cy div 3) * 2);
+        var _wrow = pp_battle_weapon_row(_battle);
+        var _spr = (!is_undefined(_wrow) and variable_struct_exists(_wrow, "sprite")) ? string(_wrow.sprite) : "";
+        if (_spr != "" and pp_art_has(_spr)) pp_art_draw(_spr, 1 + (_c.flash mod 3), _cx - 8, _cy - 8, PP_UNTINTED, 1);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // The trident's thrust (Trident card 2026-12-13, Nayil: it must not feel like the knife's bar).
 //   1. Press and HOLD the confirm key (Z, space, enter or the pad's face button): Percy draws the trident back and the
 //      charge meter builds, 0 to 100 in PP_THR_FULL_STEPS steps.
@@ -4609,7 +4813,7 @@ function pp_thrust_land(_battle) {
     pp_battle_strike_begin(_battle);
     _battle.crit_pending = _crit;
     pp_battle_hurt_enemy(_battle, _dmg);
-    _battle.freeze = max(_battle.freeze, _crit ? 10 : ((_t.grade == "full") ? 7 : 3));
+    _battle.freeze = max(_battle.freeze, _crit ? PP_CRIT_FREEZE : ((_t.grade == "full") ? 7 : 3));
     _battle.shake = max(_battle.shake, _crit ? 26 : ((_t.grade == "full") ? 14 : 4));
     _t.st = "hold";
     _t.hold = PP_THR_HOLD;
