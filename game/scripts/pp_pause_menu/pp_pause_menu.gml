@@ -248,16 +248,15 @@ function pp_pause_menu_equip_draw(_menu) {
 //   recorded) or NOT YET. A SPARE COUNTS AS DEFEATING: the story's own wording is that a spared Morgan or Percy is
 //   released from the storm (pp_overworld, Card FLOW) and Percy then joins the party (README, quay_percy_spare), so the
 //   storm is calmed either way. The main quest is done when both targets are out of NOT YET.
-//   SIDE QUEST, Master Bolt: "Kill all storm enemies for the Master Bolt." N of M is the count of kill_<id> flags over
-//   the counted encounters (the same set pp_all_encounters_killed reads). Done when the Master Bolt is owned
-//   (own_master_bolt) or all_encounters_killed is latched. Any spare ever made loses it for good (pp_calm_first_missing
-//   returns "spared"), so that reads MISSED, and it stays listed.
+//   SIDE QUEST, Master Bolt: "Defeat or spare all storm enemies for the Master Bolt." DEALT WITH N of M comes from
+//   pp_storm_dealt_count (killed, spared or otherwise resolved; one source of truth with the grant). Done when the Master
+//   Bolt is owned (own_master_bolt). There is no MISSED state: a spare no longer loses the bolt (Nayil 2026-12-13).
 //   SIDE QUEST, town: appears once Percy is out of the story (percy_resolved, percy_killed or percy_spared, the gate
 //   pp_world_percy_gone reads for pedestrians and police). The game tracks neither NPCs talked to nor shops visited,
 //   so it has no counter and no done state: it stays OPEN.
 // The font sheet has no plus, greater than or percent sign: the texts below use only glyphs it has.
 #macro PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."
-#macro PP_OBJ_BOLT_TEXT "Kill all storm enemies for the Master Bolt."
+#macro PP_OBJ_BOLT_TEXT "Defeat or spare all storm enemies for the Master Bolt."
 #macro PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."
 
 /// How one target stands: "killed", "spared", "done" (resolved, the route not recorded) or "open".
@@ -273,22 +272,12 @@ function pp_objectives_percy_gone(_ledger) {
     return pp_ledger_flag(_ledger, "percy_resolved") || pp_ledger_flag(_ledger, "percy_killed") || pp_ledger_flag(_ledger, "percy_spared");
 }
 
-/// { have, total }: counted storm encounters with their kill flag, out of every counted encounter in the data.
+/// { have, total }: counted storm encounters dealt with (killed, spared or resolved); pp_storm_dealt_count is the one source.
 function pp_objectives_kill_count(_ledger) {
-    var _have = 0;
-    var _total = 0;
-    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "encounters")) {
-        var _list = global.pp_data.encounters.encounters;
-        for (var i = 0; i < array_length(_list); i++) {
-            if (!pp_encounter_counts_for_unlock(_list[i])) continue;
-            _total += 1;
-            if (pp_ledger_flag(_ledger, pp_encounter_kill_flag(_list[i].id))) _have += 1;
-        }
-    }
-    return { have: _have, total: _total };
+    return pp_storm_dealt_count(_ledger);
 }
 
-/// The objectives as rows { id, kind, text, state ("open", "done", "missed"), targets [{label, state}], progress, hint }.
+/// The objectives as rows { id, kind, text, state ("open", "done"), targets [{label, state}], progress, hint }.
 /// The town side quest is left out until Percy is gone.
 function pp_objectives_list(_ledger) {
     var _out = [];
@@ -301,14 +290,13 @@ function pp_objectives_list(_ledger) {
         progress: "", hint: "Hint: gate, then the bridge."
     });
     var _k = pp_objectives_kill_count(_ledger);
-    var _bolt_done = pp_ledger_flag(_ledger, "own_master_bolt") || pp_ledger_flag(_ledger, "all_encounters_killed");
-    var _spares = _ledger.counters.bosses_spared + _ledger.counters.regulars_spared;
-    var _bolt_state = _bolt_done ? "done" : ((_spares > 0) ? "missed" : "open");
+    var _bolt_done = pp_ledger_flag(_ledger, "own_master_bolt");
+    var _bolt_state = _bolt_done ? "done" : "open";
     var _have = _bolt_done ? _k.total : _k.have;
     array_push(_out, {
         id: "bolt", kind: "SIDE QUEST", text: PP_OBJ_BOLT_TEXT, state: _bolt_state, targets: [],
-        progress: "KILLED " + string(_have) + " of " + string(_k.total),
-        hint: (_bolt_state == "missed") ? "Hint: a spare ended this." : "Hint: no spares allowed."
+        progress: "DEALT WITH " + string(_have) + " of " + string(_k.total),
+        hint: "Hint: kill or spare them."
     });
     if (pp_objectives_percy_gone(_ledger)) {
         array_push(_out, {
@@ -325,7 +313,6 @@ function pp_objectives_state_word(_state) {
         case "killed": return "KILLED";
         case "spared": return "SPARED";
         case "done": return "DONE";
-        case "missed": return "MISSED";
     }
     return "NOT YET";
 }

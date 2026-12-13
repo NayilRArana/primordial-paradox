@@ -289,6 +289,71 @@ function pp_calm_first_missing() {
     return "";
 }
 
+/// MASTER BOLT 2026-12-13 (Nayil: storm enemies need only be killed, spared or dealt with). One source of truth for the
+/// bolt and the objectives screen. A counted storm encounter is DEALT WITH when its kill flag is set, or its dealt_<id>
+/// flag (written by pp_battle_record for a spare or any other exit that is not a kill), or the story flags of Morgan
+/// (morgan_killed, morgan_spared). Sky Splitter and the calm world still read kills only (pp_all_encounters_killed).
+function pp_storm_encounter_dealt(_ledger, _id) {
+    if (pp_ledger_flag(_ledger, pp_encounter_kill_flag(_id))) return true;
+    if (pp_ledger_flag(_ledger, "dealt_" + string(_id))) return true;
+    if (string(_id) == "morgan_gate" && (pp_ledger_flag(_ledger, "morgan_killed") || pp_ledger_flag(_ledger, "morgan_spared"))) return true;
+    return false;
+}
+
+/// { have, total }: counted storm encounters that are dealt with, out of every counted encounter in the data.
+function pp_storm_dealt_count(_ledger) {
+    var _have = 0;
+    var _total = 0;
+    if (variable_global_exists("pp_data") && is_struct(global.pp_data) && variable_struct_exists(global.pp_data, "encounters")) {
+        var _list = global.pp_data.encounters.encounters;
+        for (var i = 0; i < array_length(_list); i++) {
+            if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+            _total += 1;
+            if (pp_storm_encounter_dealt(_ledger, _list[i].id)) _have += 1;
+        }
+    }
+    return { have: _have, total: _total };
+}
+
+/// One time, on an older save: spares made before dealt_<id> existed left only the counters. Credit the first
+/// undealt counted encounters for each spare the flags do not account for, write their dealt_ flags, then set
+/// storm_dealt_migrated so it never runs again (so later spares of non counted enemies cannot leak credit).
+function pp_storm_migrate_legacy(_ledger) {
+    if (pp_ledger_flag(_ledger, "storm_dealt_migrated")) return 0;
+    if (!variable_global_exists("pp_data") || !is_struct(global.pp_data) || !variable_struct_exists(global.pp_data, "encounters")) return 0;
+    var _list = global.pp_data.encounters.encounters;
+    var _accounted = 0;
+    var _counted_ids = [];
+    for (var i = 0; i < array_length(_list); i++) {
+        if (!pp_encounter_counts_for_unlock(_list[i])) continue;
+        array_push(_counted_ids, string(_list[i].id));
+        if (pp_ledger_flag(_ledger, "dealt_" + string(_list[i].id))) _accounted += 1;
+        else if (string(_list[i].id) == "morgan_gate" && pp_ledger_flag(_ledger, "morgan_spared")) _accounted += 1;
+    }
+    var _others = ["percy_spared", "sailor_spared", "kronos_spared"];
+    for (var o = 0; o < array_length(_others); o++) if (pp_ledger_flag(_ledger, _others[o])) _accounted += 1;
+    var _credit = (_ledger.counters.bosses_spared + _ledger.counters.regulars_spared) - _accounted;
+    var _given = 0;
+    for (var k = 0; k < array_length(_counted_ids) && _credit > 0; k++) {
+        if (pp_storm_encounter_dealt(_ledger, _counted_ids[k])) continue;
+        pp_ledger_set_flag(_ledger, "dealt_" + _counted_ids[k], true);
+        _credit -= 1;
+        _given += 1;
+    }
+    pp_ledger_set_flag(_ledger, "storm_dealt_migrated", true);
+    return _given;
+}
+
+/// Grant the Master Bolt once every counted storm encounter is dealt with. Idempotent: the flag is the item, so a second
+/// call, a reload or a second path cannot add a second one. True only the first time.
+function pp_storm_bolt_latch(_ledger) {
+    if (pp_ledger_flag(_ledger, "own_master_bolt")) return false;
+    var _c = pp_storm_dealt_count(_ledger);
+    if (_c.total <= 0 || _c.have < _c.total) return false;
+    pp_ledger_set_flag(_ledger, "own_master_bolt", true);
+    return true;
+}
+
 /// GATE FIX 2026-11-30: the calm rule. The Sky Splitter set is complete AND Percy is dead (percy_killed or kill_percy).
 function pp_calm_condition() {
     if (!pp_all_encounters_killed()) return false;
@@ -336,6 +401,8 @@ function pp_calm_evaluate() {
     if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
     if (!variable_global_exists("pp_data") || !is_struct(global.pp_data)) return false;
     pp_calm_credit_story_kills();
+    pp_storm_migrate_legacy(global.pp_ledger);
+    pp_storm_bolt_latch(global.pp_ledger);
     pp_all_encounters_killed_latch();
     if (pp_ledger_flag(global.pp_ledger, "world_calm")) return false;
     if (!pp_calm_condition()) return false;

@@ -2294,6 +2294,13 @@ function pp_battle_record(_battle) {
     // moves the counter itself. Nothing here reads or writes a counter, so the row and the counter cannot disagree.
     if (!_battle.defeated) {
         pp_ledger_record_exit(_battle.ledger, _battle.enemy.id, _kind, _battle.result, _battle.turn);
+        // MASTER BOLT 2026-12-13: any exit that is not a kill (a spare, a turned enemy) still deals with a counted storm
+        // encounter. The Master Bolt is granted when all of them are dealt with, by kill or otherwise.
+        if (_battle.result != PPResult.kill && pp_ledger_exit_of_result(_battle.result) >= 0
+            && is_struct(_battle.encounter) && pp_encounter_counts_for_unlock(_battle.encounter)) {
+            pp_ledger_set_flag(_battle.ledger, "dealt_" + string(_battle.encounter.id), true);
+        }
+        if (_battle.result != PPResult.kill && pp_storm_bolt_latch(_battle.ledger)) _battle.bolt_granted = true;
         // MORAL 2026-11-30: a kill is remembered per encounter, and the last kill that completes the set unlocks Sky Splitter.
         _battle.unlock_line = "";
         if (_battle.result == PPResult.kill) {
@@ -2306,10 +2313,9 @@ function pp_battle_record(_battle) {
             if (pp_encounter_counts_for_unlock(_battle.encounter)) pp_ledger_set_flag(_battle.ledger, pp_encounter_kill_flag(_battle.encounter.id), true);
             // R2 (R16, R25): killing every counted storm encounter grants the Master Bolt itself, with a clear banner
             // line on the closing board. The power unlock line alone was easy to miss, so the grant sets its own flag.
+            if (pp_storm_bolt_latch(_battle.ledger)) _battle.bolt_granted = true;
             if (pp_all_encounters_killed_latch()) {
                 _battle.unlock_line = pp_battle_unlock_line();
-                pp_ledger_set_flag(_battle.ledger, "own_master_bolt", true);
-                _battle.bolt_granted = true;
             }
             // CORRUPT 2026-11-30: the first time the kill tier rises, the magic speaks once (corrupt_seen_N marks it done).
             _battle.rise_id = "";
