@@ -972,7 +972,7 @@
           "facing": "left",
           "kind": "student",
           "condition": "!mollie_1",
-          "fight_encounter": "walk_solent_student"
+          "fight_encounter": "mollie_dunn"
         },
         {
           "id": "mollie_dunn_2",
@@ -984,7 +984,7 @@
           "kind": "student",
           "condition": "mollie_1",
           "gone_flag": "mollie_2",
-          "fight_encounter": "walk_solent_student"
+          "fight_encounter": "mollie_dunn"
         },
         {
           "id": "mollie_dunn_3",
@@ -996,7 +996,7 @@
           "kind": "student",
           "condition": "mollie_2",
           "gone_flag": "mollie_3",
-          "fight_encounter": "walk_solent_student"
+          "fight_encounter": "mollie_dunn"
         },
         {
           "id": "mollie_dunn_again",
@@ -1007,7 +1007,7 @@
           "y": 9,
           "facing": "left",
           "kind": "student",
-          "fight_encounter": "walk_solent_student"
+          "fight_encounter": "mollie_dunn"
         },
         {
           "id": "mollie_dunn_calm",
@@ -1017,7 +1017,16 @@
           "y": 9,
           "facing": "left",
           "kind": "student",
-          "fight_encounter": "walk_solent_student"
+          "fight_encounter": "mollie_dunn"
+        },
+        {
+          "id": "mollie_dunn_spared",
+          "x": 39,
+          "y": 9,
+          "facing": "left",
+          "kind": "student",
+          "dialogue": "quay_mollie_spared",
+          "condition": "mollie_dunn_spared"
         }
       ],
       "rails": [],

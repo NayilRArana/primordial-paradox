@@ -5730,6 +5730,103 @@
           ]
         }
       ]
+    },
+    {
+      "id": "battle_intro_mollie_dunn",
+      "speaker": "narrator",
+      "lines": [
+        "* Mollie Dunn, umbrella up.",
+        "* She wants no sigh today.",
+        "* She fears the pause."
+      ]
+    },
+    {
+      "id": "talk_mollie_dunn",
+      "speaker": "narrator",
+      "lines": [
+        "* Ask which uni",
+        "* Say Russell Group",
+        "* Say Solent, no sigh"
+      ]
+    },
+    {
+      "id": "mollie_dunn_win_kill",
+      "speaker": "narrator",
+      "lines": [
+        "* The umbrella spins away.",
+        "* Solent loses its voice."
+      ]
+    },
+    {
+      "id": "mollie_dunn_win_spare",
+      "speaker": "narrator",
+      "lines": [
+        "* You step back. She grins.",
+        "* We get the stories.",
+        "* The umbrella stays up."
+      ]
+    },
+    {
+      "id": "quay_mollie_spared",
+      "speaker": "narrator",
+      "lines": [
+        "* Mollie nods at you.",
+        "* Solent. No sigh. Fair."
+      ]
+    },
+    {
+      "id": "battle_intro_mollie_dunn__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* Mollie steps back, wary.",
+        "* The umbrella is a shield.",
+        "* Say Solent. Just say it."
+      ]
+    },
+    {
+      "id": "battle_intro_mollie_dunn__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* Mollie's voice goes thin.",
+        "* She hides in the umbrella.",
+        "* No sigh. Please. No sigh."
+      ]
+    },
+    {
+      "id": "battle_intro_mollie_dunn__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* Mollie is shaking hard.",
+        "* She wants the bus home.",
+        "* She just wants it over."
+      ]
+    },
+    {
+      "id": "talk_mollie_dunn__k1",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask which uni.",
+        "* She sighs, then does not.",
+        "* She offers a thin smile."
+      ]
+    },
+    {
+      "id": "talk_mollie_dunn__k2",
+      "speaker": "narrator",
+      "lines": [
+        "* You whisper your name.",
+        "* She hides in the brolly.",
+        "* She squeaks: Solent."
+      ]
+    },
+    {
+      "id": "talk_mollie_dunn__k3",
+      "speaker": "narrator",
+      "lines": [
+        "* You ask for a lift.",
+        "* She points at the bus.",
+        "* She drops her clipboard."
+      ]
     }
   ]
 }

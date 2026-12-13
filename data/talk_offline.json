@@ -867,6 +867,24 @@
         "STAND BACK. NOW.",
         "DON'T PROVOKE ME."
       ]
+    },
+    "mollie_dunn": {
+      "warm": [
+        "A GRIN UNDER THE UMBRELLA",
+        "SAYS SOLENT WITHOUT A SIGH"
+      ],
+      "nudge": [
+        "NUDGE DREW A SMALL LAUGH",
+        "SHE SHELTERS YOU A LITTLE"
+      ],
+      "flat": [
+        "STARES AT THE RAILINGS",
+        "RAIN DRUMS THE UMBRELLA"
+      ],
+      "angry": [
+        "SHOUTS RUSSELL GROUP WRONG",
+        "THE PAUSE WAS TOO LONG"
+      ]
     }
   },
   "waiting": {
@@ -910,7 +928,8 @@
     "police_armed": "OFFICER STUDIES YOUR CHIPS",
     "police_riot": "THE SPOTLIGHT LOSES INTEREST",
     "police_inspector": "THE DI SIGHS AT YOU",
-    "morgan_phase2": "MORGAN FILES YOUR WORDS"
+    "morgan_phase2": "MORGAN FILES YOUR WORDS",
+    "mollie_dunn": "MOLLIE CHECKS HER CLIPBOARD"
   },
   "suggestions": {
     "navy_sailor": [
@@ -1117,6 +1136,11 @@
       "hello friend please sign the form",
       "thanks friend glad to teach a lad",
       "please help friend i have the paper"
+    ],
+    "mollie_dunn": [
+      "same bus same pubs same rain",
+      "please tell me the practical institute stories",
+      "thanks friend, the rain and the bus stories"
     ]
   },
   "strings": {

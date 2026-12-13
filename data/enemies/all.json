@@ -1498,6 +1498,41 @@
       "immune_to": [
         "terrified"
       ]
+    },
+    {
+      "id": "mollie_dunn",
+      "name": "Mollie Dunn",
+      "max_hp": 14,
+      "attack": {
+        "min": 1,
+        "max": 2
+      },
+      "sprite": "spr_pp_ped_solent_student",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "slime_splat"
+      ],
+      "talk_dialogue": "talk_mollie_dunn",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 1
+        }
+      ],
+      "drops": [
+        {
+          "id": "meal_deal",
+          "chance_percent": 35
+        }
+      ],
+      "telegraph_line": "MOLLIE SWINGS HER UMBRELLA",
+      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_ready_hint": "THEY WILL ACCEPT MERCY",
+      "spare_refusal": "keeps her umbrella up",
+      "battle_sprite": "ped_solent_student_big"
     }
   ]
 }

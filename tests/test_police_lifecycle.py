@@ -428,7 +428,8 @@ def test_pedestrian_marker_does_not_refire_inside_its_respawn_window_and_never_c
             marker_off["10_9"] = PED_RESPAWN
             fired += 1
     assert fired <= 3
-    peds = [v for v in ENCS.values() if v.get("pedestrian")]
+    # Phase G: Mollie Dunn is a pedestrian encounter only her own actor starts (actor_only); the 22 walkers are the roster.
+    peds = [v for v in ENCS.values() if v.get("pedestrian") and not v.get("actor_only")]
     assert len(peds) == 22
     for p in peds:
         assert not p["id"].startswith("police_") and p["flags_on_kill"] == [] and p["flags_on_spare"] == []

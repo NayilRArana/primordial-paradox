@@ -496,7 +496,8 @@ function pp_pedestrian_pick(_world, _tr) {
     var _list = global.pp_data.encounters.encounters;
     var _ids = [];
     for (var i = 0; i < array_length(_list); i++) {
-        if (variable_struct_exists(_list[i], "pedestrian") && _list[i].pedestrian) array_push(_ids, _list[i].id);
+        // actor_only (Mollie Dunn): a pedestrian encounter only her own actor starts, never a random walker.
+        if (variable_struct_exists(_list[i], "pedestrian") && _list[i].pedestrian && !(variable_struct_exists(_list[i], "actor_only") && _list[i].actor_only)) array_push(_ids, _list[i].id);
     }
     if (array_length(_ids) == 0) return _tr.id;
     if (!variable_global_exists("pp_ped_count")) global.pp_ped_count = 0;

@@ -1430,6 +1430,48 @@
         ],
         "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
       }
+    },
+    {
+      "id": "mollie_dunn",
+      "background": "quay_town",
+      "name": "Mollie Dunn",
+      "enemies": [
+        "mollie_dunn"
+      ],
+      "seed": 202612131,
+      "music": "PP-04",
+      "intro_dialogue": "battle_intro_mollie_dunn",
+      "win_dialogue_kill": "mollie_dunn_win_kill",
+      "win_dialogue_spare": "mollie_dunn_win_spare",
+      "lose_dialogue": "battle_lose",
+      "trust_per_talk": 1,
+      "flags_on_kill": [
+        "mollie_dunn_killed"
+      ],
+      "flags_on_spare": [
+        "mollie_dunn_spared"
+      ],
+      "unlock_exempt": true,
+      "pedestrian": true,
+      "talk": {
+        "card": "mollie_dunn",
+        "card_home": "data/talk_cards.json, id mollie_dunn",
+        "options_dialogue": "talk_mollie_dunn",
+        "option_count": 3,
+        "mercy_per_option": 20,
+        "mercy_to_spare": 60,
+        "talks_to_spare": 3,
+        "fallback_line": "Say it, then skip the sigh",
+        "fallback_delta": 0,
+        "fallback_mood": "guarded",
+        "fallback_pool": [
+          "Say it, then skip the sigh",
+          "Same bus, same pubs, same rain",
+          "We get the stories"
+        ],
+        "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+      },
+      "actor_only": true
     }
   ]
 }

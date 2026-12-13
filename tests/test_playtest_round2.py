@@ -115,7 +115,7 @@ def test_mollie_follows_the_same_flow():
     assert all(a["fight_encounter"] in enc for a in quay["actors"] if a.get("fight_encounter"))
     assert 'talk_ask: ""' in OVW and "_world.talk_ask = string(_talk.fight_encounter)" in OVW
     assert 'pp_overworld_fight_ask(_world, _ta, "", _world.talk_ask_name)' in OVW
-    assert '+ "_killed")) return undefined' in OVW
+    assert '_fe + "_killed") || pp_ledger_flag(global.pp_ledger, _fe + "_spared")' in OVW
 
 def test_non_combat_npcs_are_the_designed_ones():
     maps = json.loads((ROOT / "data/maps/all.json").read_text(encoding="utf-8"))["maps"]

@@ -4073,6 +4073,100 @@
           "The column stays empty."
         ]
       }
+    },
+    {
+      "id": "mollie_dunn",
+      "enemy": "mollie_dunn",
+      "phase": "",
+      "version": 1,
+      "voice": "Proud practical teasing about the bigger uni down the road",
+      "wants": [
+        "Solent said without the sigh",
+        "a dry spot under one umbrella"
+      ],
+      "fears": [
+        "the pause after Solent",
+        "being mistaken for Highfield"
+      ],
+      "weak_topics": [
+        {
+          "topic": "same city, same rain",
+          "keywords": [
+            "bus",
+            "rain",
+            "pubs",
+            "stories"
+          ],
+          "examples": [
+            "same bus same pubs same rain"
+          ]
+        },
+        {
+          "topic": "practical courses",
+          "keywords": [
+            "practical",
+            "institute",
+            "boats",
+            "degree"
+          ],
+          "examples": [
+            "you are the practical one"
+          ]
+        }
+      ],
+      "strong_topics": [
+        {
+          "topic": "the big uni shadow",
+          "keywords": [
+            "russell",
+            "redbrick",
+            "highfield",
+            "smug"
+          ],
+          "examples": [
+            "your lot say russell group"
+          ]
+        },
+        {
+          "topic": "being rushed",
+          "keywords": [
+            "hurry",
+            "rush",
+            "queue",
+            "late"
+          ],
+          "examples": [
+            "hurry up, you are late"
+          ]
+        }
+      ],
+      "pools": {
+        "weak": [
+          "Same bus, same pubs, same rain",
+          "We were the Institute once",
+          "Charger? Two quid. Hoodie? Five"
+        ],
+        "strong": [
+          "Highfield calls itself red brick",
+          "Your lot say Russell Group",
+          "Very brick. Very smug"
+        ],
+        "neutral": [
+          "Which uni? Say it with a sigh",
+          "Parents hear Solent and nod",
+          "We get the stories"
+        ],
+        "rude": [
+          "Rude? The sigh is free today",
+          "I take it as a compliment",
+          "Hello, Russell Group Zander"
+        ],
+        "cheat": [
+          "I heard the pause",
+          "Nice try. Solent. Say it",
+          "Strangers think I am yours"
+        ]
+      }
     }
   ]
 }

@@ -796,6 +796,16 @@ function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_
     // R16 (2026-12-04): a killed NPC or wild marker is gone for the run, not for a respawn window. Every
     // marker that names this encounter, and every pedestrian marker whose drawn look is this encounter,
     // goes on a permanent clock, and a map actor with this enemy id is destroyed now.
+    // PLAYTEST BATCH 2026-12-13 (Phase G): an actor that offered this fight (Mollie Dunn, her own enemy) leaves the map on a kill,
+    // and stops offering it after a spare (the spared variant takes her place the next time the map loads). Her own enemy id
+    // only: another pedestrian of the same look is a different enemy and is never touched.
+    var _fa_names = variable_struct_get_names(_world.actors);
+    for (var _fa = 0; _fa < array_length(_fa_names); _fa++) {
+        var _fa_actor = _world.actors[$ _fa_names[_fa]];
+        if (!variable_struct_exists(_fa_actor, "fight_encounter") || string(_fa_actor.fight_encounter) != string(_encounter_id)) continue;
+        if (_outcome == "kill") pp_world_destroy_actor(_world, _fa_names[_fa]);
+        else if (_outcome == "spare") _fa_actor.fight_encounter = "";
+    }
     if (_outcome == "kill") {
         var _killed_enemy = pp_flow_encounter_enemy(_encounter_id);
         if (_killed_enemy != "") {
@@ -2268,7 +2278,7 @@ function pp_overworld_actor_new(_a) {
     // PLAYTEST BATCH 2026-12-13 (round 2): an actor that offers a fight is gone once the enemy it fights is killed.
     if (variable_struct_exists(_a, "fight_encounter") && string(_a.fight_encounter) != "") {
         var _fe = pp_flow_encounter_enemy(string(_a.fight_encounter));
-        if (_fe != "" && pp_ledger_flag(global.pp_ledger, _fe + "_killed")) return undefined;
+        if (_fe != "" && (pp_ledger_flag(global.pp_ledger, _fe + "_killed") || pp_ledger_flag(global.pp_ledger, _fe + "_spared"))) return undefined;
     }
     if (variable_struct_exists(_a, "calm_hide") && _a.calm_hide && pp_world_calm()) return undefined;
     if (variable_struct_exists(_a, "calm_only") && _a.calm_only && !pp_world_calm()) return undefined;
