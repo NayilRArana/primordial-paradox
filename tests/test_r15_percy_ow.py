@@ -80,7 +80,8 @@ def test_up_has_no_face_pixels_and_right_is_a_profile():
                   if up_px[x, y][3] > 128 and up_px[x, y][:3] == SKIN)
     up_black = sum(1 for y in range(12) for x in range(16)
                    if up_px[x, y][3] > 128 and up_px[x, y][:3] == BLACK)
-    assert up_skin == 0 and up_black == 0, (up_skin, up_black)
+    # r5 (2026-12-12): the chibi style has one black outline round the head, so only skin is forbidden on the back view.
+    assert up_skin == 0, (up_skin, up_black)
     right = frame(im, IDLE["right"])
     right_px = right.load()
     right_skin = sum(1 for y in range(12) for x in range(16)

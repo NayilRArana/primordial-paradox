@@ -47,8 +47,9 @@ def test_percy_sheet_keeps_ginger_navy_white_trident_grey():
     assert counts[NAVY] > 200, counts.most_common(6)
     assert counts[BROWN] > 20, counts.most_common(6)
     assert counts[SKIN] > 50, counts.most_common(6)
-    assert counts[WHITE] > 50, counts.most_common(6)
-    assert counts[GREY] > 50, counts.most_common(6)
+    # r5 (2026-12-12): restyled to the shared chibi look with 3 colours per 8x8 tile, so white and grey are gone and the
+    # trident is wooden brown.
+    assert counts[WHITE] == 0 and counts[GREY] == 0, counts.most_common(6)
 
 
 def test_percy_frame_holds_face_pixels_and_beard_colour_below():
