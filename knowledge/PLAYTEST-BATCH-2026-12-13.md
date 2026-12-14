@@ -118,9 +118,11 @@ Phase K (own commit and zip):
 - [x] 6 Knocked out (status knocked_out at 0 hp, a healing item goes to a knocked out member first, defeat only when all are down, never saved) status at 0 hp, healing revives, loss only when both are down, old saves load
 
 ## Phase O checklist (Nayil's play of 37f6ab5; army sheet retry job keeps running, no sprite or KNOWN_OFF_PIPELINE edits)
-- [ ] 1 Grenade Out explodes with a visible blast that can hurt
-- [ ] 2 Warnings derive from bullet data; every pattern audited; test
+- [x] 1 Grenade Out explodes with a visible blast that can hurt
+- [x] 2 Warnings derive from bullet data; every pattern audited; test
 - [x] 3 "redbrick is highfield" line removed cleanly
 - [x] 4 Mollie ambulance: sprite removed, survives save and continue; other ambulance cases audited
 
 Item 3: Solent student line replaced with 'Placements, not essays'; test pins no redbrick. Item 4 (Nayil's rule: damaged then spared or killed leaves, undamaged spare stays): flag nhs_<encounter> set in pp_overworld_spare_effect, read by actor placement, spared variant (gone_flag) and pedestrian markers; save accepts kill_ and nhs_ prefixes (kill_walk_* flags were being dropped on load before). Police always leave after a fight (chasers). tests/test_ambulance.py.
+
+Items 1 and 2: Grenade Out grenades stop, a closing ring shows the rest point, then a 16 px core and a 32 px fireball (new spr_pp_bul_blast16/32, life 4 and 10, speed 0; schema minimums relaxed to speed 0 and life 4). Fire At Will was aimed (at_marker) with a vertical column at the wrong x; now fixed vertical bursts, column derived from the burst frame (tools/make_army.py column_for). tools/audit_warnings.py checks every tell against the engine movement maths at bands 0 to 2; it found and tools/fix_warnings.py repaired police_spotlight and police_inspector_finale (size 8 bullets spawned above the box and culled before entering) and percy_wall ring (missing min_band). tests/test_warning_geometry.py. Unproven: no in-game playtest of the blast look; spawn exclusion pushes a blast 24 px off a marker standing on it.

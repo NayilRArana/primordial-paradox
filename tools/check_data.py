@@ -87,11 +87,11 @@ PATTERN_FIELD_RANGES = {
     "at": (0, 899),
     "count": (1, 24),
     "spread": (0, 360),
-    "speed": (0.25, 4.0),
+    "speed": (0.0, 4.0),   # Phase O: 0 is a stationary hazard (a grenade blast); it stays inside the 4.0 ceiling
     "angle": (0, 359),
     "accel": (-0.05, 0.05),
     "curve": (-6, 6),
-    "life": (30, 900),
+    "life": (4, 900),   # Phase O: 4 steps is the shortest blast piece
     "size": (8, 32),
     "delay": (0, 12),
     "jitter_angle": (0, 180),

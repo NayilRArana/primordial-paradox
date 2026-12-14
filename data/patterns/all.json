@@ -1005,7 +1005,8 @@
           "x": 128,
           "y": 120,
           "w": 44,
-          "h": 22
+          "h": 22,
+          "min_band": 1
         },
         {
           "at": 560,
@@ -4920,7 +4921,7 @@
           "spread": 0,
           "origin": {
             "x": 72,
-            "y": 38
+            "y": 62
           },
           "speed": 1.2,
           "angle": 90,
@@ -4942,7 +4943,7 @@
           "spread": 0,
           "origin": {
             "x": 168,
-            "y": 38
+            "y": 62
           },
           "speed": 1.2,
           "angle": 90,
@@ -4964,7 +4965,7 @@
           "spread": 0,
           "origin": {
             "x": 100,
-            "y": 38
+            "y": 62
           },
           "speed": 1.2,
           "angle": 90,
@@ -4986,7 +4987,7 @@
           "spread": 0,
           "origin": {
             "x": 168,
-            "y": 38
+            "y": 62
           },
           "speed": 1.2,
           "angle": 90,
@@ -5009,7 +5010,7 @@
           "spread": 0,
           "origin": {
             "x": 148,
-            "y": 38
+            "y": 62
           },
           "speed": 1.2,
           "angle": 90,
@@ -5192,7 +5193,7 @@
           "spread": 0,
           "origin": {
             "x": 100,
-            "y": 38
+            "y": 62
           },
           "speed": 1.3,
           "angle": 90,
@@ -11056,7 +11057,7 @@
       "name": "Fire At Will",
       "shape": "fan",
       "length": 450,
-      "aim": "at_marker",
+      "aim": "fixed",
       "max_concurrent": 4,
       "frames": [
         {
@@ -11108,7 +11109,7 @@
           "count": 3,
           "spread": 0,
           "origin": {
-            "x": 52,
+            "x": 124,
             "y": 62
           },
           "speed": 2.1,
@@ -11130,7 +11131,7 @@
           "count": 3,
           "spread": 0,
           "origin": {
-            "x": 204,
+            "x": 92,
             "y": 62
           },
           "speed": 2.1,
@@ -11159,7 +11160,7 @@
           "at": 22,
           "kind": "column",
           "dur": 16,
-          "x": 48,
+          "x": 49,
           "y": 70,
           "w": 14,
           "h": 100
@@ -11174,7 +11175,7 @@
           "at": 107,
           "kind": "column",
           "dur": 16,
-          "x": 200,
+          "x": 201,
           "y": 70,
           "w": 14,
           "h": 100
@@ -11189,7 +11190,7 @@
           "at": 192,
           "kind": "column",
           "dur": 16,
-          "x": 48,
+          "x": 121,
           "y": 70,
           "w": 14,
           "h": 100
@@ -11204,7 +11205,7 @@
           "at": 277,
           "kind": "column",
           "dur": 16,
-          "x": 200,
+          "x": 89,
           "y": 70,
           "w": 14,
           "h": 100
@@ -11221,7 +11222,7 @@
       "id": "army_squad_grenades",
       "name": "Grenade Out",
       "shape": "lob",
-      "length": 486,
+      "length": 470,
       "aim": "fixed",
       "max_concurrent": 4,
       "frames": [
@@ -11237,7 +11238,7 @@
           "angle": 90,
           "accel": -0.03,
           "curve": 0,
-          "life": 115,
+          "life": 84,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -11246,6 +11247,50 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 120,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 60,
+            "y": 111
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 4,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast16"
+        },
+        {
+          "at": 124,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 52,
+            "y": 103
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 10,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast32"
         },
         {
           "at": 91,
@@ -11259,7 +11304,7 @@
           "angle": 90,
           "accel": -0.03,
           "curve": 0,
-          "life": 115,
+          "life": 84,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -11268,6 +11313,50 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 175,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 188,
+            "y": 111
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 4,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast16"
+        },
+        {
+          "at": 179,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 180,
+            "y": 103
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 10,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast32"
         },
         {
           "at": 146,
@@ -11281,7 +11370,7 @@
           "angle": 0,
           "accel": -0.03,
           "curve": 0,
-          "life": 115,
+          "life": 84,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -11290,6 +11379,50 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 230,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 109,
+            "y": 116
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 4,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast16"
+        },
+        {
+          "at": 234,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 101,
+            "y": 108
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 10,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast32"
         },
         {
           "at": 201,
@@ -11303,7 +11436,7 @@
           "angle": 180,
           "accel": -0.03,
           "curve": 0,
-          "life": 115,
+          "life": 84,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -11312,6 +11445,50 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 285,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 147,
+            "y": 116
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 4,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast16"
+        },
+        {
+          "at": 289,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 139,
+            "y": 108
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 10,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast32"
         },
         {
           "at": 256,
@@ -11325,7 +11502,7 @@
           "angle": 90,
           "accel": -0.03,
           "curve": 0,
-          "life": 115,
+          "life": 84,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -11334,6 +11511,50 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 340,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 124,
+            "y": 111
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 4,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast16"
+        },
+        {
+          "at": 344,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 116,
+            "y": 103
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 10,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast32"
         },
         {
           "at": 311,
@@ -11347,7 +11568,7 @@
           "angle": 270,
           "accel": -0.03,
           "curve": 0,
-          "life": 115,
+          "life": 84,
           "size": 8,
           "delay": 0,
           "jitter_angle": 0,
@@ -11356,6 +11577,50 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_grenade"
+        },
+        {
+          "at": 395,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 124,
+            "y": 111
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 4,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast16"
+        },
+        {
+          "at": 399,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 116,
+            "y": 103
+          },
+          "speed": 0.0,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 10,
+          "size": 32,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_blast32"
         }
       ],
       "fx": [
@@ -11371,9 +11636,49 @@
           "dur": 4
         },
         {
+          "at": 98,
+          "kind": "ring",
+          "dur": 22,
+          "x": 68,
+          "y": 119,
+          "w": 34,
+          "h": 14
+        },
+        {
+          "at": 120,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 120,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        },
+        {
           "at": 77,
           "kind": "flash",
           "dur": 4
+        },
+        {
+          "at": 153,
+          "kind": "ring",
+          "dur": 22,
+          "x": 196,
+          "y": 119,
+          "w": 34,
+          "h": 14
+        },
+        {
+          "at": 175,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 175,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
         },
         {
           "at": 132,
@@ -11381,9 +11686,49 @@
           "dur": 4
         },
         {
+          "at": 208,
+          "kind": "ring",
+          "dur": 22,
+          "x": 117,
+          "y": 124,
+          "w": 34,
+          "h": 14
+        },
+        {
+          "at": 230,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 230,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        },
+        {
           "at": 187,
           "kind": "flash",
           "dur": 4
+        },
+        {
+          "at": 263,
+          "kind": "ring",
+          "dur": 22,
+          "x": 155,
+          "y": 124,
+          "w": 34,
+          "h": 14
+        },
+        {
+          "at": 285,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 285,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
         },
         {
           "at": 242,
@@ -11391,9 +11736,49 @@
           "dur": 4
         },
         {
+          "at": 318,
+          "kind": "ring",
+          "dur": 22,
+          "x": 132,
+          "y": 119,
+          "w": 34,
+          "h": 14
+        },
+        {
+          "at": 340,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 340,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
+        },
+        {
           "at": 297,
           "kind": "flash",
           "dur": 4
+        },
+        {
+          "at": 373,
+          "kind": "ring",
+          "dur": 22,
+          "x": 132,
+          "y": 119,
+          "w": 34,
+          "h": 14
+        },
+        {
+          "at": 395,
+          "kind": "flash",
+          "dur": 4
+        },
+        {
+          "at": 395,
+          "kind": "shake",
+          "dur": 8,
+          "power": 2
         }
       ]
     },

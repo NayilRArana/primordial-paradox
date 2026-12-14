@@ -128,28 +128,61 @@ def fx(at, kind, dur, **kw):
 
 
 TOP = 62
+GRENADE_LIFE = 84   # 60 steps to stop (1.8 speed, accel -0.03), then a 24 step fuse; the blast spawns the step after
+
+
+def column_for(frame, at, dur):
+    """A column warning derived from a hazard frame: it covers the frame's own x span with 3 px either side, never a number typed
+    apart from the bullets (Phase O item 2). Only meaningful for a straight vertical burst."""
+    return fx(at, "column", dur, x=frame["origin"]["x"] - 3, y=70, w=frame["size"] + 6, h=100)
+
+
+def rest_point(frame):
+    """Where a lobbed hazard stops: the engine's own movement (speed + accel first, then lengthdir, GameMaker direction = 360 - data angle),
+    for frame['life'] steps. Top left of the hazard box."""
+    import math
+    x, y = float(frame["origin"]["x"]), float(frame["origin"]["y"])
+    sp = frame["speed"]
+    d = math.radians((360 - frame["angle"] % 360) % 360)
+    for _ in range(frame["life"]):
+        sp = max(0.0, sp + frame["accel"])
+        x += sp * math.cos(d)
+        y -= sp * math.sin(d)
+    return x, y
+
+
 
 
 def patterns():
     P = {}
-    # Soldier Squad: bursts from both flanks with a column warning, then lobbed grenades that stop and wait
+    # Soldier Squad: bursts down four columns, each announced by a column warning DERIVED from the burst's own frame (Phase O: the
+    # old warning sat at ox - 4 on aimed bullets, so it showed one place while the rounds went another), then lobbed grenades
+    # that stop, show a closing ring where they rest, and explode into a blast that can hurt.
     fr, ef = [], [fx(0, "name", 50, text="FIRE AT WILL")]
-    for i in range(4):
-        left = i % 2 == 0
-        ox = 52 if left else 204
+    for i, ox in enumerate((52, 204, 124, 92)):
         at = 40 + 85 * i
-        ef.append(fx(at - 18, "column", 16, x=ox - 4, y=70, w=14, h=100))
+        frame = g(at, 3, 0, ox, TOP, 2.1, 90, life=70, delay=7, sprite="spr_pp_bul_round")
+        ef.append(column_for(frame, at - 18, 16))
         ef.append(fx(at, "shake", 6, power=1))
-        fr.append(g(at, 3, 0, ox, TOP, 2.1, 90, life=70, delay=7, sprite="spr_pp_bul_round"))
-    P["army_squad_volley"] = ("fan", 40 + 85 * 4 + 70, "at_marker", fr, ef)
+        fr.append(frame)
+    P["army_squad_volley"] = ("fan", 40 + 85 * 4 + 70, "fixed", fr, ef)
     fr, ef = [], [fx(0, "name", 50, text="GRENADE OUT")]
     spots = ((64, TOP, 90), (192, TOP, 90), (60, 120, 0), (204, 120, 180), (128, TOP, 90), (128, 168, 270))
     for i in range(6):
         ox, oy, an = spots[i]
         at = 36 + 55 * i
         ef.append(fx(at - 14, "flash", 4))
-        fr.append(g(at, 1, 0, ox, oy, 1.8, an, accel=-0.03, life=115, sprite="spr_pp_bul_grenade"))
-    P["army_squad_grenades"] = ("lob", 36 + 55 * 6 + 120, "fixed", fr, ef)
+        grenade = g(at, 1, 0, ox, oy, 1.8, an, accel=-0.03, life=GRENADE_LIFE, sprite="spr_pp_bul_grenade")
+        rx, ry = rest_point(grenade)
+        boom = at + GRENADE_LIFE
+        ef.append(fx(boom - 22, "ring", 22, x=int(round(rx + 4)), y=int(round(ry + 4)), w=34, h=14))
+        fr.append(grenade)
+        # the blast: a 16 px core, then the 32 px fireball, both centred on the grenade's resting point (same data as the ring)
+        fr.append(g(boom, 1, 0, int(round(rx - 4)), int(round(ry - 4)), 0.0, 0, life=4, size=16, sprite="spr_pp_bul_blast16"))
+        fr.append(g(boom + 4, 1, 0, int(round(rx - 12)), int(round(ry - 12)), 0.0, 0, life=10, size=32, sprite="spr_pp_bul_blast32"))
+        ef.append(fx(boom, "flash", 4))
+        ef.append(fx(boom, "shake", 8, power=2))
+    P["army_squad_grenades"] = ("lob", 36 + 55 * 6 + GRENADE_LIFE + 20, "fixed", fr, ef)
     # Sniper: a red dot warning (flash and ring), then one fast aimed round; then crossing lanes with lane warnings
     fr, ef = [], [fx(0, "name", 50, text="RED DOT")]
     for i in range(4):
@@ -356,6 +389,27 @@ def big_frame(kind, bob=0, hit=False):
     return f
 
 
+def blast_sheet(n):
+    """Phase O: an n px fireball, two frames (the edge flickers). Red rim, orange body, yellow core: 3 opaque colours, so every 8x8 tile
+    keeps to the 3 colour rule (ART-BIBLE rule 0). Deterministic: the rim radius wobbles by a fixed pattern, not a random draw."""
+    import math
+    out = Image.new("RGBA", (n * 2, n), (0, 0, 0, 0))
+    px = out.load()
+    for k in range(2):
+        c = n / 2 - 0.5
+        for y in range(n):
+            for x in range(n):
+                dx, dy = x - c, y - c
+                r = math.hypot(dx, dy)
+                ang = math.atan2(dy, dx)
+                rim = n / 2 - 0.5 - (1.2 if (int(math.degrees(ang) // 30) + k) % 2 else 0.0)
+                if r > rim:
+                    continue
+                col = (248, 56, 0) if r > rim - max(2.0, n / 8) else ((252, 160, 68) if r > n / 5 else (248, 184, 0))
+                px[x + k * n, y] = col + (255,)
+    return out
+
+
 def bullet_sheets():
     from make_enemy_bullets import two
     import make_enemy_bullets as meb
@@ -369,6 +423,8 @@ def bullet_sheets():
                      ["...R....", "..RYR...", ".RYWYR..", "..RYR...", "...R....", "...R....", "..R.R...", "........"])
     s["crosshair"] = two(["...R....", "...R....", "..RWR...", "RRWWWRR.", "..RWR...", "...R....", "...R....", "........"],
                          ["...W....", "...W....", "..WRW...", "WWRRRWW.", "..WRW...", "...W....", "...W....", "........"])
+    s["blast16"] = blast_sheet(16)
+    s["blast32"] = blast_sheet(32)
     big = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
     for k in range(2):

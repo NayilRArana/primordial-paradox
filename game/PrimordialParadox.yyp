@@ -69,6 +69,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "battle_sprite_provenance.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "battle_sprite_provenance.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "counterpoint_targets.json",
       "CopyToMask": -1,
       "filePath": "datafiles",
@@ -1351,6 +1360,24 @@
       "CopyToMask": -1,
       "filePath": "datafiles/art",
       "name": "spr_pp_bul_blade_spin.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "spr_pp_bul_blast16.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "spr_pp_bul_blast16.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "spr_pp_bul_blast32.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "spr_pp_bul_blast32.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },

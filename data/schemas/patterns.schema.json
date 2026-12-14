@@ -124,7 +124,7 @@
         },
         "speed": {
           "type": "number",
-          "minimum": 0.25,
+          "minimum": 0,
           "maximum": 4.0,
           "description": "Pixels per step."
         },
@@ -147,7 +147,7 @@
         },
         "life": {
           "type": "integer",
-          "minimum": 30,
+          "minimum": 4,
           "maximum": 900
         },
         "size": {
