@@ -1,64 +1,36 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Demo script, 90 seconds</title>
 <style>
-html,body{margin:0;height:100%;background:#18181b;overflow:hidden}
-#page{position:fixed;inset:0;padding:14px 18px 30px 0;box-sizing:border-box;color:#fafaf9;
- font-family:Faustina,"EB Garamond",Georgia,serif;font-size:clamp(12px,2.2vw,40px)}
-#box{float:left;box-sizing:border-box;margin:-14px 22px 12px 0;border:3px dashed #b19053;position:relative}
-#box span{position:absolute;left:10px;bottom:8px;font-size:16px;color:#b19053;font-family:Georgia,serif;line-height:1.3}
-#box span.warn{color:#e5484d}
-.slide{display:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#18181b;color:#fafaf9;
+ font-family:Faustina,"EB Garamond",Georgia,serif}
+.slide{display:none;position:absolute;inset:0;padding:50px 90px;box-sizing:border-box}
 .slide.on{display:block}
-.t{font-size:2.3em;color:#d2b545;font-weight:bold;line-height:1.05}
-.k{font-size:1.05em;color:#b19053;margin-left:.5em}
-.len{font-size:.72em;color:#b19053;margin-left:.5em;white-space:nowrap}
-.scr{display:flow-root;margin-top:.35em;padding:.3em .5em;font-size:.78em;line-height:1.25;color:#fafaf9;background:#27272a;border-left:.25em solid #b19053}
+.t{font-size:120px;color:#d2b545;font-weight:bold}
+.k{font-size:56px;color:#b19053;margin-left:30px}
+.len{font-size:40px;color:#b19053;margin-left:30px}
+.scr{margin-top:16px;padding:16px 26px;font-size:42px;line-height:1.25;color:#fafaf9;background:#27272a;border-left:12px solid #b19053}
 .scr b{color:#d2b545}
-.say{margin-top:.5em;font-size:1.12em;line-height:1.32;color:#fafaf9}
-.setup ul{margin:.3em 0 0;padding-left:1.2em}
-.setup li{font-size:.86em;line-height:1.3;margin-bottom:.25em}
-.nav{position:fixed;right:18px;bottom:8px;font-size:15px;color:#b19053;font-family:Georgia,serif;background:#18181b}
-</style></head><body><div id="page">
-<div id="box"><span id="boxinfo"></span></div>
+.say{margin-top:30px;font-size:62px;line-height:1.32;color:#fafaf9;max-width:1700px}
+.setup li{font-size:46px;line-height:1.35;margin-bottom:14px}
+.nav{position:absolute;right:60px;bottom:26px;font-size:34px;color:#b19053}
+</style></head><body><div id="stage">
 <div class="slide setup"><div class="t">Before you record</div><ul><li>Open the game on the laptop. Do not start a new copy while one is running.</li><li>Title screen: choose CONTINUE. It loads the newest save (Phase Q rule, by saved_at).</li><li>From that save, walk to Southampton Town Quay and to Captain Morgan (encounter morgan_gate).</li><li>No save on the laptop? NEW GAME. Whether it starts at Town Quay is unproven; ask before recording.</li><li>No live typed line. The laptop has no model bridge.</li></ul></div>
 <div class="slide"><span class="t">0:00</span><span class="k">Hook</span><span class="len">about 10 s, 25 words</span><div class="scr"><b>ON THE LAPTOP:</b> Title screen of the game.</div><div class="say" data-say="1">This is Primordial Paradox, an NES style role playing game. I wrote no code. I directed a team of AI agents, and we learned together.</div></div>
 <div class="slide"><span class="t">0:10</span><span class="k">The bet</span><span class="len">about 25 s, 65 words</span><div class="scr"><b>ON THE LAPTOP:</b> Choose CONTINUE. Walk the quay toward Captain Morgan while you say this.</div><div class="say" data-say="1">I wanted us to learn the way the industry did. We started where modern games started: Nintendo's Famicom, Japan, 1983. The NES, its US version, arrived in 1985. My agents are programs with one job each, like a small studio. A manager plans. Builders code. A musician arranges. Testers and reviewers check. Every task is a card with a check that proves it is done.</div></div>
 <div class="slide"><span class="t">0:35</span><span class="k">Gameplay</span><span class="len">about 14 s, 35 words</span><div class="scr"><b>ON THE LAPTOP:</b> Walk into Captain Morgan. Hit him once, then use TALK. Show the MERCY readout.</div><div class="say" data-say="1">This is Town Quay in Southampton, where I studied. Captain Morgan blocks the way. I can hit him, or talk to him. Talking raises the mercy meter. Raise it enough and I can spare him.</div></div>
 <div class="slide"><span class="t">0:49</span><span class="k">Diagram</span><span class="len">about 27 s, 70 words</span><div class="scr"><b>ON THE LAPTOP:</b> Switch to the diagram page (diagram.html). It plays by itself in about 15 seconds; stay on it.</div><div class="say" data-say="1">Claude agents wrote most of the code. DeepSeek worker bots, cheap models, finished about 500 task cards. Gates, small programs, pass or fail their work. Each 8 by 8 tile gets three colours; a fourth fails. Our sound adds VRC6, an extra Konami chip for the Famicom. My music agents studied Bach's chorales, his hymns: tense chords resolve to restful ones. Counterpoint: separate tunes that fit together. Programs check both.</div></div>
 <div class="slide"><span class="t">1:16</span><span class="k">Close</span><span class="len">about 15 s, 38 words</span><div class="scr"><b>ON THE LAPTOP:</b> Stay on the diagram, or cut back to the title screen.</div><div class="say" data-say="1">I play the builds and find what the checks miss. A vision check passed sprites that looked like mud. Misses turn into new gates. Meta's muse-image-1.0 drafted concept art. The music is still in progress. Thanks for watching.</div></div>
-</div>
 <div class="nav" id="nav"></div>
+</div>
 <script>
-var S=document.querySelectorAll('.slide'),i=0,step=0;
-var GW=768,GH=720,TITLE=31,MAXFRAC=0.45,STEP=32;
-try{step=parseInt(localStorage.getItem('ppGameBoxStep')||'0',10)||0}catch(e){}
-function box(){
- var dpr=window.devicePixelRatio||1,w=GW/dpr+STEP*step,ratio=GH/GW,warn='';
- if(w<120){w=120}
- var maxw=innerWidth*MAXFRAC;
- if(w>maxw){w=maxw;warn=' CLAMPED to 45% of the width: the game window is bigger than this box. Make it smaller or move text.'}
- var h=Math.round(w*ratio+TITLE);w=Math.round(w);
- var b=document.getElementById('box');b.style.width=w+'px';b.style.height=h+'px';
- var info=document.getElementById('boxinfo');
- info.textContent='game window '+w+' x '+h+' CSS px (scale '+dpr+', step '+step+'; + bigger, - smaller, 0 reset)'+warn;
- info.className=warn?'warn':'';
-}
-function fit(){
- var p=document.getElementById('page'),f=Math.min(40,Math.max(12,innerWidth*0.022));
- p.style.fontSize=f+'px';
- while(f>9&&(p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1)){f-=0.5;p.style.fontSize=f+'px';}
-}
-function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.className=s.className.replace(/ ?on/g,'')+(j==i?' on':'')});
- document.getElementById('nav').textContent=(i+1)+' / '+S.length+'   arrows or click';box();fit();}
-document.addEventListener('keydown',function(e){var k=e.key;
- if(k=='ArrowRight'||k==' '||k=='PageDown')show(i+1);
- if(k=='ArrowLeft'||k=='PageUp')show(i-1);
- if(k=='+'||k=='='||e.code=='NumpadAdd'){step++;}
- else if(k=='-'||k=='_'||e.code=='NumpadSubtract'){step--;}
- else if(k=='0'||e.code=='Numpad0'){step=0;}
- else return;
- try{localStorage.setItem('ppGameBoxStep',String(step))}catch(e){}
- box();fit();});
+var S=document.querySelectorAll('.slide'),i=0;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.className='slide'+(j==i?' on':'')});
+ document.getElementById('nav').textContent=(i+1)+' / '+S.length+'   arrows or click';}
+document.addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown')show(i+1);
+ if(e.key=='ArrowLeft'||e.key=='PageUp')show(i-1);});
 document.addEventListener('click',function(e){show(e.clientX<innerWidth/4?i-1:i+1)});
-addEventListener('resize',function(){box();fit()});show(0);
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
+ st.style.transform='scale('+s+')';st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',fit);fit();show(0);
 </script></body></html>
