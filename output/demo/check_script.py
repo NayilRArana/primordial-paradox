@@ -1,4 +1,4 @@
-"""check_script.py: word count, banned words, dashes and network refs for the 63 s demo.
+"""check_script.py: word count, banned words, dashes and network refs for the 90 s demo.
 
     python output/demo/check_script.py
 Exit 0 only when every check passes.
@@ -15,7 +15,7 @@ BANNED = ["passionate", "leverage", "journey", "unlock", "seamless", "innovative
 PATTERNS = [(r"\bit(?:'s| is| was) not\b[^.]*\bit(?:'s| is| was)\b", "it is not X, it is Y"),
             (r"\bnot (?:just|only)\b", "not just X"),
             ("[\u2013\u2014]", "em or en dash")]
-LO, HI = 130, 150  # target about 140 words for 63 s
+LO, HI = 195, 235  # about 200 to 230 spoken words for 90 s
 
 
 def read(name):

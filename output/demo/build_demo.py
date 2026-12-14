@@ -62,57 +62,63 @@ SPR = {
 }
 
 DIAGRAM = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Why it works</title>
+<html lang="en"><head><meta charset="utf-8"><title>How the studio works</title>
 <style>
 html,body{margin:0;height:100%%;background:#000;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:%(INK)s;
  color:%(PAPER)s;font-family:Faustina,"EB Garamond",Georgia,serif}
-h1{position:absolute;left:0;top:34px;width:1920px;text-align:center;margin:0;font-size:92px;color:%(GOLD2)s;letter-spacing:2px}
-.sub{position:absolute;left:0;top:140px;width:1920px;text-align:center;font-size:40px;color:%(GOLD1)s}
-.box{position:absolute;top:240px;width:310px;height:310px;box-sizing:border-box;background:%(PANEL)s;
+h1{position:absolute;left:0;top:30px;width:1920px;text-align:center;margin:0;font-size:88px;color:%(GOLD2)s;letter-spacing:2px}
+.sub{position:absolute;left:0;top:134px;width:1920px;text-align:center;font-size:40px;color:%(GOLD1)s}
+.box{position:absolute;top:220px;width:310px;height:310px;box-sizing:border-box;background:%(PANEL)s;
  border:8px solid %(GOLD1)s;box-shadow:10px 10px 0 #000;text-align:center;opacity:0;animation:pop .5s steps(5) forwards}
-.box b{display:block;margin-top:22px;font-size:46px;color:%(GOLD2)s;line-height:1.05}
-.box span{display:block;margin:16px 10px 0;font-size:40px;line-height:1.12}
+.box b{display:block;margin-top:20px;font-size:44px;color:%(GOLD2)s;line-height:1.05}
+.box span{display:block;margin:14px 12px 0;font-size:37px;line-height:1.12}
 .box img{image-rendering:pixelated;position:absolute;bottom:14px}
-.arrow{position:absolute;top:350px;width:70px;font-size:70px;color:%(GOLD2)s;text-align:center;opacity:0;animation:pop .3s steps(3) forwards}
-.limit{position:absolute;left:100px;top:640px;width:1720px;height:380px;box-sizing:border-box;background:%(PANEL)s;
- border:8px solid %(GOLD2)s;box-shadow:10px 10px 0 #000;opacity:0;animation:pop .5s steps(5) forwards;animation-delay:9s}
-.limit h2{margin:20px 0 0 40px;font-size:60px;color:%(GOLD2)s}
-.limit p{margin:14px 40px 0 40px;font-size:46px;line-height:1.2;width:960px}
-.tile{position:absolute;right:60px;top:30px;width:240px;height:240px;border:6px solid %(PAPER)s;background:#3f3f46}
-.sw{position:absolute;top:290px;width:56px;height:56px;border:4px solid %(PAPER)s}
-.cap{position:absolute;right:300px;top:300px;width:340px;text-align:right;font-size:30px;color:%(GOLD1)s}
-.spr{position:absolute;top:130px;width:128px;height:160px;image-rendering:pixelated}
-.stamp{position:absolute;left:1100px;top:548px;font-size:56px;color:%(FAIL)s;border:8px solid %(FAIL)s;padding:6px 18px;
- background:%(INK)s;opacity:0;animation:stampin .3s steps(3) forwards;animation-delay:13.5s;z-index:5}
+.arrow{position:absolute;top:330px;width:70px;font-size:70px;color:%(GOLD2)s;text-align:center;opacity:0;animation:pop .3s steps(3) forwards}
+.loop{position:absolute;left:0;top:556px;width:1920px;text-align:center;font-size:42px;color:%(GOLD2)s;opacity:0;
+ animation:pop .5s steps(5) forwards;animation-delay:7.5s}
+.panel{position:absolute;top:640px;height:390px;box-sizing:border-box;background:%(PANEL)s;
+ border:8px solid %(GOLD2)s;box-shadow:10px 10px 0 #000;opacity:0;animation:pop .5s steps(5) forwards}
+.panel h2{margin:18px 0 0 36px;font-size:54px;color:%(GOLD2)s}
+.panel p{margin:12px 36px 0 36px;font-size:40px;line-height:1.2}
+.tile{position:absolute;right:50px;top:36px;width:220px;height:220px;border:6px solid %(PAPER)s;background:#3f3f46}
+.sw{position:absolute;top:276px;width:52px;height:52px;border:4px solid %(PAPER)s}
+.cap{position:absolute;right:40px;top:340px;width:300px;text-align:right;font-size:28px;color:%(GOLD1)s}
+.ch{display:inline-block;margin:16px 10px 0 0;padding:4px 14px;border:4px solid %(GOLD1)s;font-size:32px;color:%(PAPER)s}
+.stamp{position:absolute;left:80px;top:930px;font-size:50px;color:%(FAIL)s;border:8px solid %(FAIL)s;padding:4px 18px;
+ background:%(INK)s;opacity:0;animation:stampin .3s steps(3) forwards;animation-delay:14s;z-index:5}
 @keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes stampin{from{opacity:0;transform:rotate(-4deg) scale(2)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
 </style></head><body><div id="stage">
-<h1>Why it works</h1>
-<div class="sub">Small rules leave agents fewer ways to go wrong</div>
+<h1>How the studio works</h1>
+<div class="sub">AI agents with one job each, and NES rules a program can check</div>
 
-<div class="box" style="left:35px;animation-delay:.5s"><b>NAYIL</b><span>sets the goal and plays it</span></div>
+<div class="box" style="left:35px;animation-delay:.5s"><b>NAYIL</b><span>sets the goal and playtests the builds</span></div>
 <div class="arrow" style="left:345px;animation-delay:1.5s">&#9654;</div>
-<div class="box" style="left:420px;animation-delay:2s"><b>MANAGER AGENT</b><span>splits work into small tasks</span></div>
+<div class="box" style="left:420px;animation-delay:2s"><b>MANAGER</b><span>turns work into task cards, each with a check</span></div>
 <div class="arrow" style="left:730px;animation-delay:3s">&#9654;</div>
-<div class="box" style="left:805px;animation-delay:3.5s"><b>WORKERS</b><span>Claude agents code; Meta drafts art</span></div>
+<div class="box" style="left:805px;animation-delay:3.5s"><b>WORKERS</b><span>Claude agents code; DeepSeek bots take cards; Meta drafts art</span></div>
 <div class="arrow" style="left:1115px;animation-delay:4.5s">&#9654;</div>
-<div class="box" style="left:1190px;animation-delay:5s"><b>GATES</b><span>checks that fail the build</span></div>
+<div class="box" style="left:1190px;animation-delay:5s"><b>GATES</b><span>small programs that pass or fail the work</span></div>
 <div class="arrow" style="left:1500px;animation-delay:6s">&#9654;</div>
 <div class="box" style="left:1575px;animation-delay:6.5s"><b>GAME</b>
  <img src="%(percy)s" style="left:36px;width:96px;height:128px"><img src="%(zander)s" style="left:168px;width:96px;height:128px">
 </div>
+<div class="loop">Fail: the card goes back. A bug I find in a playtest becomes a new gate.</div>
 
-<div class="limit"><h2>The NES rule: 8 by 8 tiles, 3 colours</h2>
- <p>Each 8 by 8 tile may use 3 colours plus clear. An agent that adds a fourth colour fails the check.</p>
- <img class="spr" src="%(mollie)s" style="left:1000px"><img class="spr" src="%(constable)s" style="left:1150px">
+<div class="panel" style="left:40px;width:1060px;animation-delay:9s"><h2>Picture: 3 colours per tile</h2>
+ <p style="width:680px">The NES draws in 8 by 8 pixel tiles. Each tile may use 3 colours plus clear. A fourth colour fails the check.</p>
  <div class="tile"><img src="%(tile)s" style="width:100%%;height:100%%;image-rendering:pixelated"></div>
- <div class="sw" style="right:236px;background:%(c0)s"></div>
- <div class="sw" style="right:176px;background:%(c1)s"></div>
- <div class="sw" style="right:116px;background:%(c2)s"></div>
- <div class="cap" style="right:310px;top:296px;width:380px">a real tile from Percy</div>
+ <div class="sw" style="right:214px;background:%(c0)s"></div>
+ <div class="sw" style="right:144px;background:%(c1)s"></div>
+ <div class="sw" style="right:74px;background:%(c2)s"></div>
+ <div class="cap">a real tile from Percy</div>
 </div>
-<div class="stamp">4 COLOURS: BUILD FAILS</div>
+<div class="panel" style="left:1140px;width:740px;animation-delay:11.5s"><h2>Sound: 5 channels</h2>
+ <p>The sound chip plays a few notes at once. A battle tune that is too plain fails the complexity check.</p>
+ <p style="margin-top:0"><span class="ch">PULSE</span><span class="ch">PULSE</span><span class="ch">TRIANGLE</span><span class="ch">NOISE</span><span class="ch">SAMPLE</span></p>
+</div>
+<div class="stamp">4 COLOURS: CHECK FAILS</div>
 </div>
 <script>
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
@@ -123,18 +129,30 @@ document.addEventListener('click',function(){location.reload()});
 """
 
 # Spoken words per slide. Keep plain, short, no dashes. check_script.py reads these from the HTML.
+# Story order follows the sources: the bet (notebook p10, hypothesis 1), the studio of agents with
+# cards and checks (SLIDES.md 7a), the game, the gates and NES limits (FORM-ANSWERS.md), the misses
+# that became gates (PROPOSAL.md, SLIDES.md 7b). Every claim is traced in FACTS.md section 7.
 SLIDES = [
-    ("0:00", "Hook", "Title screen of the game.",
-     "AI agents wrote most of this game. I direct them. Let me show you how it works."),
-    ("0:08", "Gameplay", "Town Quay. Walk to Captain Morgan, start the fight. Hit him once, then use TALK. Show the MERCY readout.",
-     "This is Town Quay, in Southampton. Captain Morgan is a pirate captain. I can hit him, or I can talk to him. "
-     "Talking raises the mercy meter. Enough mercy lets me spare him. I can also fight him to the end. The look comes from the NES, "
-     "Nintendo's 8 bit console, so every picture has strict limits."),
-    ("0:35", "Diagram", "Switch to the diagram page (diagram.html). It plays by itself for about 18 seconds.",
-     "The Famicom, the Japanese version, came out in 1983. The NES reached the US in 1985. Each tile gets three colours. A computer can check that rule. "
-     "An agent that adds a fourth colour fails the check. Fewer choices mean fewer mistakes."),
-    ("0:53", "Close", "Stay on the diagram, or cut back to the title screen.",
-     "A Meta image model, muse-image-1.0, drafted concept art. Claude agents wrote the code. The music is still in progress. Thanks for watching."),
+    ("0:00", "Hook", 10, "Title screen of the game.",
+     "This is Primordial Paradox, an NES style role playing game. I wrote no code. "
+     "I directed a team of AI agents, and we learned together."),
+    ("0:10", "The bet", 26, "Choose CONTINUE. Walk the quay toward Captain Morgan while you say this.",
+     "I wanted us to learn the way the industry did. We started where modern games started: "
+     "Nintendo's Famicom, Japan, 1983. The NES, its US version, arrived in 1985. "
+     "My agents are programs with one job each, like a small studio. A manager plans. Builders code. "
+     "A musician arranges. Testers and reviewers check. Every task is a card with a check that proves it is done."),
+    ("0:36", "Gameplay", 15, "Walk into Captain Morgan. Hit him once, then use TALK. Show the MERCY readout.",
+     "This is Town Quay in Southampton, where I studied. In a storm, Captain Morgan blocks the way. "
+     "I can hit him, or talk to him. Talking raises the mercy meter. Raise it enough and I can spare him."),
+    ("0:51", "Diagram", 24, "Switch to the diagram page (diagram.html). It plays by itself in about 15 seconds; stay on it.",
+     "Claude agents wrote most of the code. DeepSeek worker bots, cheap models, finished about 500 task cards. "
+     "A gate is a small program that passes or fails their work. Each 8 by 8 tile gets three colours. "
+     "The sound chip has five channels, so only a few notes play at once. A fourth colour fails. "
+     "A battle tune that is too plain fails."),
+    ("1:15", "Close", 15, "Stay on the diagram, or cut back to the title screen.",
+     "I play the builds and find what the checks miss. A vision check passed sprites that looked like mud. "
+     "Each miss became a new gate. Meta's muse-image-1.0 drafted concept art. "
+     "The music is still in progress. Thanks for watching."),
 ]
 
 SETUP = [
@@ -146,20 +164,21 @@ SETUP = [
 ]
 
 SCRIPT = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Demo script, 63 seconds</title>
+<html lang="en"><head><meta charset="utf-8"><title>Demo script, 90 seconds</title>
 <style>
 html,body{margin:0;height:100%%;background:#000;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:%(INK)s;color:%(PAPER)s;
  font-family:Faustina,"EB Garamond",Georgia,serif}
-.slide{display:none;position:absolute;inset:0;padding:60px 90px;box-sizing:border-box}
+.slide{display:none;position:absolute;inset:0;padding:50px 90px;box-sizing:border-box}
 .slide.on{display:block}
-.t{font-size:130px;color:%(GOLD2)s;font-weight:bold}
-.k{font-size:52px;color:%(GOLD1)s;margin-left:30px}
-.scr{margin-top:20px;font-size:44px;color:%(GOLD1)s}
-.scr b{color:%(PAPER)s}
-.say{margin-top:34px;font-size:64px;line-height:1.25;color:%(PAPER)s}
+.t{font-size:120px;color:%(GOLD2)s;font-weight:bold}
+.k{font-size:56px;color:%(GOLD1)s;margin-left:30px}
+.len{font-size:40px;color:%(GOLD1)s;margin-left:30px}
+.scr{margin-top:16px;padding:16px 26px;font-size:42px;line-height:1.25;color:%(PAPER)s;background:%(PANEL)s;border-left:12px solid %(GOLD1)s}
+.scr b{color:%(GOLD2)s}
+.say{margin-top:30px;font-size:62px;line-height:1.32;color:%(PAPER)s;max-width:1700px}
 .setup li{font-size:46px;line-height:1.35;margin-bottom:14px}
-.nav{position:absolute;right:60px;bottom:30px;font-size:34px;color:%(GOLD1)s}
+.nav{position:absolute;right:60px;bottom:26px;font-size:34px;color:%(GOLD1)s}
 </style></head><body><div id="stage">
 %(slides)s
 <div class="nav" id="nav"></div>
@@ -181,10 +200,11 @@ addEventListener('resize',fit);fit();show(0);
 def slides_html():
     out = ['<div class="slide setup"><div class="t">Before you record</div><ul>%s</ul></div>'
            % "".join("<li>%s</li>" % s for s in SETUP)]
-    for ts, name, screen, say in SLIDES:
+    for ts, name, secs, screen, say in SLIDES:
         out.append('<div class="slide"><span class="t">%s</span><span class="k">%s</span>'
+                   '<span class="len">about %d s, %d words</span>'
                    '<div class="scr"><b>ON THE LAPTOP:</b> %s</div><div class="say" data-say="1">%s</div></div>'
-                   % (ts, name, screen, say))
+                   % (ts, name, secs, len(say.split()), screen, say))
     return "\n".join(out)
 
 
@@ -194,7 +214,7 @@ def main():
     with open(os.path.join(HERE, "diagram.html"), "w", encoding="utf-8") as f:
         f.write(DIAGRAM % pal)
     with open(os.path.join(HERE, "script_slides.html"), "w", encoding="utf-8") as f:
-        f.write(SCRIPT % dict(INK=INK, PAPER=PAPER, GOLD1=GOLD1, GOLD2=GOLD2, slides=slides_html()))
+        f.write(SCRIPT % dict(INK=INK, PANEL=PANEL, PAPER=PAPER, GOLD1=GOLD1, GOLD2=GOLD2, slides=slides_html()))
     print("tile colours:", tile_hex)
 
 
