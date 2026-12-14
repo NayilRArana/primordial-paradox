@@ -78,8 +78,8 @@ def test_data_rows_exist_and_map_heat_to_type():
 def test_heat_from_kills_clamped_and_decays():
     th, dec = HEAT["star_kills"], HEAT["decay_steps"]
     assert len(th) == 5 and th == sorted(th)
-    assert [heat_of(k, 0, th, dec) for k in (0, 1, 2, 4, 7, 10, 99)] == [0, 1, 2, 3, 4, 5, 5]
-    assert heat_of(10, dec, th, dec) == 4 and heat_of(10, 5 * dec, th, dec) == 0 and heat_of(10, 99 * dec, th, dec) == 0
+    assert [heat_of(k, 0, th, dec) for k in (0, 1, 2, 3, 4, 6, 99)] == [0, 1, 2, 3, 4, 5, 5]
+    assert heat_of(6, dec, th, dec) == 4 and heat_of(6, 5 * dec, th, dec) == 0 and heat_of(6, 99 * dec, th, dec) == 0
     for k in range(0, 20):
         assert all(heat_of(k, c, th, dec) >= heat_of(k, c + dec, th, dec) for c in (0, dec, 2 * dec))
         assert heat_of(k + 1, 0, th, dec) >= heat_of(k, 0, th, dec)

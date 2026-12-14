@@ -427,8 +427,8 @@ def test_only_civilian_kills_raise_wanted():
 
 def test_star_thresholds_from_data():
     th = HEAT["star_kills"]
-    assert th == [1, 2, 4, 7, 10]
-    assert [heat_of(k, 0) for k in (0, 1, 2, 3, 4, 6, 7, 9, 10, 99)] == [0, 1, 2, 2, 3, 3, 4, 4, 5, 5]
+    assert th == [1, 2, 3, 4, 6]       # Phase M 2026-12-13: the quay holds 8 pedestrian markers plus Mollie, so the old 7 and 10 were out of reach
+    assert [heat_of(k, 0) for k in (0, 1, 2, 3, 4, 5, 6, 9, 10, 99)] == [0, 1, 2, 3, 4, 4, 5, 5, 5, 5]
     for k in range(0, 30):
         assert heat_of(k + 1, 0) >= heat_of(k, 0)
 

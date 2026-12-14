@@ -5024,6 +5024,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_torch"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_torch"
         }
       ],
       "fx": [
@@ -6596,6 +6618,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_mop"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_mop"
         }
       ]
     },
@@ -6934,6 +6978,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_gull"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_gull"
         }
       ]
     },
@@ -7083,7 +7149,7 @@
       "id": "sig_rope_knot",
       "name": "Knot Tightens",
       "shape": "spiral",
-      "length": 385,
+      "length": 390,
       "aim": "fixed",
       "max_concurrent": 4,
       "frames": [
@@ -7212,6 +7278,28 @@
           "life": 120,
           "size": 8,
           "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_knot"
+        },
+        {
+          "at": 300,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
           "jitter_angle": 0,
           "wobble": {
             "amp": 0,
@@ -8114,6 +8202,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_rum"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_rum"
         }
       ]
     },
@@ -8206,6 +8316,28 @@
           "life": 130,
           "size": 8,
           "delay": 12,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_level"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
           "jitter_angle": 0,
           "wobble": {
             "amp": 0,
@@ -8490,6 +8622,28 @@
           "life": 95,
           "size": 8,
           "delay": 9,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_scarf"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
           "jitter_angle": 0,
           "wobble": {
             "amp": 0,
@@ -9072,6 +9226,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_confetti"
+        },
+        {
+          "at": 200,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_confetti"
         }
       ]
     },
@@ -9184,6 +9360,28 @@
           "accel": 0.0,
           "curve": -2.2,
           "life": 110,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_thermos"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
           "size": 16,
           "delay": 0,
           "jitter_angle": 0,
@@ -9900,6 +10098,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_hook"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_hook"
         }
       ]
     },
@@ -9907,7 +10127,7 @@
       "id": "sig_mollie_dunn",
       "name": "Brolly Brigade",
       "shape": "spiral",
-      "length": 385,
+      "length": 390,
       "aim": "fixed",
       "max_concurrent": 4,
       "frames": [
@@ -10036,6 +10256,28 @@
           "life": 120,
           "size": 8,
           "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_umbrella"
+        },
+        {
+          "at": 300,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
           "jitter_angle": 0,
           "wobble": {
             "amp": 0,
@@ -11412,6 +11654,28 @@
             "period": 60
           },
           "sprite": "spr_pp_bul_crosshair"
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_crosshair"
         }
       ],
       "fx": [
@@ -12070,6 +12334,28 @@
           "life": 80,
           "size": 8,
           "delay": 10,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_flare"
+        },
+        {
+          "at": 366,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 128,
+            "y": 62
+          },
+          "speed": 1.5,
+          "angle": 90,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 70,
+          "size": 8,
+          "delay": 0,
           "jitter_angle": 0,
           "wobble": {
             "amp": 0,

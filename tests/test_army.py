@@ -36,7 +36,7 @@ def test_army_triggers_at_heat_4_and_5_only():
     assert slot_type(4, 0, 3) == "police_army_squad" and slot_type(4, 1, 3) == "police_army_car"
     assert [slot_type(5, i, 4) for i in range(3)] == ["police_army_tank", "police_army_squad", "police_army_sniper"]
     assert len(HEAT["army"]["slots"]["5"]) < HEAT["count_by_heat"][5]          # the inspector keeps the last slot
-    assert HEAT["star_kills"][3] == 7 and HEAT["star_kills"][4] == 10          # heat 4 = 7 civilian kills, heat 5 = 10
+    assert HEAT["star_kills"][3] == 4 and HEAT["star_kills"][4] == 6          # Phase M: heat 4 = 4 civilian kills, heat 5 = 6 (the quay has 8 pedestrian markers plus Mollie)
 
 
 def test_every_unit_is_fully_wired():
@@ -94,5 +94,5 @@ def test_overworld_and_battle_art():
 def test_phase_l_sheets_obey_the_three_colours_per_tile_rule():
     import subprocess
     for rel in ["enemies/police_army_%s_big.png" % n for n in ("squad", "sniper", "car", "tank")] + ["chars/police_ow_v1.png", "enemies/mollie_dunn_big.png"]:
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / "nes_check.py"), str(ROOT / "game" / "sprites_src" / rel), "--type", "sprite"], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "nes_check.py"), str(ROOT / "game" / "sprites_src" / rel), "--type", "sprite"], capture_output=True, text=True, stdin=subprocess.DEVNULL)
         assert r.returncode == 0, rel + r.stdout[-300:]

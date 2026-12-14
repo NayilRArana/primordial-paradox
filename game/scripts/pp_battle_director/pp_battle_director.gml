@@ -72,6 +72,7 @@ function pp_party_heal_all(_ledger) {
         var _st = pp_party_state_ensure(_ledger, _id);
         _st.hp = _rows[i].max_hp;
         _st.will = _rows[i].will_max;
+        _st.effects = [];
         if (_id == pp_party_lead_id()) _ledger.hp = _rows[i].max_hp;
     }
 }
@@ -89,8 +90,37 @@ function pp_battle_member_make(_id, _c, _ledger, _hp) {
         powers: pp_battle_saved_powers(_ledger, _c),
         items: [],
         weapon: undefined,
-        effects: []
+        effects: pp_battle_effects_from_ledger(_ledger, _id)
     };
+}
+
+/// PHASE M 2026-12-13: status effects persist between battles. A member's record in ledger.members[id].effects is a list of
+/// { id, turns_left }; a new fight starts the member with exactly those instances (not fresh, so they tick at the first
+/// round end), and the commit at the end of a fight writes the survivors back. Turns are counted in battle rounds only:
+/// each member's effects tick once per round end (pp_battle_tick_effects), the overworld never ticks them, and a save
+/// star clears them with the heal. An older save has no effects key, which reads as none.
+function pp_battle_effects_from_ledger(_ledger, _id) {
+    var _out = [];
+    var _st = pp_party_state(_ledger, _id);
+    if (!is_struct(_st) || !variable_struct_exists(_st, "effects") || !is_array(_st.effects)) return _out;
+    for (var i = 0; i < array_length(_st.effects); i++) {
+        var _e = _st.effects[i];
+        if (!is_struct(_e) || !variable_struct_exists(_e, "id") || !variable_struct_exists(_e, "turns_left")) continue;
+        var _def = pp_battle_status_def(_e.id);
+        if (is_undefined(_def) || _e.turns_left <= 0) continue;
+        array_push(_out, { id: _def.id, name: _def.name, turns_left: _e.turns_left, flash: 0, fresh: false });
+    }
+    return _out;
+}
+
+/// The saved shape of an effect list: { id, turns_left } per instance still running.
+function pp_battle_effects_to_record(_effects) {
+    var _out = [];
+    if (!is_array(_effects)) return _out;
+    for (var i = 0; i < array_length(_effects); i++) {
+        if (_effects[i].turns_left > 0) array_push(_out, { id: _effects[i].id, turns_left: _effects[i].turns_left });
+    }
+    return _out;
 }
 
 /// The fight's party: one record per joined slot in the layout's order (alternating turn order), falling back to a lone
@@ -167,6 +197,7 @@ function pp_battle_pick_target(_battle) {
 /// The fight is over without a defeat: every member's hp goes back to the ledger. A member who went down is back on
 /// their feet at 1 hp. ledger.hp keeps mirroring the lead, which is what the pause menu and old builds read.
 function pp_battle_members_commit(_battle) {
+    if (array_length(_battle.party) > 0) _battle.party[_battle.party_index].effects = _battle.actor_effects;
     for (var i = 0; i < array_length(_battle.party); i++) {
         var _m = _battle.party[i];
         var _st = pp_party_state_ensure(_battle.ledger, _m.id);
@@ -174,6 +205,7 @@ function pp_battle_members_commit(_battle) {
         _st.max_hp = _m.max_hp;
         _st.will = _m.will_max;
         _st.will_max = _m.will_max;
+        _st.effects = pp_battle_effects_to_record(_m.effects);
         if (is_struct(_m.weapon)) _st.weapon = string(_m.weapon.id);
         if (string(_m.id) == pp_party_lead_id()) _battle.ledger.hp = _st.hp;
     }

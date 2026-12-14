@@ -44,9 +44,9 @@
     "star_kills": [
       1,
       2,
+      3,
       4,
-      7,
-      10
+      6
     ],
     "decay_steps": 3600,
     "maps": [

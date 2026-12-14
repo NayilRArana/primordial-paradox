@@ -101,10 +101,10 @@ Phase K (own commit and zip):
 - Item 5 list (before to after): borrowed or flat art replaced: clipboard (flat block, fill 0.95), ball (2 colours), shield (0.88 fill), Kronos hourglass (was the tsunami), Morgan cutlass lanes (was a blade spin), and new art for rung, note, flag, ticket, tray, pint. Sheets: enemy-audit\after-bullets-police.png, -monster.png, -pedestrian.png, after-new-art-2.png, after-new-bullets.png, after-touchups.png.
 
 ## Phase M checklist (Nayil's playtest of b85ad86; text and data via the Meta coding lane first)
-- [ ] 1 Every pattern enters the player's box and threatens a hit (new simulation test), failing patterns fixed
+- [x] 1 Every pattern (tools/pattern_threat.py, tests/test_pattern_threat.py; 13 of 72 failed and got one aimed sting each via tools/fix_threat.py: police_spotlight, sig_navy_sailor, sig_gull, sig_rope_knot, sig_ped_landlord, sig_ped_foreman, sig_ped_saints_fan, sig_ped_hen_do, sig_ped_ferry, sig_ped_crane_op, sig_mollie_dunn, army_sniper_cross, army_tank_barrage; threat = a hazard within 12 px of the marker standing at the arena centre) enters the player's box and threatens a hit (new simulation test), failing patterns fixed
 - [x] 2 Mollie's battle art made (tools/ped_sprites_gen.py, candidate B; Meta vision returned 500 so I judged the sheet myself) with the same pipeline as the constable and pub landlord; side by side sheet
 - [x] 3 Mollie's overworld talk as short as a normal NPC
 - [x] 4 Enemy name (Mollie Solent, 13 columns, the plate limit) "Mollie, Solent student" style, separate SOLENT line removed
 - [x] 5 Police spare (no spare on low health for police; full meter only; tests/test_police_spare.py) needs a full mercy meter (or the intended rule is stated)
-- [ ] 6 Statuses persist between battles, count down by turns, saved and loaded
-- [ ] 7 Army tier reachable (civilian count versus heat thresholds)
+- [x] 6 Statuses (ledger.members[id].effects; counted in battle rounds only, overworld steps do not tick; a save star clears them; optional save key) persist between battles, count down by turns, saved and loaded
+- [x] 7 Army tier (the quay has 8 pedestrian markers plus Mollie; civilian kills only count; thresholds were 1,2,4,7,10, now 1,2,3,4,6, so heat 4 = 4 kills and heat 5 = 6 kills; police kills still do not add heat by the 2026-12-02 rule) reachable (civilian count versus heat thresholds)

@@ -464,7 +464,7 @@ def apply():
     for i in IDS:
         off["reactions"][i] = UNITS[i]["react"]
         off["waiting"][i] = UNITS[i]["wait"]
-        off["suggestions"][i] = UNITS[i]["sugg"]
+        off["suggestions"][i] = list(off["suggestions"]["police_riot"])      # the talk card is the riot template, so its topics and suggested lines are what reach the spare threshold
     save("talk_offline.json", off, nl, t)
     fl, nl, t = load("flags.json")
     for i in IDS:

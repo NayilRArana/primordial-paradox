@@ -1206,7 +1206,8 @@ function pp_save_snapshot_party(_ledger) {
         var _will = (is_struct(_st) && variable_struct_exists(_st, "will")) ? clamp(_st.will, 0, _c.will_max) : _c.will_max;
         var _w = pp_equip_current(_id);
         array_push(_out, { id: _id, hp: pp_party_member_hp(_ledger, _id, _c.max_hp), max_hp: _c.max_hp,
-                           will: _will, will_max: _c.will_max, weapon: is_undefined(_w) ? "" : string(_w.id) });
+                           will: _will, will_max: _c.will_max, weapon: is_undefined(_w) ? "" : string(_w.id),
+                           effects: (is_struct(_st) && variable_struct_exists(_st, "effects") && is_array(_st.effects)) ? pp_battle_effects_to_record(_st.effects) : [] });
     }
     return _out;
 }
@@ -1329,6 +1330,8 @@ function pp_save_apply() {
             var _pr = _d.party[pm];
             var _rec = { hp: _pr.hp, max_hp: _pr.max_hp, will: _pr.will, will_max: _pr.will_max };
             if (_pr.weapon != "") _rec.weapon = _pr.weapon;
+            // PHASE M: optional; an older save has no effects and starts clean.
+            _rec.effects = (variable_struct_exists(_pr, "effects") && is_array(_pr.effects)) ? _pr.effects : [];
             _ledger.members[$ _pr.id] = _rec;
             if (_pr.id == pp_party_lead_id()) _ledger.hp = _pr.hp;
         }
