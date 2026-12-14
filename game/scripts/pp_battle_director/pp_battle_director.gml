@@ -2473,9 +2473,11 @@ function pp_battle_record(_battle) {
         // MORAL 2026-11-30: a kill is remembered per encounter, and the last kill that completes the set unlocks Sky Splitter.
         _battle.unlock_line = "";
         if (_battle.result == PPResult.kill) {
-            // WANTED (2026-12-02): only a civilian (pedestrian encounter) kill raises wanted level. Percy and
-            // every story enemy kill never do, and a spare never does. The ledger bit flags are the count.
-            if (is_struct(_battle.encounter) && variable_struct_exists(_battle.encounter, "pedestrian") && _battle.encounter.pedestrian) {
+            // WANTED (2026-12-02, widened 2026-12-13 on Nayil's word, as in GTA): a civilian (pedestrian encounter) kill AND a police
+            // kill (every police encounter except the army tier) raise wanted level. Percy and every story enemy kill never do, and a
+            // spare never does. The ledger bit flags are the count.
+            if (is_struct(_battle.encounter) && ((variable_struct_exists(_battle.encounter, "pedestrian") && _battle.encounter.pedestrian)
+                || (variable_struct_exists(_battle.encounter, "police") && _battle.encounter.police && string_pos("police_army_", string(_battle.encounter.id)) != 1))) {
                 pp_ledger_add_civilian_kill(_battle.ledger);
             }
             // Only a counted encounter is flagged: a flag not in datalags.json (Percy) would make the save refuse the file.

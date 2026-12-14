@@ -9,7 +9,7 @@ Rules pinned:
 2. Mercy and wanted are two separate systems. Mercy is an in-battle meter only (talk_mercy in the director);
    wanted level (police heat) is an overworld value only, read from the civilian kill count, never from mercy.
 3. The Percy fight ending (kill or spare) puts wanted at exactly 0, whatever the mercy meter or earlier kills.
-4. Wanted rises only with civilian (pedestrian encounter) kills, per the star_kills thresholds in data. Sparing
+4. Wanted rises with civilian (pedestrian encounter) kills and, since 2026-12-13, police kills (not the army tier), per the star_kills thresholds in data. Sparing
    a civilian does not raise it. Percy and story enemy kills never raise it.
 5. Civilians are present and fightable after the Percy fight on both routes. Their presence is gated on
    percy_resolved, never on all_encounters_killed (the storm ending is unchanged).
@@ -205,7 +205,7 @@ class Model(object):
     def finish(self, enc, outcome, start_engaged=True):
         """pp_overworld_battle_finished: record, flags, Percy reset, pp_police_battle_finished."""
         row = ENCS.get(enc)
-        if outcome == "kill" and row is not None and row.get("pedestrian"):
+        if outcome == "kill" and row is not None and (row.get("pedestrian") or (row.get("police") and not enc.startswith("police_army_"))):
             self.add_civilian_kill()
         if outcome == "kill":
             for f in row.get("flags_on_kill", []):
@@ -410,9 +410,9 @@ def test_gml_wiring_percy_reset():
 
 
 # ------------------------------------------------------------------ item 4
-def test_only_civilian_kills_raise_wanted():
+def test_only_civilian_and_police_kills_raise_wanted():
     m = wanted_world(kills=0)
-    for enc in ("percy", "morgan_gate", "quay_rats", DET["id"]):
+    for enc in ("percy", "morgan_gate", "quay_rats", "police_army_tank"):
         m.finish(enc, "kill")
         assert m.civilian_kills == 0 and m.heat() == 0, enc
     m.finish(PED, "spare")
@@ -425,6 +425,28 @@ def test_only_civilian_kills_raise_wanted():
     assert m.civilian_kills == 2 and m.heat() == 2
 
 
+def test_police_kills_count_like_civilians_and_the_army_is_reachable_by_a_mix():
+    # 2026-12-13, Nayil: as in GTA, cop kills add heat. Army units do not.
+    cops = [k for k, v in ENCS.items() if v.get("police") and not k.startswith("police_army_")]
+    assert "police_constable" in cops and DET["id"] in cops
+    for n in range(1, 7):
+        a, b = wanted_world(kills=0), wanted_world(kills=0)
+        for _ in range(n):
+            a.finish("police_constable", "kill")
+            b.finish(PED, "kill")
+        assert a.civilian_kills == b.civilian_kills == n and a.heat() == b.heat()
+    m = wanted_world(kills=0)
+    for enc in (PED, "police_constable", PED, DET["id"]):          # 4 mixed kills = heat 4, where the army leads the roster
+        m.finish(enc, "kill")
+    assert m.heat() == 4 and HEAT["army"]["slots"]["4"]
+    m.finish("police_riot", "kill")
+    m.finish(PED, "kill")
+    assert m.heat() == 5 and HEAT["army"]["slots"]["5"]            # 6 mixed kills = heat 5
+    k = m.civilian_kills
+    m.finish("police_army_tank", "kill")
+    assert m.civilian_kills == k                                   # an army kill adds nothing
+
+
 def test_star_thresholds_from_data():
     th = HEAT["star_kills"]
     assert th == [1, 2, 3, 4, 6]       # Phase M 2026-12-13: the quay holds 8 pedestrian markers plus Mollie, so the old 7 and 10 were out of reach
@@ -433,10 +455,10 @@ def test_star_thresholds_from_data():
         assert heat_of(k + 1, 0) >= heat_of(k, 0)
 
 
-def test_gml_wiring_civilian_only():
+def test_gml_wiring_civilian_and_police():
     d = io.open(os.path.join(ROOT, "game", "scripts", "pp_battle_director", "pp_battle_director.gml"), encoding="utf-8").read()
     body = d[d.index("function pp_battle_record"):d.index("function pp_battle_publish_outcome")]
-    assert "pp_ledger_add_civilian_kill" in body and "pedestrian" in body
+    assert "pp_ledger_add_civilian_kill" in body and "pedestrian" in body and "police_army_" in body and "encounter.police" in body
     p = io.open(os.path.join(ROOT, "game", "scripts", "pp_police", "pp_police.gml"), encoding="utf-8").read()
     heat = p[p.index("function pp_police_heat()"):p.index("function pp_police_heat_tick")]
     assert "pp_ledger_civilian_kills" in heat and "pp_ledger_kills" not in heat and "mercy" not in heat.lower()
