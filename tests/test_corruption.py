@@ -63,8 +63,8 @@ def test_gml_applies_scaling_to_every_player_damage_path():
     assert "function pp_corrupt_damage" in LEDGER and "function pp_corruption_weapon_mult" in LEDGER
     assert "return max(1.0, pp_corruption_value" in LEDGER, "multipliers never fall below 1.0"
     assert "if (pp_kill_tier() <= 0) return 1.0;" in LEDGER
-    assert 'return pp_corrupt_damage(max(1, round(_raw * _battle.actor.power_multiplier)), "weapon")' in DIRECTOR
-    assert DIRECTOR.count('pp_corrupt_damage(') >= 4, "bar, reticle crit, reticle shot and power"
+    assert 'return pp_weapon_hit(_raw, _battle.actor.power_multiplier)' in DIRECTOR
+    assert DIRECTOR.count('pp_corrupt_damage(') + DIRECTOR.count('pp_weapon_hit(') >= 4, "bar, reticle crit, reticle shot and power"
     assert 'pp_corrupt_damage(_power.power, variable_struct_exists(_power, "cap_kind")' in DIRECTOR
     body = DIRECTOR[DIRECTOR.index("function pp_battle_hurt_enemy"):DIRECTOR.index("function pp_battle_say")]
     assert "pp_corrupt" not in body, "scaling happens before the hit, once"

@@ -10,8 +10,8 @@
     "flat": "same",
     "atk_up": "harder",
     "atk_down": "softer",
-    "crit_up": "higher",
-    "crit_down": "lower",
+    "crit_up": "more",
+    "crit_down": "less",
     "keys": "Z EQUIP X BACK"
   },
   "items": [
@@ -68,7 +68,7 @@
       "attack_line": "* {who} hurls the {name}.",
       "damage_line": "* It lands for {damage}. Thunder follows.",
       "damage_min": 2,
-      "damage_max": 12,
+      "damage_max": 16,
       "action": "conduit",
       "action_name": "CONDUCT",
       "crit_damage": 36,

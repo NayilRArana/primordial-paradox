@@ -155,13 +155,16 @@ function pp_equip_mean_damage(_w) {
 /// comparable). Pure data in, so the test can run it over every weapon row.
 function pp_equip_compare_rows(_now, _sel) {
     var _rows = [];
-    var _nc = variable_struct_exists(_now, "crit_damage") ? _now.crit_damage : _now.damage_max;
-    var _sc = variable_struct_exists(_sel, "crit_damage") ? _sel.crit_damage : _sel.damage_max;
+    // PHASE P: the same numbers the fight lands (pp_equip_menu_range goes through pp_weapon_hit).
+    var _nr = pp_equip_menu_range(_now);
+    var _sr = pp_equip_menu_range(_sel);
+    var _nc = _nr.crit;
+    var _sc = _sr.crit;
     var _nh = variable_struct_exists(_now, "hits") ? _now.hits : 1;
     var _sh = variable_struct_exists(_sel, "hits") ? _sel.hits : 1;
     var _na = variable_struct_exists(_now, "action_name") ? string(_now.action_name) : "TIMING";
     var _sa = variable_struct_exists(_sel, "action_name") ? string(_sel.action_name) : "TIMING";
-    array_push(_rows, { label: "ATK", now: string(_now.damage_min) + " to " + string(_now.damage_max), sel: string(_sel.damage_min) + " to " + string(_sel.damage_max), cmp: sign(pp_equip_mean_damage(_sel) - pp_equip_mean_damage(_now)) });
+    array_push(_rows, { label: "ATK", now: string(_nr.lo) + " to " + string(_nr.hi), sel: string(_sr.lo) + " to " + string(_sr.hi), cmp: sign(pp_equip_mean_damage(_sel) - pp_equip_mean_damage(_now)) });
     array_push(_rows, { label: "CRIT", now: string(_nc), sel: string(_sc), cmp: sign(_sc - _nc) });
     array_push(_rows, { label: "SHOTS", now: string(_nh), sel: string(_sh), cmp: sign(_sh - _nh) });
     array_push(_rows, { label: "CMD", now: _na, sel: _sa, cmp: 0 });

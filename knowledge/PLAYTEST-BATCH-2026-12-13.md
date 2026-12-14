@@ -130,8 +130,10 @@ Items 1 and 2: Grenade Out grenades stop, a closing ring shows the rest point, t
 ## Phase P checklist (Nayil's play of a8207ff; demo-ready; no army sheet or KNOWN_OFF_PIPELINE edits)
 - [x] 2 Calm / Sky Splitter / Master Bolt state survives recruiting or killing Percy, both orders, save then Continue
 - [x] 3 WILL persists between battles for Percy and Zander (saved, old saves load)
-- [ ] 4 Battle menu damage == resolved damage (one function), higher number kept; table test
+- [x] 4 Battle menu damage == resolved damage (one function), higher number kept; table test
 - [ ] 1 Objectives text: main quest Morgan and Percy only; side quest Master Bolt and calm
 - [ ] 5 Zander collision vs grates, plaques, trees, cops, soldiers; box test from data
 
 Phase P items 2 and 3: item 2 root cause NOT reproduced (no code path resets the latches; all are monotonic flags). Two real faults fixed on the path: pp_save_flag_allowed dropped dealt_, corrupt_seen_, wanted_kill_ and <enemy>_spared flags on every write and load (now accepted by shape), and the credits save was taken before pp_calm_evaluate latched the calm after percy_resolved (now evaluated first). tests/test_phase_p_state.py covers both orders for recruit and kill through a save filter mirror. Item 3: pp_battle_member_make starts from ledger.members[id].will and the commit writes what is left; save star still refills; old saves start full. tests/test_will_persist.py.
+
+Phase P item 4: pp_weapon_hit and pp_power_damage are the one function pair; bar, reticle, thrust and conduit resolve through pp_weapon_hit, the battle POWER row and both equip menus read pp_power_damage and pp_equip_menu_range. Differences found and resolved to the higher number: the Master Bolt menu said 2 to 12 but four perfect pulses land 16 (data damage_max now 16); POWER and the equip lines ignored the kill tier corruption the fight applies (menu now shows the corrupted number). The compare words crit_up/crit_down are now more/less so the 28 column line fits. tests/test_menu_damage.py (table over weapons x members x tiers).

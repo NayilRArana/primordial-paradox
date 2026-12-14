@@ -66,7 +66,7 @@ def test_turn_skips_downed_and_enemy_picks_a_target_and_loss_needs_everyone_down
     assert "if (_battle.party[k].hp <= 0) continue;" in DIR
     assert "pp_battle_pick_target(_battle);\n        pp_battle_phase_set(_battle, PPBattlePhase.telegraph);" in DIR
     assert "if (pp_battle_party_alive(_battle) <= 0) {" in DIR
-    assert "is down!" in DIR
+    assert "KNOCKED OUT status" in DIR   # Phase N replaced the old "is down!" line with the status
     assert "pp_battle_members_commit(_battle);" in DIR
 
 

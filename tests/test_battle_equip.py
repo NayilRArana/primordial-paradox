@@ -188,9 +188,9 @@ def test_diff_words_and_numbers():
     by = {r["id"]: r for r in WEAPONS}
     knife, gun, bolt = by["dads_good_knife"], by["percys_flintlock"], by["master_bolt"]
     assert diff_text(knife, knife) == "IN HAND NOW"
-    assert diff_text(knife, gun) == "ATK +4 harder CRIT -3 lower", diff_text(knife, gun)
-    assert diff_text(gun, knife) == "ATK -4 softer CRIT +3 higher"
-    assert diff_text(knife, bolt) == "ATK 0 same CRIT +24 higher", diff_text(knife, bolt)   # the conduit crit is 36 (Phase I 2026-12-13)
+    assert diff_text(knife, gun) == "ATK +4 harder CRIT -3 less", diff_text(knife, gun)
+    assert diff_text(gun, knife) == "ATK -4 softer CRIT +3 more"
+    assert diff_text(knife, bolt) == "ATK +2 harder CRIT +24 more", diff_text(knife, bolt)   # Phase P: the bolt's plain top is 16 now (four perfect pulses); the conduit crit is 36 (Phase I 2026-12-13)
 
 
 def test_every_ui_string_fits_28_columns_and_the_font():

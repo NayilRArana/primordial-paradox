@@ -764,9 +764,34 @@ function pp_equip_set(_row, _member = undefined) {
     return true;
 }
 
+/// PHASE P (2026-12-13, Nayil): ONE damage function for the menu and the fight. A weapon hit is the raw number times the member's
+/// multiplier, rounded, at least 1, then the kill tier's corruption (capped); every resolver (bar, reticle, thrust, conduit) calls this,
+/// and so do the menu rows, so the number on the menu is the number that lands. Where the two used to differ the fight's number
+/// (the higher one) is what the menu now shows.
+function pp_weapon_hit(_raw, _mult) {
+    return pp_corrupt_damage(max(1, round(_raw * _mult)), "weapon");
+}
+
+/// A power's hit: its data number with the power corruption (or the kirin cap), the same call the fight makes.
+function pp_power_damage(_power) {
+    return pp_corrupt_damage(_power.power, variable_struct_exists(_power, "cap_kind") ? string(_power.cap_kind) : "power");
+}
+
+/// What a weapon row's menu shows: { lo, hi, crit } through pp_weapon_hit (the crit is the row's crit_damage, else its top number).
+function pp_equip_menu_range(_row, _mult = 1) {
+    // The conduit lands four pulses, each rounded on its own, and the bolt on four perfect pulses: sum them the same way the fight does.
+    if (variable_struct_exists(_row, "action") && string(_row.action) == "conduit") {
+        var _top = PP_CDT_BEATS * pp_weapon_hit(PP_CDT_DMG_PERFECT, _mult);
+        return { lo: pp_weapon_hit(_row.damage_min, _mult), hi: _top, crit: _top + pp_weapon_hit(PP_CDT_CRIT_BONUS, _mult) };
+    }
+    var _crit = variable_struct_exists(_row, "crit_damage") ? _row.crit_damage : _row.damage_max;
+    return { lo: pp_weapon_hit(_row.damage_min, _mult), hi: pp_weapon_hit(_row.damage_max, _mult), crit: pp_weapon_hit(_crit, _mult) };
+}
+
 /// The attack stat line for a menu: "ATK 1 to 6x3 AIM" (damage band, hits, action command name).
 function pp_equip_stat_text(_row) {
-    var _t = "ATK " + string(_row.damage_min) + " to " + string(_row.damage_max);
+    var _r = pp_equip_menu_range(_row);
+    var _t = "ATK " + string(_r.lo) + " to " + string(_r.hi);
     if (variable_struct_exists(_row, "hits") && _row.hits > 1) _t += "x" + string(_row.hits);
     _t += " " + (variable_struct_exists(_row, "action_name") ? string(_row.action_name) : "TIMING");
     return _t;
@@ -959,12 +984,12 @@ function pp_battle_reticle_damage(_battle, _pos) {
     var _mult = _battle.actor.power_multiplier;
     if (_off <= PP_RET_PERFECT) {
         var _crit = variable_struct_exists(_w, "crit_damage") ? _w.crit_damage : _w.damage_max;
-        return { dmg: pp_corrupt_damage(max(1, round(_crit * _mult)), "weapon"), crit: true, miss: false };
+        return { dmg: pp_weapon_hit(_crit, _mult), crit: true, miss: false };
     }
     var _span = max(1, _battle.ret.r0 - PP_RET_CENTER_R);
     var _c = clamp(1 - _off / _span, 0, 1);
     var _raw = _w.damage_min + (_w.damage_max - _w.damage_min) * _c;
-    return { dmg: pp_corrupt_damage(max(1, round(_raw * _mult)), "weapon"), crit: false, miss: false };
+    return { dmg: pp_weapon_hit(_raw, _mult), crit: false, miss: false };
 }
 
 /// One step of the reticle command (the resolve phase while a gun FIGHT runs).
@@ -1546,7 +1571,7 @@ function pp_battle_begin_action(_battle) {
             if (_battle.power_anim == "quake") _battle.shake = 36;
             // FX2 2026-11-30: the power's own cue (data\powers.json sfx) plays once, as the animation starts.
             if (variable_struct_exists(_power, "sfx") && string(_power.sfx) != "") pp_audio_play(string(_power.sfx));
-            var _pdmg = pp_corrupt_damage(_power.power, variable_struct_exists(_power, "cap_kind") ? string(_power.cap_kind) : "power");
+            var _pdmg = pp_power_damage(_power);
             pp_battle_hurt_enemy(_battle, _pdmg);
             var _who = pp_battle_active_slot(_battle);
             var _label = is_struct(_who) ? string(_who.name) : "";
@@ -1737,7 +1762,7 @@ function pp_battle_step_resolve(_battle) {
         // A weapon with its own crit_damage (the trident: 18) hits for that on a crit; the knife has none and keeps the bar's number.
         var _bw = pp_battle_weapon_row(_battle);
         if (_battle.crit_pending && !is_undefined(_bw) && variable_struct_exists(_bw, "crit_damage")) {
-            _damage = pp_corrupt_damage(max(1, round(_bw.crit_damage * _battle.actor.power_multiplier)), "weapon");
+            _damage = pp_weapon_hit(_bw.crit_damage, _battle.actor.power_multiplier);
         }
         pp_audio_play("knife_slash");   // FX2 2026-11-30: the timing bar swing is the blade
         pp_battle_hurt_enemy(_battle, _damage);
@@ -1750,7 +1775,7 @@ function pp_battle_fight_damage(_battle, _power) {
     var _p = clamp(_power, 0, 100);
     var _raw = PP_FIGHT_DAMAGE_MIN + (PP_FIGHT_DAMAGE_MAX - PP_FIGHT_DAMAGE_MIN) * (_p / 100);
     // CORRUPT 2026-11-30: the kill tier raises the weapon's hit (crit included, it is the same number); spares never do.
-    return pp_corrupt_damage(max(1, round(_raw * _battle.actor.power_multiplier)), "weapon");
+    return pp_weapon_hit(_raw, _battle.actor.power_multiplier);
 }
 
 /// The one crit feedback (Nayil 2026-12-13: critical hits with every weapon always give the same satisfying feedback).
@@ -4414,7 +4439,7 @@ function pp_battle_draw_sub(_battle) {
         var _who = pp_battle_active_slot(_battle);
         if (is_undefined(_power)) return false;
         pp_font_draw(pp_text_fit(string(is_struct(_who) ? _who.name : "") + ": " + string(_power.name), 27), 24, _y, 1);
-        pp_font_draw("DAMAGE " + string(_power.power) + "  COST " + string(_power.cost), 24, _y + 14, 1);
+        pp_font_draw("DAMAGE " + string(pp_power_damage(_power)) + "  COST " + string(_power.cost), 24, _y + 14, 1);
     } else {
         return pp_battle_draw_item_list(_battle);
     }
@@ -4992,7 +5017,7 @@ function pp_conduit_answer(_battle, _grade) {
     var _d = pp_cdt_base_damage(_grade);
     if (_d > 0) {
         if (_c.beat == 0) pp_battle_strike_begin(_battle);
-        var _dmg = pp_corrupt_damage(max(1, round(_d * _battle.actor.power_multiplier)), "weapon");
+        var _dmg = pp_weapon_hit(_d, _battle.actor.power_multiplier);
         _c.total += _dmg;
         pp_audio_play("zap");
         pp_battle_hurt_enemy(_battle, _dmg);
@@ -5026,7 +5051,7 @@ function pp_conduit_step(_battle) {
             if (!_c.dead && pp_cdt_is_crit(_c.grades)) {
                 // Four perfect arcs: the bolt itself comes down. The same crit helper every weapon uses.
                 _battle.crit_pending = true;
-                var _b = pp_corrupt_damage(max(1, round(PP_CDT_CRIT_BONUS * _battle.actor.power_multiplier)), "weapon");
+                var _b = pp_weapon_hit(PP_CDT_CRIT_BONUS, _battle.actor.power_multiplier);
                 _c.total += _b;
                 pp_audio_play("thunder_crack");
                 pp_battle_hurt_enemy(_battle, _b);
@@ -5206,7 +5231,7 @@ function pp_thrust_release(_battle) {
 function pp_thrust_land(_battle) {
     var _t = _battle.thr;
     var _crit = _t.twisted && _t.grade == "full";
-    var _dmg = pp_corrupt_damage(max(1, round(pp_thr_hit_damage(_t.charge, _t.twisted) * _battle.actor.power_multiplier)), "weapon");
+    var _dmg = pp_weapon_hit(pp_thr_hit_damage(_t.charge, _t.twisted), _battle.actor.power_multiplier);
     _t.dmg = _dmg;
     pp_battle_strike_begin(_battle);
     _battle.crit_pending = _crit;
