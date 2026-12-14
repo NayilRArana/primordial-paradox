@@ -54,6 +54,9 @@ function pp_save_init() {
         // armed; silent marks a save the player did not ask for, so the panel stays off the screen.
         autosave_map: "",
         ending_save: "",
+        // PHASE R: progress triggers waiting for a settled screen (coalesced into one write), and a cooldown so a refused write cannot storm.
+        pending_trigger: "",
+        pending_cooldown: 0,
         silent: false,
         // Three slots (2026-11-30). slot is the one the run plays on (CONTINUE and NEW GAME choose it, the pause point
         // and the autosave write to it); io_slot is the slot the transfer in flight belongs to. cache holds what the
@@ -186,6 +189,84 @@ function pp_save_ending_queue(_purpose) {
     return true;
 }
 
+/// PHASE R (2026-12-13): ask for ONE progress write at the next settled moment. Triggers that arrive before it is written are
+/// coalesced into a single write whose log tag lists them ("calm+battle spare"). Used by the calm latch, every battle end and the exit.
+function pp_save_request(_trigger) {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || !variable_struct_exists(_s, "pending_trigger")) return false;
+    var _t = string(_trigger);
+    if (_s.pending_trigger == "") _s.pending_trigger = _t;
+    else if (string_pos(_t, _s.pending_trigger) == 0) _s.pending_trigger += "+" + _t;
+    return true;
+}
+
+/// The pending progress write, on a settled overworld screen (no scene, dialogue, fight request or fade), never while a transfer is
+/// in flight. The calm latches are re-derived first, so a request made by the last battle also carries the calm and the Master Bolt.
+function pp_save_pending_step(_world) {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || !variable_struct_exists(_s, "pending_trigger") || _s.pending_trigger == "") return false;
+    if (_s.pending_cooldown > 0) { _s.pending_cooldown -= 1; return false; }
+    if (pp_save_busy() || !pp_save_entry_settled(_world)) return false;
+    if (pp_calm_evaluate()) pp_save_request("calm");
+    var _tag = _s.pending_trigger;
+    if (pp_save_write(_tag, true)) {
+        _s.pending_trigger = "";
+        return true;
+    }
+    _s.pending_cooldown = 60;
+    pp_save_log("write deferred trigger=" + _tag + " (refused, retry in 60 steps)");
+    return false;
+}
+
+/// PHASE R: the exit write. The Game End event (the window closed, game_end) cannot wait for an asynchronous transfer, so this one is
+/// synchronous: buffer_save into the live folder, in the same layout as a normal write (a length, then the JSON text), after the same
+/// snapshot, repair and validation. It writes only when a progress trigger is still pending and the game is on the overworld with the
+/// screen free, so it never saves mid battle or mid scene, and it never replaces a save that is newer than this one.
+function pp_save_exit_write() {
+    var _s = global.pp.save;
+    if (is_undefined(_s) || !is_struct(_s) || !variable_struct_exists(_s, "pending_trigger") || _s.pending_trigger == "") return false;
+    if (pp_app_mode() != PPMode.overworld || !pp_save_screen_free()) {
+        pp_save_log("exit write skipped trigger=" + _s.pending_trigger + " (not a settled overworld)");
+        return false;
+    }
+    try {
+        if (variable_global_exists("pp_ledger")) pp_calm_evaluate();
+        var _snapshot = pp_save_snapshot();
+        if (is_undefined(_snapshot)) return false;
+        pp_save_repair(_snapshot, "exit");
+        var _text = json_stringify(_snapshot, true);
+        if (!is_string(_text) || _text == "" || string_byte_length(_text) > PP_SAVE_BUFFER - 5) {
+            pp_save_log("write FAILED slot " + string(_s.slot) + " trigger=exit: the save could not be made");
+            return false;
+        }
+        var _file = "default/" + pp_save_slot_file(_s.slot);
+        if (!directory_exists("default")) directory_create("default");
+        if (file_exists(_file)) {
+            var _old = buffer_load(_file);
+            var _doc = pp_save_peek(_old);
+            if (is_struct(_doc) && !pp_save_doc_newer(_snapshot, _doc) && pp_save_doc_key(_snapshot) < pp_save_doc_key(_doc)) {
+                buffer_delete(_old);
+                pp_save_log("write FAILED slot " + string(_s.slot) + " trigger=exit: the file on disk is newer, kept");
+                return false;
+            }
+            if (is_struct(_doc)) buffer_save(_old, _file + ".bak");
+            buffer_delete(_old);
+        }
+        var _buf = buffer_create(PP_SAVE_BUFFER, buffer_fixed, 1);
+        buffer_write(_buf, buffer_u32, string_byte_length(_text));
+        buffer_write(_buf, buffer_string, _text);
+        buffer_save(_buf, _file);
+        buffer_delete(_buf);
+        pp_save_log("write ok slot " + string(_s.slot) + " trigger=exit(" + _s.pending_trigger + ") saved " + string(_snapshot.saved_at)
+            + " calm " + string(variable_struct_exists(_snapshot.flags, "world_calm")) + " bolt " + string(variable_struct_exists(_snapshot.flags, "own_master_bolt")));
+        _s.pending_trigger = "";
+        return true;
+    } catch (_e) {
+        pp_save_log("write FAILED slot " + string(_s.slot) + " trigger=exit: " + string(_e.message));
+    }
+    return false;
+}
+
 /// The queued ending autosave (Percy killed or spared), written once the world is on screen.
 function pp_save_ending_step(_world) {
     var _s = global.pp.save;
@@ -209,6 +290,7 @@ function pp_save_autosave_step(_world) {
     var _s = global.pp.save;
     if (is_undefined(_s) || !is_struct(_s)) return false;
     if (pp_save_ending_step(_world)) return true;
+    if (pp_save_pending_step(_world)) return true;
     var _map = _s.autosave_map;
     if (!is_string(_map) || _map == "") return false;
     // The arm belongs to one world. A throwaway world built by the scene self test arms a map the player is not
@@ -837,7 +919,7 @@ function pp_save_async_event() {
                 _s.cache[_s.io_slot - 1] = { state: PPSaveState.ready, data: _s.pending_doc, error: "", note: "" };
                 // PHASE Q: every confirmed write is logged next to the save, with the story flags that matter, so a session can be read back.
                 var _wd = _s.pending_doc;
-                pp_save_log("write ok slot " + string(_s.io_slot) + " (" + string(_s.purpose) + ") saved " + string(is_struct(_wd) ? _wd.saved_at : "?")
+                pp_save_log("write ok slot " + string(_s.io_slot) + " trigger=" + string(_s.purpose) + " saved " + string(is_struct(_wd) ? _wd.saved_at : "?")
                     + " calm " + string(is_struct(_wd) && variable_struct_exists(_wd.flags, "world_calm"))
                     + " bolt " + string(is_struct(_wd) && variable_struct_exists(_wd.flags, "own_master_bolt")));
                 _s.pending_doc = undefined;

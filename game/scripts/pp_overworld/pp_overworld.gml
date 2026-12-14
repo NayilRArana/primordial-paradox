@@ -141,6 +141,7 @@ function pp_calm_world_sync(_world) {
     pp_overworld_actors_refresh(_world);
     if (_calm != _world.calm_state) {
         _world.calm_state = _calm;
+        if (_calm) pp_save_request("calm");   // PHASE R: the map has just calmed; write it (once, on a settled screen)
         // TIERS 2026-12-13: the quay's theme follows the calm (PP-03 storm to PP-18 calm); other rooms keep their cue.
         pp_audio_room(_world.map);
     }
@@ -782,6 +783,10 @@ function pp_overworld_start_talk(_world, _persona_id) {
 /// advances on (pp_scene's `battle` state).
 function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_scene) {
     if (is_undefined(_world)) return;
+    // PHASE R (2026-12-13): every finished fight asks for one progress write (kill, spare, ambulance, flee, handoff). It is written on the
+    // first settled overworld step, after the result dialogues, so the flags this call sets are in it. A lost fight goes through the
+    // game over flow and does not ask.
+    if (string(_outcome) != "lose" && string(_outcome) != "defeat" && string(_outcome) != "down") pp_save_request("battle " + string(_outcome));
     var _enc = pp_data_find(global.pp_data.encounters.encounters, _encounter_id);
     if (!is_undefined(_enc)) {
         var _flags = [];
