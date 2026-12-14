@@ -4,5 +4,23 @@
   "frame_h": 80,
   "frames": 3,
   "fps": 2.0,
-  "note": "Phase H 2026-12-13. Her own sheet. Built by tools/make_mollie_sprites.py."
+  "frame_names": [
+    "idle0",
+    "idle1",
+    "hit"
+  ],
+  "hit_frame": 2,
+  "anchor": "bottom_centre",
+  "palette_entries": [
+    8,
+    12,
+    24,
+    28,
+    45,
+    48,
+    54,
+    61
+  ],
+  "sprite": "mollie_dunn",
+  "note": "Mollie battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py (same pipeline as the pedestrians and constable), chosen candidate B. Replaces the hand drawn make_mollie_sprites battle frame."
 }

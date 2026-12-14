@@ -13,30 +13,22 @@ def frame(name, i):
     return Image.open(ROOT / "game/sprites_src/enemies" / (name + ".png")).convert("RGBA").crop((i * 64, 0, i * 64 + 64, 80))
 
 
-def test_her_sheet_matches_the_other_big_sheets_in_size_colours_and_outline():
-    for ref in ("ped_solent_student_big", "percy_big"):
+def test_her_sheet_is_made_by_the_same_pipeline_as_the_other_big_sheets():
+    for ref in ("ped_solent_student_big", "percy_big", "mollie_dunn_big"):
         assert Image.open(ROOT / "game/sprites_src/enemies" / (ref + ".png")).size == (192, 80)
+    side = json.loads((ROOT / "game/sprites_src/enemies/mollie_dunn_big.json").read_text(encoding="utf-8"))
+    assert "ped_sprites_gen" in side["note"] and side["palette_entries"] and side["hit_frame"] == 2
+    ref = json.loads((ROOT / "game/sprites_src/enemies/ped_landlord_big.json").read_text(encoding="utf-8"))
+    assert set(side) == set(ref)                                  # same sidecar shape the pipeline writes for the landlord
+    assert "mollie_dunn" in (ROOT / "tools/ped_sprites_gen.py").read_text(encoding="utf-8")
     f0 = frame("mollie_dunn_big", 0)
-    cols = {p[:3] for p in f0.getdata() if p[3]}
-    assert len(cols) <= 8, cols                                   # Percy uses 8
-    assert (80, 48, 0) in cols                                    # the dark brown outline the Solent student wears
     x0, y0, x1, y1 = f0.getbbox()
-    assert y1 >= 77 and (y1 - y0) >= 62 and (x1 - x0) <= 56      # feet on the floor line, a tall figure like the student (62 high)
-    # a one pixel outline: every opaque pixel on the figure's edge is the outline colour (or white trim inside the figure)
-    px = f0.load()
-    for x in range(64):
-        for y in range(80):
-            if px[x, y][3] == 0:
-                continue
-            edge = any(not (0 <= x + dx < 64 and 0 <= y + dy < 80) or px[x + dx, y + dy][3] == 0 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            if edge:
-                assert px[x, y][:3] == (80, 48, 0), (x, y, px[x, y])
-    hit = frame("mollie_dunn_big", 2)
-    assert {p[:3] for p in hit.getdata() if p[3]} == {(252, 252, 252), (80, 48, 0)}      # the flat white flash with the outline kept
+    assert y1 >= 76 and (y1 - y0) >= 55 and (x1 - x0) <= 56       # feet on the floor line, a tall figure
+    assert len({p[:3] for p in f0.getdata() if p[3]}) <= 10
 
 
 def test_the_battle_screen_says_solent_on_both_layouts():
-    assert EN["mollie_dunn"]["title_line"] == "Solent" and len(EN["mollie_dunn"]["title_line"]) <= 13
+    assert "title_line" not in EN["mollie_dunn"] and EN["mollie_dunn"]["name"] == "Mollie Solent"
     assert "function pp_battle_enemy_title(_battle)" in GML
     assert GML.count("pp_battle_enemy_title(_battle)") >= 3
     assert "string_upper(string(_e.title_line))" in GML

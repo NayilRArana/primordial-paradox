@@ -16,7 +16,7 @@ def test_separate_enemy_and_encounter():
     assert "mollie_dunn" in EN and "mollie_dunn" in ENC and ENC["mollie_dunn"]["enemies"] == ["mollie_dunn"]
     assert EN["mollie_dunn"]["id"] != "ped_solent_student" and ENC["mollie_dunn"]["id"] != "walk_solent_student"
     assert ENC["walk_solent_student"]["enemies"] == ["ped_solent_student"] and EN["ped_solent_student"]["name"] == "Meal Deal Kid"
-    assert EN["mollie_dunn"]["name"] == "Mollie Dunn" and len(EN["mollie_dunn"]["name"]) <= 13
+    assert EN["mollie_dunn"]["name"] == "Mollie Solent" and len(EN["mollie_dunn"]["name"]) <= 13
 
 def test_she_is_a_human_in_line_with_the_other_pedestrians():
     e, ref = EN["mollie_dunn"], EN["ped_solent_student"]

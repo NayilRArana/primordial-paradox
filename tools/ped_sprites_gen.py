@@ -59,6 +59,7 @@ DESC = {
  "ped_crane_op": "dockyard crane operator in an orange hi-vis jacket and hard hat holding a thermos flask and radio",
  "dealer": "shady man in a long brown trench coat and a flat cap, collar up, one hand inside the coat, by a bin",
  "police_pcso": "community support officer in a blue hi-vis jacket and flat cap with a chequered band, holding a notebook, earnest",
+ "mollie_dunn": "young woman student in a blue bomber jacket with big over ear headphones round her neck, a university lanyard, holding a clipboard and a folded black umbrella, cheerful",
  "police_constable": "British police constable in a dark uniform and tall custodian helmet holding a truncheon, stern",
  "police_dog_unit": "police dog handler in a hi-vis vest holding a lead with a big alert german shepherd police dog beside him",
  "police_armed": "armed response officer in a black tactical vest and cap with a radio on the shoulder, holding a clipboard, serious",

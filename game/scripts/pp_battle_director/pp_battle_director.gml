@@ -2706,6 +2706,9 @@ function pp_battle_usable_item_count(_battle) {
 function pp_battle_spare_allowed(_battle) {
     if (_battle.enemy_hp <= 0) return false;
     if (_battle.trust >= _battle.enemy.trust_to_spare) return true;
+    // PHASE M 2026-12-13: police are never spared on low health. The talk meter reads full exactly when trust opens the gate
+    // (pp_talk_apply), so for them SPARE needs a full meter and nothing else.
+    if (variable_struct_exists(_battle.encounter, "police") && _battle.encounter.police) return false;
     return (_battle.enemy_hp <= (_battle.enemy.max_hp * _battle.enemy.spare_hp_percent / 100));
 }
 

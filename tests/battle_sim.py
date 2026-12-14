@@ -60,6 +60,8 @@ class Battle:
             return False
         if self.trust >= self.enemy["trust_to_spare"]:
             return True
+        if self.enc.get("police"):
+            return False          # Phase M: police are spared on a full meter only, never on low health
         return self.enemy_hp <= self.enemy["max_hp"] * self.enemy["spare_hp_percent"] / 100.0
 
     def route_refused(self):

@@ -1658,7 +1658,7 @@
     },
     {
       "id": "mollie_dunn",
-      "name": "Mollie Dunn",
+      "name": "Mollie Solent",
       "max_hp": 14,
       "attack": {
         "min": 1,
@@ -1706,8 +1706,7 @@
       "bullet_sprite": "spr_pp_bul_umbrella",
       "attack_names": [
         "BROLLY BRIGADE"
-      ],
-      "title_line": "Solent"
+      ]
     },
     {
       "id": "police_army_squad",
