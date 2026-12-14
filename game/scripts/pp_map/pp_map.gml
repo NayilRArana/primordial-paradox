@@ -65,6 +65,27 @@ function pp_map_walkable(_map, _tx, _ty) {
     return pp_map_collision(_map, _tx, _ty) == 0;
 }
 
+/// PHASE P (2026-12-13, Nayil): a solid DECOR tile: a prop (tree, planter, bin), a grate, hatch, pipe, crate or plaque that stands on the
+/// building face, or any tile a sign or plaque trigger sits on. The feet box alone let the upper half of the figure walk into the art
+/// of these, so pp_world_blocked also asks that the body box (above the feet) stays out of them. A plain wall is not decor: the head may
+/// still go in front of a blank wall, as before. Solid only (collision 1); a walkable prop tile is never decor.
+function pp_map_decor(_map, _tx, _ty) {
+    if (pp_map_collision(_map, _tx, _ty) == 0) return false;
+    var _kind = pp_map_tile_kind(_map, _tx, _ty);
+    if (_kind == "prop" || _kind == "grate" || _kind == "hatch" || _kind == "pipe" || _kind == "crate" || _kind == "plaque") return true;
+    var _i = 0;
+    var _count = array_length(_map.triggers);
+    while (_i < _count) {
+        var _t = _map.triggers[_i];
+        if (_t.x == _tx && _t.y == _ty && string(_t.kind) == "say") {
+            var _id = string(_t.id);
+            if (string_pos("plaque", _id) > 0 || string_pos("sign", _id) > 0 || string_pos("grate", _id) > 0) return true;
+        }
+        _i += 1;
+    }
+    return false;
+}
+
 /// The tile art character at a tile, or "#" off the map so an edge draws as wall rather than a hole.
 function pp_map_tile_char(_map, _tx, _ty) {
     if (_tx < 0 || _ty < 0 || _tx >= _map.w || _ty >= _map.h) return "#";

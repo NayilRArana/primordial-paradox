@@ -295,6 +295,16 @@ function pp_world_blocked(_world, _px, _py) {
     var _tx2 = floor(_b.x2 / PP_TILE);
     var _ty1 = floor(_b.y1 / PP_TILE);
     var _ty2 = floor(_b.y2 / PP_TILE);
+    // PHASE P: the body above the feet (12 wide, rows 2 to 7 of the figure) must stay out of solid decor (trees, grates, plaques, props).
+    var _bx1 = floor((_px + PP_BODY_X1) / PP_TILE);
+    var _bx2 = floor((_px + PP_BODY_X2) / PP_TILE);
+    var _by1 = floor((_py + PP_BODY_Y1) / PP_TILE);
+    var _by2 = floor((_py + PP_BODY_Y2) / PP_TILE);
+    for (var _hy = _by1; _hy <= _by2; _hy += 1) {
+        for (var _hx = _bx1; _hx <= _bx2; _hx += 1) {
+            if (pp_map_decor(_world.map, _hx, _hy)) return true;
+        }
+    }
     for (var _ty = _ty1; _ty <= _ty2; _ty += 1) {
         for (var _tx = _tx1; _tx <= _tx2; _tx += 1) {
             if (!pp_map_walkable(_world.map, _tx, _ty)) return true;

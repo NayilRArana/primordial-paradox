@@ -212,6 +212,11 @@ enum PPElement {
 #macro PP_HERO_FEET_W 10
 // Final scope 2026-11-03: 8 tall (was 6), so a 16 px figure overlaps the wall tile in front of it by half, not by 10 px.
 #macro PP_HERO_FEET_H 8
+// PHASE P: the body box over the feet, in figure pixels: x 2 to 13, y 2 to 7. Only solid decor tiles block it (pp_map_decor).
+#macro PP_BODY_X1 2
+#macro PP_BODY_X2 13
+#macro PP_BODY_Y1 2
+#macro PP_BODY_Y2 7
 #macro PP_CORNER_NUDGE 3
 #macro PP_REACH 14
 // The two frame walk cycle is counted in pixels walked, not in steps held (card PP-FREE-MOVE rule 3): a frame every 8
