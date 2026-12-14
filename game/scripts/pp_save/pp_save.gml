@@ -907,12 +907,18 @@ function pp_save_flag_allowed(_name) {
     // nhs_<encounter> (the ambulance took them). Only the data flag list was accepted before, so a pedestrian kill flag such as
     // kill_walk_greggs was dropped as unknown on a load and the person walked back. The shape is checked; the id is not resolved.
     if (string_copy(_name, 1, 5) == "kill_" || string_copy(_name, 1, 4) == "nhs_") return true;
+    // PHASE P (2026-12-13): the other flags pp_battle_record and the calm latches write per enemy or per count: dealt_<encounter>,
+    // corrupt_seen_<tier>, wanted_kill_<bit> and <enemy>_spared. Only the data list was accepted, so every save write and load dropped
+    // the ones not listed (40 enemies have no _spared row in flags.json), and the calm and Sky Splitter checks that read them
+    // came back different after a Continue. Shape checked, id not resolved.
+    if (string_copy(_name, 1, 6) == "dealt_" || string_copy(_name, 1, 13) == "corrupt_seen_" || string_copy(_name, 1, 12) == "wanted_kill_") return true;
     // pp_overworld sets <enemy id>_killed when a pedestrian or field enemy dies (lines near pp_overworld_ped_encounter
     // and the recruit kill), one flag per enemy in data\enemies, so the set is the enemy table and not a fixed list.
     // The repair used to drop these on every write (laptop log 2026-12-12: "flag deck_rat_killed"), which raised the
     // dead again after a load. The shape is checked, the id is not resolved, for the same reason as the exit rows.
     var _n = string_length(_name);
     if (_n > 7 && string_copy(_name, _n - 6, 7) == "_killed") return true;
+    if (_n > 7 && string_copy(_name, _n - 6, 7) == "_spared") return true;   // PHASE P: <enemy>_spared, see the block above
     return false;
 }
 

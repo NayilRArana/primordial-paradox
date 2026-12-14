@@ -2447,6 +2447,9 @@ function pp_flow_credits_start(_variant) {
     // The save must never stop the credits: a failure is logged to pp_recruit_save_error.txt and the roll goes on.
     // 2026-11-30: the kill route saves too (Percy dead, the flintlock owned, the kill and corruption flags), so Continue
     // after the kill credits lands on the quay after Percy with the party and equipment intact.
+    // PHASE P (2026-12-13): latch the calm before the slot is written. The ending scene sets percy_resolved a moment before the credits, and the
+    // calm check only ran every 15 steps, so the save could be taken one tick before world_calm, all_encounters_killed or the Master Bolt latched.
+    if (variable_global_exists("pp_ledger")) pp_calm_evaluate();
     var _spare_save = (string(_variant) == "spare" && variable_global_exists("pp_ledger") && pp_ledger_flag(global.pp_ledger, "percy_recruited"));
     var _kill_save = (string(_variant) == "kill" && variable_global_exists("pp_ledger") && pp_ledger_flag(global.pp_ledger, "own_percys_flintlock"));
     if (_spare_save || _kill_save) {

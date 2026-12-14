@@ -51,6 +51,14 @@ function pp_party_member_hp(_ledger, _member, _max) {
     return _max;
 }
 
+/// PHASE P (2026-12-13, Nayil): a member's WILL between fights is their record's, not a fresh full pool. A record with no will (an old
+/// save) or no record at all starts full, so older saves load unchanged. A save star (pp_party_heal_all) still refills it.
+function pp_party_member_will(_ledger, _member, _max) {
+    var _st = pp_party_state(_ledger, _member);
+    if (is_struct(_st) && variable_struct_exists(_st, "will")) return clamp(_st.will, 0, _max);
+    return _max;
+}
+
 /// The record of a member, made when the ledger has none. Never overwrites one that exists.
 function pp_party_state_ensure(_ledger, _member) {
     if (!variable_struct_exists(_ledger, "members") || !is_struct(_ledger.members)) _ledger.members = {};
@@ -85,7 +93,7 @@ function pp_battle_member_make(_id, _c, _ledger, _hp) {
         hp: _hp,
         max_hp: _c.max_hp,
         power_multiplier: _c.power_multiplier,
-        will: _c.will_max,
+        will: pp_party_member_will(_ledger, _id, _c.will_max),
         will_max: _c.will_max,
         powers: pp_battle_saved_powers(_ledger, _c),
         items: [],
@@ -218,7 +226,7 @@ function pp_battle_members_commit(_battle) {
         var _st = pp_party_state_ensure(_battle.ledger, _m.id);
         _st.hp = clamp(_m.hp, 1, _m.max_hp);
         _st.max_hp = _m.max_hp;
-        _st.will = _m.will_max;
+        _st.will = clamp(_m.will, 0, _m.will_max);   // PHASE P: what is left, not a refill
         _st.will_max = _m.will_max;
         _st.effects = pp_battle_effects_to_record(_m.effects);
         if (is_struct(_m.weapon)) _st.weapon = string(_m.weapon.id);
