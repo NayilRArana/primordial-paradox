@@ -292,14 +292,90 @@ function pp_save_scan_after() {
     }
     _s.scan = 0;
     pp_save_migrate_old();
-    var _pick = _s.slot;
-    if (!pp_save_slot_used(_pick)) {
-        for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
-            if (pp_save_slot_used(i)) { _pick = i; break; }
-        }
-    }
+    // PHASE Q (2026-12-13, demo blocker): CONTINUE loads the NEWEST save across the slots (by saved_at), not whichever slot was
+    // current. The laptop run kept slot 1 (yesterday) selected while today's calm save sat in slot 2, and the autosave after
+    // CONTINUE then overwrote slot 1.
+    var _pick = pp_save_newest_slot();
+    if (_pick < 1) _pick = _s.slot;
     pp_save_slot_select(_pick);
+    pp_save_log("scan done: " + pp_save_scan_summary() + " | picked slot " + string(_pick) + " | save area " + string(game_save_id));
     return true;
+}
+
+/// A sortable number from a saved_at text, or -1. The document writes date_datetime_string, which follows the machine's locale:
+/// "12/13/2026 10:52:07 AM" (month first, 12 hour) is the laptop's. Day first and 24 hour texts are read too (a first number
+/// over 12 can only be a day). The number is year, month, day, hour, minute, second as one digit string.
+function pp_save_time_key(_text) {
+    var _t = string_upper(string(_text));
+    var _nums = [];
+    var _cur = "";
+    for (var i = 1; i <= string_length(_t) + 1; i++) {
+        var _c = (i <= string_length(_t)) ? string_char_at(_t, i) : " ";
+        if (_c >= "0" && _c <= "9") _cur += _c;
+        else if (_cur != "") { array_push(_nums, real(_cur)); _cur = ""; }
+    }
+    if (array_length(_nums) < 6) return -1;
+    var _a = _nums[0]; var _b = _nums[1]; var _y = _nums[2]; var _h = _nums[3]; var _mi = _nums[4]; var _sec = _nums[5];
+    var _month = _a; var _day = _b;
+    if (_a > 12) { _day = _a; _month = _b; }
+    if (_y < 100) _y += 2000;
+    if (string_pos("PM", _t) > 0 && _h < 12) _h += 12;
+    if (string_pos("AM", _t) > 0 && _h == 12) _h = 0;
+    return (((((_y * 100 + _month) * 100 + _day) * 100 + _h) * 100 + _mi) * 100) + _sec;
+}
+
+/// The time key of a save document (-1 when it has no readable saved_at).
+function pp_save_doc_key(_doc) {
+    if (!is_struct(_doc) || !variable_struct_exists(_doc, "saved_at")) return -1;
+    return pp_save_time_key(_doc.saved_at);
+}
+
+/// True when document A is newer than B: the later saved_at, then more play time when the times are equal or unreadable.
+function pp_save_doc_newer(_a, _b) {
+    if (!is_struct(_b)) return true;
+    var _ka = pp_save_doc_key(_a);
+    var _kb = pp_save_doc_key(_b);
+    if (_ka != _kb) return _ka > _kb;
+    return _a.play_seconds > _b.play_seconds;
+}
+
+/// The slot whose valid save is newest, or 0 when no slot holds one. Ties go to the lower slot.
+function pp_save_newest_slot() {
+    var _s = global.pp.save;
+    var _best = 0;
+    for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
+        if (!pp_save_slot_used(i)) continue;
+        if (_best == 0 || pp_save_doc_newer(_s.cache[i - 1].data, _s.cache[_best - 1].data)) _best = i;
+    }
+    return _best;
+}
+
+/// One line per slot for the log: which saves the scan saw and when each was written.
+function pp_save_scan_summary() {
+    var _s = global.pp.save;
+    var _t = "";
+    for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
+        var _e = _s.cache[i - 1];
+        if (pp_save_slot_used(i)) _t += "slot " + string(i) + " " + string(_e.data.saved_at) + " play " + string(_e.data.play_seconds) + "; ";
+        else _t += "slot " + string(i) + " empty; ";
+    }
+    return _t;
+}
+
+/// The save diagnostics log, next to the save (pp_save.log in the save area): one line per scan, load, write and failure, so a
+/// laptop session can be read afterwards. Never throws, never stops play.
+function pp_save_log(_text) {
+    var _line = date_datetime_string(date_current_datetime()) + " | " + string(_text);
+    try {
+        var _f = file_text_open_append(pp_save_area_path("pp_save.log"));
+        if (_f >= 0) {
+            file_text_write_string(_f, _line);
+            file_text_writeln(_f);
+            file_text_close(_f);
+        }
+    } catch (_err) {
+    }
+    show_debug_message("PP: save log: " + string(_text));
 }
 
 /// Folders (relative to the save area) where earlier builds or a different launch environment left saves: the normal
@@ -324,29 +400,31 @@ function pp_save_peek(_buf) {
     return undefined;
 }
 
-/// For every slot the title scan found empty or damaged: look in the old folders, take the valid file with the most
-/// play time, show it to CONTINUE and copy it into the real slot folder. Synchronous, relative names only.
+/// For EVERY slot: look in the old folders for a valid save NEWER than what the slot holds (later saved_at, then more play time),
+/// show it to CONTINUE and copy it into the real slot folder. PHASE Q (2026-12-13): this used to run only for empty slots and compare
+/// play time alone, so a stale slot 1 hid the newer nested copies. Nothing is deleted; the slot file it replaces is first kept as
+/// <file>.pre-migrate. Synchronous, relative names only.
 function pp_save_migrate_old() {
     var _s = global.pp.save;
     if (is_undefined(_s) || !is_struct(_s)) return 0;
     var _moved = 0;
-    show_debug_message("PP: save migrate, scanning " + string(array_length(pp_save_old_folders())) + " folders");
     var _folders = pp_save_old_folders();
+    pp_save_log("migrate: scanning " + string(array_length(_folders)) + " folders, save area " + string(game_save_id));
     for (var _slot = 1; _slot <= PP_SAVE_SLOTS; _slot++) {
-        if (pp_save_slot_used(_slot)) continue;
         var _best = undefined;
         var _best_buf = undefined;
         var _best_from = "";
         for (var f = 0; f < array_length(_folders); f++) {
+            if (_folders[f] == "default/") continue;     // the live folder: the async scan already read it
             var _name = _folders[f] + pp_save_slot_file(_slot);
             for (var _b = 0; _b < 2; _b++) {
                 var _try = _name + (_b == 1 ? ".bak" : "");
                 try {
                     if (!file_exists(_try)) continue;
-                    show_debug_message("PP: save migrate, candidate exists: " + _try);
                     var _buf = buffer_load(_try);
                     var _doc = pp_save_peek(_buf);
-                    if (is_undefined(_doc) || (!is_undefined(_best) && _doc.play_seconds < _best.play_seconds)) {
+                    pp_save_log("migrate: candidate " + _try + (is_undefined(_doc) ? " unreadable" : " saved " + string(_doc.saved_at) + " play " + string(_doc.play_seconds)));
+                    if (is_undefined(_doc) || (!is_undefined(_best) && !pp_save_doc_newer(_doc, _best))) {
                         buffer_delete(_buf);
                         continue;
                     }
@@ -359,17 +437,29 @@ function pp_save_migrate_old() {
             }
         }
         if (is_undefined(_best)) continue;
+        var _held = pp_save_slot_used(_slot) ? _s.cache[_slot - 1].data : undefined;
+        if (is_struct(_held) && !pp_save_doc_newer(_best, _held)) {
+            buffer_delete(_best_buf);
+            continue;       // the slot already holds the newer save: never overwrite it with an older one
+        }
+        try {
+            if (!directory_exists("default")) directory_create("default");
+            var _file = "default/" + pp_save_slot_file(_slot);
+            if (is_struct(_held) && file_exists(_file)) {
+                var _old = buffer_load(_file);
+                buffer_save(_old, _file + ".pre-migrate");
+                buffer_delete(_old);
+            }
+            buffer_save(_best_buf, _file);
+        } catch (_e) {
+            pp_save_reject_log("migrate slot " + string(_slot), "copy into place failed: " + string(_e.message));
+            pp_save_log("migrate slot " + string(_slot) + " copy failed: " + string(_e.message));
+        }
         _s.cache[_slot - 1] = { state: PPSaveState.ready, data: _best, error: "", note: "loaded from an older save folder" };
         _s.slot_present[_slot - 1] = true;
         _moved += 1;
-        try {
-            if (!directory_exists("default")) directory_create("default");
-            buffer_save(_best_buf, "default/" + pp_save_slot_file(_slot));
-        } catch (_e) {
-            pp_save_reject_log("migrate slot " + string(_slot), "copy into place failed: " + string(_e.message));
-        }
         buffer_delete(_best_buf);
-        show_debug_message("PP: save slot " + string(_slot) + " found in an older folder: " + _best_from);
+        pp_save_log("migrate: slot " + string(_slot) + " now holds the save from " + _best_from + " saved " + string(_best.saved_at));
     }
     return _moved;
 }
@@ -652,6 +742,7 @@ function pp_save_absent() {
 
 function pp_save_fail(_message) {
     var _s = global.pp.save;
+    pp_save_log("FAIL: " + string(_message));
     _s.state = PPSaveState.failed;
     _s.error = _message;
     _s.panel = 0;
@@ -744,9 +835,15 @@ function pp_save_async_event() {
                 _s.slot_present[_s.io_slot - 1] = true;
                 // What was just written is what the slot holds now, so the picker shows it without a re-read.
                 _s.cache[_s.io_slot - 1] = { state: PPSaveState.ready, data: _s.pending_doc, error: "", note: "" };
+                // PHASE Q: every confirmed write is logged next to the save, with the story flags that matter, so a session can be read back.
+                var _wd = _s.pending_doc;
+                pp_save_log("write ok slot " + string(_s.io_slot) + " (" + string(_s.purpose) + ") saved " + string(is_struct(_wd) ? _wd.saved_at : "?")
+                    + " calm " + string(is_struct(_wd) && variable_struct_exists(_wd.flags, "world_calm"))
+                    + " bolt " + string(is_struct(_wd) && variable_struct_exists(_wd.flags, "own_master_bolt")));
                 _s.pending_doc = undefined;
                 return true;
             }
+            pp_save_log("write FAILED slot " + string(_s.io_slot) + " (" + string(_s.purpose) + "): the runtime reported the transfer as not done");
             pp_save_fail("the save could not be written");
             return false;
 
@@ -1391,8 +1488,13 @@ function pp_save_apply() {
 
     _s.ticks = _d.play_seconds * PP_STEPS_PER_SECOND;
 
+    // PHASE Q: the calm is a state of the map, not only a flag. Re-derive the latches from the loaded ledger first (a save written one tick
+    // before world_calm latched still has all_encounters_killed and Percy resolved), so pp_overworld_new builds the calm quay at once.
+    pp_calm_evaluate();
+    pp_save_log("load slot " + string(_s.slot) + " saved " + string(_d.saved_at) + " map " + string(_d.map) + " calm " + string(pp_world_calm()));
     var _world = pp_overworld_new(_d.map, _d.spawn);
     if (is_undefined(_world)) {
+        pp_save_log("load FAILED: the saved map did not load");
         pp_save_fail("the saved map did not load");
         return false;
     }
