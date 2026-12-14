@@ -84,8 +84,11 @@ h1{position:absolute;left:0;top:30px;width:1920px;text-align:center;margin:0;fon
 .tile{position:absolute;right:50px;top:36px;width:220px;height:220px;border:6px solid %(PAPER)s;background:#3f3f46}
 .sw{position:absolute;top:276px;width:52px;height:52px;border:4px solid %(PAPER)s}
 .cap{position:absolute;right:40px;top:340px;width:300px;text-align:right;font-size:28px;color:%(GOLD1)s}
-.ch{display:inline-block;margin:16px 10px 0 0;padding:4px 14px;border:4px solid %(GOLD1)s;font-size:32px;color:%(PAPER)s}
-.stamp{position:absolute;left:80px;top:930px;font-size:50px;color:%(FAIL)s;border:8px solid %(FAIL)s;padding:4px 18px;
+.col{position:absolute;top:80px;font-size:30px;line-height:1.18}
+.col div{margin-bottom:6px}
+.col b{color:%(GOLD2)s}
+.foot{position:absolute;left:36px;bottom:16px;font-size:28px;color:%(GOLD1)s}
+.stamp{position:absolute;left:70px;top:945px;font-size:38px;color:%(FAIL)s;border:8px solid %(FAIL)s;padding:4px 18px;
  background:%(INK)s;opacity:0;animation:stampin .3s steps(3) forwards;animation-delay:14s;z-index:5}
 @keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes stampin{from{opacity:0;transform:rotate(-4deg) scale(2)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
@@ -106,17 +109,23 @@ h1{position:absolute;left:0;top:30px;width:1920px;text-align:center;margin:0;fon
 </div>
 <div class="loop">Fail: the card goes back. A bug I find in a playtest becomes a new gate.</div>
 
-<div class="panel" style="left:40px;width:1060px;animation-delay:9s"><h2>Picture: 3 colours per tile</h2>
- <p style="width:680px">The NES draws in 8 by 8 pixel tiles. Each tile may use 3 colours plus clear. A fourth colour fails the check.</p>
- <div class="tile"><img src="%(tile)s" style="width:100%%;height:100%%;image-rendering:pixelated"></div>
- <div class="sw" style="right:214px;background:%(c0)s"></div>
- <div class="sw" style="right:144px;background:%(c1)s"></div>
- <div class="sw" style="right:74px;background:%(c2)s"></div>
- <div class="cap">a real tile from Percy</div>
+<div class="panel" style="left:40px;width:820px;animation-delay:9s"><h2 style="font-size:46px">Picture: 3 colours per tile</h2>
+ <p style="width:500px;font-size:36px">The NES draws in 8 by 8 pixel tiles. Each tile may use 3 colours plus clear. A fourth colour fails the check.</p>
+ <div class="tile" style="width:180px;height:180px;right:50px;top:96px"><img src="%(tile)s" style="width:100%%;height:100%%;image-rendering:pixelated"></div>
+ <div class="sw" style="right:174px;top:292px;background:%(c0)s"></div>
+ <div class="sw" style="right:110px;top:292px;background:%(c1)s"></div>
+ <div class="sw" style="right:46px;top:292px;background:%(c2)s"></div>
+ <div class="cap" style="top:350px;font-size:24px">a real tile from Percy</div>
 </div>
-<div class="panel" style="left:1140px;width:740px;animation-delay:11.5s"><h2>Sound: 5 channels</h2>
- <p>The sound chip plays a few notes at once. A battle tune that is too plain fails the complexity check.</p>
- <p style="margin-top:0"><span class="ch">PULSE</span><span class="ch">PULSE</span><span class="ch">TRIANGLE</span><span class="ch">NOISE</span><span class="ch">SAMPLE</span></p>
+<div class="panel" style="left:900px;width:980px;animation-delay:11.5s"><h2 style="font-size:46px">Sound: what the music agents learned</h2>
+ <div class="col" style="left:36px;width:400px">
+  <div><b>PULSE</b> buzzy lead</div><div><b>TRIANGLE</b> soft bass</div><div><b>NOISE</b> drums</div>
+  <div><b>SAWTOOTH</b> brassy voice</div><div><b>SAMPLE</b> recorded drum hits</div></div>
+ <div class="col" style="left:440px;width:510px">
+  <div><b>Bach chorales:</b> tense chords resolve to restful ones (harmony check)</div>
+  <div><b>Counterpoint:</b> separate tunes that fit together (counterpoint check)</div>
+  <div><b>FF and Mother:</b> a battle tune too plain fails (complexity check)</div></div>
+ <div class="foot">VRC6: an extra Konami sound chip for the Famicom</div>
 </div>
 <div class="stamp">4 COLOURS: CHECK FAILS</div>
 </div>
@@ -136,22 +145,22 @@ SLIDES = [
     ("0:00", "Hook", 10, "Title screen of the game.",
      "This is Primordial Paradox, an NES style role playing game. I wrote no code. "
      "I directed a team of AI agents, and we learned together."),
-    ("0:10", "The bet", 26, "Choose CONTINUE. Walk the quay toward Captain Morgan while you say this.",
+    ("0:10", "The bet", 25, "Choose CONTINUE. Walk the quay toward Captain Morgan while you say this.",
      "I wanted us to learn the way the industry did. We started where modern games started: "
      "Nintendo's Famicom, Japan, 1983. The NES, its US version, arrived in 1985. "
      "My agents are programs with one job each, like a small studio. A manager plans. Builders code. "
      "A musician arranges. Testers and reviewers check. Every task is a card with a check that proves it is done."),
-    ("0:36", "Gameplay", 15, "Walk into Captain Morgan. Hit him once, then use TALK. Show the MERCY readout.",
-     "This is Town Quay in Southampton, where I studied. In a storm, Captain Morgan blocks the way. "
+    ("0:35", "Gameplay", 14, "Walk into Captain Morgan. Hit him once, then use TALK. Show the MERCY readout.",
+     "This is Town Quay in Southampton, where I studied. Captain Morgan blocks the way. "
      "I can hit him, or talk to him. Talking raises the mercy meter. Raise it enough and I can spare him."),
-    ("0:51", "Diagram", 24, "Switch to the diagram page (diagram.html). It plays by itself in about 15 seconds; stay on it.",
+    ("0:49", "Diagram", 27, "Switch to the diagram page (diagram.html). It plays by itself in about 15 seconds; stay on it.",
      "Claude agents wrote most of the code. DeepSeek worker bots, cheap models, finished about 500 task cards. "
-     "A gate is a small program that passes or fails their work. Each 8 by 8 tile gets three colours. "
-     "The sound chip has five channels, so only a few notes play at once. A fourth colour fails. "
-     "A battle tune that is too plain fails."),
-    ("1:15", "Close", 15, "Stay on the diagram, or cut back to the title screen.",
+     "Gates, small programs, pass or fail their work. Each 8 by 8 tile gets three colours; a fourth fails. "
+     "Our sound adds VRC6, an extra Konami chip for the Famicom. My music agents studied Bach's chorales, his hymns: "
+     "tense chords resolve to restful ones. Counterpoint: separate tunes that fit together. Programs check both."),
+    ("1:16", "Close", 15, "Stay on the diagram, or cut back to the title screen.",
      "I play the builds and find what the checks miss. A vision check passed sprites that looked like mud. "
-     "Each miss became a new gate. Meta's muse-image-1.0 drafted concept art. "
+     "Misses turn into new gates. Meta's muse-image-1.0 drafted concept art. "
      "The music is still in progress. Thanks for watching."),
 ]
 

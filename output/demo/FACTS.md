@@ -67,21 +67,22 @@ Arc (from the sources, not invented): the bet is hypothesis 1 in Nayil's noteboo
 | programs with one job each: manager plans, builders code, musician arranges, testers and reviewers check | `knowledge/pp-source-of-truth/01-fleet-and-nodes.md` profile table (builder, gamedev, musician, testing, audit, code-review, research-assistant) |
 | every task is a card with a check | `D:\AI Agent Automations\CLAUDE.md` "How to run a cycle" step 3; SLIDES.md 7a |
 | Town Quay in Southampton, where I studied | `data/encounters/all.json` (morgan_gate, "Captain Morgan, Town Quay"); NOTEBOOK.md p11 (MSCS Southampton) |
-| Captain Morgan blocks the way; hit or talk; mercy meter; spare | encounter id `morgan_gate`; FORM-ANSWERS.md line 25 (MERCY meter, spare). Exact spare rule (trust 3 or more, health at or under 25 percent) is simplified to "raise it enough" |
+| Captain Morgan blocks the way; hit or talk; mercy meter; spare (the storm line was cut for length) | encounter id `morgan_gate`; FORM-ANSWERS.md line 25 (MERCY meter, spare). Exact spare rule (trust 3 or more, health at or under 25 percent) is simplified to "raise it enough" |
 | Claude agents wrote most of the code | section 4: 67 of 95 commits carry Claude trailers (52 Sonnet 5.5, 15 Opus 5.5) |
 | DeepSeek worker bots, cheap models, finished about 500 task cards | section 8 |
-| a gate is a small program that passes or fails the work | FORM-ANSWERS.md line 33 |
+| gates, small programs, pass or fail their work | FORM-ANSWERS.md line 33 |
 | each 8 by 8 tile gets three colours; a fourth colour fails | `tools/nes_check.py` header lines 13 and 17 |
-| five channels, only a few notes at once | section 9 |
-| a battle tune that is too plain fails | section 9 (`tools/complexity_check.py`) |
-| a vision check passed sprites that looked like mud; each miss became a new gate | PROPOSAL.md line 21 ("judges accepted sprites a human read as mud"; "Each failure became a gate"); SLIDES.md 7b. I did not confirm the human was Nayil, so the line says "looked like mud", not "I saw" |
+| our sound adds VRC6, an extra Konami chip for the Famicom | section 9 |
+| my music agents studied Bach's chorales: tense chords resolve to restful ones | section 9 |
+| counterpoint: separate tunes that fit together; programs check both | section 9 |
+| a vision check passed sprites that looked like mud; misses turn into new gates | PROPOSAL.md line 21 ("judges accepted sprites a human read as mud"; "Each failure became a gate"); SLIDES.md 7b. I did not confirm the human was Nayil, so the line says "looked like mud", not "I saw" |
 | I play the builds and find what the checks miss | PLAYTEST-BATCH-2026-12-13.md Phase F ("playtest of 21c3c36 (four issues)") and Phase H; HANDOVER-LAPTOP.md bug list "from his laptop playtests" |
 | muse-image-1.0 drafted concept art | section 5 |
 | the music is still in progress | `knowledge/pp-source-of-truth/04-music.md` (10 of 19 cue rows have audio; revamp cues not wired) |
 
 Left out on purpose: 15 workers, 23k lines, test totals, live typed TALK (no bridge on the laptop), the Flintlock, "clean room".
 
-Word count: `python output/demo/check_script.py` gives 230 spoken words (25, 65, 38, 63, 39), PASS (limits 195 to 235). Pace about 2.55 words per second, so the slide timestamps are 0:00, 0:10, 0:36, 0:51, 1:15, end about 1:30.
+Word count: `python output/demo/check_script.py` gives 233 spoken words (25, 65, 35, 70, 38), PASS (limits 195 to 235; it also fails on dashes, banned words, network references and any channel count such as "five channels" in either page). Pace about 2.55 words per second, so the slide timestamps are 0:00, 0:10, 0:35, 0:49, 1:16, end about 1:31.
 
 ## 8. DeepSeek workers on PP (Nayil, 2026-12-13: they were among the workers)
 
@@ -92,8 +93,15 @@ Command (read only; board through the CLI, no credential file opened):
 Result 2026-12-13: 1,644 cards on the board. 502 cards are status done, assigned to the 7 PP worker profiles, and name "primordial" in title, body or workspace path: testing 110, gamedev 92, musician 92, builder 74, research-assistant 58, audit 45, code-review 31. Model override: none on 487 (the profile default, `deepseek-v4.1-flash` on opencode-go per section 1), deepseek-v4.1-flash on 8, deepseek-v4-pro on 6, kimi-k3.1-pro on 1. So 495 ran on DeepSeek Flash by config. Completed between 2026-10-19 and 2026-12-13 (UTC, field completed_at).
 Caveats: "done" is the board status, not an audit of each card; the profile default model was read from today's config, so an older card may have run on an older default; README line 351 says Claude subagents did worker jobs while Hermes was out of credits. The script says "about 500", the diagram says "DeepSeek bots take cards" with no number.
 
-## 9. NES sound limits and the music check that exists
+## 9. Sound: VRC6 and what the music agents learned (Nayil's change, 2026-12-13)
 
-- The NES sound chip (2A03 APU) has five channels: Pulse 1, Pulse 2, Triangle, Noise, DMC (a 1 bit sample channel): `knowledge/pp-source-of-truth/09-nes-era-and-constraints.md` lines 33 to 40 (source nesdev.org/wiki/APU). PP also uses the Konami VRC6 cartridge chip for three more voices (same file line 42; `tools/arrange_tonal.py` lines 10 to 21). The script says "the sound chip has five channels", which is true of the NES chip; it does not claim PP uses only five.
-- The music check named on screen is `tools/complexity_check.py`: battle profile gates syncopation_rate 0.10, distinct_durations 6, max_same_dur_run 4, melody_range 24, chromatic_step_rate 0.10, contour_complexity 0.45, leap_rate 0.20, pitch_classes_used 9 (lines 19 to 29); exit 1 when any gate fails. No repo check counts channels; the arranger assigns one role per channel by construction, so the page does not claim a channel gate.
-- The soundtrack is not finished (section 7, last table row).
+No channel count appears on either page (Nayil's order). The sounds are named with a short description instead.
+
+- VRC6 is what PP uses, alongside the NES chip (2A03): `tools/render_chip.py` lines 13 to 19 (vrc6 pulse a, vrc6 pulse b, "Konami VRC6 sawtooth", source nesdev.org/wiki/VRC6_audio); `knowledge/soundtrack-revamp-2026-12-11/BRIEF.md` line 14 ("2A03 (pulse 1, pulse 2, triangle, noise, dpcm) plus VRC6 (pulse a, pulse b, saw)"); `tools/arrange_tonal.py` lines 10 to 21. VRC6 is a Konami cartridge chip for the Famicom: `knowledge/pp-source-of-truth/09-nes-era-and-constraints.md` line 42. Nothing in the repo contradicts this.
+- Sound labels on the diagram and their roles: PULSE lead (arrange_tonal.py line 10, vrc6 pulse a carries the melody), TRIANGLE bass (line 14), NOISE drums and SAMPLE (DPCM) drum hits (line 21; 09 file line 40: "used for drum samples and bass hits"), SAWTOOTH brassy voice (BRIEF.md line 32: "brass-like VRC6 saw lead").
+- Bach chorales: the harmony study counted Bach in the music21 corpus, 413 works, mostly chorales (`knowledge/classical-harmony-study/HARMONY-STUDY.md` line 14); "Every phrase ends with a cadence" (lines 45 to 47). Mozart, Haydn and Vivaldi were also studied; the script names only Bach.
+- Resolution (tense chords move to restful ones): rule 2 "A dominant ... goes to the tonic" and rules 5 to 7 on cadences and the loop seam, HARMONY-STUDY.md lines 79 to 90, "enforced by `tools/harmony.py check`; a failed rule fails the cue". `tools/harmony.py` docstring lines 10 to 24: built on `data/harmony_model.json` learned from Bach (400+ chorales), Mozart, Haydn, Vivaldi; check fails on unresolved dominants and missing cadences, exit 0 only when no hard rule fails.
+- Counterpoint (separate tunes that fit together): `tools/counterpoint/check.py` lines 1 to 12 reports counterpoint violations with bar and beat and compares the rate with a Bach calibration (`tools/counterpoint/calibration.json`); engine `tools/counterpoint/rules.py`. Melody against bass parallel fifths are also in harmony rule 10 (HARMONY-STUDY.md lines 95 to 97).
+- Battle themes from Final Fantasy I to III and Mother: `knowledge/nes-reference-study/COMPLEXITY-STUDY.md` line 4; gates in `tools/complexity_check.py` lines 19 to 29 (battle profile: syncopation_rate 0.10, distinct_durations 6, max_same_dur_run 4, melody_range 24, chromatic_step_rate 0.10, contour_complexity 0.45, leap_rate 0.20, pitch_classes_used 9); exit 1 when a gate fails. Shown on the diagram only, not spoken.
+- "Programs check both" means harmony.py check (resolution) and counterpoint/check.py (counterpoint). Whether every shipped cue ran both is not claimed.
+- The soundtrack is not finished: `knowledge/pp-source-of-truth/04-music.md` (10 of 19 cue rows have audio; revamp cues not wired into data/audio.json). The close says "The music is still in progress".

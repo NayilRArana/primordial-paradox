@@ -43,10 +43,13 @@ def main():
         if os.path.exists(p) and re.search("[\u2013\u2014]", read(name)):
             fails.append("dash in " + name)
     for name in ("script_slides.html", "diagram.html"):
+        if re.search(r"\b(?:\d+|one|two|three|four|five|six|seven|eight)\s+(?:sound\s+)?channels?\b", read(name), re.I):
+            fails.append("channel count in " + name)
+    for name in ("script_slides.html", "diagram.html"):
         txt = read(name)
         if re.search(r"(?:src|href)=[\"']https?:|url\(\s*[\"']?https?:|@import|<link ", txt):
             fails.append("network reference in " + name)
-    print("FAIL: " + "; ".join(fails) if fails else "PASS: word count, banned words, dashes, network")
+    print("FAIL: " + "; ".join(fails) if fails else "PASS: word count, banned words, dashes, channel count, network")
     return 1 if fails else 0
 
 
