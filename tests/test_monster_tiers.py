@@ -111,7 +111,7 @@ def test_gml_pins():
     ow = gml("game/scripts/pp_overworld/pp_overworld.gml")
     assert "_world.calm_state = _calm;\n        // TIERS 2026-12-13" in ow
     pm = gml("game/scripts/pp_pause_menu/pp_pause_menu.gml")
-    assert 'PP_OBJ_KILL_TEXT "Kill every monster."' in pm and "pp_monster_count(_ledger)" in pm
+    assert 'id: "monsters"' not in pm and "pp_storm_dealt_count(_ledger)" in pm   # Phase P: one side quest row
 
 
 def test_calm_cue_is_a_finished_cue():

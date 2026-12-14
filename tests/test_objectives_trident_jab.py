@@ -92,9 +92,6 @@ def objectives(flags, spares=0):
     gone = bool(flags.get("percy_resolved") or flags.get("percy_killed") or flags.get("percy_spared"))
     # PHASE I 2026-12-13: main quest 1 is Morgan and Percy (one DONE line once Percy is gone); main quest 2 is the monsters alone
     out = [{"id": "main", "state": "done" if (gone or "open" not in (morgan, percy)) else "open", "targets": [] if gone else [morgan, percy]}]
-    if gone:
-        mg = sum(1 for c in MONSTER_IDS if flags.get("kill_" + c) or flags.get("dealt_" + c))
-        out.append({"id": "monsters", "state": "done" if mg >= len(MONSTER_IDS) else "open", "have": mg, "total": len(MONSTER_IDS)})
     have = sum(1 for c in COUNTED if dealt(flags, c))
     done = bool(flags.get("own_master_bolt"))
     state = "done" if done else "open"
@@ -131,21 +128,20 @@ def test_after_percy_spared_sparing_counts_and_town_appears():
     f = {"morgan_resolved": True, "morgan_killed": True, "percy_spared": True, "percy_resolved": True, "percy_recruited": True}
     o = objectives(f, spares=1)
     assert o[0]["state"] == "done" and o[0]["targets"] == []      # Morgan and Percy: one DONE line
-    assert o[1]["id"] == "monsters" and o[1]["state"] == "open" and (o[1]["have"], o[1]["total"]) == (0, 4)   # post Percy: monsters alone
-    assert ids(o) == ["main", "monsters", "bolt", "town"] and o[2]["state"] == "open"
+    assert ids(o) == ["main", "bolt", "town"] and o[1]["state"] == "open"   # Phase P: the monsters are the side quest, not a second main quest
 
 
 def test_after_percy_killed_with_and_without_all_storm_enemies():
     f = {"morgan_resolved": True, "morgan_killed": True, "percy_killed": True, "percy_dead": True, "percy_resolved": True}
     f.update({"kill_" + c: True for c in COUNTED[:4]})
     o = objectives(f)
-    assert o[1]["state"] == "open" and (o[1]["have"], o[1]["total"]) == (3, 4) and ids(o) == ["main", "monsters", "bolt", "town"]
-    assert (o[2]["state"], o[2]["have"]) == ("open", 4)       # still listed after Percy while enemies remain
+    assert ids(o) == ["main", "bolt", "town"]
+    assert (o[1]["state"], o[1]["have"]) == ("open", 4)       # still listed after Percy while enemies remain
     f.update({"kill_" + c: True for c in COUNTED})
     f["all_encounters_killed"] = True
     f["own_master_bolt"] = True      # the latch grants it the moment the sixth is dealt with
     o = objectives(f)
-    assert (o[2]["state"], o[2]["have"], o[2]["total"]) == ("done", 5, 5) and o[1]["state"] == "done"
+    assert (o[1]["state"], o[1]["have"], o[1]["total"]) == ("done", 5, 5)
 
 
 def test_master_bolt_owned_is_done():
@@ -155,7 +151,7 @@ def test_master_bolt_owned_is_done():
 def test_old_save_uses_only_existing_flags():
     # a save from before percy_resolved existed carries percy_killed alone; the town quest still opens
     o = objectives({"morgan_killed": True, "percy_killed": True})
-    assert o[0]["state"] == "done" and "town" in ids(o) and "monsters" in ids(o)
+    assert o[0]["state"] == "done" and "town" in ids(o) and "monsters" not in ids(o)
     assert not (set(["morgan_killed", "kill_morgan_gate", "morgan_spared", "morgan_resolved", "percy_killed", "percy_dead",
                      "percy_spared", "percy_recruited", "percy_resolved", "own_master_bolt", "all_encounters_killed"]) - FLAGS)
 
@@ -165,12 +161,12 @@ def test_old_save_uses_only_existing_flags():
 def test_gml_matches_the_mirror():
     for needle in ('["morgan_killed", "kill_morgan_gate"]', '["morgan_spared"]', '"morgan_resolved"',
                    '["percy_killed", "percy_dead", "kill_percy"]', '["percy_spared", "percy_recruited"]', '"percy_resolved"',
-                   'pp_ledger_flag(_ledger, "own_master_bolt")', "pp_monster_count(_ledger)", "pp_objectives_percy_gone(_ledger)",
+                   'pp_ledger_flag(_ledger, "own_master_bolt")', "pp_objectives_percy_gone(_ledger)",
                    '_menu.mode == 2', 'pp_pressed("right")', "function pp_pause_menu_objectives_draw"):
         assert needle in PAUSE, needle
-    assert 'PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."' in PAUSE
-    assert 'PP_OBJ_BOLT_TEXT "Defeat Morgan and every monster to earn it."' in PAUSE
-    assert 'PP_OBJ_KILL_TEXT "Kill every monster."' in PAUSE and "Morgan" not in 'Kill every monster.'
+    assert 'PP_OBJ_MAIN_TEXT "Defeat Morgan and Percy."' in PAUSE and "storm" not in "Defeat Morgan and Percy."
+    assert 'PP_OBJ_BOLT_TEXT "Defeat every monster to earn the Master Bolt and calm the storm."' in PAUSE
+    assert "PP_OBJ_KILL_TEXT" not in PAUSE and 'id: "monsters"' not in PAUSE
     assert 'PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."' in PAUSE
     pw = DIR.index("function pp_battle_step_resolve")
     assert pw > 0 and re.search(r"pp_world_percy_gone", gml("game/scripts/pp_overworld/pp_overworld.gml"))
@@ -189,20 +185,20 @@ def wrap(text, cols=28):
 
 def test_layout_fits_the_frame_and_font():
     texts = dict(re.findall(r'#macro PP_OBJ_(\w+)_TEXT "([^"]+)"', PAUSE))
-    assert set(texts) == {"MAIN", "KILL", "BOLT", "TOWN"}          # main quest 1, main quest 2 (the monsters), Master Bolt, town
+    assert set(texts) == {"MAIN", "BOLT", "TOWN"}          # main quest, the monsters side quest (Master Bolt and calm), town
     for t in texts.values():
         assert all(len(r) <= 28 for r in wrap(t))
     # PHASE I: one block per goal and a blank row between blocks; the page scrolls when the blocks outgrow 19 rows
-    after_percy = (1 + len(wrap(texts["MAIN"]))) + 1 + (1 + len(wrap(texts["KILL"])) + 2) + 1 + (1 + len(wrap(texts["BOLT"])) + 1) + 1 + (1 + len(wrap(texts["TOWN"])) + 1)
-    assert after_percy >= 19 and "function pp_pause_menu_objectives_scroll" in PAUSE and "PP_OBJ_ROWS 19" in PAUSE
+    after_percy = (1 + len(wrap(texts["MAIN"]))) + 1 + (1 + len(wrap(texts["BOLT"])) + 1) + 1 + (1 + len(wrap(texts["TOWN"])) + 1)
+    assert after_percy <= 19 and "function pp_pause_menu_objectives_scroll" in PAUSE and "PP_OBJ_ROWS 19" in PAUSE
     assert 'if (i < array_length(_rows) - 1) array_push(_out, { t: "", right: ""' in PAUSE      # the blank row between goals
 
 
-def test_kill_every_monster_never_mentions_morgan():
-    block = PAUSE[PAUSE.index('id: "monsters"'):PAUSE.index('id: "bolt"')]
-    assert "Morgan" not in block and "MORGAN" not in block
-    assert "Morgan" not in texts_of("KILL")
-    assert "Morgan and every monster" in texts_of("BOLT")      # the bolt needs Morgan: said once, plainly
+def test_main_quest_has_no_storm_and_the_side_quest_carries_the_monsters():
+    assert "storm" not in texts_of("MAIN").lower() and texts_of("MAIN") == "Defeat Morgan and Percy."
+    side = texts_of("BOLT")
+    assert "every monster" in side and "Master Bolt" in side and "calm the storm" in side
+    assert all(len(r) <= 28 for r in wrap(side)) and all(len(r) <= 28 for r in wrap(texts_of("MAIN")))
 
 
 def texts_of(name):

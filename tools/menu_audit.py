@@ -88,9 +88,8 @@ def screens():
     s = Screen("pause_objectives")
     s.window(8, 8, 30, 26)
     s.text("OBJECTIVES", 16, 16)
-    rows = [("MAIN QUEST", "DONE"), ("Calm the storm: defeat", ""), ("Morgan and Percy.", ""), ("", ""), ("MAIN QUEST 2", "OPEN"), ("Kill every monster.", ""),
-            ("KILLED 1 of 4", ""), ("NEXT: clear the quay.", ""), ("", ""), ("SIDE: MASTER BOLT", "OPEN"), ("Defeat Morgan and every", ""),
-            ("monster to earn it.", ""), ("DEALT WITH 2 of 5", ""), ("", ""), ("SIDE: TOWN", "OPEN"), ("Talk to the NPCs, see what", ""), ("happens, and find the shops.", ""), ("Mind the heat and police.", ""), ("NEXT: try the quay shop.", "")]
+    rows = [("MAIN QUEST", "DONE"), ("Defeat Morgan and Percy.", ""), ("", ""), ("SIDE: MASTER BOLT", "OPEN"), ("Defeat every monster to earn", ""),
+            ("the Master Bolt and calm", ""), ("the storm.", ""), ("DEALT WITH 2 of 5", ""), ("", ""), ("SIDE: TOWN", "OPEN"), ("Talk to the NPCs, see what", ""), ("happens, and find the shops.", ""), ("Mind the heat and police.", ""), ("NEXT: try the quay shop.", "")]
     for i, (t, r) in enumerate(rows[:19]):
         if t:
             s.text(t, 16, 32 + i * 8)

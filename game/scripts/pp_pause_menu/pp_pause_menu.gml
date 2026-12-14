@@ -255,16 +255,15 @@ function pp_pause_menu_equip_draw(_menu) {
 //   TIERS 2026-12-13: once Percy is out of the story (killed, spared or resolved) the main quest becomes "Get rid of the
 //   monsters to calm the storm." with KILLED N of M over the monsters (data tier "monster"; pp_monster_count). Monsters
 //   cannot be spared, so the count is kills (an older save's spared monster counts as gone).
-//   SIDE QUEST, Master Bolt: "Deal with Morgan and kill every monster." The grant is pp_storm_bolt_latch (every counted
+//   PHASE P: MAIN QUEST "Defeat Morgan and Percy." (no storm). SIDE QUEST, Master Bolt: "Defeat every monster to earn the Master Bolt and calm the storm." The grant is pp_storm_bolt_latch (every counted
 //   storm encounter dealt with, pp_storm_dealt_count); the row shows Morgan's state and points at the main quest for the
 //   monsters, so they are counted once. Done when the Master Bolt is owned (own_master_bolt). There is no MISSED state.
 //   SIDE QUEST, town: appears once Percy is out of the story (percy_resolved, percy_killed or percy_spared, the gate
 //   pp_world_percy_gone reads for pedestrians and police). The game tracks neither NPCs talked to nor shops visited,
 //   so it has no counter and no done state: it stays OPEN.
 // The font sheet has no plus, greater than or percent sign: the texts below use only glyphs it has.
-#macro PP_OBJ_MAIN_TEXT "Calm the storm: defeat Morgan and Percy."
-#macro PP_OBJ_BOLT_TEXT "Defeat Morgan and every monster to earn it."
-#macro PP_OBJ_KILL_TEXT "Kill every monster."
+#macro PP_OBJ_MAIN_TEXT "Defeat Morgan and Percy."
+#macro PP_OBJ_BOLT_TEXT "Defeat every monster to earn the Master Bolt and calm the storm."
 #macro PP_OBJ_ROWS 19
 #macro PP_OBJ_TOWN_TEXT "Talk to the NPCs, see what happens, and find the shops. Mind the heat and police."
 
@@ -303,15 +302,7 @@ function pp_objectives_list(_ledger) {
         targets: _gone ? [] : [ { label: "MORGAN", state: _morgan }, { label: "PERCY", state: _percy } ],
         progress: "", hint: (_morgan == "open") ? "NEXT: Morgan, at the gate." : "NEXT: Percy, on the bridge."
     });
-    if (_gone) {
-        var _m = pp_monster_count(_ledger);
-        array_push(_out, {
-            id: "monsters", kind: "MAIN QUEST 2", text: PP_OBJ_KILL_TEXT,
-            state: (_m.total > 0 && _m.have >= _m.total) ? "done" : "open",
-            targets: [], progress: "KILLED " + string(_m.have) + " of " + string(_m.total),
-            hint: "NEXT: clear the quay."
-        });
-    }
+    // PHASE P 2026-12-13 (Nayil): the main quest is only Morgan and Percy; the monsters, the Master Bolt and the calm are one SIDE quest.
     var _k = pp_objectives_kill_count(_ledger);
     var _bolt_done = pp_ledger_flag(_ledger, "own_master_bolt");
     var _bolt_state = _bolt_done ? "done" : "open";
