@@ -253,6 +253,7 @@ function pp_title_state_new(_phase) {
         slot_mode: "continue",
         slot_index: 0,
         slot_confirm: false,
+        settings_row: 0,
         slot_yes: false,
         scroll: 0,
         logo_alpha: 0,
@@ -373,8 +374,14 @@ function pp_title_step(_params) {
     }
 
     if (_s.phase == "settings") {
-        // The placeholder screen has one row, BACK, and both the confirm and the cancel key leave it.
-        if (pp_pressed("confirm") || pp_pressed("cancel")) {
+        // Two rows: VOLUME (left and right change the step, heard and written at once) and BACK.
+        var _row = _s.settings_row;
+        if (pp_menu_axis("up", "down") != 0) {
+            _s.settings_row = 1 - _row;
+            pp_audio_play("menu_move");
+        } else if (_row == 0 && pp_menu_axis("left", "right") != 0) {
+            if (pp_settings_step_volume(pp_menu_axis("left", "right"))) pp_audio_play("menu_move");
+        } else if (pp_pressed("cancel") || (_row == 1 && pp_pressed("confirm"))) {
             _s.phase = "menu";
             pp_audio_play("menu_cancel");
         }
@@ -512,6 +519,7 @@ function pp_title_select(_s) {
     if (_name == "SETTINGS") {
         pp_audio_play("menu_select");
         _s.phase = "settings";
+        _s.settings_row = 0;
         return;
     }
     if (_name == "QUIT") {
@@ -893,16 +901,18 @@ function pp_title_draw_disabled(_text, _centre_x, _y) {
     return _w;
 }
 
-/// The settings placeholder: a title and one row, BACK, inside the same window frame as the menu (26 by 9 tiles).
+/// The settings page: a title, the VOLUME row (a step from 0 to 10) and BACK, inside the same window frame as the menu
+/// (26 by 9 tiles).
 function pp_title_draw_settings(_s) {
     if (!pp_window_draw(24, 84, 26, 9, 1)) pp_title_draw_window_plain(24, 84, 208, 72);
     draw_set_alpha(1);
     pp_font_draw_centre("SETTINGS", PP_FRAME_W / 2, 92, 1);
-    pp_title_draw_disabled("SETTINGS ARE ON SHORE LEAVE", PP_FRAME_W / 2, 108);
-    pp_font_draw_centre("BACK", PP_FRAME_W / 2, 128, 1);
+    pp_font_draw_centre("VOLUME  [ " + string(global.pp_volume) + " ]", PP_FRAME_W / 2, 108, 1);
+    pp_title_draw_disabled("LEFT RIGHT CHANGE", PP_FRAME_W / 2, 124);
+    pp_font_draw_centre("BACK", PP_FRAME_W / 2, 140, 1);
     if (pp_art_has("spr_pp_menu_cursor")) {
         var _cursor = floor(_s.steps / PP_TITLE_CURSOR_PERIOD) mod 2;
-        pp_art_draw("spr_pp_menu_cursor", _cursor, PP_FRAME_W / 2 - 40, 128, PP_UNTINTED, 1);
+        pp_art_draw("spr_pp_menu_cursor", _cursor, PP_FRAME_W / 2 - 64, 108 + _s.settings_row * 32, PP_UNTINTED, 1);
     }
     pp_title_draw_copy();
 }

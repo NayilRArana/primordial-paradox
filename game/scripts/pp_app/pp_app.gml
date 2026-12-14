@@ -45,11 +45,61 @@ function pp_app_mute_from_env() {
     return true;
 }
 
+/// Master volume (card VOLUME-1, Nayil 2026-12-14): one step number 0 to 10, 10 the full volume the game always had.
+/// It is kept in its own small file, pp_settings.txt, in the save area (named through pp_save_area_path like every other
+/// file there), never in a save slot, so CONTINUE and the saves are untouched. A missing or unreadable file means 10.
+#macro PP_VOLUME_MAX 10
+#macro PP_SETTINGS_FILE "pp_settings.txt"
+
+/// A volume step as a whole number from 0 to PP_VOLUME_MAX; anything that is not a number is full volume.
+function pp_settings_clamp(_v) {
+    if (!is_real(_v)) return PP_VOLUME_MAX;
+    return clamp(round(_v), 0, PP_VOLUME_MAX);
+}
+
+/// Put the current step on the master bus now. audio_master_gain scales every sound (music, effects, blips; battle and
+/// overworld alike), so this one call is the whole effect. A PP_MUTE run keeps the master at 0.
+function pp_settings_apply() {
+    if (variable_global_exists("pp_muted") && global.pp_muted) return;
+    audio_master_gain(pp_settings_clamp(global.pp_volume) / PP_VOLUME_MAX);
+}
+
+/// Read pp_settings.txt ("volume=7") and apply it. Never throws; a bad file leaves full volume.
+function pp_settings_load_apply() {
+    global.pp_volume = PP_VOLUME_MAX;
+    var _path = pp_save_area_path(PP_SETTINGS_FILE);
+    if (file_exists(_path)) {
+        var _f = file_text_open_read(_path);
+        if (_f != -1) {
+            var _line = file_text_read_string(_f);
+            file_text_close(_f);
+            var _digits = string_digits(_line);
+            if (string_pos("volume=", _line) == 1 && string_length(_digits) > 0) global.pp_volume = pp_settings_clamp(real(_digits));
+        }
+    }
+    pp_settings_apply();
+}
+
+/// Change the step by _dir (-1 or 1), apply it at once and write it down. Returns true when the step moved.
+function pp_settings_step_volume(_dir) {
+    var _old = global.pp_volume;
+    global.pp_volume = pp_settings_clamp(_old + _dir);
+    pp_settings_apply();
+    if (global.pp_volume == _old) return false;
+    var _f = file_text_open_write(pp_save_area_path(PP_SETTINGS_FILE));
+    if (_f != -1) {
+        file_text_write_string(_f, "volume=" + string(global.pp_volume));
+        file_text_close(_f);
+    }
+    return true;
+}
+
 /// Create the game frame, load data, register the modes that exist, and enter boot.
 /// Called once from obj_pp_game's Create event.
 function pp_app_boot() {
     // Card CAPTURE-QUIET: the mute is decided before anything can play, and before a mode is entered.
-    pp_app_mute_from_env();
+    global.pp_muted = pp_app_mute_from_env();
+    pp_settings_load_apply();
     global.pp = {
         data: undefined,
         input: undefined,

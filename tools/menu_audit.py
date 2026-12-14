@@ -136,9 +136,10 @@ def screens():
     s = Screen("title_options")
     s.window(24, 84, 26, 9)
     s.centre("SETTINGS", 128, 92)
-    s.centre("SETTINGS ARE ON SHORE LEAVE", 128, 108)
-    s.centre("BACK", 128, 128)
-    s.cursor(128 - 40, 128)
+    s.centre("VOLUME  [ 10 ]", 128, 108)
+    s.centre("LEFT RIGHT CHANGE", 128, 124)
+    s.centre("BACK", 128, 140)
+    s.cursor(128 - 64, 108)
     out.append(s)
 
     s = Screen("title_overwrite")
