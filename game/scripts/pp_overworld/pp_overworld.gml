@@ -894,6 +894,24 @@ function pp_overworld_spare_effect(_world, _encounter_id) {
         pp_ledger_add_civilian_kill(global.pp_ledger);
         show_debug_message("PP: damaged mercy counted as one wanted incident");
     }
+    // PHASE O: the ambulance takes them for the run. The flag is saved; the live actors (Mollie Dunn's rows name this
+    // encounter in fight_encounter) and every marker of this encounter leave now, and the placement rules keep them off after a load.
+    pp_ledger_set_flag(global.pp_ledger, pp_encounter_nhs_flag(_encounter_id), true);
+    if (is_array(_world.map.actors)) {
+        for (var _ni = 0; _ni < array_length(_world.map.actors); _ni++) {
+            var _na = _world.map.actors[_ni];
+            if (variable_struct_exists(_na, "fight_encounter") && string(_na.fight_encounter) == string(_encounter_id)) pp_world_destroy_actor(_world, string(_na.id));
+        }
+    }
+    var _ntrs = _world.map.triggers;
+    for (var _nj = 0; _nj < array_length(_ntrs); _nj++) {
+        if (string(_ntrs[_nj].kind) != "marker") continue;
+        var _nmatch = (string(_ntrs[_nj].id) == string(_encounter_id));
+        if (!_nmatch && variable_struct_exists(_ntrs[_nj], "marker_kind") && string(_ntrs[_nj].marker_kind) == "pedestrian") {
+            _nmatch = (pp_overworld_ped_encounter(_ntrs[_nj]) == string(_encounter_id));
+        }
+        if (_nmatch) _world.marker_off[$ string(_ntrs[_nj].x) + "_" + string(_ntrs[_nj].y)] = 999999;
+    }
     _world.dialogue = pp_dialogue_open("mercy_nhs");
     show_debug_message("PP: NPC taken to hospital by the NHS " + string(_encounter_id) + " damage " + string(_damage));
 }
@@ -950,6 +968,7 @@ function pp_overworld_marker_hidden(_tr) {
         // NPC stays gone after a load. The old respawn clock brought them back.
         var _enc = pp_overworld_ped_encounter(_tr);
         if (_enc != "" && pp_ledger_flag(global.pp_ledger, pp_encounter_kill_flag(_enc))) return true;
+        if (_enc != "" && pp_ledger_flag(global.pp_ledger, pp_encounter_nhs_flag(_enc))) return true;
         // 2026-12-12 (Nayil): no pedestrian exists (no draw, no collision, no interaction, no fight) until Percy is
         // resolved, the Solent student included; the old look 9 exception stood him on the quay before Percy.
         return !pp_world_percy_gone();
@@ -2265,6 +2284,10 @@ function pp_overworld_actor_new(_a) {
     if (pp_party_actor_recruited(string(_a.id))) return undefined;
     if (variable_struct_exists(_a, "gone_flag") && string(_a.gone_flag) != ""
         && pp_ledger_flag(global.pp_ledger, string(_a.gone_flag))) return undefined;
+    // PHASE O: an actor that offers a fight (fight_encounter) is gone once the ambulance took that person; the spared variant
+    // names the same flag as its gone_flag in the map row. Saved flag, so a Continue keeps her gone.
+    if (variable_struct_exists(_a, "fight_encounter") && string(_a.fight_encounter) != ""
+        && pp_ledger_flag(global.pp_ledger, pp_encounter_nhs_flag(string(_a.fight_encounter)))) return undefined;
     // R8: an actor may name a condition flag (the dealer, after Morgan). A leading ! inverts it, the same rule a
     // trigger condition uses in pp_overworld_fire, so one field carries both ways.
     if (variable_struct_exists(_a, "condition") && string(_a.condition) != "") {

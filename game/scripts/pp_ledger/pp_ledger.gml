@@ -259,6 +259,13 @@ function pp_encounter_kill_flag(_encounter_id) {
     return "kill_" + string(_encounter_id);
 }
 
+/// PHASE O (2026-12-13): the flag an ambulance leaves. A spare after damage sends the person to hospital for the run:
+/// the flag is a plain ledger flag, so it is in the save and a Continue keeps them gone (map actors, spared variants
+/// and pedestrian markers all read it).
+function pp_encounter_nhs_flag(_encounter_id) {
+    return "nhs_" + string(_encounter_id);
+}
+
 /// Does this encounter row count towards the unlock? Every fight does except a forced defeat and a row that says
 /// unlock_exempt (Percy: the unlock exists to help beat him, so it cannot wait for him to die).
 function pp_encounter_counts_for_unlock(_enc) {

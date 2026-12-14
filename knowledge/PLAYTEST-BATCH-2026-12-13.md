@@ -116,3 +116,11 @@ Phase K (own commit and zip):
 - [x] 4 Turn order (extra_used per member, tick after the pair; tests/test_phase_n_logic.py) Zander, Zander, Percy; Jittery counter drops after the pair
 - [x] 5 Enemy targets (random pick and per-member soul already existed; Percy's heart recoloured red so it differs from Zander's blue; test added) either party member by chance; heart colour and damage follow the target
 - [x] 6 Knocked out (status knocked_out at 0 hp, a healing item goes to a knocked out member first, defeat only when all are down, never saved) status at 0 hp, healing revives, loss only when both are down, old saves load
+
+## Phase O checklist (Nayil's play of 37f6ab5; army sheet retry job keeps running, no sprite or KNOWN_OFF_PIPELINE edits)
+- [ ] 1 Grenade Out explodes with a visible blast that can hurt
+- [ ] 2 Warnings derive from bullet data; every pattern audited; test
+- [x] 3 "redbrick is highfield" line removed cleanly
+- [x] 4 Mollie ambulance: sprite removed, survives save and continue; other ambulance cases audited
+
+Item 3: Solent student line replaced with 'Placements, not essays'; test pins no redbrick. Item 4 (Nayil's rule: damaged then spared or killed leaves, undamaged spare stays): flag nhs_<encounter> set in pp_overworld_spare_effect, read by actor placement, spared variant (gone_flag) and pedestrian markers; save accepts kill_ and nhs_ prefixes (kill_walk_* flags were being dropped on load before). Police always leave after a fight (chasers). tests/test_ambulance.py.

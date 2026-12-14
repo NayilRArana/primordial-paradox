@@ -1026,7 +1026,8 @@
           "facing": "left",
           "kind": "student",
           "dialogue": "quay_mollie_spared",
-          "condition": "mollie_dunn_spared"
+          "condition": "mollie_dunn_spared",
+          "gone_flag": "nhs_mollie_dunn"
         }
       ],
       "rails": [],

@@ -201,7 +201,7 @@ def test_solent_student_placed_findable_with_correct_facts():
     dlg = {d["id"]: d for d in load("data", "dialogue", "all.json")["dialogue"]}
     text = " ".join(ln for d in dlg.values() if "solent" in d["id"] for ln in d["lines"])
     assert "Post 1992" in text, "Solent is a post 1992 university, not redbrick"
-    assert "Redbrick is Highfield" in text, "the redbrick one is the University of Southampton"
+    assert "redbrick" not in text.lower(), "Phase O: the redbrick line was removed"
     for d in dlg.values():
         if "solent" not in d["id"]:
             continue
