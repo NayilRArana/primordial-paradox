@@ -134,6 +134,16 @@ def main() -> int:
         print("BUILD FAIL: tools/run.ps1 is missing")
         return 1
 
+    # PHASE N 2026-12-13: a battle sheet not made by the one pipeline (tools/ped_sprites_gen.py) fails the build before anything compiles.
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import check_battle_provenance
+    provenance = check_battle_provenance.problems()
+    if provenance:
+        for line in provenance:
+            print("PROVENANCE FAIL: %s" % line)
+        print("BUILD FAIL: battle sprite provenance (see tools/check_battle_provenance.py)")
+        return 1
+
     started_at = time.time()
     returncode, output = run_command(gate_command())
     for line in output.splitlines():
