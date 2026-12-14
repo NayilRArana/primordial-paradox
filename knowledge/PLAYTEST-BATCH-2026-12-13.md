@@ -108,3 +108,11 @@ Phase K (own commit and zip):
 - [x] 5 Police spare (no spare on low health for police; full meter only; tests/test_police_spare.py) needs a full mercy meter (or the intended rule is stated)
 - [x] 6 Statuses (ledger.members[id].effects; counted in battle rounds only, overworld steps do not tick; a save star clears them; optional save key) persist between battles, count down by turns, saved and loaded
 - [x] 7 Army tier (the quay has 8 pedestrian markers plus Mollie; civilian kills only count; thresholds were 1,2,4,7,10, now 1,2,3,4,6, so heat 4 = 4 kills and heat 5 = 6 kills; police kills still do not add heat by the 2026-12-02 rule) reachable (civilian count versus heat thresholds)
+
+## Phase N checklist (Nayil's playtest of 3de11f8)
+- [x] 1 Mollie battle talk rewritten (tools/make_mollie_talk.py: five taunts, reply chosen by the game's own pool index so it answers the line; tests/test_mollie_talk.py) (taunts and answering replies, fits boxes)
+- [ ] 2 Brolly Brigade threatens a moving player and looks better
+- [ ] 3 Soldier Squad redone through ped_sprites_gen; provenance audit, build failing provenance test, root cause
+- [x] 4 Turn order (extra_used per member, tick after the pair; tests/test_phase_n_logic.py) Zander, Zander, Percy; Jittery counter drops after the pair
+- [x] 5 Enemy targets (random pick and per-member soul already existed; Percy's heart recoloured red so it differs from Zander's blue; test added) either party member by chance; heart colour and damage follow the target
+- [x] 6 Knocked out (status knocked_out at 0 hp, a healing item goes to a knocked out member first, defeat only when all are down, never saved) status at 0 hp, healing revives, loss only when both are down, old saves load

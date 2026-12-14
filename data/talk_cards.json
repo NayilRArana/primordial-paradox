@@ -4079,52 +4079,64 @@
       "enemy": "mollie_dunn",
       "phase": "",
       "version": 1,
-      "voice": "Proud practical teasing about the bigger uni down the road",
+      "voice": "Sheepish, ashamed or furious about not getting into the University of Southampton, the BTEC and the graduate job hunt",
       "wants": [
-        "Solent said without the sigh",
-        "a dry spot under one umbrella"
+        "a graduate job, any graduate job",
+        "to stop being asked which uni"
       ],
       "fears": [
-        "the pause after Solent",
-        "being mistaken for Highfield"
+        "another rejection email",
+        "the word Clearing"
       ],
       "weak_topics": [
         {
-          "topic": "same city, same rain",
+          "topic": "not getting into Southampton",
           "keywords": [
-            "bus",
-            "rain",
-            "pubs",
-            "stories"
+            "southampton",
+            "rejected",
+            "turned",
+            "no"
           ],
           "examples": [
-            "same bus same pubs same rain"
+            "so southampton said no"
           ]
         },
         {
-          "topic": "practical courses",
+          "topic": "the BTEC",
           "keywords": [
-            "practical",
-            "institute",
-            "boats",
-            "degree"
+            "btec",
+            "levels",
+            "exams"
           ],
           "examples": [
-            "you are the practical one"
+            "a btec not a levels"
+          ]
+        },
+        {
+          "topic": "no graduate job",
+          "keywords": [
+            "job",
+            "hire",
+            "hires",
+            "grad",
+            "cv"
+          ],
+          "examples": [
+            "who hires a solent grad"
           ]
         }
       ],
       "strong_topics": [
         {
-          "topic": "the big uni shadow",
+          "topic": "clearing and the bus pass",
           "keywords": [
-            "russell",
-            "redbrick",
-            "highfield",
-            "smug"
+            "clearing",
+            "bus",
+            "pass",
+            "pity"
           ],
           "examples": [
-            "your lot say russell group"
+            "clearing congratulations"
           ]
         },
         {
@@ -4142,29 +4154,33 @@
       ],
       "pools": {
         "weak": [
-          "Same bus, same pubs, same rain",
-          "We were the Institute once",
-          "Charger? Two quid. Hoodie? Five"
+          "BTEC. Yes. It had fewer exams. Please stop saying it.",
+          "Clearing is a door. A damp one. Keep your pity, thanks.",
+          "Hire me? I own a mug from five rejections. Nice mug.",
+          "The bus pass is the best bit of it. Why would you say that.",
+          "Southampton said no. Twice. They were very polite about it."
         ],
         "strong": [
-          "Highfield calls itself red brick",
-          "Your lot say Russell Group",
-          "Very brick. Very smug"
+          "Clearing is a door. A damp one.",
+          "Leave the bus pass out of this.",
+          "Rude, and also fair. Ugh."
         ],
         "neutral": [
-          "Which uni? Say it with a sigh",
-          "Parents hear Solent and nod",
-          "We get the stories"
+          "BTEC. Yes. It had fewer exams. Please stop saying it.",
+          "Clearing is a door. A damp one. Keep your pity, thanks.",
+          "Hire me? I own a mug from five rejections. Nice mug.",
+          "The bus pass is the best bit of it. Why would you say that.",
+          "Southampton said no. Twice. They were very polite about it."
         ],
         "rude": [
-          "Rude? The sigh is free today",
-          "I take it as a compliment",
-          "Hello, Russell Group Zander"
+          "Rude. I will sulk under my brolly.",
+          "My rejection letters were politer.",
+          "I have heard worse from a seagull."
         ],
         "cheat": [
-          "I heard the pause",
-          "Nice try. Solent. Say it",
-          "Strangers think I am yours"
+          "Nice try. I read the small print.",
+          "I did A level eavesdropping. Nope.",
+          "That one needs a graduate job."
         ]
       }
     },

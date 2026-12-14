@@ -90,7 +90,8 @@ function pp_battle_member_make(_id, _c, _ledger, _hp) {
         powers: pp_battle_saved_powers(_ledger, _c),
         items: [],
         weapon: undefined,
-        effects: pp_battle_effects_from_ledger(_ledger, _id)
+        effects: pp_battle_effects_from_ledger(_ledger, _id),
+        extra_used: false
     };
 }
 
@@ -107,7 +108,7 @@ function pp_battle_effects_from_ledger(_ledger, _id) {
         var _e = _st.effects[i];
         if (!is_struct(_e) || !variable_struct_exists(_e, "id") || !variable_struct_exists(_e, "turns_left")) continue;
         var _def = pp_battle_status_def(_e.id);
-        if (is_undefined(_def) || _e.turns_left <= 0) continue;
+        if (is_undefined(_def) || _e.turns_left <= 0 || _e.id == "knocked_out") continue;
         array_push(_out, { id: _def.id, name: _def.name, turns_left: _e.turns_left, flash: 0, fresh: false });
     }
     return _out;
@@ -118,7 +119,7 @@ function pp_battle_effects_to_record(_effects) {
     var _out = [];
     if (!is_array(_effects)) return _out;
     for (var i = 0; i < array_length(_effects); i++) {
-        if (_effects[i].turns_left > 0) array_push(_out, { id: _effects[i].id, turns_left: _effects[i].turns_left });
+        if (_effects[i].turns_left > 0 && _effects[i].id != "knocked_out") array_push(_out, { id: _effects[i].id, turns_left: _effects[i].turns_left });
     }
     return _out;
 }
@@ -149,6 +150,20 @@ function pp_battle_members_build(_party, _ledger, _legacy_hp) {
         array_push(_out, _solo);
     }
     return _out;
+}
+
+/// PHASE N 2026-12-13: the slot of the first knocked out member (0 hp), or -1.
+function pp_battle_first_knocked_out(_battle) {
+    for (var i = 0; i < array_length(_battle.party); i++) if (_battle.party[i].hp <= 0) return i;
+    return -1;
+}
+
+/// Bring a knocked out member back: hp = the heal amount (at least 1, at most max), the KNOCKED OUT status removed.
+function pp_battle_revive_member(_battle, _i, _amount) {
+    var _m = _battle.party[_i];
+    _m.hp = clamp(_amount, 1, _m.max_hp);
+    var _list = (_i == _battle.party_index) ? _battle.actor_effects : _m.effects;
+    for (var k = array_length(_list) - 1; k >= 0; k--) if (_list[k].id == "knocked_out") array_delete(_list, k, 1);
 }
 
 /// How many members are still standing.
@@ -306,6 +321,7 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         // STATUS lane 2026-11-28: snow_used marks the party's bonus round as taken; effect_log holds lines an effect
         // earned mid-round (an enemy hit that inflicted something) until the round closes and prints them.
         snow_used: false,
+        member_again: false,
         effect_log: [],
         power_anim: "",
         mercy_popup: 0,
@@ -1005,6 +1021,22 @@ function pp_battle_active_slot(_battle) {
 /// the round the order starts over at the first member and the enemy answers.
 function pp_battle_member_advance(_battle) {
     var _n = array_length(_battle.party);
+    // PHASE N 2026-12-13 (turn order): a member with an extra action (Snow, Jittery) takes BOTH turns back to back, Zander, Zander,
+    // Percy, and only then does the order move on. When the pair is done, that member's effects tick once (so a Jittery counter drops
+    // by one after the pair, before the next member moves); the lines the tick earns are logged and said with the round's.
+    var _cur = clamp(_battle.active, 0, _n - 1);
+    _battle.member_again = false;
+    if (_n > 0 && _battle.party[_cur].hp > 0) {
+        pp_battle_set_actor(_battle, _cur);
+        if (!_battle.party[_cur].extra_used && pp_battle_effect_max(_battle, "actor", "actions_per_turn") >= 2) {
+            _battle.party[_cur].extra_used = true;
+            _battle.member_again = true;
+            pp_battle_strike_ready(_battle);
+            return true;
+        }
+        var _tl = pp_battle_tick_effects(_battle, "actor");
+        for (var _t = 0; _t < array_length(_tl); _t++) array_push(_battle.effect_log, _tl[_t]);
+    }
     // PARTY-INDEPENDENCE: a member who is down has no turn; the next one standing chooses.
     for (var k = _battle.active + 1; k < _n; k++) {
         if (_battle.party[k].hp <= 0) continue;
@@ -1577,6 +1609,15 @@ function pp_battle_begin_action(_battle) {
             switch (_kind) {
                 case "heal":
                     var _heal = variable_struct_exists(_item, "heal") ? _item.heal : 0;
+                    // PHASE N: a healing item goes to a knocked out member first (the simple rule: it revives them at the heal amount,
+                    // at least 1 hp); with nobody down it heals the user as before.
+                    var _ko = pp_battle_first_knocked_out(_battle);
+                    if (_ko >= 0) {
+                        pp_battle_revive_member(_battle, _ko, _heal);
+                        array_push(_lines, "* " + string(_battle.party[_ko].name) + " is back on their feet.");
+                        pp_battle_hud_refresh(_battle, "item revive");
+                        break;
+                    }
                     _battle.actor.hp = min(_battle.actor.max_hp, _battle.actor.hp + _heal);
                     pp_battle_hud_refresh(_battle, "item heal");
                     if (array_length(_lines) == 0) array_push(_lines, "* " + _item.name + " restores " + string(_heal) + ". Salty.");
@@ -1832,14 +1873,12 @@ function pp_battle_after_message(_battle) {
         // The party acts in order: the next member chooses before the enemy answers (message to menu is a transition
         // the phase machine already has, so the model needs no new state).
         if (pp_battle_member_advance(_battle)) {
+            // PHASE N: the same member again (Snow, Jittery) says so; otherwise the next member simply chooses.
+            if (_battle.member_again) {
+                pp_battle_say(_battle, ["* Wired! Act again."], "menu");
+                return;
+            }
             pp_battle_phase_set(_battle, PPBattlePhase.menu);
-            return;
-        }
-        // Snow (data: actions_per_turn 2): the party has acted once this round, so it acts once more before the enemy answers.
-        // PLAYTEST BATCH 2026-12-13: any effect with actions_per_turn 2 (Snow, Jittery) gives the second round, not only Snow.
-        if (!_battle.snow_used && pp_battle_effect_max(_battle, "actor", "actions_per_turn") >= 2) {
-            _battle.snow_used = true;
-            pp_battle_say(_battle, ["* Wired! Act again."], "menu");
             return;
         }
         // An ACT that made the enemy lose its turn (enemy row act_responses, skip_turn) spends it here, once.
@@ -2012,8 +2051,10 @@ function pp_battle_step_dodge(_battle) {
                 pp_battle_enter_result(_battle);
                 return;
             }
+            // PHASE N 2026-12-13: 0 hp is the KNOCKED OUT status (data: status_effects knocked_out); any healing item brings the member back.
             _battle.actor_effects = [];
-            array_push(_battle.effect_log, "* " + string(_battle.actor.name) + " is down!");
+            pp_battle_apply_effect(_battle, "actor", "knocked_out", 99);
+            array_push(_battle.effect_log, "* " + string(_battle.actor.name) + " is KNOCKED OUT!");
         }
         _battle.target = -1;
         pp_battle_end_round(_battle, []);
@@ -2029,13 +2070,10 @@ function pp_battle_end_round(_battle, _prefix) {
     _battle.effect_log = [];
     // PARTY-INDEPENDENCE: every member still standing ticks their own effects; the next round opens on the first of them.
     var _a = [];
-    for (var _m = 0; _m < array_length(_battle.party); _m++) {
-        if (_battle.party[_m].hp <= 0) continue;
-        pp_battle_set_actor(_battle, _m);
-        var _ml = pp_battle_tick_effects(_battle, "actor");
-        for (var _q = 0; _q < array_length(_ml); _q++) array_push(_a, _ml[_q]);
-    }
+    // PHASE N: the party's effects now tick at the end of each member's own turn (pp_battle_member_advance), not here.
+    for (var _m = 0; _m < array_length(_battle.party); _m++) _battle.party[_m].extra_used = false;
     _battle.active = pp_battle_first_alive(_battle);
+    pp_battle_set_actor(_battle, _battle.active);
     pp_battle_strike_ready(_battle);
     var _e = pp_battle_tick_effects(_battle, "enemy");
     for (var i = 0; i < array_length(_a); i++) array_push(_lines, _a[i]);
@@ -2208,6 +2246,7 @@ function pp_battle_effect_tag(_battle, _target) {
     var _list = pp_battle_effect_list(_battle, _target);
     var _text = "";
     for (var i = 0; i < array_length(_list); i++) {
+        if (_list[i].id == "knocked_out") { _text += (_text == "" ? "" : " ") + "KNOCKED OUT"; continue; }
         _text += (_text == "" ? "" : " ") + string_upper(string_copy(string(_list[i].name), 1, 3)) + string(_list[i].turns_left);
     }
     return string_copy(_text, 1, 15);

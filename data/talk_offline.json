@@ -870,20 +870,20 @@
     },
     "mollie_dunn": {
       "warm": [
-        "A GRIN UNDER THE UMBRELLA",
-        "SAYS SOLENT WITHOUT A SIGH"
+        "SHE LAUGHS THEN WINCES",
+        "A SMALL ASHAMED SMILE"
       ],
       "nudge": [
-        "NUDGE DREW A SMALL LAUGH",
-        "SHE SHELTERS YOU A LITTLE"
+        "SHE STUDIES HER SHOES",
+        "HER LANYARD DROOPS"
       ],
       "flat": [
         "STARES AT THE RAILINGS",
-        "RAIN DRUMS THE UMBRELLA"
+        "RAIN DRUMS THE BROLLY"
       ],
       "angry": [
-        "SHOUTS RUSSELL GROUP WRONG",
-        "THE PAUSE WAS TOO LONG"
+        "SHE GLARES AT YOU",
+        "THE BROLLY SHAKES"
       ]
     },
     "police_army_squad": {
@@ -1214,9 +1214,9 @@
       "please help friend i have the paper"
     ],
     "mollie_dunn": [
-      "same bus same pubs same rain",
-      "please tell me the practical institute stories",
-      "thanks friend, the rain and the bus stories"
+      "so southampton said no",
+      "a btec not a levels",
+      "who hires a solent grad"
     ],
     "police_army_squad": [
       "hello friend please chips and gravy",

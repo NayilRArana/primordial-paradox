@@ -209,8 +209,7 @@ def main():
     BIG.parent.mkdir(parents=True, exist_ok=True)
     # Phase M 2026-12-13: the battle sheet comes from tools/ped_sprites_gen.py (Muse Image concept, palette first quantiser), the same
     # pipeline as the constable and landlord. The hand drawn battle() above is kept only as a fallback and is NOT written here.
-    BIGJ.write_text(json.dumps({"name": "mollie_dunn_big", "frame_w": 64, "frame_h": 80, "frames": 3, "fps": 2.0,
-                                "note": "Phase H 2026-12-13. Her own sheet. Built by tools/make_mollie_sprites.py."}, indent=2) + "\n", encoding="utf-8")
+    # the sidecar mollie_dunn_big.json is written by ped_sprites_gen.py install, not here
     if "--sheet" in sys.argv:
         p = Path(sys.argv[sys.argv.index("--sheet") + 1])
         old_ow = Image.open(ROOT / "game/sprites_src/chars/ped_ow_v1.png").convert("RGBA").crop((9 * 16, 0, 10 * 16, 16))

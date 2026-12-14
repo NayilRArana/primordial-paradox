@@ -346,7 +346,7 @@ def test_tide_step_has_an_anim_and_every_anim_id_has_a_draw_case():
 
 
 def test_every_status_has_an_indicator_glyph_and_swatch_colour():
-    rows = load("data", "status_effects.json")["status_effects"]
+    rows = [r for r in load("data", "status_effects.json")["status_effects"] if r["id"] != "knocked_out"]   # KO is bookkeeping, drawn as a tag, no badge
     swatches = load("data", "ui_layouts.json")["battle_b"]["swatches"]
     src = read(DIRECTOR)
     for row in rows:
@@ -389,5 +389,7 @@ def test_status_fx_ride_on_the_enemy_and_the_party():
     assert "pp_battle_draw_status_fx(_battle" in body("pp_battle_draw_party_b")
     fx = body("pp_battle_draw_status_fx")
     for row in load("data", "status_effects.json")["status_effects"]:
+        if row["id"] == "knocked_out":
+            continue                                                       # bookkeeping state: no particles
         assert 'case "%s"' % row["id"] in fx, row["id"]
     assert "draw_set_colour" not in fx

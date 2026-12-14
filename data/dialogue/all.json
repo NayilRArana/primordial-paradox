@@ -5628,17 +5628,17 @@
       "id": "battle_intro_mollie_dunn",
       "speaker": "narrator",
       "lines": [
-        "* Mollie Dunn, umbrella up.",
-        "* Say Solent. No sigh."
+        "* Mollie holds her brolly.",
+        "* Lanyard on. Grudge on."
       ]
     },
     {
       "id": "talk_mollie_dunn",
       "speaker": "narrator",
       "lines": [
-        "* Ask which uni",
-        "* Say Russell Group",
-        "* Say Solent, no sigh"
+        "* Southampton said no, then?",
+        "* You took a BTEC, then?",
+        "* No graduate job for you."
       ]
     },
     {
@@ -5670,51 +5670,51 @@
       "id": "battle_intro_mollie_dunn__k1",
       "speaker": "narrator",
       "lines": [
-        "* Mollie steps back, wary.",
-        "* Just say Solent. No sigh."
+        "* Mollie squares up, damp.",
+        "* \"Say it. Slowly.\""
       ]
     },
     {
       "id": "battle_intro_mollie_dunn__k2",
       "speaker": "narrator",
       "lines": [
-        "* Mollie's voice goes thin.",
-        "* No sigh. Please."
+        "* Mollie's brolly is up.",
+        "* \"Go on. I have notes.\""
       ]
     },
     {
       "id": "battle_intro_mollie_dunn__k3",
       "speaker": "narrator",
       "lines": [
-        "* Mollie is shaking hard.",
-        "* She just wants the bus."
+        "* Mollie checks her phone.",
+        "* Three rejections. Nothing."
       ]
     },
     {
       "id": "talk_mollie_dunn__k1",
       "speaker": "narrator",
       "lines": [
-        "* You ask which uni.",
-        "* She sighs, then does not.",
-        "* She offers a thin smile."
+        "* You took a BTEC, then?",
+        "* Clearing. Congratulations.",
+        "* No graduate job for you."
       ]
     },
     {
       "id": "talk_mollie_dunn__k2",
       "speaker": "narrator",
       "lines": [
-        "* You whisper your name.",
-        "* She hides in the brolly.",
-        "* She squeaks: Solent."
+        "* Southampton said no, then?",
+        "* Clearing. Congratulations.",
+        "* Your CV is one bus pass."
       ]
     },
     {
       "id": "talk_mollie_dunn__k3",
       "speaker": "narrator",
       "lines": [
-        "* You ask for a lift.",
-        "* She points at the bus.",
-        "* She drops her clipboard."
+        "* No graduate job for you.",
+        "* Your CV is one bus pass.",
+        "* You took a BTEC, then?"
       ]
     },
     {

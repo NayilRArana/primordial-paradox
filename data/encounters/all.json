@@ -1465,13 +1465,15 @@
         "mercy_per_option": 20,
         "mercy_to_spare": 60,
         "talks_to_spare": 3,
-        "fallback_line": "Say it, then skip the sigh",
+        "fallback_line": "BTEC. Yes. It had fewer exams. Please stop saying it.",
         "fallback_delta": 0,
         "fallback_mood": "guarded",
         "fallback_pool": [
-          "Say it, then skip the sigh",
-          "Same bus, same pubs, same rain",
-          "We get the stories"
+          "BTEC. Yes. It had fewer exams. Please stop saying it.",
+          "Clearing is a door. A damp one. Keep your pity, thanks.",
+          "Hire me? I own a mug from five rejections. Nice mug.",
+          "The bus pass is the best bit of it. Why would you say that.",
+          "Southampton said no. Twice. They were very polite about it."
         ],
         "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
       },

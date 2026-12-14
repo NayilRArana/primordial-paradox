@@ -598,6 +598,26 @@
         "colour": "low_hi"
       },
       "short": "SHROOM"
+    },
+    {
+      "id": "knocked_out",
+      "plain": "Heal to revive",
+      "name": "Knocked Out",
+      "description": "At 0 HP a member is knocked out and sits out the fight. Any healing item brings them back. The party loses only when every member is knocked out.",
+      "duration_turns": 99,
+      "stacking": "refresh",
+      "tick_effect": "none",
+      "tick_amount": 0,
+      "applied_by": [
+        "hp_zero"
+      ],
+      "inflict_line": "* {target} is KNOCKED OUT.",
+      "expire_line": "* {target} is back on their feet.",
+      "hint_actor": "A healing item revives them.",
+      "hint_enemy": "It is knocked out.",
+      "line_actor": "You are down. Heal revives.",
+      "line_enemy": "It is knocked out.",
+      "short": "KO"
     }
   ]
 }

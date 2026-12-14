@@ -36,7 +36,7 @@ def test_every_row_is_well_formed_and_the_datafiles_mirror_matches():
         assert r["name"] and r["inflict_line"] or sid in {"regen"}, sid
         if r["tick_effect"] != "none":
             assert r["tick_amount"] > 0 and r.get("tick_line"), sid
-        assert any(k in r for k in RULE_FIELDS) or r["tick_effect"] != "none", "%s does nothing" % sid
+        assert any(k in r for k in RULE_FIELDS) or r["tick_effect"] != "none" or sid == "knocked_out", "%s does nothing" % sid
     mirror = json.loads((ROOT / "game" / "datafiles" / "status_effects.json").read_text(encoding="utf-8"))
     assert mirror == _load("status_effects.json")
 
