@@ -172,36 +172,70 @@ SETUP = [
     "No live typed line. The laptop has no model bridge.",
 ]
 
+# The game window box. Default size comes from the game itself:
+#   game/objects/obj_pp_game/Create_0.gml:59  window_set_size(PP_FRAME_W * 3, PP_FRAME_H * 3)
+#   game/scripts/pp_config/pp_config.gml:17-18  PP_FRAME_W 256, PP_FRAME_H 240  -> client area 768 x 720 device px
+# The runner imports SetProcessDPIAware, so the window is assumed to be 768 x 720 device pixels whatever the
+# Windows scale; the page divides by devicePixelRatio to get CSS px. Title bar: about 31 px at 100 percent; it
+# scales with Windows, so it is 31 CSS px at any scale.
 SCRIPT = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Demo script, 90 seconds</title>
 <style>
-html,body{margin:0;height:100%%;background:#000;overflow:hidden}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:%(INK)s;color:%(PAPER)s;
- font-family:Faustina,"EB Garamond",Georgia,serif}
-.slide{display:none;position:absolute;inset:0;padding:50px 90px;box-sizing:border-box}
+html,body{margin:0;height:100%%;background:%(INK)s;overflow:hidden}
+#page{position:fixed;inset:0;padding:14px 18px 30px 0;box-sizing:border-box;color:%(PAPER)s;
+ font-family:Faustina,"EB Garamond",Georgia,serif;font-size:clamp(12px,2.2vw,40px)}
+#box{float:left;box-sizing:border-box;margin:-14px 22px 12px 0;border:3px dashed %(GOLD1)s;position:relative}
+#box span{position:absolute;left:10px;bottom:8px;font-size:16px;color:%(GOLD1)s;font-family:Georgia,serif;line-height:1.3}
+#box span.warn{color:%(FAIL)s}
+.slide{display:none}
 .slide.on{display:block}
-.t{font-size:120px;color:%(GOLD2)s;font-weight:bold}
-.k{font-size:56px;color:%(GOLD1)s;margin-left:30px}
-.len{font-size:40px;color:%(GOLD1)s;margin-left:30px}
-.scr{margin-top:16px;padding:16px 26px;font-size:42px;line-height:1.25;color:%(PAPER)s;background:%(PANEL)s;border-left:12px solid %(GOLD1)s}
+.t{font-size:2.3em;color:%(GOLD2)s;font-weight:bold;line-height:1.05}
+.k{font-size:1.05em;color:%(GOLD1)s;margin-left:.5em}
+.len{font-size:.72em;color:%(GOLD1)s;margin-left:.5em;white-space:nowrap}
+.scr{display:flow-root;margin-top:.35em;padding:.3em .5em;font-size:.78em;line-height:1.25;color:%(PAPER)s;background:%(PANEL)s;border-left:.25em solid %(GOLD1)s}
 .scr b{color:%(GOLD2)s}
-.say{margin-top:30px;font-size:62px;line-height:1.32;color:%(PAPER)s;max-width:1700px}
-.setup li{font-size:46px;line-height:1.35;margin-bottom:14px}
-.nav{position:absolute;right:60px;bottom:26px;font-size:34px;color:%(GOLD1)s}
-</style></head><body><div id="stage">
+.say{margin-top:.5em;font-size:1.12em;line-height:1.32;color:%(PAPER)s}
+.setup ul{margin:.3em 0 0;padding-left:1.2em}
+.setup li{font-size:.86em;line-height:1.3;margin-bottom:.25em}
+.nav{position:fixed;right:18px;bottom:8px;font-size:15px;color:%(GOLD1)s;font-family:Georgia,serif;background:%(INK)s}
+</style></head><body><div id="page">
+<div id="box"><span id="boxinfo"></span></div>
 %(slides)s
-<div class="nav" id="nav"></div>
 </div>
+<div class="nav" id="nav"></div>
 <script>
-var S=document.querySelectorAll('.slide'),i=0;
-function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.className='slide'+(j==i?' on':'')});
- document.getElementById('nav').textContent=(i+1)+' / '+S.length+'   arrows or click';}
-document.addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown')show(i+1);
- if(e.key=='ArrowLeft'||e.key=='PageUp')show(i-1);});
+var S=document.querySelectorAll('.slide'),i=0,step=0;
+var GW=768,GH=720,TITLE=31,MAXFRAC=0.45,STEP=32;
+try{step=parseInt(localStorage.getItem('ppGameBoxStep')||'0',10)||0}catch(e){}
+function box(){
+ var dpr=window.devicePixelRatio||1,w=GW/dpr+STEP*step,ratio=GH/GW,warn='';
+ if(w<120){w=120}
+ var maxw=innerWidth*MAXFRAC;
+ if(w>maxw){w=maxw;warn=' CLAMPED to 45%% of the width: the game window is bigger than this box. Make it smaller or move text.'}
+ var h=Math.round(w*ratio+TITLE);w=Math.round(w);
+ var b=document.getElementById('box');b.style.width=w+'px';b.style.height=h+'px';
+ var info=document.getElementById('boxinfo');
+ info.textContent='game window '+w+' x '+h+' CSS px (scale '+dpr+', step '+step+'; + bigger, - smaller, 0 reset)'+warn;
+ info.className=warn?'warn':'';
+}
+function fit(){
+ var p=document.getElementById('page'),f=Math.min(40,Math.max(12,innerWidth*0.022));
+ p.style.fontSize=f+'px';
+ while(f>9&&(p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1)){f-=0.5;p.style.fontSize=f+'px';}
+}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.className=s.className.replace(/ ?on/g,'')+(j==i?' on':'')});
+ document.getElementById('nav').textContent=(i+1)+' / '+S.length+'   arrows or click';box();fit();}
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k=='ArrowRight'||k==' '||k=='PageDown')show(i+1);
+ if(k=='ArrowLeft'||k=='PageUp')show(i-1);
+ if(k=='+'||k=='='||e.code=='NumpadAdd'){step++;}
+ else if(k=='-'||k=='_'||e.code=='NumpadSubtract'){step--;}
+ else if(k=='0'||e.code=='Numpad0'){step=0;}
+ else return;
+ try{localStorage.setItem('ppGameBoxStep',String(step))}catch(e){}
+ box();fit();});
 document.addEventListener('click',function(e){show(e.clientX<innerWidth/4?i-1:i+1)});
-function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
- st.style.transform='scale('+s+')';st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
-addEventListener('resize',fit);fit();show(0);
+addEventListener('resize',function(){box();fit()});show(0);
 </script></body></html>
 """
 
@@ -223,7 +257,7 @@ def main():
     with open(os.path.join(HERE, "diagram.html"), "w", encoding="utf-8") as f:
         f.write(DIAGRAM % pal)
     with open(os.path.join(HERE, "script_slides.html"), "w", encoding="utf-8") as f:
-        f.write(SCRIPT % dict(INK=INK, PANEL=PANEL, PAPER=PAPER, GOLD1=GOLD1, GOLD2=GOLD2, slides=slides_html()))
+        f.write(SCRIPT % dict(INK=INK, PANEL=PANEL, PAPER=PAPER, GOLD1=GOLD1, GOLD2=GOLD2, FAIL=FAIL, slides=slides_html()))
     print("tile colours:", tile_hex)
 
 
