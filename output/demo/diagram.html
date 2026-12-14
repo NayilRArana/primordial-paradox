@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Why it works</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#18181b;
+ color:#fafaf9;font-family:Faustina,"EB Garamond",Georgia,serif}
+h1{position:absolute;left:0;top:34px;width:1920px;text-align:center;margin:0;font-size:92px;color:#d2b545;letter-spacing:2px}
+.sub{position:absolute;left:0;top:140px;width:1920px;text-align:center;font-size:40px;color:#b19053}
+.box{position:absolute;top:240px;width:310px;height:310px;box-sizing:border-box;background:#27272a;
+ border:8px solid #b19053;box-shadow:10px 10px 0 #000;text-align:center;opacity:0;animation:pop .5s steps(5) forwards}
+.box b{display:block;margin-top:22px;font-size:46px;color:#d2b545;line-height:1.05}
+.box span{display:block;margin:16px 10px 0;font-size:40px;line-height:1.12}
+.box img{image-rendering:pixelated;position:absolute;bottom:14px}
+.arrow{position:absolute;top:350px;width:70px;font-size:70px;color:#d2b545;text-align:center;opacity:0;animation:pop .3s steps(3) forwards}
+.limit{position:absolute;left:100px;top:640px;width:1720px;height:380px;box-sizing:border-box;background:#27272a;
+ border:8px solid #d2b545;box-shadow:10px 10px 0 #000;opacity:0;animation:pop .5s steps(5) forwards;animation-delay:9s}
+.limit h2{margin:20px 0 0 40px;font-size:60px;color:#d2b545}
+.limit p{margin:14px 40px 0 40px;font-size:46px;line-height:1.2;width:960px}
+.tile{position:absolute;right:60px;top:30px;width:240px;height:240px;border:6px solid #fafaf9;background:#3f3f46}
+.sw{position:absolute;top:290px;width:56px;height:56px;border:4px solid #fafaf9}
+.cap{position:absolute;right:300px;top:300px;width:340px;text-align:right;font-size:30px;color:#b19053}
+.spr{position:absolute;top:130px;width:128px;height:160px;image-rendering:pixelated}
+.stamp{position:absolute;left:1100px;top:548px;font-size:56px;color:#e5484d;border:8px solid #e5484d;padding:6px 18px;
+ background:#18181b;opacity:0;animation:stampin .3s steps(3) forwards;animation-delay:13.5s;z-index:5}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes stampin{from{opacity:0;transform:rotate(-4deg) scale(2)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+</style></head><body><div id="stage">
+<h1>Why it works</h1>
+<div class="sub">Small rules leave agents fewer ways to go wrong</div>
+
+<div class="box" style="left:35px;animation-delay:.5s"><b>NAYIL</b><span>sets the goal and plays it</span></div>
+<div class="arrow" style="left:345px;animation-delay:1.5s">&#9654;</div>
+<div class="box" style="left:420px;animation-delay:2s"><b>MANAGER AGENT</b><span>splits work into small tasks</span></div>
+<div class="arrow" style="left:730px;animation-delay:3s">&#9654;</div>
+<div class="box" style="left:805px;animation-delay:3.5s"><b>WORKERS</b><span>Claude agents code; Meta drafts art</span></div>
+<div class="arrow" style="left:1115px;animation-delay:4.5s">&#9654;</div>
+<div class="box" style="left:1190px;animation-delay:5s"><b>GATES</b><span>checks that fail the build</span></div>
+<div class="arrow" style="left:1500px;animation-delay:6s">&#9654;</div>
+<div class="box" style="left:1575px;animation-delay:6.5s"><b>GAME</b>
+ <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAgCAYAAAAIXrg4AAABPklEQVR4nMVWyw3DIAwlVQ8eLSP42NF6ZISOxs1VQqBgjGNIqz4JkRDsZ/wjzv0Yy4QMjei4XVTeW8u4OxuIL4RXnGHVBUdPEIFhn+AZ5ysEpLkgPODz/Ir7+Ny4aPuQj43MQn8o9ODAp+/7WteIhkD1KYaaLBF+PQbS6QT3mAlC4esMZj2sbtkGfzalKfBsEVxTWl1CP4EHs3t6uA23D8+Cm2pilRPEWskRgmLBOLV1SEVGxiHGQovBUllbWszfFbfO14ERGsG5L/F6szvPpEhCowR0aiU26xOFpsHQ6MYIPJQZE7OmdpMbqYG0mfaBoXfxNHt6PakV3AQwKz4nOAYnkFpFrQhDcsXSbQ1VwEGNAYk3l5v6fxIJvqr8763CAuoUovFORr0NzMipvd6y/0jTLMPTdDSg0v5NeV5/A2o9m/mvMCgAAAAAAElFTkSuQmCC" style="left:36px;width:96px;height:128px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAgCAYAAAAIXrg4AAABOklEQVR4nMVWyw2CQBAdiMVYxB62DA8UYBEeKcICOFiEBw5bhMWYaBZYHZb57WLiSzYRGebNmx8AWOFPL/GaQWMm4ByPN9FHCyXwRNSKEjuBXzsahmE6GsoULHCX2fH1ASoO4l0vyz8fAYJC0HAOU5Q5Qt8BtsHXVNFZguQAR4tTsnHMEIg1YJ0s5BuVRMuKBFyaSmompkgiqUsRITEIabKAHnPjnqkvcmbkqILm6YvPEBmQl503KhEWnmlVuEwBp6iaYA/aPelxBhVVCkLffdp3IhGCoQkMS8/l/zMk1TUIxgFsix2O335fpal4QKOxn4+7P+ffFTbsqkhRBZyKfKAoUuUrA3BE6YjSFdt1DZabuENCVKBGVVDkXzr/86qwwH+bISGfbP2d7MtfPvg5ve0iuDpI5DtrZ8YbTrC2djjmWpkAAAAASUVORK5CYII=" style="left:168px;width:96px;height:128px">
+</div>
+
+<div class="limit"><h2>The NES rule: 8 by 8 tiles, 3 colours</h2>
+ <p>Each 8 by 8 tile may use 3 colours plus clear. An agent that adds a fourth colour fails the check.</p>
+ <img class="spr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABQCAYAAACpv3NFAAADvElEQVR4nO1avXXjMAyG8DSAR0h5pcuMcKVKlxnhyoyg8kZI6VKlR0h5pcsbIRv4HmRDgRCSok8EZUX83vMzLUowP/wRggRQUFBQUFBQUFBQUFBQULA5VLn/sNnDxTfX/cm/nnpp0owfP1+hgfaSWxFVbvJEVOJ8ap3X5VJClYN8iDTNLamEKoflWQFMVCuE5+RxPtdaCfgI5Pm49gwtaxUKaPZwCZF8NGBKYS5rkVV1jLtinkPAlw9WFQIMIsRWl6Egx5Lw6+F5pIQcYYAWGZ8JaIJ67FIKKcF1/io9wAed8WksiecMBUwt0LdwneGZsCafG1XucjeW7MtLM/ptVQ8gGOLtrRu5OpFvj+9fyDF8c5bFEFoJji2AQuGTo27A3MTJC8gzXKDjvjkroKVwcuk5CW712+D51A4x7SKz+3WEpYGpBbqIdrtD/60T3Mfv63GX5wzXGt8NVqkE3VOukkJc5Im4zB00/lYK6G6e0Hwch/Hr89OiDRHM0fYispK8/A4lSeteQDIFaEtJixJxIssfVoREqH+wuoYIg4gyMUmaLa/H32ob7HaHPrbb97+T58qMvwQwlSAOAyZPoG/+uFx/dH0gNFbREPFBeoEm6Yt9mTSnFPdQ22AnrK8VwMelQuS5rnCR1/QJ1GBbRDACLTpEygUZMixjNXVAp6xPY7IaE/JZPpZov50a5AKcK4AX5bKa7O2RMrQS5O/QlhjymrmoUlo/ZGUfdI7wzVnlAUwpTMawz61dxc2UsliWRRjUYIRRPrjV+1T09NvajRDdEcbEv2VSrFKFwFRym9oGeS4mYaYMhSqlAjTRoSK8eQB1gLRnyLaZnA8pIeWj83quAFpEsz9eX23ZjV2axrLxQWOXEmIw2jHggZNgzI3PPXHvOj9leVynEjQ83FQdnvb49JkERYxPKWG6iry+VDU3DGqYCde2pG9yZPfXR5yP63luolgVQ5hKkK95QdbXi5eJTnpDDEn9P3PrgmrOxb5FyGf93On9n7jl7c7nZSm6xjUkAC+CF8pWauFrSywW8t7Ap4TVvCbXzVBAiHyKOgDBCLS4qQVONUWnWu4pvAJhZUidBBE2DoSNA2HjwKUXEEqEMYl07k6AsHEgbBwIGwfCivHQleAUYqrAHEDYOOpc1pY1/NDnVzc6sh9wPoVlpuoKIywAJiofq7maITxv+bJUDYZgAvr1V99bIaMO8aHrz3P1/VIqBMEY97zwvMTrMnWOP/ER4xww6iLfuki+c1OHQwXGiO3mWHZ9CgoKwId/MoFSPozWXxoAAAAASUVORK5CYII=" style="left:1000px"><img class="spr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABQCAYAAACpv3NFAAADIUlEQVR4nO2brXLcMBDH/965B8gjFAYGBhYYFAreAxQWBhwoDDAoDOwDBBoWGBQWFgbmEfoG19m7U2ZPkaz4Th+Wrd9MZhJLlrWr1WpXUoBKpVKpVCqVSqVSqVQqqVF32PMPMrHJ9WEt9O2X3fHBzetRCb+fm8UrQBnCt20LYDj83mG7T6mEBpmE72+24xUTKYEwA+F395/eV/683S/KApRFeBb8aP7AMAzo/rwmtwRCRqTAVuGX4gSVY/Qlw/evbitYqgVIWHgbsWMEQgasTu+0HLrKildAL8zfZearnALDMBx+9GqwmlC4O420Nvn28WeWfjSxPyCdmDf6s73/7/n47t84fSXMnEuUNhsFqDvspQB6NKfCbcRaDhtEwtZhnf29/OpGR1j7BfYTptJCT4UGKXP+01rPXp+VIJ9rpfAzXccsi+EHNogId1haAgvCwuklTy59WmjXcli8E2wNwWyCymdaWcXHAT1bAbo3K5CjbMb/5nM9VWKNfjILYAH0PJYO0IWsG1P45Fti7A/YybFg337Ys7+nh/bgCFMIn2VHiNECulaBs2WydAtQIwGMVIBvesRSRIOEkeC7cjPI8dSNoQRCJD4SukqBfTF/rHCYUHAiM9spoDymf1XbgacCYeUQZsCUNDm0LyAUZP7FWoDyjHBOhVHIxi41zTEFucpCTQNCYC4ZzanvhLQYCtWQHBEetUv3/6xtB2wrqgX0xsjojpsxv4nrOIzf53dj+ggK2Rh3mE95NZzysnCc5IyNYq6j8eA7QjrHd+X6b4ccvJY7FDJWtshA6NYzPYqygKeH9mz0+W9f9qf0lretLIElbJAZn4Nj/7Ezzgo+sq+YJRtUnuDkEm8uL1KZlhUiKyQEZKxD1yxlruszi3CCPswDEq2MUHsCDTJvhR02OBwBlMbcPQ65IdIgoQJs00DGBq6yszYCb4xuUADFH43NGcLKIawcwsqhnB+XXj5lBighrBzCyiGsHEr5sbF57guHY9GEbjDWjc7ir8n1V54XFHNVVkX8F5ciboj0EzvJ9VPcBks6BfqTQD7BZPmUupVKBaH4D6fRcXCuDxh3AAAAAElFTkSuQmCC" style="left:1150px">
+ <div class="tile"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAQElEQVR4nGNgIAAYsYj9R+Yw4ZNENgFD4scO7CZAQMQPMMWx4AdYAYZuuCkJHAyMDBE/EApWcGCYhKoAGUAVAwA04xFVsUYmJwAAAABJRU5ErkJggg==" style="width:100%;height:100%;image-rendering:pixelated"></div>
+ <div class="sw" style="right:236px;background:#000000"></div>
+ <div class="sw" style="right:176px;background:#0058f8"></div>
+ <div class="sw" style="right:116px;background:#f8b800"></div>
+ <div class="cap" style="right:310px;top:296px;width:380px">a real tile from Percy</div>
+</div>
+<div class="stamp">4 COLOURS: BUILD FAILS</div>
+</div>
+<script>
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
+ st.style.transform='scale('+s+')';st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+document.addEventListener('click',function(){location.reload()});
+</script></body></html>

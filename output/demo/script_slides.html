@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo script, 63 seconds</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#18181b;color:#fafaf9;
+ font-family:Faustina,"EB Garamond",Georgia,serif}
+.slide{display:none;position:absolute;inset:0;padding:60px 90px;box-sizing:border-box}
+.slide.on{display:block}
+.t{font-size:130px;color:#d2b545;font-weight:bold}
+.k{font-size:52px;color:#b19053;margin-left:30px}
+.scr{margin-top:20px;font-size:44px;color:#b19053}
+.scr b{color:#fafaf9}
+.say{margin-top:34px;font-size:64px;line-height:1.25;color:#fafaf9}
+.setup li{font-size:46px;line-height:1.35;margin-bottom:14px}
+.nav{position:absolute;right:60px;bottom:30px;font-size:34px;color:#b19053}
+</style></head><body><div id="stage">
+<div class="slide setup"><div class="t">Before you record</div><ul><li>Open the game on the laptop. Do not start a new copy while one is running.</li><li>Title screen: choose CONTINUE. It loads the newest save (Phase Q rule, by saved_at).</li><li>From that save, walk to Southampton Town Quay and to Captain Morgan (encounter morgan_gate).</li><li>No save on the laptop? NEW GAME. Whether it starts at Town Quay is unproven; ask before recording.</li><li>No live typed line. The laptop has no model bridge.</li></ul></div>
+<div class="slide"><span class="t">0:00</span><span class="k">Hook</span><div class="scr"><b>ON THE LAPTOP:</b> Title screen of the game.</div><div class="say" data-say="1">AI agents wrote most of this game. I direct them. Let me show you how it works.</div></div>
+<div class="slide"><span class="t">0:08</span><span class="k">Gameplay</span><div class="scr"><b>ON THE LAPTOP:</b> Town Quay. Walk to Captain Morgan, start the fight. Hit him once, then use TALK. Show the MERCY readout.</div><div class="say" data-say="1">This is Town Quay, in Southampton. Captain Morgan is a pirate captain. I can hit him, or I can talk to him. Talking raises the mercy meter. Enough mercy lets me spare him. I can also fight him to the end. The look comes from the NES, Nintendo's 8 bit console, so every picture has strict limits.</div></div>
+<div class="slide"><span class="t">0:35</span><span class="k">Diagram</span><div class="scr"><b>ON THE LAPTOP:</b> Switch to the diagram page (diagram.html). It plays by itself for about 18 seconds.</div><div class="say" data-say="1">The Famicom, the Japanese version, came out in 1983. The NES reached the US in 1985. Each tile gets three colours. A computer can check that rule. An agent that adds a fourth colour fails the check. Fewer choices mean fewer mistakes.</div></div>
+<div class="slide"><span class="t">0:53</span><span class="k">Close</span><div class="scr"><b>ON THE LAPTOP:</b> Stay on the diagram, or cut back to the title screen.</div><div class="say" data-say="1">A Meta image model, muse-image-1.0, drafted concept art. Claude agents wrote the code. The music is still in progress. Thanks for watching.</div></div>
+<div class="nav" id="nav"></div>
+</div>
+<script>
+var S=document.querySelectorAll('.slide'),i=0;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.className='slide'+(j==i?' on':'')});
+ document.getElementById('nav').textContent=(i+1)+' / '+S.length+'   arrows or click';}
+document.addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown')show(i+1);
+ if(e.key=='ArrowLeft'||e.key=='PageUp')show(i-1);});
+document.addEventListener('click',function(e){show(e.clientX<innerWidth/4?i-1:i+1)});
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
+ st.style.transform='scale('+s+')';st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',fit);fit();show(0);
+</script></body></html>
