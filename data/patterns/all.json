@@ -12426,6 +12426,568 @@
           "h": 100
         }
       ]
+    },
+    {
+      "id": "mollie_brolly_brigade",
+      "name": "Brolly Brigade",
+      "shape": "wall",
+      "length": 496,
+      "aim": "fixed",
+      "max_concurrent": 4,
+      "frames": [
+        {
+          "at": 44,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 88
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 66,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 152
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 88,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 136
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 110,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 96
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 132,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 112
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 154,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 152
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 176,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 152
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 198,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 90
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 220,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 96
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 242,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 152
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 264,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 128
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 286,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 88
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 308,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 144
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 330,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 90
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 352,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 24,
+            "y": 104
+          },
+          "speed": 2.6,
+          "angle": 0,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        },
+        {
+          "at": 374,
+          "count": 1,
+          "spread": 0,
+          "origin": {
+            "x": 232,
+            "y": 152
+          },
+          "speed": 2.6,
+          "angle": 180,
+          "accel": 0.0,
+          "curve": 0,
+          "life": 74,
+          "size": 16,
+          "delay": 0,
+          "jitter_angle": 0,
+          "wobble": {
+            "amp": 0,
+            "period": 60
+          },
+          "sprite": "spr_pp_bul_brolly16"
+        }
+      ],
+      "fx": [
+        {
+          "at": 0,
+          "kind": "name",
+          "dur": 50,
+          "text": "BROLLY BRIGADE"
+        },
+        {
+          "at": 26,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 86,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 44,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 48,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 150,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 70,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 134,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 88,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 92,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 94,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 114,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 110,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 132,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 136,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 150,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 158,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 150,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 176,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 180,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 88,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 202,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 94,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 220,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 224,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 150,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 246,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 126,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 264,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 268,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 86,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 290,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 142,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 308,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 312,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 88,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 334,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 102,
+          "w": 160,
+          "h": 20
+        },
+        {
+          "at": 352,
+          "kind": "shake",
+          "dur": 4,
+          "power": 1
+        },
+        {
+          "at": 356,
+          "kind": "lane",
+          "dur": 16,
+          "x": 48,
+          "y": 150,
+          "w": 160,
+          "h": 20
+        }
+      ]
     }
   ]
 }

@@ -46,6 +46,58 @@ def enters_arena(pattern):
     return in_, n
 
 
+def _bounce(lo, hi, start, step):
+    pos, d = start, 1
+    while True:
+        yield pos
+        pos += step * d
+        if pos >= hi or pos <= lo:
+            d = -d
+            pos = max(lo, min(hi, pos))
+
+
+def moving_paths(steps):
+    """Three scripted MOVING players at 2 px a step: a horizontal patrol through the centre row, a vertical patrol through the centre column, and a
+    diamond loop. Each is a list of marker top left positions, one per step."""
+    x0, y0 = cd.ARENA_X1, cd.ARENA_Y1
+    x1, y1 = cd.ARENA_X2 - cd.MARKER_SIZE, cd.ARENA_Y2 - cd.MARKER_SIZE
+    h = _bounce(x0, x1, PX0, 2)
+    v = _bounce(y0, y1, PY0, 2)
+    horizontal = [(next(h), PY0) for _ in range(steps)]
+    vertical = [(PX0, next(v)) for _ in range(steps)]
+    loop, x, y, leg = [], PX0, PY0, 0
+    moves = [(2, 2), (2, -2), (-2, -2), (-2, 2)]
+    for t in range(steps):
+        dx, dy = moves[(t // 40) % 4]
+        nx, ny = x + dx, y + dy
+        if not (x0 <= nx <= x1 and y0 <= ny <= y1):
+            nx, ny = x, y
+        x, y = nx, ny
+        loop.append((x, y))
+    return [horizontal, vertical, loop]
+
+
+def moving_hits(pattern):
+    """How many of the three scripted moving players are overlapped by a hazard at least once (0 to 3)."""
+    steps = cd.simulate(cd.apply_band(pattern, 0, 1.0))["steps"] + 2
+    return sum(1 for path_xy in moving_paths(steps) if _overlaps(pattern, path_xy))
+
+
+def _overlaps(pattern, marker_path):
+    sim = cd.simulate(cd.apply_band(pattern, 0, 1.0), trace=True)
+    events = []
+    for frame in pattern["frames"]:
+        for member in range(frame["count"]):
+            events.append((frame["at"] + member * frame["delay"], member, frame["size"]))
+    events.sort(key=lambda e: (e[0], e[1]))
+    for ev, hz in zip(events, sim["paths"]):
+        for k, (x, y) in enumerate(hz):
+            t = ev[0] + k
+            if t < len(marker_path) and gap(marker_path[t][0], marker_path[t][1], x, y, ev[2]) == 0:
+                return True
+    return False
+
+
 def report(patterns):
     rows = []
     for p in patterns:

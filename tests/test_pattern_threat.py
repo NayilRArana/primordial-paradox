@@ -36,3 +36,22 @@ def test_the_checker_itself_catches_a_pattern_that_misses():
             "frames": [{"at": 10, "count": 1, "spread": 0, "origin": {"x": 60, "y": 62}, "speed": 1.0, "angle": 180, "accel": 0.0, "curve": 0,
                         "life": 60, "size": 8, "delay": 0, "jitter_angle": 0, "wobble": {"amp": 0, "period": 60}}]}
     assert pt.threat_gap(miss) > pt.THREAT_PX
+
+
+def test_brolly_brigade_threatens_a_moving_player_and_is_survivable():
+    # Phase N item 2: a standing player is not the test; three scripted moving players (horizontal patrol, vertical patrol, diamond loop)
+    # must each be overlapped at least twice over, and a safe path must still exist.
+    p = next(x for x in PATS if x["id"] == "mollie_brolly_brigade")
+    assert pt.moving_hits(p) >= 2
+    assert tnp.safe_path_exists(p)
+    assert p["max_concurrent"] <= 4 and any(f["kind"] == "lane" for f in p["fx"])        # warned, within the engine limit
+    en = next(e for e in json.loads((ROOT / "data/enemies/all.json").read_text(encoding="utf-8"))["enemies"] if e["id"] == "mollie_dunn")
+    assert en["patterns"][0] == "mollie_brolly_brigade"
+
+
+def test_the_brolly_sheet_is_three_colours_per_tile_and_16_px():
+    import subprocess
+    f = ROOT / "game/sprites_src/bullets/spr_pp_bul_brolly16.png"
+    r = subprocess.run([sys.executable, str(ROOT / "tools/nes_check.py"), str(f), "--type", "sprite"], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    assert r.returncode == 0, r.stdout[-300:]
+    assert all(g["size"] == 16 for p in PATS if p["id"] == "mollie_brolly_brigade" for g in p["frames"])

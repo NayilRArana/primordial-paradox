@@ -1668,7 +1668,7 @@
       "element": "earth",
       "route_kind": "regular",
       "patterns": [
-        "slime_splat",
+        "mollie_brolly_brigade",
         "sig_mollie_dunn"
       ],
       "talk_dialogue": "talk_mollie_dunn",

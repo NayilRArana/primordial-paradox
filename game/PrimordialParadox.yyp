@@ -1383,6 +1383,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "spr_pp_bul_brolly16.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/art",
+      "name": "spr_pp_bul_brolly16.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "spr_pp_bul_chip.png",
       "CopyToMask": -1,
       "filePath": "datafiles/art",

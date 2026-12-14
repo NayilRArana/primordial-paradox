@@ -111,7 +111,7 @@ Phase K (own commit and zip):
 
 ## Phase N checklist (Nayil's playtest of 3de11f8)
 - [x] 1 Mollie battle talk rewritten (tools/make_mollie_talk.py: five taunts, reply chosen by the game's own pool index so it answers the line; tests/test_mollie_talk.py) (taunts and answering replies, fits boxes)
-- [ ] 2 Brolly Brigade threatens a moving player and looks better
+- [x] 2 Brolly Brigade (tools/make_brolly.py: new 16 px brolly sheet, mollie_brolly_brigade with two umbrella lanes per wave and lane warnings; pattern_threat.moving_hits: 3 of 3 scripted moving players are hit, safe path holds; sheet D:\Remote-Inbox\pp-winrolly-before-after.png) Brolly Brigade threatens a moving player and looks better
 - [ ] 3 Soldier Squad redone through ped_sprites_gen; provenance audit, build failing provenance test, root cause
 - [x] 4 Turn order (extra_used per member, tick after the pair; tests/test_phase_n_logic.py) Zander, Zander, Percy; Jittery counter drops after the pair
 - [x] 5 Enemy targets (random pick and per-member soul already existed; Percy's heart recoloured red so it differs from Zander's blue; test added) either party member by chance; heart colour and damage follow the target
