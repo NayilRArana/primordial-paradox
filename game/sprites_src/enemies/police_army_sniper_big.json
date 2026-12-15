@@ -11,5 +11,14 @@
   ],
   "hit_frame": 2,
   "anchor": "bottom_centre",
-  "note": "Phase L 2026-12-13, army tier. Built by tools/make_army.py."
+  "palette_entries": [
+    8,
+    24,
+    45,
+    48,
+    53,
+    61
+  ],
+  "sprite": "police_army_sniper",
+  "note": "Pedestrian battle sprite: Muse Image concept, palette first quantised by tools/ped_sprites_gen.py, picked by Muse Ember score."
 }

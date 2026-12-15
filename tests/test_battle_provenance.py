@@ -47,6 +47,7 @@ def test_the_gate_really_rejects_a_bad_sprite_in_a_temp_copy(tmp_path, monkeypat
     shutil.copy(work / "gull_big.png", work / "ped_busker_big.png")                   # a pipeline sheet swapped for another file
     assert any("ped_busker_big changed since its provenance" in x for x in cbp.problems(check_nes=False))
     shutil.copy(real / "ped_busker_big.png", work / "ped_busker_big.png")
+    monkeypatch.setitem(cbp.KNOWN_OFF_PIPELINE, "police_army_tank_big", "test: pretend it is still hand drawn")
     side = work / "police_army_tank_big.json"                                         # a listed sprite that claims the pipeline
     d = json.loads(side.read_text(encoding="utf-8"))
     d["note"], d["palette_entries"] = "made by tools/ped_sprites_gen.py", [1]

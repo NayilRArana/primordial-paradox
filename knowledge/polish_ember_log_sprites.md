@@ -614,3 +614,133 @@ Reply: {"A":5,"B":9,"C":8,"why":"B clearest wave/foam-tooth silhouette and face;
 Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: ship petty officer in a navy uniform and peaked cap with a whistle and a clipboard, stern. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
 Reply: {"A":8,"B":5,"C":6,"why":"A clipboard and cap clearest, stern flat mouth; C mustache and smaller clipboard; B beard muddies silhouette and face"}
 
+## Muse Image mollie_dunn:c2 (2026-12-13 15:55)
+Prompt: young woman student in a blue bomber jacket with big over ear headphones round her neck, a university lanyard, holding a clipboard and a folded black umbrella, cheerful, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: mollie_dunn_c2.png
+
+## Muse Image mollie_dunn:c1 (2026-12-13 15:55)
+Prompt: young woman student in a blue bomber jacket with big over ear headphones round her neck, a university lanyard, holding a clipboard and a folded black umbrella, cheerful, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: mollie_dunn_c1.png
+
+## Muse Image mollie_dunn:c0 (2026-12-13 15:55)
+Prompt: young woman student in a blue bomber jacket with big over ear headphones round her neck, a university lanyard, holding a clipboard and a folded black umbrella, cheerful, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: mollie_dunn_c0.png
+
+## Muse Ember vision mollie_dunn FAILED: META_API_KEY answered 500 after 4 attempt(s): {"error":{"code":"backend_unavailable","message":"internal server error: A backend service is temporarily unavaila
+
+## Muse Image police_army_squad:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c2 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_sniper:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_car:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_sniper:c2 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_sniper:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_tank:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_sniper:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_car:c1 (2026-12-13 20:34)
+Prompt: small green armoured military car with a gun turret, big wheels and a slit window, seen from the front three quarters, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_car_c1.png
+
+## Muse Image police_army_squad:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_tank:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_car:c2 FAILED: The read operation timed out
+
+## Muse Image police_army_tank:c2 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c2 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_sniper:c0 FAILED: The read operation timed out
+
+## Muse Image police_army_sniper:c2 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_sniper:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c0 FAILED: The read operation timed out
+
+## Muse Image police_army_tank:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_car:c0 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_car:c2 FAILED: The read operation timed out
+
+## Muse Image police_army_tank:c1 FAILED: META_API_KEY answered 503 after 4 attempt(s): <!DOCTYPE html> <html lang="en" id="facebook"> <head> <title>Facebook | Error</title> <meta charset="utf-8"> <meta
+
+## Muse Image police_army_squad:c1 (2026-12-15 12:43)
+Prompt: two British army soldiers in green camouflage uniforms and helmets standing side by side holding rifles, serious, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_squad_c1.png
+
+## Muse Image police_army_sniper:c0 (2026-12-15 12:43)
+Prompt: army sniper in a leafy ghillie suit crouching with a long rifle and scope, only the face and rifle clear, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_sniper_c0.png
+
+## Muse Image police_army_sniper:c1 (2026-12-15 12:43)
+Prompt: army sniper in a leafy ghillie suit crouching with a long rifle and scope, only the face and rifle clear, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_sniper_c1.png
+
+## Muse Image police_army_sniper:c2 (2026-12-15 12:43)
+Prompt: army sniper in a leafy ghillie suit crouching with a long rifle and scope, only the face and rifle clear, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_sniper_c2.png
+
+## Muse Image police_army_squad:c0 (2026-12-15 12:43)
+Prompt: two British army soldiers in green camouflage uniforms and helmets standing side by side holding rifles, serious, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_squad_c0.png
+
+## Muse Image police_army_car:c2 (2026-12-15 12:43)
+Prompt: small green armoured military car with a gun turret, big wheels and a slit window, seen from the front three quarters, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_car_c2.png
+
+## Muse Image police_army_car:c0 (2026-12-15 12:43)
+Prompt: small green armoured military car with a gun turret, big wheels and a slit window, seen from the front three quarters, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_car_c0.png
+
+## Muse Image police_army_tank:c0 (2026-12-15 12:43)
+Prompt: green army battle tank with a long gun barrel and tracks seen from the front three quarters, cartoon, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_tank_c0.png
+
+## Muse Image police_army_squad:c2 (2026-12-15 12:43)
+Prompt: two British army soldiers in green camouflage uniforms and helmets standing side by side holding rifles, serious, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_squad_c2.png
+
+## Muse Image police_army_tank:c2 (2026-12-15 12:43)
+Prompt: green army battle tank with a long gun barrel and tracks seen from the front three quarters, cartoon, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_tank_c2.png
+
+## Muse Image police_army_tank:c1 (2026-12-15 12:43)
+Prompt: green army battle tank with a long gun barrel and tracks seen from the front three quarters, cartoon, front view, full body, centered, simple cartoon game character, pixel art, flat colours, thick dark outline, plain white background
+Result: police_army_tank_c1.png
+
+## Muse Ember vision police_army_car (2026-12-15 12:43)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: small green armoured military car with a gun turret, big wheels and a slit window, seen from the front three quarters. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":4,"B":5,"C":9,"why":"C clearly green armoured car with turret wheels slit window; A/B brown muddy tanks read poorly"}
+
+## Muse Ember vision police_army_squad (2026-12-15 12:43)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: two British army soldiers in green camouflage uniforms and helmets standing side by side holding rifles, serious. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":4,"B":8,"C":7,"why":"B clearest helmets/faces/rifles and silhouette; C similar but smaller/less detailed; A pink skin distracts and reads less serious/military."}
+
+## Muse Ember vision police_army_sniper (2026-12-15 12:43)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: army sniper in a leafy ghillie suit crouching with a long rifle and scope, only the face and rifle clear. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":8,"B":5,"C":7,"why":"A face and rifle read clearest at small size; C rifle longest but face washed out; B rifle too short and stubby."}
+
+## Muse Ember vision police_army_tank (2026-12-15 12:43)
+Prompt: These 3 candidates (A, B, C left to right) are NES style RPG enemy sprites on a dark blue battle backdrop. Target: green army battle tank with a long gun barrel and tracks seen from the front three quarters, cartoon. Score each 1 to 10 for how clearly it reads as that character at small size, clean silhouette, and retro look. Reply ONLY JSON like {"A":7,"B":5,"C":8,"why":"short"}.
+Reply: {"A":6,"B":9,"C":5,"why":"B greenest with longest clear barrel and bold tracks; A teal/muddy, C clean but brown not green"}
+

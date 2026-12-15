@@ -35,10 +35,6 @@ EXEMPT = {
 # Sheets that are NOT yet made by the pipeline, each with the reason. This list may only SHRINK: a sheet listed here that is now on the pipeline
 # fails the gate (remove it from the list), and a new sheet that is off the pipeline and not listed fails the gate.
 KNOWN_OFF_PIPELINE = {
-    "police_army_squad_big": "hand drawn by tools/make_army.py; redo via ped_sprites_gen awaiting Meta image, 503s 2026-12-13",
-    "police_army_sniper_big": "hand drawn by tools/make_army.py; redo via ped_sprites_gen awaiting Meta image, 503s 2026-12-13",
-    "police_army_car_big": "hand drawn by tools/make_army.py; redo via ped_sprites_gen awaiting Meta image, 503s 2026-12-13",
-    "police_army_tank_big": "hand drawn by tools/make_army.py; redo via ped_sprites_gen awaiting Meta image, 503s 2026-12-13",
 }
 
 
