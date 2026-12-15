@@ -2057,6 +2057,13 @@ function pp_fight_tour_think() {
             _t.begun = true;
             show_debug_message("PP fight tour: begin, map " + string(_w.map.id) + ", jobs " + string(array_length(_t.jobs)));
         }
+        // A box on the map (a line after a fight, a sign) owns the screen and holds any battle request back: read it,
+        // then one press per page (2026-12-15: the quay take waited behind an open box until never_entered_battle).
+        if (!pp_dialogue_closed(_w.dialogue)) {
+            _t.idle = 0;
+            if (_t.cool <= 0) pp_fight_tour_press(_t, "confirm", pp_tour_steps(_t, 50, 90));
+            return;
+        }
         if (_t.started && _t.finished) {
             // The fight is over and the world has the screen again: the next run.
             _t.job += 1;
