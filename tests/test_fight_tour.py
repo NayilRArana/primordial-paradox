@@ -132,3 +132,61 @@ def test_the_report_lists_ending_frames_and_back_in_world_per_run(tmp_path):
     fight_tour.write_report(parsed["runs"], frames, [], str(out), parsed["states"])
     text = out.read_text(encoding="utf-8")
     assert "| percy | kill | yes | yes |" in text and "| tutorial_sailors | spare | NO | NO |" in text
+
+
+# TRAILER 2026-12-15: the menu walk is two columns wide and the bot paces itself like a person.
+
+def _grid_moves(cur, target, n=6):
+    """Mirror of pp_fight_tour_goto_grid driving pp_command_move and pp_command_move_h (pp_battle_commands.gml)."""
+    seen, moves = [cur], 0
+    while cur != target:
+        moves += 1
+        assert moves <= 4, (seen, target)
+        if cur % 2 != target % 2:
+            to = cur + (1 if cur % 2 == 0 else -1)
+            if 0 <= to < n:
+                cur = to
+        else:
+            col = cur % 2
+            rows = ((n - 1 - col) // 2) + 1
+            fwd = ((target // 2) - (cur // 2)) % rows
+            d = 1 if fwd <= rows - fwd else -1
+            cur = (((cur // 2) + d) % rows) * 2 + col
+        assert cur not in seen, ("the walk came back to an entry it left", seen, cur)
+        seen.append(cur)
+    return moves
+
+
+def test_the_grid_walk_reaches_every_entry_without_swinging_back():
+    for cur in range(6):
+        for target in range(6):
+            assert _grid_moves(cur, target) <= 3
+
+
+def test_the_menu_uses_the_grid_walk_and_caps_moves_per_screen():
+    think = _function(OVERWORLD, "pp_fight_tour_think")
+    assert "pp_fight_tour_goto_grid(_t, _b.cursor, _target)" in think
+    assert "pp_fight_tour_goto(_t, _b.cursor" not in think, "the single column walk swings on a two column menu"
+    assert "_t.nav > PP_TOUR_NAV_CAP" in think and "state=nav_loop" in think
+    grid = _function(OVERWORLD, "pp_fight_tour_goto_grid")
+    assert "pp_command_table()" in grid and '"right"' in grid and '"left"' in grid
+
+
+def test_pacing_lives_in_one_block_with_its_own_seeded_generator():
+    assert '#macro PP_TOUR_SEED "PP_" + "TOUR_SEED"' in OVERWORLD
+    react = _function(OVERWORLD, "pp_tour_react")
+    assert "pp_tour_steps(_t, 15, 42)" in react  # 250 to 700 ms at 60 steps a second
+    rand = _function(OVERWORLD, "pp_tour_rand")
+    assert "_t.rng" in rand and "irandom" not in rand and "random(" not in rand
+    think = _function(OVERWORLD, "pp_fight_tour_think")
+    assert "(_t.tick mod 4) != 0" not in think, "the text box mash is back"
+    assert "_t.read_wait" in think
+    for name in ("pp_tour_rand", "pp_tour_steps", "pp_tour_react", "pp_fight_tour_goto", "pp_fight_tour_goto_grid",
+                 "pp_fight_tour_dodge", "pp_fight_tour_think"):
+        assert not re.search(r"\b(irandom|random_range|choose)\s*\(", _function(OVERWORLD, name)), name
+
+
+def test_the_dodge_holds_a_heading_between_decisions():
+    dodge = _function(OVERWORLD, "pp_fight_tour_dodge")
+    assert "_t.dodge_wait" in dodge and "pp_fight_tour_dodge_danger(" in dodge
+    assert "pp_tour_steps(_t, 7, 12)" in dodge

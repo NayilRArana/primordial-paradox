@@ -1813,8 +1813,21 @@ function pp_fight_tour_on() {
             global.pp_ft = {
                 jobs: _jobs, job: 0, hold: {}, tick: 0, idle: 0, begun: false, started: false, battle_seen: false,
                 finished: false, run_steps: 0, cool: 0, talks: 0, power_used: false, key: "", key_steps: 0,
-                shot_req: "", shots: {}, abort: false, done_said: false
+                shot_req: "", shots: {}, abort: false, done_said: false,
+                rng: 1, nav: 0, nav_key: "", dodge_x: 0, dodge_y: 0, dodge_wait: 0, read_wait: -1, aim: 50, aim_done: false, item_given: false, use_item: false, walk: [], walk_i: 0, walk_left: 0
             };
+            var _seed = environment_get_variable(PP_TOUR_SEED);
+            if (_seed != "") global.pp_ft.rng = (floor(abs(real(_seed))) mod 2147483647) + 1;
+            // PP_TOUR_WALK="right:40,down:30": walk legs before the first fight, each held for its steps, with a person's
+            // pause between legs, so a take opens on the map with real starts and stops.
+            var _legs = environment_get_variable(PP_TOUR_WALK);
+            if (_legs != "") {
+                var _parts_w = string_split(_legs, ",");
+                for (var _k = 0; _k < array_length(_parts_w); _k += 1) {
+                    var _lw = string_split(string_trim(_parts_w[_k]), ":");
+                    if (array_length(_lw) == 2) array_push(global.pp_ft.walk, { dir: _lw[0], steps: real(_lw[1]) });
+                }
+            }
         }
     }
     return global.pp_ft_on;
@@ -1844,16 +1857,68 @@ function pp_fight_tour_shot_once(_t, _job, _step) {
     _t.shot_req = "pp_fight_" + _k + ".png";
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// TRAILER 2026-12-15 (Nayil): the tour plays like a person. Every pacing number lives in this block and every random draw
+// comes from the tour's OWN generator, seeded by PP_TOUR_SEED (default 1), so a run is repeatable and the game's own
+// random rolls (damage, patterns) are never consumed by the bot. At 60 steps a second:
+//   reaction before a decision   15 to 42 steps (250 to 700 ms)
+//   pause between cursor steps   9 to 16 steps  (150 to 270 ms), one step per press, never two at once
+//   reading a text box           50 to 95 steps after it opens, then one press (no mashing)
+//   dodge                        a new heading every 7 to 12 steps, held in between, a bonus for keeping the heading
+// A menu entry may take at most PP_TOUR_NAV_CAP cursor moves; more is a navigation loop and the run stops as stuck
+// instead of flickering between two options on screen.
+#macro PP_TOUR_SEED "PP_" + "TOUR_SEED"
+#macro PP_TOUR_WALK "PP_" + "TOUR_WALK"
+#macro PP_TOUR_ITEM "PP_" + "TOUR_ITEM"
+#macro PP_TOUR_NAV_CAP 6
+
+/// The tour's own generator (a 31 bit LCG), uniform in [0, 1).
+function pp_tour_rand(_t) {
+    _t.rng = (_t.rng * 1103515245 + 12345) mod 2147483648;
+    return _t.rng / 2147483648;
+}
+
+/// A whole number of steps in [_lo, _hi], drawn from the tour's generator.
+function pp_tour_steps(_t, _lo, _hi) {
+    return _lo + floor(pp_tour_rand(_t) * (_hi - _lo + 1));
+}
+
+/// The pause a person takes before acting on something new: 250 to 700 ms.
+function pp_tour_react(_t) {
+    return pp_tour_steps(_t, 15, 42);
+}
+
+/// One tap of one action: held for this step only, then the pause before the next decision.
 function pp_fight_tour_press(_t, _name, _cool) {
     _t.hold[$ _name] = true;
     _t.cool = _cool;
 }
 
-/// Move a cursor of _n rows from _cur to _target with up and down presses. True when it is already there.
+/// Move a single column cursor of _n rows one step toward _target. True when it is already there.
 function pp_fight_tour_goto(_t, _cur, _target, _n) {
     if (_cur == _target) return true;
     var _fwd = ((_target - _cur) mod _n + _n) mod _n;
-    pp_fight_tour_press(_t, (_fwd <= _n - _fwd) ? "down" : "up", 5);
+    _t.nav += 1;
+    pp_fight_tour_press(_t, (_fwd <= _n - _fwd) ? "down" : "up", pp_tour_steps(_t, 9, 16));
+    return false;
+}
+
+/// The command menu is two columns (pp_command_move walks a column, pp_command_move_h crosses a row), so the cursor
+/// first crosses to the target's column, then walks that column. One step per call. True when it is already there.
+/// The old single column walk assumed five rows in one list and swung between two entries forever (2026-12-15).
+function pp_fight_tour_goto_grid(_t, _cur, _target) {
+    if (_cur == _target) return true;
+    _t.nav += 1;
+    var _pause = pp_tour_steps(_t, 9, 16);
+    if ((_cur mod 2) != (_target mod 2)) {
+        pp_fight_tour_press(_t, ((_target mod 2) > (_cur mod 2)) ? "right" : "left", _pause);
+        return false;
+    }
+    var _n = array_length(pp_command_table());
+    var _col = _cur mod 2;
+    var _rows = ((_n - 1 - _col) div 2) + 1;
+    var _fwd = (((_target div 2) - (_cur div 2)) mod _rows + _rows) mod _rows;
+    pp_fight_tour_press(_t, (_fwd <= _rows - _fwd) ? "down" : "up", _pause);
     return false;
 }
 
@@ -1866,6 +1931,16 @@ function pp_fight_tour_result(_t, _job, _result, _turns) {
 function pp_fight_tour_dodge(_t, _b) {
     var _a = _b.arena;
     if (!is_struct(_a) || _a.warn_steps > 0) return;
+    // Human pacing: keep the heading picked last time until the next decision is due, so the heart glides instead of
+    // twitching every frame. A heading that is about to be hit (clearance under 2 px in the next 8 steps) is replaced
+    // at once, which is the flinch a person makes when a bullet is close.
+    if (_t.dodge_wait > 0) {
+        _t.dodge_wait -= 1;
+        if (_t.dodge_wait > 0 && !pp_fight_tour_dodge_danger(_a, _t.dodge_x, _t.dodge_y)) {
+            pp_fight_tour_dodge_hold(_t);
+            return;
+        }
+    }
     var _g = _a.geometry;
     var _mh = PP_MARKER_SIZE * 0.5 - PP_HITBOX_INSET;
     var _best = -100000;
@@ -1895,13 +1970,47 @@ function pp_fight_tour_dodge(_t, _b) {
             }
             _score -= point_distance(_px, _py, PP_ARENA_CX - PP_MARKER_SIZE * 0.5, PP_ARENA_CY - PP_MARKER_SIZE * 0.5) * 0.02;
             if (_l > 0) _score -= 0.5;
+            if (_vx == _t.dodge_x && _vy == _t.dodge_y) _score += 3;   // a person keeps going the way they were going
             if (_score > _best) { _best = _score; _bx = _vx; _by = _vy; }
         }
     }
-    if (_bx < 0) _t.hold[$ "left"] = true;
-    if (_bx > 0) _t.hold[$ "right"] = true;
-    if (_by < 0) _t.hold[$ "up"] = true;
-    if (_by > 0) _t.hold[$ "down"] = true;
+    _t.dodge_x = _bx;
+    _t.dodge_y = _by;
+    _t.dodge_wait = pp_tour_steps(_t, 7, 12);
+    pp_fight_tour_dodge_hold(_t);
+}
+
+/// Hold the current dodge heading for this step.
+function pp_fight_tour_dodge_hold(_t) {
+    if (_t.dodge_x < 0) _t.hold[$ "left"] = true;
+    if (_t.dodge_x > 0) _t.hold[$ "right"] = true;
+    if (_t.dodge_y < 0) _t.hold[$ "up"] = true;
+    if (_t.dodge_y > 0) _t.hold[$ "down"] = true;
+}
+
+/// True when holding (_vx, _vy) for the next eight steps brings the marker within 2 px of a live hazard.
+function pp_fight_tour_dodge_danger(_a, _vx, _vy) {
+    var _g = _a.geometry;
+    var _mh = PP_MARKER_SIZE * 0.5 - PP_HITBOX_INSET;
+    var _l = point_distance(0, 0, _vx, _vy);
+    var _sx = _vx;
+    var _sy = _vy;
+    if (_l > 1) { _sx = _vx / _l; _sy = _vy / _l; }
+    var _px = _a.marker.x;
+    var _py = _a.marker.y;
+    for (var _s = 1; _s <= 8; _s += 1) {
+        _px = clamp(_px + _sx * PP_MARKER_SPEED, _g.x1, _g.x2 - PP_MARKER_SIZE);
+        _py = clamp(_py + _sy * PP_MARKER_SPEED, _g.y1, _g.y2 - PP_MARKER_SIZE);
+        for (var _h = 0; _h < array_length(_a.hazards); _h += 1) {
+            var _hz = _a.hazards[_h];
+            if (!_hz.alive) continue;
+            var _hx = _hz.x + lengthdir_x(_hz.speed * _s, _hz.dir) + _hz.size * 0.5;
+            var _hy = _hz.y + lengthdir_y(_hz.speed * _s, _hz.dir) + _hz.size * 0.5;
+            var _hh = _hz.size * 0.5 - PP_HITBOX_INSET;
+            if (max(abs(_hx - (_px + PP_MARKER_SIZE * 0.5)), abs(_hy - (_py + PP_MARKER_SIZE * 0.5))) - (_hh + _mh) < 2) return true;
+        }
+    }
+    return false;
 }
 
 /// One decision per step, called from pp_input_sample before the action loop reads the holds.
@@ -1923,6 +2032,13 @@ function pp_fight_tour_think() {
     var _job = _t.jobs[_t.job];
     var _app = global.pp.app;
     var _mode = _app.mode;
+
+    // TRAILER 2026-12-15: before the first map the tour taps confirm itself at a person's pace (title, NEW GAME, any
+    // opening board), so a harness never has to focus the window or send a key from outside.
+    if (!_t.begun && _mode != PPMode.overworld && _mode != PPMode.battle) {
+        if (_t.cool <= 0) pp_fight_tour_press(_t, "confirm", pp_tour_steps(_t, 45, 80));
+        return;
+    }
 
     if (_t.started) {
         _t.run_steps += 1;
@@ -1964,6 +2080,20 @@ function pp_fight_tour_think() {
         }
         if (_app.fade_dir != 0 || !is_undefined(_app.pending)) { _t.idle = 0; return; }
         if (pp_scene_running(_w.scene)) return;
+        // The opening walk (PP_TOUR_WALK), one leg at a time with a pause between legs; "pause" legs just stand.
+        if (_t.walk_i < array_length(_t.walk)) {
+            if (_t.cool > 0) return;
+            var _leg = _t.walk[_t.walk_i];
+            if (_t.walk_left <= 0) _t.walk_left = max(1, _leg.steps + pp_tour_steps(_t, -4, 4));
+            if (_leg.dir != "pause") _t.hold[$ _leg.dir] = true;
+            _t.walk_left -= 1;
+            if (_t.walk_left <= 0) {
+                _t.walk_i += 1;
+                _t.cool = pp_tour_steps(_t, 12, 35);
+            }
+            _t.idle = 0;
+            return;
+        }
         _t.idle += 1;
         if (_t.idle < PP_FIGHT_TOUR_SETTLE) return;
         _t.started = true;
@@ -1981,6 +2111,19 @@ function pp_fight_tour_think() {
     if (!_t.battle_seen) {
         _t.battle_seen = true;
         show_debug_message("PP fight tour: " + _job.id + " " + _job.path + " state=battle_entered");
+        // TRAILER 2026-12-15: PP_TOUR_ITEM=<item id> puts one of that item first in the bag in the first KILL fight and
+        // the tour uses it on turn one, so a status effect (its line and its marker) is shown. Debug door only.
+        var _ti = environment_get_variable(PP_TOUR_ITEM);
+        if (_ti != "" && !_t.item_given && _job.path == "kill" && variable_global_exists("pp_data")
+            && variable_struct_exists(global.pp_data, "items") && is_struct(global.pp_data.items)) {
+            var _row = pp_data_find(global.pp_data.items.items, _ti);
+            if (!is_undefined(_row)) {
+                array_insert(_b.actor.items, 0, _row);
+                _t.item_given = true;
+                _t.use_item = true;
+                show_debug_message("PP fight tour: item " + _ti + " in the bag for " + _job.id);
+            }
+        }
     }
 
     // One state line per change of what the fight is waiting on, and the stall watchdog on the same key.
@@ -1992,6 +2135,10 @@ function pp_fight_tour_think() {
         _t.key_steps = 0;
         show_debug_message("PP fight tour: " + _job.id + " " + _job.path + " state=" + _key + " turn=" + string(_b.turn)
             + " enemy_hp=" + string(_b.enemy_hp) + " party_hp=" + string(_b.actor.hp) + " trust=" + string(_b.trust));
+        // What a person does on arriving at a new screen: read it, aim, or wait before moving.
+        if (_key == "message") _t.read_wait = pp_tour_steps(_t, 20, 50);
+        if (_key == "resolve") { _t.aim = 50 + pp_tour_steps(_t, -2, 2); _t.aim_done = false; }
+        if (_key == "dodge") { _t.dodge_x = 0; _t.dodge_y = 0; _t.dodge_wait = pp_tour_steps(_t, 8, 15); }
     }
     _t.key_steps += 1;
     if (_t.key_steps > PP_FIGHT_TOUR_STALL) {
@@ -2018,37 +2165,60 @@ function pp_fight_tour_think() {
         case PPBattlePhase.menu:
             if (_b.phase_steps < 10) break;
             if (_b.turn == 0) pp_fight_tour_shot_once(_t, _job, "menu");
+            // A new screen of choices (a turn, the talk panel, a sub panel): a person's reaction first, and a fresh budget
+            // of cursor moves. Over the budget is a navigation loop: stop as stuck rather than flicker between entries.
+            var _nk = string(_b.turn) + "/" + string(_b.talk_stage) + "/" + string(_b.sub_stage);
+            if (_nk != _t.nav_key) {
+                _t.nav_key = _nk;
+                _t.nav = 0;
+                _t.cool = max(_t.cool, pp_tour_react(_t));
+                break;
+            }
+            if (_t.nav > PP_TOUR_NAV_CAP) {
+                if (!_t.finished) pp_fight_tour_result(_t, _job, "stuck", _b.turn);
+                show_debug_message("PP fight tour: " + _job.id + " " + _job.path + " state=nav_loop turn=" + string(_b.turn)
+                    + " cursor=" + string(_b.cursor));
+                _t.abort = true;
+                return;
+            }
             if (_t.cool > 0) break;
             if (_b.talk_stage == "options") {
                 var _n = array_length(_b.talk_options);
                 var _want = _t.talks mod 3;
                 if (_want >= _n || (variable_struct_exists(_b.talk_options[_want], "live") && _b.talk_options[_want].live == true)) _want = 0;
                 if (pp_fight_tour_goto(_t, _b.talk_cursor, _want, _n)) {
-                    pp_fight_tour_press(_t, "confirm", 8);
+                    pp_fight_tour_press(_t, "confirm", pp_tour_react(_t));
                     _t.talks += 1;
                 }
                 break;
             }
             // POWER and ITEM open a one row panel first: Z uses it (the tour never backs out).
             if (_b.sub_stage != "") {
-                pp_fight_tour_press(_t, "confirm", 8);
+                pp_fight_tour_press(_t, "confirm", pp_tour_react(_t));
                 break;
             }
             var _target = PPCommand.fight;
             if (_job.path == "spare") {
                 if (pp_command_state(_b, PPCommand.spare).enabled) _target = PPCommand.spare;
                 else if (pp_command_state(_b, PPCommand.talk).enabled) _target = PPCommand.talk;
+            } else if (_t.use_item && pp_command_state(_b, PPCommand.item).enabled) {
+                _target = PPCommand.item;
             } else if (!_t.power_used && pp_command_state(_b, PPCommand.power).enabled) {
                 _target = PPCommand.power;
             }
-            if (pp_fight_tour_goto(_t, _b.cursor, _target, 5)) {
+            if (pp_fight_tour_goto_grid(_t, _b.cursor, _target)) {
                 if (_target == PPCommand.power) _t.power_used = true;
-                pp_fight_tour_press(_t, "confirm", 10);
+                if (_target == PPCommand.item) _t.use_item = false;
+                pp_fight_tour_press(_t, "confirm", pp_tour_react(_t));
             }
             break;
 
         case PPBattlePhase.resolve:
-            if (abs(_b.bar_pos - 50) <= 5) _t.hold[$ "confirm"] = true;
+            // One press, aimed a few units off the centre the way a person's timing is (PP_CRIT_POWER 94 is within 3 units of 50).
+            if (!_t.aim_done && abs(_b.bar_pos - _t.aim) <= 1.2) {
+                _t.hold[$ "confirm"] = true;
+                _t.aim_done = true;
+            }
             break;
 
         case PPBattlePhase.message:
@@ -2061,7 +2231,10 @@ function pp_fight_tour_think() {
                 if (_b.phase_steps == 30) pp_fight_tour_shot_once(_t, _job, (_job.path == "spare") ? "talk" : "hit");
                 break;
             }
-            if ((_t.tick mod 4) != 0) _t.hold[$ "confirm"] = true;
+            // Read the box, then one press; the next page gets its own reading time. No mashing.
+            if (_t.read_wait > 0) { _t.read_wait -= 1; break; }
+            _t.hold[$ "confirm"] = true;
+            _t.read_wait = pp_tour_steps(_t, 40, 80);
             break;
 
         case PPBattlePhase.dodge:

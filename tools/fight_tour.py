@@ -33,7 +33,10 @@ sys.path.insert(0, TOOLS)
 
 OUT_DIR = os.path.join(ROOT, "output", "battle_proof_2026-11-02")
 FRAME_DIR = os.path.join(OUT_DIR, "frames")
-SELF_DIR = os.path.join(os.environ.get("LOCALAPPDATA", ""), "PrimordialParadox")
+# 2026-12-15: a private save area per run (the game is started with LOCALAPPDATA pointing here), so old saves never put
+# the NEW GAME overwrite prompt in the way and the frames the game writes land beside the report.
+LAD_DIR = os.path.join(OUT_DIR, "localappdata")
+SELF_DIR = os.path.join(LAD_DIR, "PrimordialParadox")
 ENCOUNTERS = ("morgan_gate", "tutorial_sailors", "percy")
 ROOMS = {"morgan_gate": "southampton_town_quay", "tutorial_sailors": "ship_small", "percy": "ship_cabin"}
 STEPS = ("intro", "menu", "talk", "hit", "ending")
@@ -172,7 +175,6 @@ def log_text(path):
 def play_one(enc, args, say=print):
     """One launch for one encounter. Returns (parsed log, exit code); a refused gate returns (None, EXIT_REFUSED)."""
     import pp_launch
-    key, focus = _win()
     log = os.path.join(OUT_DIR, "game_%s.log" % enc)
     os.makedirs(OUT_DIR, exist_ok=True)
     for old in glob.glob(os.path.join(SELF_DIR, "pp_fight_*.png")):
@@ -181,7 +183,10 @@ def play_one(enc, args, say=print):
         except OSError:  # gate: ok a stale frame that cannot be removed is overwritten by the same name later
             pass
     policy = pp_launch.Policy(show=False, sound=False, wait_s=args.idle_wait)
-    extra = {"PP_WARP": ROOMS[enc], "PP_FIGHT_TOUR": enc, "PP_ROUTE_HOLD": "drive"}
+    if os.path.isdir(LAD_DIR):
+        shutil.rmtree(LAD_DIR)
+    os.makedirs(LAD_DIR)
+    extra = {"PP_WARP": ROOMS[enc], "PP_FIGHT_TOUR": enc, "PP_ROUTE_HOLD": "drive", "LOCALAPPDATA": LAD_DIR}
     run, code = pp_launch.launch(args.exe, args.win, label="fight tour " + enc, policy=policy, log_path=log, extra=extra, say=say)
     if run is None:
         return None, code
@@ -189,12 +194,11 @@ def play_one(enc, args, say=print):
         t0 = time.time()
         while time.time() - t0 < 25 and "title_theme streaming" not in log_text(log):
             time.sleep(1)
-        presses = 0
-        while presses < 8 and "PP fight tour: begin" not in log_text(log):
-            focus()
-            key(0x0D)
-            presses += 1
-            time.sleep(2.0)
+        # Since 2026-12-15 the tour taps confirm itself through the title (pp_fight_tour_think), so this driver sends no
+        # key and never focuses the window: it only waits for the game to say it reached the map.
+        t1 = time.time()
+        while time.time() - t1 < 120 and "PP fight tour: begin" not in log_text(log):
+            time.sleep(1.0)
         deadline = time.time() + args.timeout
         while time.time() < deadline:
             text = log_text(log)

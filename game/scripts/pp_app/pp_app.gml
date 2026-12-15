@@ -323,6 +323,53 @@ function pp_app_draw() {
     }
     // Card BATTLE-PROOF: the debug door's frame, written after everything is drawn. Dead unless PP_FIGHT_TOUR is set.
     pp_fight_tour_shot();
+    // TRAILER 2026-12-15: the frame recorder. Dead unless PP_CAPTURE_DIR is set.
+    pp_capture_frame();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+/// TRAILER 2026-12-15 (Nayil): the game records its own frames, so a window covered by another one still records what
+/// the game drew (a desktop grab copies whatever is on top). With PP_CAPTURE_DIR set to a folder NAME, every
+/// PP_CAPTURE_EVERY-th drawn frame (default 2, so 30 fps of a 60 step game) is written by screen_save, after everything
+/// is drawn, as <save area>\<dir>\f000000.png and up, at the window's integer scale (cut to 256x240 by the harness).
+/// The save area is the sandboxed one (LOCALAPPDATA\PrimordialParadox), so the harness picks it by setting LOCALAPPDATA.
+/// Frames are counted in draws, not in wall time: a slow PNG write slows the game, never drops a frame, so the frames
+/// are the game's own steps and play back at exactly 60 / every fps. PP_CAPTURE_MAX caps the count (default 60000).
+/// Off by default: the three variables are read once, then the closed door costs one global read per frame.
+#macro PP_CAPTURE_DIR "PP_" + "CAPTURE_DIR"
+#macro PP_CAPTURE_EVERY "PP_" + "CAPTURE_EVERY"
+#macro PP_CAPTURE_MAX "PP_" + "CAPTURE_MAX"
+
+function pp_capture_frame() {
+    if (!variable_global_exists("pp_cap")) {
+        var _dir = environment_get_variable(PP_CAPTURE_DIR);
+        var _every = environment_get_variable(PP_CAPTURE_EVERY);
+        var _max = environment_get_variable(PP_CAPTURE_MAX);
+        global.pp_cap = {
+            on: (_dir != ""), dir: _dir, draws: 0, saved: 0,
+            every: (_every != "") ? max(1, floor(real(_every))) : 2,
+            cap: (_max != "") ? max(1, floor(real(_max))) : 60000
+        };
+        // A folder NAME only: GameMaker prefixes the save area onto every write, so an absolute path would land in a
+        // nested copy of the profile path (tests/test_save_paths_relative.py). Anything absolute switches the door off.
+        if (string_pos(":", _dir) > 0 || string_char_at(_dir, 1) == "/" || string_char_at(_dir, 1) == "\\") {
+            show_debug_message("PP capture: refused, PP_CAPTURE_DIR must be a folder name, not a path: " + _dir);
+            global.pp_cap.on = false;
+        }
+        if (global.pp_cap.on) {
+            if (!directory_exists(_dir)) directory_create(_dir);
+            show_debug_message("PP capture: on, dir " + _dir + ", every " + string(global.pp_cap.every) + " draws");
+        }
+    }
+    var _c = global.pp_cap;
+    if (!_c.on) return;
+    _c.draws += 1;
+    if ((_c.draws mod _c.every) != 0 || _c.saved >= _c.cap) return;
+    var _name = string(_c.saved);
+    while (string_length(_name) < 6) _name = "0" + _name;
+    screen_save(_c.dir + "/f" + _name + ".png");
+    _c.saved += 1;
+    if ((_c.saved mod 600) == 0) show_debug_message("PP capture: " + string(_c.saved) + " frames");
 }
 
 function pp_app_mode() {
