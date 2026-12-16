@@ -67,15 +67,14 @@ function $steer() {
 function $boxes(arena) {
     const box = (x, y, size, colour) => {
         $g.globalAlpha = 1;
-        $g.strokeStyle = colour;
-        $g.lineWidth = 1 / $S;
-        $g.strokeRect(x + 2, y + 2, size - 4, size - 4);
+        $g.fillStyle = colour;
+        $g.fillRect(x + 2, y + 2, size - 4, size - 4);              // the 2 px inset of pp_arena_check_hit
     };
     for (const h of arena.hazards) {
         const p = pp_arena_hazard_pos(h);
-        box(p.x, p.y, h.size, "#ffd84a");
+        box(p.x, p.y, h.size, "#ff3df0");
     }
-    box(arena.marker.x, arena.marker.y, 8, "#62ff9c");
+    box(arena.marker.x, arena.marker.y, 8, "#00ff66");
 }
 
 function $tick(draw = true) {
