@@ -77,7 +77,7 @@ def test_hit_boundary_is_strict(size):
     for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1)):
         for inside in (0, 1):
             h = ar.Hazard()
-            h.size = size
+            h.size, h.wobble = size, 0
             h.x, h.y = mx - half + ax * (half - inside), my - half + ay * (half - inside)
             a.hazards = [h]
             assert a._overlaps() is bool(inside)

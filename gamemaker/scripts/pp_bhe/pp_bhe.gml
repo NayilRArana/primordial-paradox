@@ -7,10 +7,12 @@
 #macro PP_BHE_PX 256
 #macro PP_BHE_SUB 256
 #macro PP_BHE_VEL_PX 65536
+#macro PP_BHE_SPEED_PX 4194304
 #macro PP_BHE_DEG 65536
 #macro PP_BHE_TRIG_ONE 16777216
 #macro PP_BHE_PI_TRIG 52707179
 #macro PP_BHE_RNG_MOD 4294967296
+#macro PP_BHE_WOBBLE_TURN 1351777034
 
 // The arena of spec 08: 160 by 100 px centred on (128, 120). Box edges and lengths are in position units.
 #macro PP_BHE_X1 12288
@@ -26,6 +28,9 @@
 #macro PP_BHE_HALF_UNIT 128
 #macro PP_BHE_STRAIGHT 131072
 #macro PP_BHE_DIAGONAL 92682
+#macro PP_BHE_FULL_RATE 65536
+#macro PP_BHE_VEL_DIV 1073741824
+#macro PP_BHE_SWING_DIV 4294967296
 #macro PP_BHE_WARN_STEPS 12
 #macro PP_BHE_INVULN_STEPS 30
 #macro PP_BHE_OUTSIDE_STEPS 12
@@ -99,6 +104,16 @@ function pp_bhe_cos_sin(_a) {
     return { c: _s, s: -_c };
 }
 
+/// A direction, in PP_BHE_TRIG_ONE units, turned clockwise on screen by an angle in 1/65536 degrees.
+function pp_bhe_rotate(_x, _y, _a) {
+    if (_a == 0) return { x: _x, y: _y };
+    var _t = pp_bhe_cos_sin(_a);
+    return {
+        x: pp_bhe_round_div(_x * _t.c - _y * _t.s, PP_BHE_TRIG_ONE),
+        y: pp_bhe_round_div(_x * _t.s + _y * _t.c, PP_BHE_TRIG_ONE)
+    };
+}
+
 /// Advance the arena's random stream and return its new state.
 function pp_bhe_rng_next(_arena) {
     _arena.rng = (_arena.rng * 1664525 + 1013904223) mod PP_BHE_RNG_MOD;
@@ -107,22 +122,19 @@ function pp_bhe_rng_next(_arena) {
 
 /// The next whole number in [_lo, _hi).
 function pp_bhe_rng_range(_arena, _lo, _hi) {
-    return _lo + floor((_hi - _lo) * pp_bhe_rng_next(_arena) / PP_BHE_RNG_MOD);
+    var _width = _hi - _lo;
+    var _state = pp_bhe_rng_next(_arena);
+    var _high = floor(_state / 65536);          // in two halves, so a wide range stays below 2^53
+    var _low = _state - _high * 65536;
+    return _lo + floor((_width * _high + floor(_width * _low / 65536)) / 65536);
 }
 
-/// True when a group uses something this milestone does not simulate. The Python loader names the field; this refuses.
-function pp_bhe_unsupported(_frame) {
-    if (_frame.accel != 0 || _frame.curve != 0 || _frame.jitter_angle != 0 || _frame.wobble.amp != 0) return true;
-    return variable_struct_exists(_frame, "min_band") && _frame.min_band != 0;
-}
-
-/// Compile a recipe from data/patterns/all.json into spawn events, or undefined when it is not supported.
-function pp_bhe_compile(_recipe) {
+/// Compile a recipe from data/patterns/all.json into spawn events, as the arena plays it at one mercy band.
+function pp_bhe_compile(_recipe, _band = 0, _speed_mult = 1) {
     var _events = [];
     for (var _f = 0; _f < array_length(_recipe.frames); _f++) {
         var _frame = _recipe.frames[_f];
-        if (pp_bhe_unsupported(_frame)) return undefined;
-        var _speed = pp_bhe_to_fixed(_frame.speed, PP_BHE_VEL_PX);
+        if (variable_struct_exists(_frame, "min_band") && _frame.min_band > _band) continue;
         var _angle = pp_bhe_to_fixed(_frame.angle, PP_BHE_DEG);
         var _spread = pp_bhe_to_fixed(_frame.spread, PP_BHE_DEG);
         var _origin = _frame.origin;
@@ -138,8 +150,6 @@ function pp_bhe_compile(_recipe) {
             if (_frame.count > 1) {
                 _fan = pp_bhe_round_div((2 * _m - (_frame.count - 1)) * _spread, 2 * (_frame.count - 1));
             }
-            var _t = pp_bhe_cos_sin(_angle + _fan);
-            var _turn = pp_bhe_cos_sin(_fan);       // an aimed member turns this far from the line to the player
             var _ev = {
                 at: _frame.at + _m * _frame.delay,
                 index: _m,
@@ -148,11 +158,14 @@ function pp_bhe_compile(_recipe) {
                 ox: _ox,
                 oy: _oy,
                 aim: _recipe.aim == "at_marker",
-                spd: _speed,
-                vx: pp_bhe_round_div(_speed * _t.c, PP_BHE_TRIG_ONE),
-                vy: pp_bhe_round_div(_speed * _t.s, PP_BHE_TRIG_ONE),
-                fan_c: _turn.c,
-                fan_s: _turn.s,
+                angle: _angle + _fan,
+                fan: _fan,
+                jitter: pp_bhe_to_fixed(_frame.jitter_angle, PP_BHE_DEG),
+                spd: pp_bhe_to_fixed(min(4, _frame.speed * _speed_mult), PP_BHE_SPEED_PX),
+                accel: pp_bhe_to_fixed(_frame.accel, PP_BHE_SPEED_PX),
+                curve: pp_bhe_to_fixed(_frame.curve, PP_BHE_DEG),
+                wobble: pp_bhe_to_fixed(_frame.wobble.amp, PP_BHE_PX),
+                wobble_turn: floor(PP_BHE_WOBBLE_TURN / _frame.wobble.period + 0.5),
                 size: real(_frame.size) * PP_BHE_PX,
                 life: _frame.life
             };
@@ -199,7 +212,8 @@ function pp_bhe_arena_new(_pattern, _seed) {
 }
 
 /// One step. Returns true on the step a hit lands. Does nothing once the phase has ended.
-function pp_bhe_arena_step(_arena, _mask) {
+/// _rate is the player's speed in 1/65536 of normal; a status effect such as Tipsy changes it.
+function pp_bhe_arena_step(_arena, _mask, _rate = PP_BHE_FULL_RATE) {
     if (_arena.ended) return false;
     _arena.tick += 1;
     if (_arena.warn_steps > 0) {
@@ -207,7 +221,7 @@ function pp_bhe_arena_step(_arena, _mask) {
         return false;
     }
 
-    pp_bhe_move_marker(_arena, _mask);
+    pp_bhe_move_marker(_arena, _mask, _rate);
     pp_bhe_emit(_arena);
     pp_bhe_move_hazards(_arena);
     var _hit = (_arena.inv == 0) && pp_bhe_overlaps(_arena);
@@ -237,10 +251,10 @@ function pp_bhe_advance(_mover, _vx, _vy) {
     _mover.ry = _total - _whole * PP_BHE_SUB;
 }
 
-function pp_bhe_move_marker(_arena, _mask) {
+function pp_bhe_move_marker(_arena, _mask, _rate) {
     var _sx = (((_mask & PP_BHE_RIGHT) != 0) ? 1 : 0) - (((_mask & PP_BHE_LEFT) != 0) ? 1 : 0);
     var _sy = (((_mask & PP_BHE_DOWN) != 0) ? 1 : 0) - (((_mask & PP_BHE_UP) != 0) ? 1 : 0);
-    var _speed = (_sx != 0 && _sy != 0) ? PP_BHE_DIAGONAL : PP_BHE_STRAIGHT;
+    var _speed = pp_bhe_round_div(((_sx != 0 && _sy != 0) ? PP_BHE_DIAGONAL : PP_BHE_STRAIGHT) * _rate, PP_BHE_FULL_RATE);
     pp_bhe_advance(_arena, _sx * _speed, _sy * _speed);
 
     var _max_x = PP_BHE_X2 - PP_BHE_MARKER_SIZE;
@@ -279,7 +293,7 @@ function pp_bhe_origin(_arena, _ev) {
     };
 }
 
-/// Origin, exclusion push, then aim, in the order of pp_recipe_spawn.
+/// Origin, exclusion push, aim, then jitter, in the order of pp_recipe_spawn.
 function pp_bhe_spawn(_arena, _ev) {
     var _at = pp_bhe_origin(_arena, _ev);
     var _half = _ev.size / 2;
@@ -299,28 +313,60 @@ function pp_bhe_spawn(_arena, _ev) {
         }
     }
 
-    var _vx = _ev.vx;
-    var _vy = _ev.vy;
+    var _off = 0;
+    if (_ev.jitter > 0) _off = -pp_bhe_rng_range(_arena, -_ev.jitter, _ev.jitter);      // GameMaker turns the other way
+    var _u;
     if (_ev.aim) {
         // Centre to centre, then turned by this member's place in the fan. The push keeps the two 24 px apart.
         _dx = _mx - _at.x - _half;
         _dy = _my - _at.y - _half;
         _d = pp_bhe_length(_dx, _dy);
-        var _ax = pp_bhe_round_div(_ev.spd * _dx * 256, _d);
-        var _ay = pp_bhe_round_div(_ev.spd * _dy * 256, _d);
-        _vx = pp_bhe_round_div(_ax * _ev.fan_c - _ay * _ev.fan_s, PP_BHE_TRIG_ONE);
-        _vy = pp_bhe_round_div(_ax * _ev.fan_s + _ay * _ev.fan_c, PP_BHE_TRIG_ONE);
+        _u = pp_bhe_rotate(pp_bhe_round_div(_dx * 256 * PP_BHE_TRIG_ONE, _d),
+            pp_bhe_round_div(_dy * 256 * PP_BHE_TRIG_ONE, _d), _ev.fan + _off);
+    } else {
+        var _t = pp_bhe_cos_sin(_ev.angle + _off);
+        _u = { x: _t.c, y: _t.s };
     }
-    array_push(_arena.hazards, {
-        x: _at.x, y: _at.y, rx: PP_BHE_HALF_UNIT, ry: PP_BHE_HALF_UNIT, vx: _vx, vy: _vy,
+    // ux, uy is the direction it left in; turn is how far it has curved since; dx, dy is where it heads now.
+    var _hz = {
+        x: _at.x, y: _at.y, rx: PP_BHE_HALF_UNIT, ry: PP_BHE_HALF_UNIT, vx: 0, vy: 0,
+        ux: _u.x, uy: _u.y, dx: _u.x, dy: _u.y, turn: 0, curve: _ev.curve, spd: _ev.spd, accel: _ev.accel,
+        wobble: _ev.wobble, wobble_turn: _ev.wobble_turn,
         size: _ev.size, life: _ev.life, age: 0, outside_steps: 0, group: _ev.group
-    });
+    };
+    pp_bhe_set_velocity(_hz);
+    array_push(_arena.hazards, _hz);
+}
+
+function pp_bhe_set_velocity(_hz) {
+    _hz.vx = pp_bhe_round_div(_hz.spd * _hz.dx, PP_BHE_VEL_DIV);
+    _hz.vy = pp_bhe_round_div(_hz.spd * _hz.dy, PP_BHE_VEL_DIV);
+}
+
+/// Where a hazard is drawn and where it hits, which is off its path when it wobbles. As pp_arena_hazard_pos: that passes
+/// age * 360 / period to sin(), which reads radians, so a stated period of 60 steps really swings about every 22.
+function pp_bhe_place(_hz) {
+    if (_hz.wobble == 0) return { x: _hz.x, y: _hz.y };
+    var _t = pp_bhe_cos_sin(_hz.age * _hz.wobble_turn);
+    var _swing = pp_bhe_round_div(_hz.wobble * _t.s, 65536);
+    return {
+        x: _hz.x + pp_bhe_round_div(_swing * _hz.dy, PP_BHE_SWING_DIV),
+        y: _hz.y - pp_bhe_round_div(_swing * _hz.dx, PP_BHE_SWING_DIV)
+    };
 }
 
 function pp_bhe_move_hazards(_arena) {
     var _keep = [];
     for (var _i = 0; _i < array_length(_arena.hazards); _i++) {
         var _hz = _arena.hazards[_i];
+        if (_hz.accel != 0 || _hz.curve != 0) {
+            _hz.spd = max(0, _hz.spd + _hz.accel);
+            _hz.turn += _hz.curve;
+            var _u = pp_bhe_rotate(_hz.ux, _hz.uy, _hz.turn);
+            _hz.dx = _u.x;
+            _hz.dy = _u.y;
+            pp_bhe_set_velocity(_hz);
+        }
         pp_bhe_advance(_hz, _hz.vx, _hz.vy);
         _hz.age += 1;
         if (_hz.x + _hz.size < PP_BHE_X1 || _hz.x > PP_BHE_X2 || _hz.y + _hz.size < PP_BHE_Y1 || _hz.y > PP_BHE_Y2) {
@@ -341,7 +387,8 @@ function pp_bhe_overlaps(_arena) {
         var _hz = _arena.hazards[_i];
         var _half = _hz.size / 2;
         var _reach = _half - PP_BHE_INSET + PP_BHE_MARKER_HALF - PP_BHE_INSET;
-        if (abs(_hz.x + _half - _mx) < _reach && abs(_hz.y + _half - _my) < _reach) return true;
+        var _p = pp_bhe_place(_hz);
+        if (abs(_p.x + _half - _mx) < _reach && abs(_p.y + _half - _my) < _reach) return true;
     }
     return false;
 }
@@ -357,16 +404,9 @@ function pp_bhe_arena_hash(_arena, _buffer) {
     for (var _i = 0; _i < array_length(_head); _i++) buffer_write(_buffer, buffer_s32, _head[_i]);
     for (var _h = 0; _h < array_length(_arena.hazards); _h++) {
         var _hz = _arena.hazards[_h];
-        buffer_write(_buffer, buffer_s32, _hz.x);
-        buffer_write(_buffer, buffer_s32, _hz.y);
-        buffer_write(_buffer, buffer_s32, _hz.rx);
-        buffer_write(_buffer, buffer_s32, _hz.ry);
-        buffer_write(_buffer, buffer_s32, _hz.vx);
-        buffer_write(_buffer, buffer_s32, _hz.vy);
-        buffer_write(_buffer, buffer_s32, _hz.size / PP_BHE_PX);
-        buffer_write(_buffer, buffer_s32, _hz.life);
-        buffer_write(_buffer, buffer_s32, _hz.age);
-        buffer_write(_buffer, buffer_s32, _hz.outside_steps);
+        var _row = [_hz.x, _hz.y, _hz.rx, _hz.ry, _hz.vx, _hz.vy, _hz.ux, _hz.uy, _hz.dx, _hz.dy, _hz.turn, _hz.curve, _hz.spd,
+            _hz.accel, _hz.wobble, _hz.wobble_turn, _hz.size / PP_BHE_PX, _hz.life, _hz.age, _hz.outside_steps];
+        for (var _r = 0; _r < array_length(_row); _r++) buffer_write(_buffer, buffer_s32, _row[_r]);
     }
     return string_copy(buffer_sha1(_buffer, 0, buffer_tell(_buffer)), 1, 16);
 }

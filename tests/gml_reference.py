@@ -22,13 +22,16 @@ def pdir(x1, y1, x2, y2):
 
 
 class Reference:
-    def __init__(self, recipe, seed, aim_fixed=True):
+    def __init__(self, recipe, seed, aim_fixed=True, band=0, speed_mult=1):
         """aim_fixed False plays the GML as it was before gamemaker/fix_aim.py."""
         self.aim_fixed = aim_fixed
         self.rng = seed % 4294967296
         self.recipe, self.length, self.aim = recipe, recipe["length"], recipe["aim"]
         self.pending = []
+        self.mult = float(speed_mult)
         for fr in recipe["frames"]:
+            if fr.get("min_band", 0) > band:
+                continue
             for m in range(fr["count"]):
                 angle = float(fr["angle"])
                 if fr["count"] > 1:
@@ -38,7 +41,7 @@ class Reference:
         self.mx, self.my = 124.0, 116.0
         self.tick = self.elapsed = self.cursor = self.inv = self.hits = 0
         self.warn, self.done, self.ended, self.cleared = 12, False, False, False
-        self.hz = []        # [x, y, dir, speed, life, age, size, outside]
+        self.hz = []        # [x, y, dir, speed, life, age, size, outside, recipe frame]
 
     def rand(self, lo, hi):
         self.rng = (self.rng * 1664525 + 1013904223) % 4294967296
@@ -60,7 +63,15 @@ class Reference:
         return [(48 - size, 70 - size), (208 + size, 70 - size), (48 - size, 170 + size),
                 (208 + size, 170 + size)][math.floor(self.rand(0, 4))]
 
-    def step(self, left, right, up, down):
+    def place(self, h):
+        """pp_arena_hazard_pos, sin in radians as GameMaker has it."""
+        amp, period = float(h[8]["wobble"]["amp"]), float(h[8]["wobble"]["period"])
+        if amp <= 0:
+            return h[0], h[1]
+        wob = math.sin(h[5] * 360 / period) * amp
+        return h[0] + lx(wob, h[2] + 90), h[1] + ly(wob, h[2] + 90)
+
+    def step(self, left, right, up, down, rate=1.0):
         if self.ended:
             return False
         self.tick += 1
@@ -71,8 +82,8 @@ class Reference:
         n = math.hypot(vx, vy)
         if n > 1:
             vx, vy = vx / n, vy / n
-        self.mx = min(max(self.mx + vx * 2, 48), 200)
-        self.my = min(max(self.my + vy * 2, 70), 162)
+        self.mx = min(max(self.mx + vx * rate * 2, 48), 200)
+        self.my = min(max(self.my + vy * rate * 2, 70), 162)
         cx, cy = self.mx + 4, self.my + 4
 
         if not self.done:
@@ -95,12 +106,17 @@ class Reference:
                     if self.aim_fixed:
                         fan = (member / (fr["count"] - 1) - 0.5) * float(fr["spread"]) if fr["count"] > 1 else 0
                         d = pdir(x + size / 2, y + size / 2, cx, cy) - fan
-                self.hz.append([x, y, d, float(fr["speed"]), fr["life"], 0, size, 0])
+                j = float(fr["jitter_angle"])
+                if j > 0:
+                    d += self.rand(-j, j)
+                self.hz.append([x, y, d, min(4.0, float(fr["speed"]) * self.mult), fr["life"], 0, size, 0, fr])
             self.elapsed += 1
             self.done = self.elapsed >= self.length and self.cursor >= len(self.pending)
 
         keep = []
         for h in self.hz:
+            h[3] = max(0.0, h[3] + float(h[8]["accel"]))
+            h[2] -= float(h[8]["curve"])
             h[0] += lx(h[3], h[2])
             h[1] += ly(h[3], h[2])
             h[5] += 1
@@ -114,7 +130,8 @@ class Reference:
         if self.inv <= 0:
             for h in self.hz:
                 reach = (h[6] / 2 - 2) + 2
-                if abs(h[0] + h[6] / 2 - cx) < reach - EPS and abs(h[1] + h[6] / 2 - cy) < reach - EPS:
+                px, py = self.place(h)
+                if abs(px + h[6] / 2 - cx) < reach - EPS and abs(py + h[6] / 2 - cy) < reach - EPS:
                     hit = True
                     break
         if hit:

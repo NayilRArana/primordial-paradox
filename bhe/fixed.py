@@ -13,10 +13,12 @@ from math import isqrt
 PX = 256                # position units in one pixel
 SUB = 256               # velocity units in one position unit
 VEL_PX = PX * SUB       # velocity units in one pixel per tick
+SPEED_PX = 1 << 22      # speed units in one pixel per tick; finer than a velocity, because acceleration adds up
 DEG = 65536             # angle units in one degree
 TRIG_ONE = 1 << 24      # 1.0 as returned by cos_sin
 PI_TRIG = 52707179      # pi * TRIG_ONE, rounded
 RNG_MOD = 4294967296
+WOBBLE_TURN = 1351777034      # 360 radians in angle units; see Hazard.place in arena.py
 
 
 def round_div(n, d):
@@ -69,6 +71,14 @@ def cos_sin(a):
     return s, -c
 
 
+def rotate(x, y, a):
+    """A direction, in TRIG_ONE units, turned clockwise on screen by an angle in 1/65536 degrees."""
+    if a == 0:
+        return x, y
+    c, s = cos_sin(a)
+    return round_div(x * c - y * s, TRIG_ONE), round_div(x * s + y * c, TRIG_ONE)
+
+
 def rng_seed(seed):
     """pp_rng_new."""
     return seed % RNG_MOD
@@ -81,7 +91,8 @@ def rng_next(state):
 
 def rng_range(state, lo, hi):
     """pp_rng_range on whole numbers: the value for an already advanced state, in [lo, hi)."""
-    return lo + (hi - lo) * state // RNG_MOD
+    width, high, low = hi - lo, state // 65536, state % 65536       # in two halves, so a wide range stays below 2**53
+    return lo + (width * high + width * low // 65536) // 65536
 
 
 def rng_int(state, lo, hi):

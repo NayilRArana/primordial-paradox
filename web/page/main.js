@@ -5,7 +5,7 @@ const $el = (id) => document.getElementById(id);
 const $query = new URLSearchParams(location.search);
 for (const [k, v] of $query) if (k.startsWith("PP_")) $host.env[k] = v;         // the game's own debug doors
 $host.env.PP_WARP ??= "ship_small";                                             // the map this upload has whole
-const $drill = { fight: "", pattern: "", want: false };
+const $drill = { fight: "", pattern: "", band: null, want: false };
 let $run = null, $last = null;
 
 const $missing = Object.entries($host.builtins).filter(([n]) => !(n in $));
@@ -16,14 +16,16 @@ const $step = window.pp_arena_step;
 window.pp_arena_step = function (arena, vx, vy) {
     const engine = arena.bhe;
     if (engine && engine.tick === 0) {
-        $run = { format: 1, kind: "replay", pattern: engine.pattern.id, fingerprint: $host.fingerprints[engine.pattern.id],
-            seed: engine.rng, inputs: [], hashes: [] };
+        const { band, speed_mult } = arena.intensity, speed = Number(speed_mult.toFixed(6));
+        $run = { format: 2, kind: "replay", pattern: engine.pattern.id, band, speed_mult: speed,
+            fingerprint: $host.fingerprints[`${engine.pattern.id}|${band}|${speed}`], seed: engine.rng, inputs: [], hashes: [] };
     }
     const answer = $step(arena, vx, vy);
     if (engine && arena.bhe && $run) {
         $run.hashes.push(pp_bhe_arena_hash(engine, $scratch));
-        const tail = $run.inputs.at(-1);
-        if (tail && tail[0] === arena.bhe_mask) tail[1] += 1; else $run.inputs.push([arena.bhe_mask, 1]);
+        const tail = $run.inputs.at(-1), told = [arena.bhe_mask, arena.bhe_rate];
+        if (tail && tail[0] === told[0] && (tail[2] ?? PP_FULL) === told[1]) tail[1] += 1;
+        else $run.inputs.push(told[1] === PP_FULL ? [told[0], 1] : [told[0], 1, told[1]]);
         if (engine.ended) {
             $run.result = { ticks: engine.tick, hits: engine.hits, cleared: engine.cleared, capped: engine.capped };
             $last = $run;
@@ -35,10 +37,18 @@ window.pp_arena_step = function (arena, vx, vy) {
     return answer;
 };
 const $scratch = $.buffer_create(1024, $.buffer_grow);
-const $spawn = pp_recipe_spawn;
+const $spawn = pp_recipe_spawn, PP_FULL = 65536;
 
-function $start(fight, pattern, engine) {
-    Object.assign($drill, { fight, pattern, want: true });
+// The fight's own mercy band, unless the page asks for one.
+const $intensity = window.pp_battle_mercy_intensity;
+window.pp_battle_mercy_intensity = (battle) => {
+    const own = $intensity(battle);
+    return $drill.band && $global.pp.battle_encounter === $drill.fight ? { ...own, ...$drill.band } : own;
+};
+
+function $start(fight, pattern, engine, band = "") {
+    const [b, speed] = band.split("|").map(Number);
+    Object.assign($drill, { fight, pattern, want: true, band: band ? { band: b, speed_mult: speed } : null });
     $global.pp_bhe_on = engine === "on";
     window.pp_recipe_spawn = engine === "before" ? pp_recipe_spawn_before : $spawn;
 }
@@ -66,6 +76,29 @@ function $steer() {
     }
 }
 
+// The masks of a proven plan that gets this very phase through untouched, or [] when proofs/dodges.json has none.
+function $way(arena) {
+    const { band, speed_mult } = arena.intensity;
+    for (const plan of $host.proofs[`${arena.pattern.id}|${band}|${Number(speed_mult.toFixed(6))}`] ?? []) {
+        const masks = plan.flatMap(([mask, ticks]) => Array(ticks).fill(mask));
+        const trial = pp_bhe_arena_new(arena.bhe.pattern, arena.bhe.rng);
+        while (!trial.ended) pp_bhe_arena_step(trial, masks[trial.tick] ?? 0);
+        if (trial.cleared) return masks;
+    }
+    return [];
+}
+let $pilot = null;
+function $fly(arena) {
+    if (!$el("auto").checked || !arena?.bhe) {
+        if ($pilot) $keys.held.clear();
+        $pilot = null;
+        return;
+    }
+    if (arena.bhe.tick === 0) $pilot = $way(arena);
+    const mask = $pilot?.[arena.bhe.tick] ?? 0;
+    $keys.held = new Set([[1, 37], [2, 39], [4, 38], [8, 40]].filter(([bit]) => mask & bit).map(([, key]) => key));
+}
+
 function $boxes(arena) {
     const box = (x, y, size, colour) => {
         $g.globalAlpha = 1;
@@ -80,7 +113,10 @@ function $boxes(arena) {
 }
 
 function $tick(draw = true) {
-    if (!$host.dead) $steer();
+    if (!$host.dead) {
+        $steer();
+        $fly($global.pp?.battle?.arena);
+    }
     $frame(draw);
     const arena = $global.pp?.battle?.arena;
     if (draw && arena && $el("boxes").checked) $boxes(arena);
@@ -92,7 +128,7 @@ function $panel(arena) {
     $el("save").disabled = !$last;
     if (!arena) return;
     $el("running").textContent = arena.bhe ? "New engine" : $el("engine").value === "before" ? "Game as it was" : "Game's own code";
-    $el("now").textContent = arena.pattern.id;
+    $el("now").textContent = `${arena.pattern.id}, band ${arena.intensity.band}, speed x${arena.intensity.speed_mult}`;
     $el("step").textContent = arena.phase_steps;
     $el("hits").textContent = arena.hits;
     $el("hash").textContent = arena.bhe ? pp_bhe_arena_hash(arena.bhe, $scratch) : "-";
@@ -110,7 +146,8 @@ $canvas.addEventListener("keydown", (e) => {
 $canvas.addEventListener("keyup", (e) => { $keys.held.delete(e.keyCode); $keys.held.delete($wasd[e.code]); });
 $canvas.addEventListener("blur", () => $keys.held.clear());
 
-$el("start").onclick = () => { $start($el("fight").value, $el("pattern").value, $el("engine").value); $canvas.focus(); };
+const $picked = () => ["fight", "pattern", "engine", "band"].map((id) => $el(id).value);
+$el("start").onclick = () => { $start(...$picked()); $canvas.focus(); };
 $el("save").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify($last) + "\n"], { type: "application/json" }));
@@ -124,8 +161,8 @@ function $choices() {
     const option = (value, text) => new Option(text, value);
     $el("fight").append(...data("encounters/all.json").encounters.map((e) => option(e.id, e.id)));
     $el("pattern").append(option("", "The enemy's own patterns"),
-        ...data("patterns/all.json").patterns.map((p) => option(p.id, p.id + ($host.fingerprints[p.id] ? "" : " *"))));
-    for (const name of ["fight", "pattern", "engine"]) if ($query.has(name)) $el(name).value = $query.get(name);
+        ...data("patterns/all.json").patterns.map((p) => option(p.id, p.id)));
+    for (const name of ["fight", "pattern", "engine", "band"]) if ($query.has(name)) $el(name).value = $query.get(name);
 }
 
 const $ready = (async () => {
@@ -137,7 +174,7 @@ const $ready = (async () => {
     }));
     $choices();
     $enter(0);
-    if ($query.has("fight")) $start($el("fight").value, $el("pattern").value, $el("engine").value);
+    if ($query.has("fight")) $start(...$picked());
     $canvas.focus();
     if ($query.has("paused")) return;                   // the tests step the game themselves
     let due = performance.now();

@@ -6,8 +6,8 @@ import subprocess
 
 import pytest
 
-from bhe import recipe, replay
-from helpers import ENGINE, GAME_PATTERNS
+from bhe import prove, recipe, replay
+from helpers import ENGINE, GAME_PATTERNS, M1
 from web.gml import Compiler, GmlError
 
 needs_node = pytest.mark.skipif(not shutil.which("node"), reason="Node is not installed")
@@ -112,34 +112,26 @@ def game():
         assert errors == []
 
 
-def supported_in_game():
-    out = {}
-    for path in (ENGINE / "patterns" / "m1.json", GAME_PATTERNS):
-        for pid, raw in (recipe.read_file(path) if path.exists() else {}).items():
-            try:
-                out[pid] = recipe.compile_pattern(raw)
-            except recipe.RecipeError:
-                pass
-    return out
-
-
-def test_every_supported_pattern_played_in_the_game_replays_in_python(game):
+@pytest.mark.parametrize("band", ["0|1", "1|1.15", "2|1.3"])
+def test_every_pattern_played_in_the_game_replays_in_python(game, band):
+    recipes = {**recipe.read_file(GAME_PATTERNS), **recipe.read_file(M1)}
     page = game("fight=quay_wave&pattern=m1_spread")
     ticks = hits = 0
-    patterns = supported_in_game()
-    for pid, pattern in patterns.items():
-        page.evaluate("([p]) => { $last = null; $run = null; $start('quay_wave', p, 'on'); }", [pid])
-        got = page.evaluate(STEP, [1800, True])
+    for pid in recipes:
+        page.evaluate("([p, b]) => { $last = null; $run = null; $start('quay_wave', p, 'on', b); }", [pid, band])
+        got = page.evaluate(STEP, [2200, True])
         assert not got["dead"], (pid, got["dead"])
-        assert got["last"] and got["last"]["pattern"] == pid and got["shipped"] == 0, pid
-        replay.play(got["last"], pattern)
-        ticks += got["last"]["result"]["ticks"]
-        hits += got["last"]["result"]["hits"]
-    print(f"{len(patterns)} patterns in real fights, {ticks} ticks replayed in Python, {hits} hits")
-    assert hits > 0
+        data = got["last"]
+        assert data and data["pattern"] == pid and got["shipped"] == 0, pid
+        assert f"{data['band']}|{data['speed_mult']}" == band
+        replay.play(data, replay.pattern_of(data, recipes))
+        ticks += data["result"]["ticks"]
+        hits += data["result"]["hits"]
+    print(f"{len(recipes)} patterns at band {band} in real fights, {ticks} ticks replayed in Python, {hits} hits")
+    assert len(recipes) >= 75 and hits > 0
 
 
-@pytest.mark.parametrize("pid", ["m1_aimed", "m1_spread", "wave_crest", "army_car_gun"])
+@pytest.mark.parametrize("pid", ["m1_aimed", "wave_crest", "army_car_gun", "percy_wall", "percy_gun_volley", "gull_dive"])
 def test_both_engines_give_the_same_dodge(game, pid):
     """Same fight, same keys: the game sees the same hits on the same steps whichever engine is under it."""
     seen = []
@@ -178,22 +170,48 @@ def test_the_snipers_four_shots_all_find_a_still_player_once_aim_is_fixed(game, 
     assert got == {"dead": "", "hits": hits}
 
 
-def test_unsupported_patterns_still_run_on_the_shipped_gml(game):
-    got = game("fight=percy&pattern=percy_fan").evaluate(STEP, [500, False])
-    assert not got["dead"] and got["engine"] == 0 and got["shipped"] > 200
+def test_autopilot_plays_the_proven_dodge_of_every_pattern(game):
+    """The proofs, seen from the other end: in the real game, driven by its own keys, no bullet lands."""
+    page = game("fight=quay_wave&pattern=percy_rain")
+    page.evaluate("() => { $el('auto').checked = true; }")
+    proven = {r["pattern"] for r in prove.load() if r["band"] == 0 and r["speed_mult"] == 1}
+    assert proven == set(recipe.read_file(GAME_PATTERNS))
+    for pid in sorted(proven):
+        page.evaluate("([p]) => { $last = null; $run = null; $start('quay_wave', p, 'on', '0|1'); }", [pid])
+        got = page.evaluate("""() => {
+            for (let i = 0; i < 2200 && !$last && !$host.dead; i++) $tick(false);
+            return { dead: $host.dead, last: $last };
+        }""")
+        assert not got["dead"] and got["last"]["pattern"] == pid, pid
+        assert got["last"]["result"]["hits"] == 0 and got["last"]["result"]["cleared"], pid
 
 
-def test_a_slowed_player_hands_the_phase_to_the_shipped_gml(game):
-    """The whole-number engine has no half speed yet, so a Tipsy player mid phase moves it to the shipped code."""
-    page = game("fight=quay_wave&pattern=m1_spread")
-    page.evaluate(STEP, [160, False])
+def test_a_tipsy_player_stays_on_the_engine_and_replays(game):
+    """Status effects change the player's speed. The recording carries it."""
+    page = game("fight=quay_wave&pattern=percy_fan")
+    page.evaluate(STEP, [90, False])
+    page.evaluate("() => { $last = null; window.pp_battle_effect_mult = () => 0.5; }")
+    got = page.evaluate(STEP, [2200, True])
+    page.evaluate("() => { $last = null; }")
+    got = page.evaluate(STEP, [2200, True])
+    assert not got["dead"] and got["shipped"] == 0
+    assert any(len(run) == 3 and run[2] == 32768 for run in got["last"]["inputs"])
+    replay.play(got["last"], replay.pattern_of(got["last"], recipe.read_file(GAME_PATTERNS)))
+
+
+def test_an_analogue_stick_hands_the_phase_to_the_games_own_code(game):
+    """The engine moves in eight directions. A stick pushed between two of them moves the phase to the shipped code."""
+    page = game("fight=quay_wave&pattern=percy_wall")
+    page.evaluate(STEP, [190, False])
     got = page.evaluate("""() => {
-        const arena = $global.pp.battle.arena, before = [arena.hazards.length, arena.hazards[0].y, !!arena.bhe];
-        pp_arena_step(arena, 0.5, 0);
-        return { before, bhe: !!arena.bhe, n: arena.hazards.length, moved: arena.hazards[0].y - before[1] };
+        const arena = $global.pp.battle.arena, at = (h) => [h.x, h.y];
+        const before = arena.hazards.map(at), on = !!arena.bhe;
+        pp_arena_step(arena, 0.9, 0.43589);
+        return { before, on, off: !arena.bhe, after: arena.hazards.map(at) };
     }""")
-    assert got["before"][0] == got["n"] > 0 and got["before"][2] and not got["bhe"] and 0 < got["moved"] < 2
-    after = page.evaluate(STEP, [600, False])
+    assert got["on"] and got["off"] and len(got["before"]) == len(got["after"]) > 0
+    assert all(0 < max(abs(a[0] - b[0]), abs(a[1] - b[1])) < 5 for a, b in zip(got["before"], got["after"]))
+    after = page.evaluate(STEP, [900, False])
     assert not after["dead"] and after["last"] is None       # no recording is offered for a mixed phase
 
 

@@ -2,12 +2,13 @@ import copy
 import json
 import subprocess
 import sys
+from fractions import Fraction
 
 import pytest
 
 from bhe import bots, replay
 from bhe.recipe import compile_pattern, load_pattern, read_file
-from helpers import ENGINE, M1
+from helpers import CHECK, ENGINE, M1
 
 GOLDEN = sorted((ENGINE / "golden").glob("*.json"))
 
@@ -67,9 +68,22 @@ def test_edited_pattern_and_damaged_files_are_refused(aimed):
     raw["frames"][0]["speed"] = 2
     with pytest.raises(replay.ReplayError, match="has changed"):
         replay.play(data, compile_pattern(raw))
-    for name, value in (("inputs", [[16, 1]]), ("inputs", [[0, 0]]), ("seed", 1.5), ("format", 2), ("hashes", [])):
+    for name, value in (("inputs", [[16, 1]]), ("inputs", [[0, 0]]), ("inputs", [[0, 1, -5]]), ("seed", 1.5), ("format", 1),
+                        ("band", 1), ("hashes", [])):
         with pytest.raises(replay.ReplayError):
             replay.play({**data, name: value}, aimed)
+
+
+def test_bands_and_player_speed_are_recorded():
+    raw = read_file(CHECK)["check_motion_at_marker"]
+    pat = compile_pattern(raw, 2, Fraction("1.15"))
+    data = json.loads(json.dumps(replay.record(pat, 5, bots.slowed(bots.wander(5), 32768))))
+    assert (data["band"], data["speed_mult"], data["inputs"][0][2]) == (2, 1.15, 32768)
+    again = replay.pattern_of(data, read_file(CHECK))
+    assert again.fingerprint == pat.fingerprint
+    replay.play(data, again)
+    with pytest.raises(replay.ReplayError, match="band 2"):
+        replay.play(data, compile_pattern(raw, 1))
 
 
 def test_script_inputs():
@@ -86,7 +100,7 @@ def test_script_inputs():
 @pytest.mark.parametrize("path", GOLDEN, ids=lambda p: p.stem)
 def test_golden_replays_still_match(path):
     data = replay.load(path)
-    replay.play(data, load_pattern(M1, data["pattern"]))
+    replay.play(data, replay.pattern_of(data, read_file(M1)))
 
 
 def test_golden_set_is_useful():

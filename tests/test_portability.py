@@ -2,6 +2,7 @@
 
 import ast
 import struct
+from fractions import Fraction
 
 from bhe import arena as ar
 from bhe import bots
@@ -14,7 +15,10 @@ SIMULATION = ("fixed.py", "recipe.py", "arena.py", "replay.py", "bots.py")
 
 def test_no_floats_in_the_simulation():
     for name in SIMULATION:
-        for node in ast.walk(ast.parse((ENGINE / "bhe" / name).read_text(encoding="utf-8"))):
+        tree = ast.parse((ENGINE / "bhe" / name).read_text(encoding="utf-8"))
+        # replay._plain only writes 1.15 into a file the way JSON spells it.
+        tree.body = [n for n in tree.body if getattr(n, "name", "") != "_plain"]
+        for node in ast.walk(tree):
             where = f"{name}:{getattr(node, 'lineno', 0)}"
             assert not (isinstance(node, ast.Constant) and isinstance(node.value, float)), where
             assert not isinstance(node, ast.Div), f"{name} divides with /"
@@ -53,9 +57,15 @@ def test_every_intermediate_fits_a_gml_double():
         patterns.append(recipe.compile_pattern(pattern(
             *(frame(at=i * 30, count=4, delay=12, spread=360, angle=359, speed=4, size=size, origin=origin)
               for i, origin in enumerate(origins) for size in (8, 32)), aim=aim, length=400)))
+        # The largest value every motion field may hold, for as long as a hazard may live.
+        patterns.append(recipe.compile_pattern(pattern(
+            *(frame(at=i * 9, life=900, speed=4, accel=Fraction(sign, 20), curve=6 * sign, jitter_angle=180, angle=359,
+                    wobble={"amp": 8, "period": 10}, origin=origin)
+              for i, origin in enumerate(origins) for sign in (1, -1)), aim=aim, length=900), 2, Fraction("1.3")))
     for pat in patterns:
         for ev in pat.events:
-            for name in ("ox", "oy", "speed", "vx", "vy", "size", "life"):
+            for name in ("ox", "oy", "angle", "fan", "jitter", "speed", "accel", "curve", "wobble", "wobble_turn", "size",
+                         "life"):
                 setattr(ev, name, Checked(getattr(ev, name)))
         for seed in (0, 1, fx.RNG_MOD - 1):
             a, source = ar.Arena(pat, Checked(seed)), bots.wander(seed)
@@ -64,8 +74,7 @@ def test_every_intermediate_fits_a_gml_double():
             while not a.ended:
                 a.step(source(a))
     for deg in range(0, 720 * 8):       # pattern compile: any angle plus any spread
-        c, s = fx.cos_sin(Checked(deg * fx.DEG // 8 - 180 * fx.DEG))
-        fx.round_div(4 * fx.VEL_PX * c, fx.TRIG_ONE)
+        fx.cos_sin(Checked(deg * fx.DEG // 8 - 180 * fx.DEG))
     fx.round_div(Checked(23) * 360 * fx.DEG, 46)
     assert fx.RNG_MOD < Checked.biggest < 2 ** 53
 
@@ -78,6 +87,14 @@ def test_length_by_double_square_root_is_the_same():
         s = fx.rng_next(s)
         dx, dy = s % 65536, s // 65536
         assert math.floor(math.sqrt((dx * dx + dy * dy) * 65536)) == fx.length(dx, dy)
+
+
+def test_speed_can_run_away_and_still_fit():
+    """A hazard that speeds up for its whole life without leaving: 900 ticks at the largest acceleration."""
+    h = ar.Hazard()
+    h.speed, h.dx, h.dy = Checked(4 * fx.SPEED_PX + 900 * recipe.to_fixed(Fraction(1, 20), fx.SPEED_PX)), -fx.TRIG_ONE, 0
+    h.set_velocity()
+    assert h.vx == -49 * fx.VEL_PX or abs(h.vx + 49 * fx.VEL_PX) < 20
 
 
 def test_diagonal_constant():

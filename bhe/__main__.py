@@ -1,4 +1,4 @@
-"""python -m bhe list | play | watch | record | replay | vectors | bench"""
+"""python -m bhe list | play | watch | record | replay | prove | vectors | bench"""
 
 import argparse
 import sys
@@ -42,18 +42,27 @@ def cmd_play(args):
 def cmd_watch(args):
     from . import window
     data = replay.load(args.file)
-    window.watch(data, load_pattern(args.patterns, data["pattern"]))
+    window.watch(data, replay.pattern_of(data, read_file(args.patterns)))
 
 
 def cmd_replay(args):
     data = replay.load(args.file)
-    pattern = load_pattern(args.patterns, data["pattern"])
+    pattern = replay.pattern_of(data, read_file(args.patterns))
     arena = replay.play(data, pattern, args.tick)
     if args.tick is None:
         print(f"match: all {arena.tick} tick hashes, {replay.result_of(arena)}")
     else:
         print(f"tick {arena.tick} hash {arena.state_hash()}")
         print(" ".join(map(str, arena.state_values())))
+
+
+def cmd_prove(args):
+    from . import prove
+    if not args.check:
+        stuck = prove.prove(args.game)
+        if stuck:
+            sys.exit(f"NO WAY THROUGH FOUND: {stuck}")
+    prove.check(args.game, every_seed=args.every_seed)
 
 
 def cmd_vectors(_args):
@@ -96,13 +105,17 @@ def main():
     c.add_argument("file")
     c.add_argument("--patterns", default=M1)
     c.add_argument("--tick", type=int, help="stop after this tick and print the state the hash covers")
+    c = command("prove", cmd_prove, "prove that every attack the game can play can be dodged")
+    c.add_argument("--game", default=M1.parent.parent.parent, help="the game folder, which holds data/")
+    c.add_argument("--check", action="store_true", help="only replay the stored proofs")
+    c.add_argument("--every-seed", action="store_true", help="repeat the check of all 2**32 seeds")
     command("vectors", cmd_vectors, "rewrite the recorded runs the GameMaker check plays")
     c = command("bench", cmd_bench, "measure the cost of one tick")
     c.add_argument("--repeat", type=int, default=30)
     args = p.parse_args()
     try:
         args.run(args)
-    except (ValueError, OSError, replay.ReplayMismatch) as err:
+    except (ValueError, OSError, AssertionError) as err:
         sys.exit(f"error: {err}")
 
 

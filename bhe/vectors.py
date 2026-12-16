@@ -1,6 +1,7 @@
 """The recorded runs the GML port is checked against: raw recipes plus replays with a hash for every tick."""
 
 import json
+from fractions import Fraction
 from pathlib import Path
 
 from . import bots, replay
@@ -12,13 +13,20 @@ SOURCES = ("m1.json", "check.json")
 SEEDS = (1, 2, 3, 4, 4294967295)
 
 
+BANDS = ((0, 1), (1, Fraction("1.15")), (2, Fraction("1.3")))
+HALF = 32768            # Tipsy
+
+
 def build(recipes, seeds):
-    """recipes are raw objects from read_file. Each is played standing still once and wandering on every seed."""
+    """recipes are raw objects from read_file. Each is played standing still once, then wandering on every seed, with the
+    mercy band changing from seed to seed and every fourth run at half speed."""
     runs = []
     for raw in recipes:
-        pattern = compile_pattern(raw)
-        runs.append(replay.record(pattern, 1, bots.still))
-        runs += [replay.record(pattern, seed, bots.wander(seed)) for seed in seeds]
+        runs.append(replay.record(compile_pattern(raw), 1, bots.still))
+        for i, seed in enumerate(seeds):
+            source = bots.wander(seed)
+            runs.append(replay.record(compile_pattern(raw, *BANDS[i % 3]), seed,
+                                      bots.slowed(source, HALF) if i % 4 == 3 else source))
     return {"format": 1, "kind": "vectors", "patterns": recipes, "runs": runs}
 
 

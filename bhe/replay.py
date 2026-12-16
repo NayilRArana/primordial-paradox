@@ -1,11 +1,12 @@
 """Record a run as its seed and inputs plus one state hash per tick, and prove later that it still plays the same."""
 
 import json
+from fractions import Fraction
 
-from .arena import Arena
-from .recipe import Pattern
+from .arena import FULL_RATE, Arena
+from .recipe import Pattern, compile_pattern
 
-FORMAT = 1
+FORMAT = 2
 
 
 class ReplayError(ValueError):
@@ -20,6 +21,11 @@ class ReplayMismatch(AssertionError):
         self.tick = tick
 
 
+def _plain(number):
+    """A speed multiplier as JSON writes it: 1, or 1.15."""
+    return int(number) if number == int(number) else float(number)
+
+
 def result_of(arena):
     return {"ticks": arena.tick, "hits": arena.hits, "cleared": arena.cleared, "capped": arena.capped}
 
@@ -32,26 +38,31 @@ class Recorder:
         self.arena = Arena(pattern, seed)
         self.inputs, self.hashes = [], []
 
-    def step(self, mask):
-        hit = self.arena.step(mask)
+    def step(self, mask, rate=FULL_RATE):
+        hit = self.arena.step(mask, rate)
         self.hashes.append(self.arena.state_hash())
-        if self.inputs and self.inputs[-1][0] == mask:
-            self.inputs[-1][1] += 1
+        # [mask, ticks], with the player's speed as a third number when it is not the normal one.
+        extra = [] if rate == FULL_RATE else [rate]
+        tail = self.inputs[-1] if self.inputs else None
+        if tail and tail[0] == mask and tail[2:] == extra:
+            tail[1] += 1
         else:
-            self.inputs.append([mask, 1])
+            self.inputs.append([mask, 1, *extra])
         return hit
 
     def data(self):
         return {"format": FORMAT, "kind": "replay", "pattern": self.pattern.id,
+                "band": self.pattern.band, "speed_mult": _plain(self.pattern.speed_mult),
                 "fingerprint": self.pattern.fingerprint, "seed": self.seed, "inputs": self.inputs,
                 "result": result_of(self.arena), "hashes": self.hashes}
 
 
 def record(pattern, seed, next_input):
-    """Play one phase to its end. next_input(arena) returns the input mask for the coming tick."""
+    """Play one phase to its end. next_input(arena) returns the mask for the coming tick, or (mask, speed)."""
     run = Recorder(pattern, seed)
     while not run.arena.ended:
-        run.step(next_input(run.arena))
+        told = next_input(run.arena)
+        run.step(*told if isinstance(told, tuple) else (told,))
     return run.data()
 
 
@@ -62,19 +73,21 @@ def _is_int(value):
 def _check(data, pattern):
     if not isinstance(data, dict) or data.get("format") != FORMAT or data.get("kind") != "replay":
         raise ReplayError(f"expected format {FORMAT}, kind replay")
-    for name in ("pattern", "fingerprint", "seed", "inputs", "result", "hashes"):
+    for name in ("pattern", "band", "speed_mult", "fingerprint", "seed", "inputs", "result", "hashes"):
         if name not in data:
             raise ReplayError(f"{name}: missing")
     if not _is_int(data["seed"]):
         raise ReplayError("seed: expected a whole number")
     runs = data["inputs"]
     if not isinstance(runs, list) or not all(
-            isinstance(r, list) and len(r) == 2 and all(map(_is_int, r)) and 0 <= r[0] <= 15 and r[1] >= 1 for r in runs):
-        raise ReplayError("inputs: expected [mask 0 to 15, ticks 1 or more] pairs")
+            isinstance(r, list) and len(r) in (2, 3) and all(map(_is_int, r)) and 0 <= r[0] <= 15 and r[1] >= 1
+            and (len(r) == 2 or 0 <= r[2] <= 4 * FULL_RATE) for r in runs):
+        raise ReplayError("inputs: expected [mask 0 to 15, ticks 1 or more] with an optional speed")
     if sum(r[1] for r in runs) != len(data["hashes"]):
         raise ReplayError("inputs and hashes cover different numbers of ticks")
-    if data["pattern"] != pattern.id:
-        raise ReplayError(f"recorded on pattern {data['pattern']}, not {pattern.id}")
+    if (data["pattern"], data["band"], data["speed_mult"]) != (pattern.id, pattern.band, _plain(pattern.speed_mult)):
+        raise ReplayError(f"recorded on pattern {data['pattern']} band {data['band']} speed {data['speed_mult']}, "
+                          f"not {pattern.id} band {pattern.band} speed {_plain(pattern.speed_mult)}")
     if data["fingerprint"] != pattern.fingerprint:
         raise ReplayError(f"pattern {pattern.id} has changed since this was recorded")
 
@@ -84,13 +97,13 @@ def play(data, pattern, until=None):
     _check(data, pattern)
     arena = Arena(pattern, data["seed"])
     hashes = data["hashes"]
-    for mask, ticks in data["inputs"]:
+    for mask, ticks, *rate in data["inputs"]:
         for _ in range(ticks):
             if arena.tick == until:
                 return arena
             if arena.ended:
                 raise ReplayMismatch(arena.tick + 1, hashes[arena.tick], "the run already ended")
-            arena.step(mask)
+            arena.step(mask, *rate)
             got = arena.state_hash()
             if got != hashes[arena.tick - 1]:
                 raise ReplayMismatch(arena.tick, hashes[arena.tick - 1], got)
@@ -101,6 +114,15 @@ def play(data, pattern, until=None):
     if result_of(arena) != data["result"]:
         raise ReplayError(f"result: recorded {data['result']}, played {result_of(arena)}")
     return arena
+
+
+def pattern_of(data, recipes):
+    """Compile the pattern a replay was recorded on, from read_file's recipes."""
+    if data.get("format") != FORMAT:
+        raise ReplayError(f"expected format {FORMAT}, found {data.get('format')}; record it again")
+    if data.get("pattern") not in recipes:
+        raise ReplayError(f"no pattern {data.get('pattern')!r} in this patterns file")
+    return compile_pattern(recipes[data["pattern"]], data["band"], Fraction(str(data["speed_mult"])))
 
 
 def save(data, path):

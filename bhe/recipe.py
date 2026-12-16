@@ -1,7 +1,7 @@
 """Load a pattern recipe in the game's own format (data/patterns/all.json) and compile it to whole-number spawn events.
 
-Milestone 1 simulates fixed and aimed groups with spread, delay, every origin and every size. A recipe that uses
-anything else is refused with the field named. Decimals are read as exact fractions, so no float enters the engine.
+Every field that can move a hazard is simulated. Anything unknown or out of range is refused with the field named.
+Decimals are read as exact fractions, so no float enters the engine.
 """
 
 import hashlib
@@ -12,6 +12,8 @@ from . import fixed as fx
 
 LENGTH_MAX = 900
 SPEED_MAX = 4
+BAND_MAX = 2
+SPEED_MULT_MAX = Fraction(13, 10)      # pp_battle_mercy_intensity clamps to this
 SIZES = (8, 16, 32)
 ORIGINS = ("top", "bottom", "left", "right", "centre", "corner")
 SHAPES = ("rain", "wall", "ring", "fan", "spiral", "sweep", "pincer", "lob")
@@ -26,20 +28,23 @@ FRAME_EXTRA = {"sprite", "min_band"}
 
 
 class RecipeError(ValueError):
-    """The recipe is invalid, or uses something this milestone does not simulate."""
+    """The recipe is invalid."""
 
 
 class Event:
-    """One spawn. Mirrors the struct pp_recipe_event returns, with numbers already in engine units."""
-    __slots__ = ("at", "index", "origin", "ox", "oy", "aim", "speed", "vx", "vy", "fan_c", "fan_s", "size",
-                 "life")
+    """One spawn. Mirrors the struct pp_recipe_event returns, with numbers already in engine units.
+
+    angle is the whole direction of a fixed shot; fan is only this member's share of the spread, for an aimed one.
+    """
+    __slots__ = ("at", "index", "origin", "ox", "oy", "aim", "angle", "fan", "jitter", "speed", "accel", "curve",
+                 "wobble", "wobble_turn", "size", "life")
 
     def values(self):
         return [getattr(self, name) for name in self.__slots__]
 
 
 class Pattern:
-    __slots__ = ("id", "length", "events", "notes", "fingerprint")
+    __slots__ = ("id", "band", "speed_mult", "length", "events", "notes", "fingerprint")
 
 
 def _number(where, value, lo, hi):
@@ -76,34 +81,28 @@ def _fields(where, obj, required, extra=frozenset()):
         raise RecipeError(f"{where}.{name}: unknown field")
 
 
-def _unsupported(where, value):
-    if _number(where, value, -360, 360) != 0:
-        raise RecipeError(f"{where}: {_show(value)} is not supported in Milestone 1 (only 0 is)")
-
-
 def to_fixed(value, one):
     """A recipe number in engine units, nearest. GML: floor(value * one + 0.5)."""
     value = Fraction(value)
     return (2 * value.numerator * one + value.denominator) // (2 * value.denominator)
 
 
-def _frame_events(where, frame, aim):
+def _frame_events(where, frame, aim, band, speed_mult):
     _fields(where, frame, FRAME_FIELDS, FRAME_EXTRA)
-    for name in ("accel", "curve", "jitter_angle"):
-        _unsupported(f"{where}.{name}", frame[name])
-    _fields(f"{where}.wobble", frame["wobble"], {"amp", "period"})
-    _unsupported(f"{where}.wobble.amp", frame["wobble"]["amp"])
-    _number(f"{where}.wobble.period", frame["wobble"]["period"], 10, 120)
-    _unsupported(f"{where}.min_band", frame.get("min_band", 0))
-
     at = _whole(f"{where}.at", frame["at"], 0, LENGTH_MAX - 1)
     count = _whole(f"{where}.count", frame["count"], 1, 24)
     delay = _whole(f"{where}.delay", frame["delay"], 0, 12)
     life = _whole(f"{where}.life", frame["life"], 4, LENGTH_MAX)
     size = _one_of(f"{where}.size", frame["size"], SIZES)
-    speed = to_fixed(_number(f"{where}.speed", frame["speed"], 0, SPEED_MAX), fx.VEL_PX)
+    speed = _number(f"{where}.speed", frame["speed"], 0, SPEED_MAX)
     angle = to_fixed(_number(f"{where}.angle", frame["angle"], 0, 359), fx.DEG)
     spread = to_fixed(_number(f"{where}.spread", frame["spread"], 0, 360), fx.DEG)
+    accel = to_fixed(_number(f"{where}.accel", frame["accel"], Fraction(-1, 20), Fraction(1, 20)), fx.SPEED_PX)
+    curve = to_fixed(_number(f"{where}.curve", frame["curve"], -6, 6), fx.DEG)
+    jitter = to_fixed(_number(f"{where}.jitter_angle", frame["jitter_angle"], 0, 180), fx.DEG)
+    _fields(f"{where}.wobble", frame["wobble"], {"amp", "period"})
+    wobble = to_fixed(_number(f"{where}.wobble.amp", frame["wobble"]["amp"], 0, 8), fx.PX)
+    period = Fraction(_number(f"{where}.wobble.period", frame["wobble"]["period"], 10, 120))
 
     origin = frame["origin"]
     ox = oy = 0
@@ -114,24 +113,30 @@ def _frame_events(where, frame, aim):
         origin = "point"
     else:
         _one_of(f"{where}.origin", origin, ORIGINS)
+    if _whole(f"{where}.min_band", frame.get("min_band", 0), 0, BAND_MAX) > band:
+        return []
 
     events = []
     for member in range(count):
-        fan = fx.round_div((2 * member - (count - 1)) * spread, 2 * (count - 1)) if count > 1 else 0
-        c, s = fx.cos_sin(angle + fan)
         ev = Event()
         ev.at, ev.index = at + member * delay, member
         ev.origin, ev.ox, ev.oy = origin, ox, oy
-        ev.aim, ev.speed = aim == "at_marker", speed
-        ev.vx, ev.vy = fx.round_div(speed * c, fx.TRIG_ONE), fx.round_div(speed * s, fx.TRIG_ONE)
-        ev.fan_c, ev.fan_s = fx.cos_sin(fan)        # an aimed member turns this far from the line to the player
+        ev.aim = aim == "at_marker"
+        ev.fan = fx.round_div((2 * member - (count - 1)) * spread, 2 * (count - 1)) if count > 1 else 0
+        ev.angle, ev.jitter = angle + ev.fan, jitter
+        ev.speed = to_fixed(min(Fraction(SPEED_MAX), speed * speed_mult), fx.SPEED_PX)
+        ev.accel, ev.curve = accel, curve
+        ev.wobble, ev.wobble_turn = wobble, to_fixed(fx.WOBBLE_TURN * Fraction(period.denominator, period.numerator), 1)
         ev.size, ev.life = size, life
         events.append(ev)
     return events
 
 
-def compile_pattern(data):
-    """Validate one recipe object and return its Pattern."""
+def compile_pattern(data, band=0, speed_mult=1):
+    """Validate one recipe object and return its Pattern, as the arena plays it at one mercy band.
+
+    band drops every group whose min_band is above it, and speed_mult scales every speed up to the 4 px limit.
+    """
     where = f"pattern {data['id']}" if isinstance(data, dict) and "id" in data else "pattern"
     _fields(where, data, PATTERN_FIELDS, PATTERN_EXTRA)
     _one_of(f"{where}.shape", data["shape"], SHAPES)
@@ -142,10 +147,12 @@ def compile_pattern(data):
 
     out = Pattern()
     out.id = data["id"]
+    out.band = _whole("band", band, 0, BAND_MAX)
+    out.speed_mult = _number("speed_mult", speed_mult, 1, SPEED_MULT_MAX)
     out.length = _whole(f"{where}.length", data["length"], 1, LENGTH_MAX)
     events = []
     for i, frame in enumerate(data["frames"]):
-        events += _frame_events(f"{where}.frames[{i}]", frame, data["aim"])
+        events += _frame_events(f"{where}.frames[{i}]", frame, data["aim"], out.band, out.speed_mult)
     # pp_recipe_compile: by time, then member index; the stable sort keeps file order for the rest.
     events.sort(key=lambda ev: (ev.at, ev.index))
     out.events = events
@@ -178,8 +185,8 @@ def read_file(path):
     return out
 
 
-def load_pattern(path, pattern_id):
+def load_pattern(path, pattern_id, band=0, speed_mult=1):
     found = read_file(path)
     if pattern_id not in found:
         raise RecipeError(f"{path}: no pattern {pattern_id!r}")
-    return compile_pattern(found[pattern_id])
+    return compile_pattern(found[pattern_id], band, speed_mult)

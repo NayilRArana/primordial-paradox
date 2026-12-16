@@ -30,8 +30,10 @@ pre { white-space: pre-wrap; color: #ff9d9d; margin: 0; max-height: 240px; overf
 <h1>Bullet test build</h1>
 <label>Fight <select id="fight"></select></label>
 <label>Pattern <select id="pattern"></select></label>
+<label>Intensity <select id="band"><option value="">As the fight sets it</option><option value="0|1">Calm: band 0, speed x1</option><option value="1|1.15">Angry: band 1, speed x1.15</option><option value="2|1.3">Furious: band 2, speed x1.3</option></select></label>
 <label>Dodge engine <select id="engine"><option value="on">New engine, aim fixed</option><option value="off">Game's own code, aim fixed</option><option value="before">Game as it was</option></select></label>
 <label class="row"><input type="checkbox" id="drill" checked> Repeat the dodge, skip the menus</label>
+<label class="row"><input type="checkbox" id="auto"> Autopilot: play the proven dodge</label>
 <label class="row"><input type="checkbox" id="boxes"> Show hit boxes</label>
 <button id="start">Start fight</button>
 <dl>
@@ -42,7 +44,7 @@ pre { white-space: pre-wrap; color: #ff9d9d; margin: 0; max-height: 240px; overf
 <dt>State hash</dt><dd id="hash">-</dd>
 </dl>
 <button id="save" disabled>Save last dodge as a replay</button>
-<p>Arrows or WASD move. Z or Enter confirms, X cancels. Patterns marked * use features the whole-number engine does not have yet, so they run on the game's own code, with aim fixed.</p>
+<p>Arrows or WASD move. Z or Enter confirms, X cancels.</p>
 <pre id="error"></pre>
 </aside>
 </main>

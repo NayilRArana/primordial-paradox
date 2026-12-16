@@ -90,8 +90,9 @@ class Window:
                            ar.Y2 * SCALE / PX + 2, outline=edge, width=2)
         for h in a.hazards:
             size = h.size * PX
-            self.box(h.x, h.y, size, fill="#4a5878", outline="")
-            self.box(h.x + inset, h.y + inset, size - 2 * inset, fill="#9fb4e8", outline="")
+            x, y = h.place()
+            self.box(x, y, size, fill="#4a5878", outline="")
+            self.box(x + inset, y + inset, size - 2 * inset, fill="#9fb4e8", outline="")
         if a.inv // 4 % 2 == 0:
             size = ar.MARKER_SIZE * PX
             self.box(a.x, a.y, size, fill="#7a3038", outline="")
@@ -123,14 +124,14 @@ class _Watched:
 
     def __init__(self, data, pattern):
         self.arena = ar.Arena(pattern, data["seed"])
-        self.masks = [mask for mask, ticks in data["inputs"] for _ in range(ticks)]
+        self.steps = [(mask, *rate) for mask, ticks, *rate in data["inputs"] for _ in range(ticks)]
         self.hashes = data["hashes"]
 
     def step(self, _mask):
         i = self.arena.tick
-        if i >= len(self.masks):
+        if i >= len(self.steps):
             raise replay.ReplayMismatch(i + 1, "the run ended", "still going")
-        self.arena.step(self.masks[i])
+        self.arena.step(*self.steps[i])
         got = self.arena.state_hash()
         if got != self.hashes[i]:
             raise replay.ReplayMismatch(i + 1, self.hashes[i], got)

@@ -33,7 +33,7 @@ const draw = (name) => (...args) => {
     drawn[name] = (drawn[name] ?? 0) + 1;
 };
 const env = {
-    floor: Math.floor, trunc: Math.trunc, sqrt: Math.sqrt, abs: Math.abs, undefined,
+    floor: Math.floor, trunc: Math.trunc, min: Math.min, max: Math.max, sqrt: Math.sqrt, abs: Math.abs, undefined,
     real: Number, string: String, ord: (s) => s.charCodeAt(0),
     array_length: (a) => { if (!Array.isArray(a)) throw new Error("array_length of a non-array"); return a.length; },
     array_push: (a, v) => { a.push(v); },
@@ -121,23 +121,26 @@ function shipped() {
         lengthdir_x: (len, dir) => len * Math.cos(dir * rad), lengthdir_y: (len, dir) => -len * Math.sin(dir * rad),
         point_direction: (x1, y1, x2, y2) => (Math.atan2(-(y2 - y1), x2 - x1) / rad + 360) % 360,
         point_distance: (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1),
-        clamp: (v, lo, hi) => Math.min(Math.max(v, lo), hi), min: Math.min, max: Math.max, sin: Math.sin,
+        clamp: (v, lo, hi) => Math.min(Math.max(v, lo), hi), sin: Math.sin,
     });
     translate(path.join(game, "pp_config", "pp_config.gml"));           // only for its macros
     for (const name of ["pp_rng", "pp_dodge_recipe", "pp_dodge_arena"]) load(path.join(game, name, `${name}.gml`));
     const data = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
     for (const run of data.runs) {
-        const arena = env.pp_arena_new(structuredClone(data.patterns.find((p) => p.id === run.pattern)), run.seed, 1);
+        const arena = env.pp_arena_new(structuredClone(data.patterns.find((p) => p.id === run.pattern)), run.seed, 1,
+            { band: run.band, speed_mult: run.speed_mult, fx_power: 1 });
         const out = [];
-        for (const [mask, steps] of run.inputs) {
+        for (const [mask, steps, rate = 65536] of run.inputs) {
             let vx = ((mask & 2) ? 1 : 0) - ((mask & 1) ? 1 : 0);
             let vy = ((mask & 8) ? 1 : 0) - ((mask & 4) ? 1 : 0);
             const len = Math.hypot(vx, vy);
             if (len > 1) { vx /= len; vy /= len; }
+            vx *= rate / 65536;
+            vy *= rate / 65536;
             for (let i = 0; i < steps; i += 1) {
                 const step = env.pp_arena_step(arena, vx, vy);
                 out.push([step.hit ? 1 : 0, step.ended ? 1 : 0, arena.marker.x, arena.marker.y,
-                    arena.hazards.map((h) => [h.x, h.y, h.age, h.outside_steps])]);
+                    arena.hazards.map((h) => [h.x, h.y, h.age, h.outside_steps, ...Object.values(env.pp_arena_hazard_pos(h))])]);
             }
         }
         console.log(JSON.stringify(out));

@@ -2,8 +2,8 @@
 
 1. Copy the game beside this folder into out/work, and put back the ordinary words an upload scrubber misspelled.
 2. Mirror data and art with the game's own tools/sync_data.py and tools/sync_art.py.
-3. Fix aimed shots with gamemaker/fix_aim.py, and wire in the whole-number engine as gamemaker/wire/pp_bhe_wire.gml
-   says. The spawn code from before the fix is kept beside it, so the page can play the game as it was.
+3. Install the engine with gamemaker/install.py, exactly as on the real game. The spawn code from before the aim fix is
+   kept beside it, so the page can play the game as it was.
 4. Compile every script and object event, check that runtime.js has every built-in they use, and pack the page.
 """
 
@@ -15,9 +15,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from bhe.recipe import RecipeError, compile_pattern, read_file
+from bhe import prove
+from bhe.attacks import attacks
+from bhe.recipe import compile_pattern, read_file
+from bhe.vectors import BANDS
 
-from gamemaker import fix_aim
+from gamemaker import fix_aim, install
 
 from .gml import Compiler
 
@@ -71,21 +74,6 @@ def fix_aimed_shots():
         f.write("\n" + old.replace("pp_recipe_spawn(", "pp_recipe_spawn_before(", 1) + "\n")
 
 
-def wire():
-    arena = WORK / "game/scripts/pp_dodge_arena/pp_dodge_arena.gml"
-    text = arena.read_text(encoding="utf-8")
-    for name in ("pp_arena_new", "pp_arena_step"):
-        text, count = re.subn(rf"^function {name}\(", f"function {name}_float(", text, flags=re.M)
-        if count != 1:
-            raise SystemExit(f"wiring: expected one {name} in pp_dodge_arena.gml, found {count}")
-    arena.write_text(text, encoding="utf-8")
-    for source in ("scripts/pp_bhe/pp_bhe.gml", "wire/pp_bhe_wire.gml"):
-        source = ENGINE / "gamemaker" / source
-        folder = WORK / "game/scripts" / source.stem
-        folder.mkdir()
-        shutil.copy(source, folder)
-
-
 def compile_game():
     game = WORK / "game"
     scripts = sorted(game.glob("scripts/*/*.gml"))
@@ -129,20 +117,19 @@ def bundle():
         elif path.suffix == ".png":
             images[name] = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
     patterns = read_file(WORK / "data/patterns/all.json")
-    prints = {}
-    for pid, raw in patterns.items():
-        try:
-            prints[pid] = compile_pattern(raw).fingerprint
-        except RecipeError:
-            prints[pid] = None
+    # A saved replay names the exact pattern it was played on, so each one needs its fingerprint at every band it has.
+    played = set(attacks(WORK)) | {(pid, band, speed) for pid in patterns for band, speed in BANDS}
+    prints = {f"{pid}|{band}|{float(speed):g}": compile_pattern(patterns[pid], band, speed).fingerprint
+              for pid, band, speed in played}
+    proofs = {f"{r['pattern']}|{r['band']}|{r['speed_mult']:g}": r["full"]["plans"] for r in prove.load() if r["full"]}
     return (f"$host.files = {json.dumps(files)};\nconst $png = {json.dumps(images)};\n"
-            f"$host.fingerprints = {json.dumps(prints)};")
+            f"$host.fingerprints = {json.dumps(prints)};\n$host.proofs = {json.dumps(proofs)};")
 
 
 def build():
     copy_game()
     fix_aimed_shots()
-    wire()
+    install.install(WORK)
     page = (PAGE / "page.html").read_text(encoding="utf-8")
     parts = {"RUNTIME": (PAGE / "runtime.js").read_text(encoding="utf-8"), "GAME": compile_game(), "FILES": bundle(),
              "MAIN": (PAGE / "main.js").read_text(encoding="utf-8")}

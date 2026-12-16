@@ -32,10 +32,31 @@ EXCLUSION = SPAWN_EXCLUSION * fx.PX
 LEFT, RIGHT, UP, DOWN = 1, 2, 4, 8
 STRAIGHT = MARKER_SPEED * fx.VEL_PX
 DIAGONAL = 92682        # STRAIGHT / sqrt(2): a diagonal is no faster than a straight line (spec 02)
+FULL_RATE = 65536       # the player's speed when no status effect changes it
+VEL_DIV = fx.SPEED_PX * fx.TRIG_ONE // fx.VEL_PX
+SWING_DIV = 256 * fx.TRIG_ONE
 
 
 class Hazard:
-    __slots__ = ("x", "y", "rx", "ry", "vx", "vy", "size", "life", "age", "outside_steps")
+    """ux, uy is the direction it left in; turn is how far it has curved since; dx, dy is where it heads now."""
+    __slots__ = ("x", "y", "rx", "ry", "vx", "vy", "ux", "uy", "dx", "dy", "turn", "curve", "speed", "accel", "wobble",
+                 "wobble_turn", "size", "life", "age", "outside_steps")
+
+    def set_velocity(self):
+        self.vx = fx.round_div(self.speed * self.dx, VEL_DIV)
+        self.vy = fx.round_div(self.speed * self.dy, VEL_DIV)
+
+    def place(self):
+        """pp_arena_hazard_pos: where it is drawn and where it hits, which is off its path when it wobbles.
+
+        The GML passes age * 360 / period to sin(), which reads radians. So a stated period of 60 steps really swings
+        about every 22. That is what the game plays, so it is what this plays.
+        """
+        if self.wobble == 0:
+            return self.x, self.y
+        _, s = fx.cos_sin(self.age * self.wobble_turn)
+        swing = fx.round_div(self.wobble * s, 65536)                    # 1/65536 px
+        return self.x + fx.round_div(swing * self.dy, SWING_DIV), self.y - fx.round_div(swing * self.dx, SWING_DIV)
 
 
 class Arena:
@@ -57,8 +78,11 @@ class Arena:
         self.emitter_done = self.ended = self.cleared = self.capped = False
         self.hazards = []
 
-    def step(self, mask):
-        """pp_arena_step. Returns True on the tick a hit lands. Does nothing once the phase has ended."""
+    def step(self, mask, rate=FULL_RATE):
+        """pp_arena_step. Returns True on the tick a hit lands. Does nothing once the phase has ended.
+
+        rate is the player's speed in 1/65536 of normal: a status effect such as Tipsy (50 percent) changes it.
+        """
         if self.ended:
             return False
         self.tick += 1
@@ -66,7 +90,7 @@ class Arena:
             self.warn_steps -= 1
             return False
 
-        self._move_marker(mask)
+        self._move_marker(mask, rate)
         self._emit()
         self._move_hazards()
         hit = self.inv == 0 and self._overlaps()
@@ -82,10 +106,10 @@ class Arena:
             self.cleared = self.hits == 0 and not self.capped
         return hit
 
-    def _move_marker(self, mask):
+    def _move_marker(self, mask, rate):
         sx = (1 if mask & RIGHT else 0) - (1 if mask & LEFT else 0)
         sy = (1 if mask & DOWN else 0) - (1 if mask & UP else 0)
-        speed = DIAGONAL if sx != 0 and sy != 0 else STRAIGHT
+        speed = fx.round_div((DIAGONAL if sx != 0 and sy != 0 else STRAIGHT) * rate, FULL_RATE)
         self.x, self.rx = _clamp(*_advance(self.x, self.rx, sx * speed), X1, MARKER_MAX_X)
         self.y, self.ry = _clamp(*_advance(self.y, self.ry, sy * speed), Y1, MARKER_MAX_Y)
 
@@ -121,22 +145,29 @@ class Arena:
         return (X1 - size if corner in (0, 2) else X2 + size), (Y1 - size if corner < 2 else Y2 + size)
 
     def _spawn(self, ev):
-        """pp_recipe_spawn: origin, exclusion push, then aim."""
+        """pp_recipe_spawn: origin, exclusion push, aim, then jitter."""
         x, y = self._origin(ev)
         mx, my = self.x + MARKER_HALF, self.y + MARKER_HALF
         x, y = _fit_spawn(x, y, ev.size * fx.PX // 2, mx, my)
         hz = Hazard()
         hz.x, hz.y, hz.rx, hz.ry = x, y, HALF_UNIT, HALF_UNIT
-        hz.vx, hz.vy = ev.vx, ev.vy
+        off = 0
+        if ev.jitter > 0:
+            self.rng = fx.rng_next(self.rng)
+            off = -fx.rng_range(self.rng, -ev.jitter, ev.jitter)            # GameMaker directions turn the other way
         if ev.aim:
             # Centre to centre, then turned by this member's place in the fan. The push keeps the two 24 px apart.
             half = ev.size * fx.PX // 2
             dx, dy = mx - x - half, my - y - half
             d = fx.length(dx, dy)
-            ax = fx.round_div(ev.speed * dx * 256, d)
-            ay = fx.round_div(ev.speed * dy * 256, d)
-            hz.vx = fx.round_div(ax * ev.fan_c - ay * ev.fan_s, fx.TRIG_ONE)
-            hz.vy = fx.round_div(ax * ev.fan_s + ay * ev.fan_c, fx.TRIG_ONE)
+            ax, ay = fx.round_div(dx * 256 * fx.TRIG_ONE, d), fx.round_div(dy * 256 * fx.TRIG_ONE, d)
+            hz.ux, hz.uy = fx.rotate(ax, ay, ev.fan + off)
+        else:
+            hz.ux, hz.uy = fx.cos_sin(ev.angle + off)
+        hz.dx, hz.dy, hz.turn, hz.curve = hz.ux, hz.uy, 0, ev.curve
+        hz.speed, hz.accel = ev.speed, ev.accel
+        hz.set_velocity()
+        hz.wobble, hz.wobble_turn = ev.wobble, ev.wobble_turn
         hz.size, hz.life, hz.age, hz.outside_steps = ev.size, ev.life, 0, 0
         self.hazards.append(hz)
 
@@ -144,6 +175,11 @@ class Arena:
         """pp_arena_move_hazards."""
         keep = []
         for hz in self.hazards:
+            if hz.accel != 0 or hz.curve != 0:
+                hz.speed = max(0, hz.speed + hz.accel)
+                hz.turn += hz.curve
+                hz.dx, hz.dy = fx.rotate(hz.ux, hz.uy, hz.turn)
+                hz.set_velocity()
             hz.x, hz.rx = _advance(hz.x, hz.rx, hz.vx)
             hz.y, hz.ry = _advance(hz.y, hz.ry, hz.vy)
             hz.age += 1
@@ -162,7 +198,8 @@ class Arena:
         for hz in self.hazards:
             half = hz.size * fx.PX // 2
             reach = half - HITBOX_INSET * fx.PX + MARKER_HIT
-            if abs(hz.x + half - mx) < reach and abs(hz.y + half - my) < reach:
+            x, y = hz.place()
+            if abs(x + half - mx) < reach and abs(y + half - my) < reach:
                 return True
         return False
 
@@ -172,7 +209,7 @@ class Arena:
                self.elapsed, self.cursor, int(self.emitter_done), int(self.ended), int(self.cleared),
                int(self.capped), len(self.hazards)]
         for h in self.hazards:
-            out += (h.x, h.y, h.rx, h.ry, h.vx, h.vy, h.size, h.life, h.age, h.outside_steps)
+            out += [getattr(h, name) for name in Hazard.__slots__]
         return out
 
     def state_hash(self):

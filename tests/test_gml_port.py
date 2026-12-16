@@ -11,7 +11,7 @@ import gml_reference
 from bhe import arena as ar
 from bhe import fixed as fx
 from bhe import recipe, vectors
-from gamemaker import fix_aim
+from gamemaker import fix_aim, install
 from helpers import CHECK, ENGINE, GAME, GAME_PATTERNS, M1
 
 PROJECT = ENGINE / "gamemaker"
@@ -25,16 +25,8 @@ def run_gml(path, *mode, **env):
     return json.loads(done.stdout)
 
 
-def supported_recipes():
-    raws = []
-    for path in (M1, CHECK, GAME_PATTERNS):
-        for raw in (recipe.read_file(path).values() if path.exists() else ()):
-            try:
-                recipe.compile_pattern(raw)
-                raws.append(raw)
-            except recipe.RecipeError:
-                pass
-    return raws
+def all_recipes():
+    return [raw for path in (M1, CHECK, GAME_PATTERNS) if path.exists() for raw in recipe.read_file(path).values()]
 
 
 def test_vectors_file_is_current():
@@ -42,15 +34,15 @@ def test_vectors_file_is_current():
 
 
 @needs_node
-def test_port_matches_every_step_of_every_supported_pattern(tmp_path):
-    raws = supported_recipes()
-    data = vectors.build(raws, (*range(1, 13), 2 ** 31, 2 ** 32 - 1))
+def test_port_matches_every_step_of_every_pattern(tmp_path):
+    raws = all_recipes()
+    data = vectors.build(raws, (*range(1, 9), 2 ** 31, 2 ** 32 - 1))
     out = tmp_path / "v.json"
     out.write_text(vectors.dumps(data), encoding="utf-8")
     got = run_gml(out)
     print(f"{len(raws)} patterns, {got['runs']} runs, {got['steps']} step hashes")
     assert got["wrong"] == []
-    assert got["runs"] == 15 * len(raws) and got["steps"] == sum(len(r["hashes"]) for r in data["runs"])
+    assert got["runs"] == 11 * len(raws) and got["steps"] == sum(len(r["hashes"]) for r in data["runs"])
 
 
 @needs_node
@@ -70,23 +62,10 @@ def test_the_check_reports_what_is_wrong(tmp_path):
 
 
 @needs_node
-def test_the_port_refuses_what_python_refuses(tmp_path):
-    raw = json.loads(M1.read_text(encoding="utf-8"))["patterns"][0]
-    run = json.loads(vectors.OUT.read_text(encoding="utf-8"))["runs"][0]
-    for name, value in (("curve", 1), ("accel", 0.01), ("jitter_angle", 5), ("min_band", 1),
-                        ("wobble", {"amp": 1, "period": 60})):
-        changed = json.loads(json.dumps(raw))
-        changed["frames"][0][name] = value
-        out = tmp_path / "v.json"
-        out.write_text(json.dumps({"patterns": [changed], "runs": [run]}), encoding="utf-8")
-        assert "not supported" in run_gml(out)["wrong"][0], name
-
-
-@needs_node
 def test_the_check_object_runs_draws_plays_and_closes(tmp_path):
     got = run_gml(vectors.OUT, "object")
     steps = sum(len(r["hashes"]) for r in json.loads(vectors.OUT.read_text(encoding="utf-8"))["runs"])
-    assert got["verdict"] == f"BHE RESULT: PASS, 24 of 24 runs, {steps} step hashes"
+    assert got["verdict"] == f"BHE RESULT: PASS, 36 of 36 runs, {steps} step hashes"
     assert got["closed"] and got["drawn"]["rectangle"] > 1000
     first, again, tabbed, played, restarted, _ = got["seen"]
     assert first["id"] == again["id"] == "m1_aimed" and first["ended"]
@@ -103,7 +82,8 @@ def test_macros_equal_the_python_constants():
     got = {k: int(v) for k, v in re.findall(r"^#macro PP_BHE_(\w+) (\d+)$", text, re.M)}
     px = fx.PX
     assert got == {
-        "PX": px, "SUB": fx.SUB, "VEL_PX": fx.VEL_PX, "DEG": fx.DEG, "TRIG_ONE": fx.TRIG_ONE, "PI_TRIG": fx.PI_TRIG,
+        "PX": px, "SUB": fx.SUB, "VEL_PX": fx.VEL_PX, "DEG": fx.DEG, "SPEED_PX": fx.SPEED_PX,
+        "WOBBLE_TURN": fx.WOBBLE_TURN, "FULL_RATE": ar.FULL_RATE, "VEL_DIV": ar.VEL_DIV, "SWING_DIV": ar.SWING_DIV, "TRIG_ONE": fx.TRIG_ONE, "PI_TRIG": fx.PI_TRIG,
         "RNG_MOD": fx.RNG_MOD, "X1": ar.X1, "Y1": ar.Y1, "X2": ar.X2, "Y2": ar.Y2, "CX": ar.CX, "CY": ar.CY,
         "MARKER_SIZE": ar.MARKER_SIZE * px, "MARKER_HALF": ar.MARKER_HALF, "INSET": ar.HITBOX_INSET * px,
         "EXCLUSION": ar.EXCLUSION, "HALF_UNIT": ar.HALF_UNIT, "STRAIGHT": ar.STRAIGHT, "DIAGONAL": ar.DIAGONAL,
@@ -184,7 +164,7 @@ def test_the_float_reference_is_the_shipped_gml(tmp_path, monkeypatch, aim_fixed
     elif not fix_aim.fix(root, write=False):
         pytest.skip("this checkout already has the fix")
     monkeypatch.setattr(gml_reference, "EPS", 0)        # Node has no comparison epsilon, so neither side uses one here
-    raws = supported_recipes()
+    raws = all_recipes()
     data = vectors.build(raws, range(1, 7))
     out = tmp_path / "v.json"
     out.write_text(vectors.dumps(data), encoding="utf-8")
@@ -197,14 +177,37 @@ def test_the_float_reference_is_the_shipped_gml(tmp_path, monkeypatch, aim_fixed
     assert len(lines) == len(data["runs"])
     for run, line in zip(data["runs"], lines):
         ref = gml_reference.Reference(next(r for r in raws if r["id"] == run["pattern"]), run["seed"],
-                                      aim_fixed)
-        masks = [m for m, n in run["inputs"] for _ in range(n)]
-        for mask, (hit, ended, x, y, hazards) in zip(masks, json.loads(line), strict=True):
-            got = ref.step(mask & 1, mask >> 1 & 1, mask >> 2 & 1, mask >> 3 & 1)
+                                      aim_fixed, run["band"], run["speed_mult"])
+        told = [(m, *rate) for m, n, *rate in run["inputs"] for _ in range(n)]
+        for (mask, *rate), (hit, ended, x, y, hazards) in zip(told, json.loads(line), strict=True):
+            got = ref.step(mask & 1, mask >> 1 & 1, mask >> 2 & 1, mask >> 3 & 1, *(v / 65536 for v in rate))
             where = (run["pattern"], run["seed"], ref.tick)
             assert (got, ref.ended) == (bool(hit), bool(ended)), where
             assert abs(ref.mx - x) < 1e-9 and abs(ref.my - y) < 1e-9, where
             assert [(h[5], h[7]) for h in ref.hz] == [(h[2], h[3]) for h in hazards], where
-            assert all(abs(a[0] - b[0]) < 1e-9 and abs(a[1] - b[1]) < 1e-9 for a, b in zip(ref.hz, hazards)), where
+            for a, b in zip(ref.hz, hazards):
+                assert max(abs(p - q) for p, q in zip((a[0], a[1], *ref.place(a)), (b[0], b[1], b[4], b[5]))) < 1e-8, where
             steps += 1
     print(f"shipped GML: {len(lines)} runs, {steps} steps")
+
+
+@needs_game
+def test_install_and_remove(tmp_path):
+    root = copy_of_game(tmp_path)
+    (root / "knowledge").mkdir()
+    for name in ("PROVENANCE.md", "CLEANROOM-REVIEW.md"):
+        shutil.copy(GAME / "knowledge" / name, root / "knowledge")
+    install.install(root, remove=True)          # in case this checkout has it already
+    fix_aim.fix(root)
+    before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    assert install.install(root, write=False) and {p: p.read_bytes() for p in before} == before
+    install.install(root)
+    arena = (root / install.ARENA).read_text(encoding="utf-8")
+    assert "function pp_arena_new_float(" in arena and "function pp_arena_new(" not in arena
+    for name, source in install.SCRIPTS.items():
+        assert (root / f"game/scripts/{name}/{name}.gml").read_text(encoding="utf-8") == source.read_text(encoding="utf-8")
+        row = next(x for x in (root / "knowledge/CLEANROOM-REVIEW.md").read_text().splitlines() if f"/{name}.gml |" in x)
+        assert "| pending |" in row             # a review is signed by a person, never by this script
+    assert install.install(root) == []
+    install.install(root, remove=True)
+    assert {p: p.read_bytes() for p in root.rglob("*") if p.is_file()} == before

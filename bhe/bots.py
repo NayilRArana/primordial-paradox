@@ -26,6 +26,11 @@ def wander(seed, hold=8):
     return next_input
 
 
+def slowed(source, rate):
+    """Another source, with the player's speed changed, as a status effect does."""
+    return lambda arena: (source(arena), rate)
+
+
 def script(text):
     """Keys and ticks, such as "N12 R30 DL15": wait 12, right for 30, down-left for 15, then stand still."""
     masks = []
