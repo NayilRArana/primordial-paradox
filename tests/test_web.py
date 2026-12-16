@@ -1,8 +1,10 @@
 """The browser build: GML compiled faithfully, and the whole-number engine playing inside the real game's fights."""
 
 import json
+import re
 import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -213,6 +215,34 @@ def test_an_analogue_stick_hands_the_phase_to_the_games_own_code(game):
     assert all(0 < max(abs(a[0] - b[0]), abs(a[1] - b[1])) < 5 for a, b in zip(got["before"], got["after"]))
     after = page.evaluate(STEP, [900, False])
     assert not after["dead"] and after["last"] is None       # no recording is offered for a mixed phase
+
+
+def test_a_running_game_logs_dodges_python_can_check(game, tmp_path):
+    """What the PC does with the real build, done here: the game's bot fights with PP_BHE_LOG=1, then `bhe logs`."""
+    page = game("PP_BHE_LOG=1&PP_FIGHT_TOUR=quay_wave:kill,percy:kill")
+    for _ in range(16):
+        got = page.evaluate(STEP, [1000, False])
+        assert not got["dead"], got["dead"]
+        if page.evaluate("$host.log.some((l) => l.includes('done, jobs 2'))"):
+            break
+    files = page.evaluate("Object.fromEntries([...$saved].filter(([n]) => n.startsWith('bhe_dodge_')))")
+    assert len(files) >= 3
+    for name, text in files.items():
+        # GameMaker spells whole numbers 12.0
+        text = re.sub(r'(?<=[\[,:])(\d+)(?=[\],}])', r"\1.0", text)
+        (tmp_path / name).write_text(text, encoding="utf-8")
+
+    def logs():
+        return subprocess.run([sys.executable, "-B", "-m", "bhe", "logs", str(tmp_path), "--patterns", str(GAME_PATTERNS)],
+                              cwd=ENGINE, capture_output=True, text=True)
+    done = logs()
+    assert done.returncode == 0 and f"{len(files)} of {len(files)} dodges match" in done.stdout, done.stdout + done.stderr
+    first = tmp_path / "bhe_dodge_1.json"
+    data = json.loads(first.read_text(encoding="utf-8"))
+    data["hashes"][80] = "0" * 16
+    first.write_text(json.dumps(data), encoding="utf-8")
+    done = logs()
+    assert done.returncode == 1 and "MISMATCH  bhe_dodge_1.json" in done.stdout and "tick 81" in done.stdout
 
 
 def test_the_games_own_bot_finishes_a_whole_fight(game):

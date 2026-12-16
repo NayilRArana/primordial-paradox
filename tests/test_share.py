@@ -42,7 +42,7 @@ def world(tmp_path, monkeypatch):
     here.mkdir(parents=True)
     git(here, "init", "-qb", "main")
     shutil.copy(ENGINE / "share.py", here)
-    commit(here, "share.py", (ENGINE / "share.py").read_text(), "engine 1")
+    commit(here, "share.py", (ENGINE / "share.py").read_text(encoding="utf-8"), "engine 1")
     commit(here, "a.txt", "one\n", "engine 2")
     hub = tmp_path / "hub.git"
     git(tmp_path, "init", "-qb", "main", "--bare", str(hub))

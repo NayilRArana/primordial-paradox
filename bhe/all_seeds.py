@@ -39,7 +39,7 @@ class Checker:
         self.pattern, self.spare, self.paths = pattern, spare, {}
         self.ticks = min(CAP_STEPS, max(WARN_STEPS + 1 + e.at + e.life for e in pattern.events))
         self.folder = tempfile.TemporaryDirectory()
-        self.program = str(Path(self.folder.name) / "all_seeds")
+        self.program = str(Path(self.folder.name) / "all_seeds.exe")        # Windows wants the ending, Linux ignores it
         subprocess.run([compiler, "-O3", "-march=native", "-o", self.program, str(SOURCE)], check=True)
 
     def path(self, plan):
@@ -113,7 +113,8 @@ def prove(pattern, spare, seeds=SEEDS, say=lambda text: None):
     """The book of plans that covers seeds 0 to seeds - 1."""
     checker, plans = Checker(pattern, spare), []
     workers = os.cpu_count() or 1
-    with ProcessPoolExecutor(workers) as finders, ThreadPoolExecutor(workers) as checkers:
+    with ProcessPoolExecutor(min(workers, 61)) as finders, \
+            ThreadPoolExecutor(workers) as checkers:          # 61 processes is the most Windows allows
         def sweep(parts):
             """Check these ranges together. Returns the ranges that had failures, after learning from them."""
             text = checker.text(plans)

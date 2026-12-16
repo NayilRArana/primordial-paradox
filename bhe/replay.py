@@ -26,6 +26,17 @@ def _plain(number):
     return int(number) if number == int(number) else float(number)
 
 
+def _speed_of(data):
+    """The speed multiplier a replay was played at. GameMaker may write 1.15 as 1.1499999999999999."""
+    return Fraction(str(data["speed_mult"])).limit_denominator(10000)
+
+
+def _number(text):
+    """A JSON decimal. GameMaker writes every number as one, so 12 arrives as 12.0."""
+    value = Fraction(text)
+    return int(value) if value.denominator == 1 else value
+
+
 def result_of(arena):
     return {"ticks": arena.tick, "hits": arena.hits, "cleared": arena.cleared, "capped": arena.capped}
 
@@ -85,10 +96,10 @@ def _check(data, pattern):
         raise ReplayError("inputs: expected [mask 0 to 15, ticks 1 or more] with an optional speed")
     if sum(r[1] for r in runs) != len(data["hashes"]):
         raise ReplayError("inputs and hashes cover different numbers of ticks")
-    if (data["pattern"], data["band"], data["speed_mult"]) != (pattern.id, pattern.band, _plain(pattern.speed_mult)):
+    if (data["pattern"], data["band"], _speed_of(data)) != (pattern.id, pattern.band, pattern.speed_mult):
         raise ReplayError(f"recorded on pattern {data['pattern']} band {data['band']} speed {data['speed_mult']}, "
                           f"not {pattern.id} band {pattern.band} speed {_plain(pattern.speed_mult)}")
-    if data["fingerprint"] != pattern.fingerprint:
+    if data["fingerprint"] not in ("", pattern.fingerprint):         # "" when a running game wrote it; the hashes decide
         raise ReplayError(f"pattern {pattern.id} has changed since this was recorded")
 
 
@@ -122,7 +133,7 @@ def pattern_of(data, recipes):
         raise ReplayError(f"expected format {FORMAT}, found {data.get('format')}; record it again")
     if data.get("pattern") not in recipes:
         raise ReplayError(f"no pattern {data.get('pattern')!r} in this patterns file")
-    return compile_pattern(recipes[data["pattern"]], data["band"], Fraction(str(data["speed_mult"])))
+    return compile_pattern(recipes[data["pattern"]], data["band"], _speed_of(data))
 
 
 def save(data, path):
@@ -132,4 +143,4 @@ def save(data, path):
 
 def load(path):
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return json.load(f, parse_float=_number)

@@ -71,6 +71,25 @@ def cmd_vectors(_args):
     print(vectors.OUT)
 
 
+def cmd_logs(args):
+    """Check what a running game wrote with PP_BHE_LOG=1."""
+    files = sorted(Path(args.folder).glob("bhe_dodge_*.json"), key=lambda p: (len(p.name), p.name))
+    if not files:
+        sys.exit(f"no bhe_dodge_*.json in {args.folder}")
+    recipes, wrong, ticks = read_file(args.patterns), 0, 0
+    for path in files:
+        try:
+            data = replay.load(path)
+            arena = replay.play(data, replay.pattern_of(data, recipes))
+            ticks += arena.tick
+            print(f"match     {path.name}  {data['pattern']} band {data['band']}  {arena.tick} ticks, {arena.hits} hits")
+        except (ValueError, AssertionError) as err:
+            wrong += 1
+            print(f"MISMATCH  {path.name}  {err}")
+    print(f"{len(files) - wrong} of {len(files)} dodges match, {ticks} tick hashes")
+    sys.exit(1 if wrong else 0)
+
+
 def cmd_bench(args):
     from .bench import main
     main(args.repeat)
@@ -109,6 +128,9 @@ def main():
     c.add_argument("--game", default=M1.parent.parent.parent, help="the game folder, which holds data/")
     c.add_argument("--check", action="store_true", help="only replay the stored proofs")
     c.add_argument("--every-seed", action="store_true", help="repeat the check of all 2**32 seeds")
+    c = command("logs", cmd_logs, "check the dodges a running game recorded with PP_BHE_LOG=1")
+    c.add_argument("folder", help="the game's save folder")
+    c.add_argument("--patterns", default=M1.parent.parent.parent / "data" / "patterns" / "all.json")
     command("vectors", cmd_vectors, "rewrite the recorded runs the GameMaker check plays")
     c = command("bench", cmd_bench, "measure the cost of one tick")
     c.add_argument("--repeat", type=int, default=30)

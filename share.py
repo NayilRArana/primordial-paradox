@@ -1,17 +1,87 @@
-"""Carry this folder and its git history between two computers in one small file.
+"""Carries the bullet-hell-engine folder and its git history between two computers that share no network.
 
-On the computer that has new work:
+=== FOR CLAUDE ON THE OWNER'S PC: READ THIS FIRST ===
 
-    python bullet-hell-engine/share.py            writes engine-update.py into the current folder
+Only these notes and the code below them are for reading. In engine-update.py the long block of text after BUNDLE is the
+packed git history; skip it.
 
-Copy that file to the other computer, into the game folder, and run it there:
+WHY THIS FILE EXISTS
+  The engine is developed by another Claude in an offline cloud workspace (Taiga). That workspace cannot reach
+  github.com or this PC, and signing in there does not change that. This file is the only way work moves between the
+  two, and the owner carries it by hand. Between computers that can reach GitHub, use git as usual.
 
-    python engine-update.py                       brings the work in as commits on the branch you are on
-    python engine-update.py --push                the same, then git push
+    share.py            lives in bullet-hell-engine/ and packs that folder's commits
+    engine-update.py    what share.py writes: the same script with the commits inside. Never edit it by hand
 
-engine-update.py needs nothing but Python and git. It works where bullet-hell-engine is part of the game's repository,
-where it is a repository of its own, and where it does not exist yet. Run it as often as you like: what is already there
-is skipped. Your uncommitted work is not touched, and if something does not merge cleanly nothing is changed.
+1. TAKING WORK IN
+  In the game folder, the one that holds game/ and tools/:
+
+    python engine-update.py             merges the commits into the current branch
+    python engine-update.py --push      the same, then git push. Only when the owner wants it pushed
+
+  It needs Python and git. It leaves uncommitted work alone, changes nothing if the merge is not clean, and is safe to run
+  twice. Do not commit engine-update.py itself.
+
+2. SENDING WORK BACK
+  The workspace sees only what goes through this file, so:
+
+    - Put every change meant for it inside bullet-hell-engine/ and commit it. Uncommitted work is refused.
+    - Then, in the game folder:  python bullet-hell-engine/share.py
+    - Ask the owner to upload the new engine-update.py to the workspace chat, and say in a sentence what is in it.
+
+  Changes to the game itself do not travel. If the other side needs one, save it as a patch first:
+    git diff HEAD -- game data tools > bullet-hell-engine/reports/game-changes.patch
+  If both sides changed the same lines, whoever runs the file is told and nothing is changed. Merge by hand here, commit,
+  and send again.
+
+3. CHECKING THAT IT WORKS HERE AS WELL AS IT DOES THERE
+  In the workspace, GameMaker was never available. The GML was run in Node and in a browser instead. So steps B and D below
+  are the first time this code meets the real GameMaker, and they matter most. Do all of them. Do not stop at "it builds"
+  or "it looks right".
+
+  A. Python.   cd bullet-hell-engine, then:  python -m pytest -q -rs
+               In the workspace: 124 passed, none skipped. Here a skip is fine only for a missing tool (Node, Playwright's
+               Chromium, a C compiler), and its reason is printed. Install Node if you can: without it no GML is run.
+               If the proof test says a pattern is not proven or has changed, the game's data here is newer than the
+               workspace's copy. Run  python -m bhe prove  and report which patterns.
+
+  B. The engine in GameMaker.   Build and run bullet-hell-engine/gamemaker/BulletEngineCheck.yyp with Igor, the way
+               tools/run.ps1 builds the game, with BHE_AUTOCLOSE=1 in the environment. The log must hold the line
+               "BHE RESULT: PASS, 36 of 36 runs". Each run compares a hash of the full state on every step, so one wrong bit
+               fails it. On a FAIL the log names the run and the first step; in bullet-hell-engine,
+               python -m bhe vectors  must leave git status clean, which tells a stale file from a real difference.
+
+  C. Into the game.   Installing changes the game, so have the owner's go-ahead and a clean commit to return to.
+               python bullet-hell-engine/gamemaker/install.py . --check     then the same without --check
+               Run the game's own gates and tests before and after, and compare. The workspace saw no new failure. The two
+               new rows in knowledge/CLEANROOM-REVIEW.md say pending: a person signs those. Never mark them reviewed.
+
+  D. The engine inside the real game.   This is the real test. Delete any old bhe_dodge_*.json from the save folder
+               (%LOCALAPPDATA%\\PrimordialParadox), then start the game with these set:
+                 PP_BHE_LOG=1            writes every dodge: seed, inputs, and a state hash for each step
+                 PP_FIGHT_TOUR=all       the game's own bot fights Morgan, the sailors and Percy, by spare and by kill
+                 PP_MUTE=1
+               e.g. tools/run.ps1 -NoBridge, which logs to build/last-igor.log. The tour ends with "PP fight tour: done";
+               the game stays open, so close it.
+               Every fight should report a result that is not "stuck". Then, in bullet-hell-engine:
+                 python -m bhe logs "%LOCALAPPDATA%\\PrimordialParadox"
+               (in PowerShell the folder is "$env:LOCALAPPDATA\\PrimordialParadox")
+               Python replays each dodge and compares every hash. All must match. No files at all means the engine is not
+               running in that build: check that pp_bhe_wire is in the .yyp.
+
+  E. By hand, with the owner.   Ask them to play, and write down what they say:
+                 - the Sniper (police_army_sniper, RED DOT): standing still, all 4 shots hit. Before, 2 did.
+                 - Percy: smooth bullets, no stutter, hits only when the heart is really touched.
+               For comparison,  python -m web  in bullet-hell-engine builds the browser version in out/web/game.html.
+
+  Do not loosen a test, a tolerance or a recording to get a pass. A failure here is the finding the workspace needs.
+
+4. REPORTING BACK
+  Write bullet-hell-engine/reports/PC-REPORT.md: the GameMaker runtime version, the commit tested, and for each of A to E
+  what ran, the exact result lines, and anything skipped and why. For a failure add the log excerpt, and for D the
+  bhe_dodge file that did not match. Commit it and send it back as in 2.
+
+=== END OF NOTES ===
 """
 
 import base64
@@ -146,7 +216,8 @@ def take(game, push=False):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--help" in sys.argv or "-h" in sys.argv:
-        sys.exit(__doc__)
+        print(__doc__)
+        return
     try:
         if BUNDLE:
             take(args[0] if args else os.getcwd(), push="--push" in sys.argv)

@@ -1,5 +1,6 @@
 import copy
 import json
+import os
 import subprocess
 import sys
 from fractions import Fraction
@@ -115,7 +116,7 @@ def test_separate_processes_agree(tmp_path):
 
     def bhe(salt, *args):
         return subprocess.run([sys.executable, "-B", "-m", "bhe", *args], cwd=ENGINE, capture_output=True, text=True,
-                              env={"PYTHONHASHSEED": salt})
+                              env={**os.environ, "PYTHONHASHSEED": salt})
     assert bhe("1", "record", "m1_aimed", "--seed", "9", "--inputs", "wander", "-o", str(out)).returncode == 0
     done = bhe("2", "replay", str(out))
     assert done.returncode == 0 and done.stdout.startswith("match: all")

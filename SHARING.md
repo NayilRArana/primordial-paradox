@@ -24,8 +24,19 @@ Commit on the PC as usual, then in the game folder run:
 
 and give the new `engine-update.py` to the other side. Only this folder and its history travel, not the game.
 
+The top of `engine-update.py` holds instructions for Claude on the PC: how to sync both ways, how to test the engine in
+the real GameMaker build, and how to report back.
+
 The computer this engine was written on cannot reach github.com at all, so signing in there does not help. That is the
 only reason for the file: between computers that can reach GitHub, use `git push` and `git pull`.
+
+## Checking a running game
+
+With `PP_BHE_LOG=1` in the environment the game writes every dodge to its save folder. Then
+
+    python -m bhe logs "%LOCALAPPDATA%\PrimordialParadox"
+
+in this folder replays each one in Python and compares every step.
 
 ## Into the game
 

@@ -23,7 +23,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef int64_t i64;
+typedef long long i64;      /* not long, which is 32 bits on Windows */
 typedef int32_t i32;
 enum { PX = 256, DEG = 65536, X1 = 12288, Y1 = 17920, X2 = 53248, Y2 = 43520, EXCLUSION = 6144, MAX_EVENTS = 64 };
 static const i64 ONE = 1 << 24, PI_TRIG = 52707179, MOD = 4294967296LL;
@@ -157,10 +157,10 @@ static void fill_table(void) {
 
 int main(int argc, char **argv) {
     int listed = argc == 2;
-    if (argc < 2 || argc > 3 || scanf("%ld %ld %ld %ld", &events, &plans, &ticks, &spare) != 4 || events > MAX_EVENTS) return 2;
+    if (argc < 2 || argc > 3 || scanf("%lld %lld %lld %lld", &events, &plans, &ticks, &spare) != 4 || events > MAX_EVENTS) return 2;
     for (i64 i = 0; i < events; i++) {
         Event *e = &ev[i];
-        if (scanf("%ld %ld %ld %ld %ld %ld %ld %ld %ld %ld", &e->tick, &e->kind, &e->ox, &e->oy, &e->angle, &e->jitter,
+        if (scanf("%lld %lld %lld %lld %lld %lld %lld %lld %lld %lld", &e->tick, &e->kind, &e->ox, &e->oy, &e->angle, &e->jitter,
                   &e->speed, &e->accel, &e->half, &e->life) != 10) return 2;
     }
     px = malloc(sizeof(i32) * plans * (ticks + 1));
@@ -169,9 +169,9 @@ int main(int argc, char **argv) {
 
     i64 first = 0, last = 0, failures = 0, *list = NULL;
     if (listed) {
-        if (scanf("%ld", &last) != 1) return 2;
+        if (scanf("%lld", &last) != 1) return 2;
         list = malloc(sizeof(i64) * (last + 1));
-        for (i64 i = 0; i < last; i++) if (scanf("%ld", &list[i]) != 1) return 2;
+        for (i64 i = 0; i < last; i++) if (scanf("%lld", &list[i]) != 1) return 2;
     } else {
         first = atoll(argv[1]);
         last = atoll(argv[2]);
@@ -199,8 +199,8 @@ int main(int argc, char **argv) {
                 safe = clear(&ev[i], &shot[i], px + p * (ticks + 1), py + p * (ticks + 1), 0);
             }
         }
-        if (!safe && (failures++ < 200 || listed)) printf("fail %ld\n", seed);
+        if (!safe && (failures++ < 200 || listed)) printf("fail %lld\n", seed);
     }
-    printf("done %ld %ld\n", last - first, failures);
+    printf("done %lld %lld\n", last - first, failures);
     return 0;
 }

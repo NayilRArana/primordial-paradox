@@ -13,6 +13,7 @@ function pp_arena_new(_pattern, _seed, _attack_value, _intensity = undefined) {
     _arena.bhe = undefined;
     _arena.bhe_mask = 0;
     _arena.bhe_rate = PP_BHE_FULL_RATE;
+    _arena.bhe_seed = _seed;
     if (variable_global_exists("pp_bhe_on") && !global.pp_bhe_on) return _arena;
     _arena.bhe = pp_bhe_arena_new(pp_bhe_compile(_pattern, _arena.intensity.band, _arena.intensity.speed_mult), _seed);
     return _arena;
@@ -29,14 +30,61 @@ function pp_arena_step(_arena, _vx, _vy) {
         // Not one of the eight directions: the shipped code takes over from the same state.
         pp_recipe_compile(_arena.emitter);
         _arena.bhe = undefined;
+        if (variable_global_exists("pp_bhe_log")) global.pp_bhe_log.run = undefined;     // not a whole recording any more
         return pp_arena_step_float(_arena, _vx, _vy);
     }
     _arena.bhe_mask = _mask;
     _arena.bhe_rate = (_mask == 0) ? PP_BHE_FULL_RATE : floor(point_distance(0, 0, _vx, _vy) * PP_BHE_FULL_RATE + 0.5);
     if (!_warning) pp_arena_fx_step(_arena);
     var _hit = pp_bhe_arena_step(_arena.bhe, _mask, _arena.bhe_rate);
+    pp_bhe_log_step(_arena);
     pp_bhe_wire_publish(_arena, _hit, _warning);
     return { hit: _hit, cleared: _arena.cleared, ended: _arena.ended };
+}
+
+// ---- proof from a running game. Dead unless the environment names PP_BHE_LOG=1.
+//
+// Each finished dodge is written to the save folder as bhe_dodge_1.json, bhe_dodge_2.json and so on: its pattern, band,
+// seed, every input and the state hash of every step. `python -m bhe logs FOLDER` plays each one again in Python and
+// compares every hash, so it says whether this build of the game runs the engine exactly.
+#macro PP_BHE_LOG "PP_" + "BHE_LOG"
+
+/// Note one step. Call after the engine has taken it.
+function pp_bhe_log_step(_arena) {
+    if (!variable_global_exists("pp_bhe_log")) {
+        global.pp_bhe_log = { on: environment_get_variable(PP_BHE_LOG) == "1", count: 0, run: undefined };
+    }
+    var _log = global.pp_bhe_log;
+    if (!_log.on) return;
+    var _e = _arena.bhe;
+    if (_e.tick == 1) {
+        _log.run = { format: 2, kind: "replay", pattern: _e.pattern.id, band: _arena.intensity.band,
+            speed_mult: _arena.intensity.speed_mult, fingerprint: "", seed: _arena.bhe_seed, inputs: [], hashes: [] };
+    }
+    var _run = _log.run;
+    if (is_undefined(_run)) return;
+    var _buffer = buffer_create(1024, buffer_grow, 1);
+    array_push(_run.hashes, pp_bhe_arena_hash(_e, _buffer));
+    buffer_delete(_buffer);
+    var _n = array_length(_run.inputs);
+    if (_n > 0 && _run.inputs[_n - 1][0] == _arena.bhe_mask && _run.inputs[_n - 1][2] == _arena.bhe_rate) {
+        _run.inputs[_n - 1][1] += 1;
+    } else {
+        array_push(_run.inputs, [_arena.bhe_mask, 1, _arena.bhe_rate]);
+    }
+    if (!_e.ended) return;
+
+    _run.result = { ticks: _e.tick, hits: _e.hits, cleared: _e.cleared, capped: _e.capped };
+    _log.count += 1;
+    var _name = "bhe_dodge_" + string(_log.count) + ".json";
+    var _file = file_text_open_write(_name);
+    if (_file != -1) {
+        file_text_write_string(_file, json_stringify(_run));
+        file_text_close(_file);
+    }
+    show_debug_message("PP BHE LOG: " + _name + " " + string(_run.pattern) + ", " + string(_e.tick) + " steps, "
+        + string(_e.hits) + " hits");
+    _log.run = undefined;
 }
 
 /// The input mask for a direction vector of any length, or -1 when it is not one of the eight directions.

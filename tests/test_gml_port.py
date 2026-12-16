@@ -1,6 +1,7 @@
 """The GML port in gamemaker/ against the Python engine. The .gml files themselves are run, by tests/run_gml.js."""
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -20,7 +21,7 @@ needs_node = pytest.mark.skipif(not shutil.which("node"), reason="Node is not in
 
 def run_gml(path, *mode, **env):
     done = subprocess.run([shutil.which("node"), str(ENGINE / "tests" / "run_gml.js"), str(path), *mode],
-                          capture_output=True, text=True, env=env)
+                          capture_output=True, text=True, env={**os.environ, **env})
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
@@ -130,7 +131,7 @@ def test_fix_aim_changes_three_files_once_and_keeps_line_endings(tmp_path):
     if not fix_aim.fix(root, write=False):
         pytest.skip("this checkout already has the fix")
     gml = root / "game/scripts/pp_dodge_recipe/pp_dodge_recipe.gml"
-    gml.write_bytes(gml.read_bytes().replace(b"\n", b"\r\n"))
+    gml.write_bytes(gml.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     before = gml.read_bytes()
     assert sorted(fix_aim.fix(root, write=False)) == sorted(fix_aim.EDITS) and gml.read_bytes() == before
     assert sorted(fix_aim.fix(root)) == sorted(fix_aim.EDITS)
@@ -145,7 +146,7 @@ def test_fix_aim_writes_nothing_when_any_file_is_not_as_expected(tmp_path):
     if not fix_aim.fix(root, write=False):
         pytest.skip("this checkout already has the fix")
     sim = root / "tools/sim_attack_fairness.py"
-    sim.write_text(sim.read_text().replace("d = cd.point_direction(px, py, mx, my)", "d = 0"))
+    sim.write_text(sim.read_text(encoding="utf-8").replace("d = cd.point_direction(px, py, mx, my)", "d = 0"), encoding="utf-8")
     gml = root / "game/scripts/pp_dodge_recipe/pp_dodge_recipe.gml"
     before = gml.read_bytes()
     with pytest.raises(fix_aim.FixError, match="sim_attack_fairness"):
@@ -206,7 +207,7 @@ def test_install_and_remove(tmp_path):
     assert "function pp_arena_new_float(" in arena and "function pp_arena_new(" not in arena
     for name, source in install.SCRIPTS.items():
         assert (root / f"game/scripts/{name}/{name}.gml").read_text(encoding="utf-8") == source.read_text(encoding="utf-8")
-        row = next(x for x in (root / "knowledge/CLEANROOM-REVIEW.md").read_text().splitlines() if f"/{name}.gml |" in x)
+        row = next(x for x in (root / "knowledge/CLEANROOM-REVIEW.md").read_text(encoding="utf-8").splitlines() if f"/{name}.gml |" in x)
         assert "| pending |" in row             # a review is signed by a person, never by this script
     assert install.install(root) == []
     install.install(root, remove=True)
