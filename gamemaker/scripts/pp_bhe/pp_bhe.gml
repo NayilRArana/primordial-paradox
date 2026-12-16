@@ -142,6 +142,7 @@ function pp_bhe_compile(_recipe) {
             var _ev = {
                 at: _frame.at + _m * _frame.delay,
                 index: _m,
+                group: _f,      // which recipe frame this came from; the drawing side uses it, the hash does not
                 origin: _origin,
                 ox: _ox,
                 oy: _oy,
@@ -307,7 +308,7 @@ function pp_bhe_spawn(_arena, _ev) {
     }
     array_push(_arena.hazards, {
         x: _at.x, y: _at.y, rx: PP_BHE_HALF_UNIT, ry: PP_BHE_HALF_UNIT, vx: _vx, vy: _vy,
-        size: _ev.size, life: _ev.life, age: 0, outside_steps: 0
+        size: _ev.size, life: _ev.life, age: 0, outside_steps: 0, group: _ev.group
     });
 }
 

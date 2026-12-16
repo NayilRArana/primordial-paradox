@@ -29,7 +29,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     },
     {
      "at": 100,
@@ -50,7 +51,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     },
     {
      "at": 180,
@@ -71,7 +73,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     },
     {
      "at": 240,
@@ -92,7 +95,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_blast16"
     },
     {
      "at": 310,
@@ -110,7 +114,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     }
    ]
   },
@@ -141,7 +146,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     },
     {
      "at": 130,
@@ -162,7 +168,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     },
     {
      "at": 250,
@@ -183,7 +190,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     },
     {
      "at": 385,
@@ -204,7 +212,8 @@
      "wobble": {
       "amp": 0,
       "period": 60
-     }
+     },
+     "sprite": "spr_pp_bul_ball"
     }
    ]
   }

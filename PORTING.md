@@ -1,6 +1,6 @@
 # From here to the GameMaker build
 
-There are two routes. The first works today and needs no GML.
+Route 1 moves a pattern and needs no code change. Route 2 moves the engine.
 
 ## Route 1: the pattern is data
 
@@ -19,7 +19,20 @@ tools, and map rows read `REDACTED`, so it neither compiles nor passes `check_da
 
 ## Route 2: the engine itself in GML
 
-Only needed if the game should produce the same hashes. Not written yet. These functions line up:
+`gamemaker/scripts/pp_bhe/pp_bhe.gml` is the engine, line for line. To put it under the game's dodge phase:
+
+1. Add `pp_bhe` and `gamemaker/wire/pp_bhe_wire.gml` to the game as scripts.
+2. In `pp_dodge_arena.gml` rename `pp_arena_new` to `pp_arena_new_float` and `pp_arena_step` to `pp_arena_step_float`.
+
+Nothing else changes. Phases this engine cannot play yet, and phases with a speed multiplier, an analogue stick or a
+slowed player, run the shipped code. `web/build.py` makes exactly these two edits to its own copy of the game, so
+`python3 -m web` shows the result before the real project is touched.
+
+First, check it in GameMaker itself: open `gamemaker/BulletEngineCheck.yyp` and press F5. It plays 24 recorded runs and
+shows `BHE RESULT: PASS` or the first step that differs, then lets you play. With `BHE_AUTOCLOSE=1` set it closes by
+itself, and the same line is in the Igor log. **This has not been run in GameMaker**, which is not available where it was
+written. What has been done there: the `.gml` files were run as they are in Node, whose numbers are the same doubles, and
+matched Python on every step of every supported pattern; and a GML parser found no errors in the project.
 
 | Here | GML |
 | --- | --- |
@@ -29,7 +42,7 @@ Only needed if the game should produce the same hashes. Not written yet. These f
 | `_move_marker`, `_emit`, `_origin`, `_spawn` | `pp_arena_move_marker`, `pp_recipe_step`, `pp_recipe_origin_point`, `pp_recipe_spawn` |
 | `_fit_spawn`, `_move_hazards`, `_overlaps` | `pp_arena_fit_spawn`, `pp_arena_move_hazards`, `pp_arena_check_hit` |
 
-Rules for the port:
+Rules to keep when changing it:
 
 - Python `a // b` is `floor(a / b)`, never `div`, which rounds negative numbers the other way.
 - `isqrt(n)` is `floor(sqrt(n))`.
@@ -37,16 +50,15 @@ Rules for the port:
 - No value reaches 2^53, so GML doubles hold every step exactly. `tests/test_portability.py` enforces it.
 - The hash is the first 16 hex digits of SHA-1 over `Arena.state_values()`: the first value written as `buffer_u32`,
   the rest as `buffer_s32`, byte aligned, then `buffer_sha1` over exactly the bytes written.
-- Check the port by feeding it the `inputs` of each file in `golden/` (pairs of key mask and ticks; 1 left, 2 right,
+- Check another port by feeding it the `inputs` of each file in `golden/` (pairs of key mask and ticks; 1 left, 2 right,
   4 up, 8 down) and comparing `hashes`. At the first difference, `replay FILE --tick N` prints the state expected.
 
 ## How close the two are now
 
 The GML moves in floats and this engine in 1/256 px, with the remainder carried. `tests/gml_reference.py` is a float
-transcription of the GML. Over 3840 runs of every supported pattern (40 seeds, three ways of moving, 3928 hits) the
-positions stay within 0.05 px, and every hit and removal falls on the same tick except in 11 runs, where the GML's own
-decision was closer than 1/256 px. The transcription was read from the source, not run in GameMaker; paths also agree
-with the game's own `tools/check_data.py`.
+transcription of the GML, and `tests/test_gml_port.py` holds it to the game's real `pp_dodge_arena.gml`, run in Node. Over
+3840 runs of every supported pattern (40 seeds, three ways of moving) the positions stay within 0.05 px, and every hit and
+removal falls on the same tick except in 11 runs, where the GML's own decision was closer than 1/256 px.
 
 ## Kept as the GML has it, on purpose
 

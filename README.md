@@ -2,7 +2,8 @@
 
 Runs Primordial Paradox dodge patterns outside GameMaker, in whole numbers, one fixed tick at a time, so a pattern can
 be played, recorded, replayed exactly and (from a later milestone) proven fair before it enters the game.
-Python 3.12 standard library only. The tests need pytest; numpy and z3 are not used.
+The engine is Python 3.12 standard library only. The tests need pytest, and use Node and Playwright's Chromium where they
+are installed. numpy and z3 are not used.
 
 ## Milestone 1
 
@@ -15,6 +16,8 @@ Python 3.12 standard library only. The tests need pytest; numpy and z3 are not u
 | Window to play and to watch replays (draws only) | `bhe/window.py` |
 | Cost per tick | `bhe/bench.py` |
 | Two sample patterns, four reference replays | `patterns/m1.json`, `golden/` |
+| The same engine in GML, and a GameMaker project that checks it | `gamemaker/` |
+| The real game in a browser with the engine wired in | `web/` |
 
 Not in this milestone, and refused by name when a recipe uses them: `curve`, `accel`, `wobble`, `jitter_angle`,
 `min_band`. `python3 -m bhe list ../data/patterns/all.json` shows which game patterns that leaves (28 of 73).
@@ -28,7 +31,18 @@ Not in this milestone, and refused by name when a recipe uses them: `curve`, `ac
     python3 -m bhe replay golden/aimed_clean.json   # the same check with no window
     python3 -m bhe replay golden/aimed_clean.json --tick 120    # the state behind one hash
     python3 -m bhe bench
+    python3 -m web                                  # builds out/web/game.html; open it in a browser
 
 `play`, `watch`, `record` and `replay` take `--patterns ../data/patterns/all.json` to use the game's own file.
 
-How this reaches the game, and what a GML port must do: `PORTING.md`.
+## The browser build
+
+`python3 -m web` compiles the game's own GML to JavaScript, packs its data and art, puts this engine under the dodge
+phase and writes one page. Choose a fight and a pattern and press Start fight. "Save last dodge as a replay" gives a file
+that `python3 -m bhe replay FILE` checks tick by tick (add `--patterns ../data/patterns/all.json` for a game pattern).
+
+It is a test build and not GameMaker's web export. It has no sound, because the upload has no sound files. Saves end with
+the page. Fights start from the ship, because the upload lost the tile rows of four other maps. Patterns marked * need
+features Milestone 1 does not have, so they run on the shipped GML.
+
+How the engine reaches the GameMaker build: `PORTING.md`.

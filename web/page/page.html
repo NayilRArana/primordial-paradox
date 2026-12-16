@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Primordial Paradox: bullet test build</title>
+<style>
+body { margin: 0; background: #14141c; color: #e6e8f0; font: 14px/1.45 system-ui, sans-serif; }
+main { display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; justify-content: center; }
+canvas { width: 768px; height: 720px; image-rendering: pixelated; background: #000; outline: none; }
+canvas:focus { box-shadow: 0 0 0 2px #6d86c9; }
+aside { width: 300px; display: flex; flex-direction: column; gap: 12px; }
+h1 { font-size: 16px; margin: 0; }
+label { display: flex; flex-direction: column; gap: 4px; }
+label.row { flex-direction: row; align-items: center; gap: 8px; }
+select, button { font: inherit; color: inherit; background: #262635; border: 1px solid #4a4a62; border-radius: 4px; padding: 6px 8px; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+dt { color: #a3a8bd; }
+dd { margin: 0; overflow-wrap: anywhere; }
+p { margin: 0; color: #a3a8bd; }
+pre { white-space: pre-wrap; color: #ff9d9d; margin: 0; max-height: 240px; overflow: auto; }
+</style>
+</head>
+<body>
+<main>
+<canvas id="game" tabindex="0"></canvas>
+<aside>
+<h1>Bullet test build</h1>
+<label>Fight <select id="fight"></select></label>
+<label>Pattern <select id="pattern"></select></label>
+<label>Dodge engine <select id="engine"><option value="on">Whole-number engine</option><option value="off">Shipped GML</option></select></label>
+<label class="row"><input type="checkbox" id="drill" checked> Repeat the dodge, skip the menus</label>
+<label class="row"><input type="checkbox" id="boxes"> Show hit boxes</label>
+<button id="start">Start fight</button>
+<dl>
+<dt>Running on</dt><dd id="running">-</dd>
+<dt>Pattern</dt><dd id="now">-</dd>
+<dt>Step</dt><dd id="step">-</dd>
+<dt>Hits</dt><dd id="hits">-</dd>
+<dt>State hash</dt><dd id="hash">-</dd>
+</dl>
+<button id="save" disabled>Save last dodge as a replay</button>
+<p>Arrows or WASD move. Z or Enter confirms, X cancels. Patterns marked * use features the whole-number engine does not have yet, so they run on the shipped GML.</p>
+<pre id="error"></pre>
+</aside>
+</main>
+<script>
+/*RUNTIME*/
+</script>
+<script>
+/*FILES*/
+</script>
+<script>
+/*GAME*/
+</script>
+<script>
+/*MAIN*/
+</script>
+</body>
+</html>
