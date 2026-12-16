@@ -67,9 +67,9 @@ def test_missing_field_and_bad_pattern_level_fields():
         compiled()
 
 
-def test_aimed_spread_is_reported_not_silent():
-    assert any("spread has no effect" in n for n in compiled(frame(count=3, spread=16), aim="at_marker").notes)
-    assert not any("spread" in n for n in compiled(frame(count=3, spread=16)).notes)
+def test_an_ignored_angle_is_reported_not_silent():
+    assert any("angle has no effect" in n for n in compiled(frame(angle=90), aim="at_marker").notes)
+    assert compiled(frame(angle=90)).notes == []
 
 
 def test_fingerprint_follows_behaviour_only():

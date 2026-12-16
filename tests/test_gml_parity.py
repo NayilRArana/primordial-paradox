@@ -1,7 +1,6 @@
 """The engine against the game: same constants, and the same outcome as the GML on the game's own patterns."""
 
 import json
-import math
 import re
 import types
 
@@ -10,6 +9,7 @@ import pytest
 from bhe import arena as ar
 from bhe import fixed as fx
 from bhe import recipe
+from gamemaker.fix_aim import fixed_text
 from gml_reference import Reference
 from helpers import CHECK, GAME, GAME_PATTERNS, M1
 
@@ -111,14 +111,15 @@ def check_data():
     """tools/check_data.py, the game's own Python mirror of the GML.
 
     The uploaded copy had the word "key" scrubbed to "k3y", which breaks every sort(key=...). That one word is put back
-    in memory; the file itself is never touched, and a clean checkout runs unchanged.
+    in memory, and so is gamemaker/fix_aim.py when the checkout does not have it yet. The file itself is never touched.
     """
     path = GAME / "tools/check_data.py"
     if not path.exists():
         pytest.skip("the parent game checkout is not here")
     module = types.ModuleType("check_data")
     module.__file__ = str(path)
-    exec(compile(path.read_text(encoding="utf-8").replace("k3y=", "key="), str(path), "exec"), module.__dict__)
+    text = fixed_text("tools/check_data.py", path.read_text(encoding="utf-8").replace("k3y=", "key="))
+    exec(compile(text, str(path), "exec"), module.__dict__)
     return module
 
 
@@ -138,12 +139,7 @@ def test_paths_match_the_games_own_simulator(check_data):
                         ours.append([])
                     ours[ids[h]].append((h.x / 256, h.y / 256))
             assert len(ours) == len(theirs)
-            for mine, (start, *path) in zip(ours, theirs):
-                # check_data aims before the exclusion push, the GML after it, so an aimed spawn that was pushed differs.
-                half = 24 + 0.01
-                if raw["aim"] == "at_marker" and any(
-                        abs(math.hypot(start[0] + s / 2 - 128, start[1] + s / 2 - 120)) < half for s in (8, 16, 32)):
-                    continue
+            for mine, (_start, *path) in zip(ours, theirs):
                 for (x, y), (gx, gy) in zip(mine, path):
                     assert abs(x - gx) < 0.05 and abs(y - gy) < 0.05, (pat.id, seed)
                     compared += 1

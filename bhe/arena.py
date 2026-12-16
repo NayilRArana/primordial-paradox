@@ -1,5 +1,5 @@
 """The dodge arena on a fixed tick, in whole numbers. Rules and order of work are those of pp_dodge_arena.gml and
-pp_dodge_recipe.gml as shipped, including the two aiming habits recorded in PORTING.md.
+pp_dodge_recipe.gml, with aimed shots fixed as gamemaker/fix_aim.py fixes them in the game.
 
 Positions are top-left corners in 1/256 px, in the 256 by 240 frame. One call to step() is one tick, 1/60 s in the game.
 """
@@ -129,14 +129,14 @@ class Arena:
         hz.x, hz.y, hz.rx, hz.ry = x, y, HALF_UNIT, HALF_UNIT
         hz.vx, hz.vy = ev.vx, ev.vy
         if ev.aim:
-            # As shipped: from the hazard's top-left corner, not its centre, and replacing any spread.
-            dx, dy = mx - x, my - y
+            # Centre to centre, then turned by this member's place in the fan. The push keeps the two 24 px apart.
+            half = ev.size * fx.PX // 2
+            dx, dy = mx - x - half, my - y - half
             d = fx.length(dx, dy)
-            if d == 0:
-                hz.vx, hz.vy = ev.speed, 0
-            else:
-                hz.vx = fx.round_div(ev.speed * dx * 256, d)
-                hz.vy = fx.round_div(ev.speed * dy * 256, d)
+            ax = fx.round_div(ev.speed * dx * 256, d)
+            ay = fx.round_div(ev.speed * dy * 256, d)
+            hz.vx = fx.round_div(ax * ev.fan_c - ay * ev.fan_s, fx.TRIG_ONE)
+            hz.vy = fx.round_div(ax * ev.fan_s + ay * ev.fan_c, fx.TRIG_ONE)
         hz.size, hz.life, hz.age, hz.outside_steps = ev.size, ev.life, 0, 0
         self.hazards.append(hz)
 

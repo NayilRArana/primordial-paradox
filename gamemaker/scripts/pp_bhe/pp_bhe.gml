@@ -134,11 +134,12 @@ function pp_bhe_compile(_recipe) {
             _origin = "point";
         }
         for (var _m = 0; _m < _frame.count; _m++) {
-            var _a = _angle;
+            var _fan = 0;
             if (_frame.count > 1) {
-                _a += pp_bhe_round_div((2 * _m - (_frame.count - 1)) * _spread, 2 * (_frame.count - 1));
+                _fan = pp_bhe_round_div((2 * _m - (_frame.count - 1)) * _spread, 2 * (_frame.count - 1));
             }
-            var _t = pp_bhe_cos_sin(_a);
+            var _t = pp_bhe_cos_sin(_angle + _fan);
+            var _turn = pp_bhe_cos_sin(_fan);       // an aimed member turns this far from the line to the player
             var _ev = {
                 at: _frame.at + _m * _frame.delay,
                 index: _m,
@@ -150,6 +151,8 @@ function pp_bhe_compile(_recipe) {
                 spd: _speed,
                 vx: pp_bhe_round_div(_speed * _t.c, PP_BHE_TRIG_ONE),
                 vy: pp_bhe_round_div(_speed * _t.s, PP_BHE_TRIG_ONE),
+                fan_c: _turn.c,
+                fan_s: _turn.s,
                 size: real(_frame.size) * PP_BHE_PX,
                 life: _frame.life
             };
@@ -299,12 +302,14 @@ function pp_bhe_spawn(_arena, _ev) {
     var _vx = _ev.vx;
     var _vy = _ev.vy;
     if (_ev.aim) {
-        // As pp_recipe_spawn does: from the hazard's top-left corner, and replacing any spread.
-        _dx = _mx - _at.x;
-        _dy = _my - _at.y;
+        // Centre to centre, then turned by this member's place in the fan. The push keeps the two 24 px apart.
+        _dx = _mx - _at.x - _half;
+        _dy = _my - _at.y - _half;
         _d = pp_bhe_length(_dx, _dy);
-        _vx = (_d == 0) ? _ev.spd : pp_bhe_round_div(_ev.spd * _dx * 256, _d);
-        _vy = (_d == 0) ? 0 : pp_bhe_round_div(_ev.spd * _dy * 256, _d);
+        var _ax = pp_bhe_round_div(_ev.spd * _dx * 256, _d);
+        var _ay = pp_bhe_round_div(_ev.spd * _dy * 256, _d);
+        _vx = pp_bhe_round_div(_ax * _ev.fan_c - _ay * _ev.fan_s, PP_BHE_TRIG_ONE);
+        _vy = pp_bhe_round_div(_ax * _ev.fan_s + _ay * _ev.fan_c, PP_BHE_TRIG_ONE);
     }
     array_push(_arena.hazards, {
         x: _at.x, y: _at.y, rx: PP_BHE_HALF_UNIT, ry: PP_BHE_HALF_UNIT, vx: _vx, vy: _vy,

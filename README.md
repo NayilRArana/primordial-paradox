@@ -43,6 +43,7 @@ that `python3 -m bhe replay FILE` checks tick by tick (add `--patterns ../data/p
 
 It is a test build and not GameMaker's web export. It has no sound, because the upload has no sound files. Saves end with
 the page. Fights start from the ship, because the upload lost the tile rows of four other maps. Patterns marked * need
-features Milestone 1 does not have, so they run on the shipped GML.
+features Milestone 1 does not have, so they run on the game's own code. "Game as it was" plays the game from before the
+aimed shot fix, for comparison.
 
 How the engine reaches the GameMaker build: `PORTING.md`.

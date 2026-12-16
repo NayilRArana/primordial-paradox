@@ -112,7 +112,7 @@ def test_aim_reads_the_marker_at_spawn_and_never_homes():
     for _ in range(11):
         a.step(ar.DOWN)
     h = a.hazards[0]
-    dx, dy = a.x + 4 * PX - 60 * PX, a.y + 4 * PX - 80 * PX
+    dx, dy = a.x - 60 * PX, a.y - 80 * PX                                       # centre to centre; both are 8 px
     assert abs(h.vx * dy - h.vy * dx) <= abs(dx) + abs(dy)                      # parallel to within rounding
     assert math.hypot(h.vx, h.vy) == pytest.approx(fx.VEL_PX, abs=1)            # and at full speed
     v = (h.vx, h.vy)
@@ -121,10 +121,24 @@ def test_aim_reads_the_marker_at_spawn_and_never_homes():
     assert (h.vx, h.vy) == v
 
 
-def test_aimed_spread_is_dropped_as_in_the_gml():
-    a = after_warning(make(frame(count=3, spread=60, speed=1), aim="at_marker"))
+@pytest.mark.parametrize("size", [8, 16, 32])
+def test_an_aimed_shot_hits_a_still_player_from_every_direction(size):
+    """The fault this replaces: aimed from the corner, about half of these passed by."""
+    for deg in range(0, 360, 5):
+        x = 128 + 45 * math.cos(math.radians(deg)) - size / 2
+        y = 120 + 45 * math.sin(math.radians(deg)) - size / 2
+        a = after_warning(make(frame(origin={"x": round(x), "y": round(y)}, speed=2, size=size), aim="at_marker"))
+        assert any(a.step(0) for _ in range(60)), deg
+
+
+def test_an_aimed_fan_opens_around_the_line_to_the_player():
+    a = after_warning(make(frame(count=3, spread=60, speed=2), aim="at_marker"))
     a.step(0)
-    assert len({(h.vx, h.vy) for h in a.hazards}) == 1
+    h = a.hazards
+    line = math.atan2(a.y - 80 * PX, a.x - 60 * PX)
+    turns = [math.degrees(math.atan2(b.vy, b.vx) - line) for b in h]
+    assert turns == pytest.approx([-30, 0, 30], abs=0.01)                       # clockwise on screen, as a fixed fan
+    assert [math.hypot(b.vx, b.vy) for b in h] == pytest.approx([2 * fx.VEL_PX] * 3, abs=2)
 
 
 def test_life_and_leaving_the_box_remove_hazards():

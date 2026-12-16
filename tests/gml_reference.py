@@ -22,7 +22,9 @@ def pdir(x1, y1, x2, y2):
 
 
 class Reference:
-    def __init__(self, recipe, seed):
+    def __init__(self, recipe, seed, aim_fixed=True):
+        """aim_fixed False plays the GML as it was before gamemaker/fix_aim.py."""
+        self.aim_fixed = aim_fixed
         self.rng = seed % 4294967296
         self.recipe, self.length, self.aim = recipe, recipe["length"], recipe["aim"]
         self.pending = []
@@ -75,7 +77,7 @@ class Reference:
 
         if not self.done:
             while self.cursor < len(self.pending) and self.pending[self.cursor][0] <= self.elapsed:
-                _, _, angle, fr = self.pending[self.cursor]
+                _, member, angle, fr = self.pending[self.cursor]
                 self.cursor += 1
                 size = fr["size"]
                 x, y = self.origin(fr["origin"], size)
@@ -90,6 +92,9 @@ class Reference:
                 d = (360 - angle % 360) % 360
                 if self.aim == "at_marker":
                     d = pdir(x, y, cx, cy)
+                    if self.aim_fixed:
+                        fan = (member / (fr["count"] - 1) - 0.5) * float(fr["spread"]) if fr["count"] > 1 else 0
+                        d = pdir(x + size / 2, y + size / 2, cx, cy) - fan
                 self.hz.append([x, y, d, float(fr["speed"]), fr["life"], 0, size, 0])
             self.elapsed += 1
             self.done = self.elapsed >= self.length and self.cursor >= len(self.pending)

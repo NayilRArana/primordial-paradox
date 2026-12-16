@@ -11,6 +11,7 @@ import gml_reference
 from bhe import arena as ar
 from bhe import fixed as fx
 from bhe import recipe, vectors
+from gamemaker import fix_aim
 from helpers import CHECK, ENGINE, GAME, GAME_PATTERNS, M1
 
 PROJECT = ENGINE / "gamemaker"
@@ -84,7 +85,8 @@ def test_the_port_refuses_what_python_refuses(tmp_path):
 @needs_node
 def test_the_check_object_runs_draws_plays_and_closes(tmp_path):
     got = run_gml(vectors.OUT, "object")
-    assert got["verdict"] == "BHE RESULT: PASS, 24 of 24 runs, 8358 step hashes"
+    steps = sum(len(r["hashes"]) for r in json.loads(vectors.OUT.read_text(encoding="utf-8"))["runs"])
+    assert got["verdict"] == f"BHE RESULT: PASS, 24 of 24 runs, {steps} step hashes"
     assert got["closed"] and got["drawn"]["rectangle"] > 1000
     first, again, tabbed, played, restarted, _ = got["seen"]
     assert first["id"] == again["id"] == "m1_aimed" and first["ended"]
@@ -127,23 +129,75 @@ def test_project_files_all_point_at_something():
         p.name for p in (PROJECT / "objects/obj_bhe_check").glob("*.gml")}
 
 
+needs_game = pytest.mark.skipif(not (GAME / "game/scripts/pp_dodge_arena").exists(),
+                                reason="the parent game checkout is not here")
+
+
+def copy_of_game(tmp_path):
+    """The files gamemaker/fix_aim.py and the arena need, copied out of the game so a test can change them."""
+    root = tmp_path / "game_copy"
+    for name in ("pp_config", "pp_rng", "pp_dodge_recipe", "pp_dodge_arena"):
+        shutil.copytree(GAME / "game/scripts" / name, root / "game/scripts" / name)
+    (root / "tools").mkdir()
+    for name in ("check_data.py", "sim_attack_fairness.py"):
+        shutil.copy(GAME / "tools" / name, root / "tools")
+    return root
+
+
+@needs_game
+def test_fix_aim_changes_three_files_once_and_keeps_line_endings(tmp_path):
+    root = copy_of_game(tmp_path)
+    if not fix_aim.fix(root, write=False):
+        pytest.skip("this checkout already has the fix")
+    gml = root / "game/scripts/pp_dodge_recipe/pp_dodge_recipe.gml"
+    gml.write_bytes(gml.read_bytes().replace(b"\n", b"\r\n"))
+    before = gml.read_bytes()
+    assert sorted(fix_aim.fix(root, write=False)) == sorted(fix_aim.EDITS) and gml.read_bytes() == before
+    assert sorted(fix_aim.fix(root)) == sorted(fix_aim.EDITS)
+    after = gml.read_bytes()
+    assert after.count(b"\r\n") == after.count(b"\n") == before.count(b"\n") + 2
+    assert fix_aim.fix(root) == [] and gml.read_bytes() == after
+
+
+@needs_game
+def test_fix_aim_writes_nothing_when_any_file_is_not_as_expected(tmp_path):
+    root = copy_of_game(tmp_path)
+    if not fix_aim.fix(root, write=False):
+        pytest.skip("this checkout already has the fix")
+    sim = root / "tools/sim_attack_fairness.py"
+    sim.write_text(sim.read_text().replace("d = cd.point_direction(px, py, mx, my)", "d = 0"))
+    gml = root / "game/scripts/pp_dodge_recipe/pp_dodge_recipe.gml"
+    before = gml.read_bytes()
+    with pytest.raises(fix_aim.FixError, match="sim_attack_fairness"):
+        fix_aim.fix(root)
+    assert gml.read_bytes() == before
+
+
 @needs_node
-@pytest.mark.skipif(not (GAME / "game/scripts/pp_dodge_arena").exists(), reason="the parent game checkout is not here")
-def test_the_float_reference_is_the_shipped_gml(tmp_path, monkeypatch):
+@needs_game
+@pytest.mark.parametrize("aim_fixed", [False, True], ids=["as shipped", "with fix_aim"])
+def test_the_float_reference_is_the_shipped_gml(tmp_path, monkeypatch, aim_fixed):
     """gml_reference.py is a transcription, so it is held to the game's real pp_dodge_arena.gml, run as it is."""
+    root = copy_of_game(tmp_path)
+    if aim_fixed:
+        fix_aim.fix(root)
+    elif not fix_aim.fix(root, write=False):
+        pytest.skip("this checkout already has the fix")
     monkeypatch.setattr(gml_reference, "EPS", 0)        # Node has no comparison epsilon, so neither side uses one here
     raws = supported_recipes()
     data = vectors.build(raws, range(1, 7))
     out = tmp_path / "v.json"
     out.write_text(vectors.dumps(data), encoding="utf-8")
-    done = subprocess.run([shutil.which("node"), str(ENGINE / "tests" / "run_gml.js"), str(out), "shipped"],
+    done = subprocess.run([shutil.which("node"), str(ENGINE / "tests" / "run_gml.js"), str(out), "shipped",
+                           str(root / "game/scripts")],
                           capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     steps = 0
     lines = done.stdout.splitlines()
     assert len(lines) == len(data["runs"])
     for run, line in zip(data["runs"], lines):
-        ref = gml_reference.Reference(next(r for r in raws if r["id"] == run["pattern"]), run["seed"])
+        ref = gml_reference.Reference(next(r for r in raws if r["id"] == run["pattern"]), run["seed"],
+                                      aim_fixed)
         masks = [m for m, n in run["inputs"] for _ in range(n)]
         for mask, (hit, ended, x, y, hazards) in zip(masks, json.loads(line), strict=True):
             got = ref.step(mask & 1, mask >> 1 & 1, mask >> 2 & 1, mask >> 3 & 1)

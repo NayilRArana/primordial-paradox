@@ -4,7 +4,8 @@
 //
 //   node run_gml.js vectors.json           check every recorded run, print one JSON line of results
 //   node run_gml.js vectors.json object    drive obj_bhe_check through its events instead, with scripted keys
-//   node run_gml.js runs.json shipped      run the game's own pp_dodge_arena.gml and print what it did on every step
+//   node run_gml.js runs.json shipped DIR  run the game's own pp_dodge_arena.gml, from the scripts folder DIR, and print
+//                                          what it did on every step
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -14,7 +15,7 @@ const crypto = require("crypto");
 const root = path.join(__dirname, "..", "gamemaker");
 const macros = new Map();
 function translate(file) {
-    let text = fs.readFileSync(path.join(root, file), "utf8").replace(/\/\/.*$/gm, "");
+    let text = fs.readFileSync(path.resolve(root, file), "utf8").replace(/\/\/.*$/gm, "");
     // The uploaded game was scrubbed of three ordinary words. A clean checkout has none of these, and is left alone.
     text = text.replaceAll("def4ult", "default").replaceAll("s33d", "seed").replaceAll("k3y", "key");
     text = text.replace(/^#macro\s+(\w+)\s+(.+)$/gm, (_, name, value) => { macros.set(name, `(${value.trim()})`); return ""; });
@@ -115,7 +116,7 @@ if (process.argv[3] === "shipped") {
 // as equal and Node does not.
 function shipped() {
     const rad = Math.PI / 180;
-    const game = path.join("..", "..", "game", "scripts");
+    const game = path.resolve(process.argv[4]);
     Object.assign(env, {
         lengthdir_x: (len, dir) => len * Math.cos(dir * rad), lengthdir_y: (len, dir) => -len * Math.sin(dir * rad),
         point_direction: (x1, y1, x2, y2) => (Math.atan2(-(y2 - y1), x2 - x1) / rad + 360) % 360,

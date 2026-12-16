@@ -30,7 +30,7 @@ pre { white-space: pre-wrap; color: #ff9d9d; margin: 0; max-height: 240px; overf
 <h1>Bullet test build</h1>
 <label>Fight <select id="fight"></select></label>
 <label>Pattern <select id="pattern"></select></label>
-<label>Dodge engine <select id="engine"><option value="on">Whole-number engine</option><option value="off">Shipped GML</option></select></label>
+<label>Dodge engine <select id="engine"><option value="on">New engine, aim fixed</option><option value="off">Game's own code, aim fixed</option><option value="before">Game as it was</option></select></label>
 <label class="row"><input type="checkbox" id="drill" checked> Repeat the dodge, skip the menus</label>
 <label class="row"><input type="checkbox" id="boxes"> Show hit boxes</label>
 <button id="start">Start fight</button>
@@ -42,7 +42,7 @@ pre { white-space: pre-wrap; color: #ff9d9d; margin: 0; max-height: 240px; overf
 <dt>State hash</dt><dd id="hash">-</dd>
 </dl>
 <button id="save" disabled>Save last dodge as a replay</button>
-<p>Arrows or WASD move. Z or Enter confirms, X cancels. Patterns marked * use features the whole-number engine does not have yet, so they run on the shipped GML.</p>
+<p>Arrows or WASD move. Z or Enter confirms, X cancels. Patterns marked * use features the whole-number engine does not have yet, so they run on the game's own code, with aim fixed.</p>
 <pre id="error"></pre>
 </aside>
 </main>

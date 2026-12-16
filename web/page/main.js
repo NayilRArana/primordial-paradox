@@ -35,10 +35,12 @@ window.pp_arena_step = function (arena, vx, vy) {
     return answer;
 };
 const $scratch = $.buffer_create(1024, $.buffer_grow);
+const $spawn = pp_recipe_spawn;
 
 function $start(fight, pattern, engine) {
     Object.assign($drill, { fight, pattern, want: true });
-    $global.pp_bhe_on = engine !== "off";
+    $global.pp_bhe_on = engine === "on";
+    window.pp_recipe_spawn = engine === "before" ? pp_recipe_spawn_before : $spawn;
 }
 
 // Called once per frame, before the game's own step.
@@ -89,7 +91,7 @@ function $panel(arena) {
     $el("error").textContent = $host.dead;
     $el("save").disabled = !$last;
     if (!arena) return;
-    $el("running").textContent = arena.bhe ? "Whole-number engine" : "Shipped GML";
+    $el("running").textContent = arena.bhe ? "New engine" : $el("engine").value === "before" ? "Game as it was" : "Game's own code";
     $el("now").textContent = arena.pattern.id;
     $el("step").textContent = arena.phase_steps;
     $el("hits").textContent = arena.hits;

@@ -163,6 +163,21 @@ def test_both_engines_give_the_same_dodge(game, pid):
     assert len(on["out"]) > 100 and on["out"] == off["out"]
 
 
+@pytest.mark.parametrize("engine, hits", [("before", 2), ("off", 4), ("on", 4)])
+def test_the_snipers_four_shots_all_find_a_still_player_once_aim_is_fixed(game, engine, hits):
+    """What the fix means in play. As shipped, the two shots from the top right passed a player who never moved."""
+    page = game(f"fight=police_army_sniper&pattern=army_sniper_dots&engine={engine}")
+    got = page.evaluate("""() => {
+        let hits = 0, seen = false;
+        for (let i = 0; i < 1800 && !$host.dead; i++) {
+            const arena = $tick(false);
+            if (arena) { seen = true; hits = arena.hits; } else if (seen) break;
+        }
+        return { dead: $host.dead, hits };
+    }""")
+    assert got == {"dead": "", "hits": hits}
+
+
 def test_unsupported_patterns_still_run_on_the_shipped_gml(game):
     got = game("fight=percy&pattern=percy_fan").evaluate(STEP, [500, False])
     assert not got["dead"] and got["engine"] == 0 and got["shipped"] > 200

@@ -31,7 +31,8 @@ class RecipeError(ValueError):
 
 class Event:
     """One spawn. Mirrors the struct pp_recipe_event returns, with numbers already in engine units."""
-    __slots__ = ("at", "index", "origin", "ox", "oy", "aim", "speed", "vx", "vy", "size", "life")
+    __slots__ = ("at", "index", "origin", "ox", "oy", "aim", "speed", "vx", "vy", "fan_c", "fan_s", "size",
+                 "life")
 
     def values(self):
         return [getattr(self, name) for name in self.__slots__]
@@ -116,15 +117,14 @@ def _frame_events(where, frame, aim):
 
     events = []
     for member in range(count):
-        a = angle
-        if count > 1:
-            a += fx.round_div((2 * member - (count - 1)) * spread, 2 * (count - 1))
-        c, s = fx.cos_sin(a)
+        fan = fx.round_div((2 * member - (count - 1)) * spread, 2 * (count - 1)) if count > 1 else 0
+        c, s = fx.cos_sin(angle + fan)
         ev = Event()
         ev.at, ev.index = at + member * delay, member
         ev.origin, ev.ox, ev.oy = origin, ox, oy
         ev.aim, ev.speed = aim == "at_marker", speed
         ev.vx, ev.vy = fx.round_div(speed * c, fx.TRIG_ONE), fx.round_div(speed * s, fx.TRIG_ONE)
+        ev.fan_c, ev.fan_s = fx.cos_sin(fan)        # an aimed member turns this far from the line to the player
         ev.size, ev.life = size, life
         events.append(ev)
     return events
@@ -151,8 +151,8 @@ def compile_pattern(data):
     out.events = events
 
     out.notes = []
-    if data["aim"] == "at_marker" and any(f["count"] > 1 and f["spread"] != 0 for f in data["frames"]):
-        out.notes.append("spread has no effect: aim is at_marker, and the GML aim overrides it")
+    if data["aim"] == "at_marker" and any(f["angle"] != 0 for f in data["frames"]):
+        out.notes.append("angle has no effect: aim is at_marker")
     if data.get("fx"):
         out.notes.append("fx is drawing only and is not simulated")
     blob = json.dumps([out.length, [ev.values() for ev in events]], separators=(",", ":"))

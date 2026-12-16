@@ -2,7 +2,8 @@
 
 1. Copy the game beside this folder into out/work, and put back the ordinary words an upload scrubber misspelled.
 2. Mirror data and art with the game's own tools/sync_data.py and tools/sync_art.py.
-3. Wire in the whole-number engine exactly as gamemaker/wire/pp_bhe_wire.gml says.
+3. Fix aimed shots with gamemaker/fix_aim.py, and wire in the whole-number engine as gamemaker/wire/pp_bhe_wire.gml
+   says. The spawn code from before the fix is kept beside it, so the page can play the game as it was.
 4. Compile every script and object event, check that runtime.js has every built-in they use, and pack the page.
 """
 
@@ -15,6 +16,8 @@ import sys
 from pathlib import Path
 
 from bhe.recipe import RecipeError, compile_pattern, read_file
+
+from gamemaker import fix_aim
 
 from .gml import Compiler
 
@@ -58,6 +61,14 @@ def add_patterns(path):
     ours = json.loads((ENGINE / "patterns" / "m1.json").read_text(encoding="utf-8"))["patterns"]
     data["patterns"] = [p for p in data["patterns"] if p["id"] not in {o["id"] for o in ours}] + ours
     path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def fix_aimed_shots():
+    recipe = WORK / "game/scripts/pp_dodge_recipe/pp_dodge_recipe.gml"
+    old = re.search(r"^function pp_recipe_spawn\(.*?^}", recipe.read_text(encoding="utf-8"), re.M | re.S)[0]
+    fix_aim.fix(WORK)
+    with recipe.open("a", encoding="utf-8") as f:
+        f.write("\n" + old.replace("pp_recipe_spawn(", "pp_recipe_spawn_before(", 1) + "\n")
 
 
 def wire():
@@ -130,6 +141,7 @@ def bundle():
 
 def build():
     copy_game()
+    fix_aimed_shots()
     wire()
     page = (PAGE / "page.html").read_text(encoding="utf-8")
     parts = {"RUNTIME": (PAGE / "runtime.js").read_text(encoding="utf-8"), "GAME": compile_game(), "FILES": bundle(),

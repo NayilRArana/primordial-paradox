@@ -56,17 +56,32 @@ Rules to keep when changing it:
 ## How close the two are now
 
 The GML moves in floats and this engine in 1/256 px, with the remainder carried. `tests/gml_reference.py` is a float
-transcription of the GML, and `tests/test_gml_port.py` holds it to the game's real `pp_dodge_arena.gml`, run in Node. Over
+transcription of the GML, and `tests/test_gml_port.py` holds it to the game's real `pp_dodge_arena.gml`, run in Node, with
+and without the aim fix. Over
 3840 runs of every supported pattern (40 seeds, three ways of moving) the positions stay within 0.05 px, and every hit and
-removal falls on the same tick except in 6 runs, where the GML's own decision was closer than 1/256 px.
+removal falls on the same tick except in 8 runs, where the GML's own decision was closer than 1/256 px.
 
-## Kept as the GML has it, on purpose
+## Aimed shots: fix the game too
 
-- An aimed shot aims from the bullet's top-left corner, so from about half of all directions it misses a player who
-  stands still.
-- An aimed group ignores `spread`.
+As shipped, a group with `aim: at_marker` aimed the bullet's top-left corner at the player, so about half of all
+directions missed a player who stood still, and it ignored the group's `spread`. This engine, its GML port and the browser
+build now aim centre to centre and open the fan around that line. The real game needs the same fix:
 
-If either changes in the GML, change `_spawn` here in the same commit and record `golden/` again.
+    python bullet-hell-engine/gamemaker/fix_aim.py PATH_TO_GAME --check
+    python bullet-hell-engine/gamemaker/fix_aim.py PATH_TO_GAME
+
+It edits `pp_dodge_recipe.gml`, `tools/check_data.py` and `tools/sim_attack_fairness.py`, or nothing at all if any of them
+is not as expected. It has not been run on the uploaded copy, which is reference only.
+
+| Pattern | Enemy | Hits on a player who stands still, before and after |
+| --- | --- | --- |
+| `army_sniper_dots` | Sniper | 2, 4 |
+| `army_car_gun` | Armoured Car | 2, 4 (and its 16 degree fan now opens) |
+| `sig_ped_warden` | Ticket Warden | 2, 4 |
+| `sig_ped_solent_student` | Meal Deal Kid | 2, 3 |
+| `sig_police_pcso` | PCSO | 2, 3 |
+
+`police_aimed_volley` (Armed Officer, Det Inspector) changes the same way, on the shipped code, because it uses `min_band`.
 
 ## Not simulated
 
