@@ -58,7 +58,7 @@ Rules to keep when changing it:
 The GML moves in floats and this engine in 1/256 px, with the remainder carried. `tests/gml_reference.py` is a float
 transcription of the GML, and `tests/test_gml_port.py` holds it to the game's real `pp_dodge_arena.gml`, run in Node. Over
 3840 runs of every supported pattern (40 seeds, three ways of moving) the positions stay within 0.05 px, and every hit and
-removal falls on the same tick except in 11 runs, where the GML's own decision was closer than 1/256 px.
+removal falls on the same tick except in 6 runs, where the GML's own decision was closer than 1/256 px.
 
 ## Kept as the GML has it, on purpose
 
