@@ -150,7 +150,7 @@ def compile_pattern(data):
     events.sort(key=lambda ev: (ev.at, ev.index))
     out.events = events
 
-    out.notes = ["max_concurrent is not enforced (nor is it in the GML arena)"]
+    out.notes = []
     if data["aim"] == "at_marker" and any(f["count"] > 1 and f["spread"] != 0 for f in data["frames"]):
         out.notes.append("spread has no effect: aim is at_marker, and the GML aim overrides it")
     if data.get("fx"):

@@ -8,7 +8,7 @@
    "shape": "fan",
    "length": 420,
    "aim": "at_marker",
-   "max_concurrent": 3,
+   "max_concurrent": 4,
    "frames": [
     {
      "at": 20,
@@ -118,7 +118,7 @@
    "id": "m1_spread",
    "name": "Spread Fans",
    "shape": "fan",
-   "length": 420,
+   "length": 500,
    "aim": "fixed",
    "max_concurrent": 4,
    "frames": [
@@ -144,7 +144,7 @@
      }
     },
     {
-     "at": 110,
+     "at": 130,
      "count": 4,
      "spread": 80,
      "origin": {
@@ -165,7 +165,7 @@
      }
     },
     {
-     "at": 200,
+     "at": 250,
      "count": 3,
      "spread": 40,
      "origin": {
@@ -186,7 +186,7 @@
      }
     },
     {
-     "at": 310,
+     "at": 385,
      "count": 4,
      "spread": 60,
      "origin": {

@@ -1,6 +1,9 @@
 """The engine against the game: same constants, and the same outcome as the GML on the game's own patterns."""
 
+import json
+import math
 import re
+import types
 
 import pytest
 
@@ -80,7 +83,9 @@ def compare(raw, pat, seed, style):
         theirs = r.step(mask & 1, mask >> 1 & 1, mask >> 2 & 1, mask >> 3 & 1)
         where = (pat.id, seed, style, a.tick)
         hits += theirs
-        same = ours == theirs and [h.age for h in a.hazards] == [h[5] for h in r.hz] and a.ended == r.ended
+        # Age and ticks spent outside: the second shows a leave-the-box call at once, not when the hazard is removed.
+        same = (ours == theirs and a.ended == r.ended
+                and [(h.age, h.outside_steps) for h in a.hazards] == [(h[5], h[7]) for h in r.hz])
         if not same:
             assert close or near_edge(r), where
             return worst, hits, True            # the two runs are different runs from here on
@@ -103,4 +108,60 @@ def test_plays_like_the_gml():
                 runs, hits, edges = runs + 1, hits + h, edges + edge
     print(f"{runs} runs, {hits} GML hits, {edges} settled by less than 1/256 px")
     assert hits > 0
-    assert edges * 100 <= runs          # measured 2026-12-15: 3 in 3600
+    assert edges * 100 <= runs          # measured 2026-12-15 over 40 seeds: 11 in 3840
+
+
+@pytest.fixture(scope="module")
+def check_data():
+    """tools/check_data.py, the game's own Python mirror of the GML.
+
+    The uploaded copy had the word "key" scrubbed to "k3y", which breaks every sort(key=...). That one word is put back
+    in memory; the file itself is never touched, and a clean checkout runs unchanged.
+    """
+    path = GAME / "tools/check_data.py"
+    if not path.exists():
+        pytest.skip("the parent game checkout is not here")
+    module = types.ModuleType("check_data")
+    module.__file__ = str(path)
+    exec(compile(path.read_text(encoding="utf-8").replace("k3y=", "key="), str(path), "exec"), module.__dict__)
+    return module
+
+
+def test_paths_match_the_games_own_simulator(check_data):
+    """Written by the game's agents, not by this engine's, so it is the outside opinion. Its marker stands still."""
+    compared = 0
+    for raw, pat in supported():
+        plain = json.loads(json.dumps(raw, default=float))
+        for seed in SEEDS:
+            theirs = check_data.simulate(plain, seed, True)["paths"]
+            a, ours, ids = ar.Arena(pat, seed), [], {}
+            while not a.ended:
+                a.step(0)
+                for h in a.hazards:
+                    if h not in ids:
+                        ids[h] = len(ours)
+                        ours.append([])
+                    ours[ids[h]].append((h.x / 256, h.y / 256))
+            assert len(ours) == len(theirs)
+            for mine, (start, *path) in zip(ours, theirs):
+                # check_data aims before the exclusion push, the GML after it, so an aimed spawn that was pushed differs.
+                half = 24 + 0.01
+                if raw["aim"] == "at_marker" and any(
+                        abs(math.hypot(start[0] + s / 2 - 128, start[1] + s / 2 - 120)) < half for s in (8, 16, 32)):
+                    continue
+                for (x, y), (gx, gy) in zip(mine, path):
+                    assert abs(x - gx) < 0.05 and abs(y - gy) < 0.05, (pat.id, seed)
+                    compared += 1
+    assert compared > 10000
+
+
+def test_milestone_patterns_are_legal_game_data(check_data):
+    """patterns/m1.json could be pasted into data/patterns/all.json: schema, concurrency and exclusion all hold."""
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = json.loads((GAME / "data/schemas/patterns.schema.json").read_text(encoding="utf-8"))
+    data = json.loads(M1.read_text(encoding="utf-8"))
+    jsonschema.validate(data, schema)
+    for raw in data["patterns"]:
+        for seed in SEEDS:
+            got = check_data.simulate(raw, seed)
+            assert got["finished"] and got["exclusion_violations"] == 0 and got["peak"] <= raw["max_concurrent"], raw["id"]
