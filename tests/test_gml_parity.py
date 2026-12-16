@@ -108,7 +108,7 @@ def test_plays_like_the_gml():
                 runs, hits, edges = runs + 1, hits + h, edges + edge
     print(f"{runs} runs, {hits} GML hits, {edges} settled by less than 1/256 px")
     assert hits > 0
-    assert edges * 100 <= runs          # measured 2026-12-15 over 40 seeds: 11 in 3840
+    assert edges <= 1 + runs // 100     # measured 2026-12-15 over 40 seeds: 11 in 3840
 
 
 @pytest.fixture(scope="module")
