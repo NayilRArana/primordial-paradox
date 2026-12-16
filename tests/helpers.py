@@ -6,6 +6,7 @@ ENGINE = Path(__file__).resolve().parent.parent
 GAME = ENGINE.parent
 GAME_PATTERNS = GAME / "data" / "patterns" / "all.json"
 M1 = ENGINE / "patterns" / "m1.json"
+CHECK = ENGINE / "patterns" / "check.json"
 
 
 def frame(**over):

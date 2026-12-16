@@ -1,0 +1,125 @@
+{
+  "$GMProject": "v1",
+  "%Name": "BulletEngineCheck",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ],
+  "configs": {
+    "children": [
+      {
+        "children": [],
+        "name": "Debug"
+      }
+    ],
+    "name": "Default"
+  },
+  "defaultScriptType": 1,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bhe_vectors.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "bhe_vectors.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2024.1400.0.911"
+  },
+  "name": "BulletEngineCheck",
+  "resources": [
+    {
+      "id": {
+        "name": "obj_bhe_check",
+        "path": "objects/obj_bhe_check/obj_bhe_check.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_bhe_check",
+        "path": "rooms/rm_bhe_check/rm_bhe_check.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "pp_bhe",
+        "path": "scripts/pp_bhe/pp_bhe.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "pp_bhe_check",
+        "path": "scripts/pp_bhe_check/pp_bhe_check.yy"
+      }
+    }
+  ],
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_bhe_check",
+        "path": "rooms/rm_bhe_check/rm_bhe_check.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from bhe import arena as ar
 from bhe import fixed as fx
 from bhe import recipe
 from gml_reference import Reference
-from helpers import GAME, GAME_PATTERNS, M1, frame, pattern
+from helpers import CHECK, GAME, GAME_PATTERNS, M1
 
 needs_game = pytest.mark.skipif(not GAME_PATTERNS.exists(), reason="the parent game checkout is not here")
 SEEDS = range(1, 9)
@@ -19,19 +19,12 @@ SEEDS = range(1, 9)
 
 def supported():
     out = []
-    for path in (M1, GAME_PATTERNS):
+    for path in (M1, CHECK, GAME_PATTERNS):        # CHECK uses every origin, which no game pattern does
         for raw in (recipe.read_file(path).values() if path.exists() else ()):
             try:
                 out.append((raw, recipe.compile_pattern(raw)))
             except recipe.RecipeError as err:
                 assert "not supported in Milestone 1" in str(err), err       # a refusal, never a load failure
-    # No supported game pattern uses every origin, so two recipes here do: one fixed, one aimed.
-    for aim in ("fixed", "at_marker"):
-        raw = pattern(*(frame(at=20 * i, count=3, spread=70, delay=4, origin=origin, angle=50 * i, speed=2, size=size)
-                        for i, (origin, size) in enumerate([("top", 8), ("bottom", 16), ("left", 8), ("right", 32),
-                                                            ("corner", 8), ("corner", 16), ("centre", 8)])),
-                      id="origins_" + aim, aim=aim, length=200)
-        out.append((raw, recipe.compile_pattern(raw)))
     return out
 
 

@@ -1,4 +1,4 @@
-"""python -m bhe list | play | watch | record | replay | bench"""
+"""python -m bhe list | play | watch | record | replay | vectors | bench"""
 
 import argparse
 import sys
@@ -56,6 +56,12 @@ def cmd_replay(args):
         print(" ".join(map(str, arena.state_values())))
 
 
+def cmd_vectors(_args):
+    from . import vectors
+    vectors.OUT.write_text(vectors.text(), encoding="utf-8", newline="\n")
+    print(vectors.OUT)
+
+
 def cmd_bench(args):
     from .bench import main
     main(args.repeat)
@@ -90,6 +96,7 @@ def main():
     c.add_argument("file")
     c.add_argument("--patterns", default=M1)
     c.add_argument("--tick", type=int, help="stop after this tick and print the state the hash covers")
+    command("vectors", cmd_vectors, "rewrite the recorded runs the GameMaker check plays")
     c = command("bench", cmd_bench, "measure the cost of one tick")
     c.add_argument("--repeat", type=int, default=30)
     args = p.parse_args()
