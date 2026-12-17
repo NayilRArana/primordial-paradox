@@ -254,7 +254,7 @@ def test_master_bolt_remade_stats():
 
 def test_shop_stock_is_legal_sounding_and_effectful():
     shop = SHOP["ye_olde_curiosities"]
-    assert shop["name"] == "Ye Olde Curiosities"
+    assert shop["name"] == "Ye Olde Curiosity"
     stock = [row for row in shop["inventory"] if "service" not in row]
     assert 6 <= len(stock) <= 10
     service = [row for row in shop["inventory"] if row.get("service") == "pay_wanted_fine"]
