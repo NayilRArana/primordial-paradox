@@ -1,0 +1,215 @@
+{
+ "enemy_id": "police_dog_unit",
+ "name": "Dog Unit",
+ "personality": {
+  "traits": [
+   "quiet harbour walks",
+   "Calm shifts and dry leads",
+   "fears Losing my good boy"
+  ],
+  "humor": "Dry, polite, procedural, calm, understated, quietly amused, patient",
+  "speech_style": "Dry, polite, procedural, calm, understated, quietly amused, patient"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You mutter about leads.",
+   "enemy_reply": [
+    "The dog yanks, thrilled.",
+    "He says, \"Stay behind."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love dawn harbour walks.",
+    "I enjoy quiet tea breaks."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I patrol the old dockside.",
+    "We walk this route daily."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your quiet harbour walks is noted.\"",
+   "enemy_reply": [
+    "I love dawn harbour walks.",
+    "I enjoy quiet tea breaks."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I patrol the old dockside.",
+    "We walk this route daily."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Paperwork. I hate paperwork.",
+    "I dislike wet pavement days."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_quiet_harbour_walks": [
+    "dawn",
+    "harbour",
+    "tea",
+    "walks",
+    "hello friend please dawn and harbour"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please tea and walks"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love dawn harbour walks.",
+    "I enjoy quiet tea breaks.",
+    "I like when he sits still."
+   ],
+   "joke": [
+    "We walk this route daily.",
+    "He pulls. I keep walking.",
+    "I patrol the old dockside."
+   ],
+   "offer_food": [
+    "I like when he sits still.",
+    "I love dawn harbour walks.",
+    "I enjoy quiet tea breaks."
+   ],
+   "apologise": [
+    "We walk this route daily.",
+    "He pulls. I keep walking.",
+    "I patrol the old dockside."
+   ],
+   "sing": [
+    "He pulls. I keep walking.",
+    "I patrol the old dockside.",
+    "We walk this route daily."
+   ],
+   "ask_quiet_harbour_walks": [
+    "I love dawn harbour walks.",
+    "I enjoy quiet tea breaks.",
+    "I like when he sits still."
+   ],
+   "ask_a_good_cuppa": [
+    "I enjoy quiet tea breaks.",
+    "I like when he sits still.",
+    "I love dawn harbour walks."
+   ],
+   "threaten": [
+    "Paperwork. I hate paperwork.",
+    "I dislike wet pavement days.",
+    "I dread lost lead searches."
+   ],
+   "flirt": [
+    "I enjoy quiet tea breaks.",
+    "I like when he sits still.",
+    "I love dawn harbour walks."
+   ]
+  },
+  "fallback": [
+   "I patrol the old dockside.",
+   "We walk this route daily.",
+   "He pulls. I keep walking."
+  ]
+ }
+}

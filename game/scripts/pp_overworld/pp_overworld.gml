@@ -141,8 +141,8 @@ function pp_calm_world_sync(_world) {
     pp_overworld_actors_refresh(_world);
     if (_calm != _world.calm_state) {
         _world.calm_state = _calm;
-        if (_calm) pp_save_request("calm");   // PHASE R: the map has just calmed; write it (once, on a settled screen)
         // TIERS 2026-12-13: the quay's theme follows the calm (PP-03 storm to PP-18 calm); other rooms keep their cue.
+        if (_calm) pp_save_request("calm");   // PHASE R: the map has just calmed; write it (once, on a settled screen)
         pp_audio_room(_world.map);
     }
     if (_calm && !pp_ledger_flag(global.pp_ledger, "calm_announced")
@@ -847,6 +847,9 @@ function pp_overworld_battle_finished(_world, _encounter_id, _outcome, _handoff_
     // the route authors. The call sits before the handoff branch because an interrupted fight hands a scene over and
     // the route still has to move on from the fight row.
     pp_route_battle_finished(_encounter_id);
+    // G7 2026-12-17: death resets wanted; the last monster killed post credits grants the remade
+    // Master Bolt and opens its scene dialogue (pp_postcredits.gml).
+    pp_postcredits_battle_finished(_world, _encounter_id, _outcome);
 
     if (!is_string(_handoff_scene) || _handoff_scene == "") {
         _world.battle_done = _outcome;
@@ -1439,6 +1442,8 @@ function pp_overworld_step(_world) {
     }
 
     // WANTED / HEAT (pp_police.gml): roaming police patrol, chase and start a police fight on touch.
+    // G7: step timed post credits effects (teleport blink on expiry) tick beside them.
+    pp_postcredits_step(_world);
     if (pp_police_step(_world)) {
         pp_overworld_clock_step(_world);
         return;
@@ -1803,6 +1808,11 @@ function pp_fight_tour_on() {
                 for (var _i = 0; _i < array_length(_ids); _i += 1) {
                     // LIFECYCLE 2026-12-01: "id:kill" or "id:spare" runs that one path only (a repeat of an id queues it again).
                     var _parts = string_split(string_trim(_ids[_i]), ":");
+                    // SECOND PASS 2026-12-15: "visit" is a map job (PP_TOUR_VISIT), queued with the kill runs in list order.
+                    if (_parts[0] == "visit") {
+                        if (_p == 1) array_push(_jobs, { id: "visit", path: "visit" });
+                        continue;
+                    }
                     if (array_length(_parts) > 1) {
                         if (_parts[1] == _paths[_p]) array_push(_jobs, { id: _parts[0], path: _paths[_p] });
                     } else {
@@ -1814,8 +1824,16 @@ function pp_fight_tour_on() {
                 jobs: _jobs, job: 0, hold: {}, tick: 0, idle: 0, begun: false, started: false, battle_seen: false,
                 finished: false, run_steps: 0, cool: 0, talks: 0, power_used: false, key: "", key_steps: 0,
                 shot_req: "", shots: {}, abort: false, done_said: false,
-                rng: 1, nav: 0, nav_key: "", dodge_x: 0, dodge_y: 0, dodge_wait: 0, read_wait: -1, aim: 50, aim_done: false, item_given: false, use_item: false, walk: [], walk_i: 0, walk_left: 0
+                rng: 1, nav: 0, nav_key: "", dodge_x: 0, dodge_y: 0, dodge_wait: 0, read_wait: -1, aim: 50, aim_done: false, item_given: false, use_item: false, walk: [], walk_i: 0, walk_left: 0,
+                items: [], kill_n: 0, item_want: "", equip: [], equip_tries: 0, cdt_beat: -1, cdt_err: 0, ret_shot: -1,
+                visits: pp_tour_visits_parse(environment_get_variable(PP_TOUR_VISIT)), visit_i: 0, visit_st: "walk", visit_wp: 0,
+                visit_n: 0, visit_k: 0, visit_steps: 0, visit_still: 0, visit_lx: -1, visit_ly: -1, visit_on_row: false,
+                visit_buy: "", visit_note: "", skip_hold: 0
             };
+            var _ti_all = environment_get_variable(PP_TOUR_ITEM);
+            if (_ti_all != "") global.pp_ft.items = string_split(_ti_all, ",");
+            var _te = environment_get_variable(PP_TOUR_EQUIP);
+            if (_te != "") global.pp_ft.equip = string_split(_te, ",");
             var _seed = environment_get_variable(PP_TOUR_SEED);
             if (_seed != "") global.pp_ft.rng = (floor(abs(real(_seed))) mod 2147483647) + 1;
             // PP_TOUR_WALK="right:40,down:30": walk legs before the first fight, each held for its steps, with a person's
@@ -1871,6 +1889,133 @@ function pp_fight_tour_shot_once(_t, _job, _step) {
 #macro PP_TOUR_WALK "PP_" + "TOUR_WALK"
 #macro PP_TOUR_ITEM "PP_" + "TOUR_ITEM"
 #macro PP_TOUR_NAV_CAP 6
+// SECOND PASS 2026-12-15 (Nayil): a "visit" job walks tile waypoints on the map and may shop; PP_TOUR_VISIT holds one visit per
+// visit job, separated by ";": "items/x,y/x,y/.../face", items "a+b" bought in order ("-" walks only), face the direction
+// to hold at the end before Z (the counter). PP_TOUR_EQUIP="master_bolt,percys_flintlock": in a KILL fight the last OWNED
+// weapon of that list is put in hand from the battle EQUIP list (a free action) before the first command.
+#macro PP_TOUR_VISIT "PP_" + "TOUR_VISIT"
+#macro PP_TOUR_EQUIP "PP_" + "TOUR_EQUIP"
+#macro PP_TOUR_VISIT_STUCK 240
+
+/// Parse PP_TOUR_VISIT into visit rows { items[], pts[] of {x, y}, face }.
+function pp_tour_visits_parse(_v) {
+    var _out = [];
+    if (_v == "") return _out;
+    var _rows = string_split(_v, ";");
+    for (var i = 0; i < array_length(_rows); i++) {
+        var _parts = string_split(string_trim(_rows[i]), "/");
+        if (array_length(_parts) < 2) continue;
+        var _row = { items: [], pts: [], face: "" };
+        if (_parts[0] != "-") _row.items = string_split(_parts[0], "+");
+        for (var k = 1; k < array_length(_parts); k++) {
+            var _xy = string_split(_parts[k], ",");
+            if (array_length(_xy) == 2) array_push(_row.pts, { x: real(_xy[0]), y: real(_xy[1]) });
+            else _row.face = string_trim(_parts[k]);
+        }
+        array_push(_out, _row);
+    }
+    return _out;
+}
+
+/// One step of a visit job on the map: walk the waypoints at a walking pace with a person's pause at each, face the
+/// counter, Z, then browse the list one row at a time, buy each item, read the line, leave with X. True once done.
+function pp_fight_tour_visit(_t, _w, _job) {
+    var _v = (_t.visit_i < array_length(_t.visits)) ? _t.visits[_t.visit_i] : undefined;
+    var _h = _w.hero;
+    if (is_undefined(_v)) { _t.visit_note = "no visit row"; return true; }
+    if (_t.cool > 0) return false;
+    _t.visit_steps += 1;
+    if (_t.visit_steps > 3600) { _t.visit_note = "timeout " + _t.visit_st; return true; }
+    switch (_t.visit_st) {
+        case "walk":
+            if (_t.visit_wp >= array_length(_v.pts)) {
+                _t.visit_st = (_v.face != "") ? "face" : "done";
+                _t.visit_n = pp_tour_steps(_t, 6, 9);
+                _t.cool = pp_tour_react(_t);
+                return false;
+            }
+            var _p = _v.pts[_t.visit_wp];
+            var _dx = _p.x * PP_TILE - _h.px;
+            var _dy = _p.y * PP_TILE - _h.py;
+            if (abs(_dx) <= 2 && abs(_dy) <= 2) {
+                _t.visit_wp += 1;
+                _t.visit_still = 0;
+                _t.cool = pp_tour_steps(_t, 10, 30);
+                return false;
+            }
+            if (_dx < -2) _t.hold[$ "left"] = true;
+            if (_dx > 2) _t.hold[$ "right"] = true;
+            if (_dy < -2) _t.hold[$ "up"] = true;
+            if (_dy > 2) _t.hold[$ "down"] = true;
+            if (_h.px == _t.visit_lx && _h.py == _t.visit_ly) _t.visit_still += 1; else _t.visit_still = 0;
+            _t.visit_lx = _h.px;
+            _t.visit_ly = _h.py;
+            if (_t.visit_still > PP_TOUR_VISIT_STUCK) { _t.visit_note = "stuck at " + string(_h.tx) + "," + string(_h.ty); return true; }
+            return false;
+        case "face":
+            _t.hold[$ _v.face] = true;
+            _t.visit_n -= 1;
+            if (_t.visit_n <= 0) {
+                _t.visit_st = (array_length(_v.items) > 0) ? "talk" : "done";
+                _t.cool = pp_tour_react(_t);
+            }
+            return false;
+        case "talk":
+            if (!is_undefined(_w.shop)) {
+                _t.visit_st = "browse";
+                _t.visit_k = 0;
+                _t.cool = pp_tour_steps(_t, 50, 90);
+                return false;
+            }
+            if (!pp_dialogue_closed(_w.dialogue)) { _t.visit_note = "a line, not a shop"; _t.visit_st = "done"; return false; }
+            _t.visit_n += 1;
+            if (_t.visit_n > 3) { _t.visit_note = "no shop opened at " + string(_h.tx) + "," + string(_h.ty); return true; }
+            pp_fight_tour_press(_t, "confirm", pp_tour_steps(_t, 40, 60));
+            return false;
+        case "browse":
+            if (is_undefined(_w.shop)) { _t.visit_note = "shop closed early"; return true; }
+            if (_t.visit_k >= array_length(_v.items)) {
+                pp_fight_tour_press(_t, "cancel", pp_tour_steps(_t, 40, 70));
+                _t.visit_st = "done";
+                return false;
+            }
+            var _inv = _w.shop.shop.inventory;
+            var _want = -1;
+            for (var j = 0; j < array_length(_inv); j++) if (string(_inv[j].item) == string(_v.items[_t.visit_k])) _want = j;
+            if (_want < 0) { _t.visit_note += " " + _v.items[_t.visit_k] + "=not_sold"; _t.visit_k += 1; return false; }
+            if (_w.shop.cursor != _want) {
+                pp_fight_tour_press(_t, (_w.shop.cursor < _want) ? "down" : "up", pp_tour_steps(_t, 14, 30));
+                return false;
+            }
+            // On the row: read the price and the blurb, then Z once, then read the shop's answer.
+            if (!_t.visit_on_row) { _t.visit_on_row = true; _t.cool = pp_tour_steps(_t, 40, 70); return false; }
+            _t.visit_on_row = false;
+            pp_fight_tour_press(_t, "confirm", pp_tour_steps(_t, 70, 110));
+            _t.visit_buy = _v.items[_t.visit_k];
+            _t.visit_st = "bought";
+            return false;
+        case "bought":
+            var _msg = is_undefined(_w.shop) ? "" : string(_w.shop.message);
+            _t.visit_note += " " + _t.visit_buy + "=" + ((string_pos("Bought", _msg) == 1) ? "bought" : string_lower(string_replace_all(_msg, " ", "_")));
+            _t.visit_k += 1;
+            _t.visit_st = "browse";
+            return false;
+        case "done":
+            return true;
+    }
+    return true;
+}
+
+/// The weapon PP_TOUR_EQUIP wants in hand this fight: the last listed id the active member owns, or "".
+function pp_fight_tour_equip_want(_t, _b) {
+    if (array_length(_t.equip) <= 0) return "";
+    var _list = pp_battle_equip_list(_b);
+    var _want = "";
+    for (var i = 0; i < array_length(_t.equip); i++) {
+        for (var j = 0; j < array_length(_list); j++) if (string(_list[j].id) == _t.equip[i]) _want = _t.equip[i];
+    }
+    return _want;
+}
 
 /// The tour's own generator (a 31 bit LCG), uniform in [0, 1).
 function pp_tour_rand(_t) {
@@ -2036,9 +2181,19 @@ function pp_fight_tour_think() {
     // TRAILER 2026-12-15: before the first map the tour taps confirm itself at a person's pace (title, NEW GAME, any
     // opening board), so a harness never has to focus the window or send a key from outside.
     if (!_t.begun && _mode != PPMode.overworld && _mode != PPMode.battle) {
+        // A run that continues a slot (PP_LOAD_SLOT, read by the title at its step 90) must not pick NEW GAME first.
+        if (_t.tick < 150 && environment_get_variable("PP_LOAD_" + "SLOT") != "") return;
         if (_t.cool <= 0) pp_fight_tour_press(_t, "confirm", pp_tour_steps(_t, 45, 80));
         return;
     }
+    // SECOND PASS 2026-12-15: an ending rolls the credits mid tour (Percy). A person watches a few seconds, then holds X to
+    // skip (the credits' own skip, PP_CREDITS_SKIP_HOLD); the title then continues the slot through PP_LOAD_SLOT.
+    if (_t.begun && _mode == PPMode.credits) {
+        _t.skip_hold += 1;
+        if (_t.skip_hold > 200) _t.hold[$ "cancel"] = true;
+        return;
+    }
+    _t.skip_hold = 0;
 
     if (_t.started) {
         _t.run_steps += 1;
@@ -2059,7 +2214,8 @@ function pp_fight_tour_think() {
         }
         // A box on the map (a line after a fight, a sign) owns the screen and holds any battle request back: read it,
         // then one press per page (2026-12-15: the quay take waited behind an open box until never_entered_battle).
-        if (!pp_dialogue_closed(_w.dialogue)) {
+        var _shop_open = variable_struct_exists(_w, "shop") && !is_undefined(_w.shop);
+        if (!_shop_open && !pp_dialogue_closed(_w.dialogue)) {
             _t.idle = 0;
             if (_t.cool <= 0) pp_fight_tour_press(_t, "confirm", pp_tour_steps(_t, 50, 90));
             return;
@@ -2103,6 +2259,25 @@ function pp_fight_tour_think() {
         }
         _t.idle += 1;
         if (_t.idle < PP_FIGHT_TOUR_SETTLE) return;
+        if (_job.path == "visit") {
+            if (!pp_fight_tour_visit(_t, _w, _job)) return;
+            var _vres = (string_pos("=bought", _t.visit_note) > 0 || (_t.visit_st == "done" && string_pos("not", _t.visit_note) == 0
+                && string_pos("stuck", _t.visit_note) == 0)) ? "done" : "stuck";
+            show_debug_message("PP fight tour: visit " + string(_t.visit_i + 1) + " path=visit result=" + _vres + " at "
+                + string(_w.hero.tx) + "," + string(_w.hero.ty) + " gold " + string(pp_ledger_gold(global.pp_ledger)) + " note=" + _t.visit_note);
+            _t.visit_i += 1;
+            _t.visit_st = "walk";
+            _t.visit_wp = 0;
+            _t.visit_n = 0;
+            _t.visit_k = 0;
+            _t.visit_steps = 0;
+            _t.visit_still = 0;
+            _t.visit_note = "";
+            _t.visit_on_row = false;
+            _t.job += 1;
+            _t.idle = 0;
+            return;
+        }
         _t.started = true;
         _t.run_steps = 0;
         _t.talks = 0;
@@ -2120,15 +2295,26 @@ function pp_fight_tour_think() {
         show_debug_message("PP fight tour: " + _job.id + " " + _job.path + " state=battle_entered");
         // TRAILER 2026-12-15: PP_TOUR_ITEM=<item id> puts one of that item first in the bag in the first KILL fight and
         // the tour uses it on turn one, so a status effect (its line and its marker) is shown. Debug door only.
-        var _ti = environment_get_variable(PP_TOUR_ITEM);
-        if (_ti != "" && !_t.item_given && _job.path == "kill" && variable_global_exists("pp_data")
-            && variable_struct_exists(global.pp_data, "items") && is_struct(global.pp_data.items)) {
-            var _row = pp_data_find(global.pp_data.items.items, _ti);
-            if (!is_undefined(_row)) {
-                array_insert(_b.actor.items, 0, _row);
-                _t.item_given = true;
-                _t.use_item = true;
-                show_debug_message("PP fight tour: item " + _ti + " in the bag for " + _job.id);
+        // SECOND PASS 2026-12-15: a list, one entry per KILL fight in order ("-" for none). An item the bag already holds
+        // (bought at a counter) is used from the bag; only a missing one is put in, and the log says which.
+        _t.use_item = false;
+        _t.item_want = "";
+        _t.equip_tries = 0;
+        if (_job.path == "kill") {
+            var _ti = (_t.kill_n < array_length(_t.items)) ? string_trim(_t.items[_t.kill_n]) : "";
+            _t.kill_n += 1;
+            if (_ti != "" && _ti != "-" && variable_global_exists("pp_data")
+                && variable_struct_exists(global.pp_data, "items") && is_struct(global.pp_data.items)) {
+                var _have = false;
+                for (var _q = 0; _q < array_length(_b.actor.items); _q++) if (string(_b.actor.items[_q].id) == _ti) _have = true;
+                var _row = pp_data_find(global.pp_data.items.items, _ti);
+                if (!_have && !is_undefined(_row)) array_insert(_b.actor.items, 0, _row);
+                if (_have || !is_undefined(_row)) {
+                    _t.item_given = true;
+                    _t.use_item = true;
+                    _t.item_want = _ti;
+                    show_debug_message("PP fight tour: item " + _ti + (_have ? " from the bag" : " put in the bag") + " for " + _job.id);
+                }
             }
         }
     }
@@ -2200,14 +2386,38 @@ function pp_fight_tour_think() {
                 break;
             }
             // POWER and ITEM open a one row panel first: Z uses it (the tour never backs out).
+            // EQUIP and ITEM are lists: walk the cursor one row at a time to the wanted entry first (SECOND PASS 2026-12-15).
+            if (_b.sub_stage == "equip") {
+                var _el = pp_battle_equip_list(_b);
+                var _ew = 0;
+                var _ewant = pp_fight_tour_equip_want(_t, _b);
+                for (var _e = 0; _e < array_length(_el); _e++) if (string(_el[_e].id) == _ewant) _ew = _e;
+                if (array_length(_el) > 0 && !pp_fight_tour_goto(_t, _b.equip_cursor, _ew, array_length(_el))) break;
+                _t.equip_tries += 1;
+                pp_fight_tour_press(_t, "confirm", pp_tour_react(_t));
+                break;
+            }
+            if (_b.sub_stage == "item" && _t.item_want != "") {
+                var _bag = _b.actor.items;
+                var _iw = -1;
+                for (var _e2 = 0; _e2 < array_length(_bag); _e2++) if (_iw < 0 && string(_bag[_e2].id) == _t.item_want) _iw = _e2;
+                if (_iw >= 0 && !pp_fight_tour_goto(_t, _b.item_cursor, _iw, array_length(_bag))) break;
+                pp_fight_tour_press(_t, "confirm", pp_tour_react(_t));
+                break;
+            }
             if (_b.sub_stage != "") {
                 pp_fight_tour_press(_t, "confirm", pp_tour_react(_t));
                 break;
             }
             var _target = PPCommand.fight;
+            var _wrow = pp_battle_weapon_row(_b);
+            var _wnow = is_undefined(_wrow) ? "" : string(_wrow.id);
+            var _wwant = (_job.path == "kill") ? pp_fight_tour_equip_want(_t, _b) : "";
             if (_job.path == "spare") {
                 if (pp_command_state(_b, PPCommand.spare).enabled) _target = PPCommand.spare;
                 else if (pp_command_state(_b, PPCommand.talk).enabled) _target = PPCommand.talk;
+            } else if (_wwant != "" && _wwant != _wnow && _t.equip_tries < 2 && pp_command_state(_b, PPCommand.equip).enabled) {
+                _target = PPCommand.equip;
             } else if (_t.use_item && pp_command_state(_b, PPCommand.item).enabled) {
                 _target = PPCommand.item;
             } else if (!_t.power_used && pp_command_state(_b, PPCommand.power).enabled) {
@@ -2221,6 +2431,25 @@ function pp_fight_tour_think() {
             break;
 
         case PPBattlePhase.resolve:
+            // SECOND PASS 2026-12-15: the Master Bolt's CONDUCT (four pulses to a node) and the flintlock's rings. One press per
+            // pulse or ring, timed the way a person times a beat: a step or so either side of the mark.
+            if (variable_struct_exists(_b, "cdt") && is_struct(_b.cdt)) {
+                var _c = _b.cdt;
+                if (_c.st == "run") {
+                    if (_t.cdt_beat != _c.beat) { _t.cdt_beat = _c.beat; _t.cdt_err = pp_tour_steps(_t, -1, 1); }
+                    if (_c.steps == pp_cdt_lead(_c.beat) + _t.cdt_err) _t.hold[$ "confirm"] = true;
+                }
+                break;
+            }
+            if (variable_struct_exists(_b, "ret") && is_struct(_b.ret)) {
+                var _r = _b.ret;
+                if (_r.hold <= 0 && _t.ret_shot != _r.shot && _r.pos - pp_battle_reticle_speed(_r.shot) <= PP_RET_CENTER_R + 0.6) {
+                    _t.ret_shot = _r.shot;
+                    _t.hold[$ "confirm"] = true;
+                }
+                if (_r.hold > 0) _t.ret_shot = -1;
+                break;
+            }
             // One press, aimed a few units off the centre the way a person's timing is (PP_CRIT_POWER 94 is within 3 units of 50).
             if (!_t.aim_done && abs(_b.bar_pos - _t.aim) <= 1.2) {
                 _t.hold[$ "confirm"] = true;
@@ -2404,7 +2633,7 @@ function pp_world_actor_sheet(_actor) {
     // scene; uriel_ow_v2 is an 8 frame 16x16 sheet like the others (art/make_uriel_ow.py), drawn facing down while he is still.
     if ((_actor.name == "urien" || _actor.name == "uriel") && pp_art_has(PP_URIEL_SHEET)) return PP_URIEL_SHEET;
     // PLAYTEST BATCH 2026-12-13 (Phase D): kind "student" draws a pedestrian look (Mollie Dunn, frame 9, the Solent student).
-    if (variable_struct_exists(_actor, "kind") && (string(_actor.kind) == "dealer" || string(_actor.kind) == "student") && pp_art_has(PP_PED_SHEET)) return PP_PED_SHEET;
+    if (variable_struct_exists(_actor, "kind") && (string(_actor.kind) == "dealer" || string(_actor.kind) == "student" || string(_actor.kind) == "pedestrian_npc") && pp_art_has(PP_PED_SHEET)) return PP_PED_SHEET;
     return PP_SAILOR_SHEET;
 }
 
@@ -2422,6 +2651,8 @@ function pp_overworld_draw_actors(_world, _ox, _oy) {
         if (_sheet == PP_SAVE_STAR_SHEET) _frame = pp_art_frame_at(_sheet, _world.steps);
         if (_sheet == PP_PED_SHEET) _frame = 7;
         if (_sheet == PP_PED_SHEET && string(_a.kind) == "student") _frame = 30;
+        // G7: a post credits NPC wears its ped_ow_v1 look frame from the map row (8 to 29).
+        if (_sheet == PP_PED_SHEET && string(_a.kind) == "pedestrian_npc" && variable_struct_exists(_a, "look")) _frame = _a.look;
         var _dy = (_sheet == PP_PERCY_SHEET) ? PP_PERCY_DY : 0;
         if (pp_art_draw(_sheet, _frame, _sx, _sy + _dy, PP_UNTINTED, 1)) {
             pp_possession_draw(_a, _sx, _sy, _world.steps);
@@ -2463,6 +2694,7 @@ function pp_party_actor_recruited(_actor_id) {
     for (var i = 0; i < array_length(_party.roster); i++) {
         var _row = _party.roster[i];
         if (!variable_struct_exists(_row, "actor") || string(_row.actor) != _actor_id) continue;
+        if (variable_struct_exists(_row, "lost_flag") && pp_ledger_flag(global.pp_ledger, string(_row.lost_flag))) return true;
         if (!variable_struct_exists(_row, "recruit_flag")) return false;
         return pp_ledger_flag(global.pp_ledger, string(_row.recruit_flag));
     }
@@ -2477,6 +2709,9 @@ function pp_overworld_actor_new(_a) {
     // The flag is in the save, so Continue keeps him gone. A spared person who is not recruited (Percy before the spare scene)
     // stays; only the live refresh waits for a running scene to end (pp_overworld_actors_refresh), so the scene is not cut.
     if (pp_party_actor_recruited(string(_a.id))) return undefined;
+    // G7 2026-12-17: post credits NPCs (data/postcredits.json) exist only after the credits, and
+    // pc_percy_after never when Percy is lost on the kill route (percy_dead or percy_lost, G6).
+    if (pp_postcredits_actor_hidden(_a)) return undefined;
     if (variable_struct_exists(_a, "gone_flag") && string(_a.gone_flag) != ""
         && pp_ledger_flag(global.pp_ledger, string(_a.gone_flag))) return undefined;
     // PHASE O: an actor that offers a fight (fight_encounter) is gone once the ambulance took that person; the spared variant
@@ -2513,6 +2748,7 @@ function pp_overworld_actor_new(_a) {
         done_flag: (variable_struct_exists(_a, "done_flag") ? string(_a.done_flag) : ""),
         gone_flag: (variable_struct_exists(_a, "gone_flag") ? string(_a.gone_flag) : ""),
         fight_encounter: (variable_struct_exists(_a, "fight_encounter") ? string(_a.fight_encounter) : ""),
+        look: (variable_struct_exists(_a, "look") ? _a.look : 0),
         facing: _a.facing,
         tx: _a.x,
         ty: _a.y,
@@ -2645,8 +2881,11 @@ function pp_flow_credits_start(_variant) {
     // PHASE P (2026-12-13): latch the calm before the slot is written. The ending scene sets percy_resolved a moment before the credits, and the
     // calm check only ran every 15 steps, so the save could be taken one tick before world_calm, all_encounters_killed or the Master Bolt latched.
     if (variable_global_exists("pp_ledger")) pp_calm_evaluate();
+    // G7 2026-12-17: latch postcredits before the save below, so Continue after the credits
+    // places the post credits NPCs and opens the Master Bolt mission at once.
+    pp_postcredits_begin();
     var _spare_save = (string(_variant) == "spare" && variable_global_exists("pp_ledger") && pp_ledger_flag(global.pp_ledger, "percy_recruited"));
-    var _kill_save = (string(_variant) == "kill" && variable_global_exists("pp_ledger") && pp_ledger_flag(global.pp_ledger, "own_percys_flintlock"));
+    var _kill_save = (string(_variant) == "kill" && variable_global_exists("pp_ledger") && (pp_ledger_flag(global.pp_ledger, "own_percys_flintlock") || pp_ledger_flag(global.pp_ledger, "percy_lost")));
     if (_spare_save || _kill_save) {
         try {
             var _wrote = pp_save_write(_kill_save ? "percy killed" : "percy recruited", true, true);

@@ -75,12 +75,21 @@
     "wanted_kill_64",
     "own_master_bolt",
     "percy_dead",
+    "percy_lost",
+    "own_trident",
+    "equip_trident",
     "fight_ask_yes",
     "percy_healed_mystery",
     "fight_ask_no",
     "army_down_squad",
     "army_down_sniper",
     "army_down_car",
-    "army_down_tank"
+    "army_down_tank",
+    "postcredits",
+    "own_master_bolt_remade",
+    "equip_master_bolt_remade",
+    "police_armoured_van_done",
+    "master_bolt_mission_done",
+    "wanted_fine_paid"
   ]
 }

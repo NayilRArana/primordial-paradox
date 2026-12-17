@@ -1,0 +1,217 @@
+{
+ "enemy_id": "deck_rat",
+ "name": "Woolhouse Rat",
+ "personality": {
+  "traits": [
+   "food",
+   "biscuits",
+   "fears the ship's cat"
+  ],
+  "humor": "Fast, greedy, unbothered; talks about food and escape routes.",
+  "speech_style": "Fast, greedy, unbothered; talks about food and escape routes."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You try some small talk.",
+   "enemy_reply": [
+    "It sniffs for biscuits.",
+    "It sighs and squeaks."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. food. How is it?\"",
+   "enemy_reply": [
+    "Biscuit? Say more.",
+    "That hatch. Which one."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after escape routes*",
+   "enemy_reply": [
+    "Fast talk. Empty hands.",
+    "I am listening. Mostly."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes escape routes, dryly*",
+   "enemy_reply": [
+    "Biscuit? Say more.",
+    "That hatch. Which one."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after escape routes*",
+   "enemy_reply": [
+    "Fast talk. Empty hands.",
+    "I am listening. Mostly."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Do not say cat.",
+    "Poison. I knew it."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_food": [
+    "food",
+    "biscuit",
+    "cheese",
+    "eat",
+    "ration",
+    "I brought biscuits"
+   ],
+   "ask_escape_routes": [
+    "hatch",
+    "hole",
+    "gap",
+    "vent",
+    "way out",
+    "That hatch looks loose"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Biscuit? Say more.",
+    "That hatch. Which one.",
+    "I could eat. I could."
+   ],
+   "joke": [
+    "I am listening. Mostly.",
+    "You smell like no lunch.",
+    "Fast talk. Empty hands."
+   ],
+   "offer_food": [
+    "I could eat. I could.",
+    "Biscuit? Say more.",
+    "That hatch. Which one."
+   ],
+   "apologise": [
+    "I am listening. Mostly.",
+    "You smell like no lunch.",
+    "Fast talk. Empty hands."
+   ],
+   "sing": [
+    "You smell like no lunch.",
+    "Fast talk. Empty hands.",
+    "I am listening. Mostly."
+   ],
+   "ask_food": [
+    "Biscuit? Say more.",
+    "That hatch. Which one.",
+    "I could eat. I could."
+   ],
+   "ask_escape_routes": [
+    "That hatch. Which one.",
+    "I could eat. I could.",
+    "Biscuit? Say more."
+   ],
+   "threaten": [
+    "Do not say cat.",
+    "Poison. I knew it.",
+    "Snap. I heard that snap."
+   ],
+   "flirt": [
+    "That hatch. Which one.",
+    "I could eat. I could.",
+    "Biscuit? Say more."
+   ]
+  },
+  "fallback": [
+   "Fast talk. Empty hands.",
+   "I am listening. Mostly.",
+   "You smell like no lunch."
+  ]
+ }
+}

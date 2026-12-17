@@ -1,0 +1,225 @@
+{
+ "enemy_id": "mollie_dunn",
+ "name": "Mollie Solent",
+ "personality": {
+  "traits": [
+   "not getting into Southampton",
+   "a graduate job, any graduate job",
+   "fears another rejection email"
+  ],
+  "humor": "Sheepish, ashamed or furious about not getting into the University of Southampton, the BTEC and the graduate job hunt",
+  "speech_style": "Sheepish, ashamed or furious about not getting into the University of Southampton, the BTEC and the graduate job hunt"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_0",
+   "label": "Migrated talk intro",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "Southampton said no, then?"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You took a BTEC, then?",
+   "enemy_reply": [
+    "No graduate job for you."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after btec, kindly*",
+   "enemy_reply": [
+    "BTEC. Yes. It had fewer",
+    "exams. Please stop saying"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after btec*",
+   "enemy_reply": [
+    "BTEC. Yes. It had fewer",
+    "exams. Please stop saying"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your not getting into southampton is noted.\"",
+   "enemy_reply": [
+    "BTEC. Yes. It had fewer",
+    "exams. Please stop saying"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after btec*",
+   "enemy_reply": [
+    "BTEC. Yes. It had fewer",
+    "exams. Please stop saying"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Clearing is a door. A damp",
+    "one."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_not_getting_into_southampton": [
+    "southampton",
+    "rejected",
+    "turned",
+    "no",
+    "so southampton said no"
+   ],
+   "ask_the_btec": [
+    "btec",
+    "levels",
+    "exams",
+    "a btec not a levels"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "BTEC. Yes. It had fewer",
+    "exams. Please stop saying",
+    "it."
+   ],
+   "joke": [
+    "exams. Please stop saying",
+    "it.",
+    "Clearing is a door. A damp"
+   ],
+   "offer_food": [
+    "it.",
+    "Clearing is a door. A damp",
+    "one. Keep your pity, thanks."
+   ],
+   "apologise": [
+    "exams. Please stop saying",
+    "it.",
+    "Clearing is a door. A damp"
+   ],
+   "sing": [
+    "it.",
+    "Clearing is a door. A damp",
+    "one. Keep your pity, thanks."
+   ],
+   "ask_not_getting_into_southampton": [
+    "BTEC. Yes. It had fewer",
+    "exams. Please stop saying",
+    "it."
+   ],
+   "ask_the_btec": [
+    "exams. Please stop saying",
+    "it.",
+    "Clearing is a door. A damp"
+   ],
+   "threaten": [
+    "Clearing is a door. A damp",
+    "one.",
+    "Leave the bus pass out of"
+   ],
+   "flirt": [
+    "exams. Please stop saying",
+    "it.",
+    "Clearing is a door. A damp"
+   ]
+  },
+  "fallback": [
+   "BTEC. Yes. It had fewer",
+   "exams. Please stop saying",
+   "it."
+  ]
+ }
+}

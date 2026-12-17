@@ -112,6 +112,7 @@ function pp_data_load() {
         status_effects: pp_data_json("status_effects.json"),
         flags: pp_data_json("flags.json"),
         shop: pp_data_json("shop.json"),
+        postcredits: pp_data_json("postcredits.json"),
         audio: pp_data_json("audio.json"),
         slice: pp_data_json("slice.json"),
         // data\ui_layouts.json is the design file the battle screen's slots come from (card t_4275136f). It has

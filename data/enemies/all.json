@@ -34,7 +34,7 @@
         }
       ],
       "telegraph_line": "HE RAISES THE MOP",
-      "spare_hint": "{n} MORE TALKS TO RELIEVE HIM",
+      "spare_hint": "{n} MORE ACTS TO RELIEVE HIM",
       "spare_ready_hint": "HE LOWERS THE MOP. SPARE.",
       "spare_refusal": "he holds the watch",
       "attack_names": [
@@ -219,16 +219,19 @@
           "chance_percent": 30
         }
       ],
-      "spare_hint": "HEAR HIM OUT: {n} MORE TALKS.",
+      "spare_hint": "HEAR HIM OUT: {n} MORE ACTS.",
       "spare_ready_hint": "HE HAS HAD HIS SAY. SPARE.",
       "spare_refusal": "he is still writing",
       "phases": [
         {
-          "hp_at_or_below": 60,
+          "hp_at_or_below": 50,
+          "mercy_at_or_above": 50,
           "pattern_id": "morgan_cutlass_lanes",
           "talk_set": "talk_morgan_phase2",
           "talk_phase": "morgan_phase2",
           "line_id": "morgan_phase2_line",
+          "quip": "* \"Forms done. Blades out.\"",
+          "transition_steps": 28,
           "sprite": "morgan_pirate_big"
         }
       ]
@@ -344,7 +347,7 @@
         }
       ],
       "telegraph_line": "GLOBS LOBBED SLOWLY",
-      "spare_hint": "{n} MORE TALKS FOR COMPANY",
+      "spare_hint": "{n} MORE ACTS FOR COMPANY",
       "spare_ready_hint": "IT WILL ACCEPT MERCY",
       "spare_refusal": "still wants warm pals",
       "attack_names": [
@@ -499,7 +502,7 @@
         }
       ],
       "telegraph_line": "TOTE SWINGS WITH PRIDE",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more posh bun",
       "inflicts_on_hit": "smug",
@@ -538,7 +541,7 @@
         }
       ],
       "telegraph_line": "MEAL DEAL FLYING AT YOU",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "keeps last chicken roll",
       "attack_names": [
@@ -576,7 +579,7 @@
         }
       ],
       "telegraph_line": "FRYER LID FLIES UP",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants extra gravy",
       "inflicts_on_hit": "saucy",
@@ -616,7 +619,7 @@
         }
       ],
       "telegraph_line": "CRATE ROLLS FORWARD",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants extra quiz hint",
       "inflicts_on_hit": "tipsy",
@@ -655,7 +658,7 @@
         }
       ],
       "telegraph_line": "LEVEL SWINGS SIDEWAYS",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants more grout lines",
       "bullet_sprite": "spr_pp_bul_level",
@@ -694,7 +697,7 @@
         }
       ],
       "telegraph_line": "LADDER RUNG RATTLES HARD",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "stays up one more minute",
       "attack_names": [
@@ -732,7 +735,7 @@
         }
       ],
       "telegraph_line": "SCARF SNAPS LIKE FLAG",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants last warm pie",
       "bullet_sprite": "spr_pp_bul_scarf",
@@ -771,7 +774,7 @@
         }
       ],
       "telegraph_line": "GULLS DIVE FOR CHIPS",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more bun",
       "attack_names": [
@@ -809,7 +812,7 @@
         }
       ],
       "telegraph_line": "GULLS SWARM YOUR CHIPS",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants tea first please",
       "inflicts_on_hit": "seasick",
@@ -849,7 +852,7 @@
         }
       ],
       "telegraph_line": "QUEUE JUMPS IN FURY",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more warm bun",
       "inflicts_on_hit": "full",
@@ -889,7 +892,7 @@
         }
       ],
       "telegraph_line": "TABLET SLAMS DOWN HARD",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "stays stoic by bollard",
       "attack_names": [
@@ -927,7 +930,7 @@
         }
       ],
       "telegraph_line": "WINGS WHACK THE TRAY",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more fry chip",
       "attack_names": [
@@ -965,7 +968,7 @@
         }
       ],
       "telegraph_line": "CHIPS BOWL SLAM DOWN",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "keeps last chip hidden",
       "inflicts_on_hit": "tipsy",
@@ -1004,7 +1007,7 @@
         }
       ],
       "telegraph_line": "CONFETTI CANNON FIRES",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more photo",
       "inflicts_on_hit": "high",
@@ -1044,7 +1047,7 @@
         }
       ],
       "telegraph_line": "THERMOS SWINGS WILDLY",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants the 7.45 first",
       "inflicts_on_hit": "seasick",
@@ -1084,7 +1087,7 @@
         }
       ],
       "telegraph_line": "SPONGE RAISED TO STRIKE",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more bun",
       "bullet_sprite": "spr_pp_bul_sponge",
@@ -1123,7 +1126,7 @@
         }
       ],
       "telegraph_line": "BUCKET SWINGS SIDEWAYS",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants to hide his coins",
       "bullet_sprite": "spr_pp_bul_mud",
@@ -1162,7 +1165,7 @@
         }
       ],
       "telegraph_line": "CAPE SWEEPS THE PIER",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more bun",
       "inflicts_on_hit": "charm",
@@ -1201,7 +1204,7 @@
         }
       ],
       "telegraph_line": "TREAT BAG SWINGS WIDE",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "hugs treat bag tight",
       "bullet_sprite": "spr_pp_bul_ball",
@@ -1240,7 +1243,7 @@
         }
       ],
       "telegraph_line": "GULLS RISE FOR CHIPS",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "saves last chip for gull",
       "attack_names": [
@@ -1278,7 +1281,7 @@
         }
       ],
       "telegraph_line": "BOTTLE FLYING AT YOU",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants a fresh cheese bun",
       "bullet_sprite": "spr_pp_bul_bottle",
@@ -1317,7 +1320,7 @@
         }
       ],
       "telegraph_line": "HOOK SWINGS PAST NOSE",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "wants one more bun",
       "bullet_sprite": "spr_pp_bul_hook",
@@ -1356,7 +1359,7 @@
         }
       ],
       "telegraph_line": "WHISTLE PEERS FROM",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "says he must file it",
       "immune_to": [
@@ -1397,7 +1400,7 @@
         }
       ],
       "telegraph_line": "TRUNCHEON RAISES SLOWLY",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants to note it first",
       "immune_to": [
@@ -1438,7 +1441,7 @@
         }
       ],
       "telegraph_line": "STRAP COMES LOOSE",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants one more walk",
       "immune_to": [
@@ -1480,7 +1483,7 @@
         }
       ],
       "telegraph_line": "LASER SWEEPS THE GULL",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants one more bun",
       "mercy_bands": [
@@ -1539,7 +1542,7 @@
         }
       ],
       "telegraph_line": "SHIELDS MAKE A WALL",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants three feet",
       "mercy_bands": [
@@ -1597,7 +1600,7 @@
         }
       ],
       "telegraph_line": "MAC COAT SWINGS WIDE",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "he wants one more sip",
       "phases": [
@@ -1700,7 +1703,7 @@
         "* Mollie: Fair. Heard worse."
       ],
       "low_hp_line": "* Mollie: I am not Highfield",
-      "spare_hint": "{n} MORE TALKS TO WIN THEM",
+      "spare_hint": "{n} MORE ACTS TO WIN THEM",
       "spare_ready_hint": "THEY WILL ACCEPT MERCY",
       "spare_refusal": "keeps her umbrella up",
       "bullet_sprite": "spr_pp_bul_umbrella",
@@ -1739,7 +1742,7 @@
         }
       ],
       "telegraph_line": "BOOTS HIT THE GROUND TOGETHER",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants the cordon",
       "mercy_bands": [
@@ -1798,7 +1801,7 @@
         }
       ],
       "telegraph_line": "A RED DOT FINDS YOUR CHEST",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants a clear shot",
       "mercy_bands": [
@@ -1857,7 +1860,7 @@
         }
       ],
       "telegraph_line": "AN ENGINE REVS BEHIND THE GATE",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants a wider road",
       "mercy_bands": [
@@ -1916,7 +1919,7 @@
         }
       ],
       "telegraph_line": "THE TURRET GRINDS AROUND",
-      "spare_hint": "{n} MORE TALKS TO STAND HIM DOWN",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
       "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
       "spare_refusal": "wants more road",
       "mercy_bands": [
@@ -1942,6 +1945,65 @@
       "attack_names": [
         "MAIN GUN",
         "TRACK BARRAGE"
+      ]
+    },
+    {
+      "id": "police_armoured_van",
+      "name": "Armoured Van",
+      "max_hp": 84,
+      "attack": {
+        "min": 5,
+        "max": 6
+      },
+      "sprite": "spr_pp_sailor",
+      "element": "earth",
+      "route_kind": "regular",
+      "patterns": [
+        "army_car_ram",
+        "army_car_gun"
+      ],
+      "talk_dialogue": "talk_police_army_car",
+      "trust_to_spare": 3,
+      "spare_hp_percent": 25,
+      "rewards": [
+        {
+          "kind": "health",
+          "count": 3
+        }
+      ],
+      "drops": [
+        {
+          "id": "full_english",
+          "chance_percent": 35
+        }
+      ],
+      "telegraph_line": "VAN ENGINE REVS LOUD",
+      "spare_hint": "{n} MORE ACTS TO STAND HIM DOWN",
+      "spare_ready_hint": "HE LOWERS HIS GUARD. SPARE.",
+      "spare_refusal": "wants a wider road",
+      "mercy_bands": [
+        {
+          "min": 0,
+          "speed_mult": 1.0,
+          "fx_power": 1
+        },
+        {
+          "min": 34,
+          "speed_mult": 1.1,
+          "fx_power": 2
+        },
+        {
+          "min": 67,
+          "speed_mult": 1.2,
+          "fx_power": 3
+        }
+      ],
+      "immune_to": [
+        "terrified"
+      ],
+      "attack_names": [
+        "VAN RAM",
+        "WATER CANNON"
       ]
     }
   ]

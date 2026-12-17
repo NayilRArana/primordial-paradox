@@ -1,0 +1,6 @@
+{
+  "zander": { "traits": ["young", "storm touched"], "voice": "plain and earnest", "signature_acts": ["greet", "joke"] },
+  "percy": { "traits": ["formal", "kind under the coat"], "voice": "polite, exact", "signature_acts": ["apologise", "offer_food"] },
+  "hadrian": { "traits": ["dry", "precise"], "voice": "short, engineered sentences", "signature_acts": ["compliment", "ask_help"] },
+  "konrad": { "traits": ["curious", "theatrical"], "voice": "warm showman", "signature_acts": ["joke", "music"] }
+}

@@ -77,6 +77,7 @@ function pp_party_heal_all(_ledger) {
     var _rows = global.pp_data.party.characters;
     for (var i = 0; i < array_length(_rows); i++) {
         var _id = variable_struct_exists(_rows[i], "member") ? string(_rows[i].member) : string(_rows[i].id);
+        if (_id == "percy" && (pp_ledger_flag(_ledger, "percy_lost") || pp_ledger_flag(_ledger, "percy_dead") || pp_ledger_flag(_ledger, "percy_killed"))) continue;
         var _st = pp_party_state_ensure(_ledger, _id);
         _st.hp = _rows[i].max_hp;
         _st.will = _rows[i].will_max;
@@ -305,6 +306,15 @@ function pp_battle_new(_encounter, _enemy, _party, _ledger) {
         // print. Declared by pp_talk_live_state_init in pp_battle_new below rather than written here, so the module
         // that owns the names owns the list.
         phase_line: "",
+        // Phase transition (2026-12-17): a crossing row that names a sprite and transition_steps holds the swap
+        // in phase_pending_sprite and counts phase_flash_steps down as the visible flash; phase_quip is a row's
+        // one line quip, played on the board pp_battle_after_message already opens for phase_line, and
+        // phase_quip_pending marks that the pending sprite waits for that board to close before it lands. The
+        // enemy_phase counter above is what makes every crossing land exactly once.
+        phase_quip: "",
+        phase_pending_sprite: "",
+        phase_quip_pending: false,
+        phase_flash_steps: 0,
         arena: undefined,
         attack_value: 0,
         popup_value: 0,
@@ -406,10 +416,20 @@ function pp_battle_enemy_phases(_enemy) {
 }
 
 /// Spec 18 section 1: a row is entered when hp * 100 <= hp_at_or_below * max_hp, in integers only, so the crossing
-/// lands on the same hp on every machine and halving max_hp in data moves every band with it. This is the only
+/// lands on the same hp on every machine and halving max_hp in data moves every band with it. A row may also carry
+/// mercy_at_or_above (2026-12-17): entered when the mercy meter, always out of 100, reaches it. Either condition
+/// entered first fires the row, once, through the counter in pp_battle_enemy_phase_sync. This is the only
 /// threshold comparison in the director.
 function pp_battle_enemy_phase_reached(_battle, _row) {
-    return (_battle.enemy_hp * 100 <= _row.hp_at_or_below * _battle.enemy.max_hp);
+    var _hp_hit = false;
+    if (variable_struct_exists(_row, "hp_at_or_below")) {
+        _hp_hit = (_battle.enemy_hp * 100 <= _row.hp_at_or_below * _battle.enemy.max_hp);
+    }
+    var _mercy_hit = false;
+    if (variable_struct_exists(_row, "mercy_at_or_above") && variable_struct_exists(_battle, "talk_mercy")) {
+        _mercy_hit = (_battle.talk_mercy >= _row.mercy_at_or_above);
+    }
+    return (_hp_hit || _mercy_hit);
 }
 
 /// Apply every crossing the current hp has reached, in data order, once each. The pool only grows, the attack only
@@ -417,18 +437,33 @@ function pp_battle_enemy_phase_reached(_battle, _row) {
 /// pp_battle_after_message to play once before the enemy's turn. Called from pp_battle_hurt_enemy, which is the only
 /// place enemy hp moves.
 function pp_battle_enemy_phase_sync(_battle) {
+    if (_battle.enemy_hp <= 0) return _battle;
     var _rows = pp_battle_enemy_phases(_battle.enemy);
     while (_battle.enemy_phase < array_length(_rows)) {
         var _row = _rows[_battle.enemy_phase];
         if (!pp_battle_enemy_phase_reached(_battle, _row)) break;
         _battle.enemy_phase += 1;
-        array_push(_battle.pattern_pool, _row.pattern_id);
+        if (variable_struct_exists(_row, "pattern_id")) array_push(_battle.pattern_pool, _row.pattern_id);
         if (variable_struct_exists(_row, "attack")) _battle.attack_range = _row.attack;
         if (variable_struct_exists(_row, "talk_set")) _battle.talk_set = pp_morality_dialogue_id(_row.talk_set);
-        if (variable_struct_exists(_row, "line_id")) _battle.phase_line = pp_morality_dialogue_id(_row.line_id);
+        // A row's one line quip replaces its line_id board (2026-12-17): pp_battle_after_message opens it the
+        // same way, once, before the enemy's turn.
+        if (variable_struct_exists(_row, "quip")) _battle.phase_quip = string(_row.quip);
+        else if (variable_struct_exists(_row, "line_id")) _battle.phase_line = pp_morality_dialogue_id(_row.line_id);
         // R3 wire: a phase row may name the big sheet from this crossing on. Swap the enemy battle_sprite
         // to the phase sprite when present, battle local, so the transform figure replaces the old one.
-        if (variable_struct_exists(_row, "sprite")) _battle.enemy_battle_sprite = string(_row.sprite);
+        // A row with transition_steps holds that swap behind its flash and its quip board instead: pending
+        // here, landed in pp_battle_after_message when the board closes, so neither the flash nor the line
+        // ever shows the new figure early and the counter above keeps the whole crossing to once.
+        if (variable_struct_exists(_row, "sprite")) {
+            if (variable_struct_exists(_row, "transition_steps") && _row.transition_steps > 0) {
+                _battle.phase_pending_sprite = string(_row.sprite);
+                _battle.phase_flash_steps = _row.transition_steps;
+                _battle.phase_quip_pending = true;
+            } else {
+                _battle.enemy_battle_sprite = string(_row.sprite);
+            }
+        }
     }
     return _battle;
 }
@@ -1238,6 +1273,7 @@ function pp_battle_step(_battle) {
         return _battle;
     }
     if (_battle.crit_flash > 0) _battle.crit_flash -= 1;
+    if (_battle.phase_flash_steps > 0) _battle.phase_flash_steps -= 1;
     if (_battle.crit_fx > 0) _battle.crit_fx -= 1;
     _battle.phase_steps += 1;
     if (_battle.power_anim == "kirin" && _battle.phase == PPBattlePhase.message && _battle.phase_steps == PP_KIRIN_STRIKE) {
@@ -1897,11 +1933,28 @@ function pp_battle_after_message(_battle) {
     if (_after == "enemy_turn") {
         // Spec 18 section 1: a crossing says its line once, before the enemy's turn. The id is taken and cleared
         // before the board opens, so a skipped or fast read of the board cannot play it twice.
+        // A row's quip is one line on the same terms: taken and cleared first, then its board. The pending
+        // sprite lands only when no quip or line board is left to open, which is the close of the crossing's
+        // own board: flash, quip, then the new figure, in that order, once.
+        if (_battle.phase_quip != "") {
+            var _quip_line = _battle.phase_quip;
+            _battle.phase_quip = "";
+            _battle.phase_line = "";
+            pp_battle_say(_battle, [_quip_line], "enemy_turn");
+            return;
+        }
         if (_battle.phase_line != "") {
             var _line_id = _battle.phase_line;
             _battle.phase_line = "";
             pp_battle_say(_battle, pp_battle_dialogue_lines(_line_id), "enemy_turn");
             return;
+        }
+        if (_battle.phase_quip_pending) {
+            _battle.phase_quip_pending = false;
+            if (_battle.phase_pending_sprite != "") {
+                _battle.enemy_battle_sprite = _battle.phase_pending_sprite;
+                _battle.phase_pending_sprite = "";
+            }
         }
         // The party acts in order: the next member chooses before the enemy answers (message to menu is a transition
         // the phase machine already has, so the model needs no new state).
@@ -2360,6 +2413,7 @@ function pp_battle_enter_result(_battle) {
     }
     // R3 (R02): the trident pass is announced on the closing board, with no member named.
     if (!_battle.defeated && variable_struct_exists(_battle, "percy_dead") && _battle.percy_dead) {
+        array_push(_lines, "* HE DOES NOT GET UP.");
         array_push(_lines, "* THE TRIDENT PASSES ON.");
     }
     if (!_battle.defeated && variable_struct_exists(_battle, "rise_id") && _battle.rise_id != "") {
@@ -2578,6 +2632,14 @@ function pp_battle_record(_battle) {
             // spare never sets this flag.
             if (string(_battle.enemy.id) == "percy") {
                 pp_ledger_set_flag(_battle.ledger, "percy_dead", true);
+                pp_ledger_set_flag(_battle.ledger, "percy_lost", true);
+                pp_ledger_set_flag(_battle.ledger, "own_trident", true);
+                pp_ledger_set_flag(_battle.ledger, "own_percys_flintlock", true);
+                pp_ledger_set_flag(_battle.ledger, "percy_recruited", false);
+                if (is_struct(_battle.ledger) && variable_struct_exists(_battle.ledger, "members")
+                    && is_struct(_battle.ledger.members) && variable_struct_exists(_battle.ledger.members, "percy")) {
+                    variable_struct_remove(_battle.ledger.members, "percy");
+                }
                 _battle.percy_dead = true;
             }
         }
@@ -3189,6 +3251,10 @@ function pp_party_member_joined(_id) {
     for (var i = 0; i < array_length(_party.roster); i++) {
         var _row = _party.roster[i];
         if (string(_row.member) != string(_id)) continue;
+        if (variable_struct_exists(_row, "lost_flag") && variable_global_exists("pp_ledger") && is_struct(global.pp_ledger)
+            && pp_ledger_flag(global.pp_ledger, string(_row.lost_flag))) return false;
+        if (string(_row.member) == "percy" && variable_global_exists("pp_ledger") && is_struct(global.pp_ledger)
+            && (pp_ledger_flag(global.pp_ledger, "percy_dead") || pp_ledger_flag(global.pp_ledger, "percy_killed"))) return false;
         if (!variable_struct_exists(_row, "recruit_flag")) return true;
         if (!variable_global_exists("pp_ledger") || !is_struct(global.pp_ledger)) return false;
         return pp_ledger_flag(global.pp_ledger, string(_row.recruit_flag));
@@ -3395,7 +3461,7 @@ function pp_battle_hud_state(_battle) {
     var _hp_max = max(1, floor(_battle.actor.max_hp));
     var _will = max(0, floor(_battle.actor.will));
     var _will_max = max(1, floor(_battle.actor.will_max));
-    var _mercy_max = max(1, floor(_d.will_max));
+    var _mercy_max = max(1, pp_act_mercy_max());
     var _mercy = 0;
     if (variable_struct_exists(_battle, "talk_mercy") && !is_undefined(_battle.talk_mercy)) _mercy = floor(_battle.talk_mercy);
     _mercy = clamp(_mercy, 0, _mercy_max);
@@ -3586,8 +3652,11 @@ function pp_battle_draw(_battle) {
         draw_set_colour(pp_role_colour("text"));
         // MERCY v2: the fill eases toward the real value (live_mercy_shown) so a gain is seen moving, and the number sits
         // at the right end of the label row (the share is still floor(_will_w * _legacy_hud.mercy_frac) once eased).
-        var _spare_mercy = 100;
-        if (is_struct(_battle.enemy) && variable_struct_exists(_battle.enemy, "trust_to_spare")) _spare_mercy = max(20, _battle.enemy.trust_to_spare * 20);
+        // MERCY is always out of 100 (2026-12-17): the fill is the meter's own share of 100, eased so a gain is
+        // seen moving, and the number beside the label is the meter itself. The old trust_to_spare x 20 top (60
+        // at three talks) is gone from both plates; the spare gate itself still reads trust and hp in
+        // pp_battle_spare_allowed, exactly as spec 07 wrote it.
+        var _spare_mercy = pp_act_mercy_max();
         var _mercy_raw = floor(clamp(_legacy_hud.mercy_frac, 0, 1) * 100);
         var _mercy_target = clamp(_mercy_raw / _spare_mercy, 0, 1) * 100;
         if (!variable_struct_exists(_battle, "live_mercy_shown") || _battle.live_mercy_shown < 0) _battle.live_mercy_shown = _mercy_target;
@@ -3747,6 +3816,16 @@ function pp_battle_draw(_battle) {
         draw_set_alpha(1);
     }
     pp_battle_draw_crit_fx(_battle, _enemy_slot);
+
+    // Phase transition flash (2026-12-17): while a crossing's flash counts down, the enemy's slot flickers in
+    // the text role. The new figure lands only when the crossing's quip board closes
+    // (pp_battle_after_message), so the flash always plays over the old figure.
+    if (_battle.phase_flash_steps > 0 && !is_undefined(_enemy_slot) && (_battle.phase_flash_steps div 2) mod 2 == 1) {
+        draw_set_alpha(0.6);
+        draw_set_colour(pp_role_colour("text"));
+        draw_rectangle(_enemy_slot.x, _enemy_slot.y, _enemy_slot.x + _enemy_slot.w - 1, _enemy_slot.y + _enemy_slot.h - 1, false);
+        draw_set_alpha(1);
+    }
 
     // Hit flash: two flickers of the text role over the whole frame, no new colour.
     if (_battle.hurt_flash > 0 && (_battle.hurt_flash div 2) mod 2 == 1) {
@@ -4741,6 +4820,9 @@ function pp_battle_draw_status_badge(_inst, _x, _y) {
     pp_font_draw(pp_text_fit((_inst.turns_left > 99) ? "99+" : string(_inst.turns_left), 3), _x + 11, _y + 1, 1);
 }
 
+/// The longest status label a badge draws (data short, a whole word).
+#macro PP_STATUS_SHORT_MAX 7
+
 /// A side's active effects as badges (glyph, real turns left, the badge's own short label), wrapping to a
 /// second row inside the caller's window when the frame's right edge is reached. R9 batt2: every badge
 /// carries its own label (AFRAID for frightened, FROZEN for terrified), where the old row printed only
@@ -4760,7 +4842,9 @@ function pp_battle_draw_status_row(_battle, _target, _x, _y) {
         var _lab = string_upper(string(_list[i].name));
         var _ldef = pp_battle_status_def(_list[i].id);
         if (!is_undefined(_ldef) && variable_struct_exists(_ldef, "short")) _lab = string(_ldef.short);
-        _lab = pp_text_fit(_lab, min(6, pp_font_cols(PP_FRAME_W - 16 - _x)));
+        // BADGE FIX 2026-12-15 (trailer review: "SEASIK" read as a cut word): the data shorts are whole words of at most
+        // PP_STATUS_SHORT_MAX letters, and the fit counts the turns number in front of the label, so it never cuts one.
+        _lab = pp_text_fit(_lab, min(PP_STATUS_SHORT_MAX, pp_font_cols(PP_FRAME_W - 16 - (_x + 11 + _turns_w + 2))));
         var _need = 11 + _turns_w + 2 + pp_font_width(_lab);
         if (_cx > _x && _cx + _need > PP_FRAME_W - 16) {
             _cx = _x;
@@ -4912,15 +4996,14 @@ function pp_battle_draw_plate_b(_battle, _lb) {
     pp_font_draw("HP " + string(_hud.enemy_hp) + "/" + string(_hud.enemy_max), _p.label_x, _p.hp_y, 1);
     pp_battle_bar_b(_p.bar_x, _p.hp_y + 1, _p.bar_w, _p.bar_h, _hud.enemy_frac,
                     _hud.enemy_low ? "low" : "hp", _hud.enemy_low ? "low_hi" : "hp_hi");
-    // MERCY v2: the fill is the share of the way to the spare gate (trust_to_spare x 20), eased so a gain is seen moving,
-    // and the label carries the number. Both are display only; the meter itself is untouched.
-    var _spare_m = 100;
-    if (is_struct(_battle.enemy) && variable_struct_exists(_battle.enemy, "trust_to_spare")) _spare_m = max(20, _battle.enemy.trust_to_spare * 20);
+    // MERCY is always out of 100 (2026-12-17): the fill is the meter's own share of 100, eased so a gain is seen
+    // moving, and the label carries the meter's own number. Both are display only; the meter itself is untouched.
+    var _spare_m = pp_act_mercy_max();
     var _raw_m = floor(clamp(_hud.mercy_frac, 0, 1) * 100);
     var _tgt_m = clamp(_raw_m / _spare_m, 0, 1);
     if (!variable_struct_exists(_battle, "live_mercy_shown") || _battle.live_mercy_shown < 0) _battle.live_mercy_shown = _tgt_m * 100;
     _battle.live_mercy_shown += clamp(_tgt_m * 100 - _battle.live_mercy_shown, -0.8, 0.8);
-    var _lab_m = string(_hud.mercy_label) + " " + string(min(99, floor(_battle.live_mercy_shown * _spare_m / 100)));
+    var _lab_m = string(_hud.mercy_label) + " " + string(min(100, floor(_battle.live_mercy_shown * _spare_m / 100)));
     pp_font_draw(pp_text_fit(_lab_m, 8), _p.label_x, _p.mercy_y, 1);
     pp_battle_bar_b(_p.bar_x, _p.mercy_y + 1, _p.bar_w, _p.bar_h, _battle.live_mercy_shown / 100, "mercy", "mercy_hi");
     // R9 batt2: the enemy's active effects, inside the plate's own bottom rows (the plate is 7 tiles

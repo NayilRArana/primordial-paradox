@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_hen_do",
+ "name": "Hen Do",
+ "personality": {
+  "traits": [
+   "glitter sash songs",
+   "A joyful loud celebration",
+   "fears Rain ruining glitter sashes"
+  ],
+  "humor": "One very loud glittery sash wearing kind host",
+  "speech_style": "One very loud glittery sash wearing kind host"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask for photos",
+   "enemy_reply": [
+    "Bride dies inside",
+    "Still she poses"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love glitter on my sash!",
+    "I love our loud songs!"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I wear one L plate!",
+    "I share my chips gladly!"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love glitter on my sash!",
+    "I love our loud songs!"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. glitter sash songs. Take it.\"",
+   "enemy_reply": [
+    "I wear one L plate!",
+    "I share my chips gladly!"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I hate our quiet moments!",
+    "I blush when she cries!"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_glitter_sash_songs": [
+    "glitter",
+    "sashes",
+    "songs",
+    "cake",
+    "hello friend please glitter and sashes"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please songs and cake"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love glitter on my sash!",
+    "I love our loud songs!",
+    "I love cake and toasts!"
+   ],
+   "joke": [
+    "I share my chips gladly!",
+    "I smile at big crowds!",
+    "I wear one L plate!"
+   ],
+   "offer_food": [
+    "I love cake and toasts!",
+    "I love glitter on my sash!",
+    "I love our loud songs!"
+   ],
+   "apologise": [
+    "I share my chips gladly!",
+    "I smile at big crowds!",
+    "I wear one L plate!"
+   ],
+   "sing": [
+    "I smile at big crowds!",
+    "I wear one L plate!",
+    "I share my chips gladly!"
+   ],
+   "ask_glitter_sash_songs": [
+    "I love glitter on my sash!",
+    "I love our loud songs!",
+    "I love cake and toasts!"
+   ],
+   "ask_a_good_cuppa": [
+    "I love our loud songs!",
+    "I love cake and toasts!",
+    "I love glitter on my sash!"
+   ],
+   "threaten": [
+    "I hate our quiet moments!",
+    "I blush when she cries!",
+    "I fear wet glitter sashes!"
+   ],
+   "flirt": [
+    "I love our loud songs!",
+    "I love cake and toasts!",
+    "I love glitter on my sash!"
+   ]
+  },
+  "fallback": [
+   "I wear one L plate!",
+   "I share my chips gladly!",
+   "I smile at big crowds!"
+  ]
+ }
+}

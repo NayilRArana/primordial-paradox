@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_cyclist",
+ "name": "Itchen Biker",
+ "personality": {
+  "traits": [
+   "morning bridge rides",
+   "Tailwind and cake stops",
+   "fears Headwinds and flat tyres"
+  ],
+  "humor": "Polite quick bell ringing bridge loving cake cyclist",
+  "speech_style": "Polite quick bell ringing bridge loving cake cyclist"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about the bell.",
+   "enemy_reply": [
+    "They ring it twice.",
+    "Maps beep a tiny route."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love my bell. Ding ding!",
+    "I log every ride. Every one."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I ride the bridge at dawn.",
+    "I check weather then ride."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your morning bridge rides is noted.\"",
+   "enemy_reply": [
+    "I love my bell. Ding ding!",
+    "I log every ride. Every one."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I ride the bridge at dawn.",
+    "I check weather then ride."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I hate headwinds. So rude.",
+    "I hate flats before work."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_morning_bridge_rides": [
+    "bell",
+    "lycra",
+    "cake",
+    "tailwind",
+    "hello friend please bell and lycra"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please cake and tailwind"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love my bell. Ding ding!",
+    "I log every ride. Every one.",
+    "I love cake after long"
+   ],
+   "joke": [
+    "I check weather then ride.",
+    "I wave at cyclists daily.",
+    "I ride the bridge at dawn."
+   ],
+   "offer_food": [
+    "I love cake after long",
+    "I love my bell. Ding ding!",
+    "I log every ride. Every one."
+   ],
+   "apologise": [
+    "I check weather then ride.",
+    "I wave at cyclists daily.",
+    "I ride the bridge at dawn."
+   ],
+   "sing": [
+    "I wave at cyclists daily.",
+    "I ride the bridge at dawn.",
+    "I check weather then ride."
+   ],
+   "ask_morning_bridge_rides": [
+    "I love my bell. Ding ding!",
+    "I log every ride. Every one.",
+    "I love cake after long"
+   ],
+   "ask_a_good_cuppa": [
+    "I log every ride. Every one.",
+    "I love cake after long",
+    "I love my bell. Ding ding!"
+   ],
+   "threaten": [
+    "I hate headwinds. So rude.",
+    "I hate flats before work.",
+    "I despise rain on my chain."
+   ],
+   "flirt": [
+    "I log every ride. Every one.",
+    "I love cake after long",
+    "I love my bell. Ding ding!"
+   ]
+  },
+  "fallback": [
+   "I ride the bridge at dawn.",
+   "I check weather then ride.",
+   "I wave at cyclists daily."
+  ]
+ }
+}

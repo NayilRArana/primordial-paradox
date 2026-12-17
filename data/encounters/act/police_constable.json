@@ -1,0 +1,215 @@
+{
+ "enemy_id": "police_constable",
+ "name": "Constable",
+ "personality": {
+  "traits": [
+   "tea and biscuits",
+   "Quiet orderly streets always",
+   "fears Unlogged chaos and shouting"
+  ],
+  "humor": "Deadpan polite procedural voice, dry and understated always",
+  "speech_style": "Deadpan polite procedural voice, dry and understated always"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about the pier.",
+   "enemy_reply": [
+    "He opens the notebook.",
+    "He writes in triplicate."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I have noted your tea.",
+    "Lovely. I noted that."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. tea and biscuits. Answer.\"",
+   "enemy_reply": [
+    "Come with me, please.",
+    "Notebook updated. Walk on."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I have noted your tea.",
+    "Lovely. I noted that."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Come with me, please.",
+    "Notebook updated. Walk on."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I will log that too.",
+    "That hurts. Still noted."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_tea_and_biscuits": [
+    "tea",
+    "quiet",
+    "biscuits",
+    "rain",
+    "hello friend please tea and quiet"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please biscuits and rain"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I have noted your tea.",
+    "Lovely. I noted that.",
+    "That is fine. Noted."
+   ],
+   "joke": [
+    "Notebook updated. Walk on.",
+    "Nothing to add. Move.",
+    "Come with me, please."
+   ],
+   "offer_food": [
+    "That is fine. Noted.",
+    "I have noted your tea.",
+    "Lovely. I noted that."
+   ],
+   "apologise": [
+    "Notebook updated. Walk on.",
+    "Nothing to add. Move.",
+    "Come with me, please."
+   ],
+   "sing": [
+    "Nothing to add. Move.",
+    "Come with me, please.",
+    "Notebook updated. Walk on."
+   ],
+   "ask_tea_and_biscuits": [
+    "I have noted your tea.",
+    "Lovely. I noted that.",
+    "That is fine. Noted."
+   ],
+   "ask_a_good_cuppa": [
+    "Lovely. I noted that.",
+    "That is fine. Noted.",
+    "I have noted your tea."
+   ],
+   "threaten": [
+    "I will log that too.",
+    "That hurts. Still noted.",
+    "Please stop poking that."
+   ],
+   "flirt": [
+    "Lovely. I noted that.",
+    "That is fine. Noted.",
+    "I have noted your tea."
+   ]
+  },
+  "fallback": [
+   "Come with me, please.",
+   "Notebook updated. Walk on.",
+   "Nothing to add. Move."
+  ]
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "enemy_id": "ped_solent_student",
+ "name": "Meal Deal Kid",
+ "personality": {
+  "traits": [
+   "pound shop meals",
+   "Warm chips and Soton banter",
+   "fears Cold chips and losing union"
+  ],
+  "humor": "Cheerful practical teasing about food weather and rivalry",
+  "speech_style": "Cheerful practical teasing about food weather and rivalry"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "Campus five mins away",
+    "Placements, not essays",
+    "We do it, not read it"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about a good cuppa\".",
+   "enemy_reply": [
+    "My meal deal rules this term",
+    "I love my chips by the dock"
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "I check weather then eat",
+    "I queue for pasties at noon"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "My meal deal rules this term",
+    "I love my chips by the dock"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I check weather then eat",
+    "I queue for pasties at noon"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "My meal deal rules this term",
+    "I love my chips by the dock"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. pound shop meals. Take it.\"",
+   "enemy_reply": [
+    "I check weather then eat",
+    "I queue for pasties at noon"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Hey I beat Soton at pong",
+    "I am not small campus vibes"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_pound_shop_meals": [
+    "chips",
+    "mealdeals",
+    "union",
+    "dock",
+    "hello friend please chips and mealdeals"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please union and dock"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "My meal deal rules this term",
+    "I love my chips by the dock",
+    "Our union snacks beat Soton"
+   ],
+   "joke": [
+    "I queue for pasties at noon",
+    "My hobbies cost one pound",
+    "I check weather then eat"
+   ],
+   "offer_food": [
+    "Our union snacks beat Soton",
+    "My meal deal rules this term",
+    "I love my chips by the dock"
+   ],
+   "apologise": [
+    "I queue for pasties at noon",
+    "My hobbies cost one pound",
+    "I check weather then eat"
+   ],
+   "sing": [
+    "My hobbies cost one pound",
+    "I check weather then eat",
+    "I queue for pasties at noon"
+   ],
+   "ask_pound_shop_meals": [
+    "My meal deal rules this term",
+    "I love my chips by the dock",
+    "Our union snacks beat Soton"
+   ],
+   "ask_a_good_cuppa": [
+    "I love my chips by the dock",
+    "Our union snacks beat Soton",
+    "My meal deal rules this term"
+   ],
+   "threaten": [
+    "Hey I beat Soton at pong",
+    "I am not small campus vibes",
+    "My union is still better fun"
+   ],
+   "flirt": [
+    "I love my chips by the dock",
+    "Our union snacks beat Soton",
+    "My meal deal rules this term"
+   ]
+  },
+  "fallback": [
+   "I check weather then eat",
+   "I queue for pasties at noon",
+   "My hobbies cost one pound"
+  ]
+ }
+}

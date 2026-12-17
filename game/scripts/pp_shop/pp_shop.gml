@@ -119,6 +119,8 @@ function pp_shop_sell(_ledger, _item_id, _rate_percent) {
     else if (variable_struct_exists(_row, "price")) _price = max(1, floor(_row.price * _rate_percent / 100));
     else if (variable_struct_exists(_row, "value")) _price = max(1, floor(_row.value * _rate_percent / 100));
     array_delete(_ledger.items, _idx, 1);
+    // G7: lucky pickle money doubles what a sale earns (pp_postcredits_money_mult).
+    _price = floor(_price * pp_postcredits_money_mult());
     pp_ledger_add_gold(_ledger, _price);
     return "ok";
 }
@@ -205,6 +207,24 @@ function pp_shop_step(_world) {
             }
             return true;
         }
+        // G7 2026-12-17: a service row pays instead of giving an item. The wanted fine resets
+        // wanted to 0 at the current star price (data/postcredits.json wanted.fine_gold_by_star).
+        if (_s.mode == 0 && variable_struct_exists(_line, "service") && string(_line.service) == "pay_wanted_fine") {
+            var _stars = pp_police_heat();
+            var _fine = pp_postcredits_pay_fine(_world);
+            if (_fine == "ok") {
+                _s.message = "Fine paid. Wanted cleared.";
+                pp_audio_play("menu_select");
+            } else if (_fine == "poor") {
+                _s.message = "Fine is " + string(pp_postcredits_fine_cost(_stars)) + " gold";
+                pp_audio_play("menu_cancel");
+            } else {
+                _s.message = "No fine to pay";
+                pp_audio_play("menu_cancel");
+            }
+            show_debug_message("PP: shop wanted fine " + _fine + " at " + string(_stars) + " stars");
+            return true;
+        }
         switch (pp_shop_buy(global.pp_ledger, _line)) {
             case "ok":
                 _s.message = "Bought " + _name;
@@ -253,6 +273,10 @@ function pp_shop_draw(_world) {
         var _row = pp_shop_item_row(_inv[i]);
         var _name = is_undefined(_row) ? string(_inv[i].item) : _row.name;
         var _price = string(_inv[i].price);
+        // G7: the fine row shows the current wanted fine, not its placeholder price.
+        if (variable_struct_exists(_inv[i], "service") && string(_inv[i].service) == "pay_wanted_fine") {
+            _price = string(pp_postcredits_fine_cost(pp_police_heat()));
+        }
         var _px = 224 - string_length(_price) * 8;
         if (i == _s.cursor) {
             if (pp_art_has("spr_pp_menu_cursor")) {

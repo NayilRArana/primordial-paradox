@@ -74,6 +74,52 @@
 // Card MUSIC-REAL: the status door's environment name, split like the quiet switch so the macro is not itself a use of the name.
 #macro PP_AUDIO_LOG "PP_" + "AUDIO_LOG"
 
+/// The music bus level (G1 2026-12-17): the music step from pp_app scales the level every music start,
+/// repair and duck uses, so a settings press is heard on the cue already playing. Step 10 is the old level.
+function pp_audio_music_gain() {
+    return PP_AUDIO_GAIN_MUSIC * (pp_settings_music_value() / PP_VOLUME_MAX);
+}
+
+/// The sfx bus level, same rule: the sfx step scales effects, blips, wind and scene beds.
+function pp_audio_sfx_gain() {
+    return PP_AUDIO_GAIN_SFX * (pp_settings_sfx_value() / PP_VOLUME_MAX);
+}
+
+/// Put the current music and sfx steps on every instance already playing, at once (called by
+/// pp_settings_apply). The master step is audio_master_gain's own work and is not repeated here. Before
+/// the audio state exists (the boot settings load runs before global.pp) there is nothing to turn down.
+/// The wind's level is recomputed from the storm number it follows, and a scene bed keeps its requested
+/// level scaled by the sfx step; the title theme keeps its duck.
+function pp_audio_apply_volumes() {
+    if (!variable_global_exists("pp") || !is_struct(global.pp)) return false;
+    if (!variable_struct_exists(global.pp, "audio") || !is_struct(global.pp.audio)) return false;
+    var _a = global.pp.audio;
+    var _music = pp_audio_music_gain();
+    var _sfx = pp_audio_sfx_gain();
+    if (_a.music_inst > -1) audio_sound_gain(_a.music_inst, _music, 0);
+    if (variable_struct_exists(_a, "theme_inst") && _a.theme_inst > -1) {
+        var _theme = _music;
+        if (variable_struct_exists(_a, "duck_db")) _theme *= power(10, -_a.duck_db / 20);
+        audio_sound_gain(_a.theme_inst, _theme, 0);
+    }
+    if (_a.wind_inst > -1 && _a.wind_stop_ms <= 0) {
+        var _wind = pp_audio_wind_target();
+        if (_wind > 0) {
+            _a.wind_gain = PP_AUDIO_GAIN_WIND * (_wind / 100) * (pp_settings_sfx_value() / PP_VOLUME_MAX);
+            audio_sound_gain(_a.wind_inst, _a.wind_gain, 0);
+        }
+    }
+    if (_a.amb_inst > -1 && _a.amb_stop_ms <= 0) {
+        audio_sound_gain(_a.amb_inst, _a.amb_gain * (pp_settings_sfx_value() / PP_VOLUME_MAX), 0);
+    }
+    for (var i = 0; i < array_length(_a.sfx_insts); i++) {
+        if (_a.sfx_insts[i] > -1 && audio_is_playing(_a.sfx_insts[i])) audio_sound_gain(_a.sfx_insts[i], _sfx, 0);
+    }
+    show_debug_message("PP audio: volumes applied live, music step " + string(pp_settings_music_value())
+        + ", sfx step " + string(pp_settings_sfx_value()));
+    return true;
+}
+
 /// Names the game asks for that no table ships under that name, mapped to the shipped effect that stands in (card MUSIC-REAL,
 /// Hermes card t_087d0a5b): the dodge arena's damage hit asked for "hit", which sfx.json never carried, so the player's own
 /// damage was silent. The caller keeps its name; the bus answers with the shipped sound.
@@ -358,7 +404,7 @@ function pp_audio_music(_cue, _fade_steps) {
     // gain 0 and rely on audio_sound_gain(_inst, level, fade) to ramp up, which is the one thing the audible title theme never
     // did (it starts at its level), and the one thing every proof run skipped because every proof ran muted. A ramp that does
     // not land leaves a cue "playing" in the log and silent in the room, so nothing here depends on one landing.
-    var _inst = audio_play_sound(_stream, _priority, _loop, PP_AUDIO_GAIN_MUSIC);
+    var _inst = audio_play_sound(_stream, _priority, _loop, pp_audio_music_gain());
     if (_inst > -1 && _a.focus_paused) audio_pause_sound(_inst); // started while unfocused: it waits for focus
     if (_inst < 0) {
         _a.silent += 1;
@@ -424,7 +470,7 @@ function pp_audio_sfx(_kind, _id) {
         return -1;
     }
     if (_a.focus_paused) return -1; // nothing new starts while the window is unfocused
-    var _inst = audio_play_sound(_sound, _priority, false, PP_AUDIO_GAIN_SFX);
+    var _inst = audio_play_sound(_sound, _priority, false, pp_audio_sfx_gain());
     _a.asked += 1;
     _a.played += 1;
     _a.last_cue = _id;
@@ -445,7 +491,7 @@ function pp_audio_blip(_pitch_role) {
     var _inst = pp_audio_sfx("ui", _cue);
     // The gain is set on the instance immediately in the same step it was played, so nothing at full level is heard
     // before the drop (audio_sound_gain.htm: a time of 0 changes the gain instantly).
-    if (_inst > -1) audio_sound_gain(_inst, PP_AUDIO_GAIN_SFX * PP_AUDIO_GAIN_BLIP, 0);
+    if (_inst > -1) audio_sound_gain(_inst, pp_audio_sfx_gain() * PP_AUDIO_GAIN_BLIP, 0);
     return _inst;
 }
 
@@ -594,7 +640,7 @@ function pp_audio_ambience(_cue, _gain) {
     if (!is_undefined(_gain)) _level = clamp(_gain, 0, 1);
     // Loop ON, the same way the wind is held: the OGG carries its own loop points (spec 12 rule 3), so the bed
     // repeats on its own seam instead of restarting on a click.
-    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, true, _level);
+    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, true, _level * (pp_settings_sfx_value() / PP_VOLUME_MAX));
     if (_inst > -1 && _a.focus_paused) audio_pause_sound(_inst);
     if (_inst < 0) {
         show_debug_message("PP audio: ambience " + _want + " silent, no audio channel for it");
@@ -666,7 +712,7 @@ function pp_audio_wind_step(_a) {
         pp_audio_wind_stop(_a, "no storm wind here");
         return false;
     }
-    var _gain = PP_AUDIO_GAIN_WIND * (_wind / 100);
+    var _gain = PP_AUDIO_GAIN_WIND * (_wind / 100) * (pp_settings_sfx_value() / PP_VOLUME_MAX);
     if (_a.wind_inst <= -1) {
         if (is_undefined(_a.entries) || !variable_struct_exists(_a.entries, PP_AUDIO_AMBIENCE_WIND)) {
             show_debug_message("PP audio: wind_quay silent, not in " + PP_AUDIO_SFX_DIR + "sfx.json");
@@ -717,8 +763,8 @@ function pp_audio_music_heal(_a) {
     _a.heal_next_ms = current_time + 250;
     if (current_time - _a.music_started_ms < 100) return false;
     if (!audio_is_playing(_a.music_inst)) return false;
-    if (audio_sound_get_gain(_a.music_inst) >= PP_AUDIO_GAIN_MUSIC * 0.5) return false;
-    audio_sound_gain(_a.music_inst, PP_AUDIO_GAIN_MUSIC, 0);
+    if (audio_sound_get_gain(_a.music_inst) >= pp_audio_music_gain() * 0.5) return false;
+    audio_sound_gain(_a.music_inst, pp_audio_music_gain(), 0);
     _a.heals += 1;
     show_debug_message("PP audio: music " + string(_a.music_cue) + " gain repaired to " + string(PP_AUDIO_GAIN_MUSIC)
         + " (it had drifted below half)");
@@ -907,7 +953,7 @@ function pp_audio_play_theme(_a) {
             _a.theme_file = _rel;
             // The theme is music, so it starts at the music level, not the engine default of 1.0, and a duck
             // already asked for multiplies that level instead of being lost.
-            var _gain = PP_AUDIO_GAIN_MUSIC;
+            var _gain = pp_audio_music_gain();
             if (variable_struct_exists(_a, "duck_db")) _gain *= power(10, _a.duck_db / 20);
             _a.theme_inst = audio_play_sound(_stream, PP_AUDIO_PRI_MUSIC, true, _gain);
             if (_a.theme_inst > -1 && _a.focus_paused) audio_pause_sound(_a.theme_inst);
@@ -955,7 +1001,7 @@ function pp_audio_play(_cue) {
         return false;
     }
     if (_a.focus_paused) return false; // nothing new starts while the window is unfocused
-    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, false, PP_AUDIO_GAIN_SFX);
+    var _inst = audio_play_sound(_sound, PP_AUDIO_PRI_SFX, false, pp_audio_sfx_gain());
     _a.played += 1;
     show_debug_message("PP audio: " + string(_cue) + " played, instance " + string(_inst));
     return true;
@@ -1001,7 +1047,7 @@ function pp_audio_duck_db(_db) {
     // The duck multiplies the level the theme already sits at, so full is PP_AUDIO_GAIN_MUSIC and a duck is a
     // fraction of that (the exponent is negative: a duck depth lowers), never a replacement that would quietly
     // raise the theme back toward 1.0.
-    var _gain = PP_AUDIO_GAIN_MUSIC * power(10, -_db / 20);
+    var _gain = pp_audio_music_gain() * power(10, -_db / 20);
     audio_sound_gain(_a.theme_inst, _gain, 0);
     show_debug_message("PP audio: title_theme ducked " + string(_db) + " dB, gain " + string(_gain));
     return true;
@@ -1015,7 +1061,7 @@ function pp_audio_unduck() {
     if (variable_struct_exists(_a, "duck_db")) _was = _a.duck_db;
     _a.duck_db = 0;
     if (!variable_struct_exists(_a, "theme_inst") || _a.theme_inst <= -1) return false;
-    audio_sound_gain(_a.theme_inst, PP_AUDIO_GAIN_MUSIC, 0);
+    audio_sound_gain(_a.theme_inst, pp_audio_music_gain(), 0);
     if (_was != 0) show_debug_message("PP audio: title_theme back to full after " + string(_was) + " dB");
     return true;
 }

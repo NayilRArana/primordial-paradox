@@ -1,0 +1,29 @@
+{
+  "enemy_id": "navy_sailor",
+  "name": "Navy Sailor",
+  "personality": { "traits": ["dutiful", "tired", "fair"], "humor": "mild", "speech_style": "plain" },
+  "mercy_max": 100,
+  "acts": [
+    { "id": "greet", "label": "Say hello", "actor": "any", "kind": "talk", "player_text": "Hello. Sorry to disturb you.", "enemy_reply": ["You are not on the list.", "Say what you came to say."], "mercy": 5, "flags": {} },
+    { "id": "apologise", "label": "Apologise", "actor": "any", "kind": "talk", "player_text": "Sorry about that.", "enemy_reply": ["Apology noted. Carry on."], "mercy": 10, "flags": {} },
+    { "id": "ask_help", "label": "Ask for help", "actor": "any", "kind": "talk", "player_text": "Could you help me?", "enemy_reply": ["Help with what, exactly?", "State your reason. Plainly."], "mercy": 4, "flags": {} },
+    { "id": "compliment", "label": "Compliment", "actor": "any", "kind": "talk", "player_text": "Thank you for standing watch.", "enemy_reply": ["Watch stood. Thank you noted."], "mercy": 8, "flags": {} }
+  ],
+  "nlu": {
+    "intents": {
+      "greet": ["hello", "good evening", "evening"],
+      "apologise": ["sorry", "apologise", "apologize", "my fault", "forgive me"],
+      "ask_help": ["help", "could you help", "can you help", "please help"],
+      "compliment": ["thank you for", "good job", "well done", "standing watch"]
+    },
+    "replies": {
+      "greet": ["You are not on the list. Say it plainly.", "The watch is long. That is all."],
+      "apologise": ["Apology noted.", "Fine. Do not make it a habit."],
+      "ask_help": ["Help with what, exactly?", "Ask plainly and I will answer plainly."],
+      "compliment": ["Noted. Watch continues.", "Thank you. Back to it."],
+      "repeat": ["You have said that, {player}. Once is enough."],
+      "apology_after_insult": ["Sorry accepted, {player}. Mind the rope."]
+    },
+    "fallback": ["You are not on the list.", "The watch is long. That is all.", "Say what you came to say."]
+  }
+}

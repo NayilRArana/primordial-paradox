@@ -1,0 +1,253 @@
+{
+ "enemy_id": "morgan",
+ "name": "CAPT. MORGAN",
+ "personality": {
+  "traits": [
+   "the paperwork",
+   "a deck that passes inspection",
+   "fears the captain walking past during an inspection"
+  ],
+  "humor": "Brisk, clipped, faintly bored authority; short sentences.",
+  "speech_style": "Brisk, clipped, faintly bored authority; short sentences."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "Form MN-9, please.",
+    "Nice handwriting.",
+    "The captain's coming!"
+   ],
+   "mercy": 33,
+   "flags": {
+    "attack_delta": -1,
+    "pattern_pool": [
+     "officer_paperwork"
+    ]
+   }
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about the young crew\".",
+   "enemy_reply": [
+    "Form first. Then we talk.",
+    "The ledger balances. Small"
+   ],
+   "mercy": 26,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "Name and rating.",
+    "State your business."
+   ],
+   "mercy": 20,
+   "flags": {
+    "skip_turn": true
+   }
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after young crew, kindly*",
+   "enemy_reply": [
+    "Form first. Then we talk.",
+    "The ledger balances. Small"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after young crew*",
+   "enemy_reply": [
+    "Name and rating.",
+    "State your business."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes young crew, dryly*",
+   "enemy_reply": [
+    "Form first. Then we talk.",
+    "The ledger balances. Small"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. the paperwork. Take it.\"",
+   "enemy_reply": [
+    "Name and rating.",
+    "State your business."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Do not salute me. Do it",
+    "right."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_the_paperwork": [
+    "form",
+    "paper",
+    "ledger",
+    "sign",
+    "stamp",
+    "May I see the form"
+   ],
+   "ask_the_young_crew": [
+    "lad",
+    "kid",
+    "training",
+    "recruit",
+    "teach",
+    "They are still learning"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Form first. Then we talk.",
+    "The ledger balances. Small",
+    "miracle."
+   ],
+   "joke": [
+    "State your business.",
+    "I have a column for you.",
+    "Name and rating."
+   ],
+   "offer_food": [
+    "miracle.",
+    "You sign here. Neatly.",
+    "Form first. Then we talk."
+   ],
+   "apologise": [
+    "State your business.",
+    "I have a column for you.",
+    "Name and rating."
+   ],
+   "sing": [
+    "I have a column for you.",
+    "Name and rating.",
+    "State your business."
+   ],
+   "ask_the_paperwork": [
+    "Form first. Then we talk.",
+    "The ledger balances. Small",
+    "miracle."
+   ],
+   "ask_the_young_crew": [
+    "The ledger balances. Small",
+    "miracle.",
+    "You sign here. Neatly."
+   ],
+   "threaten": [
+    "Do not salute me. Do it",
+    "right.",
+    "Tidy habits. Tidy ship."
+   ],
+   "flirt": [
+    "The ledger balances. Small",
+    "miracle.",
+    "You sign here. Neatly."
+   ]
+  },
+  "fallback": [
+   "Name and rating.",
+   "State your business.",
+   "I have a column for you."
+  ]
+ }
+}

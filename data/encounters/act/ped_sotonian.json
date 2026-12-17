@@ -1,0 +1,242 @@
+{
+ "enemy_id": "ped_sotonian",
+ "name": "Sotonian",
+ "personality": {
+  "traits": [
+   "chips by sea",
+   "quiet chips by the sea",
+   "fears being called a pest"
+  ],
+  "humor": "Relaxed local voice, warm and cheeky always mush",
+  "speech_style": "Relaxed local voice, warm and cheeky always mush"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "He offers you a napkin.",
+    "He shares ferry tales.",
+    "His tea goes cold oddly."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about a good cuppa\".",
+   "enemy_reply": [
+    "Alright mush, I love chips",
+    "Mush, I could eat chips"
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "Alright mush, I know all",
+    "I have it sorted, mush"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "Alright mush, I love chips",
+    "Mush, I could eat chips"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. chips by sea. Answer.\"",
+   "enemy_reply": [
+    "Alright mush, I know all",
+    "I have it sorted, mush"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "Alright mush, I love chips",
+    "Mush, I could eat chips"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Alright mush, I know all",
+    "I have it sorted, mush"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I am not a pest, mush",
+    "I call that pest talk"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_chips_by_sea": [
+    "chips",
+    "sea",
+    "tea",
+    "ferry",
+    "hello friend please chips and sea"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please tea and ferry"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Alright mush, I love chips",
+    "Mush, I could eat chips",
+    "I love my salty sea air"
+   ],
+   "joke": [
+    "I have it sorted, mush",
+    "Proper job, I say mush",
+    "Alright mush, I know all"
+   ],
+   "offer_food": [
+    "I love my salty sea air",
+    "Alright mush, I love chips",
+    "Mush, I could eat chips"
+   ],
+   "apologise": [
+    "I have it sorted, mush",
+    "Proper job, I say mush",
+    "Alright mush, I know all"
+   ],
+   "sing": [
+    "Proper job, I say mush",
+    "Alright mush, I know all",
+    "I have it sorted, mush"
+   ],
+   "ask_chips_by_sea": [
+    "Alright mush, I love chips",
+    "Mush, I could eat chips",
+    "I love my salty sea air"
+   ],
+   "ask_a_good_cuppa": [
+    "Mush, I could eat chips",
+    "I love my salty sea air",
+    "Alright mush, I love chips"
+   ],
+   "threaten": [
+    "I am not a pest, mush",
+    "I call that pest talk",
+    "I hate crumbs by bins"
+   ],
+   "flirt": [
+    "Mush, I could eat chips",
+    "I love my salty sea air",
+    "Alright mush, I love chips"
+   ]
+  },
+  "fallback": [
+   "Alright mush, I know all",
+   "I have it sorted, mush",
+   "Proper job, I say mush"
+  ]
+ }
+}

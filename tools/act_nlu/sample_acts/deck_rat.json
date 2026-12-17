@@ -1,0 +1,29 @@
+{
+  "enemy_id": "deck_rat",
+  "name": "Woolhouse Rat",
+  "personality": { "traits": ["quick", "wary", "practical"], "humor": "dry", "speech_style": "clipped" },
+  "mercy_max": 100,
+  "acts": [
+    { "id": "greet", "label": "Say hello", "actor": "any", "kind": "talk", "player_text": "Hello.", "enemy_reply": ["Fast talk. Empty hands.", "I am listening. Mostly."], "mercy": 5, "flags": {} },
+    { "id": "offer_food", "label": "Offer food", "actor": "any", "kind": "action", "player_text": "*Hadrian offers the Woolhouse Rat a crumb.*", "enemy_reply": ["A crumb. That helps.", "You smell like no lunch. Better now."], "mercy": 12, "flags": {} },
+    { "id": "ask_name", "label": "Ask its name", "actor": "any", "kind": "talk", "player_text": "What is your name?", "enemy_reply": ["Rat. Woolhouse rat. Next question."], "mercy": 4, "flags": {} },
+    { "id": "compliment", "label": "Compliment", "actor": "any", "kind": "talk", "player_text": "You are very quick.", "enemy_reply": ["Quick is the whole job. Thanks."], "mercy": 8, "flags": {} }
+  ],
+  "nlu": {
+    "intents": {
+      "greet": ["hello", "hi", "good day"],
+      "offer_food": ["crumb", "food", "have this", "snack"],
+      "ask_name": ["your name", "who are you", "what are you called"],
+      "compliment": ["very quick", "clever rat", "nice whiskers"]
+    },
+    "replies": {
+      "greet": ["Fast talk. Empty hands.", "Listening. Mostly."],
+      "offer_food": ["Accepted. Do not tell the others.", "A crumb buys a hearing."],
+      "ask_name": ["Rat. Woolhouse rat.", "Names are cheap. Rat will do."],
+      "compliment": ["Quick. Yes. Noted.", "Whiskers thank you."],
+      "repeat": ["Heard it. Once was enough, {player}."],
+      "apology_after_insult": ["Apology accepted. Sniff. Fine."]
+    },
+    "fallback": ["Fast talk. Empty hands.", "I am listening. Mostly.", "You smell like no lunch."]
+  }
+}

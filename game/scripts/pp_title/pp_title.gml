@@ -374,14 +374,17 @@ function pp_title_step(_params) {
     }
 
     if (_s.phase == "settings") {
-        // Two rows: VOLUME (left and right change the step, heard and written at once) and BACK.
+        // Four rows: MASTER, MUSIC and SFX (left and right change the step, heard and written at once) and BACK.
+        // The row is remembered across visits: selecting SETTINGS again lands where the player left off.
         var _row = _s.settings_row;
-        if (pp_menu_axis("up", "down") != 0) {
-            _s.settings_row = 1 - _row;
+        var _dir = pp_menu_axis("up", "down");
+        if (_dir != 0) {
+            _s.settings_row = (_row + _dir + 4) mod 4;
             pp_audio_play("menu_move");
-        } else if (_row == 0 && pp_menu_axis("left", "right") != 0) {
-            if (pp_settings_step_volume(pp_menu_axis("left", "right"))) pp_audio_play("menu_move");
-        } else if (pp_pressed("cancel") || (_row == 1 && pp_pressed("confirm"))) {
+        } else if (_row < 3 && pp_menu_axis("left", "right") != 0) {
+            var _channels = ["master", "music", "sfx"];
+            if (pp_settings_step_channel(_channels[_row], pp_menu_axis("left", "right"))) pp_audio_play("menu_move");
+        } else if (pp_pressed("cancel") || (_row == 3 && pp_pressed("confirm"))) {
             _s.phase = "menu";
             pp_audio_play("menu_cancel");
         }
@@ -519,7 +522,6 @@ function pp_title_select(_s) {
     if (_name == "SETTINGS") {
         pp_audio_play("menu_select");
         _s.phase = "settings";
-        _s.settings_row = 0;
         return;
     }
     if (_name == "QUIT") {
@@ -901,18 +903,20 @@ function pp_title_draw_disabled(_text, _centre_x, _y) {
     return _w;
 }
 
-/// The settings page: a title, the VOLUME row (a step from 0 to 10) and BACK, inside the same window frame as the menu
-/// (26 by 9 tiles).
+/// The settings page: a title, the MASTER, MUSIC and SFX rows (each a step from 0 to 10, through the one
+/// pp_settings helpers the pause menu uses too) and BACK, inside the same window frame as the menu (26 by 9).
 function pp_title_draw_settings(_s) {
     if (!pp_window_draw(24, 84, 26, 9, 1)) pp_title_draw_window_plain(24, 84, 208, 72);
     draw_set_alpha(1);
     pp_font_draw_centre("SETTINGS", PP_FRAME_W / 2, 92, 1);
-    pp_font_draw_centre("VOLUME  [ " + string(global.pp_volume) + " ]", PP_FRAME_W / 2, 108, 1);
-    pp_title_draw_disabled("LEFT RIGHT CHANGE", PP_FRAME_W / 2, 124);
-    pp_font_draw_centre("BACK", PP_FRAME_W / 2, 140, 1);
+    var _channels = ["master", "music", "sfx"];
+    for (var i = 0; i < 3; i++) {
+        pp_font_draw_centre(pp_text_fit(pp_settings_row_label(_channels[i]), 26), PP_FRAME_W / 2, 108 + i * 12, 1);
+    }
+    pp_font_draw_centre("BACK", PP_FRAME_W / 2, 144, 1);
     if (pp_art_has("spr_pp_menu_cursor")) {
         var _cursor = floor(_s.steps / PP_TITLE_CURSOR_PERIOD) mod 2;
-        pp_art_draw("spr_pp_menu_cursor", _cursor, PP_FRAME_W / 2 - 64, 108 + _s.settings_row * 32, PP_UNTINTED, 1);
+        pp_art_draw("spr_pp_menu_cursor", _cursor, PP_FRAME_W / 2 - 64, 108 + _s.settings_row * 12, PP_UNTINTED, 1);
     }
     pp_title_draw_copy();
 }

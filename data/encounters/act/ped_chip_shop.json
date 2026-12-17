@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_chip_shop",
+ "name": "Chippy Owner",
+ "personality": {
+  "traits": [
+   "cricket and chips",
+   "More locals ordering extra salt",
+   "fears Empty fryer on weekends"
+  ],
+  "humor": "Warm fast upsell chatty cheerful salt vinegar always",
+  "speech_style": "Warm fast upsell chatty cheerful salt vinegar always"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask for chips.",
+   "enemy_reply": [
+    "He hypes extra salt.",
+    "Radio cheers a six."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. cricket and chips. How is it?\"",
+   "enemy_reply": [
+    "I love a good final over.",
+    "My chips sing in rain."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I heard that near counter.",
+    "My radio hums through lunch."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love a good final over.",
+    "My chips sing in rain."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I heard that near counter.",
+    "My radio hums through lunch."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Rain kills my Friday rush?",
+    "Quiet nights bite my heart."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_cricket_and_chips": [
+    "cricket",
+    "chips",
+    "gravy",
+    "radio",
+    "hello friend please cricket and chips"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please gravy and radio"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love a good final over.",
+    "My chips sing in rain.",
+    "I cheer when gravy flows."
+   ],
+   "joke": [
+    "My radio hums through lunch.",
+    "I salt while clouds gather.",
+    "I heard that near counter."
+   ],
+   "offer_food": [
+    "I cheer when gravy flows.",
+    "I love a good final over.",
+    "My chips sing in rain."
+   ],
+   "apologise": [
+    "My radio hums through lunch.",
+    "I salt while clouds gather.",
+    "I heard that near counter."
+   ],
+   "sing": [
+    "I salt while clouds gather.",
+    "I heard that near counter.",
+    "My radio hums through lunch."
+   ],
+   "ask_cricket_and_chips": [
+    "I love a good final over.",
+    "My chips sing in rain.",
+    "I cheer when gravy flows."
+   ],
+   "ask_a_good_cuppa": [
+    "My chips sing in rain.",
+    "I cheer when gravy flows.",
+    "I love a good final over."
+   ],
+   "threaten": [
+    "Rain kills my Friday rush?",
+    "Quiet nights bite my heart.",
+    "I hate slow cold tea."
+   ],
+   "flirt": [
+    "My chips sing in rain.",
+    "I cheer when gravy flows.",
+    "I love a good final over."
+   ]
+  },
+  "fallback": [
+   "I heard that near counter.",
+   "My radio hums through lunch.",
+   "I salt while clouds gather."
+  ]
+ }
+}

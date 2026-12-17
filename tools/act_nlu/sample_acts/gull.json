@@ -1,0 +1,29 @@
+{
+  "enemy_id": "gull",
+  "name": "Quay Gull",
+  "personality": { "traits": ["loud", "hungry", "brief"], "humor": "deadpan", "speech_style": "short bursts" },
+  "mercy_max": 100,
+  "acts": [
+    { "id": "greet", "label": "Say hello", "actor": "any", "kind": "talk", "player_text": "Hello there.", "enemy_reply": ["Hello. Briefly.", "You talk. I listen. Briefly."], "mercy": 5, "flags": {} },
+    { "id": "offer_food", "label": "Offer food", "actor": "any", "kind": "action", "player_text": "*Percy offers the Quay Gull a chip.*", "enemy_reply": ["A chip. Mine now. Thanks.", "Say it in chips."], "mercy": 15, "flags": {} },
+    { "id": "compliment", "label": "Compliment", "actor": "any", "kind": "talk", "player_text": "You have lovely feathers.", "enemy_reply": ["Feathers noted. Loud. I am loud. Yes."], "mercy": 8, "flags": {} },
+    { "id": "joke", "label": "Tell a joke", "actor": "any", "kind": "talk", "player_text": "Why did the gull cross the quay?", "enemy_reply": ["To steal a chip. Obvious.", "Ha. Next. Louder this time."], "mercy": 6, "flags": {} }
+  ],
+  "nlu": {
+    "intents": {
+      "greet": ["hello", "hi there", "good morning", "hey"],
+      "offer_food": ["chip", "chips", "food", "biscuit", "have a chip", "eat this"],
+      "compliment": ["lovely feathers", "nice feathers", "beautiful wings", "pretty beak"],
+      "joke": ["joke", "funny", "make me laugh", "why did"]
+    },
+    "replies": {
+      "greet": ["Hello, {player}. Short visit?", "Loud hello back."],
+      "offer_food": ["A chip. Mine now. Thanks.", "Finally, the good words."],
+      "compliment": ["Feathers noted. Thank you.", "I preen. You may watch."],
+      "joke": ["Ha. A chip would be funnier.", "I laugh once. Loudly."],
+      "repeat": ["You said that. I heard it once.", "Again? I have heard it, {player}."],
+      "apology_after_insult": ["Sorry taken. Loudly forgiven.", "Fine. Chips close the case."]
+    },
+    "fallback": ["Loud. I am loud. Yes.", "Say it in chips.", "You talk. I listen. Briefly."]
+  }
+}

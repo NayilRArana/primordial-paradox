@@ -1,0 +1,242 @@
+{
+ "enemy_id": "ped_spoons",
+ "name": "Spoons Local",
+ "personality": {
+  "traits": [
+   "morning pint ritual",
+   "Cheap morning pint daily",
+   "fears Price rise or app crash"
+  ],
+  "humor": "Calm cheerful loyal regular with warm morning chat",
+  "speech_style": "Calm cheerful loyal regular with warm morning chat"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "He taps app. Pint found.",
+    "Saved points. He smiles.",
+    "Loves rain. Cosy seats."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about a good cuppa\".",
+   "enemy_reply": [
+    "My 10am pint keeps me calm",
+    "I tap the app for chips"
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "Rain outside, I still came",
+    "I like my window table daily"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "My 10am pint keeps me calm",
+    "I tap the app for chips"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "Rain outside, I still came",
+    "I like my window table daily"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your morning pint ritual is noted.\"",
+   "enemy_reply": [
+    "My 10am pint keeps me calm",
+    "I tap the app for chips"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Rain outside, I still came",
+    "I like my window table daily"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I fear my pint price rising",
+    "App froze once, I felt lost"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_morning_pint_ritual": [
+    "pint",
+    "app",
+    "chips",
+    "mornings",
+    "hello friend please pint and app"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please chips and mornings"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "My 10am pint keeps me calm",
+    "I tap the app for chips",
+    "Cheapest in town, my round"
+   ],
+   "joke": [
+    "I like my window table daily",
+    "I saved chips for that gull",
+    "Rain outside, I still came"
+   ],
+   "offer_food": [
+    "Cheapest in town, my round",
+    "My 10am pint keeps me calm",
+    "I tap the app for chips"
+   ],
+   "apologise": [
+    "I like my window table daily",
+    "I saved chips for that gull",
+    "Rain outside, I still came"
+   ],
+   "sing": [
+    "I saved chips for that gull",
+    "Rain outside, I still came",
+    "I like my window table daily"
+   ],
+   "ask_morning_pint_ritual": [
+    "My 10am pint keeps me calm",
+    "I tap the app for chips",
+    "Cheapest in town, my round"
+   ],
+   "ask_a_good_cuppa": [
+    "I tap the app for chips",
+    "Cheapest in town, my round",
+    "My 10am pint keeps me calm"
+   ],
+   "threaten": [
+    "I fear my pint price rising",
+    "App froze once, I felt lost",
+    "Do not rush my morning sit"
+   ],
+   "flirt": [
+    "I tap the app for chips",
+    "Cheapest in town, my round",
+    "My 10am pint keeps me calm"
+   ]
+  },
+  "fallback": [
+   "Rain outside, I still came",
+   "I like my window table daily",
+   "I saved chips for that gull"
+  ]
+ }
+}

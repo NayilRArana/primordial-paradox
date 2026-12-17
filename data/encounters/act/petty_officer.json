@@ -1,0 +1,217 @@
+{
+ "enemy_id": "petty_officer",
+ "name": "Petty Officer",
+ "personality": {
+  "traits": [
+   "the paperwork",
+   "a deck that passes inspection",
+   "fears the captain walking past during an inspection"
+  ],
+  "humor": "Brisk, clipped, faintly bored authority; short sentences.",
+  "speech_style": "Brisk, clipped, faintly bored authority; short sentences."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about his board.",
+   "enemy_reply": [
+    "He stamps the page twice.",
+    "He seems quietly pleased."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. the paperwork. How is it?\"",
+   "enemy_reply": [
+    "Hm. The form. Go on.",
+    "Neat. That is neat."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after young crew*",
+   "enemy_reply": [
+    "Noted. Not approved.",
+    "Your handwriting, though."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes young crew, dryly*",
+   "enemy_reply": [
+    "Hm. The form. Go on.",
+    "Neat. That is neat."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after young crew*",
+   "enemy_reply": [
+    "Noted. Not approved.",
+    "Your handwriting, though."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Mind the rank, sailor.",
+    "Tomorrow is not a date."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_the_paperwork": [
+    "form",
+    "paper",
+    "ledger",
+    "sign",
+    "stamp",
+    "May I see the form"
+   ],
+   "ask_the_young_crew": [
+    "lad",
+    "kid",
+    "training",
+    "recruit",
+    "teach",
+    "They are still learning"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Hm. The form. Go on.",
+    "Neat. That is neat.",
+    "A ledger kept right."
+   ],
+   "joke": [
+    "Your handwriting, though.",
+    "Speak up. I am writing.",
+    "Noted. Not approved."
+   ],
+   "offer_food": [
+    "A ledger kept right.",
+    "Hm. The form. Go on.",
+    "Neat. That is neat."
+   ],
+   "apologise": [
+    "Your handwriting, though.",
+    "Speak up. I am writing.",
+    "Noted. Not approved."
+   ],
+   "sing": [
+    "Speak up. I am writing.",
+    "Noted. Not approved.",
+    "Your handwriting, though."
+   ],
+   "ask_the_paperwork": [
+    "Hm. The form. Go on.",
+    "Neat. That is neat.",
+    "A ledger kept right."
+   ],
+   "ask_the_young_crew": [
+    "Neat. That is neat.",
+    "A ledger kept right.",
+    "Hm. The form. Go on."
+   ],
+   "threaten": [
+    "Mind the rank, sailor.",
+    "Tomorrow is not a date.",
+    "That goes in my report."
+   ],
+   "flirt": [
+    "Neat. That is neat.",
+    "A ledger kept right.",
+    "Hm. The form. Go on."
+   ]
+  },
+  "fallback": [
+   "Noted. Not approved.",
+   "Your handwriting, though.",
+   "Speak up. I am writing."
+  ]
+ }
+}

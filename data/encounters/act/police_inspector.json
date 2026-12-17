@@ -1,0 +1,215 @@
+{
+ "enemy_id": "police_inspector",
+ "name": "Det Inspector",
+ "personality": {
+  "traits": [
+   "tea and biscuits",
+   "A quiet cup of tea",
+   "fears Endless unsigned paperwork forms"
+  ],
+  "humor": "Dry polite procedural understated tired brilliant tea loving",
+  "speech_style": "Dry polite procedural understated tired brilliant tea loving"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You say hello. He sighs.",
+   "enemy_reply": [
+    "He notes your accent.",
+    "Questions, you muppet."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I like your taste in tea",
+    "I do enjoy a good biscuit"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. tea and biscuits. Answer.\"",
+   "enemy_reply": [
+    "I have a few questions",
+    "I am simply observing you"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I like your taste in tea",
+    "I do enjoy a good biscuit"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I have a few questions",
+    "I am simply observing you"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I dislike paperwork greatly",
+    "I find that point sensitive"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_tea_and_biscuits": [
+    "tea",
+    "biscuits",
+    "rain",
+    "quiet",
+    "hello friend please tea and biscuits"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please rain and quiet"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I like your taste in tea",
+    "I do enjoy a good biscuit",
+    "I approve of that hobby"
+   ],
+   "joke": [
+    "I am simply observing you",
+    "I note that for the file",
+    "I have a few questions"
+   ],
+   "offer_food": [
+    "I approve of that hobby",
+    "I like your taste in tea",
+    "I do enjoy a good biscuit"
+   ],
+   "apologise": [
+    "I am simply observing you",
+    "I note that for the file",
+    "I have a few questions"
+   ],
+   "sing": [
+    "I note that for the file",
+    "I have a few questions",
+    "I am simply observing you"
+   ],
+   "ask_tea_and_biscuits": [
+    "I like your taste in tea",
+    "I do enjoy a good biscuit",
+    "I approve of that hobby"
+   ],
+   "ask_a_good_cuppa": [
+    "I do enjoy a good biscuit",
+    "I approve of that hobby",
+    "I like your taste in tea"
+   ],
+   "threaten": [
+    "I dislike paperwork greatly",
+    "I find that point sensitive",
+    "I prefer not to discuss it"
+   ],
+   "flirt": [
+    "I do enjoy a good biscuit",
+    "I approve of that hobby",
+    "I like your taste in tea"
+   ]
+  },
+  "fallback": [
+   "I have a few questions",
+   "I am simply observing you",
+   "I note that for the file"
+  ]
+ }
+}

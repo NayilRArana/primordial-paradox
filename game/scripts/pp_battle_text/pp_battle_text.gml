@@ -594,12 +594,16 @@ function pp_talk_options(_battle) {
 /// number and then to 0..100, so a row can never move the meter by more than it says (layer C, the state lock).
 function pp_talk_apply(_battle, _record) {
     var _before = _battle.talk_mercy;
-    var _delta = clamp(_record.delta, -20, 20);
+    var _delta = clamp(_record.delta, -pp_act_mercy_max(), pp_act_mercy_max());
     // Playtest fix (2026-11-03): an encounter may carry talk_mercy, the mercy each effect earns, so two or three talks
     // fill the meter. When the talk opens the spare gate the meter reads full, so SPARE never waits on an empty looking bar.
-    var _boost = pp_talk_boost(_battle, _record.effect);
-    if (!is_undefined(_boost)) _delta = _boost;
-    _battle.talk_mercy = clamp(_before + _delta, 0, 100);
+    // Act file records are exempt: their mercy is the file's own number on the 100 meter, and the boost table belongs
+    // to the old talk options it still serves. A boost that does land is scaled from the encounter's old maximum by
+    // pp_act_scale, the one scaling door (pp_battle_act), before it touches the meter.
+    var _is_act_file = variable_struct_exists(_record, "is_act_file") && _record.is_act_file == true;
+    var _boost = _is_act_file ? undefined : pp_talk_boost(_battle, _record.effect);
+    if (!is_undefined(_boost)) _delta = pp_act_scale(_boost, pp_act_old_max(_battle));
+    _battle.talk_mercy = clamp(_before + _delta, 0, pp_act_mercy_max());
     if (!is_undefined(_boost) && is_struct(_battle.enemy) && variable_struct_exists(_battle.enemy, "trust_to_spare")
         && _battle.trust >= _battle.enemy.trust_to_spare) {
         _battle.talk_mercy = 100;
@@ -611,6 +615,10 @@ function pp_talk_apply(_battle, _record) {
     _battle.talk_delta = _battle.talk_mercy - _before;
     _battle.mercy_popup = _battle.talk_delta;
     _battle.mercy_popup_steps = (_battle.talk_delta > 0) ? 80 : 0;
+    // A phase row may be entered on mercy as well as on hp (pp_battle_enemy_phase_reached): the sync runs here, the
+    // only other place enemy state moves besides the damage path, so a mercy crossing lands on the same board the
+    // damage crossings use. Dead enemies cross nothing, as in pp_battle_hurt_enemy.
+    if (_battle.enemy_hp > 0) pp_battle_enemy_phase_sync(_battle);
     return _battle.talk_delta;
 }
 
@@ -641,7 +649,9 @@ function pp_battle_spare_hint(_battle) {
 /// not a new phase, so nothing else in the turn loop moves.
 function pp_talk_begin(_battle) {
     if (!variable_struct_exists(_battle, "talk_mercy")) _battle.talk_mercy = 0;
-    _battle.talk_options = pp_talk_options(_battle);
+    // The ACT panel (pp_battle_act): act file options filtered to the acting member where a file exists, the old
+    // talk options scaled onto the 100 meter where none does. The panel's shape below is unchanged either way.
+    _battle.talk_options = pp_act_options(_battle);
     _battle.talk_cursor = 0;
     _battle.talk_stage = (array_length(_battle.talk_options) > 0) ? "options" : "";
     _battle.talk_hint = "";
@@ -777,6 +787,24 @@ function pp_talk_step(_battle) {
 
     var _record = _battle.talk_options[_battle.talk_cursor];
 
+    // The ACT panel's last entry: "Type..." hands the turn to the free type entry point (team G3) and moves no
+    // mercy here, the same shape the old live entry took. The entry exists only in a build carrying that script
+    // (pp_act_freetype_entry), and the call rechecks, so a missing script strands the panel open with its note
+    // rather than a dead press.
+    if (variable_struct_exists(_record, "freetype") && _record.freetype == true) {
+        pp_audio_play("menu_select");
+        show_debug_message("PP: act pick, option " + string(_battle.talk_cursor) + ", effect freetype, mercy "
+            + string(_battle.talk_mercy) + ", trust " + string(_battle.trust));
+        var _opened_ft = pp_act_freetype_open_call(pp_talk_enemy_id(_battle), pp_act_actor_id(_battle));
+        if (!_opened_ft) {
+            _battle.talk_hint = "no typing here";
+            return;
+        }
+        _battle.talk_stage = "";
+        _battle.talk_reply = false;
+        return;
+    }
+
     // Card t_ee178652: the fifth entry opens the live box instead of applying a row. It spends no turn and no mercy
     // here: the answer arrives asynchronously and pp_talk_live_answer is the only thing that moves the meter, so a
     // pick that only opens a box cannot move it at all.
@@ -810,7 +838,10 @@ function pp_talk_step(_battle) {
     _battle.talk_last_effect = _record.effect;
     pp_audio_play("menu_select");
     // Card BATTLE-FULL: the enemy row may say what this option does to its next turn (pp_battle_act_apply).
-    var _act_line = pp_battle_act_apply(_battle, _battle.talk_cursor);
+    // Act file records carry act_index -1: their index in this panel is the file's filtered order, not the old
+    // talk order act_responses keys on, so the row lookup runs only for converted records and unmarked ones.
+    var _act_line = "";
+    if (!variable_struct_exists(_record, "act_index") || _record.act_index >= 0) _act_line = pp_battle_act_apply(_battle, _battle.talk_cursor);
     if (_act_line != "") array_push(_record.lines, _act_line);
     // Card t_bdb645a5: a turn whose words came out of data/meta_bake.json says who weighed them and what the meter
     // did, on the row under the reply. A card pool reply adds nothing, because no model answered it and a label over
@@ -840,6 +871,7 @@ function pp_talk_text_x() { return 16; }
 function pp_talk_text_y() { return 8; }
 function pp_talk_hint_y() { return 40; }
 #macro PP_TALK_PROMPT "WHAT DO YOU SAY?"
+#macro PP_ACT_PROMPT "WHAT DO YOU DO?"
 
 /// Draw a talk board: the model's own line breaks, one line per row at the 8 pixel pitch, all four inside the window.
 /// No wrap and no hyphenation, because a line over 28 was cut at the load and a fifth line was dropped there.
@@ -881,19 +913,26 @@ function pp_talk_draw_options(_battle) {
                    pp_battle_text_box_x2() - 1, pp_battle_text_box_y2() - 1, true);
     // Card BATTLE-FONT-WIRE: the prompt and the three labels are the sheet's glyphs. The labels are 26 characters at
     // the longest (a dialogue line's 28 less the `* ` marker), which is x 24 to x 232 inside the band at x 248.
-    pp_font_draw("* " + PP_TALK_PROMPT, pp_talk_text_x(), pp_talk_text_y() + pp_talk_line_pitch(), 1);
+    pp_font_draw("* " + PP_ACT_PROMPT, pp_talk_text_x(), pp_talk_text_y() + pp_talk_line_pitch(), 1);
     // Card THREE-BATTLES: the spare condition is readable the moment the panel opens, before the first pick.
     pp_talk_hint_draw(pp_battle_spare_hint(_battle));
 
-    // The three options, in the band, at the 16 pixel pitch the command menu already uses.
+    // The options, in the band, at the 16 pixel pitch the command menu already uses.
     pp_battle_draw_band_frame();
 
     // Card t_ee178652: four rows now, the enemy's own lines plus SAY IT YOURSELF (spec 16 section 1 step 1), so the
     // pitch is 13 and the first row sits at PP_MENU_TOP + 8: 176, 189, 202, 215, the last glyph bottom at 223, inside
     // the band's own border at 232. At the old 16 pitch the fourth row landed on 234 and printed over the border.
+    // The ACT panel (2026-12-17) can carry more entries than four (an enemy's acts filtered to the member acting,
+    // plus "Type..."), so the band draws a four row window on the list and the window follows the cursor: the
+    // first drawn row holds the cursor second whenever the list allows it, and the last row of the list is the
+    // only row the one pixel rule ever sits above.
     var _count = array_length(_battle.talk_options);
-    for (var i = 0; i < _count; i++) {
-        var _y = PP_MENU_TOP + 8 + i * 13;
+    var _first_row = 0;
+    if (_count > 4) _first_row = clamp(_battle.talk_cursor - 1, 0, _count - 4);
+    var _last_row = min(_count, _first_row + 4);
+    for (var i = _first_row; i < _last_row; i++) {
+        var _y = PP_MENU_TOP + 8 + (i - _first_row) * 13;
         // The one pixel rule spec 16 asks for, on the row above the fixed entry.
         if (i == _count - 1 && _count > 1) {
             draw_set_colour(pp_role_colour("dim"));

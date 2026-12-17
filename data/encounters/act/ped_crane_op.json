@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_crane_op",
+ "name": "Crane Driver",
+ "personality": {
+  "traits": [
+   "warm tea mornings",
+   "Warm tea and quiet mornings",
+   "fears Falling cables and cold tea"
+  ],
+  "humor": "Calm warm amused slightly sleepy tea loving operator",
+  "speech_style": "Calm warm amused slightly sleepy tea loving operator"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You shout up to the cab",
+   "enemy_reply": [
+    "He cups ear by flask",
+    "Soup fogs the glass"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love my tea up here",
+    "I wave at the gulls daily"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I see three boats drifting",
+    "I count clouds by lunch"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love my tea up here",
+    "I wave at the gulls daily"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. warm tea mornings. Take it.\"",
+   "enemy_reply": [
+    "I see three boats drifting",
+    "I count clouds by lunch"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I hate paperwork down there",
+    "My tea goes cold too fast"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_warm_tea_mornings": [
+    "tea",
+    "gulls",
+    "mornings",
+    "clouds",
+    "hello friend please tea and gulls"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please mornings and clouds"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love my tea up here",
+    "I wave at the gulls daily",
+    "I love clear calm mornings"
+   ],
+   "joke": [
+    "I count clouds by lunch",
+    "I watch rain hit the dock",
+    "I see three boats drifting"
+   ],
+   "offer_food": [
+    "I love clear calm mornings",
+    "I love my tea up here",
+    "I wave at the gulls daily"
+   ],
+   "apologise": [
+    "I count clouds by lunch",
+    "I watch rain hit the dock",
+    "I see three boats drifting"
+   ],
+   "sing": [
+    "I watch rain hit the dock",
+    "I see three boats drifting",
+    "I count clouds by lunch"
+   ],
+   "ask_warm_tea_mornings": [
+    "I love my tea up here",
+    "I wave at the gulls daily",
+    "I love clear calm mornings"
+   ],
+   "ask_a_good_cuppa": [
+    "I wave at the gulls daily",
+    "I love clear calm mornings",
+    "I love my tea up here"
+   ],
+   "threaten": [
+    "I hate paperwork down there",
+    "My tea goes cold too fast",
+    "I dislike rusty cable noise"
+   ],
+   "flirt": [
+    "I wave at the gulls daily",
+    "I love clear calm mornings",
+    "I love my tea up here"
+   ]
+  },
+  "fallback": [
+   "I see three boats drifting",
+   "I count clouds by lunch",
+   "I watch rain hit the dock"
+  ]
+ }
+}

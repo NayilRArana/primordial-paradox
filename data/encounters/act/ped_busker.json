@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_busker",
+ "name": "Bargate Bard",
+ "personality": {
+  "traits": [
+   "cape and songs",
+   "Coins in hopeful hat daily",
+   "fears Empty hat and rain"
+  ],
+  "humor": "Theatrical, hopeful, warm, silly, breezy, chatty, proud, friendly",
+  "speech_style": "Theatrical, hopeful, warm, silly, breezy, chatty, proud, friendly"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about song three",
+   "enemy_reply": [
+    "He plays all three again",
+    "Hat tips, cape flaps"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "My cape loves sea wind!",
+    "I hum my three songs"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I play by the Bargate",
+    "My guitar needs new strings"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "My cape loves sea wind!",
+    "I hum my three songs"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. cape and songs. Take it.\"",
+   "enemy_reply": [
+    "I play by the Bargate",
+    "My guitar needs new strings"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Rain ruins my cape hem",
+    "Empty hat breaks my heart"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_cape_and_songs": [
+    "guitar",
+    "cape",
+    "songs",
+    "chips",
+    "hello friend please guitar and cape"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please songs and chips"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "My cape loves sea wind!",
+    "I hum my three songs",
+    "My hat tips for chips"
+   ],
+   "joke": [
+    "My guitar needs new strings",
+    "I count gulls at noon",
+    "I play by the Bargate"
+   ],
+   "offer_food": [
+    "My hat tips for chips",
+    "My cape loves sea wind!",
+    "I hum my three songs"
+   ],
+   "apologise": [
+    "My guitar needs new strings",
+    "I count gulls at noon",
+    "I play by the Bargate"
+   ],
+   "sing": [
+    "I count gulls at noon",
+    "I play by the Bargate",
+    "My guitar needs new strings"
+   ],
+   "ask_cape_and_songs": [
+    "My cape loves sea wind!",
+    "I hum my three songs",
+    "My hat tips for chips"
+   ],
+   "ask_a_good_cuppa": [
+    "I hum my three songs",
+    "My hat tips for chips",
+    "My cape loves sea wind!"
+   ],
+   "threaten": [
+    "Rain ruins my cape hem",
+    "Empty hat breaks my heart",
+    "One string snap hurts me"
+   ],
+   "flirt": [
+    "I hum my three songs",
+    "My hat tips for chips",
+    "My cape loves sea wind!"
+   ]
+  },
+  "fallback": [
+   "I play by the Bargate",
+   "My guitar needs new strings",
+   "I count gulls at noon"
+  ]
+ }
+}

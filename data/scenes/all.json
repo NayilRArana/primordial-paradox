@@ -265,6 +265,18 @@
         },
         {
           "cmd": "setflag",
+          "name": "percy_lost"
+        },
+        {
+          "cmd": "setflag",
+          "name": "percy_dead"
+        },
+        {
+          "cmd": "setflag",
+          "name": "own_trident"
+        },
+        {
+          "cmd": "setflag",
           "name": "own_percys_flintlock"
         },
         {
@@ -486,6 +498,18 @@
         "y": 7
       },
       "commands": [
+        {
+          "cmd": "setflag",
+          "name": "percy_lost"
+        },
+        {
+          "cmd": "setflag",
+          "name": "percy_dead"
+        },
+        {
+          "cmd": "setflag",
+          "name": "own_trident"
+        },
         {
           "cmd": "setflag",
           "name": "own_percys_flintlock"

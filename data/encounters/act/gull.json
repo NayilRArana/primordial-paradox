@@ -1,0 +1,217 @@
+{
+ "enemy_id": "gull",
+ "name": "Quay Gull",
+ "personality": {
+  "traits": [
+   "chips and scraps",
+   "chips",
+   "fears a closed bin lid"
+  ],
+  "humor": "Loud, rude, gleeful; short bursts, food obsessed.",
+  "speech_style": "Loud, rude, gleeful; short bursts, food obsessed."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You mention the weather.",
+   "enemy_reply": [
+    "It screeches for chips.",
+    "It steals a crumb."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after flying wind, kindly*",
+   "enemy_reply": [
+    "Chip! You said chip!",
+    "Good wind. Good chips."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. chips and scraps. Answer.\"",
+   "enemy_reply": [
+    "Loud. I am loud. Yes.",
+    "Say it in chips."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes flying wind, dryly*",
+   "enemy_reply": [
+    "Chip! You said chip!",
+    "Good wind. Good chips."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after flying wind*",
+   "enemy_reply": [
+    "Loud. I am loud. Yes.",
+    "Say it in chips."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Shoo? Shoo you!",
+    "Cat. Where. Where."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_chips_and_scraps": [
+    "chips",
+    "food",
+    "scraps",
+    "bread",
+    "bin",
+    "Want a chip"
+   ],
+   "ask_flying_and_the_wind": [
+    "fly",
+    "wind",
+    "sky",
+    "updraft",
+    "wing",
+    "Good wind today"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Chip! You said chip!",
+    "Good wind. Good chips.",
+    "Scraps? I like scraps."
+   ],
+   "joke": [
+    "Say it in chips.",
+    "You talk. I listen. Briefly.",
+    "Loud. I am loud. Yes."
+   ],
+   "offer_food": [
+    "Scraps? I like scraps.",
+    "Chip! You said chip!",
+    "Good wind. Good chips."
+   ],
+   "apologise": [
+    "Say it in chips.",
+    "You talk. I listen. Briefly.",
+    "Loud. I am loud. Yes."
+   ],
+   "sing": [
+    "You talk. I listen. Briefly.",
+    "Loud. I am loud. Yes.",
+    "Say it in chips."
+   ],
+   "ask_chips_and_scraps": [
+    "Chip! You said chip!",
+    "Good wind. Good chips.",
+    "Scraps? I like scraps."
+   ],
+   "ask_flying_and_the_wind": [
+    "Good wind. Good chips.",
+    "Scraps? I like scraps.",
+    "Chip! You said chip!"
+   ],
+   "threaten": [
+    "Shoo? Shoo you!",
+    "Cat. Where. Where.",
+    "Pest? I am a gull."
+   ],
+   "flirt": [
+    "Good wind. Good chips.",
+    "Scraps? I like scraps.",
+    "Chip! You said chip!"
+   ]
+  },
+  "fallback": [
+   "Loud. I am loud. Yes.",
+   "Say it in chips.",
+   "You talk. I listen. Briefly."
+  ]
+ }
+}

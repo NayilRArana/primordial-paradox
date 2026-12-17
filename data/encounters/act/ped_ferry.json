@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_ferry",
+ "name": "Ferry Regular",
+ "personality": {
+  "traits": [
+   "morning ferry rides",
+   "Boat on time please",
+   "fears Missing boat every morning"
+  ],
+  "humor": "Resigned sigh sip coffee wait watch waves daily",
+  "speech_style": "Resigned sigh sip coffee wait watch waves daily"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about the 7.45.",
+   "enemy_reply": [
+    "They sigh. Cold coffee.",
+    "Lanyard swings. Late."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. morning ferry rides. How is it?\"",
+   "enemy_reply": [
+    "I love my window seat spot",
+    "I love gulls stealing chips"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I watch boats from here",
+    "I sip coffee on deck"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love my window seat spot",
+    "I love gulls stealing chips"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I watch boats from here",
+    "I sip coffee on deck"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I hate missing the boat",
+    "My coffee is always cold"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_morning_ferry_rides": [
+    "ferry",
+    "coffee",
+    "gulls",
+    "window",
+    "hello friend please ferry and coffee"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please gulls and window"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love my window seat spot",
+    "I love gulls stealing chips",
+    "I love my first coffee"
+   ],
+   "joke": [
+    "I sip coffee on deck",
+    "I queue like everyone else",
+    "I watch boats from here"
+   ],
+   "offer_food": [
+    "I love my first coffee",
+    "I love my window seat spot",
+    "I love gulls stealing chips"
+   ],
+   "apologise": [
+    "I sip coffee on deck",
+    "I queue like everyone else",
+    "I watch boats from here"
+   ],
+   "sing": [
+    "I queue like everyone else",
+    "I watch boats from here",
+    "I sip coffee on deck"
+   ],
+   "ask_morning_ferry_rides": [
+    "I love my window seat spot",
+    "I love gulls stealing chips",
+    "I love my first coffee"
+   ],
+   "ask_a_good_cuppa": [
+    "I love gulls stealing chips",
+    "I love my first coffee",
+    "I love my window seat spot"
+   ],
+   "threaten": [
+    "I hate missing the boat",
+    "My coffee is always cold",
+    "Delays make my shoes wet"
+   ],
+   "flirt": [
+    "I love gulls stealing chips",
+    "I love my first coffee",
+    "I love my window seat spot"
+   ]
+  },
+  "fallback": [
+   "I watch boats from here",
+   "I sip coffee on deck",
+   "I queue like everyone else"
+  ]
+ }
+}

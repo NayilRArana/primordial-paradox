@@ -10,7 +10,7 @@ function pp_command_table() {
     return [
         { id: PPCommand.fight, key: "fight", label: "FIGHT" },
         { id: PPCommand.power, key: "power", label: "POWER" },
-        { id: PPCommand.talk,  key: "talk",  label: "TALK"  },
+        { id: PPCommand.talk,  key: "talk",  label: "ACT"   },
         { id: PPCommand.spare, key: "spare", label: "SPARE" },
         { id: PPCommand.item,  key: "item",  label: "ITEM"  },
         { id: PPCommand.equip, key: "equip", label: "EQUIP" }

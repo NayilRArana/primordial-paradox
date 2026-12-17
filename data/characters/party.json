@@ -62,6 +62,7 @@
       "member": "percy",
       "name": "PERCY",
       "recruit_flag": "percy_recruited",
+      "lost_flag": "percy_lost",
       "story_point": "quay_percy_spare scene (spare outcome of the Percy fight at the bridge) sets percy_recruited",
       "scene": "quay_percy_spare",
       "actor": "percy"

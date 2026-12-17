@@ -1,0 +1,910 @@
+{
+  "model": "logistic_regression",
+  "trained_from": "real",
+  "heldout_accuracy": 0.9037,
+  "heldout_n": 1402,
+  "confusion_top": [
+    {
+      "true": "ask_a_good_cuppa",
+      "pred": "offer_food",
+      "n": 42
+    },
+    {
+      "true": "flirt",
+      "pred": "compliment",
+      "n": 25
+    },
+    {
+      "true": "compliment",
+      "pred": "flirt",
+      "n": 10
+    },
+    {
+      "true": "offer_item",
+      "pred": "offer_food",
+      "n": 5
+    },
+    {
+      "true": "ask_hot_chips_nightly",
+      "pred": "offer_food",
+      "n": 3
+    },
+    {
+      "true": "insult",
+      "pred": "greet",
+      "n": 2
+    },
+    {
+      "true": "ask_food",
+      "pred": "offer_food",
+      "n": 2
+    },
+    {
+      "true": "ask_chips_and_ferry",
+      "pred": "ask_morning_ferry_rides",
+      "n": 2
+    },
+    {
+      "true": "ask_chips_by_sea",
+      "pred": "ask_morning_ferry_rides",
+      "n": 2
+    },
+    {
+      "true": "ask_the_sea",
+      "pred": "ask_the_tide_and_the_moon",
+      "n": 2
+    },
+    {
+      "true": "ask_their_favourite_thing",
+      "pred": "ask_a_good_cuppa",
+      "n": 2
+    },
+    {
+      "true": "insult",
+      "pred": "leave",
+      "n": 1
+    },
+    {
+      "true": "offer_food",
+      "pred": "offer_item",
+      "n": 1
+    },
+    {
+      "true": "music",
+      "pred": "sing",
+      "n": 1
+    },
+    {
+      "true": "leave",
+      "pred": "compliment",
+      "n": 1
+    },
+    {
+      "true": "leave",
+      "pred": "greet",
+      "n": 1
+    },
+    {
+      "true": "thanks",
+      "pred": "ask_food",
+      "n": 1
+    },
+    {
+      "true": "ask_loneliness",
+      "pred": "ask_a_good_cuppa",
+      "n": 1
+    },
+    {
+      "true": "ask_the_rope",
+      "pred": "joke",
+      "n": 1
+    },
+    {
+      "true": "ask_the_salt_on_your_hands",
+      "pred": "ask_the_sea",
+      "n": 1
+    }
+  ],
+  "eval100": [
+    {
+      "text": "Hello there, nice day",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.9417,
+      "ok": true
+    },
+    {
+      "text": "hi gull",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.5425,
+      "ok": true
+    },
+    {
+      "text": "Good morning!",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.7758,
+      "ok": true
+    },
+    {
+      "text": "hey, hello friend",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.9077,
+      "ok": true
+    },
+    {
+      "text": "hello, hope you are well",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.3331,
+      "ok": false
+    },
+    {
+      "text": "hllo there",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.7974,
+      "ok": true
+    },
+    {
+      "text": "greetings, sailor",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.6765,
+      "ok": true
+    },
+    {
+      "text": "*waves hello*",
+      "intent": "greet",
+      "kind": "action",
+      "predicted": "greet",
+      "confidence": 0.9854,
+      "ok": true
+    },
+    {
+      "text": "You have got lovely wings",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.9248,
+      "ok": true
+    },
+    {
+      "text": "nice feathers mate",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.7767,
+      "ok": true
+    },
+    {
+      "text": "that was brilliant, well done",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.9967,
+      "ok": true
+    },
+    {
+      "text": "you look splendid today",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.6899,
+      "ok": true
+    },
+    {
+      "text": "lovley feathers",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.4957,
+      "ok": true
+    },
+    {
+      "text": "what a beautiful beak",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "flirt",
+      "confidence": 0.7721,
+      "ok": false
+    },
+    {
+      "text": "clever little rat, very quick",
+      "intent": "compliment",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.7576,
+      "ok": true
+    },
+    {
+      "text": "you are a stupid idiot",
+      "intent": "insult",
+      "kind": "talk",
+      "predicted": "insult",
+      "confidence": 0.9881,
+      "ok": true
+    },
+    {
+      "text": "shut up you dumb brute",
+      "intent": "insult",
+      "kind": "talk",
+      "predicted": "insult",
+      "confidence": 0.9854,
+      "ok": true
+    },
+    {
+      "text": "you smell awful, go away",
+      "intent": "insult",
+      "kind": "talk",
+      "predicted": "insult",
+      "confidence": 0.7711,
+      "ok": true
+    },
+    {
+      "text": "pathetic useless thing",
+      "intent": "insult",
+      "kind": "talk",
+      "predicted": "insult",
+      "confidence": 0.4901,
+      "ok": true
+    },
+    {
+      "text": "i hate you, you fool",
+      "intent": "insult",
+      "kind": "talk",
+      "predicted": "insult",
+      "confidence": 0.8615,
+      "ok": true
+    },
+    {
+      "text": "stupid idot",
+      "intent": "insult",
+      "kind": "talk",
+      "predicted": "insult",
+      "confidence": 0.9472,
+      "ok": true
+    },
+    {
+      "text": "sorry about that",
+      "intent": "apologise",
+      "kind": "talk",
+      "predicted": "apologise",
+      "confidence": 0.9032,
+      "ok": true
+    },
+    {
+      "text": "I am so sorry, forgive me",
+      "intent": "apologise",
+      "kind": "talk",
+      "predicted": "apologise",
+      "confidence": 0.998,
+      "ok": true
+    },
+    {
+      "text": "my fault, sorry honestly",
+      "intent": "apologise",
+      "kind": "talk",
+      "predicted": "apologise",
+      "confidence": 0.9985,
+      "ok": true
+    },
+    {
+      "text": "please accept my apology",
+      "intent": "apologise",
+      "kind": "talk",
+      "predicted": "apologise",
+      "confidence": 0.9683,
+      "ok": true
+    },
+    {
+      "text": "sorry for shouting at you",
+      "intent": "apologise",
+      "kind": "talk",
+      "predicted": "apologise",
+      "confidence": 0.786,
+      "ok": true
+    },
+    {
+      "text": "sorri, my mistake",
+      "intent": "apologise",
+      "kind": "talk",
+      "predicted": "apologise",
+      "confidence": 0.9548,
+      "ok": true
+    },
+    {
+      "text": "what is your name then",
+      "intent": "ask_name",
+      "kind": "talk",
+      "predicted": "ask_name",
+      "confidence": 0.8771,
+      "ok": true
+    },
+    {
+      "text": "who are you exactly",
+      "intent": "ask_name",
+      "kind": "talk",
+      "predicted": "ask_name",
+      "confidence": 0.5072,
+      "ok": true
+    },
+    {
+      "text": "may I ask your name please",
+      "intent": "ask_name",
+      "kind": "talk",
+      "predicted": "ask_name",
+      "confidence": 0.8185,
+      "ok": true
+    },
+    {
+      "text": "tell me your name",
+      "intent": "ask_name",
+      "kind": "talk",
+      "predicted": "ask_name",
+      "confidence": 0.8736,
+      "ok": true
+    },
+    {
+      "text": "what should i call you",
+      "intent": "ask_name",
+      "kind": "talk",
+      "predicted": "ask_name",
+      "confidence": 0.8119,
+      "ok": true
+    },
+    {
+      "text": "can you help me please",
+      "intent": "ask_help",
+      "kind": "talk",
+      "predicted": "ask_help",
+      "confidence": 0.9658,
+      "ok": true
+    },
+    {
+      "text": "help, I need help",
+      "intent": "ask_help",
+      "kind": "talk",
+      "predicted": "ask_help",
+      "confidence": 0.9805,
+      "ok": true
+    },
+    {
+      "text": "could you help us out",
+      "intent": "ask_help",
+      "kind": "talk",
+      "predicted": "ask_help",
+      "confidence": 0.8893,
+      "ok": true
+    },
+    {
+      "text": "please will you help me",
+      "intent": "ask_help",
+      "kind": "talk",
+      "predicted": "ask_help",
+      "confidence": 0.8729,
+      "ok": true
+    },
+    {
+      "text": "*Percy offers the gull a chip*",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.4985,
+      "ok": true
+    },
+    {
+      "text": "have a biscuit, on me",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.8935,
+      "ok": true
+    },
+    {
+      "text": "would you like a sandwich",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.6192,
+      "ok": true
+    },
+    {
+      "text": "here is a chip for you",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_item",
+      "confidence": 0.4218,
+      "ok": false
+    },
+    {
+      "text": "i offer you a pastie",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.8152,
+      "ok": true
+    },
+    {
+      "text": "take this biscuit please",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.4627,
+      "ok": true
+    },
+    {
+      "text": "have some chips",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.8815,
+      "ok": true
+    },
+    {
+      "text": "i give you this shell",
+      "intent": "offer_item",
+      "kind": "action",
+      "predicted": "offer_item",
+      "confidence": 0.9287,
+      "ok": true
+    },
+    {
+      "text": "*Hadrian hands the rat a coin*",
+      "intent": "offer_item",
+      "kind": "action",
+      "predicted": "offer_item",
+      "confidence": 0.334,
+      "ok": true
+    },
+    {
+      "text": "take this flower, a gift",
+      "intent": "offer_item",
+      "kind": "action",
+      "predicted": "offer_item",
+      "confidence": 0.9453,
+      "ok": true
+    },
+    {
+      "text": "here is a key for you",
+      "intent": "offer_item",
+      "kind": "action",
+      "predicted": "offer_item",
+      "confidence": 0.3263,
+      "ok": true
+    },
+    {
+      "text": "a rope, as a gift, take it",
+      "intent": "offer_item",
+      "kind": "action",
+      "predicted": "offer_item",
+      "confidence": 0.8777,
+      "ok": true
+    },
+    {
+      "text": "want to hear a joke",
+      "intent": "joke",
+      "kind": "talk",
+      "predicted": "joke",
+      "confidence": 0.8389,
+      "ok": true
+    },
+    {
+      "text": "why did the gull cross the quay",
+      "intent": "joke",
+      "kind": "talk",
+      "predicted": "joke",
+      "confidence": 0.8398,
+      "ok": true
+    },
+    {
+      "text": "knock knock, joke time",
+      "intent": "joke",
+      "kind": "talk",
+      "predicted": "joke",
+      "confidence": 0.9704,
+      "ok": true
+    },
+    {
+      "text": "here is a funny one for you",
+      "intent": "joke",
+      "kind": "talk",
+      "predicted": "joke",
+      "confidence": 0.5774,
+      "ok": true
+    },
+    {
+      "text": "tell a joke, make me laugh",
+      "intent": "joke",
+      "kind": "talk",
+      "predicted": "joke",
+      "confidence": 0.9979,
+      "ok": true
+    },
+    {
+      "text": "*sing a little shanty*",
+      "intent": "music",
+      "kind": "action",
+      "predicted": "music",
+      "confidence": 0.7342,
+      "ok": true
+    },
+    {
+      "text": "I will sing you a song",
+      "intent": "music",
+      "kind": "action",
+      "predicted": "music",
+      "confidence": 0.741,
+      "ok": true
+    },
+    {
+      "text": "sing with me please",
+      "intent": "music",
+      "kind": "action",
+      "predicted": "music",
+      "confidence": 0.7101,
+      "ok": true
+    },
+    {
+      "text": "let us sing together now",
+      "intent": "music",
+      "kind": "action",
+      "predicted": "music",
+      "confidence": 0.5807,
+      "ok": true
+    },
+    {
+      "text": "*Percy dances a silly jig*",
+      "intent": "dance",
+      "kind": "action",
+      "predicted": "dance",
+      "confidence": 0.7162,
+      "ok": true
+    },
+    {
+      "text": "dance with me a little",
+      "intent": "dance",
+      "kind": "action",
+      "predicted": "dance",
+      "confidence": 0.87,
+      "ok": true
+    },
+    {
+      "text": "I do a little dance for you",
+      "intent": "dance",
+      "kind": "action",
+      "predicted": "dance",
+      "confidence": 0.7875,
+      "ok": true
+    },
+    {
+      "text": "*pats the gull gently*",
+      "intent": "pet",
+      "kind": "action",
+      "predicted": "pet",
+      "confidence": 0.8617,
+      "ok": true
+    },
+    {
+      "text": "I pat the rat on the head",
+      "intent": "pet",
+      "kind": "action",
+      "predicted": "pet",
+      "confidence": 0.8821,
+      "ok": true
+    },
+    {
+      "text": "*gives the knot a friendly pat*",
+      "intent": "pet",
+      "kind": "action",
+      "predicted": "pet",
+      "confidence": 0.7017,
+      "ok": true
+    },
+    {
+      "text": "gentle pat, there there",
+      "intent": "pet",
+      "kind": "action",
+      "predicted": "pet",
+      "confidence": 0.438,
+      "ok": true
+    },
+    {
+      "text": "please spare me, no fighting",
+      "intent": "mercy_ask",
+      "kind": "talk",
+      "predicted": "mercy_ask",
+      "confidence": 0.9912,
+      "ok": true
+    },
+    {
+      "text": "mercy please, I surrender",
+      "intent": "mercy_ask",
+      "kind": "talk",
+      "predicted": "mercy_ask",
+      "confidence": 0.7249,
+      "ok": true
+    },
+    {
+      "text": "can we stop fighting please",
+      "intent": "mercy_ask",
+      "kind": "talk",
+      "predicted": "mercy_ask",
+      "confidence": 0.864,
+      "ok": true
+    },
+    {
+      "text": "no need to hurt me, mercy",
+      "intent": "mercy_ask",
+      "kind": "talk",
+      "predicted": "mercy_ask",
+      "confidence": 0.9129,
+      "ok": true
+    },
+    {
+      "text": "goodbye then, I will go",
+      "intent": "leave",
+      "kind": "talk",
+      "predicted": "leave",
+      "confidence": 0.8518,
+      "ok": true
+    },
+    {
+      "text": "farewell, see you later",
+      "intent": "leave",
+      "kind": "talk",
+      "predicted": "leave",
+      "confidence": 0.7508,
+      "ok": true
+    },
+    {
+      "text": "I must leave now, goodbye",
+      "intent": "leave",
+      "kind": "talk",
+      "predicted": "leave",
+      "confidence": 0.9898,
+      "ok": true
+    },
+    {
+      "text": "thank you very much indeed",
+      "intent": "thanks",
+      "kind": "talk",
+      "predicted": "thanks",
+      "confidence": 0.7662,
+      "ok": true
+    },
+    {
+      "text": "thanks sailor, cheers",
+      "intent": "thanks",
+      "kind": "talk",
+      "predicted": "thanks",
+      "confidence": 0.7954,
+      "ok": true
+    },
+    {
+      "text": "thank you kindly for that",
+      "intent": "thanks",
+      "kind": "talk",
+      "predicted": "thanks",
+      "confidence": 0.8764,
+      "ok": true
+    },
+    {
+      "text": "why are you standing here",
+      "intent": "question",
+      "kind": "talk",
+      "predicted": "question",
+      "confidence": 0.4945,
+      "ok": true
+    },
+    {
+      "text": "what do you want exactly",
+      "intent": "question",
+      "kind": "talk",
+      "predicted": "question",
+      "confidence": 0.7474,
+      "ok": true
+    },
+    {
+      "text": "where is the ferry please",
+      "intent": "question",
+      "kind": "talk",
+      "predicted": "question",
+      "confidence": 0.7459,
+      "ok": true
+    },
+    {
+      "text": "how did you get here",
+      "intent": "question",
+      "kind": "talk",
+      "predicted": "question",
+      "confidence": 0.6973,
+      "ok": true
+    },
+    {
+      "text": "what happened to the tide",
+      "intent": "question",
+      "kind": "talk",
+      "predicted": "question",
+      "confidence": 0.6544,
+      "ok": true
+    },
+    {
+      "text": "I will listen, go on",
+      "intent": "listen",
+      "kind": "talk",
+      "predicted": "listen",
+      "confidence": 0.977,
+      "ok": true
+    },
+    {
+      "text": "tell me more, I hear you",
+      "intent": "listen",
+      "kind": "talk",
+      "predicted": "listen",
+      "confidence": 0.9682,
+      "ok": true
+    },
+    {
+      "text": "speak plainly, I am listening",
+      "intent": "listen",
+      "kind": "talk",
+      "predicted": "listen",
+      "confidence": 0.7712,
+      "ok": true
+    },
+    {
+      "text": "nice weather on the quay",
+      "intent": "chat",
+      "kind": "talk",
+      "predicted": "chat",
+      "confidence": 0.8173,
+      "ok": true
+    },
+    {
+      "text": "the tide is lovely today",
+      "intent": "chat",
+      "kind": "talk",
+      "predicted": "chat",
+      "confidence": 0.8068,
+      "ok": true
+    },
+    {
+      "text": "quiet morning by the harbour",
+      "intent": "chat",
+      "kind": "talk",
+      "predicted": "chat",
+      "confidence": 0.6603,
+      "ok": true
+    },
+    {
+      "text": ">be Zander and wave at the gull",
+      "intent": "greet",
+      "kind": "action",
+      "predicted": "greet",
+      "confidence": 0.3794,
+      "ok": true
+    },
+    {
+      "text": ">be Percy offering a chip to the gull",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.4389,
+      "ok": true
+    },
+    {
+      "text": ">be Hadrian apologising softly",
+      "intent": "apologise",
+      "kind": "action",
+      "predicted": "apologise",
+      "confidence": 0.9539,
+      "ok": true
+    },
+    {
+      "text": ">be Zander singing a shanty",
+      "intent": "music",
+      "kind": "action",
+      "predicted": "music",
+      "confidence": 0.6869,
+      "ok": true
+    },
+    {
+      "text": ">be Konrad asking its name",
+      "intent": "ask_name",
+      "kind": "action",
+      "predicted": "ask_name",
+      "confidence": 0.4491,
+      "ok": true
+    },
+    {
+      "text": ">be Zander telling a joke",
+      "intent": "joke",
+      "kind": "action",
+      "predicted": "joke",
+      "confidence": 0.8625,
+      "ok": true
+    },
+    {
+      "text": ">be Percy patting the crab",
+      "intent": "pet",
+      "kind": "action",
+      "predicted": "greet",
+      "confidence": 0.1769,
+      "ok": false
+    },
+    {
+      "text": ">be Zander dancing politely",
+      "intent": "dance",
+      "kind": "action",
+      "predicted": "dance",
+      "confidence": 0.5268,
+      "ok": true
+    },
+    {
+      "text": "*offers the sailor a biscuit*",
+      "intent": "offer_food",
+      "kind": "action",
+      "predicted": "offer_food",
+      "confidence": 0.8985,
+      "ok": true
+    },
+    {
+      "text": "*bows and says sorry*",
+      "intent": "apologise",
+      "kind": "action",
+      "predicted": "apologise",
+      "confidence": 0.7566,
+      "ok": true
+    },
+    {
+      "text": "plese spare me",
+      "intent": "mercy_ask",
+      "kind": "talk",
+      "predicted": "mercy_ask",
+      "confidence": 0.909,
+      "ok": true
+    },
+    {
+      "text": "thnaks very much",
+      "intent": "thanks",
+      "kind": "talk",
+      "predicted": "compliment",
+      "confidence": 0.2089,
+      "ok": false
+    },
+    {
+      "text": "helllo gull, hi",
+      "intent": "greet",
+      "kind": "talk",
+      "predicted": "greet",
+      "confidence": 0.9684,
+      "ok": true
+    },
+    {
+      "text": "wich way is the ferry",
+      "intent": "question",
+      "kind": "talk",
+      "predicted": "question",
+      "confidence": 0.3243,
+      "ok": true
+    },
+    {
+      "text": "*Konrad spins and dances*",
+      "intent": "dance",
+      "kind": "action",
+      "predicted": "dance",
+      "confidence": 0.6665,
+      "ok": true
+    }
+  ]
+}

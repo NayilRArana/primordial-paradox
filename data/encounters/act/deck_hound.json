@@ -1,0 +1,244 @@
+{
+ "enemy_id": "deck_hound",
+ "name": "Deck Hound",
+ "personality": {
+  "traits": [
+   "the rope",
+   "the rope end in its teeth",
+   "fears the boot"
+  ],
+  "humor": "Thin rope yard dog, wary and terse: a reply is a movement, not speech, three or four flat words of narration, never warm, never a plea.",
+  "speech_style": "Thin rope yard dog, wary and terse: a reply is a movement, not speech, three or four flat words of narration, never warm, never a plea."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "A low growl, then a thump.",
+    "It sniffs the salt on you.",
+    "It settles, watching you."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about the salt on your hands\".",
+   "enemy_reply": [
+    "Its ears come up.",
+    "The tail moves once."
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "A low growl. Then a thump.",
+    "It sniffs the salt on your"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after salt on hands, kindly*",
+   "enemy_reply": [
+    "Its ears come up.",
+    "The tail moves once."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after salt on hands*",
+   "enemy_reply": [
+    "A low growl. Then a thump.",
+    "It sniffs the salt on your"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your rope is noted.\"",
+   "enemy_reply": [
+    "Its ears come up.",
+    "The tail moves once."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after salt on hands*",
+   "enemy_reply": [
+    "A low growl. Then a thump.",
+    "It sniffs the salt on your"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "A growl starts low.",
+    "It shows its teeth."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_the_rope": [
+    "rope",
+    "line",
+    "knot",
+    "tied",
+    "chew",
+    "Is that your rope"
+   ],
+   "ask_the_salt_on_your_hands": [
+    "salt",
+    "hand",
+    "smell",
+    "brine",
+    "sea",
+    "Hold out your hand"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Its ears come up.",
+    "The tail moves once.",
+    "Overtime."
+   ],
+   "joke": [
+    "It sniffs the salt on your",
+    "hands.",
+    "It waits. You have the"
+   ],
+   "offer_food": [
+    "Overtime.",
+    "It lets you near the rope.",
+    "Its ears come up."
+   ],
+   "apologise": [
+    "It sniffs the salt on your",
+    "hands.",
+    "It waits. You have the"
+   ],
+   "sing": [
+    "hands.",
+    "It waits. You have the",
+    "knife."
+   ],
+   "ask_the_rope": [
+    "Its ears come up.",
+    "The tail moves once.",
+    "Overtime."
+   ],
+   "ask_the_salt_on_your_hands": [
+    "The tail moves once.",
+    "Overtime.",
+    "It lets you near the rope."
+   ],
+   "threaten": [
+    "A growl starts low.",
+    "It shows its teeth.",
+    "The rope goes taut in its"
+   ],
+   "flirt": [
+    "The tail moves once.",
+    "Overtime.",
+    "It lets you near the rope."
+   ]
+  },
+  "fallback": [
+   "A low growl. Then a thump.",
+   "It sniffs the salt on your",
+   "hands."
+  ]
+ }
+}

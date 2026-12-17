@@ -1,0 +1,150 @@
+{
+ "zander": {
+  "traits": [
+   "19",
+   "first year student",
+   "Zeus reborn",
+   "static sparks",
+   "earnest and blurting",
+   "light blue bomber and earbuds"
+  ],
+  "voice": "Sincere, quick, a bit breathless. Asks plainly, offers food, means it. Drops into awe when the sky sparks.",
+  "signature_acts": [
+   {
+    "id": "zander_offer_biscuit",
+    "label": "Offer a biscuit",
+    "kind": "action",
+    "player_text": "*Zander offers a biscuit, and waits*"
+   },
+   {
+    "id": "zander_ask_plainly",
+    "label": "Ask plainly",
+    "kind": "talk",
+    "player_text": "\"Tell me straight. How is it?\""
+   },
+   {
+    "id": "zander_share_earbud",
+    "label": "Share an earbud",
+    "kind": "action",
+    "player_text": "*Zander offers one earbud, hopefully*"
+   },
+   {
+    "id": "zander_apologise",
+    "label": "Apologise at once",
+    "kind": "talk",
+    "player_text": "\"Sorry. Sorry. I mean well.\""
+   }
+  ]
+ },
+ "percy": {
+  "traits": [
+   "23",
+   "Royal Navy lieutenant",
+   "Poseidon reborn",
+   "clipped and naval",
+   "plain speech",
+   "trident and sea air"
+  ],
+  "voice": "Flat, clipped, superior, two short clauses at most. Calls people by name. No filler, no flattery.",
+  "signature_acts": [
+   {
+    "id": "percy_salute",
+    "label": "Naval salute",
+    "kind": "action",
+    "player_text": "*Percy salutes with great solemnity*"
+   },
+   {
+    "id": "percy_state_plainly",
+    "label": "State it plainly",
+    "kind": "talk",
+    "player_text": "\"Plainly then. Answer.\""
+   },
+   {
+    "id": "percy_offer_tea",
+    "label": "Offer tea, correctly",
+    "kind": "action",
+    "player_text": "*Percy offers tea. Correct milk first*"
+   },
+   {
+    "id": "percy_log_it",
+    "label": "Log it",
+    "kind": "talk",
+    "player_text": "\"Noted. Logged. Carry on.\""
+   }
+  ]
+ },
+ "hadrian": {
+  "traits": [
+   "27",
+   "data centre CEO",
+   "Hades reborn",
+   "dry and exact",
+   "dark suit and gems",
+   "pale from server halls"
+  ],
+  "voice": "Dry understatement, precise, faintly amused. Treats chaos as a badly filed report. Rare praise lands hard.",
+  "signature_acts": [
+   {
+    "id": "hadrian_solemn_nod",
+    "label": "Solemn nod",
+    "kind": "action",
+    "player_text": "*Hadrian nods, exact and dry*"
+   },
+   {
+    "id": "hadrian_dry_compliment",
+    "label": "Dry compliment",
+    "kind": "talk",
+    "player_text": "\"For the record, that was noted.\""
+   },
+   {
+    "id": "hadrian_offer_silence",
+    "label": "Offer silence",
+    "kind": "action",
+    "player_text": "*Hadrian stands quiet. Perfectly quiet*"
+   },
+   {
+    "id": "hadrian_file_it",
+    "label": "File it mentally",
+    "kind": "talk",
+    "player_text": "\"Filed. No further action.\""
+   }
+  ]
+ },
+ "konrad": {
+  "traits": [
+   "47",
+   "AI research scientist",
+   "Kronos reborn",
+   "patient and fatherly",
+   "checks his wristwatch",
+   "sickle keyring"
+  ],
+  "voice": "Warm, unhurried, time aware. Gives people room to finish. Asks about time, seasons and second chances.",
+  "signature_acts": [
+   {
+    "id": "konrad_check_watch",
+    "label": "Check watch, then wait",
+    "kind": "action",
+    "player_text": "*Konrad checks his watch, then waits*"
+   },
+   {
+    "id": "konrad_give_time",
+    "label": "Give time",
+    "kind": "talk",
+    "player_text": "\"We have time. Take it.\""
+   },
+   {
+    "id": "konrad_harvest_question",
+    "label": "Ask about harvest",
+    "kind": "talk",
+    "player_text": "\"What season was that, then?\""
+   },
+   {
+    "id": "konrad_make_tea",
+    "label": "Make proper tea",
+    "kind": "action",
+    "player_text": "*Konrad makes tea. Waits for the kettle*"
+   }
+  ]
+ }
+}

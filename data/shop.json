@@ -207,6 +207,56 @@
       "not_sold": [],
       "not_sold_note": "The Bloke By The Bins stands on the quay at 41,18 after Morgan is resolved and only while project.json substances_enabled is true.",
       "sell_rate_percent": 50
+    },
+    {
+      "id": "ye_olde_curiosities",
+      "name": "Ye Olde Curiosity",
+      "location": "southampton_town_quay",
+      "npc_line": "Fine teas, token buns. No refunds, love.",
+      "currency": "gold",
+      "inventory": [
+        {
+          "item": "parking_ticket",
+          "price": 15,
+          "service": "pay_wanted_fine",
+          "service_note": "Price is replaced at buy time by postcredits.json wanted.fine_gold_by_star for the current wanted stars."
+        },
+        {
+          "item": "proper_cuppa",
+          "price": 6
+        },
+        {
+          "item": "treasure_bun",
+          "price": 7
+        },
+        {
+          "item": "rhyming_fizz",
+          "price": 8
+        },
+        {
+          "item": "fizzy_seaweed",
+          "price": 9
+        },
+        {
+          "item": "rainbow_rock_candy",
+          "price": 10
+        },
+        {
+          "item": "mystery_pasty",
+          "price": 11
+        },
+        {
+          "item": "suspiciously_strong_tea",
+          "price": 12
+        },
+        {
+          "item": "lucky_pickle",
+          "price": 14
+        }
+      ],
+      "not_sold": [],
+      "not_sold_note": "Mrs Oddbody stands on the quay at 40,18 after the credits. The fine row pays the current wanted fine instead of giving an item.",
+      "sell_rate_percent": 50
     }
   ],
   "starting_gold": 0,

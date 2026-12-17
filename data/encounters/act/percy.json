@@ -1,0 +1,245 @@
+{
+ "enemy_id": "percy",
+ "name": "PERCY",
+ "personality": {
+  "traits": [
+   "plain speech",
+   "to be answered plainly",
+   "fears the veil question he cannot answer"
+  ],
+  "humor": "Royal Navy lieutenant carrying a god: flat, clipped, superior, classical cadence, drops articles, two short clauses at most, never chatty.",
+  "speech_style": "Royal Navy lieutenant carrying a god: flat, clipped, superior, classical cadence, drops articles, two short clauses at most, never chatty."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "HEARD YOU. SOD OFF NOW.",
+    "ASK ME ABOUT THE VEIL.",
+    "AND DO IT PLAINLY."
+   ],
+   "mercy": 50,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about the sea\".",
+   "enemy_reply": [
+    "THE SEA HEARS YOU. SO DO I.",
+    "THAT IS CLOSER TO THE TRUTH."
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "STATE YOUR QUESTION.",
+    "WORDS. THE SEA HEARS WORSE."
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after sea, kindly*",
+   "enemy_reply": [
+    "THE SEA HEARS YOU. SO DO I.",
+    "THAT IS CLOSER TO THE TRUTH."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. plain speech. Answer.\"",
+   "enemy_reply": [
+    "STATE YOUR QUESTION.",
+    "WORDS. THE SEA HEARS WORSE."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes sea, dryly*",
+   "enemy_reply": [
+    "ASK PLAINLY. I AM LISTENING.",
+    "ONE HONEST ANSWER. EARNED."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after sea*",
+   "enemy_reply": [
+    "STATE YOUR QUESTION.",
+    "WORDS. THE SEA HEARS WORSE."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "DO NOT DRESS ME IN TITLES.",
+    "THAT IS THE WRONG QUESTION."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_plain_speech": [
+    "plain",
+    "plainly",
+    "straight",
+    "no riddles",
+    "honest",
+    "simple",
+    "ask it plainly"
+   ],
+   "ask_the_sea": [
+    "sea",
+    "tide",
+    "salt",
+    "water",
+    "current",
+    "the tide turns anyway"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "THE SEA HEARS YOU. SO DO I.",
+    "THAT IS CLOSER TO THE TRUTH.",
+    "MAKE YOUR POINT. BRIEFLY."
+   ],
+   "joke": [
+    "WORDS. THE SEA HEARS WORSE.",
+    "MAKE YOUR POINT. BRIEFLY.",
+    "STATE YOUR QUESTION."
+   ],
+   "offer_food": [
+    "THE SEA HEARS YOU. SO DO I.",
+    "THAT IS CLOSER TO THE TRUTH.",
+    "MAKE YOUR POINT. BRIEFLY."
+   ],
+   "apologise": [
+    "WORDS. THE SEA HEARS WORSE.",
+    "MAKE YOUR POINT. BRIEFLY.",
+    "STATE YOUR QUESTION."
+   ],
+   "sing": [
+    "MAKE YOUR POINT. BRIEFLY.",
+    "STATE YOUR QUESTION.",
+    "WORDS. THE SEA HEARS WORSE."
+   ],
+   "ask_plain_speech": [
+    "THE SEA HEARS YOU. SO DO I.",
+    "THAT IS CLOSER TO THE TRUTH.",
+    "MAKE YOUR POINT. BRIEFLY."
+   ],
+   "ask_the_sea": [
+    "THAT IS CLOSER TO THE TRUTH.",
+    "THE SEA HEARS YOU. SO DO I.",
+    "MAKE YOUR POINT. BRIEFLY."
+   ],
+   "threaten": [
+    "DO NOT DRESS ME IN TITLES.",
+    "THAT IS THE WRONG QUESTION.",
+    "MAKE YOUR POINT. BRIEFLY."
+   ],
+   "flirt": [
+    "THAT IS CLOSER TO THE TRUTH.",
+    "THE SEA HEARS YOU. SO DO I.",
+    "MAKE YOUR POINT. BRIEFLY."
+   ]
+  },
+  "fallback": [
+   "STATE YOUR QUESTION.",
+   "WORDS. THE SEA HEARS WORSE.",
+   "MAKE YOUR POINT. BRIEFLY."
+  ]
+ }
+}

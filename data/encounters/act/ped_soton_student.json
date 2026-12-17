@@ -1,0 +1,216 @@
+{
+ "enemy_id": "ped_soton_student",
+ "name": "Soton Student",
+ "personality": {
+  "traits": [
+   "brunch and totebags",
+   "Quiet library seat near window",
+   "fears Solent students laughing at me"
+  ],
+  "humor": "Posh, breezy, proud, tote swinging, tea sipping, unbothered",
+  "speech_style": "Posh, breezy, proud, tote swinging, tea sipping, unbothered"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about lectures.",
+   "enemy_reply": [
+    "He sighs at attendance.",
+    "Mum pays for oat lattes.",
+    "My dissertation is on the"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love my tote bag",
+    "Brunch beats nine o clock"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I brought my coat again",
+    "I nap under a warm tree"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your brunch totebags is noted.\"",
+   "enemy_reply": [
+    "I love my tote bag",
+    "Brunch beats nine o clock"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I brought my coat again",
+    "I nap under a warm tree"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Solent chat upsets me",
+    "I did attend one lecture"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_brunch_and_totebags": [
+    "brunch",
+    "totebag",
+    "russell",
+    "highfield",
+    "hello friend please brunch and totebag"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please russell and highfield"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love my tote bag",
+    "Brunch beats nine o clock",
+    "Russell Group pride, mine"
+   ],
+   "joke": [
+    "I nap under a warm tree",
+    "My bus was late today",
+    "I brought my coat again"
+   ],
+   "offer_food": [
+    "Russell Group pride, mine",
+    "I love my tote bag",
+    "Brunch beats nine o clock"
+   ],
+   "apologise": [
+    "I nap under a warm tree",
+    "My bus was late today",
+    "I brought my coat again"
+   ],
+   "sing": [
+    "My bus was late today",
+    "I brought my coat again",
+    "I nap under a warm tree"
+   ],
+   "ask_brunch_and_totebags": [
+    "I love my tote bag",
+    "Brunch beats nine o clock",
+    "Russell Group pride, mine"
+   ],
+   "ask_a_good_cuppa": [
+    "Brunch beats nine o clock",
+    "Russell Group pride, mine",
+    "I love my tote bag"
+   ],
+   "threaten": [
+    "Solent chat upsets me",
+    "I did attend one lecture",
+    "My dad funds my lifestyle"
+   ],
+   "flirt": [
+    "Brunch beats nine o clock",
+    "Russell Group pride, mine",
+    "I love my tote bag"
+   ]
+  },
+  "fallback": [
+   "I brought my coat again",
+   "I nap under a warm tree",
+   "My bus was late today"
+  ]
+ }
+}

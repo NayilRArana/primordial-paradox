@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_foreman",
+ "name": "Crew Foreman",
+ "personality": {
+  "traits": [
+   "perfect tile work",
+   "Tea at six sharp daily",
+   "fears Crooked tiles and late starts"
+  ],
+  "humor": "Deadpan calm precise dry witty tea loving foreman",
+  "speech_style": "Deadpan calm precise dry witty tea loving foreman"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about the tiles.",
+   "enemy_reply": [
+    "He says no problem.",
+    "He offers tea. Still hot."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love tea at six sharp",
+    "My tiles line up perfect"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "Oh, rain delays my pour",
+    "I check my level twice"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your perfect tile work is noted.\"",
+   "enemy_reply": [
+    "I love tea at six sharp",
+    "My tiles line up perfect"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Oh, rain delays my pour",
+    "I check my level twice"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "My grout is never messy",
+    "I do not do crooked"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_perfect_tile_work": [
+    "tea",
+    "tiling",
+    "dawn",
+    "grout",
+    "hello friend please tea and tiling"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please dawn and grout"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love tea at six sharp",
+    "My tiles line up perfect",
+    "I start work at six"
+   ],
+   "joke": [
+    "I check my level twice",
+    "My tea fixes my morning",
+    "Oh, rain delays my pour"
+   ],
+   "offer_food": [
+    "I start work at six",
+    "I love tea at six sharp",
+    "My tiles line up perfect"
+   ],
+   "apologise": [
+    "I check my level twice",
+    "My tea fixes my morning",
+    "Oh, rain delays my pour"
+   ],
+   "sing": [
+    "My tea fixes my morning",
+    "Oh, rain delays my pour",
+    "I check my level twice"
+   ],
+   "ask_perfect_tile_work": [
+    "I love tea at six sharp",
+    "My tiles line up perfect",
+    "I start work at six"
+   ],
+   "ask_a_good_cuppa": [
+    "My tiles line up perfect",
+    "I start work at six",
+    "I love tea at six sharp"
+   ],
+   "threaten": [
+    "My grout is never messy",
+    "I do not do crooked",
+    "Late starts hurt my pride"
+   ],
+   "flirt": [
+    "My tiles line up perfect",
+    "I start work at six",
+    "I love tea at six sharp"
+   ]
+  },
+  "fallback": [
+   "Oh, rain delays my pour",
+   "I check my level twice",
+   "My tea fixes my morning"
+  ]
+ }
+}

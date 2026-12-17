@@ -1,0 +1,228 @@
+{
+ "enemy_id": "rope_knot",
+ "name": "Pier Knot",
+ "personality": {
+  "traits": [
+   "untangling",
+   "to be left alone",
+   "fears a sharp knife"
+  ],
+  "humor": "Tight, tangled, grumbling; repeats itself, corrects itself.",
+  "speech_style": "Tight, tangled, grumbling; repeats itself, corrects itself."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You try to untie it.",
+   "enemy_reply": [
+    "It pulls tighter."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "migrated_2",
+   "label": "Migrated talk 2",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You let it win this round.",
+   "enemy_reply": [
+    "I am tied. That is all."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after being useful, kindly*",
+   "enemy_reply": [
+    "No. Not that end. The other.",
+    "I hold. I hold. That is the"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after being useful*",
+   "enemy_reply": [
+    "I am tied. That is all.",
+    "Say it once. I heard it."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes being useful, dryly*",
+   "enemy_reply": [
+    "No. Not that end. The other.",
+    "I hold. I hold. That is the"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. untangling. Take it.\"",
+   "enemy_reply": [
+    "I am tied. That is all.",
+    "Say it once. I heard it."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Knife. No. No knife.",
+    "Nobody tied me. Nobody."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_untangling": [
+    "untie",
+    "loose",
+    "pull",
+    "end",
+    "free",
+    "Let me find the end"
+   ],
+   "ask_being_useful": [
+    "useful",
+    "hold",
+    "moor",
+    "tie",
+    "job",
+    "The ship still needs a line"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "No. Not that end. The other.",
+    "I hold. I hold. That is the",
+    "job."
+   ],
+   "joke": [
+    "Say it once. I heard it.",
+    "You are not the end of me.",
+    "I am tied. That is all."
+   ],
+   "offer_food": [
+    "job.",
+    "Loose? It is never loose.",
+    "No. Not that end. The other."
+   ],
+   "apologise": [
+    "Say it once. I heard it.",
+    "You are not the end of me.",
+    "I am tied. That is all."
+   ],
+   "sing": [
+    "You are not the end of me.",
+    "I am tied. That is all.",
+    "Say it once. I heard it."
+   ],
+   "ask_untangling": [
+    "No. Not that end. The other.",
+    "I hold. I hold. That is the",
+    "job."
+   ],
+   "ask_being_useful": [
+    "I hold. I hold. That is the",
+    "job.",
+    "Loose? It is never loose."
+   ],
+   "threaten": [
+    "Knife. No. No knife.",
+    "Nobody tied me. Nobody.",
+    "Pull again. See what"
+   ],
+   "flirt": [
+    "I hold. I hold. That is the",
+    "job.",
+    "Loose? It is never loose."
+   ]
+  },
+  "fallback": [
+   "I am tied. That is all.",
+   "Say it once. I heard it.",
+   "You are not the end of me."
+  ]
+ }
+}

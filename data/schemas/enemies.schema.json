@@ -89,6 +89,24 @@
           "minLength": 1,
           "description": "Optional art index name of the enemy big sheet from this crossing on. The director swaps the enemy battle sprite to this name when the phase is entered, so a transform reads as a new figure. Absent means the sprite the row already drew."
         },
+        "mercy_at_or_above": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Optional mercy meter value, out of 100, at or above which the row is also entered: either this or hp_at_or_below, whichever comes first, fires the crossing once (2026-12-17). Absent means hp alone, exactly as before."
+        },
+        "quip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Optional one line from the enemy at this crossing, played instead of line_id's board. Absent means line_id plays as before."
+        },
+        "transition_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300,
+          "description": "Optional flash length in steps before a sprite swap lands: held pending behind the flash and the quip or line board, never swapped in the same step as the crossing (2026-12-17). Absent means the sprite above swaps at once, as before."
+        },
         "attack": {
           "$ref": "#/$defs/attack"
         }

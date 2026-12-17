@@ -1,0 +1,243 @@
+{
+ "enemy_id": "navy_sailor",
+ "name": "Navy Sailor",
+ "personality": {
+  "traits": [
+   "the long watch",
+   "the watch to end",
+   "fears the bridge"
+  ],
+  "humor": "Lower deck watch keeper, tired, clipped, short flat sentences, no poetry, nothing warmer than dry.",
+  "speech_style": "Lower deck watch keeper, tired, clipped, short flat sentences, no poetry, nothing warmer than dry."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "Not on the list, git.",
+    "The bridge has cameras.",
+    "Go. My watch ends soon."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about tiredness\".",
+   "enemy_reply": [
+    "A smoke? After this, maybe.",
+    "Do not say that too loud."
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "You are not on the list.",
+    "The watch is long. That is"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. the long watch. How is it?\"",
+   "enemy_reply": [
+    "A smoke? After this, maybe.",
+    "Do not say that too loud."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after tiredness*",
+   "enemy_reply": [
+    "You are not on the list.",
+    "The watch is long. That is"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes tiredness, dryly*",
+   "enemy_reply": [
+    "Go on then. Bridge is that",
+    "way."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after tiredness*",
+   "enemy_reply": [
+    "You are not on the list.",
+    "The watch is long. That is"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Say that again and this gets",
+    "loud."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_the_long_watch": [
+    "watch",
+    "hours",
+    "standing",
+    "shift",
+    "how long have you been out here"
+   ],
+   "ask_tiredness": [
+    "tired",
+    "sleep",
+    "rest",
+    "wrecked",
+    "exhausted",
+    "you look wrecked"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "A smoke? After this, maybe.",
+    "Do not say that too loud.",
+    "all."
+   ],
+   "joke": [
+    "The watch is long. That is",
+    "all.",
+    "Say what you came to say."
+   ],
+   "offer_food": [
+    "A smoke? After this, maybe.",
+    "Do not say that too loud.",
+    "all."
+   ],
+   "apologise": [
+    "The watch is long. That is",
+    "all.",
+    "Say what you came to say."
+   ],
+   "sing": [
+    "all.",
+    "Say what you came to say.",
+    "You are not on the list."
+   ],
+   "ask_the_long_watch": [
+    "A smoke? After this, maybe.",
+    "Do not say that too loud.",
+    "all."
+   ],
+   "ask_tiredness": [
+    "Do not say that too loud.",
+    "A smoke? After this, maybe.",
+    "all."
+   ],
+   "threaten": [
+    "Say that again and this gets",
+    "loud.",
+    "You are on the list now."
+   ],
+   "flirt": [
+    "Do not say that too loud.",
+    "A smoke? After this, maybe.",
+    "all."
+   ]
+  },
+  "fallback": [
+   "You are not on the list.",
+   "The watch is long. That is",
+   "all."
+  ]
+ }
+}

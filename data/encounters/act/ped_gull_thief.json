@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_gull_thief",
+ "name": "Chip Thief",
+ "personality": {
+  "traits": [
+   "crispy stolen chips",
+   "chips daily without chase",
+   "fears empty quays after rain"
+  ],
+  "humor": "bold squawky smug bragging about stolen crispy chips",
+  "speech_style": "bold squawky smug bragging about stolen crispy chips"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about the chips.",
+   "enemy_reply": [
+    "He heard the bag rustle.",
+    "He likes sea salt best."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I keep chips warm in sun.",
+    "My nest smells of fries."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. crispy stolen chips. Answer.\"",
+   "enemy_reply": [
+    "I patrol the quay for lunch.",
+    "Gulls gossip, I just listen."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I keep chips warm in sun.",
+    "My nest smells of fries."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I patrol the quay for lunch.",
+    "Gulls gossip, I just listen."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I hate empty quays at dawn.",
+    "Chasing me? I fear wet nets."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_crispy_stolen_chips": [
+    "chips",
+    "sunshine",
+    "salt",
+    "gliding",
+    "hello friend please chips and sunshine"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please salt and gliding"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I keep chips warm in sun.",
+    "My nest smells of fries.",
+    "I nap near dock crumbs."
+   ],
+   "joke": [
+    "Gulls gossip, I just listen.",
+    "I count crumbs, never coins.",
+    "I patrol the quay for lunch."
+   ],
+   "offer_food": [
+    "I nap near dock crumbs.",
+    "I keep chips warm in sun.",
+    "My nest smells of fries."
+   ],
+   "apologise": [
+    "Gulls gossip, I just listen.",
+    "I count crumbs, never coins.",
+    "I patrol the quay for lunch."
+   ],
+   "sing": [
+    "I count crumbs, never coins.",
+    "I patrol the quay for lunch.",
+    "Gulls gossip, I just listen."
+   ],
+   "ask_crispy_stolen_chips": [
+    "I keep chips warm in sun.",
+    "My nest smells of fries.",
+    "I nap near dock crumbs."
+   ],
+   "ask_a_good_cuppa": [
+    "My nest smells of fries.",
+    "I nap near dock crumbs.",
+    "I keep chips warm in sun."
+   ],
+   "threaten": [
+    "I hate empty quays at dawn.",
+    "Chasing me? I fear wet nets.",
+    "My wings ache in cold rain."
+   ],
+   "flirt": [
+    "My nest smells of fries.",
+    "I nap near dock crumbs.",
+    "I keep chips warm in sun."
+   ]
+  },
+  "fallback": [
+   "I patrol the quay for lunch.",
+   "Gulls gossip, I just listen.",
+   "I count crumbs, never coins."
+  ]
+ }
+}

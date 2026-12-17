@@ -1,0 +1,242 @@
+{
+ "enemy_id": "police_army_tank",
+ "name": "Tank",
+ "personality": {
+  "traits": [
+   "hot chips nightly",
+   "a big open field",
+   "fears narrow bridges"
+  ],
+  "humor": "Dry polite procedural calm grim understatement, army",
+  "speech_style": "Dry polite procedural calm grim understatement, army"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "The hatch clangs open.",
+    "He wipes his glasses.",
+    "The tracks tick."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about a good cuppa\".",
+   "enemy_reply": [
+    "I will log that, sir.",
+    "That is quite fair, sir."
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "I hold this position",
+    "I wait for the order"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I will log that, sir.",
+    "That is quite fair, sir."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I hold this position",
+    "I wait for the order"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your hot chips nightly is noted.\"",
+   "enemy_reply": [
+    "I will log that, sir.",
+    "That is quite fair, sir."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I hold this position",
+    "I wait for the order"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "That poked a sore spot",
+    "I prefer that stays quiet"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_hot_chips_nightly": [
+    "chips",
+    "gravy",
+    "tea",
+    "rest",
+    "hello friend please chips and gravy"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please tea and rest"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I will log that, sir.",
+    "That is quite fair, sir.",
+    "I will note that gladly"
+   ],
+   "joke": [
+    "I wait for the order",
+    "I watch the quay calmly",
+    "I hold this position"
+   ],
+   "offer_food": [
+    "I will note that gladly",
+    "I will log that, sir.",
+    "That is quite fair, sir."
+   ],
+   "apologise": [
+    "I wait for the order",
+    "I watch the quay calmly",
+    "I hold this position"
+   ],
+   "sing": [
+    "I watch the quay calmly",
+    "I hold this position",
+    "I wait for the order"
+   ],
+   "ask_hot_chips_nightly": [
+    "I will log that, sir.",
+    "That is quite fair, sir.",
+    "I will note that gladly"
+   ],
+   "ask_a_good_cuppa": [
+    "That is quite fair, sir.",
+    "I will note that gladly",
+    "I will log that, sir."
+   ],
+   "threaten": [
+    "That poked a sore spot",
+    "I prefer that stays quiet",
+    "I felt that one, thanks"
+   ],
+   "flirt": [
+    "That is quite fair, sir.",
+    "I will note that gladly",
+    "I will log that, sir."
+   ]
+  },
+  "fallback": [
+   "I hold this position",
+   "I wait for the order",
+   "I watch the quay calmly"
+  ]
+ }
+}

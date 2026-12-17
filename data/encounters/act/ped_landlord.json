@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_landlord",
+ "name": "Pub Landlord",
+ "personality": {
+  "traits": [
+   "quiz night fun",
+   "Full house quiz night",
+   "fears Roof leaks flooding bar"
+  ],
+  "humor": "Polite firm warm teasing calm chats quizzes rain",
+  "speech_style": "Polite firm warm teasing calm chats quizzes rain"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask for a quiz hint.",
+   "enemy_reply": [
+    "He slides crisps closer.",
+    "He asks which pub quiz."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love quiz night crowds",
+    "My curry night beats rain"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. quiz night fun. Answer.\"",
+   "enemy_reply": [
+    "Rain today, I brought tea",
+    "I refill pints, one moment"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love quiz night crowds",
+    "My curry night beats rain"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Rain today, I brought tea",
+    "I refill pints, one moment"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "My roof leaks, hush now",
+    "I hate drip drip sounds"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_quiz_night_fun": [
+    "quiz",
+    "curry",
+    "chat",
+    "regulars",
+    "hello friend please quiz and curry"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please chat and regulars"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love quiz night crowds",
+    "My curry night beats rain",
+    "I love my regulars chats"
+   ],
+   "joke": [
+    "I refill pints, one moment",
+    "I say toilet is for all",
+    "Rain today, I brought tea"
+   ],
+   "offer_food": [
+    "I love my regulars chats",
+    "I love quiz night crowds",
+    "My curry night beats rain"
+   ],
+   "apologise": [
+    "I refill pints, one moment",
+    "I say toilet is for all",
+    "Rain today, I brought tea"
+   ],
+   "sing": [
+    "I say toilet is for all",
+    "Rain today, I brought tea",
+    "I refill pints, one moment"
+   ],
+   "ask_quiz_night_fun": [
+    "I love quiz night crowds",
+    "My curry night beats rain",
+    "I love my regulars chats"
+   ],
+   "ask_a_good_cuppa": [
+    "My curry night beats rain",
+    "I love my regulars chats",
+    "I love quiz night crowds"
+   ],
+   "threaten": [
+    "My roof leaks, hush now",
+    "I hate drip drip sounds",
+    "I mop puddles in bar"
+   ],
+   "flirt": [
+    "My curry night beats rain",
+    "I love my regulars chats",
+    "I love quiz night crowds"
+   ]
+  },
+  "fallback": [
+   "Rain today, I brought tea",
+   "I refill pints, one moment",
+   "I say toilet is for all"
+  ]
+ }
+}

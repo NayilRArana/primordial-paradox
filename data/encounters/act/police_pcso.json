@@ -1,0 +1,215 @@
+{
+ "enemy_id": "police_pcso",
+ "name": "PCSO",
+ "personality": {
+  "traits": [
+   "quiet tea breaks",
+   "I want a quieter shift",
+   "fears I fear noisy confrontations"
+  ],
+  "humor": "Dry polite procedural British understated nervous hi vis",
+  "speech_style": "Dry polite procedural British understated nervous hi vis"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You speak to him.",
+   "enemy_reply": [
+    "He said morning, sir.",
+    "His radio crackles."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. quiet tea breaks. How is it?\"",
+   "enemy_reply": [
+    "I love a quiet patrol route.",
+    "My tea goes cold too often."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "Weather remains as",
+    "I logged that on Tuesday."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love a quiet patrol route.",
+    "My tea goes cold too often."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Weather remains as",
+    "I logged that on Tuesday."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I cannot arrest, sadly.",
+    "My whistle is quite squeaky."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_quiet_tea_breaks": [
+    "tea",
+    "queues",
+    "patrols",
+    "rain",
+    "hello friend please tea and queues"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please patrols and rain"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love a quiet patrol route.",
+    "My tea goes cold too often.",
+    "I quite like orderly queues."
+   ],
+   "joke": [
+    "I logged that on Tuesday.",
+    "I see paperwork pending.",
+    "Weather remains as"
+   ],
+   "offer_food": [
+    "I quite like orderly queues.",
+    "I love a quiet patrol route.",
+    "My tea goes cold too often."
+   ],
+   "apologise": [
+    "I logged that on Tuesday.",
+    "I see paperwork pending.",
+    "Weather remains as"
+   ],
+   "sing": [
+    "I see paperwork pending.",
+    "Weather remains as",
+    "I logged that on Tuesday."
+   ],
+   "ask_quiet_tea_breaks": [
+    "I love a quiet patrol route.",
+    "My tea goes cold too often.",
+    "I quite like orderly queues."
+   ],
+   "ask_a_good_cuppa": [
+    "My tea goes cold too often.",
+    "I quite like orderly queues.",
+    "I love a quiet patrol route."
+   ],
+   "threaten": [
+    "I cannot arrest, sadly.",
+    "My whistle is quite squeaky.",
+    "I fear getting lost locally."
+   ],
+   "flirt": [
+    "My tea goes cold too often.",
+    "I quite like orderly queues.",
+    "I love a quiet patrol route."
+   ]
+  },
+  "fallback": [
+   "Weather remains as",
+   "I logged that on Tuesday.",
+   "I see paperwork pending."
+  ]
+ }
+}

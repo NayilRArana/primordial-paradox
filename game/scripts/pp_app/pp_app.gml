@@ -45,9 +45,11 @@ function pp_app_mute_from_env() {
     return true;
 }
 
-/// Master volume (card VOLUME-1, Nayil 2026-12-14): one step number 0 to 10, 10 the full volume the game always had.
-/// It is kept in its own small file, pp_settings.txt, in the save area (named through pp_save_area_path like every other
-/// file there), never in a save slot, so CONTINUE and the saves are untouched. A missing or unreadable file means 10.
+/// Master volume (card VOLUME-1, Nayil 2026-12-14; G1 2026-12-17): three step numbers 0 to 10, 10 the full
+/// volume the game always had: master (volume=, the original key), music= and sfx=. They are kept in their own
+/// small file, pp_settings.txt, in the save area (named through pp_save_area_path like every other file there),
+/// never in a save slot, so CONTINUE and the saves are untouched. A missing or unreadable file means 10 on
+/// every channel, and an old file carrying only "volume=7" still loads (master 7, music and sfx full).
 #macro PP_VOLUME_MAX 10
 #macro PP_SETTINGS_FILE "pp_settings.txt"
 
@@ -57,41 +59,105 @@ function pp_settings_clamp(_v) {
     return clamp(round(_v), 0, PP_VOLUME_MAX);
 }
 
-/// Put the current step on the master bus now. audio_master_gain scales every sound (music, effects, blips; battle and
-/// overworld alike), so this one call is the whole effect. A PP_MUTE run keeps the master at 0.
+/// The MUSIC step (10 until the settings file or a settings press says otherwise). Read through here so the
+/// audio bus never assumes the global exists before the boot load has run.
+function pp_settings_music_value() {
+    if (!variable_global_exists("pp_vol_music")) return PP_VOLUME_MAX;
+    return pp_settings_clamp(global.pp_vol_music);
+}
+
+/// The SFX step, same rule as the music step.
+function pp_settings_sfx_value() {
+    if (!variable_global_exists("pp_vol_sfx")) return PP_VOLUME_MAX;
+    return pp_settings_clamp(global.pp_vol_sfx);
+}
+
+/// The step of one channel ("master", "music" or "sfx"); an unknown channel reads as full volume.
+function pp_settings_channel_value(_channel) {
+    switch (string(_channel)) {
+        case "music": return pp_settings_music_value();
+        case "sfx": return pp_settings_sfx_value();
+        case "master":
+            if (!variable_global_exists("pp_volume")) return PP_VOLUME_MAX;
+            return pp_settings_clamp(global.pp_volume);
+    }
+    return PP_VOLUME_MAX;
+}
+
+/// The one settings row label both settings screens draw: a short name and the step in brackets.
+function pp_settings_row_label(_channel) {
+    return string_upper(string(_channel)) + "  [ " + string(pp_settings_channel_value(_channel)) + " ]";
+}
+
+/// Put the current steps on the buses now. audio_master_gain scales every sound (music, effects, blips; battle and
+/// overworld alike). The music and sfx steps then scale the instances already playing through the audio bus, so a
+/// press in the settings screen is heard at once. A PP_MUTE run keeps the master at 0.
 function pp_settings_apply() {
     if (variable_global_exists("pp_muted") && global.pp_muted) return;
     audio_master_gain(pp_settings_clamp(global.pp_volume) / PP_VOLUME_MAX);
+    pp_audio_apply_volumes();
 }
 
-/// Read pp_settings.txt ("volume=7") and apply it. Never throws; a bad file leaves full volume.
+/// Write all three steps to pp_settings.txt, one key per line.
+function pp_settings_persist() {
+    var _f = file_text_open_write(pp_save_area_path(PP_SETTINGS_FILE));
+    if (_f == -1) return false;
+    file_text_write_string(_f, "volume=" + string(pp_settings_clamp(global.pp_volume)));
+    file_text_writeln(_f);
+    file_text_write_string(_f, "music=" + string(pp_settings_music_value()));
+    file_text_writeln(_f);
+    file_text_write_string(_f, "sfx=" + string(pp_settings_sfx_value()));
+    file_text_close(_f);
+    return true;
+}
+
+/// Read pp_settings.txt (one key per line: volume=, music=, sfx=) and apply it. Never throws; a bad file
+/// leaves full volume on the channels it does not name.
 function pp_settings_load_apply() {
     global.pp_volume = PP_VOLUME_MAX;
+    global.pp_vol_music = PP_VOLUME_MAX;
+    global.pp_vol_sfx = PP_VOLUME_MAX;
     var _path = pp_save_area_path(PP_SETTINGS_FILE);
     if (file_exists(_path)) {
         var _f = file_text_open_read(_path);
         if (_f != -1) {
-            var _line = file_text_read_string(_f);
+            while (!file_text_eof(_f)) {
+                var _line = string_lower(string_trim(file_text_read_string(_f)));
+                var _digits = string_digits(_line);
+                if (string_length(_digits) == 0) continue;
+                if (string_pos("volume=", _line) == 1 || string_pos("master=", _line) == 1) {
+                    global.pp_volume = pp_settings_clamp(real(_digits));
+                } else if (string_pos("music=", _line) == 1) {
+                    global.pp_vol_music = pp_settings_clamp(real(_digits));
+                } else if (string_pos("sfx=", _line) == 1) {
+                    global.pp_vol_sfx = pp_settings_clamp(real(_digits));
+                }
+            }
             file_text_close(_f);
-            var _digits = string_digits(_line);
-            if (string_pos("volume=", _line) == 1 && string_length(_digits) > 0) global.pp_volume = pp_settings_clamp(real(_digits));
         }
     }
     pp_settings_apply();
 }
 
-/// Change the step by _dir (-1 or 1), apply it at once and write it down. Returns true when the step moved.
-function pp_settings_step_volume(_dir) {
-    var _old = global.pp_volume;
-    global.pp_volume = pp_settings_clamp(_old + _dir);
-    pp_settings_apply();
-    if (global.pp_volume == _old) return false;
-    var _f = file_text_open_write(pp_save_area_path(PP_SETTINGS_FILE));
-    if (_f != -1) {
-        file_text_write_string(_f, "volume=" + string(global.pp_volume));
-        file_text_close(_f);
+/// Change one channel by _dir (-1 or 1), apply it at once and write it down. Returns true when the step moved.
+function pp_settings_step_channel(_channel, _dir) {
+    var _old = pp_settings_channel_value(_channel);
+    var _new = pp_settings_clamp(_old + _dir);
+    if (_new == _old) return false;
+    switch (string(_channel)) {
+        case "music": global.pp_vol_music = _new; break;
+        case "sfx": global.pp_vol_sfx = _new; break;
+        case "master": global.pp_volume = _new; break;
+        default: return false;
     }
+    pp_settings_apply();
+    pp_settings_persist();
     return true;
+}
+
+/// Change the master step by _dir (-1 or 1), apply it at once and write it down. Returns true when the step moved.
+function pp_settings_step_volume(_dir) {
+    return pp_settings_step_channel("master", _dir);
 }
 
 /// Create the game frame, load data, register the modes that exist, and enter boot.
@@ -294,6 +360,12 @@ function pp_app_step() {
     // Card R24: the demo walk, one route step at a time. Dead unless the environment names PP_SLICE, so a real launch
     // still goes wherever the player takes it.
     pp_slice_walk_step();
+
+    // Talk-engine bot fast channel (2026-12-17): drain queued fast ops against the live world.
+    // The queue is empty in normal play, so this is a no-op outside the bridge.
+    if (is_struct(global.pp) && variable_struct_exists(global.pp, "world")) {
+        pp_bot_step(global.pp.world);
+    }
 
     // A request that arrived while a fade was running is kept in pending; once the screen is settled its own fade out
     // starts here, otherwise the newest request would be silently dropped (spec 01 rule 2).

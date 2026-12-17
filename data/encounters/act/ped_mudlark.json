@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_mudlark",
+ "name": "Mudlarker",
+ "personality": {
+  "traits": [
+   "tide finds joy",
+   "More quiet tide finds",
+   "fears Losing my lucky coil"
+  ],
+  "humor": "Patient muddy jokes about small beeps each day",
+  "speech_style": "Patient muddy jokes about small beeps each day"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask of his finds.",
+   "enemy_reply": [
+    "He smiles, beep proud.",
+    "He shows one bent fork."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love low tide finds",
+    "My ring pulls still gleam"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I hear it beep again",
+    "I walk till tide turns"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your tide finds joy is noted.\"",
+   "enemy_reply": [
+    "I love low tide finds",
+    "My ring pulls still gleam"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I hear it beep again",
+    "I walk till tide turns"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Empty days still sting me",
+    "My battery dies too fast"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_tide_finds_joy": [
+    "lowtide",
+    "ringpulls",
+    "warmtea",
+    "slowwalks",
+    "hello friend please lowtide and ringpulls"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please warmtea and slowwalks"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love low tide finds",
+    "My ring pulls still gleam",
+    "I sip tea after mud walks"
+   ],
+   "joke": [
+    "I walk till tide turns",
+    "My coil sweeps slow and low",
+    "I hear it beep again"
+   ],
+   "offer_food": [
+    "I sip tea after mud walks",
+    "I love low tide finds",
+    "My ring pulls still gleam"
+   ],
+   "apologise": [
+    "I walk till tide turns",
+    "My coil sweeps slow and low",
+    "I hear it beep again"
+   ],
+   "sing": [
+    "My coil sweeps slow and low",
+    "I hear it beep again",
+    "I walk till tide turns"
+   ],
+   "ask_tide_finds_joy": [
+    "I love low tide finds",
+    "My ring pulls still gleam",
+    "I sip tea after mud walks"
+   ],
+   "ask_a_good_cuppa": [
+    "My ring pulls still gleam",
+    "I sip tea after mud walks",
+    "I love low tide finds"
+   ],
+   "threaten": [
+    "Empty days still sting me",
+    "My battery dies too fast",
+    "I hate mud in my boots"
+   ],
+   "flirt": [
+    "My ring pulls still gleam",
+    "I sip tea after mud walks",
+    "I love low tide finds"
+   ]
+  },
+  "fallback": [
+   "I hear it beep again",
+   "I walk till tide turns",
+   "My coil sweeps slow and low"
+  ]
+ }
+}

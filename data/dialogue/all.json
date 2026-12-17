@@ -231,8 +231,10 @@
       "id": "percy_epilogue_kill",
       "speaker": "narrator",
       "lines": [
-        "* The trident lies in two.",
+        "* The trident lies nearby.",
         "* Percy does not move.",
+        "* Zander takes the trident.",
+        "* And the flintlock.",
         "* \"The veil thins tonight.\""
       ]
     },
@@ -242,6 +244,8 @@
       "lines": [
         "* The trident falls first.",
         "* Percy follows it down.",
+        "* Zander takes the trident.",
+        "* And the flintlock.",
         "* The sea goes flat."
       ]
     },
@@ -773,6 +777,14 @@
             "* Percy follows it down.",
             "* The sea goes flat."
           ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Zander takes the trident.",
+            "* And the flintlock.",
+            "* Percy is gone for good."
+          ]
         }
       ]
     },
@@ -834,6 +846,14 @@
           "lines": [
             "* The sea lies like glass.",
             "* You did this."
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "lines": [
+            "* Zander takes the trident.",
+            "* And the flintlock.",
+            "* Percy is gone for good."
           ]
         }
       ]
@@ -6075,6 +6095,274 @@
         "* The tank has gone quiet.",
         "* The road is sealed off.",
         "* You hear a helicopter."
+      ]
+    },
+    {
+      "id": "pc_rosa",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Rosa counters. Chips hot,",
+            "* gossip hotter. Salt first,",
+            "* questions after."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_rosa_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Rosa: Salt first. We are",
+            "* calm now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_tom",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Tom, foreman. Mind the",
+            "* crane. It minds you first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_tom_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Tom nods. Mind the crane."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_percy_after",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Percy mends a net. Knots",
+            "* first. Storm second."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_percy_after_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Percy: Knots hold, we do."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_oddbody",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Mrs Oddbody polishes a jar",
+            "* of pickled thunder."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_jess",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Jess, student. My essay is",
+            "* three coffees late."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_jess_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Jess: Essay can wait. Hi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_priya",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Priya checks the weather,",
+            "* then eats. Sensible order."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_priya_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Priya: Weather first.",
+            "* Always. It is the rule."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_alfie",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Alfie cycles the car park",
+            "* at dawn. Legs first today."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_alfie_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Alfie grins. Legs lived."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_quill",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Ms Quill chalks a tyre.",
+            "* Bald, that one. Shame."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_quill_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Ms Quill lowers the chalk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_finn",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Finn busks by the court.",
+            "* Shanty money, bus money."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_finn_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Finn plays softer. Thanks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_davy",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Davy runs the crane here.",
+            "* Three boats, zero spills."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_davy_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Davy: Zero spills, then."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_old_salt",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Old Salt points seaward.",
+            "* Polite, that sea. Mostly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_old_salt_spared",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* Old Salt salutes. Mostly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc_master_bolt_scene",
+      "speaker": "narrator",
+      "pages": [
+        {
+          "lines": [
+            "* The last beast folds away.",
+            "* Something hums. Quiet now."
+          ]
+        },
+        {
+          "lines": [
+            "* ZANDER: That is mine now.",
+            "* It always was. Mine now."
+          ]
+        },
+        {
+          "lines": [
+            "* GOT: MASTER BOLT, REMADE."
+          ]
+        }
       ]
     }
   ]

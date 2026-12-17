@@ -1157,8 +1157,11 @@ function pp_talk_live_answer(_battle, _doc, _via) {
 
     var _before = _battle.talk_mercy;
     var _delta = clamp(_answer.will_delta, -20, 20);
-    _battle.talk_mercy = clamp(_before + _delta, 0, _d.will_max);
+    _battle.talk_mercy = clamp(_before + _delta, 0, pp_act_mercy_max());
     if (pp_encounter_is_monster(_battle.encounter)) _battle.talk_mercy = _before;   // TIERS 2026-12-13: monsters have no mercy meter
+    // A mercy crossing fires the same phase sync the authored path runs (pp_talk_apply), so a row entered on
+    // mercy_at_or_above cannot tell which door moved the meter.
+    if (_battle.enemy_hp > 0) pp_battle_enemy_phase_sync(_battle);
     _battle.live_delta = _battle.talk_mercy - _before;
     _battle.live_verdict = _answer.verdict;
     _battle.live_mood = _answer.mood;

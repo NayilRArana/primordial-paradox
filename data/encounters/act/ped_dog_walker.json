@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_dog_walker",
+ "name": "Dog Walker",
+ "personality": {
+  "traits": [
+   "treats and walks",
+   "Peaceful walks and full pockets",
+   "fears People fearing my sweet dog"
+  ],
+  "humor": "Warm, funny, gentle, chatty, treat obsessed and kind",
+  "speech_style": "Warm, funny, gentle, chatty, treat obsessed and kind"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask about his coat.",
+   "enemy_reply": [
+    "He shows off treat bags.",
+    "He says he is all talk."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. treats and walks. How is it?\"",
+   "enemy_reply": [
+    "'Treats? I have plenty!'",
+    "'Raincoat on. We strut!'"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "'Puddles? We splash home.'",
+    "'Sniff sniff. We read mail.'"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "'Treats? I have plenty!'",
+    "'Raincoat on. We strut!'"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "'Puddles? We splash home.'",
+    "'Sniff sniff. We read mail.'"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "'Scary? We hug all!'",
+    "'Muddy? I wipe paws.'"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_treats_and_walks": [
+    "treats",
+    "raincoats",
+    "puddles",
+    "walks",
+    "hello friend please treats and raincoats"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please puddles and walks"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "'Treats? I have plenty!'",
+    "'Raincoat on. We strut!'",
+    "'Walks? We love walks!'"
+   ],
+   "joke": [
+    "'Sniff sniff. We read mail.'",
+    "'Lead on. I bring bags.'",
+    "'Puddles? We splash home.'"
+   ],
+   "offer_food": [
+    "'Walks? We love walks!'",
+    "'Treats? I have plenty!'",
+    "'Raincoat on. We strut!'"
+   ],
+   "apologise": [
+    "'Sniff sniff. We read mail.'",
+    "'Lead on. I bring bags.'",
+    "'Puddles? We splash home.'"
+   ],
+   "sing": [
+    "'Lead on. I bring bags.'",
+    "'Puddles? We splash home.'",
+    "'Sniff sniff. We read mail.'"
+   ],
+   "ask_treats_and_walks": [
+    "'Treats? I have plenty!'",
+    "'Raincoat on. We strut!'",
+    "'Walks? We love walks!'"
+   ],
+   "ask_a_good_cuppa": [
+    "'Raincoat on. We strut!'",
+    "'Walks? We love walks!'",
+    "'Treats? I have plenty!'"
+   ],
+   "threaten": [
+    "'Scary? We hug all!'",
+    "'Muddy? I wipe paws.'",
+    "'Early? I nap after.'"
+   ],
+   "flirt": [
+    "'Raincoat on. We strut!'",
+    "'Walks? We love walks!'",
+    "'Treats? I have plenty!'"
+   ]
+  },
+  "fallback": [
+   "'Puddles? We splash home.'",
+   "'Sniff sniff. We read mail.'",
+   "'Lead on. I bring bags.'"
+  ]
+ }
+}

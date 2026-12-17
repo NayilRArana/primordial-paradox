@@ -99,6 +99,12 @@ function pp_police_los(_map, _ax, _ay, _bx, _by) {
 function pp_police_type_for(_heat, _slot, _total) {
     var _c = pp_police_cfg();
     if (is_undefined(_c)) return undefined;
+    // G7 2026-12-17: the armoured van boss takes the first slot at heat 5 until his done flag is set
+    // (data project.json heat.van_boss); the rest of the roster then follows the old chain.
+    if (variable_struct_exists(_c, "van_boss") && _heat >= _c.van_boss.heat && _slot == 0
+        && !pp_ledger_flag(global.pp_ledger, _c.van_boss.done_flag)) {
+        return { id: _c.van_boss.id, tier: _c.van_boss.heat, look: _c.van_boss.look, chase: _c.van_boss.chase };
+    }
     var _d = _c.detective;
     if (!is_undefined(_d) && _heat >= _d.heat && _slot == _total - 1 && _total >= 3 && !pp_ledger_flag(global.pp_ledger, _d.done_flag)) {
         return { id: _d.id, tier: _d.heat, look: _d.look, chase: _d.chase };
@@ -445,6 +451,8 @@ function pp_police_hud_draw(_world) {
     for (var c = 0; c < 5; c++) {
         draw_set_colour(pp_role_colour((c < _heat) ? "text" : "dim"));
         draw_rectangle(_x + c * 6, _y, _x + c * 6 + 4, _y + 4, false);
+        // G7: a filled cell also draws a star, so the wanted level reads as stars, GTA style.
+        if (c < _heat) pp_font_draw("*", _x + c * 6 - 1, _y - 1, 1);
     }
     var _mercy = "-";
     if (variable_global_exists("pp") && is_struct(global.pp) && variable_struct_exists(global.pp, "last_battle")

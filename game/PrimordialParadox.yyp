@@ -240,6 +240,15 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "postcredits.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "postcredits.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "powers.json",
       "CopyToMask": -1,
       "filePath": "datafiles",
@@ -2940,6 +2949,420 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "_nlu_weights.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "_nlu_weights.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "_party.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "_party.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bilge_slime.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "bilge_slime.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deck_hound.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "deck_hound.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deck_rat.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "deck_rat.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "gull.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "gull.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "mollie_dunn.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "mollie_dunn.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "morgan.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "morgan.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "navy_sailor.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "navy_sailor.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_busker.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_busker.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_chip_shop.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_chip_shop.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_crane_op.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_crane_op.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_cruise_tourist.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_cruise_tourist.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_cyclist.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_cyclist.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_dog_walker.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_dog_walker.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_ferry.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_ferry.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_foreman.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_foreman.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_greggs.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_greggs.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_gull_thief.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_gull_thief.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_hen_do.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_hen_do.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_ladder.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_ladder.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_landlord.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_landlord.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_mudlark.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_mudlark.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_pompey_fan.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_pompey_fan.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_saints_fan.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_saints_fan.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_solent_student.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_solent_student.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_soton_student.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_soton_student.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_sotonian.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_sotonian.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_spoons.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_spoons.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_warden.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_warden.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "ped_wi_lady.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "ped_wi_lady.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "percy.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "percy.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "petty_officer.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "petty_officer.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_armed.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_armed.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_armoured_van.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_armoured_van.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_army_car.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_army_car.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_army_sniper.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_army_sniper.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_army_squad.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_army_squad.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_army_tank.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_army_tank.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_constable.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_constable.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_dog_unit.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_dog_unit.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_inspector.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_inspector.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_pcso.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_pcso.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "police_riot.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "police_riot.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "rogue_wave.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "rogue_wave.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "rope_knot.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles/encounters/act",
+      "name": "rope_knot.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "all.json",
       "CopyToMask": -1,
       "filePath": "datafiles/enemies",
@@ -5045,6 +5468,12 @@
   "resources": [
     {
       "id": {
+        "name": "pp_act_freetype",
+        "path": "scripts/pp_act_freetype/pp_act_freetype.yy"
+      }
+    },
+    {
+      "id": {
         "name": "pp_app",
         "path": "scripts/pp_app/pp_app.yy"
       }
@@ -5063,6 +5492,12 @@
     },
     {
       "id": {
+        "name": "pp_battle_act",
+        "path": "scripts/pp_battle_act/pp_battle_act.yy"
+      }
+    },
+    {
+      "id": {
         "name": "pp_battle_commands",
         "path": "scripts/pp_battle_commands/pp_battle_commands.yy"
       }
@@ -5077,6 +5512,12 @@
       "id": {
         "name": "pp_battle_text",
         "path": "scripts/pp_battle_text/pp_battle_text.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "pp_bot",
+        "path": "scripts/pp_bot/pp_bot.yy"
       }
     },
     {
@@ -5183,6 +5624,12 @@
     },
     {
       "id": {
+        "name": "pp_postcredits",
+        "path": "scripts/pp_postcredits/pp_postcredits.yy"
+      }
+    },
+    {
+      "id": {
         "name": "pp_rng",
         "path": "scripts/pp_rng/pp_rng.yy"
       }
@@ -5239,6 +5686,12 @@
       "id": {
         "name": "pp_touch",
         "path": "scripts/pp_touch/pp_touch.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_pp_act_freetype",
+        "path": "objects/obj_pp_act_freetype/obj_pp_act_freetype.yy"
       }
     },
     {

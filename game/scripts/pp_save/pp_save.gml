@@ -596,6 +596,8 @@ function pp_save_party_size(_d) {
         var _row = _roster[i];
         if (!is_struct(_row) || !variable_struct_exists(_row, "recruit_flag")) continue;
         var _f = string(_row.recruit_flag);
+        if (variable_struct_exists(_row, "lost_flag") && variable_struct_exists(_d.flags, string(_row.lost_flag)) && _d.flags[$ string(_row.lost_flag)]) continue;
+        if (string(_row.member) == "percy" && ((variable_struct_exists(_d.flags, "percy_dead") && _d.flags[$ "percy_dead"]) || (variable_struct_exists(_d.flags, "percy_killed") && _d.flags[$ "percy_killed"]))) continue;
         if (variable_struct_exists(_d.flags, _f) && _d.flags[$ _f]) _n += 1;
     }
     return _n;

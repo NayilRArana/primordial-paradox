@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_cruise_tourist",
+ "name": "Day Tripper",
+ "personality": {
+  "traits": [
+   "tea and photos",
+   "Proper cup of tea",
+   "fears Missing ship departure time"
+  ],
+  "humor": "Cheerful tourist speaks in short excited bursts always",
+  "speech_style": "Cheerful tourist speaks in short excited bursts always"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You ask of tea shops",
+   "enemy_reply": [
+    "They point past pier",
+    "They flash the lanyard"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "Tea? My whole soul perks up!",
+    "Photos! I take ten of gulls."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I have two hours ashore now.",
+    "My lanyard swings as I walk."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_key",
+   "label": "Dry compliment",
+   "actor": "hadrian",
+   "kind": "talk",
+   "player_text": "\"For the record, your tea photos is noted.\"",
+   "enemy_reply": [
+    "Tea? My whole soul perks up!",
+    "Photos! I take ten of gulls."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I have two hours ashore now.",
+    "My lanyard swings as I walk."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Two hours? I cannot run fast",
+    "Battery low? My camera fades"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_tea_and_photos": [
+    "tea",
+    "photos",
+    "gulls",
+    "sunshine",
+    "hello friend please tea and photos"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please gulls and sunshine"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "Tea? My whole soul perks up!",
+    "Photos! I take ten of gulls.",
+    "Sun hat! My best travel pal."
+   ],
+   "joke": [
+    "My lanyard swings as I walk.",
+    "A liner looms past my hat",
+    "I have two hours ashore now."
+   ],
+   "offer_food": [
+    "Sun hat! My best travel pal.",
+    "Tea? My whole soul perks up!",
+    "Photos! I take ten of gulls."
+   ],
+   "apologise": [
+    "My lanyard swings as I walk.",
+    "A liner looms past my hat",
+    "I have two hours ashore now."
+   ],
+   "sing": [
+    "A liner looms past my hat",
+    "I have two hours ashore now.",
+    "My lanyard swings as I walk."
+   ],
+   "ask_tea_and_photos": [
+    "Tea? My whole soul perks up!",
+    "Photos! I take ten of gulls.",
+    "Sun hat! My best travel pal."
+   ],
+   "ask_a_good_cuppa": [
+    "Photos! I take ten of gulls.",
+    "Sun hat! My best travel pal.",
+    "Tea? My whole soul perks up!"
+   ],
+   "threaten": [
+    "Two hours? I cannot run fast",
+    "Battery low? My camera fades",
+    "Sunburn? My hat blew to sea!"
+   ],
+   "flirt": [
+    "Photos! I take ten of gulls.",
+    "Sun hat! My best travel pal.",
+    "Tea? My whole soul perks up!"
+   ]
+  },
+  "fallback": [
+   "I have two hours ashore now.",
+   "My lanyard swings as I walk.",
+   "A liner looms past my hat"
+  ]
+ }
+}

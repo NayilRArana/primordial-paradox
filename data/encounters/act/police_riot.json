@@ -1,0 +1,242 @@
+{
+ "enemy_id": "police_riot",
+ "name": "Riot Squad",
+ "personality": {
+  "traits": [
+   "hot chips nightly",
+   "A quiet shift, then home",
+   "fears Being trampled in a crowd"
+  ],
+  "humor": "Dry polite procedural very calm very grim understatement",
+  "speech_style": "Dry polite procedural very calm very grim understatement"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "He notes your shoes.",
+    "He taps shield twice.",
+    "He says move back."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "shared_ask_second",
+   "label": "Ask after second topic",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Tell me about a good cuppa\".",
+   "enemy_reply": [
+    "I will log that, sir.",
+    "I will log that, sir."
+   ],
+   "mercy": 26,
+   "flags": {}
+  },
+  {
+   "id": "shared_offer_rest",
+   "label": "Offer a pause",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You offer a pause, and a biscuit*",
+   "enemy_reply": [
+    "I stand here in rain",
+    "I hold this shield steady"
+   ],
+   "mercy": 20,
+   "flags": {}
+  },
+  {
+   "id": "zander_key",
+   "label": "Ask plainly",
+   "actor": "zander",
+   "kind": "talk",
+   "player_text": "\"Tell me straight. hot chips nightly. How is it?\"",
+   "enemy_reply": [
+    "I will log that, sir.",
+    "I will log that, sir."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I stand here in rain",
+    "I hold this shield steady"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I will log that, sir.",
+    "I will log that, sir."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I stand here in rain",
+    "I hold this shield steady"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "That poked a sore spot",
+    "I prefer that stays quiet"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_hot_chips_nightly": [
+    "chips",
+    "gravy",
+    "tea",
+    "rest",
+    "hello friend please chips and gravy"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please tea and rest"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I will log that, sir.",
+    "I will log that, sir.",
+    "I will log that gladly"
+   ],
+   "joke": [
+    "I hold this shield steady",
+    "I hear the helicopter above",
+    "I stand here in rain"
+   ],
+   "offer_food": [
+    "I will log that gladly",
+    "I will log that, sir.",
+    "I will log that, sir."
+   ],
+   "apologise": [
+    "I hold this shield steady",
+    "I hear the helicopter above",
+    "I stand here in rain"
+   ],
+   "sing": [
+    "I hear the helicopter above",
+    "I stand here in rain",
+    "I hold this shield steady"
+   ],
+   "ask_hot_chips_nightly": [
+    "I will log that, sir.",
+    "I will log that, sir.",
+    "I will log that gladly"
+   ],
+   "ask_a_good_cuppa": [
+    "I will log that, sir.",
+    "I will log that gladly",
+    "I will log that, sir."
+   ],
+   "threaten": [
+    "That poked a sore spot",
+    "I prefer that stays quiet",
+    "I felt that one, thanks"
+   ],
+   "flirt": [
+    "I will log that, sir.",
+    "I will log that gladly",
+    "I will log that, sir."
+   ]
+  },
+  "fallback": [
+   "I stand here in rain",
+   "I hold this shield steady",
+   "I hear the helicopter above"
+  ]
+ }
+}

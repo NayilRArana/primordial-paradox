@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_pompey_fan",
+ "name": "Lost Pompey",
+ "personality": {
+  "traits": [
+   "chips and ferry",
+   "I want ferry directions home",
+   "fears I fear missing the ferry"
+  ],
+  "humor": "I am so up glad and kind too",
+  "speech_style": "I am so up glad and kind too"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You offer dock help.",
+   "enemy_reply": [
+    "He hides his blue scarf.",
+    "He sighs play up Pompey."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love chips by the sea here",
+    "I sing loud at Fratton Park"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. chips and ferry. Answer.\"",
+   "enemy_reply": [
+    "Help, I need the ferry",
+    "I took the wrong train again"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love chips by the sea here",
+    "I sing loud at Fratton Park"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "Help, I need the ferry",
+    "I took the wrong train again"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "I lose late most Saturdays",
+    "Blue shirt? I hid my scarf"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_chips_and_ferry": [
+    "chips",
+    "ferry",
+    "fratton",
+    "songs",
+    "hello friend please chips and ferry"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please fratton and songs"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love chips by the sea here",
+    "I sing loud at Fratton Park",
+    "I love ferry rides at dusk"
+   ],
+   "joke": [
+    "I took the wrong train again",
+    "I whisper, Play up Pompey",
+    "Help, I need the ferry"
+   ],
+   "offer_food": [
+    "I love ferry rides at dusk",
+    "I love chips by the sea here",
+    "I sing loud at Fratton Park"
+   ],
+   "apologise": [
+    "I took the wrong train again",
+    "I whisper, Play up Pompey",
+    "Help, I need the ferry"
+   ],
+   "sing": [
+    "I whisper, Play up Pompey",
+    "Help, I need the ferry",
+    "I took the wrong train again"
+   ],
+   "ask_chips_and_ferry": [
+    "I love chips by the sea here",
+    "I sing loud at Fratton Park",
+    "I love ferry rides at dusk"
+   ],
+   "ask_a_good_cuppa": [
+    "I sing loud at Fratton Park",
+    "I love ferry rides at dusk",
+    "I love chips by the sea here"
+   ],
+   "threaten": [
+    "I lose late most Saturdays",
+    "Blue shirt? I hid my scarf",
+    "I miss home on rainy nights"
+   ],
+   "flirt": [
+    "I sing loud at Fratton Park",
+    "I love ferry rides at dusk",
+    "I love chips by the sea here"
+   ]
+  },
+  "fallback": [
+   "Help, I need the ferry",
+   "I took the wrong train again",
+   "I whisper, Play up Pompey"
+  ]
+ }
+}

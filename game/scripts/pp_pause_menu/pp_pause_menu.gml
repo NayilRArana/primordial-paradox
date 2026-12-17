@@ -19,7 +19,20 @@ function pp_pause_menu_new() {
         mode: 0,
         eq_member: 0,
         eq_cursor: 0,
-        obj_scroll: 0
+        obj_scroll: 0,
+        // G1 2026-12-17: 3 is the SYSTEM list (SETTINGS, SAVE, LOAD, QUIT; LEFT opens it, mirroring RIGHT for
+        // OBJECTIVES), 4 its SETTINGS page, 5 its slot list (slot_purpose "save" or "load"), 6 a YES/NO confirm
+        // (confirm_kind, back to confirm_back) and 7 the QUIT choice. The cursors below are remembered across
+        // visits and across reopens, so returning lands where the player left off.
+        sys_cursor: 0,
+        set_row: 0,
+        slot_cursor: 0,
+        slot_purpose: "save",
+        slot_yes: false,
+        quit_cursor: 0,
+        confirm_kind: "",
+        confirm_back: 3,
+        sys_msg: ""
         // Objectives card: mode 2 is the OBJECTIVES view (RIGHT opens it, cancel or LEFT steps back). Nothing else is stored.
     };
 }
@@ -32,6 +45,17 @@ function pp_pause_menu_open(_menu, _ledger, _party) {
     _menu.mode = 0;
     _menu.eq_member = 0;
     _menu.eq_cursor = 0;
+    // G1: the SYSTEM, SETTINGS, slot and QUIT cursors are deliberately not reset here: reopening the pause
+    // lands where the player last left those lists.
+    if (!variable_struct_exists(_menu, "sys_cursor")) _menu.sys_cursor = 0;
+    if (!variable_struct_exists(_menu, "set_row")) _menu.set_row = 0;
+    if (!variable_struct_exists(_menu, "slot_cursor")) _menu.slot_cursor = 0;
+    if (!variable_struct_exists(_menu, "slot_purpose")) _menu.slot_purpose = "save";
+    if (!variable_struct_exists(_menu, "slot_yes")) _menu.slot_yes = false;
+    if (!variable_struct_exists(_menu, "quit_cursor")) _menu.quit_cursor = 0;
+    if (!variable_struct_exists(_menu, "confirm_kind")) _menu.confirm_kind = "";
+    if (!variable_struct_exists(_menu, "confirm_back")) _menu.confirm_back = 3;
+    if (!variable_struct_exists(_menu, "sys_msg")) _menu.sys_msg = "";
     _menu.ledger = _ledger;
     _menu.party = _party;
     show_debug_message("PP: pause menu open");
@@ -388,14 +412,284 @@ function pp_pause_menu_objectives_draw(_menu) {
     pp_font_draw(pp_text_fit(_more ? "UP DOWN SCROLL  LEFT BACK" : "LEFT or ESC back", PP_EQUIP_COLS), 16, 192, 1);
 }
 
+/// G1 2026-12-17: the SYSTEM list, the views behind it, and the one shared YES/NO confirm. Depth is at most
+/// pause, SYSTEM, one page, one confirm. Back always steps one level: a page returns to SYSTEM, SYSTEM returns
+/// to the item list, and a confirm returns to the page that asked. Every destructive choice (overwrite a slot,
+/// load over unsaved progress, quit) asks here first, with NO as the first focus.
+
+/// The SYSTEM rows, in order.
+function pp_pause_menu_system_labels() {
+    return ["SETTINGS", "SAVE", "LOAD", "QUIT"];
+}
+
+/// Open the shared confirm for _kind ("overwrite", "load", "quit_title" or "quit_exit"), returning to _back
+/// (a mode number) on NO or cancel. NO is focused first, so a stray confirm press never acts.
+function pp_pause_menu_confirm_start(_menu, _kind, _back) {
+    _menu.confirm_kind = string(_kind);
+    _menu.confirm_back = _back;
+    _menu.slot_yes = false;
+    _menu.mode = 6;
+    pp_audio_play("menu_select");
+    return true;
+}
+
+/// Write the run to _slot through the save system's own door: select the slot, then pp_save_write snapshots
+/// the ledger and world, rotates a backup of the chosen slot, and shows the Saving panel. The pause closes
+/// so the panel is the whole story. Returns true when the write started.
+function pp_pause_menu_do_save(_menu, _slot) {
+    if (pp_save_busy()) { _menu.sys_msg = "WORKING"; return false; }
+    if (!pp_save_slot_select(_slot)) { _menu.sys_msg = "COULD NOT SAVE"; return false; }
+    if (!pp_save_write("pause menu", false)) {
+        _menu.sys_msg = "COULD NOT SAVE";
+        pp_audio_play("menu_cancel");
+        return false;
+    }
+    pp_audio_play("save_jingle");
+    show_debug_message("PP: pause menu saving to slot " + string(_slot));
+    pp_pause_menu_close(_menu);
+    return true;
+}
+
+/// Load _slot through the save system's own door. pp_save_apply rebuilds the ledger and the world and asks
+/// for the overworld, so the world (and this pause struct with it) is replaced; nothing here runs after it.
+function pp_pause_menu_do_load(_menu, _slot) {
+    if (pp_save_busy()) { _menu.sys_msg = "WORKING"; return false; }
+    pp_save_slot_select(_slot);
+    if (pp_save_apply()) {
+        pp_audio_play("menu_select");
+        show_debug_message("PP: pause menu loaded slot " + string(_slot));
+        return true;
+    }
+    _menu.sys_msg = "LOAD FAILED";
+    _menu.mode = 5;
+    pp_audio_play("menu_cancel");
+    return false;
+}
+
+/// One step of the SYSTEM list.
+function pp_pause_menu_system_step(_menu) {
+    if (pp_pressed("cancel") || pp_pressed("menu") || pp_pressed("left")) {
+        _menu.mode = 0;
+        pp_audio_play("menu_cancel");
+        return true;
+    }
+    var _labels = pp_pause_menu_system_labels();
+    var _n = array_length(_labels);
+    if (pp_pressed("up")) { _menu.sys_cursor = (_menu.sys_cursor - 1 + _n) mod _n; pp_audio_play("menu_move"); }
+    if (pp_pressed("down")) { _menu.sys_cursor = (_menu.sys_cursor + 1) mod _n; pp_audio_play("menu_move"); }
+    _menu.sys_cursor = clamp(_menu.sys_cursor, 0, _n - 1);
+    if (!pp_pressed("confirm")) return true;
+    pp_audio_play("menu_select");
+    switch (_menu.sys_cursor) {
+        case 0: _menu.mode = 4; break; // SETTINGS: set_row is remembered, not reset
+        case 1:
+            _menu.mode = 5;
+            _menu.slot_purpose = "save";
+            _menu.slot_cursor = clamp(global.pp.save.slot - 1, 0, PP_SAVE_SLOTS - 1);
+            _menu.sys_msg = "";
+            break;
+        case 2:
+            _menu.mode = 5;
+            _menu.slot_purpose = "load";
+            _menu.slot_cursor = clamp(global.pp.save.slot - 1, 0, PP_SAVE_SLOTS - 1);
+            _menu.sys_msg = "";
+            break;
+        case 3: _menu.mode = 7; break; // QUIT choice: quit_cursor is remembered
+    }
+    return true;
+}
+
+/// One step of the pause SETTINGS page: the same rows, keys and helpers as the title settings page
+/// (pp_title settings). UP and DOWN pick a row, LEFT and RIGHT step it live, cancel or BACK returns to SYSTEM.
+function pp_pause_menu_settings_step(_menu) {
+    if (pp_pressed("cancel") || pp_pressed("menu")) {
+        _menu.mode = 3;
+        pp_audio_play("menu_cancel");
+        return true;
+    }
+    if (pp_pressed("up")) { _menu.set_row = (_menu.set_row - 1 + 4) mod 4; pp_audio_play("menu_move"); return true; }
+    if (pp_pressed("down")) { _menu.set_row = (_menu.set_row + 1) mod 4; pp_audio_play("menu_move"); return true; }
+    if (_menu.set_row < 3) {
+        var _channels = ["master", "music", "sfx"];
+        var _dir = 0;
+        if (pp_pressed("left")) _dir = -1;
+        if (pp_pressed("right")) _dir = 1;
+        if (_dir != 0 && pp_settings_step_channel(_channels[_menu.set_row], _dir)) pp_audio_play("menu_move");
+    } else if (pp_pressed("confirm")) {
+        _menu.mode = 3;
+        pp_audio_play("menu_cancel");
+    }
+    return true;
+}
+
+/// One step of the slot list, for SAVE (slot_purpose "save") or LOAD ("load").
+function pp_pause_menu_slots_step(_menu) {
+    if (pp_pressed("cancel") || pp_pressed("menu") || pp_pressed("left")) {
+        _menu.mode = 3;
+        pp_audio_play("menu_cancel");
+        return true;
+    }
+    if (pp_save_busy()) { _menu.sys_msg = "WORKING"; return true; }
+    if (pp_pressed("up")) { _menu.slot_cursor = (_menu.slot_cursor - 1 + PP_SAVE_SLOTS) mod PP_SAVE_SLOTS; pp_audio_play("menu_move"); }
+    if (pp_pressed("down")) { _menu.slot_cursor = (_menu.slot_cursor + 1) mod PP_SAVE_SLOTS; pp_audio_play("menu_move"); }
+    _menu.slot_cursor = clamp(_menu.slot_cursor, 0, PP_SAVE_SLOTS - 1);
+    if (!pp_pressed("confirm")) return true;
+    var _slot = _menu.slot_cursor + 1;
+    if (_menu.slot_purpose == "save") {
+        if (pp_save_slot_used(_slot)) return pp_pause_menu_confirm_start(_menu, "overwrite", 5);
+        pp_pause_menu_do_save(_menu, _slot);
+        return true;
+    }
+    if (!pp_save_slot_used(_slot)) { pp_audio_play("menu_move"); return true; }
+    return pp_pause_menu_confirm_start(_menu, "load", 5);
+}
+
+/// One step of the QUIT choice: TITLE SCREEN, EXIT GAME, BACK.
+function pp_pause_menu_quit_step(_menu) {
+    if (pp_pressed("cancel") || pp_pressed("menu") || pp_pressed("left")) {
+        _menu.mode = 3;
+        pp_audio_play("menu_cancel");
+        return true;
+    }
+    if (pp_pressed("up")) { _menu.quit_cursor = (_menu.quit_cursor - 1 + 3) mod 3; pp_audio_play("menu_move"); }
+    if (pp_pressed("down")) { _menu.quit_cursor = (_menu.quit_cursor + 1) mod 3; pp_audio_play("menu_move"); }
+    _menu.quit_cursor = clamp(_menu.quit_cursor, 0, 2);
+    if (!pp_pressed("confirm")) return true;
+    if (_menu.quit_cursor == 0) return pp_pause_menu_confirm_start(_menu, "quit_title", 7);
+    if (_menu.quit_cursor == 1) return pp_pause_menu_confirm_start(_menu, "quit_exit", 7);
+    _menu.mode = 3;
+    pp_audio_play("menu_cancel");
+    return true;
+}
+
+/// One step of the shared confirm. NO is focused first; cancel backs out without acting; only YES acts.
+function pp_pause_menu_confirm_step(_menu) {
+    if (pp_pressed("left") || pp_pressed("right") || pp_pressed("up") || pp_pressed("down")) {
+        _menu.slot_yes = !_menu.slot_yes;
+        pp_audio_play("menu_move");
+    }
+    if (pp_pressed("cancel") || pp_pressed("menu")) {
+        _menu.mode = _menu.confirm_back;
+        pp_audio_play("menu_cancel");
+        return true;
+    }
+    if (!pp_pressed("confirm")) return true;
+    if (!_menu.slot_yes) {
+        _menu.mode = _menu.confirm_back;
+        pp_audio_play("menu_cancel");
+        return true;
+    }
+    var _slot = clamp(_menu.slot_cursor + 1, 1, PP_SAVE_SLOTS);
+    switch (_menu.confirm_kind) {
+        case "overwrite": pp_pause_menu_do_save(_menu, _slot); break;
+        case "load": pp_pause_menu_do_load(_menu, _slot); break;
+        case "quit_title":
+            pp_audio_play("menu_select");
+            show_debug_message("PP: pause menu quitting to the title screen");
+            pp_app_enter_room(PPMode.title, {}, rm_pp_title);
+            break;
+        case "quit_exit":
+            pp_audio_play("menu_select");
+            show_debug_message("PP: pause menu exiting the game");
+            game_end();
+            break;
+        default: _menu.mode = _menu.confirm_back; break;
+    }
+    return true;
+}
+
+/// The SYSTEM list: four short rows with the triangle cursor, inside the pause window.
+function pp_pause_menu_system_draw(_menu) {
+    pp_font_draw("SYSTEM", 16, 16, 1);
+    var _labels = pp_pause_menu_system_labels();
+    for (var i = 0; i < array_length(_labels); i++) {
+        var _y = 40 + i * 16;
+        if (i == _menu.sys_cursor) pp_pause_equip_tri(16, _y + 1, 0);
+        pp_font_draw(pp_text_fit(_labels[i], 20), 24, _y, 1);
+    }
+    if (_menu.sys_msg != "") pp_font_draw(pp_text_fit(_menu.sys_msg, PP_EQUIP_COLS), 16, 176, 1);
+    pp_font_draw("Z CHOOSE  ESC BACK", 16, 192, 1);
+}
+
+/// The pause SETTINGS page: the title settings rows in the pause window, through the same pp_settings helpers.
+function pp_pause_menu_settings_draw(_menu) {
+    pp_font_draw("SETTINGS", 16, 16, 1);
+    var _channels = ["master", "music", "sfx"];
+    for (var i = 0; i < 3; i++) {
+        var _y = 40 + i * 16;
+        if (i == _menu.set_row) pp_pause_equip_tri(16, _y + 1, 0);
+        pp_font_draw(pp_text_fit(pp_settings_row_label(_channels[i]), 20), 24, _y, 1);
+    }
+    var _back_y = 40 + 3 * 16;
+    if (_menu.set_row == 3) pp_pause_equip_tri(16, _back_y + 1, 0);
+    pp_font_draw("BACK", 24, _back_y, 1);
+    pp_font_draw("LEFT RIGHT CHANGE", 16, 176, 1);
+    pp_font_draw("ESC BACK", 16, 192, 1);
+}
+
+/// The slot list for SAVE or LOAD: one summary line per slot, from pp_save_slot_summary.
+function pp_pause_menu_slots_draw(_menu) {
+    var _title = (_menu.slot_purpose == "load") ? "LOAD: CHOOSE A SLOT" : "SAVE: CHOOSE A SLOT";
+    pp_font_draw(pp_text_fit(_title, PP_EQUIP_COLS), 16, 16, 1);
+    for (var i = 1; i <= PP_SAVE_SLOTS; i++) {
+        var _y = 48 + (i - 1) * 16;
+        if (i - 1 == _menu.slot_cursor) pp_pause_equip_tri(16, _y + 1, 0);
+        pp_font_draw(pp_text_fit(pp_save_slot_summary(i), PP_EQUIP_COLS - 2), 24, _y, 1);
+    }
+    if (_menu.sys_msg != "") pp_font_draw(pp_text_fit(_menu.sys_msg, PP_EQUIP_COLS), 16, 176, 1);
+    pp_font_draw("Z CHOOSE  ESC BACK", 16, 192, 1);
+}
+
+/// The QUIT choice: TITLE SCREEN, EXIT GAME, BACK.
+function pp_pause_menu_quit_draw(_menu) {
+    pp_font_draw("QUIT", 16, 16, 1);
+    var _labels = ["TITLE SCREEN", "EXIT GAME", "BACK"];
+    for (var i = 0; i < array_length(_labels); i++) {
+        var _y = 40 + i * 16;
+        if (i == _menu.quit_cursor) pp_pause_equip_tri(16, _y + 1, 0);
+        pp_font_draw(pp_text_fit(_labels[i], 20), 24, _y, 1);
+    }
+    pp_font_draw("Z CHOOSE  ESC BACK", 16, 192, 1);
+}
+
+/// The shared confirm: what happens, named plainly, then YES and NO with NO focused first.
+function pp_pause_menu_confirm_draw(_menu) {
+    var _head = "ARE YOU SURE?";
+    var _sub = "";
+    var _slot = clamp(_menu.slot_cursor + 1, 1, PP_SAVE_SLOTS);
+    switch (_menu.confirm_kind) {
+        case "overwrite": _head = "OVERWRITE SLOT " + string(_slot) + "?"; _sub = "THE OLD RUN IS KEPT AS A BACKUP"; break;
+        case "load": _head = "LOAD SLOT " + string(_slot) + "?"; _sub = "UNSAVED PROGRESS IS LOST"; break;
+        case "quit_title": _head = "QUIT TO TITLE?"; _sub = "UNSAVED PROGRESS IS LOST"; break;
+        case "quit_exit": _head = "EXIT THE GAME?"; _sub = "UNSAVED PROGRESS IS LOST"; break;
+    }
+    pp_font_draw(pp_text_fit(_head, PP_EQUIP_COLS), 16, 64, 1);
+    if (_sub != "") pp_font_draw(pp_text_fit(_sub, PP_EQUIP_COLS), 16, 80, 1);
+    if (_menu.slot_yes) pp_pause_equip_tri(56, 121, 0);
+    pp_font_draw("YES", 64, 120, 1);
+    if (!_menu.slot_yes) pp_pause_equip_tri(136, 121, 0);
+    pp_font_draw("NO", 144, 120, 1);
+    pp_font_draw("LEFT RIGHT CHOOSE  ESC BACK", 16, 192, 1);
+}
+
 /// One step of the open menu. Returns true while it owns the screen, false once it has closed itself.
 function pp_pause_menu_step(_menu) {
     if (!_menu.is_open) return false;
     if (_menu.mode == 1) return pp_pause_menu_equip_step(_menu);
     if (_menu.mode == 2) { pp_pause_menu_objectives_scroll(_menu); return pp_pause_menu_objectives_step(_menu); }
+    if (_menu.mode == 3) return pp_pause_menu_system_step(_menu);
+    if (_menu.mode == 4) return pp_pause_menu_settings_step(_menu);
+    if (_menu.mode == 5) return pp_pause_menu_slots_step(_menu);
+    if (_menu.mode == 6) return pp_pause_menu_confirm_step(_menu);
+    if (_menu.mode == 7) return pp_pause_menu_quit_step(_menu);
     if (pp_pressed("right")) {
         _menu.mode = 2;
         _menu.obj_scroll = 0;
+        pp_audio_play("menu_select");
+        return true;
+    }
+    if (pp_pressed("left")) {
+        _menu.mode = 3;
         pp_audio_play("menu_select");
         return true;
     }
@@ -440,6 +734,11 @@ function pp_pause_menu_draw(_menu) {
         draw_set_halign(fa_left);
         return;
     }
+    if (_menu.mode == 3) { pp_pause_menu_system_draw(_menu); draw_set_halign(fa_left); return; }
+    if (_menu.mode == 4) { pp_pause_menu_settings_draw(_menu); draw_set_halign(fa_left); return; }
+    if (_menu.mode == 5) { pp_pause_menu_slots_draw(_menu); draw_set_halign(fa_left); return; }
+    if (_menu.mode == 6) { pp_pause_menu_confirm_draw(_menu); draw_set_halign(fa_left); return; }
+    if (_menu.mode == 7) { pp_pause_menu_quit_draw(_menu); draw_set_halign(fa_left); return; }
     var _hp = variable_struct_exists(_ledger, "hp") ? clamp(_ledger.hp, 0, _party.max_hp) : _party.max_hp;
     var _will = variable_struct_exists(_ledger, "will") ? _ledger.will : _party.will_max;
 
@@ -468,6 +767,7 @@ function pp_pause_menu_draw(_menu) {
     if (_menu.top > 0) pp_font_draw("^", 232, 112, 1);
     if (_last < array_length(_rows)) pp_font_draw("v", 232, 120 + (PP_PAUSE_ROWS - 1) * 8, 1);
 
+    pp_font_draw("LEFT SYSTEM", 16, 184, 1);
     // CALM FIX 2026-11-30: hold K for the calm unlock progress ("KILLS 7/8"); a debug aid, nothing is drawn otherwise.
     if (keyboard_check(ord("K"))) pp_font_draw(pp_pause_equip_fit(pp_calm_progress_text(), PP_EQUIP_COLS), 16, 184, 1);
     pp_font_draw("ESC to close", 16, 192, 1);

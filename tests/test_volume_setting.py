@@ -26,15 +26,34 @@ def step(vol, d):
 
 
 def load(text):
-    """Mirror of pp_settings_load_apply: 'volume=7' or full volume."""
-    if text is None or not text.startswith("volume="):
-        return MAX
-    digits = "".join(c for c in text if c.isdigit())
-    return clamp(int(digits)) if digits else MAX
+    """Mirror of pp_settings_load_apply: volume=/music=/sfx= lines, full volume per unnamed channel."""
+    out = {"master": MAX, "music": MAX, "sfx": MAX}
+    if text is None:
+        return out["master"]
+    for line in text.splitlines():
+        line = line.strip().lower()
+        digits = "".join(c for c in line if c.isdigit())
+        if not digits:
+            continue
+        if line.startswith("volume=") or line.startswith("master="):
+            out["master"] = clamp(int(digits))
+        elif line.startswith("music="):
+            out["music"] = clamp(int(digits))
+        elif line.startswith("sfx="):
+            out["sfx"] = clamp(int(digits))
+    return out
+
+
+def load_all(text):
+    if text is None:
+        return {"master": MAX, "music": MAX, "sfx": MAX}
+    return load(text)
 
 
 def test_default_is_full_volume():
-    assert load(None) == MAX and load("") == MAX and load("junk") == MAX and load("volume=") == MAX
+    full = {"master": MAX, "music": MAX, "sfx": MAX}
+    assert load_all(None) == full and load_all("") == full and load_all("junk") == full
+    assert load_all("volume=") == full and load(None) == MAX
 
 
 def test_clamp_and_steps_reach_zero_and_stop():
@@ -49,8 +68,13 @@ def test_clamp_and_steps_reach_zero_and_stop():
 def test_persist_round_trip(tmp_path):
     p = tmp_path / "pp_settings.txt"
     for want in range(MAX + 1):
-        p.write_text("volume=%d" % want)
-        assert load(p.read_text()) == want
+        p.write_text("volume=%d\nmusic=%d\nsfx=%d" % (want, MAX - want, want))
+        got = load_all(p.read_text())
+        assert got == {"master": want, "music": MAX - want, "sfx": want}
+    # An old file with only the master key still loads, the other channels full.
+    p.write_text("volume=7")
+    assert load_all(p.read_text()) == {"master": 7, "music": MAX, "sfx": MAX}
+    assert load_all("volume=99\nmusic=99") == {"master": MAX, "music": MAX, "sfx": MAX}
 
 
 def test_gml_pins_clamp_default_and_file():
@@ -66,16 +90,20 @@ def test_gain_applied_on_change_and_on_load():
     assert "audio_master_gain(pp_settings_clamp(global.pp_volume) / PP_VOLUME_MAX)" in body
     assert "pp_muted" in body  # a PP_MUTE run stays silent
     assert re.search(r"function pp_settings_load_apply[\s\S]*?pp_settings_apply\(\);", APP)
-    assert re.search(r"function pp_settings_step_volume[\s\S]*?pp_settings_apply\(\);", APP)
+    assert re.search(r"function pp_settings_step_channel[\s\S]*?pp_settings_apply\(\);", APP)
+    assert "function pp_settings_step_volume(_dir) {" in APP
+    assert "pp_audio_apply_volumes();" in APP
     boot = APP[APP.index("function pp_app_boot"):]
     assert boot.index("global.pp_muted = pp_app_mute_from_env();") < boot.index("pp_settings_load_apply();") < boot.index("global.pp = {")
 
 
 def test_main_menu_settings_page_has_the_entry():
     step_src = TITLE[TITLE.index('if (_s.phase == "settings") {'):]
-    assert "pp_settings_step_volume(" in step_src
+    assert "pp_settings_step_channel(" in step_src
+    assert '"master", "music", "sfx"' in step_src
     draw = TITLE[TITLE.index("function pp_title_draw_settings"):]
-    assert '"VOLUME  [ " + string(global.pp_volume) + " ]"' in draw
+    assert "pp_settings_row_label(_channels[i])" in draw
+    assert '"BACK"' in draw
     assert "SHORE LEAVE" not in TITLE
     assert "settings_row: 0," in TITLE
 

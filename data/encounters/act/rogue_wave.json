@@ -1,0 +1,217 @@
+{
+ "enemy_id": "rogue_wave",
+ "name": "Double Tide",
+ "personality": {
+  "traits": [
+   "the tide and the moon",
+   "to reach the deck",
+   "fears the wind dropping"
+  ],
+  "humor": "Slow, swelling, ancient; speaks in tide and weather, never in names.",
+  "speech_style": "Slow, swelling, ancient; speaks in tide and weather, never in names."
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You hear a low moan.",
+   "enemy_reply": [
+    "It wants the deck.",
+    "It swells with hope."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after open water, kindly*",
+   "enemy_reply": [
+    "The moon pulls. I answer.",
+    "Open water. You remember it."
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. the tide and the moon. Answer.\"",
+   "enemy_reply": [
+    "You stand on wood. I am",
+    "below."
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes open water, dryly*",
+   "enemy_reply": [
+    "The moon pulls. I answer.",
+    "Open water. You remember it."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after open water*",
+   "enemy_reply": [
+    "You stand on wood. I am",
+    "below."
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "A name is a wall.",
+    "Steel holds. For now."
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_the_tide_and_the_moon": [
+    "tide",
+    "moon",
+    "pull",
+    "rise",
+    "swell",
+    "The moon is pulling you"
+   ],
+   "ask_open_water": [
+    "ocean",
+    "deep",
+    "horizon",
+    "open",
+    "far",
+    "Out past the horizon you are free"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "The moon pulls. I answer.",
+    "Open water. You remember it.",
+    "Rise. I was going to rise."
+   ],
+   "joke": [
+    "below.",
+    "The sea is patient. I am the",
+    "sea."
+   ],
+   "offer_food": [
+    "Rise. I was going to rise.",
+    "The moon pulls. I answer.",
+    "Open water. You remember it."
+   ],
+   "apologise": [
+    "below.",
+    "The sea is patient. I am the",
+    "sea."
+   ],
+   "sing": [
+    "The sea is patient. I am the",
+    "sea.",
+    "Say less. The tide is"
+   ],
+   "ask_the_tide_and_the_moon": [
+    "The moon pulls. I answer.",
+    "Open water. You remember it.",
+    "Rise. I was going to rise."
+   ],
+   "ask_open_water": [
+    "Open water. You remember it.",
+    "Rise. I was going to rise.",
+    "The moon pulls. I answer."
+   ],
+   "threaten": [
+    "A name is a wall.",
+    "Steel holds. For now.",
+    "You order the sea. You."
+   ],
+   "flirt": [
+    "Open water. You remember it.",
+    "Rise. I was going to rise.",
+    "The moon pulls. I answer."
+   ]
+  },
+  "fallback": [
+   "You stand on wood. I am",
+   "below.",
+   "The sea is patient. I am the"
+  ]
+ }
+}

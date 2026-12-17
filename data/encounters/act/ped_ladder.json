@@ -1,0 +1,215 @@
+{
+ "enemy_id": "ped_ladder",
+ "name": "Man on Ladder",
+ "personality": {
+  "traits": [
+   "warm soup time",
+   "quiet time to finish work",
+   "fears falling from high ladder"
+  ],
+  "humor": "Calm precise counting while balanced high above ground",
+  "speech_style": "Calm precise counting while balanced high above ground"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You say one minute?",
+   "enemy_reply": [
+    "He nods, eyes on shelf.",
+    "He taps spirit level."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I love warm soup after work",
+    "My ladder holds me steady"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_naval_salute",
+   "label": "Naval salute",
+   "actor": "percy",
+   "kind": "action",
+   "player_text": "*Percy salutes, then asks after cuppa*",
+   "enemy_reply": [
+    "I am in position for now",
+    "My spirit level says wait"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I love warm soup after work",
+    "My ladder holds me steady"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_key",
+   "label": "Ask about time",
+   "actor": "konrad",
+   "kind": "talk",
+   "player_text": "\"We have time. warm soup time. Take it.\"",
+   "enemy_reply": [
+    "I am in position for now",
+    "My spirit level says wait"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Do not shake my ladder",
+    "I hate being rushed off work"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_warm_soup_time": [
+    "soup",
+    "tea",
+    "planks",
+    "levels",
+    "hello friend please soup and tea"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please planks and levels"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I love warm soup after work",
+    "My ladder holds me steady",
+    "I like level shelves and tea"
+   ],
+   "joke": [
+    "My spirit level says wait",
+    "One minute please, I measure",
+    "I am in position for now"
+   ],
+   "offer_food": [
+    "I like level shelves and tea",
+    "I love warm soup after work",
+    "My ladder holds me steady"
+   ],
+   "apologise": [
+    "My spirit level says wait",
+    "One minute please, I measure",
+    "I am in position for now"
+   ],
+   "sing": [
+    "One minute please, I measure",
+    "I am in position for now",
+    "My spirit level says wait"
+   ],
+   "ask_warm_soup_time": [
+    "I love warm soup after work",
+    "My ladder holds me steady",
+    "I like level shelves and tea"
+   ],
+   "ask_a_good_cuppa": [
+    "My ladder holds me steady",
+    "I like level shelves and tea",
+    "I love warm soup after work"
+   ],
+   "threaten": [
+    "Do not shake my ladder",
+    "I hate being rushed off work",
+    "Crooked shelves make me sad"
+   ],
+   "flirt": [
+    "My ladder holds me steady",
+    "I like level shelves and tea",
+    "I love warm soup after work"
+   ]
+  },
+  "fallback": [
+   "I am in position for now",
+   "My spirit level says wait",
+   "One minute please, I measure"
+  ]
+ }
+}

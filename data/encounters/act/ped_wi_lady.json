@@ -1,0 +1,227 @@
+{
+ "enemy_id": "ped_wi_lady",
+ "name": "WI Lady",
+ "personality": {
+  "traits": [
+   "victoria sponge baking",
+   "A fair win and tea",
+   "fears Soggy sponge and boos"
+  ],
+  "humor": "Gracious firm tones about cake and weather always",
+  "speech_style": "Gracious firm tones about cake and weather always"
+ },
+ "mercy_max": 100,
+ "acts": [
+  {
+   "id": "migrated_0",
+   "label": "Migrated talk intro",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "*You talk plainly, and listen*",
+   "enemy_reply": [
+    "Jam first or cream?",
+    "She sips, eyes sponge."
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "migrated_1",
+   "label": "Migrated talk 1",
+   "actor": "any",
+   "kind": "action",
+   "player_text": "* You praise her Victoria.",
+   "enemy_reply": [
+    "I like rain at fairs"
+   ],
+   "mercy": 33,
+   "flags": {}
+  },
+  {
+   "id": "zander_ask_kindly",
+   "label": "Ask kindly",
+   "actor": "zander",
+   "kind": "action",
+   "player_text": "*Zander asks after cuppa, kindly*",
+   "enemy_reply": [
+    "I brought extra cake",
+    "My sponge rises well"
+   ],
+   "mercy": 28,
+   "flags": {}
+  },
+  {
+   "id": "percy_key",
+   "label": "State it plainly",
+   "actor": "percy",
+   "kind": "talk",
+   "player_text": "\"Plainly then. victoria sponge baking. Answer.\"",
+   "enemy_reply": [
+    "I like rain at fairs",
+    "I note the weather"
+   ],
+   "mercy": 45,
+   "flags": {
+    "attack_delta": -1
+   }
+  },
+  {
+   "id": "hadrian_dry_note",
+   "label": "Dry note",
+   "actor": "hadrian",
+   "kind": "action",
+   "player_text": "*Hadrian notes cuppa, dryly*",
+   "enemy_reply": [
+    "I brought extra cake",
+    "My sponge rises well"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "konrad_wait_and_ask",
+   "label": "Wait and ask",
+   "actor": "konrad",
+   "kind": "action",
+   "player_text": "*Konrad waits, and asks after cuppa*",
+   "enemy_reply": [
+    "I like rain at fairs",
+    "I note the weather"
+   ],
+   "mercy": 24,
+   "flags": {}
+  },
+  {
+   "id": "shared_threaten",
+   "label": "Threaten",
+   "actor": "any",
+   "kind": "talk",
+   "player_text": "\"Move, or else.\"",
+   "enemy_reply": [
+    "Do not judge my sponge",
+    "Cream first is wrong"
+   ],
+   "mercy": -10,
+   "flags": {}
+  }
+ ],
+ "nlu": {
+  "intents": {
+   "compliment": [
+    "nice",
+    "lovely",
+    "great",
+    "brilliant",
+    "well done",
+    "impressive"
+   ],
+   "joke": [
+    "joke",
+    "funny",
+    "laugh",
+    "pun"
+   ],
+   "offer_food": [
+    "food",
+    "biscuit",
+    "chips",
+    "tea",
+    "snack",
+    "hungry",
+    "eat"
+   ],
+   "apologise": [
+    "sorry",
+    "apologies",
+    "forgive me",
+    "my fault"
+   ],
+   "sing": [
+    "sing",
+    "song",
+    "music",
+    "tune"
+   ],
+   "ask_victoria_sponge_baking": [
+    "cake",
+    "jam",
+    "tea",
+    "sponge",
+    "hello friend please cake and jam"
+   ],
+   "ask_a_good_cuppa": [
+    "tea",
+    "cuppa",
+    "biscuit",
+    "kettle",
+    "kind friend please tea and sponge"
+   ],
+   "threaten": [
+    "move",
+    "hurt",
+    "kill",
+    "shoot",
+    "force",
+    "threat"
+   ],
+   "flirt": [
+    "lovely",
+    "handsome",
+    "beautiful",
+    "charming"
+   ]
+  },
+  "replies": {
+   "compliment": [
+    "I brought extra cake",
+    "My sponge rises well",
+    "I love a good brew"
+   ],
+   "joke": [
+    "I note the weather",
+    "I smell flowers in hall",
+    "I like rain at fairs"
+   ],
+   "offer_food": [
+    "I love a good brew",
+    "I brought extra cake",
+    "My sponge rises well"
+   ],
+   "apologise": [
+    "I note the weather",
+    "I smell flowers in hall",
+    "I like rain at fairs"
+   ],
+   "sing": [
+    "I smell flowers in hall",
+    "I like rain at fairs",
+    "I note the weather"
+   ],
+   "ask_victoria_sponge_baking": [
+    "I brought extra cake",
+    "My sponge rises well",
+    "I love a good brew"
+   ],
+   "ask_a_good_cuppa": [
+    "My sponge rises well",
+    "I love a good brew",
+    "I brought extra cake"
+   ],
+   "threaten": [
+    "Do not judge my sponge",
+    "Cream first is wrong",
+    "My tin stays shut tight"
+   ],
+   "flirt": [
+    "My sponge rises well",
+    "I love a good brew",
+    "I brought extra cake"
+   ]
+  },
+  "fallback": [
+   "I like rain at fairs",
+   "I note the weather",
+   "I smell flowers in hall"
+  ]
+ }
+}
