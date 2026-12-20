@@ -86,6 +86,13 @@ Every file that ships is listed here, and tools\check_provenance.py refuses a mo
 | game/scripts/pp_talk_persona/pp_talk_persona.gml | the persona TALK entry, the box opened outside a fight | 16, 19, 21 |
 | game/scripts/pp_credits/pp_credits.gml | the credits roll mode, written from FINAL-SCOPE-2026-11-03 and the game over card model | 13 |
 | game/scripts/pp_touch/pp_touch.gml | specs alone | 22 |
+| game/scripts/pp_bhe/pp_bhe.gml | specs alone, plus this game's own pp_dodge_arena and pp_rng | 08, 09 |
+| game/scripts/pp_bhe_wire/pp_bhe_wire.gml | specs alone, plus this game's own pp_dodge_arena and pp_rng | 08, 09 |
+| game/scripts/pp_act_freetype/pp_act_freetype.gml | the talk ACT free type entry, December 2026 build, from this game's own talk data | 07, 08 |
+| game/scripts/pp_battle_act/pp_battle_act.gml | the talk ACT menu and mercy routing, December 2026 build, from this game's own battle data | 01, 08 |
+| game/scripts/pp_bot/pp_bot.gml | the fight tour bot player, December 2026 build, from this game's own encounter data | 01, 11 |
+| game/scripts/pp_postcredits/pp_postcredits.gml | the post credits sequence, December 2026 build, from this game's own credits data | 10, 13 |
+| game/objects/obj_pp_act_freetype | the talk ACT free type entry, December 2026 build, from this game's own talk data | 07, 08 |
 | game/objects/obj_pp_game | specs alone | 01, 02 |
 | game/objects/obj_pp_debug_overlay | specs alone | 10 |
 | game/objects/obj_pp_title | specs alone | 14 (proposed) |

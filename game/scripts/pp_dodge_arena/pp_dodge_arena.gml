@@ -24,7 +24,7 @@ function pp_angle_to_gm(_data_angle) {
 }
 
 /// A fresh arena for one pattern. The marker starts centred every phase (spec 08 geometry).
-function pp_arena_new(_pattern, _seed, _attack_value, _intensity = undefined) {
+function pp_arena_new_float(_pattern, _seed, _attack_value, _intensity = undefined) {
     var _g = pp_arena_geometry();
     // POLISH GODLY: the mercy intensity band, {band 0 to 2, speed_mult, fx_power 1 to 3}; the baseline is band 0.
     if (is_undefined(_intensity)) _intensity = { band: 0, speed_mult: 1, fx_power: 1 };
@@ -37,6 +37,8 @@ function pp_arena_new(_pattern, _seed, _attack_value, _intensity = undefined) {
         intensity: _intensity,
         shake_steps: 0, shake_power: 1, flash_steps: 0, flash_total: 0, name_text: "", name_steps: 0,
         tint: 0, pose: "", pose_steps: 0, tells: [],
+        bullet_override: "",   // Phase J: the enemy row's own bullet sheet (the director sets it), used when a hazard names no sprite
+
         warn_steps: PP_ARENA_WARN_STEPS,
         phase_steps: 0,
         hazards: [],
@@ -140,7 +142,7 @@ function pp_arena_hazard_pos(_hz) {
 
 /// One step of the phase. Returns {hit, cleared, ended}.
 /// The director applies the health loss, so the arena never touches the party.
-function pp_arena_step(_arena, _vx, _vy) {
+function pp_arena_step_float(_arena, _vx, _vy) {
     if (_arena.ended) return { hit: false, cleared: _arena.cleared, ended: true };
 
     _arena.phase_steps += 1;
@@ -398,6 +400,9 @@ function pp_arena_draw(_arena) {
 
     var _hazard_colour = pp_role_colour("dim");
     var _bul = pp_arena_bullet_sprite(_arena.pattern.id);
+    // PHASE J 2026-12-13: an enemy that shares a pattern with others may carry its own bullet (enemy row bullet_sprite). A group that names
+    // its own sprite still wins (below); otherwise the override replaces the pattern's sheet when it is in the art index.
+    if (variable_struct_exists(_arena, "bullet_override") && _arena.bullet_override != "" && pp_art_has(_arena.bullet_override)) _bul = _arena.bullet_override;
     var _bul_ok = (_bul != "") && pp_art_has(_bul);
     var _bul_info = _bul_ok ? pp_art_info(_bul) : undefined;
     var _bul_w = _bul_ok ? _bul_info.frame_w : 8;

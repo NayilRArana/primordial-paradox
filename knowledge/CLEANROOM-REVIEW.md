@@ -29,6 +29,7 @@ review's method: the "clean-room re-review 2026-10-19" section at the end of `kn
 | game/objects/obj_pp_drive/Step_0.gml | reviewed | code-review | 2026-10-23 |
 | game/objects/obj_pp_game/Create_0.gml | reviewed | gamedev | 2026-10-21 |
 | game/objects/obj_pp_game/Draw_0.gml | confirmed | code-review | 2026-10-19 |
+| game/objects/obj_pp_game/Other_3.gml | pending |  |  |
 | game/objects/obj_pp_game/Other_62.gml | reviewed | gamedev | 2026-10-26 |
 | game/objects/obj_pp_game/Other_69.gml | reviewed | gamedev | 2026-10-26 |
 | game/objects/obj_pp_game/Other_72.gml | confirmed | code-review | 2026-10-22 |
@@ -72,6 +73,15 @@ review's method: the "clean-room re-review 2026-10-19" section at the end of `kn
 | game/scripts/pp_pause_menu/pp_pause_menu.gml | reviewed | manager | 2026-12-01 |
 | game/scripts/pp_police/pp_police.gml | reviewed | manager | 2026-12-01 |
 | game/scripts/pp_shop/pp_shop.gml | reviewed | manager | 2026-12-01 |
+| game/scripts/pp_bhe/pp_bhe.gml | pending |  |  |
+| game/scripts/pp_bhe_wire/pp_bhe_wire.gml | pending |  |  |
+| game/objects/obj_pp_act_freetype/Create_0.gml | pending |  |  |
+| game/objects/obj_pp_act_freetype/Draw_0.gml | pending |  |  |
+| game/objects/obj_pp_act_freetype/Step_0.gml | pending |  |  |
+| game/scripts/pp_act_freetype/pp_act_freetype.gml | pending |  |  |
+| game/scripts/pp_battle_act/pp_battle_act.gml | pending |  |  |
+| game/scripts/pp_bot/pp_bot.gml | pending |  |  |
+| game/scripts/pp_postcredits/pp_postcredits.gml | pending |  |  |
 
 The two rows that were `pending` were reviewed by gamedev on 2026-10-21 and raised to `confirmed` by code-review on
 2026-10-22 (card t_edf0aafe, the gate on the save work and its tests), so each row names its own reviewer and date
