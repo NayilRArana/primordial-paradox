@@ -1,0 +1,14 @@
+#!/bin/sh
+# pre-commit: refuse a commit when gate.py is missing.
+# Run from the repository root, or anywhere git can find the root.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || {
+  echo "pre-commit refused: not inside a git repository" >&2
+  exit 1
+}
+
+if [ -f "$root/gate.py" ] || [ -f "$root/tools/gate.py" ]; then
+  exit 0
+fi
+
+echo "pre-commit refused: gate.py is missing from $root" >&2
+exit 1
