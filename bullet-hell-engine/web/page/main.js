@@ -5,8 +5,9 @@ const $el = (id) => document.getElementById(id);
 const $query = new URLSearchParams(location.search);
 for (const [k, v] of $query) if (k.startsWith("PP_")) $host.env[k] = v;         // the game's own debug doors
 $host.env.PP_WARP ??= "ship_small";                                             // the map this upload has whole
-const $drill = { fight: "", pattern: "", band: null, want: false };
+const $drill = { fight: "", pattern: "", band: null, want: false, power: "" };
 let $run = null, $last = null;
+$global.pp_bhe_power = "";
 
 const $missing = Object.entries($host.builtins).filter(([n]) => !(n in $));
 if ($missing.length) $host.dead = "runtime.js lacks: " + $missing.map(([n, at]) => `${n} (${at})`).join(", ");
@@ -17,7 +18,7 @@ window.pp_arena_step = function (arena, vx, vy) {
     const engine = arena.bhe;
     if (engine && engine.tick === 0) {
         const { band, speed_mult } = arena.intensity, speed = Number(speed_mult.toFixed(6));
-        $run = { format: 2, kind: "replay", pattern: engine.pattern.id, band, speed_mult: speed,
+        $run = { format: 3, kind: "replay", pattern: engine.pattern.id, band, speed_mult: speed,
             fingerprint: $host.fingerprints[`${engine.pattern.id}|${band}|${speed}`], seed: engine.rng, inputs: [], hashes: [] };
     }
     const answer = $step(arena, vx, vy);
@@ -46,10 +47,11 @@ window.pp_battle_mercy_intensity = (battle) => {
     return $drill.band && $global.pp.battle_encounter === $drill.fight ? { ...own, ...$drill.band } : own;
 };
 
-function $start(fight, pattern, engine, band = "") {
+function $start(fight, pattern, engine, band = "", power = "") {
     const [b, speed] = band.split("|").map(Number);
-    Object.assign($drill, { fight, pattern, want: true, band: band ? { band: b, speed_mult: speed } : null });
+    Object.assign($drill, { fight, pattern, want: true, band: band ? { band: b, speed_mult: speed } : null, power: power || "" });
     $global.pp_bhe_on = engine === "on";
+    $global.pp_bhe_power = power || "";
     window.pp_recipe_spawn = engine === "before" ? pp_recipe_spawn_before : $spawn;
 }
 
@@ -132,6 +134,23 @@ function $panel(arena) {
     $el("step").textContent = arena.phase_steps;
     $el("hits").textContent = arena.hits;
     $el("hash").textContent = arena.bhe ? pp_bhe_arena_hash(arena.bhe, $scratch) : "-";
+    // Mode, the next shift and the power, read defensively: the wire publishes them on the arena when it has them.
+    const eng = arena.bhe || {};
+    const modeNames = ["free", "guard (shield)", "lines (rails)"];
+    const pMode = arena.mode ?? eng.mode;
+    const glide = arena.glide ?? eng.glide ?? 0;
+    if ($el("mode")) $el("mode").textContent = pMode === undefined || pMode === null ? "-" :
+        `${modeNames[pMode] ?? "mode " + pMode}${glide ? ` (gliding ${glide})` : ""}`;
+    const shiftIn = arena.shift_in ?? eng.shift_in ?? eng.next_shift ?? null;
+    if ($el("shift")) $el("shift").textContent = shiftIn ? `${shiftIn} ticks` : "-";
+    const pKind = arena.pp_bhe_power_kind ?? arena.bhe_power_kind ?? $global.pp_bhe_power_kind ??
+        (arena.power && arena.power.kind) ?? eng.power_kind ?? "";
+    const pCharge = arena.pp_bhe_power_charge ?? arena.bhe_power_charge ?? $global.pp_bhe_power_charge ??
+        (arena.power && arena.power.charge);
+    const pActive = arena.pp_bhe_power_active ?? arena.bhe_power_active ?? $global.pp_bhe_power_active ??
+        (arena.power && arena.power.active);
+    if ($el("powerstate")) $el("powerstate").textContent = pKind ?
+        `${pKind}${pCharge !== undefined && pCharge !== null ? " " + pCharge + "/180" : ""}${pActive ? " active" : ""}` : "-";
 }
 
 const $wasd = { KeyW: 38, KeyA: 37, KeyS: 40, KeyD: 39 };
@@ -142,11 +161,14 @@ $canvas.addEventListener("keydown", (e) => {
     const k = $code(e);
     if (!$keys.held.has(k)) $keys.pressed.add(k);
     $keys.held.add(k);
+    if (e.key.length === 1) $.keyboard_string += e.key;
+    else if (e.key === "Enter") $.keyboard_string += "\r";
+    else if (e.key === "Backspace") $.keyboard_string = $.keyboard_string.slice(0, -1);
 });
 $canvas.addEventListener("keyup", (e) => { $keys.held.delete(e.keyCode); $keys.held.delete($wasd[e.code]); });
 $canvas.addEventListener("blur", () => $keys.held.clear());
 
-const $picked = () => ["fight", "pattern", "engine", "band"].map((id) => $el(id).value);
+const $picked = () => ["fight", "pattern", "engine", "band", "power"].map((id) => $el(id) ? $el(id).value : "");
 $el("start").onclick = () => { $start(...$picked()); $canvas.focus(); };
 $el("save").onclick = () => {
     const a = document.createElement("a");
@@ -159,10 +181,24 @@ $el("save").onclick = () => {
 function $choices() {
     const data = (n) => JSON.parse($host.files[n]);
     const option = (value, text) => new Option(text, value);
-    $el("fight").append(...data("encounters/all.json").encounters.map((e) => option(e.id, e.id)));
+    const encounters = data("encounters/all.json").encounters;
+    // Hadrian, Konrad, Atlas, Prometheus, the Ferryman, Mika and the star pattern join the choosers only when
+    // the bundle provides them: a fight entry for an encounter that is there, and the new attacks first among
+    // the patterns. Mika and the star are pattern only entries unless an encounter row named for them lands too.
+    const EXTRA = ["hadrian", "konrad", "atlas", "prometheus", "ferryman", "ferry", "mika", "star"];
+    const isExtra = (id) => EXTRA.some((n) => String(id).includes(n)) || String(id).startsWith("m3_");
+    const fightIds = new Set(encounters.map((e) => e.id));
+    const fightOptions = encounters.map((e) => option(e.id, e.id));
+    for (const name of EXTRA) {
+        const hit = encounters.find((e) => String(e.id).includes(name));
+        if (hit && !fightIds.has(hit.id)) fightOptions.push(option(hit.id, hit.id));
+    }
+    $el("fight").append(...fightOptions);
+    const pats = data("patterns/all.json").patterns;
     $el("pattern").append(option("", "The enemy's own patterns"),
-        ...data("patterns/all.json").patterns.map((p) => option(p.id, p.id)));
-    for (const name of ["fight", "pattern", "engine", "band"]) if ($query.has(name)) $el(name).value = $query.get(name);
+        ...pats.filter((p) => isExtra(p.id)).map((p) => option(p.id, p.id)),
+        ...pats.filter((p) => !isExtra(p.id)).map((p) => option(p.id, p.id)));
+    for (const name of ["fight", "pattern", "engine", "band", "power"]) if ($query.has(name) && $el(name)) $el(name).value = $query.get(name);
 }
 
 const $ready = (async () => {

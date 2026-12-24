@@ -35,7 +35,9 @@ const $caught = (e) => (e instanceof Error ? { message: e.message, longMessage: 
 Object.assign($, {
     pi: Math.PI, infinity: Infinity,
     abs: Math.abs, ceil: Math.ceil, cos: Math.cos, sin: Math.sin, floor: Math.floor, max: Math.max, min: Math.min,
-    power: Math.pow, sign: Math.sign, sqrt: Math.sqrt, int64: (v) => Math.trunc(Number(v)), int: (v) => Math.trunc(v),
+    power: Math.pow, sign: Math.sign, sqrt: Math.sqrt, ln: Math.log, exp: Math.exp,
+    dsin: (d) => Math.sin(d * Math.PI / 180),
+    int64: (v) => Math.trunc(Number(v)), int: (v) => Math.trunc(v),
     round(v) {                                                  // halves go to the even number
         const f = Math.floor(v), d = v - f;
         return d < 0.5 ? f : d > 0.5 ? f + 1 : f % 2 === 0 ? f : f + 1;
@@ -64,11 +66,18 @@ Object.assign($, {
     array_insert: (a, at, ...v) => { a.splice(at, 0, ...v); },
     array_concat: (...a) => [].concat(...a),
     array_contains: (a, v) => a.some((x) => $eq(x, v)),
+    array_sort: (a, asc = true) => {
+        const d = asc === false || asc === 0 ? -1 : 1;
+        a.sort((x, y) => (typeof x === "number" && typeof y === "number" ? (x - y) * d
+            : (String(x) < String(y) ? -1 : String(x) > String(y) ? 1 : 0) * d));
+        return a;
+    },
 
     variable_clone: structuredClone,
     variable_global_exists: (n) => n in $global,
     variable_struct_exists: (s, n) => s !== null && typeof s === "object" && Object.hasOwn(s, n),
     variable_struct_get: (s, n) => s[n],
+    variable_struct_set: (s, n, v) => { s[n] = v; },
     variable_struct_get_names: (s) => Object.keys(s),
     variable_struct_remove: (s, n) => { delete s[n]; },
 
@@ -94,6 +103,11 @@ Object.assign($, {
     string_replace: (s, a, b) => s.replace(a, () => b), string_replace_all: (s, a, b) => s.replaceAll(a, () => b),
     string_split: (s, by, skip_empty = false) => s.split(by).filter((p) => !skip_empty || p !== ""),
     json_parse: (s) => JSON.parse(s), json_stringify: (v, pretty) => JSON.stringify(v, null, pretty ? 2 : 0),
+    string_format(v, total, dec) {
+        let out = Number(v).toFixed(Math.max(0, dec));
+        if (total > out.length) out = out.padStart(total, " ");
+        return out;
+    },
 
     date_current_datetime: () => 46371, date_datetime_string: () => "15-Dec-26 00:00:00",
 });
@@ -220,8 +234,11 @@ Object.assign($, {
 
     http_request: () => { $later.push(["Other_69", { id: $next, status: -1, result: "", http_status: 0 }]); return $next++; },
     async_load: undefined,
+    keyboard_string: "",
     ds_map_create: () => ({}), ds_map_destroy: () => {}, ds_map_add: (m, k, v) => { m[k] = v; },
     ds_map_exists: (m, k) => k in m, ds_map_find_value: (m, k) => m[k],
+    ds_queue_create: () => [], ds_queue_enqueue: (q, v) => { q.push(v); },
+    ds_queue_empty: (q) => q.length === 0, ds_queue_dequeue: (q) => q.shift(),
 });
 
 // Synchronous SHA-1, because crypto.subtle only answers later.
@@ -254,7 +271,7 @@ $canvas.width = $W * $S;
 $canvas.height = $H * $S;
 $g.setTransform($S, 0, 0, $S, 0, 0);
 $g.imageSmoothingEnabled = false;
-let $colour = "rgb(255,255,255)", $alpha = 1;
+let $colour = "rgb(255,255,255)", $colourValue = 0xffffff, $alpha = 1, $halign = 0;
 const $css = (c) => `rgb(${c & 255},${(c >> 8) & 255},${(c >> 16) & 255})`;
 const $sprites = [], $tints = new Map(), $tilings = new Map();
 
@@ -313,11 +330,14 @@ function $thin(x1, y1, x2, y2) {
     for (let i = 0; i <= n; i++) $fill(Math.round(ax + (bx - ax) * i / n) * px, Math.round(ay + (by - ay) * i / n) * px, px, px);
 }
 Object.assign($, {
-    c_white: 0xffffff, c_black: 0, fa_left: 0,
+    c_white: 0xffffff, c_black: 0, c_red: 0x0000ff, c_lime: 0x00ff00, c_aqua: 0xffff00, c_navy: 0x800000,
+    fa_left: 0, fa_center: 1,
     make_colour_rgb: (r, g, b) => r | (g << 8) | (b << 16),
-    draw_set_colour: (c) => { $colour = $css(c); },
+    draw_set_colour: (c) => { $colour = $css(c); $colourValue = c; },
+    draw_get_colour: () => $colourValue,
     draw_set_alpha: (a) => { $alpha = Math.min(1, Math.max(0, a)); },
-    draw_set_halign: () => {},
+    draw_get_alpha: () => $alpha,
+    draw_set_halign: (h) => { $halign = h; },
     draw_rectangle(x1, y1, x2, y2, outline) {
         if (!$t(outline)) return $fill(x1, y1, x2 - x1 + 1, y2 - y1 + 1);
         $thin(x1, y1, x2, y1);
@@ -354,11 +374,18 @@ Object.assign($, {
         $g.globalAlpha = $alpha;
         $g.fillStyle = $colour;
         $g.font = "8px monospace";
+        $g.textAlign = ["left", "center", "right"][$halign] ?? "left";
         $.string(text).split("\n").forEach((line, i) => $g.fillText(line, x, y + 8 + i * 10));
+        $g.textAlign = "left";
     },
     sprite_add(path) {
         const image = $host.images[$names(path)];
         return image ? $sprites.push(image) - 1 : -1;
+    },
+    sprite_get_number: (sprite) => ($sprites[sprite] ? 1 : 0),
+    draw_sprite: (sprite, _sub, x, y) => {
+        const image = $sprites[sprite];
+        if (image) $part(sprite, 0, 0, image.width, image.height, x, y, 1, 1, 0xffffff, $alpha);
     },
     draw_sprite_part_ext: (sprite, _sub, ...rest) => $part(sprite, ...rest),
     draw_sprite_ext: (sprite, _sub, x, y, xs, ys, _rot, colour, alpha) =>
@@ -429,7 +456,12 @@ Object.assign($, {
 // ---- rooms, objects and the frame
 
 $.room = 0;
-let $instances = [], $goto = -1;
+let $instances = [], $goto = -1, $current = null;
+const $with = (i, fn) => {
+    const prev = $current;
+    $current = i;
+    try { return fn(); } finally { $current = prev; }
+};
 Object.assign($, {
     room_goto: (r) => { $goto = r; },
     room_get_name: (r) => $host.rooms[r].name,
@@ -440,15 +472,35 @@ Object.assign($, {
     script_exists: (f) => typeof f === "function",
     script_execute: (f, ...args) => f(...args),
     instance_exists: (object) => $instances.some((i) => i.object === object),
+    instance_destroy: (target) => {
+        if (target === undefined) {
+            if ($current) $instances = $instances.filter((i) => i !== $current);
+        } else if (typeof target === "object" && target !== null) {
+            $instances = $instances.filter((i) => i !== target);
+        } else {
+            $instances = $instances.filter((i) => i.object !== target);
+        }
+    },
+    instance_create_depth: (_x, _y, depth, object) => {
+        const i = { object, depth };
+        $instances.push(i);
+        $with(i, () => $host.objects[object]?.Create_0?.(i));
+        return i;
+    },
 });
-const $event = (name) => { for (const i of [...$instances]) $host.objects[i.object][name]?.(i); };
+const $event = (name) => {
+    for (const i of [...$instances]) {
+        if (!$instances.includes(i)) continue;
+        $with(i, () => $host.objects[i.object][name]?.(i));
+    }
+};
 function $enter(r) {
     $.room = r;
     $instances = $instances.filter((i) => $host.objects[i.object].persistent);
     for (const object of $host.rooms[r].instances) {
         const i = { object };
         $instances.push(i);
-        $host.objects[object].Create_0?.(i);
+        $with(i, () => $host.objects[object].Create_0?.(i));
     }
 }
 /// One GameMaker frame: async answers, Begin Step, Step, room change, Draw, Draw GUI.
