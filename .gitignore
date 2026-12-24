@@ -120,6 +120,7 @@ assets/**/*.wav
 assets/**/*.mp3
 output/*.mp4.part
 out/
+!bullet-hell-engine/out/
 *.exe
 *.dll
 *.win

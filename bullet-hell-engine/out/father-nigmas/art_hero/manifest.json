@@ -1,0 +1,269 @@
+{
+  "inputs": {
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\colored.png": "036a5d6410ee4ee0da6c323848b267fbcd2ffa8fd635d96eb3028d79aea01c9a",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\concept.json": "f0efc99a733e51496a77268f7ff3fb8833016020d4aefd6d85d93c9cf936f2b1",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\lines.json": "ed489ecb729d76c888d2eccd19cc90d038a64bd48ecf29c53de99d28eae9bbf7",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\lines.png": "b824ceb246a4efc44d926fb46082c77f6b0904333401cc3d50165de34346e023",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\parts.png": "32a5027b6dc3d8d9e75f1f28fc25f81973e20f0c757b5182a6f4fa4e38e2ccb5",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sheet.json": "35f78f30463494f2c7fb8fa0c111f345213afd904fee4c6dc4799f3d230d8882",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sheet.png": "35198fe3d2b491d07cc14d63ea344648ffcd1abe8f1776b552b2a6ca179cb2de",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite.json": "fc8637652ac19c407e255e39e4ef28c0d688989e9fa7519d00563d7358da0c96",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite.png": "31467e58a9e3f6f78231d0956f0887cd8ae86febab40323ef7689a93c5f5a434",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite_parts.png": "39ff8e79ac4c9629b469e360c5ff8da41ca4ef25f7919c2bb014dcb67e8c6098",
+    "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_src\\hero.png": "6b9da8b6f3b01af74a1222a8a84045dd9360b0528aad79dcf42ebdcdbd819cc5"
+  },
+  "outputs": {
+    "colored.png": "036a5d6410ee4ee0da6c323848b267fbcd2ffa8fd635d96eb3028d79aea01c9a",
+    "concept.json": "f0efc99a733e51496a77268f7ff3fb8833016020d4aefd6d85d93c9cf936f2b1",
+    "concept.png": "dffa83692bbe4549176d61211c75dfd3510c94a0e86c8ed8d4e63bfd3b9b3c3b",
+    "lines.json": "ed489ecb729d76c888d2eccd19cc90d038a64bd48ecf29c53de99d28eae9bbf7",
+    "lines.png": "b824ceb246a4efc44d926fb46082c77f6b0904333401cc3d50165de34346e023",
+    "parts.png": "32a5027b6dc3d8d9e75f1f28fc25f81973e20f0c757b5182a6f4fa4e38e2ccb5",
+    "sheet.json": "35f78f30463494f2c7fb8fa0c111f345213afd904fee4c6dc4799f3d230d8882",
+    "sheet.png": "35198fe3d2b491d07cc14d63ea344648ffcd1abe8f1776b552b2a6ca179cb2de",
+    "sprite.json": "fc8637652ac19c407e255e39e4ef28c0d688989e9fa7519d00563d7358da0c96",
+    "sprite.png": "31467e58a9e3f6f78231d0956f0887cd8ae86febab40323ef7689a93c5f5a434",
+    "sprite_parts.png": "39ff8e79ac4c9629b469e360c5ff8da41ca4ef25f7919c2bb014dcb67e8c6098",
+    "sprite_sheet.png": "cf008de8d47fb1b5e8cb9929e0dc610df7b4ccbd40e3528cd406dcf23ceb2543",
+    "video.gif": "d57a3e780c6dca77e17338bab4a9e29b00ae470218e7e4a14ca9a1d9654fff4f",
+    "video.json": "1c843da9a0ea265f050b1b7da195a58c07c26064167b20a9c0c62ffd2d818b5c"
+  },
+  "seed": 8,
+  "size": 64,
+  "stages": {
+    "animation": {
+      "choices": [
+        {
+          "choice": "swinging_part",
+          "command": "largest attached part far out to one side; side -1",
+          "options": [
+            8
+          ],
+          "pick": 8,
+          "why": "biggest piece past one fifth of the width from the middle"
+        },
+        {
+          "choice": "bounce",
+          "command": "hop 3 pixels, all fit under the eight empty rows",
+          "options": [
+            2,
+            1,
+            3
+          ],
+          "pick": 3,
+          "why": "all three hops fit; seed turns the tie"
+        }
+      ],
+      "command": [
+        "python",
+        "-m",
+        "engines.art",
+        "animation",
+        "--in",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite.json",
+        "--out",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero",
+        "--seed",
+        "8",
+        "--size",
+        "64",
+        "--tier",
+        "0"
+      ],
+      "inputs": {
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite.json": "fc8637652ac19c407e255e39e4ef28c0d688989e9fa7519d00563d7358da0c96",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite.png": "31467e58a9e3f6f78231d0956f0887cd8ae86febab40323ef7689a93c5f5a434",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sprite_parts.png": "39ff8e79ac4c9629b469e360c5ff8da41ca4ef25f7919c2bb014dcb67e8c6098"
+      },
+      "name": "animation",
+      "outputs": {
+        "sheet.json": "35f78f30463494f2c7fb8fa0c111f345213afd904fee4c6dc4799f3d230d8882",
+        "sheet.png": "35198fe3d2b491d07cc14d63ea344648ffcd1abe8f1776b552b2a6ca179cb2de"
+      },
+      "seed": 8,
+      "tier": 0,
+      "warnings": []
+    },
+    "concept": {
+      "choices": [
+        {
+          "choice": "scheme",
+          "command": "least look alike neighbour pairs (0); body brightness gate",
+          "options": [
+            "frost",
+            "ember",
+            "plum"
+          ],
+          "pick": "frost",
+          "why": "fewest look alike neighbours; seed turns a tie"
+        }
+      ],
+      "command": [
+        "python",
+        "-m",
+        "engines.art",
+        "concept",
+        "--in",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\lines.png",
+        "--out",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero",
+        "--seed",
+        "8",
+        "--size",
+        "64",
+        "--tier",
+        "0"
+      ],
+      "inputs": {
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\lines.json": "ed489ecb729d76c888d2eccd19cc90d038a64bd48ecf29c53de99d28eae9bbf7",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\lines.png": "b824ceb246a4efc44d926fb46082c77f6b0904333401cc3d50165de34346e023"
+      },
+      "name": "concept",
+      "outputs": {
+        "colored.png": "036a5d6410ee4ee0da6c323848b267fbcd2ffa8fd635d96eb3028d79aea01c9a",
+        "concept.json": "f0efc99a733e51496a77268f7ff3fb8833016020d4aefd6d85d93c9cf936f2b1",
+        "concept.png": "dffa83692bbe4549176d61211c75dfd3510c94a0e86c8ed8d4e63bfd3b9b3c3b",
+        "parts.png": "32a5027b6dc3d8d9e75f1f28fc25f81973e20f0c757b5182a6f4fa4e38e2ccb5"
+      },
+      "seed": 8,
+      "tier": 0,
+      "warnings": []
+    },
+    "lines": {
+      "choices": [
+        {
+          "choice": "gap",
+          "command": "bridged breaks up to 0 pixels; 12 closed areas",
+          "options": [
+            0,
+            8,
+            16,
+            24,
+            32,
+            48
+          ],
+          "pick": 0,
+          "why": "smallest whole drawing, then the most closed areas"
+        }
+      ],
+      "command": [
+        "python",
+        "-m",
+        "engines.art",
+        "lines",
+        "--in",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_src\\hero.png",
+        "--out",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero",
+        "--seed",
+        "8",
+        "--size",
+        "64",
+        "--tier",
+        "0"
+      ],
+      "inputs": {
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_src\\hero.png": "6b9da8b6f3b01af74a1222a8a84045dd9360b0528aad79dcf42ebdcdbd819cc5"
+      },
+      "name": "lines",
+      "outputs": {
+        "lines.json": "ed489ecb729d76c888d2eccd19cc90d038a64bd48ecf29c53de99d28eae9bbf7",
+        "lines.png": "b824ceb246a4efc44d926fb46082c77f6b0904333401cc3d50165de34346e023"
+      },
+      "seed": 8,
+      "tier": 0,
+      "warnings": []
+    },
+    "sprites": {
+      "choices": [
+        {
+          "choice": "line_weight",
+          "command": "score 60.00 with 0 lost areas, 13 ink pieces, black share 0.347",
+          "options": [
+            "bold",
+            "medium",
+            "thin"
+          ],
+          "pick": "bold",
+          "why": "least score; medium first on a tie"
+        }
+      ],
+      "command": [
+        "python",
+        "-m",
+        "engines.art",
+        "sprites",
+        "--in",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\concept.json",
+        "--out",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero",
+        "--seed",
+        "8",
+        "--size",
+        "64",
+        "--tier",
+        "0"
+      ],
+      "inputs": {
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\colored.png": "036a5d6410ee4ee0da6c323848b267fbcd2ffa8fd635d96eb3028d79aea01c9a",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\concept.json": "f0efc99a733e51496a77268f7ff3fb8833016020d4aefd6d85d93c9cf936f2b1",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\parts.png": "32a5027b6dc3d8d9e75f1f28fc25f81973e20f0c757b5182a6f4fa4e38e2ccb5"
+      },
+      "name": "sprites",
+      "outputs": {
+        "sprite.json": "fc8637652ac19c407e255e39e4ef28c0d688989e9fa7519d00563d7358da0c96",
+        "sprite.png": "31467e58a9e3f6f78231d0956f0887cd8ae86febab40323ef7689a93c5f5a434",
+        "sprite_parts.png": "39ff8e79ac4c9629b469e360c5ff8da41ca4ef25f7919c2bb014dcb67e8c6098",
+        "sprite_sheet.png": "cf008de8d47fb1b5e8cb9929e0dc610df7b4ccbd40e3528cd406dcf23ceb2543"
+      },
+      "seed": 8,
+      "tier": 0,
+      "warnings": []
+    },
+    "video": {
+      "choices": [
+        {
+          "choice": "sky",
+          "command": "navy, cost 0: brightness apart from the body, no black sky",
+          "options": [
+            "084058",
+            "0808bc",
+            "4428bc",
+            "000000"
+          ],
+          "pick": "084058",
+          "why": "least cost; seed turns a tie"
+        }
+      ],
+      "command": [
+        "python",
+        "-m",
+        "engines.art",
+        "video",
+        "--in",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sheet.json",
+        "--out",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero",
+        "--seed",
+        "8",
+        "--size",
+        "64",
+        "--tier",
+        "0"
+      ],
+      "inputs": {
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sheet.json": "35f78f30463494f2c7fb8fa0c111f345213afd904fee4c6dc4799f3d230d8882",
+        "D:\\AI Agent Automations\\Shared\\projects\\arananet\\alignerr\\father-nigmas\\out\\art_hero\\sheet.png": "35198fe3d2b491d07cc14d63ea344648ffcd1abe8f1776b552b2a6ca179cb2de"
+      },
+      "name": "video",
+      "outputs": {
+        "video.gif": "d57a3e780c6dca77e17338bab4a9e29b00ae470218e7e4a14ca9a1d9654fff4f",
+        "video.json": "1c843da9a0ea265f050b1b7da195a58c07c26064167b20a9c0c62ffd2d818b5c"
+      },
+      "seed": 8,
+      "tier": 0,
+      "warnings": []
+    }
+  },
+  "tier": 0
+}
