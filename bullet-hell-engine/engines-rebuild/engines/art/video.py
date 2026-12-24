@@ -159,7 +159,7 @@ def run(input_path, out_dir, seed=0, size=48):
         frame = base.copy()
         for (x, y, speed) in dots:
             row = (y + t * speed) % LOGICAL_H
-            col = (x + (t // 6) % 2) % LOGICAL_W
+            col = (x + t // 6) % LOGICAL_W  # RUNBOOK: shifts 1 column every 6 pictures
             frame[row, col] = dot_slow if speed == 1 else dot_fast
         image = Image.fromarray(frame, "RGB")
         sprite = frames[frame_index].resize((frame_w * 2, frame_h * 2), Image.NEAREST)

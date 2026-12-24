@@ -43,10 +43,14 @@ A single stage updates `manifest.json` and leaves the other stage entries alone.
 ## Check a run
 
     python -m engines.art verify out/ghost
+    python -m engines.art stages check out/ghost
 
-It reads `manifest.json` and compares the SHA-256 of every listed output.
+`verify` reads `manifest.json` and compares the SHA-256 of every listed output.
 It prints `every output matches its hash` and exits 0, or prints `MISSING
 name` or `MISMATCH name`, a count, and exits 1. It checks outputs, not inputs.
+`stages check DIR` (also `check DIR`) checks every stage entry's outputs as
+well as the merged list, prints `every file matches the manifest` and
+`every output matches its hash`, and has the same exit codes.
 
 ## What the seed changes
 
@@ -102,12 +106,14 @@ Input: `lines.png`; also reads `lines.json` beside it for the line width.
   colours are within 30 brightness and under 200 RGB distance, plus 16 if the
   body colour is dark (brightness under 100). Highlights take the lightest
   colour, the largest area colour 1, faces a colour above 156 brightness when
-  one fits, other areas the colour with fewest look-alike neighbours. Ties go
-  by usage count, colour number and the seed.
+  one fits, other areas the colour with fewest neighbours already in that
+  colour. Ties go by usage count, colour number and the seed.
 - Write `colored.png` (448 RGBA, black ink, four scheme colours, see-through
   background), `parts.png` (0 background, 255 ink, 1..N area numbers),
   `concept.png` (766 by 480 board of the eight schemes, the chosen one boxed)
-  and `concept.json` (scheme, colours, regions, blobs, eyes, pairs, costs).
+  and `concept.json` (scheme, colours, regions, blobs, eyes, pairs, costs;
+  the eight per-scheme costs are listed too). The concept thumbnails are
+  resized NEAREST so each scheme keeps its four exact colours.
 
 ### 3. sprites
 
@@ -133,7 +139,8 @@ Input: `concept.json`; also reads `colored.png` and `parts.png` beside it.
   the piece is over 8 pixels; otherwise `"none"`.
 - Cut row: two pixels under the eyes, or 0.6 of the size, within size - 6.
 - Write `sprite.png` (RGBA), `sprite_parts.png` (L), `sprite.json` and
-  `sprite_sheet.png` (the sprite at 8 times beside its black silhouette).
+  `sprite_sheet.png` (the sprite at 8 times beside its black silhouette, named
+  `sprite x8` and `silhouette` on the 7c7c7c sheet board).
 
 ### 4. animation
 
@@ -180,7 +187,8 @@ Input: `sheet.json`; also reads `sheet.png`.
 - The move name is drawn in small 3 by 5 black pixel letters at (8, 228).
 - One palette for every frame, sorted, at most 255 colours. Duration is 86 ms
   a picture; GIF stores whole centiseconds, so the file reads back 80 ms while
-  `video.json` records 86 (`milliseconds`) and 80 (`stored_ms`).
+  `video.json` records 86 (`milliseconds`) and 80 (`stored_ms`), read back
+  from the saved GIF along with its 151 frames.
 - Write `video.gif` (loops forever) and `video.json` (width, height,
   milliseconds, stored_ms, frames, total_ms, sky, sky_name, snow_dots,
   palette_colours, moves, seed).
