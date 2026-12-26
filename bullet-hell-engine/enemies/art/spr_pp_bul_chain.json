@@ -1,0 +1,12 @@
+{
+ "name": "spr_pp_bul_chain",
+ "file": "spr_pp_bul_chain.png",
+ "fps": 5.0,
+ "frame_w": 16,
+ "frame_h": 16,
+ "frames": 2,
+ "format": 1,
+ "kind": "dodge_sprite",
+ "transparent": true,
+ "title": "spr_pp_bul_chain"
+}

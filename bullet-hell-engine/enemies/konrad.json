@@ -1,0 +1,357 @@
+{
+ "id": "konrad",
+ "enemy": {
+  "id": "konrad",
+  "name": "KONRAD",
+  "max_hp": 52,
+  "attack": {
+   "min": 4,
+   "max": 6
+  },
+  "sprite": "spr_pp_konrad",
+  "battle_sprite": "konrad_big",
+  "element": "earth",
+  "route_kind": "boss",
+  "patterns": [
+   "m3_konrad_return"
+  ],
+  "mercy_bands": [
+   {
+    "min": 0,
+    "speed_mult": 1.0,
+    "fx_power": 1
+   },
+   {
+    "min": 34,
+    "speed_mult": 1.15,
+    "fx_power": 2
+   },
+   {
+    "min": 67,
+    "speed_mult": 1.3,
+    "fx_power": 3
+   }
+  ],
+  "phases": [
+   {
+    "hp_at_or_below": 70,
+    "pattern_id": "m3_all_three",
+    "talk_set": "talk_konrad_phase2",
+    "talk_phase": "konrad_phase2",
+    "line_id": "konrad_phase2_line",
+    "attack": {
+     "min": 5,
+     "max": 6
+    }
+   }
+  ],
+  "talk_dialogue": "talk_konrad",
+  "trust_to_spare": 3,
+  "spare_hp_percent": 25,
+  "rewards": [
+   {
+    "kind": "item",
+    "id": "salve",
+    "count": 1
+   }
+  ],
+  "drops": [
+   {
+    "id": "salve",
+    "chance_percent": 30
+   }
+  ],
+  "telegraph_line": "THE PAST SELF RETURNS",
+  "spare_hint": "WORD OF TIME OR REST: {n} MORE.",
+  "spare_ready_hint": "HE LETS TIME RUN ON. SPARE.",
+  "spare_refusal": "he keeps the hall of years",
+  "attack_names": [
+   "THE PAST RETURNS",
+   "ALL AT ONCE"
+  ],
+  "power": "slow"
+ },
+ "encounter": {
+  "id": "konrad_hall",
+  "unlock_exempt": true,
+  "background": "corridor",
+  "name": "Konrad, Hall of Years",
+  "enemies": [
+   "konrad"
+  ],
+  "seed": 19770660,
+  "music": "PP-19",
+  "intro_dialogue": "konrad_hall_intro",
+  "win_dialogue_kill": "konrad_hall_win_kill",
+  "win_dialogue_spare": "konrad_hall_win_spare",
+  "lose_dialogue": "battle_lose",
+  "trust_per_talk": 2,
+  "talk_mercy": {
+   "soften": 50,
+   "nudge": 35,
+   "setback": 20,
+   "none": 35
+  },
+  "flags_on_kill": [
+   "konrad_killed"
+  ],
+  "flags_on_spare": [
+   "konrad_spared"
+  ],
+  "spare_refuses_on_route": "genocide",
+  "talk": {
+   "card": "konrad",
+   "card_home": "data/talk_cards.json, id konrad",
+   "options_dialogue": "talk_konrad",
+   "option_count": 3,
+   "mercy_per_option": 20,
+   "mercy_to_spare": 60,
+   "talks_to_spare": 3,
+   "fallback_line": "TIME FIRST.",
+   "fallback_delta": 0,
+   "fallback_mood": "guarded",
+   "fallback_pool": [
+    "TIME FIRST.",
+    "THE HALL TICKS ON.",
+    "SAY WHY YOU CAME."
+   ],
+   "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+  }
+ },
+ "dialogue": [
+  {
+   "id": "konrad_hall_intro",
+   "speaker": "narrator",
+   "lines": [
+    "* The hall ticks twice.",
+    "* A cold shade folds his hands.",
+    "* \"You are late. Again.\""
+   ]
+  },
+  {
+   "id": "talk_konrad",
+   "speaker": "konrad",
+   "lines": [
+    "* \"TIME FIRST. WORDS AFTER.\"",
+    "* \"I KEEP EVERY PAST SELF.\"",
+    "* \"REST IS A KIND OF SLOW.\""
+   ]
+  },
+  {
+   "id": "talk_konrad_phase2",
+   "speaker": "konrad",
+   "lines": [
+    "* \"THE PAST COMES BACK NOW.\"",
+    "* \"WATCH FOR YOUR OLD ROOM.\"",
+    "* \"ALL AT ONCE, THEN.\""
+   ]
+  },
+  {
+   "id": "konrad_phase2_line",
+   "speaker": "konrad",
+   "lines": [
+    "* The clocks disagree.",
+    "* Konrad steps aside.",
+    "* \"He was here. So was I.\""
+   ]
+  },
+  {
+   "id": "konrad_hall_win_kill",
+   "speaker": "narrator",
+   "lines": [
+    "* The clocks stop agreeing.",
+    "* The hall goes quiet.",
+    "* Dust settles on nothing."
+   ]
+  },
+  {
+   "id": "konrad_hall_win_spare",
+   "speaker": "narrator",
+   "lines": [
+    "* He lowers his folded hands.",
+    "* \"GO. SLOWLY.\"",
+    "* Time lets go of the hall."
+   ]
+  },
+  {
+   "id": "konrad_hall_spare_refused",
+   "speaker": "narrator",
+   "lines": [
+    "* You wait him out.",
+    "* He does not age a second.",
+    "* \"NOT YET. NEVER RUSH.\""
+   ]
+  }
+ ],
+ "talk_card": {
+  "id": "konrad",
+  "enemy": "konrad",
+  "phase": "",
+  "version": 1,
+  "voice": "Konrad, a cold prince who folds time: clipped, certain, talks of the past as a room he owns.",
+  "wants": [
+   "to be left in his own time",
+   "a quiet hall",
+   "old debts settled"
+  ],
+  "fears": [
+   "being hurried",
+   "losing the past self"
+  ],
+  "weak_topics": [
+   {
+    "topic": "time",
+    "keywords": [
+     "time",
+     "clock",
+     "hour"
+    ],
+    "examples": [
+     [
+      "tell me about time"
+     ]
+    ]
+   },
+   {
+    "topic": "the past",
+    "keywords": [
+     "past",
+     "ago",
+     "before",
+     "yesterday"
+    ],
+    "examples": [
+     [
+      "the past can rest now"
+     ]
+    ]
+   },
+   {
+    "topic": "rest",
+    "keywords": [
+     "rest",
+     "sleep",
+     "stop",
+     "peace"
+    ],
+    "examples": [
+     [
+      "you have earned rest"
+     ]
+    ]
+   }
+  ],
+  "strong_topics": [
+   {
+    "topic": "hurry",
+    "keywords": [
+     "hurry",
+     "quickly",
+     "faster"
+    ],
+    "examples": [
+     [
+      "hurry up old man"
+     ]
+    ]
+   },
+   {
+    "topic": "death",
+    "keywords": [
+     "death",
+     "dead",
+     "killed"
+    ],
+    "examples": [
+     [
+      "you are dead anyway"
+     ]
+    ]
+   },
+   {
+    "topic": "the future",
+    "keywords": [
+     "future",
+     "tomorrow",
+     "ahead"
+    ],
+    "examples": [
+     [
+      "forget the past for tomorrow"
+     ]
+    ]
+   }
+  ],
+  "pools": {
+   "weak": {
+    "low": [
+     "TIME. NOTED.",
+     "THE PAST IS QUIET HERE."
+    ],
+    "mid": [
+     "REST. A SLOW WORD.",
+     "AGO. I REMEMBER AGO."
+    ],
+    "high": [
+     "TIME FIRST. ALWAYS.",
+     "THE PAST RESTS NOW."
+    ]
+   },
+   "strong": {
+    "low": [
+     "HURRY. NO.",
+     "DEATH IS OUT OF DATE."
+    ],
+    "mid": [
+     "TOMORROW. NOT YOURS.",
+     "SPEAK OF THE PAST."
+    ],
+    "high": [
+     "HURRY AGAIN. SLOWLY.",
+     "THE FUTURE WAITS ITS TURN."
+    ]
+   },
+   "neutral": [
+    "TIME FIRST.",
+    "THE HALL TICKS ON.",
+    "SAY WHY YOU CAME."
+   ],
+   "rude": [
+    "NO RUSHING IN MY HALL.",
+    "RUDE. THE CLOCK NOTED IT.",
+    "SLOW YOUR TONE."
+   ],
+   "cheat": [
+    "SECONDS ARE NOT COINS.",
+    "I KNOW THAT TRICK.",
+    "THE DAY STAYS PUT."
+   ]
+  }
+ },
+ "talk_offline": {
+  "reactions": {
+   "warm": [
+    "TIME. GOOD.",
+    "THE PAST NODS."
+   ],
+   "nudge": [
+    "HM. TIME MOVES.",
+    "GO ON. SLOWLY."
+   ],
+   "flat": [
+    "TIME FIRST. ALWAYS.",
+    "THE CLOCKS WAIT BOTH."
+   ],
+   "angry": [
+    "NO HURRY HERE.",
+    "THE YEARS CLOSE RANKS."
+   ]
+  },
+  "waiting": "KONRAD WAITS IN HIS OWN TIME",
+  "suggestions": [
+   "hello friend tell me about time please",
+   "thanks friend the past can rest now",
+   "please rest friend time is kind"
+  ]
+ }
+}

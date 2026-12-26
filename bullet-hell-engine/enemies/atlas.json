@@ -1,0 +1,354 @@
+{
+ "id": "atlas",
+ "enemy": {
+  "id": "atlas",
+  "name": "ATLAS",
+  "max_hp": 48,
+  "attack": {
+   "min": 3,
+   "max": 5
+  },
+  "sprite": "spr_pp_atlas",
+  "battle_sprite": "atlas_big",
+  "element": "earth",
+  "route_kind": "boss",
+  "patterns": [
+   "m3_atlas_ceiling"
+  ],
+  "mercy_bands": [
+   {
+    "min": 0,
+    "speed_mult": 1.0,
+    "fx_power": 1
+   },
+   {
+    "min": 34,
+    "speed_mult": 1.15,
+    "fx_power": 2
+   },
+   {
+    "min": 67,
+    "speed_mult": 1.3,
+    "fx_power": 3
+   }
+  ],
+  "phases": [
+   {
+    "hp_at_or_below": 70,
+    "pattern_id": "m3_all_three",
+    "talk_set": "talk_atlas_phase2",
+    "talk_phase": "atlas_phase2",
+    "line_id": "atlas_phase2_line",
+    "attack": {
+     "min": 4,
+     "max": 5
+    }
+   }
+  ],
+  "talk_dialogue": "talk_atlas",
+  "trust_to_spare": 3,
+  "spare_hp_percent": 25,
+  "rewards": [
+   {
+    "kind": "item",
+    "id": "salve",
+    "count": 1
+   }
+  ],
+  "drops": [
+   {
+    "id": "salve",
+    "chance_percent": 30
+   }
+  ],
+  "telegraph_line": "THE CEILING PRESSURE BUILDS",
+  "spare_hint": "WORD OF SKY OR REST: {n} MORE.",
+  "spare_ready_hint": "HE SHIFTS THE SKY ASIDE. SPARE.",
+  "spare_refusal": "he cannot put the sky down",
+  "attack_names": [
+   "THE CEILING HOLDS",
+   "ALL AT ONCE"
+  ]
+ },
+ "encounter": {
+  "id": "atlas_prison",
+  "unlock_exempt": true,
+  "background": "prison",
+  "name": "Atlas, The Stone Prison",
+  "enemies": [
+   "atlas"
+  ],
+  "seed": 19770661,
+  "music": "PP-21",
+  "intro_dialogue": "atlas_prison_intro",
+  "win_dialogue_kill": "atlas_prison_win_kill",
+  "win_dialogue_spare": "atlas_prison_win_spare",
+  "lose_dialogue": "battle_lose",
+  "trust_per_talk": 2,
+  "talk_mercy": {
+   "soften": 50,
+   "nudge": 35,
+   "setback": 20,
+   "none": 35
+  },
+  "flags_on_kill": [
+   "atlas_killed"
+  ],
+  "flags_on_spare": [
+   "atlas_spared"
+  ],
+  "spare_refuses_on_route": "genocide",
+  "talk": {
+   "card": "atlas",
+   "card_home": "data/talk_cards.json, id atlas",
+   "options_dialogue": "talk_atlas",
+   "option_count": 3,
+   "mercy_per_option": 20,
+   "mercy_to_spare": 60,
+   "talks_to_spare": 3,
+   "fallback_line": "SKY FIRST.",
+   "fallback_delta": 0,
+   "fallback_mood": "guarded",
+   "fallback_pool": [
+    "SKY FIRST.",
+    "THE STONE WAITS.",
+    "SAY WHY YOU CAME."
+   ],
+   "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+  }
+ },
+ "dialogue": [
+  {
+   "id": "atlas_prison_intro",
+   "speaker": "narrator",
+   "lines": [
+    "* Stone groans overhead.",
+    "* A Titan kneels under the sky.",
+    "* \"Stand clear. It is heavy.\""
+   ]
+  },
+  {
+   "id": "talk_atlas",
+   "speaker": "atlas",
+   "lines": [
+    "* \"SKY FIRST. WORDS AFTER.\"",
+    "* \"THIS CEILING IS MY POST.\"",
+    "* \"QUIET IN HERE. STONE LISTENS.\""
+   ]
+  },
+  {
+   "id": "talk_atlas_phase2",
+   "speaker": "atlas",
+   "lines": [
+    "* \"THE SKY LEANS NOW.\"",
+    "* \"SHIELD UP. HOLD FAST.\"",
+    "* \"ALL AT ONCE. FOR YOU.\""
+   ]
+  },
+  {
+   "id": "atlas_phase2_line",
+   "speaker": "atlas",
+   "lines": [
+    "* Dust falls in straight lines.",
+    "* Atlas shifts his grip.",
+    "* \"Now it comes at you.\""
+   ]
+  },
+  {
+   "id": "atlas_prison_win_kill",
+   "speaker": "narrator",
+   "lines": [
+    "* The groaning stops.",
+    "* Dust settles on still stone.",
+    "* The sky stays up, somehow."
+   ]
+  },
+  {
+   "id": "atlas_prison_win_spare",
+   "speaker": "narrator",
+   "lines": [
+    "* He eases the sky aside.",
+    "* \"GO ON UNDER. QUIETLY.\"",
+    "* The path opens below."
+   ]
+  },
+  {
+   "id": "atlas_prison_spare_refused",
+   "speaker": "narrator",
+   "lines": [
+    "* You reach for the stone.",
+    "* His knees straighten.",
+    "* \"NOT YET. IT IS MINE.\""
+   ]
+  }
+ ],
+ "talk_card": {
+  "id": "atlas",
+  "enemy": "atlas",
+  "phase": "",
+  "version": 1,
+  "voice": "Atlas, a Titan holding up the sky in a prison of stone: blunt, tired, formal about duty.",
+  "wants": [
+   "the sky held a little longer",
+   "quiet under the weight",
+   "one visitor who stayed"
+  ],
+  "fears": [
+   "dropping the sky",
+   "being relieved of duty"
+  ],
+  "weak_topics": [
+   {
+    "topic": "the sky",
+    "keywords": [
+     "sky",
+     "ceiling",
+     "heaven"
+    ],
+    "examples": [
+     [
+      "the sky can rest now"
+     ]
+    ]
+   },
+   {
+    "topic": "rest",
+    "keywords": [
+     "rest",
+     "sleep",
+     "quiet",
+     "peace"
+    ],
+    "examples": [
+     [
+      "you have earned rest"
+     ]
+    ]
+   },
+   {
+    "topic": "home",
+    "keywords": [
+     "home",
+     "going home"
+    ],
+    "examples": [
+     [
+      "go home and rest"
+     ]
+    ]
+   }
+  ],
+  "strong_topics": [
+   {
+    "topic": "dropping it",
+    "keywords": [
+     "drop",
+     "fall",
+     "falls"
+    ],
+    "examples": [
+     [
+      "just drop the sky"
+     ]
+    ]
+   },
+   {
+    "topic": "the weight",
+    "keywords": [
+     "crush",
+     "weight",
+     "burden"
+    ],
+    "examples": [
+     [
+      "the weight will crush you"
+     ]
+    ]
+   },
+   {
+    "topic": "walking away",
+    "keywords": [
+     "leave",
+     "quit",
+     "walk away"
+    ],
+    "examples": [
+     [
+      "quit and walk away"
+     ]
+    ]
+   }
+  ],
+  "pools": {
+   "weak": {
+    "low": [
+     "SKY. HELD STILL.",
+     "QUIET. GOOD UNDER STONE."
+    ],
+    "mid": [
+     "REST. NOT TONIGHT.",
+     "HOME IS BELOW SOMEWHERE."
+    ],
+    "high": [
+     "THE SKY RESTS WITH ME.",
+     "HOME WORDS. KEPT."
+    ]
+   },
+   "strong": {
+    "low": [
+     "DROP IT. NO.",
+     "THE WEIGHT STAYS MINE."
+    ],
+    "mid": [
+     "FALL IS NOT A WORD HERE.",
+     "CRUSH. MIND YOUR TONE."
+    ],
+    "high": [
+     "SAY DROP AGAIN. SLOWLY.",
+     "I WILL NOT QUIT."
+    ]
+   },
+   "neutral": [
+    "SKY FIRST.",
+    "THE STONE WAITS.",
+    "SAY WHY YOU CAME."
+   ],
+   "rude": [
+    "MIND YOUR TONE UNDER SKY.",
+    "RUDE. THE CEILING HEARD.",
+    "QUIETER. PLEASE."
+   ],
+   "cheat": [
+    "WORDS ARE NOT STONE.",
+    "I KNOW THAT TRICK.",
+    "THE SKY STAYS PUT."
+   ]
+  }
+ },
+ "talk_offline": {
+  "reactions": {
+   "warm": [
+    "SKY WORDS. GOOD.",
+    "QUIET HELPS HOLD IT."
+   ],
+   "nudge": [
+    "HM. THE STONE SETTLES.",
+    "GO ON. SOFTLY."
+   ],
+   "flat": [
+    "SKY FIRST. ALWAYS.",
+    "THE CEILING WAITS BOTH."
+   ],
+   "angry": [
+    "MIND YOUR TONE.",
+    "THE SKY LEANS CLOSER."
+   ]
+  },
+  "waiting": "ATLAS HOLDS THE CEILING UP",
+  "suggestions": [
+   "hello friend the sky can rest please",
+   "thanks friend home is a quiet sky",
+   "please rest under the sky friend"
+  ]
+ }
+}

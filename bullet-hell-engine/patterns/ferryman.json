@@ -1,0 +1,2861 @@
+{
+ "format": 1,
+ "kind": "patterns",
+ "patterns": [
+  {
+   "id": "m2_ferry_lights",
+   "name": "Marsh Lights",
+   "shape": "wall",
+   "length": 740,
+   "aim": "fixed",
+   "max_concurrent": 4,
+   "frames": [
+    {
+     "at": 26,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 86
+     },
+     "speed": 1.5,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 220,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light",
+     "fade": {
+      "solid": 26,
+      "faint": 26
+     }
+    },
+    {
+     "at": 52,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 112
+     },
+     "speed": 1.5,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 220,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light",
+     "fade": {
+      "solid": 26,
+      "faint": 26
+     }
+    },
+    {
+     "at": 78,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 138
+     },
+     "speed": 1.5,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 220,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light",
+     "fade": {
+      "solid": 26,
+      "faint": 26
+     }
+    },
+    {
+     "at": 100,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 67
+     },
+     "speed": 1.1,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 100,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 97
+     },
+     "speed": 1.1,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 100,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 112
+     },
+     "speed": 1.1,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 100,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 127
+     },
+     "speed": 1.1,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 100,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 142
+     },
+     "speed": 1.1,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 100,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 157
+     },
+     "speed": 1.1,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 246,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 67
+     },
+     "speed": 1.2,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 246,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 82
+     },
+     "speed": 1.2,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 246,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 97
+     },
+     "speed": 1.2,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 246,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 112
+     },
+     "speed": 1.2,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 246,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 127
+     },
+     "speed": 1.2,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 246,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 157
+     },
+     "speed": 1.2,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 32
+     }
+    },
+    {
+     "at": 384,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 80
+     },
+     "speed": 1.8,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 180,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light_faint",
+     "fade": {
+      "solid": 26,
+      "faint": 22
+     }
+    },
+    {
+     "at": 406,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 104
+     },
+     "speed": 1.8,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 180,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light_faint",
+     "fade": {
+      "solid": 26,
+      "faint": 22
+     }
+    },
+    {
+     "at": 428,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 128
+     },
+     "speed": 1.8,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 180,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light_faint",
+     "fade": {
+      "solid": 26,
+      "faint": 22
+     }
+    },
+    {
+     "at": 450,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 152
+     },
+     "speed": 1.8,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 180,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light_faint",
+     "fade": {
+      "solid": 26,
+      "faint": 22
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 45,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 60,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 90,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 105,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 135,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 150,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 165,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 180,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 452,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 195,
+      "y": 54
+     },
+     "speed": 0.9,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 36,
+      "faint": 46,
+      "from": 42
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 67
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 97
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 112
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 127
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 142
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 157
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 67
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 82
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 97
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 112
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 127
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 596,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 157
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "m2_ferry_fares",
+   "name": "Exact Change",
+   "shape": "wall",
+   "length": 690,
+   "aim": "fixed",
+   "max_concurrent": 4,
+   "frames": [
+    {
+     "at": 10,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 10,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 10,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 80,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 80,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 80,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 150,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 150,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 150,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 220,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 220,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 220,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol",
+     "fade": {
+      "solid": 32,
+      "faint": 28
+     }
+    },
+    {
+     "at": 330,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 72
+     },
+     "speed": 3.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 140,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol"
+    },
+    {
+     "at": 354,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 168,
+      "y": 72
+     },
+     "speed": 3.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 140,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol"
+    },
+    {
+     "at": 378,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 112,
+      "y": 66
+     },
+     "speed": 3.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 140,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol"
+    },
+    {
+     "at": 470,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 470,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 470,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 536,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 536,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 536,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 602,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 602,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    },
+    {
+     "at": 602,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 170
+     },
+     "speed": 1.1,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol_faint"
+    }
+   ]
+  },
+  {
+   "id": "m2_ferry_step",
+   "name": "Mind the Step",
+   "shape": "fan",
+   "length": 744,
+   "aim": "fixed",
+   "max_concurrent": 4,
+   "actor": {
+    "at": {
+     "x": 16,
+     "y": 150
+    },
+    "face": "right",
+    "pose": "idle_faint",
+    "poses": {
+     "idle": {
+      "hand": {
+       "x": 18,
+       "y": -21
+      },
+      "frames": [
+       0
+      ]
+     },
+     "strike": {
+      "hand": {
+       "x": 28,
+       "y": -34
+      },
+      "frames": [
+       1
+      ]
+     },
+     "idle_faint": {
+      "hand": {
+       "x": 18,
+       "y": -21
+      },
+      "frames": [
+       2
+      ]
+     },
+     "strike_faint": {
+      "hand": {
+       "x": 28,
+       "y": -34
+      },
+      "frames": [
+       3
+      ]
+     }
+    },
+    "length": 100,
+    "sprite": "last_ferryman_haunt",
+    "foot": {
+     "x": 32,
+     "y": 74
+    },
+    "weapon": "boathook",
+    "acts": [
+     {
+      "after": 0,
+      "pose": "idle_faint",
+      "face": "right"
+     },
+     {
+      "after": 60,
+      "pose": "strike",
+      "face": "right"
+     },
+     {
+      "after": 120,
+      "pose": "strike",
+      "face": "left"
+     },
+     {
+      "after": 120,
+      "pose": "strike",
+      "face": "right"
+     },
+     {
+      "after": 130,
+      "pose": "strike",
+      "face": "left"
+     },
+     {
+      "after": 130,
+      "pose": "strike",
+      "face": "right"
+     }
+    ]
+   },
+   "frames": [
+    {
+     "at": 60,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 112
+     },
+     "speed": 3.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 90,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol"
+    },
+    {
+     "at": 180,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 200,
+      "y": 112
+     },
+     "speed": 3.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 90,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol"
+    },
+    {
+     "at": 300,
+     "count": 5,
+     "spread": 120,
+     "origin": {
+      "x": 48,
+      "y": 112
+     },
+     "speed": 1.6,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 180,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light"
+    },
+    {
+     "at": 430,
+     "count": 5,
+     "spread": 120,
+     "origin": {
+      "x": 200,
+      "y": 112
+     },
+     "speed": 1.6,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 180,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light"
+    },
+    {
+     "at": 560,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 116
+     },
+     "speed": 3.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 90,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_obol"
+    },
+    {
+     "at": 580,
+     "count": 5,
+     "spread": 80,
+     "origin": {
+      "x": 48,
+      "y": 112
+     },
+     "speed": 1.6,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 160,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light_faint"
+    },
+    {
+     "at": 660,
+     "count": 5,
+     "spread": 80,
+     "origin": {
+      "x": 200,
+      "y": 112
+     },
+     "speed": 1.6,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 160,
+     "size": 8,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_marsh_light_faint"
+    }
+   ]
+  },
+  {
+   "id": "m2_ferry_crossing",
+   "name": "The Last Crossing",
+   "shape": "wall",
+   "length": 760,
+   "aim": "at_marker",
+   "max_concurrent": 4,
+   "frames": [
+    {
+     "at": 82,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 102,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 96,
+      "y": 54
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 122,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 136,
+      "y": 54
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 142,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 176,
+      "y": 54
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 162,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 200,
+      "y": 86
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 182,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 200,
+      "y": 126
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 202,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 176,
+      "y": 170
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 222,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 136,
+      "y": 170
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 242,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 96,
+      "y": 170
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 262,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 170
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 282,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 126
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 302,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 40,
+      "y": 86
+     },
+     "speed": 2.8,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 200,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp"
+    },
+    {
+     "at": 392,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 392,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 392,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 425,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 425,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 425,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 54
+     },
+     "speed": 1.0,
+     "angle": 90,
+     "accel": 0,
+     "curve": 0,
+     "life": 260,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 484,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 170
+     },
+     "speed": 1.0,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 484,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 170
+     },
+     "speed": 1.0,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 484,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 170
+     },
+     "speed": 1.0,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 517,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 56,
+      "y": 170
+     },
+     "speed": 1.0,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 517,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 120,
+      "y": 170
+     },
+     "speed": 1.0,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 517,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 184,
+      "y": 170
+     },
+     "speed": 1.0,
+     "angle": 270,
+     "accel": 0,
+     "curve": 0,
+     "life": 240,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 34,
+      "faint": 32
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 67
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 97
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 112
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 127
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 142
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 32,
+      "y": 157
+     },
+     "speed": 1.0,
+     "angle": 0,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 67
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 82
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 97
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 112
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 127
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    },
+    {
+     "at": 612,
+     "count": 1,
+     "spread": 0,
+     "origin": {
+      "x": 208,
+      "y": 157
+     },
+     "speed": 1.0,
+     "angle": 180,
+     "accel": 0,
+     "curve": 0,
+     "life": 300,
+     "size": 16,
+     "delay": 0,
+     "jitter_angle": 0,
+     "wobble": {
+      "amp": 0,
+      "period": 60
+     },
+     "sprite": "spr_pp_bul_corpse_lamp_faint",
+     "fade": {
+      "solid": 40,
+      "faint": 40,
+      "from": 20
+     }
+    }
+   ]
+  }
+ ]
+}

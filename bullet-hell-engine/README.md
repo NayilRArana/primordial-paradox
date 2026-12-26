@@ -38,16 +38,16 @@ compiler where they are installed. numpy and z3 are not used.
 ## What is proven
 
 An attack is a pattern at one mercy band and one speed. `bhe/attacks.py` works out every one the game can play from its
-data: enemy lists, hp phases, TALK answers, mercy bands and police heat. That is 140 attacks over 73 patterns.
+data: enemy lists, hp phases, TALK answers, mercy bands and police heat. That is 144 attacks over 73 patterns.
 
 For each, `proofs/dodges.json` holds a way through that takes no hits:
 
 - The player changes direction at most five times a second.
 - The hit boxes stay at least 4 px apart, so the drawn bullet and player never touch.
-- 131 attacks have no random spawns, so one recorded run is a complete proof. The tests replay all of them.
+- 135 attacks have no random spawns, so one recorded run is a complete proof. The tests replay all of them.
 - 9 attacks have random spawns. For those a short book of plans covers all 4,294,967,296 seeds: for every seed at least
   one plan is clean. `bhe/all_seeds.c` checked each seed. The tests replay a sample through the engine.
-- For the 131, there is also a way through at half speed, which is Tipsy or Drunk on its own.
+- For the 135, there is also a way through at half speed, which is Tipsy or Drunk on its own.
 
 What it does not say: that an attack is easy, that a player will see the way in time, or that every position can be
 escaped from. It says a way exists from the start of the phase. For the 9 it is known once the seed is. Two slowing

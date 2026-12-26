@@ -1,0 +1,24 @@
+{
+ "name": "spr_pp_percy_edge",
+ "file": "spr_pp_percy_edge.png",
+ "fps": 5.0,
+ "frame_w": 64,
+ "frame_h": 80,
+ "frames": 5,
+ "format": 1,
+ "kind": "dodge_sprite",
+ "transparent": true,
+ "anchor": "bottom_centre",
+ "frame_names": [
+  "idle0",
+  "idle1",
+  "crouch",
+  "leap",
+  "strike"
+ ],
+ "sprite": "percy",
+ "foot": [
+  32,
+  78
+ ]
+}

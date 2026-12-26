@@ -1,0 +1,12 @@
+{
+ "name": "spr_pp_fx_aim",
+ "file": "spr_pp_fx_aim.png",
+ "fps": 5.0,
+ "frame_w": 16,
+ "frame_h": 16,
+ "frames": 3,
+ "format": 1,
+ "kind": "dodge_sprite",
+ "transparent": true,
+ "title": "spr_pp_fx_aim"
+}

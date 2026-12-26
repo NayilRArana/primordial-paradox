@@ -1,0 +1,12 @@
+{
+ "name": "spr_pp_bul_shade",
+ "file": "spr_pp_bul_shade.png",
+ "fps": 5.0,
+ "frame_w": 16,
+ "frame_h": 16,
+ "frames": 2,
+ "format": 1,
+ "kind": "dodge_sprite",
+ "title": "spr_pp_bul_shade",
+ "transparent": true
+}

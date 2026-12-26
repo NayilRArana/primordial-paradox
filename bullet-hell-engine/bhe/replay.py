@@ -6,7 +6,8 @@ from fractions import Fraction
 from .arena import FULL_RATE, Arena
 from .recipe import Pattern, compile_pattern
 
-FORMAT = 2
+FORMAT = 3
+LEGACY_FORMAT = 2
 
 
 class ReplayError(ValueError):
@@ -82,8 +83,10 @@ def _is_int(value):
 
 
 def _check(data, pattern):
-    if not isinstance(data, dict) or data.get("format") != FORMAT or data.get("kind") != "replay":
-        raise ReplayError(f"expected format {FORMAT}, kind replay")
+    if not isinstance(data, dict) or data.get("format") not in (LEGACY_FORMAT, FORMAT) or data.get("kind") != "replay":
+        raise ReplayError(f"expected format {FORMAT} (or {LEGACY_FORMAT}), kind replay, found {data.get('format') if isinstance(data, dict) else type(data).__name__}")
+    if data["format"] == LEGACY_FORMAT and any(getattr(ev, "warn", 0) or getattr(ev, "program", ()) for ev in pattern.events):
+        raise ReplayError("format 2: this pattern uses warn or moves, which a format 2 recording cannot hold; record it again")
     for name in ("pattern", "band", "speed_mult", "fingerprint", "seed", "inputs", "result", "hashes"):
         if name not in data:
             raise ReplayError(f"{name}: missing")
@@ -106,7 +109,9 @@ def _check(data, pattern):
 def play(data, pattern, until=None):
     """Re-run a replay, comparing every tick. Returns the arena at the end, or after tick `until`."""
     _check(data, pattern)
+    legacy = data["format"] == LEGACY_FORMAT
     arena = Arena(pattern, data["seed"])
+    arena.legacy = 1 if legacy else 0
     hashes = data["hashes"]
     for mask, ticks, *rate in data["inputs"]:
         for _ in range(ticks):
@@ -115,7 +120,7 @@ def play(data, pattern, until=None):
             if arena.ended:
                 raise ReplayMismatch(arena.tick + 1, hashes[arena.tick], "the run already ended")
             arena.step(mask, *rate)
-            got = arena.state_hash()
+            got = arena.state_hash(legacy=legacy)
             if got != hashes[arena.tick - 1]:
                 raise ReplayMismatch(arena.tick, hashes[arena.tick - 1], got)
     if arena.tick == until:
@@ -129,8 +134,8 @@ def play(data, pattern, until=None):
 
 def pattern_of(data, recipes):
     """Compile the pattern a replay was recorded on, from read_file's recipes."""
-    if data.get("format") != FORMAT:
-        raise ReplayError(f"expected format {FORMAT}, found {data.get('format')}; record it again")
+    if data.get("format") not in (LEGACY_FORMAT, FORMAT):
+        raise ReplayError(f"expected format {FORMAT} (or {LEGACY_FORMAT}), found {data.get('format')}; record it again")
     if data.get("pattern") not in recipes:
         raise ReplayError(f"no pattern {data.get('pattern')!r} in this patterns file")
     return compile_pattern(recipes[data["pattern"]], data["band"], _speed_of(data))

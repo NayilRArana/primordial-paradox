@@ -1,0 +1,19 @@
+{
+ "name": "mika_big",
+ "file": "mika_big.png",
+ "fps": 2.0,
+ "frame_w": 64,
+ "frame_h": 80,
+ "frames": 3,
+ "format": 1,
+ "kind": "enemy_big",
+ "transparent": true,
+ "anchor": "bottom_centre",
+ "frame_names": [
+  "idle0",
+  "idle1",
+  "hit"
+ ],
+ "hit_frame": 2,
+ "sprite": "mika"
+}

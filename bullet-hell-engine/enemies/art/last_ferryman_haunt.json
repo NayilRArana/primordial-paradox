@@ -1,0 +1,64 @@
+{
+ "name": "last_ferryman_haunt",
+ "file": "last_ferryman_haunt.png",
+ "fps": 2.0,
+ "frame_w": 64,
+ "frame_h": 80,
+ "frames": 4,
+ "format": 1,
+ "kind": "actor",
+ "anchor": "bottom_centre",
+ "frame_names": [
+  "idle",
+  "strike",
+  "idle_faint",
+  "strike_faint"
+ ],
+ "palette_entries": [
+  15,
+  49,
+  22,
+  54,
+  12,
+  28,
+  42,
+  56
+ ],
+ "sprite": "last_ferryman",
+ "transparent": true,
+ "foot": [
+  32,
+  74
+ ],
+ "poses": [
+  {
+   "name": "idle",
+   "hand": [
+    50,
+    53
+   ]
+  },
+  {
+   "name": "strike",
+   "hand": [
+    60,
+    40
+   ]
+  },
+  {
+   "name": "idle_faint",
+   "hand": [
+    50,
+    53
+   ]
+  },
+  {
+   "name": "strike_faint",
+   "hand": [
+    60,
+    40
+   ]
+  }
+ ],
+ "note": "Actor sheet without the boathook: twice solid and twice faint, striking with the arm straight out. Hand is from the feet when facing right."
+}

@@ -1,0 +1,13 @@
+{
+ "format": 1,
+ "kind": "battle_background",
+ "name": "bg_battle_prison",
+ "title": "stone prison",
+ "png": "bg_battle_prison.png",
+ "width": 256,
+ "height": 168,
+ "frame_w": 256,
+ "frame_h": 168,
+ "frames": 1,
+ "fps": 0
+}

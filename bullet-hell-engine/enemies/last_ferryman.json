@@ -1,0 +1,373 @@
+{
+ "id": "last_ferryman",
+ "enemy": {
+  "id": "last_ferryman",
+  "name": "THE LAST FERRYMAN",
+  "max_hp": 36,
+  "attack": {
+   "min": 2,
+   "max": 3
+  },
+  "sprite": "spr_pp_ferryman",
+  "battle_sprite": "last_ferryman_big",
+  "actor_sprite": "last_ferryman_haunt",
+  "element": "sea",
+  "route_kind": "boss",
+  "patterns": [
+   "m2_ferry_lights",
+   "m2_ferry_fares",
+   "m2_ferry_step"
+  ],
+  "phases": [
+   {
+    "hp_at_or_below": 70,
+    "pattern_id": "m2_ferry_crossing",
+    "talk_set": "talk_last_ferryman_phase2",
+    "talk_phase": "last_ferryman_phase2",
+    "line_id": "last_ferryman_phase2_line",
+    "attack": {
+     "min": 3,
+     "max": 3
+    }
+   }
+  ],
+  "immune_to": [
+   "frightened",
+   "terrified"
+  ],
+  "fear_tiers": [
+   {
+    "tier": "k1",
+    "min_kills": 0,
+    "line": "FEW PASSENGERS. SAD WORK.",
+    "mood": "gloomy"
+   },
+   {
+    "tier": "k2",
+    "min_kills": 5,
+    "line": "MORE PASSENGERS. GOOD ROWING.",
+    "mood": "brisker"
+   },
+   {
+    "tier": "k3",
+    "min_kills": 15,
+    "line": "A FULL BOAT. AT LAST.",
+    "mood": "almost glad"
+   }
+  ],
+  "talk_dialogue": "talk_last_ferryman",
+  "trust_to_spare": 3,
+  "spare_hp_percent": 25,
+  "rewards": [
+   {
+    "kind": "item",
+    "id": "salve",
+    "count": 1
+   }
+  ],
+  "drops": [
+   {
+    "id": "salve",
+    "chance_percent": 30
+   },
+   {
+    "id": "ferry_ticket",
+    "chance_percent": 20
+   }
+  ],
+  "telegraph_line": "LAMPS LIGHT ROUND THE BOX",
+  "spare_hint": "WORD OF FERRY OR HOME: {n} MORE.",
+  "spare_ready_hint": "HE LOWERS THE LAMPS. SPARE.",
+  "spare_refusal": "he still waits for the fare",
+  "attack_names": [
+   "MARSH LIGHTS",
+   "EXACT CHANGE",
+   "MIND THE STEP",
+   "THE LAST CROSSING"
+  ]
+ },
+ "encounter": {
+  "id": "quay_ferryman",
+  "unlock_exempt": true,
+  "background": "quay_town",
+  "bg_battle": "bg_battle_quay_dusk_r3",
+  "name": "The Last Ferryman, Town Quay",
+  "enemies": [
+   "last_ferryman"
+  ],
+  "seed": 19770633,
+  "music": "PP-03",
+  "intro_dialogue": "quay_ferryman_intro",
+  "win_dialogue_kill": "quay_ferryman_win_kill",
+  "win_dialogue_spare": "quay_ferryman_win_spare",
+  "lose_dialogue": "battle_lose",
+  "trust_per_talk": 2,
+  "talk_mercy": {
+   "soften": 50,
+   "nudge": 35,
+   "setback": 20,
+   "none": 35
+  },
+  "flags_on_kill": [
+   "ferryman_killed"
+  ],
+  "flags_on_spare": [
+   "ferryman_spared"
+  ],
+  "spare_refuses_on_route": "genocide",
+  "talk": {
+   "card": "last_ferryman",
+   "card_home": "data/talk_cards.json, id last_ferryman",
+   "options_dialogue": "talk_last_ferryman",
+   "option_count": 3,
+   "mercy_per_option": 20,
+   "mercy_to_spare": 60,
+   "talks_to_spare": 3,
+   "fallback_line": "FARE FIRST.",
+   "fallback_delta": 0,
+   "fallback_mood": "guarded",
+   "fallback_pool": [
+    "FARE FIRST.",
+    "THE BOAT WAITS.",
+    "SAY WHY YOU CAME."
+   ],
+   "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+  }
+ },
+ "dialogue": [
+  {
+   "id": "quay_ferryman_intro",
+   "speaker": "narrator",
+   "lines": [
+    "* At dusk, past the sheds.",
+    "* A ferryman waits by a lamp.",
+    "* \"Last boat. Pay first.\""
+   ]
+  },
+  {
+   "id": "talk_last_ferryman",
+   "speaker": "last_ferryman",
+   "lines": [
+    "* \"FARE. THEN WORDS.\"",
+    "* \"THE BOAT IS STILL HERE.\"",
+    "* \"THAT COUNTS FOR SOMETHING.\""
+   ]
+  },
+  {
+   "id": "talk_last_ferryman_phase2",
+   "speaker": "last_ferryman",
+   "lines": [
+    "* \"NO MORE WAITING.\"",
+    "* \"I ROW NOW. WATCH THE LAMPS.\"",
+    "* \"THE LAST CROSSING.\""
+   ]
+  },
+  {
+   "id": "last_ferryman_phase2_line",
+   "speaker": "last_ferryman",
+   "lines": [
+    "* The lamps light round the box.",
+    "* \"STEP ABOARD. OR STEP BACK.\"",
+    "* His hook rises, dripping."
+   ]
+  },
+  {
+   "id": "quay_ferryman_win_kill",
+   "speaker": "narrator",
+   "lines": [
+    "* The lamp goes out.",
+    "* The boat drifts, empty.",
+    "* The quay is quiet."
+   ]
+  },
+  {
+   "id": "quay_ferryman_win_spare",
+   "speaker": "narrator",
+   "lines": [
+    "* He lowers the hook.",
+    "* \"HOME, THEN. MIND THE STEP.\"",
+    "* The boat moves at last."
+   ]
+  },
+  {
+   "id": "quay_ferryman_spare_refused",
+   "speaker": "narrator",
+   "lines": [
+    "* You hold out your hand.",
+    "* He shakes his head once.",
+    "* \"FARE FIRST. ALWAYS.\""
+   ]
+  }
+ ],
+ "talk_card": {
+  "id": "last_ferryman",
+  "enemy": "last_ferryman",
+  "phase": "",
+  "version": 1,
+  "voice": "Charon, made redundant by the bridge of 1977 and still waiting: tired, dry, formal about fares, short sentences.",
+  "wants": [
+   "a passenger who pays",
+   "to be needed again",
+   "an evening off the quay"
+  ],
+  "fears": [
+   "being forgotten",
+   "the bridge taking every crossing"
+  ],
+  "weak_topics": [
+   {
+    "topic": "the ferry",
+    "keywords": [
+     "ferry",
+     "boat",
+     "crossing"
+    ],
+    "examples": [
+     [
+      "i came for the ferry"
+     ]
+    ]
+   },
+   {
+    "topic": "the fare",
+    "keywords": [
+     "fare",
+     "ticket",
+     "pay",
+     "exact change"
+    ],
+    "examples": [
+     [
+      "have the fare ready"
+     ]
+    ]
+   },
+   {
+    "topic": "home and rest",
+    "keywords": [
+     "home",
+     "rest",
+     "going home"
+    ],
+    "examples": [
+     [
+      "you look ready for rest"
+     ]
+    ]
+   }
+  ],
+  "strong_topics": [
+   {
+    "topic": "the bridge",
+    "keywords": [
+     "bridge",
+     "tunnel",
+     "motorway"
+    ],
+    "examples": [
+     [
+      "the bridge does your job now"
+     ]
+    ]
+   },
+   {
+    "topic": "being closed",
+    "keywords": [
+     "closed",
+     "shut",
+     "finished"
+    ],
+    "examples": [
+     [
+      "this crossing is closed"
+     ]
+    ]
+   },
+   {
+    "topic": "death",
+    "keywords": [
+     "dead",
+     "death",
+     "die",
+     "killed"
+    ],
+    "examples": [
+     [
+      "you are dead anyway"
+     ]
+    ]
+   }
+  ],
+  "pools": {
+   "weak": {
+    "low": [
+     "FERRY STILL RUNS. SLOWLY.",
+     "TICKET FIRST. TALK AFTER."
+    ],
+    "mid": [
+     "YOU KEEP THE CHANGE SAFE.",
+     "HOME IS A KIND WORD HERE."
+    ],
+    "high": [
+     "REST, THEN. I WILL ROW.",
+     "GO ON. I AM LISTENING."
+    ]
+   },
+   "strong": {
+    "low": [
+     "THE BRIDGE. DO NOT NAME IT.",
+     "CLOSED? WE SHALL SEE."
+    ],
+    "mid": [
+     "MIND THE STEP. MIND YOUR WORDS.",
+     "DEAD MEN PAY THE SAME."
+    ],
+    "high": [
+     "SAY BRIDGE AGAIN. SLOWLY.",
+     "THE QUAY HEARS YOU."
+    ]
+   },
+   "neutral": [
+    "FARE FIRST.",
+    "THE BOAT WAITS.",
+    "SAY WHY YOU CAME."
+   ],
+   "rude": [
+    "FAST HANDS. EMPTY POCKETS.",
+    "WATCH YOUR TONE, PASSENGER.",
+    "RUDE. NOTED IN THE BOOK."
+   ],
+   "cheat": [
+    "WORDS ARE NOT COINS.",
+    "I KNOW THAT TRICK.",
+    "THE BOOK STAYS SHUT."
+   ]
+  }
+ },
+ "talk_offline": {
+  "reactions": {
+   "warm": [
+    "THAT HELPS. ROW ON.",
+    "HOME WORDS. GOOD."
+   ],
+   "nudge": [
+    "HM. THE BOAT MOVES.",
+    "GO ON, PASSENGER."
+   ],
+   "flat": [
+    "FARE FIRST. ALWAYS.",
+    "THE LAMP STAYS LIT."
+   ],
+   "angry": [
+    "MIND YOUR TONE.",
+    "THE HOOK RISES."
+   ]
+  },
+  "waiting": "THE FERRYMAN TRIMS HIS LAMP",
+  "suggestions": [
+   "hello friend i need the ferry please",
+   "thanks friend here is my fare",
+   "please take me home friend i need rest"
+  ]
+ }
+}

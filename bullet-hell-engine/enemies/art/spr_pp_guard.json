@@ -1,0 +1,12 @@
+{
+ "name": "spr_pp_guard",
+ "file": "spr_pp_guard.png",
+ "fps": 5.0,
+ "frame_w": 40,
+ "frame_h": 40,
+ "frames": 8,
+ "format": 1,
+ "kind": "dodge_sprite",
+ "transparent": true,
+ "title": "spr_pp_guard"
+}

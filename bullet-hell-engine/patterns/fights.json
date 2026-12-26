@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "kind": "fights",
+ "fights": {
+  "percy": {
+   "patterns": [
+    "m2_percy_edges",
+    "m2_percy_above",
+    "m2_percy_boards",
+    "m2_hanging_tridents"
+   ],
+   "before": [
+    "percy_rain",
+    "percy_gun_volley",
+    "percy_wall",
+    "percy_fan"
+   ]
+  },
+  "police_riot": {
+   "patterns": [
+    "m2_riot_drill",
+    "m2_riot_kettle"
+   ],
+   "before": [
+    "police_shield_wall",
+    "police_spotlight",
+    "sig_police_riot"
+   ]
+  },
+  "rope_knot": {
+   "patterns": [
+    "m2_knot_haul",
+    "m2_knot_rain"
+   ],
+   "before": [
+    "rope_knot_tighten",
+    "sig_rope_knot"
+   ]
+  }
+ }
+}

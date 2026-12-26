@@ -24,7 +24,8 @@ function pp_bhe_check_run(_recipes, _run, _buffer) {
     if (is_undefined(_recipe)) return { ok: false, steps: 0, text: _label + ": no such pattern" };
     var _pattern = pp_bhe_compile(_recipe, _run.band, _run.speed_mult);
 
-    var _arena = pp_bhe_arena_new(_pattern, _run.seed);
+    var _power = variable_struct_exists(_run, "power") ? _run.power : 0;   // a name or a kind; none when the run had none
+    var _arena = pp_bhe_arena_new(_pattern, _run.seed, _power);
     for (var _i = 0; _i < array_length(_run.inputs); _i++) {
         var _mask = _run.inputs[_i][0];
         var _steps = _run.inputs[_i][1];

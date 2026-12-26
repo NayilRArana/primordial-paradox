@@ -1,0 +1,61 @@
+#!/bin/sh
+# Refuse a commit without a staged REBUILD.md change.
+# A commit message containing REBUILD-SKIP bypasses the refusal.
+# When report.py sits beside hooks/, also run its --check gate.
+
+set -u
+
+hook_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+root=$(CDPATH= cd -- "$hook_dir/.." && pwd)
+
+message=""
+if [ $# -ge 1 ] && [ -f "$1" ]; then
+    message=$(cat "$1")
+fi
+if [ -z "$message" ]; then
+    msg_path=$(git rev-parse --git-path COMMIT_EDITMSG 2>/dev/null || true)
+    if [ -n "$msg_path" ] && [ -f "$msg_path" ]; then
+        message=$(cat "$msg_path")
+    fi
+fi
+if [ -z "$message" ]; then
+    msg_path=$(git rev-parse --git-path MERGE_MSG 2>/dev/null || true)
+    if [ -n "$msg_path" ] && [ -f "$msg_path" ]; then
+        message=$(cat "$msg_path")
+    fi
+fi
+
+case "$message" in
+    *REBUILD-SKIP*)
+        exit 0
+        ;;
+esac
+
+staged=$(git diff --cached --name-only 2>/dev/null || true)
+case "$staged" in
+    *REBUILD.md*)
+        ;;
+    *)
+        echo "refused: no REBUILD.md change is staged for this commit" >&2
+        echo "stage a REBUILD.md change, or put REBUILD-SKIP in the commit message" >&2
+        exit 1
+        ;;
+esac
+
+if [ -f "$root/report.py" ]; then
+    if command -v python3 >/dev/null 2>&1; then
+        py=python3
+    elif command -v python >/dev/null 2>&1; then
+        py=python
+    else
+        py=""
+    fi
+    if [ -n "$py" ]; then
+        if ! "$py" "$root/report.py" --check >/dev/null 2>&1; then
+            echo "refused: report.py --check failed for the newest milestone report" >&2
+            exit 1
+        fi
+    fi
+fi
+
+exit 0

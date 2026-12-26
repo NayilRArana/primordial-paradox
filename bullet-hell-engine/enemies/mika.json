@@ -1,0 +1,312 @@
+{
+ "id": "mika",
+ "enemy": {
+  "id": "mika",
+  "name": "MIKA",
+  "max_hp": 18,
+  "attack": {
+   "min": 1,
+   "max": 2
+  },
+  "sprite": "spr_pp_mika",
+  "battle_sprite": "mika_big",
+  "element": "air",
+  "route_kind": "boss",
+  "patterns": [
+   "m3_mika_fades",
+   "m3_star_who_knows"
+  ],
+  "mercy_bands": [
+   {
+    "min": 0,
+    "speed_mult": 1.0,
+    "fx_power": 1
+   },
+   {
+    "min": 34,
+    "speed_mult": 1.15,
+    "fx_power": 2
+   },
+   {
+    "min": 67,
+    "speed_mult": 1.3,
+    "fx_power": 3
+   }
+  ],
+  "phases": [],
+  "talk_dialogue": "talk_mika",
+  "trust_to_spare": 3,
+  "spare_hp_percent": 25,
+  "rewards": [
+   {
+    "kind": "item",
+    "id": "salve",
+    "count": 1
+   }
+  ],
+  "drops": [
+   {
+    "id": "salve",
+    "chance_percent": 10
+   }
+  ],
+  "telegraph_line": "MIKA IS ALREADY LEAVING",
+  "spare_hint": "WORD OF HELLO OR A JOKE: {n} MORE.",
+  "spare_ready_hint": "SHE IS GONE. SPARE HER ANYWAY.",
+  "spare_refusal": "she has already left twice",
+  "attack_names": [
+   "GONE NOW",
+   "WHO GDDMN KNOWS"
+  ]
+ },
+ "encounter": {
+  "id": "mika_deck",
+  "unlock_exempt": true,
+  "background": "ship_deck",
+  "name": "Mika, The Deck",
+  "enemies": [
+   "mika"
+  ],
+  "seed": 19770663,
+  "music": "PP-05",
+  "intro_dialogue": "mika_deck_intro",
+  "win_dialogue_kill": "mika_deck_win_kill",
+  "win_dialogue_spare": "mika_deck_win_spare",
+  "lose_dialogue": "battle_lose",
+  "trust_per_talk": 2,
+  "talk_mercy": {
+   "soften": 50,
+   "nudge": 35,
+   "setback": 20,
+   "none": 35
+  },
+  "flags_on_kill": [
+   "mika_killed"
+  ],
+  "flags_on_spare": [
+   "mika_spared"
+  ],
+  "spare_refuses_on_route": "genocide",
+  "talk": {
+   "card": "mika",
+   "card_home": "data/talk_cards.json, id mika",
+   "options_dialogue": "talk_mika",
+   "option_count": 3,
+   "mercy_per_option": 20,
+   "mercy_to_spare": 60,
+   "talks_to_spare": 3,
+   "fallback_line": "HELLO!",
+   "fallback_delta": 0,
+   "fallback_mood": "guarded",
+   "fallback_pool": [
+    "HELLO!",
+    "WHO GDDMN KNOWS!",
+    "SAY A JOKE PLEASE."
+   ],
+   "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+  }
+ },
+ "dialogue": [
+  {
+   "id": "mika_deck_intro",
+   "speaker": "narrator",
+   "lines": [
+    "* A deckhand spins in.",
+    "* \"HELLO! WHO GDDMN KNOWS!\"",
+    "* Mika grins and waves."
+   ]
+  },
+  {
+   "id": "talk_mika",
+   "speaker": "mika",
+   "lines": [
+    "* \"HELLO AGAIN!\"",
+    "* \"GOOD JOKE? SAY IT PLEASE.\"",
+    "* \"FRIENDS GET THE GOOD LINES.\""
+   ]
+  },
+  {
+   "id": "mika_deck_win_kill",
+   "speaker": "narrator",
+   "lines": [
+    "* The grin fades out.",
+    "* A laugh echoes, thinning.",
+    "* The deck is empty."
+   ]
+  },
+  {
+   "id": "mika_deck_win_spare",
+   "speaker": "narrator",
+   "lines": [
+    "* Mika bows, already backing off.",
+    "* \"GONE NOW. BYE!\"",
+    "* She is gone mid wave."
+   ]
+  },
+  {
+   "id": "mika_deck_spare_refused",
+   "speaker": "narrator",
+   "lines": [
+    "* You keep talking to air.",
+    "* A faint laugh answers.",
+    "* \"STILL GONE. HI!\""
+   ]
+  }
+ ],
+ "talk_card": {
+  "id": "mika",
+  "enemy": "mika",
+  "phase": "",
+  "version": 1,
+  "voice": "Mika, a sudden deckhand with a joke for every silence: bright, quick, gone before thanks land.",
+  "wants": [
+   "a laugh before work",
+   "hello said first",
+   "no long goodbyes"
+  ],
+  "fears": [
+   "being kept below deck",
+   "a quiet room with no joke"
+  ],
+  "weak_topics": [
+   {
+    "topic": "hello",
+    "keywords": [
+     "hello",
+     "hi",
+     "morning"
+    ],
+    "examples": [
+     [
+      "hello friend"
+     ]
+    ]
+   },
+   {
+    "topic": "a joke",
+    "keywords": [
+     "joke",
+     "laugh",
+     "funny"
+    ],
+    "examples": [
+     [
+      "that was a good joke"
+     ]
+    ]
+   },
+   {
+    "topic": "a friend",
+    "keywords": [
+     "friend",
+     "mate",
+     "pal"
+    ],
+    "examples": [
+     [
+      "thanks friend"
+     ]
+    ]
+   }
+  ],
+  "strong_topics": [
+   {
+    "topic": "staying",
+    "keywords": [
+     "stay",
+     "remain",
+     "trapped"
+    ],
+    "examples": [
+     [
+      "stay right there"
+     ]
+    ]
+   },
+   {
+    "topic": "fighting",
+    "keywords": [
+     "fight",
+     "hurt",
+     "strike"
+    ],
+    "examples": [
+     [
+      "fight me now"
+     ]
+    ]
+   }
+  ],
+  "pools": {
+   "weak": {
+    "low": [
+     "HELLO! BACK AT YOU.",
+     "A JOKE LANDS SOFTLY."
+    ],
+    "mid": [
+     "HI HI HI!",
+     "FRIEND WORDS. GOOD WORDS."
+    ],
+    "high": [
+     "HELLO FIRST. ALWAYS HERE.",
+     "LISTEN. I LAUGHED."
+    ]
+   },
+   "strong": {
+    "low": [
+     "STAY? ME? NOPE.",
+     "FIGHT? BYE THEN."
+    ],
+    "mid": [
+     "TRAPPED IS A BAD JOKE.",
+     "HURT WORDS. NOT FUNNY."
+    ],
+    "high": [
+     "SAY STAY AGAIN. I VANISH.",
+     "FIGHT TALK ENDS THE CHAT."
+    ]
+   },
+   "neutral": [
+    "HELLO!",
+    "WHO GDDMN KNOWS!",
+    "SAY A JOKE PLEASE."
+   ],
+   "rude": [
+    "RUDE! I LEAVE ON RUDE!",
+    "OW. THAT JOKE BIT.",
+    "TOO LOUD FOR GONE."
+   ],
+   "cheat": [
+    "SCRIPT? I KNOW IT. BYE.",
+    "THAT LINE CAME PRELOADED.",
+    "CHEAT WORDS. I FADE."
+   ]
+  }
+ },
+ "talk_offline": {
+  "reactions": {
+   "warm": [
+    "HELLO! THAT HELPS!",
+    "HA! JOKE NOTED!"
+   ],
+   "nudge": [
+    "HM! GO ON, FRIEND!",
+    "HI. STILL HERE."
+   ],
+   "flat": [
+    "HELLO! ANYWAY!",
+    "WHO GDDMN KNOWS."
+   ],
+   "angry": [
+    "OW! MIND YOUR TONE!",
+    "I LEAVE ON THAT WORD."
+   ]
+  },
+  "waiting": "MIKA WAITS, HALF GONE",
+  "suggestions": [
+   "hello friend that was a good joke please",
+   "thanks friend hello again joke",
+   "please laugh friend hello joke"
+  ]
+ }
+}

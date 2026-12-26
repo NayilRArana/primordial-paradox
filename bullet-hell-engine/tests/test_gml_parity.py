@@ -13,7 +13,7 @@ from bhe import fixed as fx
 from bhe import recipe
 from gamemaker.fix_aim import fixed_text
 from gml_reference import Reference
-from helpers import CHECK, GAME, GAME_PATTERNS, M1
+from helpers import CHECK, GAME, GAME_PATTERNS, M1, engine_only
 
 needs_game = pytest.mark.skipif(not GAME_PATTERNS.exists(), reason="the parent game checkout is not here")
 SEEDS = range(1, 4)
@@ -137,8 +137,11 @@ def check_data():
 
 def test_paths_match_the_games_own_simulator(check_data):
     """Written by the game's agents, not by this engine's, so it is the outside opinion. Its marker stands still."""
-    compared = 0
+    compared = skipped = 0
     for raw, pat in supported():
+        if engine_only(raw):
+            skipped += 1
+            continue
         plain = check_data.apply_band(json.loads(json.dumps(raw, default=float)), pat.band, float(pat.speed_mult))
         for seed in SEEDS:
             theirs = check_data.simulate(plain, seed, True)["paths"]
@@ -155,6 +158,7 @@ def test_paths_match_the_games_own_simulator(check_data):
                 for (x, y), (gx, gy) in zip(mine, path):
                     assert abs(x - gx) < 0.05 and abs(y - gy) < 0.05, (pat.id, seed)
                     compared += 1
+    print(f"skipped {skipped} engine-only recipes")
     assert compared > 10000
 
 

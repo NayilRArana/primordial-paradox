@@ -1,0 +1,71 @@
+{
+ "name": "spr_pp_hadrian_edge",
+ "file": "spr_pp_hadrian_edge.png",
+ "fps": 5.0,
+ "frame_w": 64,
+ "frame_h": 80,
+ "frames": 6,
+ "format": 1,
+ "kind": "actor",
+ "anchor": "bottom_centre",
+ "frame_names": [
+  "stand0",
+  "stand1",
+  "ready",
+  "leap",
+  "strike",
+  "cast"
+ ],
+ "hit_frame": 4,
+ "sprite": "hadrian",
+ "transparent": true,
+ "foot": [
+  32,
+  78
+ ],
+ "poses": [
+  {
+   "name": "stand0",
+   "hand": [
+    46,
+    50
+   ]
+  },
+  {
+   "name": "stand1",
+   "hand": [
+    46,
+    51
+   ]
+  },
+  {
+   "name": "ready",
+   "hand": [
+    42,
+    52
+   ]
+  },
+  {
+   "name": "leap",
+   "hand": [
+    54,
+    18
+   ]
+  },
+  {
+   "name": "strike",
+   "hand": [
+    60,
+    28
+   ]
+  },
+  {
+   "name": "cast",
+   "hand": [
+    52,
+    8
+   ]
+  }
+ ],
+ "note": "Actor sheet with no bident: stand twice, ready, leap, strike and cast with the helm on. Foot and each pose's hand are from the feet when facing right."
+}

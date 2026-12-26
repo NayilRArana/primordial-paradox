@@ -274,3 +274,91 @@ def test_the_page_draws_and_takes_real_keys(game):
     assert page.evaluate(x) == before - 20
     colours = page.evaluate("""() => new Set(new Uint32Array($g.getImageData(0, 0, 768, 720).data.buffer)).size""")
     assert colours > 12
+
+
+# ---- W4: page only patterns, fights lists, hero chooser and shift panel ----
+
+def test_page_only_pattern_files_merge_by_id_and_tolerate_missing(tmp_path):
+    from web.build import PAGE_ONLY_PATTERN_FILES, add_pattern_files
+
+    for name in ("m3.json", "hadrian.json", "star.json", "ferryman.json"):
+        assert name in PAGE_ONLY_PATTERN_FILES
+    folder = tmp_path / "patterns"
+    folder.mkdir()
+    (folder / "m3.json").write_text(json.dumps({"patterns": [{"id": "m3_new"}, {"id": "dup", "v": 1}]}), encoding="utf-8")
+    (folder / "ferryman.json").write_text(json.dumps({"patterns": [{"id": "dup", "v": 2}, {"id": "m2_ferry_x"}]}),
+                                          encoding="utf-8")
+    all_json = tmp_path / "all.json"
+    all_json.write_text(json.dumps({"patterns": [{"id": "keep"}, {"id": "dup", "v": 0}]}), encoding="utf-8")
+    added = add_pattern_files(all_json, ("m3.json", "ferryman.json", "missing.json"), folder)
+    assert added == ["m3_new", "dup", "dup", "m2_ferry_x"]
+    rows = json.loads(all_json.read_text(encoding="utf-8"))["patterns"]
+    assert [r["id"] for r in rows] == ["keep", "m3_new", "dup", "m2_ferry_x"]
+    assert rows[2]["v"] == 2
+    add_pattern_files(all_json, ("m3.json", "ferryman.json"), folder)
+    rows2 = json.loads(all_json.read_text(encoding="utf-8"))["patterns"]
+    assert [r["id"] for r in rows2] == ["keep", "m3_new", "dup", "m2_ferry_x"]
+
+
+def test_mirror_fights_gives_new_lists_and_drops_attack_names(tmp_path):
+    from web.build import mirror_fights
+
+    work = tmp_path / "work"
+    rows_path = work / "data" / "enemies" / "all.json"
+    rows_path.parent.mkdir(parents=True)
+    rows_path.write_text(json.dumps({"enemies": [
+        {"id": "percy", "patterns": ["old"], "attack_names": ["Old"]},
+        {"id": "hadrian", "attack_names": ["Old"]},
+        {"id": "other", "attack_names": ["Keep"]},
+    ]}), encoding="utf-8")
+    spec = tmp_path / "fights.json"
+    spec.write_text(json.dumps({"fights": {"percy": ["m2_percy_edges", "m2_percy_above"],
+                                            "hadrian": {"patterns": ["m3_hadrian_helm"],
+                                                        "before": ["hadrian_old"]}}}), encoding="utf-8")
+    assert mirror_fights(work, spec) is True
+    rows = json.loads(rows_path.read_text(encoding="utf-8"))["enemies"]
+    assert rows[0]["patterns"] == ["m2_percy_edges", "m2_percy_above"] and "attack_names" not in rows[0]
+    assert rows[1]["patterns"] == ["m3_hadrian_helm"] and "attack_names" not in rows[1]
+    assert rows[2] == {"id": "other", "attack_names": ["Keep"]}
+    assert mirror_fights(work, spec) is False
+    assert mirror_fights(work, tmp_path / "absent.json") is False
+
+
+def test_add_what_only_the_page_has_wires_patterns_and_enemies(tmp_path, monkeypatch):
+    import web.build as web_build
+
+    assert callable(web_build.prepare_game)
+    work = tmp_path / "work"
+    (work / "data" / "patterns").mkdir(parents=True)
+    (work / "data" / "patterns" / "all.json").write_text(
+        json.dumps({"patterns": [{"id": "keep"}]}), encoding="utf-8")
+    (work / "data" / "enemies").mkdir(parents=True)
+    (work / "data" / "enemies" / "all.json").write_text(
+        json.dumps({"enemies": [{"id": "percy", "attack_names": ["Old"]}]}), encoding="utf-8")
+    calls = []
+
+    def fake_add(root):
+        calls.append(root)
+        return ["percy"]
+
+    monkeypatch.setattr(web_build, "add_enemies", fake_add)
+    result = web_build.add_what_only_the_page_has(work)
+    assert calls == [work]
+    assert result["enemies"] == ["percy"]
+    ids = [p["id"] for p in json.loads((work / "data" / "patterns" / "all.json").read_text(encoding="utf-8"))["patterns"]]
+    assert "keep" in ids and "m2_percy_edges" in ids and "m2_ferry_lights" in ids
+
+
+@needs_node
+def test_page_chooser_has_hero_power_and_a_shift_panel():
+    html = (ENGINE / "web" / "page" / "page.html").read_text(encoding="utf-8")
+    main = (ENGINE / "web" / "page" / "main.js").read_text(encoding="utf-8")
+    for power in ("flash", "tide", "helm", "slow"):
+        assert f'value="{power}"' in html
+    assert 'id="power"' in html and 'id="mode"' in html and 'id="shift"' in html and 'id="powerstate"' in html
+    assert "pp_bhe_power" in main and '"power"' in main and "shift_in" in main
+    for name in ("hadrian", "konrad", "atlas", "prometheus", "ferryman", "mika", "star"):
+        assert name in main
+    done = subprocess.run(["node", "--check", str(ENGINE / "web" / "page" / "main.js")],
+                          capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr

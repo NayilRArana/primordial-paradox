@@ -1,0 +1,354 @@
+{
+ "id": "prometheus",
+ "enemy": {
+  "id": "prometheus",
+  "name": "PROMETHEUS",
+  "max_hp": 46,
+  "attack": {
+   "min": 3,
+   "max": 6
+  },
+  "sprite": "spr_pp_prometheus",
+  "battle_sprite": "prometheus_big",
+  "element": "air",
+  "route_kind": "boss",
+  "patterns": [
+   "m3_prometheus_chains"
+  ],
+  "mercy_bands": [
+   {
+    "min": 0,
+    "speed_mult": 1.0,
+    "fx_power": 1
+   },
+   {
+    "min": 34,
+    "speed_mult": 1.15,
+    "fx_power": 2
+   },
+   {
+    "min": 67,
+    "speed_mult": 1.3,
+    "fx_power": 3
+   }
+  ],
+  "phases": [
+   {
+    "hp_at_or_below": 70,
+    "pattern_id": "m3_all_three",
+    "talk_set": "talk_prometheus_phase2",
+    "talk_phase": "prometheus_phase2",
+    "line_id": "prometheus_phase2_line",
+    "attack": {
+     "min": 4,
+     "max": 6
+    }
+   }
+  ],
+  "talk_dialogue": "talk_prometheus",
+  "trust_to_spare": 3,
+  "spare_hp_percent": 25,
+  "rewards": [
+   {
+    "kind": "item",
+    "id": "salve",
+    "count": 1
+   }
+  ],
+  "drops": [
+   {
+    "id": "salve",
+    "chance_percent": 30
+   }
+  ],
+  "telegraph_line": "THE CHAINS CATCH FIRE",
+  "spare_hint": "WORD OF FIRE OR FREEDOM: {n} MORE.",
+  "spare_ready_hint": "HE LOOSENS A CHAIN LINK. SPARE.",
+  "spare_refusal": "the chains hold him fast",
+  "attack_names": [
+   "CHAIN FIRE",
+   "ALL AT ONCE"
+  ]
+ },
+ "encounter": {
+  "id": "prometheus_prison",
+  "unlock_exempt": true,
+  "background": "prison",
+  "name": "Prometheus, The Stone Prison",
+  "enemies": [
+   "prometheus"
+  ],
+  "seed": 19770662,
+  "music": "PP-22",
+  "intro_dialogue": "prometheus_prison_intro",
+  "win_dialogue_kill": "prometheus_prison_win_kill",
+  "win_dialogue_spare": "prometheus_prison_win_spare",
+  "lose_dialogue": "battle_lose",
+  "trust_per_talk": 2,
+  "talk_mercy": {
+   "soften": 50,
+   "nudge": 35,
+   "setback": 20,
+   "none": 35
+  },
+  "flags_on_kill": [
+   "prometheus_killed"
+  ],
+  "flags_on_spare": [
+   "prometheus_spared"
+  ],
+  "spare_refuses_on_route": "genocide",
+  "talk": {
+   "card": "prometheus",
+   "card_home": "data/talk_cards.json, id prometheus",
+   "options_dialogue": "talk_prometheus",
+   "option_count": 3,
+   "mercy_per_option": 20,
+   "mercy_to_spare": 60,
+   "talks_to_spare": 3,
+   "fallback_line": "FIRE FIRST.",
+   "fallback_delta": 0,
+   "fallback_mood": "guarded",
+   "fallback_pool": [
+    "FIRE FIRST.",
+    "THE CHAINS WAIT.",
+    "SAY WHY YOU CAME."
+   ],
+   "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+  }
+ },
+ "dialogue": [
+  {
+   "id": "prometheus_prison_intro",
+   "speaker": "narrator",
+   "lines": [
+    "* A chain ticks in the dark.",
+    "* A Titan grins up from the stone.",
+    "* \"Careful. I burn.\""
+   ]
+  },
+  {
+   "id": "talk_prometheus",
+   "speaker": "prometheus",
+   "lines": [
+    "* \"FIRE FIRST. WORDS AFTER.\"",
+    "* \"THESE CHAINS ARE OLD GIFTS.\"",
+    "* \"PLAIN WORDS. I LIKE THEM.\""
+   ]
+  },
+  {
+   "id": "talk_prometheus_phase2",
+   "speaker": "prometheus",
+   "lines": [
+    "* \"THE CHAINS LIGHT UP NOW.\"",
+    "* \"PICK A LINE AND RUN IT.\"",
+    "* \"ALL AT ONCE. WATCH ME.\""
+   ]
+  },
+  {
+   "id": "prometheus_phase2_line",
+   "speaker": "prometheus",
+   "lines": [
+    "* Links glow along the rails.",
+    "* Prometheus pulls one loose.",
+    "* \"Now we dance.\""
+   ]
+  },
+  {
+   "id": "prometheus_prison_win_kill",
+   "speaker": "narrator",
+   "lines": [
+    "* The glow goes out link by link.",
+    "* The chains hang empty.",
+    "* The prison exhales."
+   ]
+  },
+  {
+   "id": "prometheus_prison_win_spare",
+   "speaker": "narrator",
+   "lines": [
+    "* He lets a chain fall slack.",
+    "* \"FREE IS A GOOD WORD. GO.\"",
+    "* Fire settles in his palm."
+   ]
+  },
+  {
+   "id": "prometheus_prison_spare_refused",
+   "speaker": "narrator",
+   "lines": [
+    "* You pull at a chain.",
+    "* It tightens with a ping.",
+    "* \"NOT YET. KEEP TALKING.\""
+   ]
+  }
+ ],
+ "talk_card": {
+  "id": "prometheus",
+  "enemy": "prometheus",
+  "phase": "",
+  "version": 1,
+  "voice": "Prometheus, a Titan bound in a shared prison: dry, defiant, grateful for fire and plain words.",
+  "wants": [
+   "fire passed hand to hand",
+   "news from outside",
+   "a loose chain"
+  ],
+  "fears": [
+   "the eagle returning",
+   "being forgotten in the rock"
+  ],
+  "weak_topics": [
+   {
+    "topic": "fire",
+    "keywords": [
+     "fire",
+     "flame",
+     "warm"
+    ],
+    "examples": [
+     [
+      "your fire is a gift"
+     ]
+    ]
+   },
+   {
+    "topic": "a gift",
+    "keywords": [
+     "gift",
+     "given",
+     "gave"
+    ],
+    "examples": [
+     [
+      "you gave fire first"
+     ]
+    ]
+   },
+   {
+    "topic": "freedom",
+    "keywords": [
+     "freedom",
+     "free",
+     "loose"
+    ],
+    "examples": [
+     [
+      "free feels warm"
+     ]
+    ]
+   }
+  ],
+  "strong_topics": [
+   {
+    "topic": "the chains",
+    "keywords": [
+     "chains",
+     "chain",
+     "bound"
+    ],
+    "examples": [
+     [
+      "the chains suit you"
+     ]
+    ]
+   },
+   {
+    "topic": "the eagle",
+    "keywords": [
+     "eagle",
+     "bird",
+     "liver"
+    ],
+    "examples": [
+     [
+      "the eagle is coming"
+     ]
+    ]
+   },
+   {
+    "topic": "the stone",
+    "keywords": [
+     "stone",
+     "rock",
+     "prison"
+    ],
+    "examples": [
+     [
+      "back to the stone"
+     ]
+    ]
+   }
+  ],
+  "pools": {
+   "weak": {
+    "low": [
+     "FIRE. GOOD WORD.",
+     "A GIFT IS A THIEF WORD."
+    ],
+    "mid": [
+     "FREE. WARM ON THE TONGUE.",
+     "FLAME KEEPS ME COMPANY."
+    ],
+    "high": [
+     "FIRE FIRST. ALWAYS.",
+     "LOOSE FEELS LIKE HOME."
+    ]
+   },
+   "strong": {
+    "low": [
+     "CHAINS. MIND YOUR TONE.",
+     "THE EAGLE IS LATE TODAY."
+    ],
+    "mid": [
+     "BOUND. SAY IT GENTLY.",
+     "STONE IS JUST WEATHER HERE."
+    ],
+    "high": [
+     "SAY CHAINS AGAIN. SLOWLY.",
+     "THE PRISON HEARS YOU."
+    ]
+   },
+   "neutral": [
+    "FIRE FIRST.",
+    "THE CHAINS WAIT.",
+    "SAY WHY YOU CAME."
+   ],
+   "rude": [
+    "WATCH YOUR TONE IN CHAINS.",
+    "RUDE. THE LINKS HEARD IT.",
+    "PLAIN WORDS. TRY AGAIN."
+   ],
+   "cheat": [
+    "WORDS ARE NOT FIRE.",
+    "I KNOW THAT TRICK.",
+    "THE CHAINS STAY LIT."
+   ]
+  }
+ },
+ "talk_offline": {
+  "reactions": {
+   "warm": [
+    "FIRE WORDS. GOOD.",
+    "FREE. THE LINKS LOOSEN."
+   ],
+   "nudge": [
+    "HM. A LINK WARMS.",
+    "GO ON. PLAINLY."
+   ],
+   "flat": [
+    "FIRE FIRST. ALWAYS.",
+    "THE CHAINS WAIT BOTH."
+   ],
+   "angry": [
+    "MIND YOUR TONE.",
+    "THE LINKS GLOW HOTTER."
+   ]
+  },
+  "waiting": "PROMETHEUS WARMS HIS CHAINS",
+  "suggestions": [
+   "hello friend your fire is a gift please",
+   "thanks friend freedom feels warm",
+   "please bring fire friend it is a gift"
+  ]
+ }
+}

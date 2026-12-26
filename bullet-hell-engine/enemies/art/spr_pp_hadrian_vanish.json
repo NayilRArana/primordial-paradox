@@ -1,0 +1,33 @@
+{
+ "name": "spr_pp_hadrian_vanish",
+ "file": "spr_pp_hadrian_vanish.png",
+ "fps": 5.0,
+ "frame_w": 64,
+ "frame_h": 80,
+ "frames": 3,
+ "format": 1,
+ "kind": "actor",
+ "anchor": "bottom_centre",
+ "frame_names": [
+  "vanish0",
+  "vanish1",
+  "vanish2"
+ ],
+ "hit_frame": 0,
+ "sprite": "hadrian",
+ "transparent": true,
+ "foot": [
+  32,
+  78
+ ],
+ "poses": [
+  {
+   "name": "vanish0",
+   "hand": [
+    46,
+    50
+   ]
+  }
+ ],
+ "note": "Three vanish frames by a 4 by 4 ordered pattern: fewer pixels and colder each time."
+}

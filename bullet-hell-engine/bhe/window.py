@@ -7,7 +7,7 @@ import tkinter as tk
 
 from . import arena as ar
 from . import replay
-from .fixed import PX
+from .fixed import PX, TRIG_ONE
 
 SCALE = 3
 TICK_SECONDS = 1 / 60
@@ -93,6 +93,20 @@ class Window:
             x, y = h.place()
             self.box(x, y, size, fill="#4a5878", outline="")
             self.box(x + inset, y + inset, size - 2 * inset, fill="#9fb4e8", outline="")
+            if getattr(h, "warn", 0) and h.age <= h.warn:
+                # Still in its warning: it cannot hit yet, so draw the closing outline instead of a live hit box.
+                grow = (h.warn - h.age) * PX // 2
+                self.box(x - grow, y - grow, size + 2 * grow, outline="#ffd75e", width=2)
+            if h.speed == 0 and getattr(h, "program", 0) and h.age > getattr(h, "warn", 0):
+                # A waiting bullet with its direction chosen: dotted line along where it will fly.
+                cx, cy = (x + size // 2) * SCALE / PX, (y + size // 2) * SCALE / PX
+                reach = 48 * SCALE
+                c.create_line(cx, cy, cx + h.dx * reach / TRIG_ONE, cy + h.dy * reach / TRIG_ONE,
+                              fill="#ffd75e", dash=(3, 3), width=2)
+        for t in a.telegraphs():
+            if t["kind"] == "spawn":
+                grow = t["spawn_in"] * PX // 8
+                self.box(t["x"] - grow, t["y"] - grow, t["size"] + 2 * grow, outline="#5a6a9a", width=1)
         if a.inv // 4 % 2 == 0:
             size = ar.MARKER_SIZE * PX
             self.box(a.x, a.y, size, fill="#7a3038", outline="")
@@ -124,6 +138,8 @@ class _Watched:
 
     def __init__(self, data, pattern):
         self.arena = ar.Arena(pattern, data["seed"])
+        self.legacy = data.get("format") == replay.LEGACY_FORMAT
+        self.arena.legacy = 1 if self.legacy else 0
         self.steps = [(mask, *rate) for mask, ticks, *rate in data["inputs"] for _ in range(ticks)]
         self.hashes = data["hashes"]
 
@@ -132,7 +148,7 @@ class _Watched:
         if i >= len(self.steps):
             raise replay.ReplayMismatch(i + 1, "the run ended", "still going")
         self.arena.step(*self.steps[i])
-        got = self.arena.state_hash()
+        got = self.arena.state_hash(legacy=self.legacy)
         if got != self.hashes[i]:
             raise replay.ReplayMismatch(i + 1, self.hashes[i], got)
 

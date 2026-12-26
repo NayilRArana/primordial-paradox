@@ -1,0 +1,25 @@
+{
+  "rounds": [
+    {
+      "id": "example-1",
+      "example": true,
+      "elapsed": 100,
+      "lost": 5,
+      "overheads": 5,
+      "helpers": [
+        {
+          "minutes": 20,
+          "passed": 9,
+          "checks": 10
+        },
+        {
+          "minutes": 20,
+          "passed": 9,
+          "checks": 10
+        }
+      ],
+      "faults_made": 1,
+      "faults_found": 3
+    }
+  ]
+}

@@ -13,7 +13,7 @@ from bhe import arena as ar
 from bhe import fixed as fx
 from bhe import recipe, vectors
 from gamemaker import fix_aim, install
-from helpers import CHECK, ENGINE, GAME, GAME_PATTERNS, M1
+from helpers import CHECK, ENGINE, GAME, GAME_PATTERNS, M1, engine_only
 
 PROJECT = ENGINE / "gamemaker"
 needs_node = pytest.mark.skipif(not shutil.which("node"), reason="Node is not installed, so the GML cannot be run here")
@@ -43,7 +43,8 @@ def test_port_matches_every_step_of_every_pattern(tmp_path):
     got = run_gml(out)
     print(f"{len(raws)} patterns, {got['runs']} runs, {got['steps']} step hashes")
     assert got["wrong"] == []
-    assert got["runs"] == 11 * len(raws) and got["steps"] == sum(len(r["hashes"]) for r in data["runs"])
+    assert got["runs"] == 11 * len(raws) + 4 * sum(1 for r in raws if r["id"] in vectors.POWER_RUN_IDS) \
+        and got["steps"] == sum(len(r["hashes"]) for r in data["runs"])
 
 
 @needs_node
@@ -65,8 +66,9 @@ def test_the_check_reports_what_is_wrong(tmp_path):
 @needs_node
 def test_the_check_object_runs_draws_plays_and_closes(tmp_path):
     got = run_gml(vectors.OUT, "object")
-    steps = sum(len(r["hashes"]) for r in json.loads(vectors.OUT.read_text(encoding="utf-8"))["runs"])
-    assert got["verdict"] == f"BHE RESULT: PASS, 36 of 36 runs, {steps} step hashes"
+    data_r = json.loads(vectors.OUT.read_text(encoding="utf-8"))
+    steps = sum(len(r["hashes"]) for r in data_r["runs"])
+    assert got["verdict"] == f"BHE RESULT: PASS, {len(data_r['runs'])} of {len(data_r['runs'])} runs, {steps} step hashes"
     assert got["closed"] and got["drawn"]["rectangle"] > 1000
     first, again, tabbed, played, restarted, _ = got["seen"]
     assert first["id"] == again["id"] == "m1_aimed" and first["ended"]
@@ -89,7 +91,16 @@ def test_macros_equal_the_python_constants():
         "MARKER_SIZE": ar.MARKER_SIZE * px, "MARKER_HALF": ar.MARKER_HALF, "INSET": ar.HITBOX_INSET * px,
         "EXCLUSION": ar.EXCLUSION, "HALF_UNIT": ar.HALF_UNIT, "STRAIGHT": ar.STRAIGHT, "DIAGONAL": ar.DIAGONAL,
         "WARN_STEPS": ar.WARN_STEPS, "INVULN_STEPS": ar.INVULN_STEPS, "OUTSIDE_STEPS": ar.OUTSIDE_STEPS,
-        "CAP_STEPS": ar.CAP_STEPS, "LEFT": ar.LEFT, "RIGHT": ar.RIGHT, "UP": ar.UP, "DOWN": ar.DOWN}
+        "CAP_STEPS": ar.CAP_STEPS, "LEFT": ar.LEFT, "RIGHT": ar.RIGHT, "UP": ar.UP, "DOWN": ar.DOWN,
+        "COORD_HERE": 1 << 29, "COORD_PLAYER": 1 << 30,
+        "FLASH_SPEED": ar.FLASH_VEL_STRAIGHT, "FLASH_DIAGONAL": ar.FLASH_VEL_DIAGONAL,
+        "MODE_FREE": ar.MODE_FREE, "MODE_GUARD": ar.MODE_GUARD, "MODE_LINES": ar.MODE_LINES,
+        "POWER_MAX": 180, "POWER_KEY": ar.KEY,
+        "POWER_RATE_FLASH": ar.POWER_RATES[1], "POWER_RATE_TIDE": ar.POWER_RATES[2],
+        "POWER_RATE_HELM": ar.POWER_RATES[3], "POWER_RATE_SLOW": ar.POWER_RATES[4],
+        "GLIDE_STEPS": ar.GLIDE_STEPS, "HOP_STEPS": ar.HOP_STEPS,
+        "TIDE_HOME": ar.TIDE_VEL_START, "TIDE_TARGET": ar.TIDE_VEL_TARGET,
+        "TIDE_HOME_DIAGONAL": 162194, "TIDE_DIAGONAL": 127438}
 
 
 def test_project_files_all_point_at_something():
@@ -165,7 +176,7 @@ def test_the_float_reference_is_the_shipped_gml(tmp_path, monkeypatch, aim_fixed
     elif not fix_aim.fix(root, write=False):
         pytest.skip("this checkout already has the fix")
     monkeypatch.setattr(gml_reference, "EPS", 0)        # Node has no comparison epsilon, so neither side uses one here
-    raws = all_recipes()
+    raws = [r for r in all_recipes() if not engine_only(r)]   # the shipped GML implements no engine-only fields
     data = vectors.build(raws, range(1, 7))
     out = tmp_path / "v.json"
     out.write_text(vectors.dumps(data), encoding="utf-8")

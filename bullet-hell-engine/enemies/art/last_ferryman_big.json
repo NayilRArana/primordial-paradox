@@ -1,0 +1,30 @@
+{
+ "name": "last_ferryman_big",
+ "file": "last_ferryman_big.png",
+ "fps": 2.0,
+ "frame_w": 64,
+ "frame_h": 80,
+ "frames": 3,
+ "format": 1,
+ "kind": "enemy_big",
+ "anchor": "bottom_centre",
+ "frame_names": [
+  "idle0",
+  "idle1",
+  "hit"
+ ],
+ "hit_frame": 2,
+ "palette_entries": [
+  15,
+  49,
+  22,
+  54,
+  12,
+  28,
+  42,
+  56
+ ],
+ "sprite": "last_ferryman",
+ "transparent": true,
+ "note": "Last Ferryman battle sheet: conductor cap, pale face with a light in each socket, white beard, teal oilskin ending in rags, ticket machine, hurricane lamp and boathook."
+}

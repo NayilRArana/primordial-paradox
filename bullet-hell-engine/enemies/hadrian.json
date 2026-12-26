@@ -1,0 +1,350 @@
+{
+ "id": "hadrian",
+ "enemy": {
+  "id": "hadrian",
+  "name": "HADRIAN",
+  "max_hp": 44,
+  "attack": {
+   "min": 3,
+   "max": 5
+  },
+  "sprite": "spr_pp_hadrian",
+  "battle_sprite": "hadrian_big",
+  "actor_sprite": "spr_pp_hadrian_edge",
+  "vanish_sprite": "spr_pp_hadrian_vanish",
+  "element": "earth",
+  "route_kind": "boss",
+  "patterns": [
+   "m3_hadrian_packets",
+   "m3_hadrian_helm"
+  ],
+  "mercy_bands": [
+   {
+    "min": 0,
+    "speed_mult": 1.0,
+    "fx_power": 1
+   },
+   {
+    "min": 34,
+    "speed_mult": 1.15,
+    "fx_power": 2
+   },
+   {
+    "min": 67,
+    "speed_mult": 1.3,
+    "fx_power": 3
+   }
+  ],
+  "phases": [
+   {
+    "hp_at_or_below": 70,
+    "pattern_id": "m3_hadrian_witnesses",
+    "talk_set": "talk_hadrian_phase2",
+    "talk_phase": "hadrian_phase2",
+    "line_id": "hadrian_phase2_line",
+    "attack": {
+     "min": 4,
+     "max": 5
+    }
+   }
+  ],
+  "talk_dialogue": "talk_hadrian",
+  "trust_to_spare": 3,
+  "spare_hp_percent": 25,
+  "rewards": [
+   {
+    "kind": "power",
+    "id": "gem_quake",
+    "count": 1
+   }
+  ],
+  "drops": [
+   {
+    "id": "salve",
+    "chance_percent": 30
+   }
+  ],
+  "telegraph_line": "HADRIAN PUTS THE HELM ON",
+  "spare_hint": "WORD OF FAMILY OR REST: {n} MORE.",
+  "spare_ready_hint": "HE LOWERS THE BIDENT. SPARE.",
+  "spare_refusal": "he is still on duty",
+  "attack_names": [
+   "PACKET LOSS",
+   "THE HELM",
+   "NO WITNESSES"
+  ]
+ },
+ "encounter": {
+  "id": "hadrian_hall",
+  "unlock_exempt": true,
+  "background": "corridor",
+  "name": "Hadrian, Ship Corridor",
+  "enemies": [
+   "hadrian"
+  ],
+  "seed": 19770644,
+  "music": "PP-20",
+  "intro_dialogue": "hadrian_hall_intro",
+  "win_dialogue_kill": "hadrian_hall_win_kill",
+  "win_dialogue_spare": "hadrian_hall_win_spare",
+  "lose_dialogue": "battle_lose",
+  "trust_per_talk": 2,
+  "talk_mercy": {
+   "soften": 50,
+   "nudge": 35,
+   "setback": 20,
+   "none": 35
+  },
+  "flags_on_kill": [
+   "hadrian_killed"
+  ],
+  "flags_on_spare": [
+   "hadrian_spared"
+  ],
+  "spare_refuses_on_route": "genocide",
+  "talk": {
+   "card": "hadrian",
+   "card_home": "data/talk_cards.json, id hadrian",
+   "options_dialogue": "talk_hadrian",
+   "option_count": 3,
+   "mercy_per_option": 20,
+   "mercy_to_spare": 60,
+   "talks_to_spare": 3,
+   "fallback_line": "STATE YOUR BUSINESS.",
+   "fallback_delta": 0,
+   "fallback_mood": "guarded",
+   "fallback_pool": [
+    "STATE YOUR BUSINESS.",
+    "THE CORRIDOR IS QUIET.",
+    "SPEAK, THEN."
+   ],
+   "fallback_rule": "index = (fnv1a32(normalised line) + mercy before the change) modulo the pool length, no RNG anywhere"
+  }
+ },
+ "dialogue": [
+  {
+   "id": "hadrian_hall_intro",
+   "speaker": "narrator",
+   "lines": [
+    "* The corridor goes dark.",
+    "* A tall shade steps out.",
+    "* \"This hall is mine. Pass, or fall.\""
+   ]
+  },
+  {
+   "id": "talk_hadrian",
+   "speaker": "hadrian",
+   "lines": [
+    "* \"STATE YOUR BUSINESS.\"",
+    "* \"QUIETLY. THIS IS MY HALL.\"",
+    "* \"PLAIN WORDS. NO TITLES.\""
+   ]
+  },
+  {
+   "id": "talk_hadrian_phase2",
+   "speaker": "hadrian",
+   "lines": [
+    "* \"NO WITNESSES LEAVE.\"",
+    "* \"YOU SAW TOO MUCH.\"",
+    "* \"THE HALL CLOSES NOW.\""
+   ]
+  },
+  {
+   "id": "hadrian_phase2_line",
+   "speaker": "hadrian",
+   "lines": [
+    "* The lights die along the hall.",
+    "* \"NO WITNESSES. NONE.\"",
+    "* Shades gather at the edges."
+   ]
+  },
+  {
+   "id": "hadrian_hall_win_kill",
+   "speaker": "narrator",
+   "lines": [
+    "* The corridor empties.",
+    "* His helm rolls aside.",
+    "* The hall stays dark."
+   ]
+  },
+  {
+   "id": "hadrian_hall_win_spare",
+   "speaker": "narrator",
+   "lines": [
+    "* He lowers the bident.",
+    "* \"GO. QUIETLY.\"",
+    "* The corridor opens."
+   ]
+  },
+  {
+   "id": "hadrian_hall_spare_refused",
+   "speaker": "narrator",
+   "lines": [
+    "* You lower your hands.",
+    "* He does not move.",
+    "* \"NOT YET.\""
+   ]
+  }
+ ],
+ "talk_card": {
+  "id": "hadrian",
+  "enemy": "hadrian",
+  "phase": "",
+  "version": 1,
+  "voice": "A prince in a dark suit with a bident: clipped, proud, cold, brief, never warm first.",
+  "wants": [
+   "quiet in the corridor",
+   "his family left alone",
+   "rest after duty"
+  ],
+  "fears": [
+   "his father watching",
+   "being bought or titled out of duty"
+  ],
+  "weak_topics": [
+   {
+    "topic": "family",
+    "keywords": [
+     "family",
+     "brother",
+     "sister",
+     "kin"
+    ],
+    "examples": [
+     [
+      "your family is safe"
+     ]
+    ]
+   },
+   {
+    "topic": "rest",
+    "keywords": [
+     "rest",
+     "sleep",
+     "quiet",
+     "peace"
+    ],
+    "examples": [
+     [
+      "you have earned rest"
+     ]
+    ]
+   }
+  ],
+  "strong_topics": [
+   {
+    "topic": "his father",
+    "keywords": [
+     "father",
+     "konrad",
+     "dad"
+    ],
+    "examples": [
+     [
+      "your father sent you"
+     ]
+    ]
+   },
+   {
+    "topic": "money",
+    "keywords": [
+     "money",
+     "rich",
+     "pay",
+     "bribe"
+    ],
+    "examples": [
+     [
+      "name your price in money"
+     ]
+    ]
+   },
+   {
+    "topic": "titles",
+    "keywords": [
+     "title",
+     "titles",
+     "prince",
+     "lord",
+     "emperor"
+    ],
+    "examples": [
+     [
+      "pretty titles for you"
+     ]
+    ]
+   }
+  ],
+  "pools": {
+   "weak": {
+    "low": [
+     "FAMILY. SAY NO MORE.",
+     "QUIET SUITS THIS HALL."
+    ],
+    "mid": [
+     "REST IS NOT DESERTION.",
+     "THAT WORD LANDS SOFTLY."
+    ],
+    "high": [
+     "FAMILY FIRST. NOTED.",
+     "REST, THEN. BRIEFLY."
+    ]
+   },
+   "strong": {
+    "low": [
+     "MY FATHER. NOT YOURS TO NAME.",
+     "MONEY BUYS NOTHING HERE."
+    ],
+    "mid": [
+     "TITLES. I DID NOT ASK.",
+     "SPEAK PLAINLY OR NOT AT ALL."
+    ],
+    "high": [
+     "SAY FATHER AGAIN. CAREFULLY.",
+     "THE HALL HEARS YOU."
+    ]
+   },
+   "neutral": [
+    "STATE YOUR BUSINESS.",
+    "THE CORRIDOR IS QUIET.",
+    "SPEAK, THEN."
+   ],
+   "rude": [
+    "MIND YOUR TONE IN MY HALL.",
+    "RUDE. LOGGED.",
+    "THAT TITLE DOES NOT FIT YOU."
+   ],
+   "cheat": [
+    "WORDS LIKE COINS. REJECTED.",
+    "I KNOW THAT SCRIPT.",
+    "THE HELM STAYS ON."
+   ]
+  }
+ },
+ "talk_offline": {
+  "reactions": {
+   "warm": [
+    "FAMILY. NOTED.",
+    "REST IS ALLOWED."
+   ],
+   "nudge": [
+    "HM. GO ON.",
+    "THE HALL QUIETS."
+   ],
+   "flat": [
+    "STATE YOUR BUSINESS.",
+    "THE CORRIDOR WAITS."
+   ],
+   "angry": [
+    "MIND YOUR TONE.",
+    "THE BIDENT RISES."
+   ]
+  },
+  "waiting": "HADRIAN WAITS IN THE DARK",
+  "suggestions": [
+   "hello friend your family is safe please",
+   "please rest friend quiet now",
+   "thanks friend i mean no harm"
+  ]
+ }
+}
