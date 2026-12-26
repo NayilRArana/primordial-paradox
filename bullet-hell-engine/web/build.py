@@ -315,6 +315,8 @@ def bundle(work=WORK):
             files[name] = path.read_text(encoding="utf-8")
         elif path.suffix == ".png":
             images[name] = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
+        elif path.suffix in (".ogg", ".wav", ".mp3"):
+            files[name] = "data:audio/" + ("ogg" if path.suffix == ".ogg" else ("mp3" if path.suffix == ".mp3" else "wav")) + ";base64," + base64.b64encode(path.read_bytes()).decode()
     patterns = read_file(work / "data/patterns/all.json")
     # A saved replay names the exact pattern it was played on, so each one needs its fingerprint at every band it has.
     # An enemy row can name an attack whose pattern file has not landed yet; that must not stop the build.
@@ -332,6 +334,9 @@ PANEL = ("<div id=\"rtpanel\" style=\"position:fixed;right:8px;bottom:8px;backgr
 "(function(){function draw(d){var el=document.getElementById('rtpanel');el.textContent='realtime entries '+(d.entries||0)+' maxbar '+(d.max_bar_seen??'-')+' maxfile '+(d.max_file_seen??'-');(d.latest||[]).slice(-3).forEach(function(e){el.textContent+='\\n['+(e.t||'')+'] '+(e.text||'').slice(0,120);});}"
 "function pull(){fetch('realtime.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(draw).catch(function(){document.getElementById('rtpanel').textContent='realtime: waiting';});}"
 "pull(); setInterval(pull,3000);})();"
+"</script>"
+"<div id=\"musicbar\" style=\"position:fixed;left:8px;bottom:8px;z-index:9999\"><button id=\"musicbtn\" style=\"background:#111820cc;color:#cfe3d8;font:12px system-ui;padding:6px 10px;border-radius:8px;border:1px solid #2a3a3a\">music</button></div>"
+"<script>(function(){var b=document.getElementById('musicbtn');b.addEventListener('click',function(){var f=$host.files||{};var k=Object.keys(f).filter(function(x){return /\\.(ogg|wav|mp3)$/i.test(x);})[0];if(!k){b.textContent='music (none)';return;}try{var a=new Audio(f[k]);a.loop=true;a.play().catch(function(){});b.textContent='music: '+k.split('/').pop();}catch(e){b.textContent='music err';}});})();"
 "</script>")
 
 
