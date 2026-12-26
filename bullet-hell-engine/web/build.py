@@ -327,6 +327,14 @@ def bundle(work=WORK):
             f"$host.fingerprints = {json.dumps(prints)};\n$host.proofs = {json.dumps(proofs)};")
 
 
+PANEL = ("<div id=\"rtpanel\" style=\"position:fixed;right:8px;bottom:8px;background:#111820cc;color:#cfe3d8;font:12px system-ui;padding:8px;border-radius:8px;max-width:340px;white-space:pre-wrap;z-index:9999\">realtime: loading</div>"
+"<script>"
+"(function(){function draw(d){var el=document.getElementById('rtpanel');el.textContent='realtime entries '+(d.entries||0)+' maxbar '+(d.max_bar_seen??'-')+' maxfile '+(d.max_file_seen??'-');(d.latest||[]).slice(-3).forEach(function(e){el.textContent+='\\n['+(e.t||'')+'] '+(e.text||'').slice(0,120);});}"
+"function pull(){fetch('realtime.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(draw).catch(function(){document.getElementById('rtpanel').textContent='realtime: waiting';});}"
+"pull(); setInterval(pull,3000);})();"
+"</script>")
+
+
 def build():
     prepare_game(WORK)
     add_what_only_the_page_has(WORK)
@@ -335,6 +343,8 @@ def build():
              "MAIN": (PAGE / "main.js").read_text(encoding="utf-8")}
     for name, text in parts.items():
         page = page.replace(f"/*{name}*/", text.replace("</script", "<\\/script"))
+    if "</body>" in page and "rtpanel" not in page:
+        page = page.replace("</body>", PANEL + "</body>")
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / "game.html"
     out.write_text(page, encoding="utf-8")
